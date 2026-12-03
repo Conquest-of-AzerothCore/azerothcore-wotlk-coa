@@ -1,0 +1,678 @@
+{
+  "class_id": 18,
+  "name": "Guardian",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 2027,
+    "slot": 15,
+    "subclass": 7,
+    "min_damage": 17.25,
+    "max_damage": 28.75,
+    "speed_ms": 2300,
+    "inventory_type": 13,
+    "normalized_speed": 2.4,
+    "skill_line": 43
+  },
+  "skill_lines": [
+    43,
+    67,
+    68,
+    69,
+    91
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000
+  },
+  "reference_stats": {
+    "attack_power": 408.0,
+    "ranged_attack_power": 130.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 124.0,
+    "stat 1": 80.0,
+    "stat 2": 118.0,
+    "stat 3": 26.0,
+    "stat 4": 42.0,
+    "skill 43": 300.0,
+    "skill 67": 300.0,
+    "skill 68": 300.0,
+    "skill 69": 300.0,
+    "skill 91": 300.0
+  },
+  "log_queries": {},
+  "alternate_weapons": [],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 300856,
+      "name": "Honor",
+      "citation": "ascensionsidekick data.js coaKits Guardian Vanguard kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500168,
+      "name": "Raise Shield",
+      "citation": "2026-05-16 19:07:16.071, spell 500168 Raise Shield, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500170,
+      "name": "Advance",
+      "citation": "2026-05-17 12:34:18.965, spell 500170 Advance, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500257,
+      "name": "Shield Challenge",
+      "citation": "2026-05-16 19:07:19.966, spell 500257 Shield Challenge, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500260,
+      "name": "Standard of Recovery",
+      "citation": "2026-05-17 06:13:44.093, spell 500260 Standard of Recovery, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500269,
+      "name": "Unyielding Stand",
+      "citation": "ascensionsidekick data.js coaKits Guardian Vanguard kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500344,
+      "name": "Assume Peak Posture",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 500547,
+      "name": "Standard of Spellwarding",
+      "citation": "2026-08-08 18:43:38.770, spell 500547 Standard of Spellwarding, Ascension combat log, private archive"
+    },
+    {
+      "spell": 504149,
+      "name": "Chivalry",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 504910,
+      "name": "Heroic Resolve",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 572904,
+      "name": "Shoulder The Burden",
+      "citation": "ascensionsidekick data.js coaKits Guardian Vanguard kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 574339,
+      "name": "Reclaim Standards",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 574340,
+      "name": "Ballad of the Conqueror",
+      "citation": "2026-07-12 14:49:16.623, spell 574340 Ballad of the Conqueror, Ascension combat log, private archive; mentor ruling M-1-A1"
+    },
+    {
+      "spell": 574364,
+      "name": "Ballad of the Dragonslayer",
+      "citation": "2026-07-12 14:49:18.310, spell 574364 Ballad of the Dragonslayer, Ascension combat log, private archive; mentor ruling M-1-A1"
+    },
+    {
+      "spell": 582533,
+      "name": "Fire Protection",
+      "citation": "2026-08-09 21:13:07.541, spell 582533 Fire Protection, Ascension combat log, private archive"
+    },
+    {
+      "spell": 582536,
+      "name": "Greater Fire Protection",
+      "citation": "2026-07-12 14:48:10.853, spell 582536 Greater Fire Protection, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653131,
+      "name": "Spiked Reinforcement",
+      "citation": "2026-05-16 20:23:24.846, spell 653131 Spiked Reinforcement, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653277,
+      "name": "Weighted Reinforcement",
+      "citation": "2026-05-17 12:15:57.000, spell 653277 Weighted Reinforcement, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653278,
+      "name": "Poised Reinforcement",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 653279,
+      "name": "Jagged Reinforcement",
+      "citation": "2026-07-12 14:48:29.669, spell 653279 Jagged Reinforcement, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653280,
+      "name": "Magic Reinforcement",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 680280,
+      "name": "Greater Honor",
+      "citation": "ascensionsidekick data.js coaKits Guardian Vanguard kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 704159,
+      "name": "Shield of Denial",
+      "citation": "2026-07-12 15:06:48.150, spell 707704 Shield of Denial, Ascension combat log, private archive"
+    },
+    {
+      "spell": 706805,
+      "name": "Standard of Might",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 707170,
+      "name": "Turn The Blade",
+      "citation": "ascensionsidekick data.js coaKits Guardian Vanguard kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 707372,
+      "name": "Triumphant",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 800311,
+      "name": "Pulverize",
+      "citation": "2026-05-16 19:06:31.040, spell 802440 Pulverize, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800316,
+      "name": "Reprisal",
+      "citation": "2026-05-16 19:06:35.584, spell 802739 Reprisal, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800317,
+      "name": "Tower Formation",
+      "citation": "2026-05-16 19:57:24.137, spell 800317 Tower Formation, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800319,
+      "name": "Standard of Valiance",
+      "citation": "2026-05-16 19:06:37.005, spell 800319 Standard of Valiance, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800346,
+      "name": "Standard of Supremacy",
+      "citation": "2026-07-12 14:54:20.347, spell 800346 Standard of Supremacy, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802197,
+      "name": "Battle Rush",
+      "citation": "2026-05-16 19:57:23.686, spell 802197 Battle Rush, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802284,
+      "name": "Ram",
+      "citation": "2026-05-16 19:08:08.787, spell 573204 Ram, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803130,
+      "name": "Line Formation",
+      "citation": "2026-05-17 12:34:18.710, spell 803130 Line Formation, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803417,
+      "name": "Assault Formation",
+      "citation": "2026-05-16 19:57:22.378, spell 803417 Assault Formation, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803895,
+      "name": "Guard",
+      "citation": "ascensionsidekick data.js coaKits Guardian Vanguard kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge",
+      "citation": "2026-08-10 21:40:11.899, spell 804691 Cavalry Charge, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804723,
+      "name": "Call To Arms",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 805150,
+      "name": "Broad Sweep",
+      "citation": "2026-05-16 19:07:12.138, spell 504177 Broad Sweep, Ascension combat log, private archive"
+    },
+    {
+      "spell": 806220,
+      "name": "Linebreaker",
+      "citation": "ascensionsidekick data.js coaKits Guardian Inspiration kit, fetched 2026-09-18"
+    }
+  ],
+  "excluded_extra_spells": [
+    {
+      "spell": 552011,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); no SkillLineAbility row, class-neutral tooltip, no Guardian kit listing, no log event and no Guardian code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2), Starcaller and the other classes did"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "weapon_sets": {
+    "Vanguard": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    },
+    "Inspiration": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    },
+    "Gladiator": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    },
+    "Gladiator Axe": {
+      "main_hand": {
+        "item": 2029,
+        "slot": 15,
+        "subclass": 0,
+        "min_damage": 17.325,
+        "max_damage": 28.875,
+        "speed_ms": 2200,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 44
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    },
+    "Gladiator Mace": {
+      "main_hand": {
+        "item": 2028,
+        "slot": 15,
+        "subclass": 4,
+        "min_damage": 19.98,
+        "max_damage": 33.3,
+        "speed_ms": 2400,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 54
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    },
+    "Inspiration Ballads": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    },
+    "Gladiator Polearm": {
+      "main_hand": {
+        "item": 420,
+        "slot": 15,
+        "subclass": 6,
+        "min_damage": 5.4375,
+        "max_damage": 9.0625,
+        "speed_ms": 2900,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 229
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    },
+    "Vanguard Two-Handed Mace": {
+      "main_hand": {
+        "item": 2525,
+        "slot": 15,
+        "subclass": 5,
+        "min_damage": 70.88,
+        "max_damage": 99.92,
+        "speed_ms": 3500,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 160
+      },
+      "off_hand": {
+        "item": 17190,
+        "slot": 16,
+        "subclass": 6,
+        "min_damage": 0.0,
+        "max_damage": 0.0,
+        "speed_ms": 0,
+        "inventory_type": 14,
+        "normalized_speed": null,
+        "skill_line": 433
+      },
+      "ranged": null
+    }
+  },
+  "default_weapon_set": "Vanguard",
+  "spell_weapon_sets": {
+    "92105": "Vanguard",
+    "92106": "Gladiator",
+    "92107": "Inspiration",
+    "300536": "Gladiator",
+    "300538": "Gladiator",
+    "300540": "Inspiration",
+    "300541": "Gladiator",
+    "300545": "Gladiator",
+    "300860": "Inspiration",
+    "300972": "Gladiator",
+    "301057": "Gladiator",
+    "301252": "Gladiator",
+    "301355": "Gladiator",
+    "500258": "Gladiator",
+    "500259": "Inspiration",
+    "500261": "Inspiration",
+    "500463": "Gladiator",
+    "572142": "Gladiator",
+    "572143": "Gladiator",
+    "572144": "Gladiator",
+    "572145": "Gladiator",
+    "572146": "Gladiator",
+    "572147": "Gladiator",
+    "503631": "Inspiration",
+    "503837": "Vanguard",
+    "504139": "Gladiator",
+    "504140": "Gladiator",
+    "504144": "Inspiration",
+    "504159": "Inspiration",
+    "504184": "Gladiator",
+    "504383": "Vanguard",
+    "504503": "Gladiator",
+    "504530": "Gladiator",
+    "504531": "Gladiator",
+    "504730": "Gladiator",
+    "504782": "Inspiration",
+    "504883": "Gladiator",
+    "504884": "Gladiator",
+    "505199": "Inspiration",
+    "505200": "Inspiration",
+    "505201": "Inspiration",
+    "505202": "Inspiration",
+    "505228": "Inspiration",
+    "505344": "Inspiration",
+    "520650": "Inspiration",
+    "520835": "Inspiration",
+    "524885": "Gladiator",
+    "524932": "Vanguard",
+    "531515": "Vanguard",
+    "560410": "Vanguard",
+    "570713": "Vanguard",
+    "572821": "Inspiration",
+    "573047": "Inspiration",
+    "582901": "Vanguard",
+    "582933": "Vanguard",
+    "582937": "Vanguard",
+    "704322": "Gladiator",
+    "704413": "Vanguard",
+    "704418": "Vanguard",
+    "707710": "Vanguard",
+    "707711": "Vanguard",
+    "707712": "Vanguard",
+    "707713": "Vanguard",
+    "707714": "Vanguard",
+    "707715": "Vanguard",
+    "704420": "Inspiration",
+    "704421": "Vanguard",
+    "704423": "Inspiration",
+    "704514": "Gladiator",
+    "704515": "Gladiator Axe",
+    "704516": "Gladiator",
+    "704524": "Inspiration",
+    "704525": "Inspiration",
+    "704526": "Inspiration",
+    "704533": "Inspiration",
+    "704535": "Inspiration",
+    "704539": "Inspiration",
+    "704540": "Inspiration",
+    "706408": "Inspiration",
+    "706409": "Inspiration",
+    "706410": "Inspiration",
+    "706411": "Inspiration",
+    "706412": "Inspiration",
+    "706413": "Inspiration",
+    "706414": "Inspiration",
+    "705318": "Inspiration",
+    "705320": "Inspiration",
+    "705323": "Gladiator",
+    "705329": "Gladiator",
+    "705331": "Vanguard",
+    "705332": "Vanguard",
+    "705333": "Vanguard",
+    "705336": "Gladiator Mace",
+    "705338": "Gladiator",
+    "705341": "Gladiator",
+    "705345": "Vanguard",
+    "705346": "Vanguard",
+    "705350": "Inspiration",
+    "705351": "Inspiration",
+    "705352": "Inspiration",
+    "705356": "Inspiration",
+    "705359": "Inspiration",
+    "705361": "Inspiration",
+    "705364": "Vanguard",
+    "705369": "Vanguard",
+    "705376": "Vanguard",
+    "705379": "Vanguard",
+    "706333": "Inspiration",
+    "706514": "Vanguard",
+    "706515": "Vanguard",
+    "706636": "Inspiration",
+    "706807": "Gladiator",
+    "707137": "Vanguard",
+    "707310": "Gladiator",
+    "707621": "Vanguard",
+    "707633": "Gladiator",
+    "707716": "Vanguard",
+    "707815": "Vanguard",
+    "707816": "Vanguard",
+    "707817": "Vanguard",
+    "707818": "Gladiator Axe",
+    "707819": "Gladiator Mace",
+    "707820": "Gladiator",
+    "707825": "Inspiration",
+    "707826": "Inspiration",
+    "707827": "Inspiration",
+    "712367": "Gladiator",
+    "712473": "Vanguard",
+    "712474": "Gladiator Axe",
+    "712475": "Gladiator Mace",
+    "801774": "Inspiration",
+    "802283": "Vanguard",
+    "802286": "Gladiator",
+    "802734": "Gladiator",
+    "802735": "Gladiator",
+    "802736": "Gladiator",
+    "802737": "Gladiator",
+    "802738": "Gladiator",
+    "802295": "Gladiator",
+    "802297": "Gladiator",
+    "802299": "Gladiator",
+    "802300": "Gladiator",
+    "803126": "Vanguard",
+    "803128": "Vanguard",
+    "803129": "Vanguard",
+    "503119": "Vanguard",
+    "503120": "Vanguard",
+    "503121": "Vanguard",
+    "503122": "Vanguard",
+    "503123": "Vanguard",
+    "503124": "Vanguard",
+    "503125": "Vanguard",
+    "503126": "Vanguard",
+    "803134": "Vanguard",
+    "803571": "Vanguard",
+    "803683": "Inspiration",
+    "803738": "Vanguard",
+    "803830": "Vanguard",
+    "803831": "Gladiator",
+    "803832": "Gladiator",
+    "803956": "Inspiration",
+    "803963": "Inspiration",
+    "804046": "Vanguard",
+    "804047": "Inspiration",
+    "804383": "Vanguard",
+    "804891": "Vanguard",
+    "805155": "Gladiator",
+    "806140": "Inspiration",
+    "806142": "Inspiration",
+    "807297": "Gladiator",
+    "807891": "Gladiator",
+    "807892": "Gladiator",
+    "574340": "Inspiration Ballads",
+    "574364": "Inspiration Ballads"
+  },
+  "weapon_set_spells": {
+    "Inspiration Ballads": [
+      505344
+    ],
+    "Gladiator Polearm": [
+      802299
+    ],
+    "Vanguard Two-Handed Mace": [
+      803738
+    ]
+  }
+}

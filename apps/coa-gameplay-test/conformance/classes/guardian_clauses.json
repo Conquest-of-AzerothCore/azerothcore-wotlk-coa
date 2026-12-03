@@ -1,0 +1,4313 @@
+[
+  {
+    "spell": 92105,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92105,
+    "clause": "Your damage taken is reduced by $807728s1% while Tower Formation or Line Formation is active.",
+    "labels": [
+      "92105 effect_value 807728e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92105,
+    "clause": "In addition, your threat generated from Physical Damage dealt is increased significantly while Tower Formation or Line Formation is active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92106,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92106,
+    "clause": "Your Ram now grants you a stack of Glory for $802302d.",
+    "labels": [
+      "92106 spell_duration 802302 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92106,
+    "clause": "At 3 stacks,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92106,
+    "clause": "your next Ram within $802303d deals $802303s1% increased damage.",
+    "labels": [
+      "92106 spell_duration 802303 #1",
+      "92106 effect_value 802303e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92107,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92107,
+    "clause": "Casting Ballads now grants Tempo, stacking $560514u times.",
+    "labels": [
+      "92107 max_stacks 560514 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92107,
+    "clause": "Upon reaching 3 stacks of Tempo,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92107,
+    "clause": "you consume them to perform a Sound of War, striking all enemies within $572612a1 yds for ${$572612m1*$<scalingbp>+$AP*0.127449} Magic damage.",
+    "labels": [
+      "92107 effect_radius 572612e0 #1",
+      "92107 effect_value 572612e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92107,
+    "clause": "Critical strike chance increased by $s1%,",
+    "labels": [
+      "92107 effect_value 560514e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92107,
+    "clause": "stacking $u times.",
+    "labels": [
+      "92107 max_stacks 560514 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300534,
+    "clause": "Reduces the cooldown of Counter Stance and Turn the Blade by $s1%.",
+    "labels": [
+      "300534 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300536,
+    "clause": "Casting Battle Rush increases your block rating by $300537s1% of Strength for $300537d.",
+    "labels": [
+      "300536 effect_value 300537e0 #0",
+      "300536 spell_duration 300537 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300538,
+    "clause": "Increases your attack power by $s1%.",
+    "labels": [
+      "300538 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300540,
+    "clause": "You now restore $705382s1% of your base health whenever you block an attack.",
+    "labels": [
+      "300540 effect_value 705382e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300541,
+    "clause": "Increases your damage dealt by $s1% while a one-handed weapon is equipped.",
+    "labels": [
+      "300541 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300542,
+    "clause": "While Line Formation is active, your movement speed cannot be reduced below $s1%,",
+    "labels": [
+      "300542 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300542,
+    "clause": "but its cost is increased by $s2 Energy.",
+    "labels": [
+      "300542 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300543,
+    "clause": "Increases the duration of Standard of Valiance and $?s92107[Ballad of the Dragonslayer][Broad Sweep] by $s1%.",
+    "labels": [
+      "300543 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300545,
+    "clause": "Increases your Strength and Stamina by $s1%.",
+    "labels": [
+      "300545 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301232,
+    "clause": "Declare an ally honorable, increasing their Strength by $s2 for $d.",
+    "labels": [
+      "301232 effect_value e1 #0",
+      "301232 aura_amount e1 #0",
+      "301232 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300860,
+    "clause": "Increases your melee haste by 1% for each ally within $a1 yds,",
+    "labels": [
+      "300860 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300860,
+    "clause": "up to a maximum of 20%.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300927,
+    "clause": "$?a800317[][]Requires Tower Formation",
+    "labels": [
+      "300927 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 300927,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 300927,
+    "clause": "Raise your shield and reflect the next harmful spell cast on you within $d.",
+    "labels": [
+      "300927 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 300927,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 300927,
+    "clause": "While active, being hit by a spell restores $500493s1 Energy.",
+    "labels": [
+      "300927 effect_value 500493e0 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 300927,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 300972,
+    "clause": "Your Centurion Strike now extends the duration of Raise Shield on you by $/1000;504721s1 sec.",
+    "labels": [
+      "300972 effect_value 504721e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300983,
+    "clause": "Create a $a1 yd ring beneath you for $d.",
+    "labels": [
+      "300983 effect_radius e0 #0",
+      "300983 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300983,
+    "clause": "Enemies who stand inside will gain Peril every $T1 sec.",
+    "labels": [
+      "300983 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300983,
+    "clause": "Each stack can be consumed by $?s505344[Ballad of the Conqueror][Pulverize] to deal an additional ${$AP*0.1} Physical Damage",
+    "labels": [
+      "300983 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300983,
+    "clause": "and reduce the cooldown of Glorious Arena by $524608s3%.",
+    "labels": [
+      "300983 effect_value 524608e2 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300983,
+    "clause": "Upon reaching 5 stacks,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300983,
+    "clause": "the stacks are instantly consumed to stun the enemy for $524609d.",
+    "labels": [
+      "300983 spell_duration 524609 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301057,
+    "clause": "Casting Centurion Strike now grants 1 stack of Glory.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 301252,
+    "clause": "Damage dealt by Spear Throw now refreshes the duration of Net Throw on your target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 301355,
+    "clause": "Increases your attack power by $s1%.",
+    "labels": [
+      "301355 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500168,
+    "clause": "$?a800317[][]Requires Tower Formation",
+    "labels": [
+      "500168 effect_value #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500168,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500168,
+    "clause": "Raise your shield, increasing your block chance$?s92105[ $s1%][]",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500168,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500168,
+    "clause": "and block value by $?s92105[$500613s1%][$s1%] for $d.",
+    "labels": [
+      "500168 effect_value e0 #0",
+      "500168 aura_amount e0 #0",
+      "500168 aura_duration_ms #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500168,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500168,
+    "clause": "While active, blocking an attack restores $500493s1 Energy.",
+    "labels": [
+      "500168 effect_value 500493e0 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500168,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 503350,
+    "clause": "$?a803130[][]Requires Line Formation",
+    "labels": [
+      "503350 effect_value #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503350,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 503350,
+    "clause": "Increases movement speed by $s3%,",
+    "labels": [
+      "503350 effect_value e2 #0",
+      "503350 aura_amount e2 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503350,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 503350,
+    "clause": "grants immunity to movement impairing effects, and prevents you from stopping for $d.",
+    "labels": [
+      "503350 aura_duration_ms #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503350,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 503350,
+    "clause": "After a short delay, you can recast the ability to stomp the ground, dealing ${$m1+0+$AP*0.1} Physical damage to nearby enemies.",
+    "labels": [
+      "503350 effect_value e0 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503350,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 503350,
+    "clause": "If not recast, you will stomp at the end of the duration.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503350,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500257,
+    "clause": "$?a800317[][]Requires Tower Formation",
+    "labels": [
+      "500257 effect_value #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500257,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500257,
+    "clause": "Raise your shield in challenge at your target, taunting them for $d.",
+    "labels": [
+      "500257 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500257,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500258,
+    "clause": "Give the final verdict to your target, dealing ${$m1+0+$AP*1} Physical damage",
+    "labels": [
+      "500258 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500258,
+    "clause": "and healing you for 15% of your maximum health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500258,
+    "clause": "Only usable on enemies below 35% health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500258,
+    "clause": "Killing blows reset the cooldown of this ability.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500259,
+    "clause": "Attach a Banner of Swiftness to your back, increasing the haste of party and raid members within $800704a1 yds by $800704s1%.",
+    "labels": [
+      "500259 effect_radius 800704e0 #0",
+      "500259 effect_value 800704e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500259,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500260,
+    "clause": "Throw down a Standard of Recovery for $d,",
+    "labels": [
+      "500260 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261006_40_guardian_recovery_cast_tooltip.sql",
+      "commit": "c9ba754e59",
+      "pr": "#6758",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500260,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500260,
+    "clause": "healing allies within $500266a yds for ${$500266m1+$STR*.25} health every $500266t1 sec,",
+    "labels": [
+      "500260 effect_value 500266e0 #1",
+      "500260 aura_amplitude_ms #2",
+      "500260 effect_value #4"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261006_40_guardian_recovery_cast_tooltip.sql",
+      "commit": "c9ba754e59",
+      "pr": "#6758",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500260,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500260,
+    "clause": "scaling with your Strength, and increasing all healing they receive by $500266s2%.",
+    "labels": [
+      "500260 effect_value 500266e1 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261006_40_guardian_recovery_cast_tooltip.sql",
+      "commit": "c9ba754e59",
+      "pr": "#6758",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500260,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500260,
+    "clause": "Only 1 Standard can be active at a time.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261006_40_guardian_recovery_cast_tooltip.sql",
+      "commit": "c9ba754e59",
+      "pr": "#6758",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500260,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500261,
+    "clause": "Attach a Banner of Conquest to your back, increasing the critical strike chance of party and raid members within $500264a1 yds by $500264s1%.",
+    "labels": [
+      "500261 effect_radius 500264e0 #0",
+      "500261 effect_value 500264e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500261,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500263,
+    "clause": "Throw down a Standard of Rallying for $d,",
+    "labels": [
+      "500263 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500263,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500263,
+    "clause": "reducing damage taken by $500265s1%",
+    "labels": [
+      "500263 effect_value 500265e0 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500263,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500263,
+    "clause": "and the duration of stun effects on them by $500265s3% on all allies within $500265a1 yds.",
+    "labels": [
+      "500263 effect_value 500265e2 #2",
+      "500263 effect_radius 500265e0 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500263,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500263,
+    "clause": "Only 1 Standard can be active at a time.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500263,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500269,
+    "clause": "Stand your ground, taunting enemies around you for $d",
+    "labels": [
+      "500269 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500269,
+    "clause": "and increasing the damage they take from your Spiked Reinforcement by $s2%.",
+    "labels": [
+      "500269 effect_value e1 #1",
+      "500269 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500344,
+    "clause": "Assumes a position of optimal posture, increasing your epicness by $s1% and causing nearby guards to clap for you in envy.",
+    "labels": [
+      "500344 effect_value e0 #0",
+      "500344 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500344,
+    "clause": "This effect is toggled, moving will end the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572145,
+    "clause": "$?a803417[][]Requires Assault Formation",
+    "labels": [
+      "572145 effect_value #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572145,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 572145,
+    "clause": "Throw a massive spear at an enemy, dealing ${$m1+0+$AP*0.665} Physical damage,",
+    "labels": [
+      "572145 effect_value e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572145,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 572145,
+    "clause": "reducing the effectiveness of any healing by $804572s1% for $804572d.",
+    "labels": [
+      "572145 effect_value 804572e0 #1",
+      "572145 spell_duration 804572 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572145,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500547,
+    "clause": "Throw down a Standard of Spellwarding for $d,",
+    "labels": [
+      "500547 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500547,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500547,
+    "clause": "reducing the spell haste of enemies within $500548a1 yds by $500548s1%.",
+    "labels": [
+      "500547 effect_radius 500548e0 #1",
+      "500547 effect_value 500548e0 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500547,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500547,
+    "clause": "Only 1 Standard can be active at a time.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500547,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 503532,
+    "clause": "Removes the Energy cost of Glorious Arena and increases its damage dealt by $s2%.",
+    "labels": [
+      "503532 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503631,
+    "clause": "Reduces the cooldown of your Cavalry Charge by $/1000;s1 sec and it now prevents root and slow effects on allies.",
+    "labels": [
+      "503631 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503837,
+    "clause": "Allies within $a1 yds now take $s1% less Magic damage from area of effect attacks.",
+    "labels": [
+      "503837 effect_radius e0 #0",
+      "503837 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504139,
+    "clause": "While in combat, every $t1 sec,",
+    "labels": [
+      "504139 aura_amplitude_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504139,
+    "clause": "increase the range and Energy cost of your next Spear Throw by $504145s1",
+    "labels": [
+      "504139 effect_value 504145e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504139,
+    "clause": "and its damage dealt by $504145s3%,",
+    "labels": [
+      "504139 effect_value 504145e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504139,
+    "clause": "stacking up to $504145u times.",
+    "labels": [
+      "504139 max_stacks 504145 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504140,
+    "clause": "Casting Centurion Strike now allows the use of and refreshes a charge of Reprisal.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504144,
+    "clause": "While affected by your Banner of Swiftness or Banner of Conquest, the initial damage dealt by your Standard of Valiance now deals $s1% more damage.",
+    "labels": [
+      "504144 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504148,
+    "clause": "Your attack power is increased by 1 for every $s1 Armor you have.",
+    "labels": [
+      "504148 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504149,
+    "clause": "Embrace your heroic and brave nature, increasing your Strength by $s2%",
+    "labels": [
+      "504149 effect_value e1 #0",
+      "504149 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504149,
+    "clause": "and your critical strike chance and melee haste by $s3% for $d.",
+    "labels": [
+      "504149 effect_value e2 #1",
+      "504149 aura_amount e2 #1",
+      "504149 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504151,
+    "clause": "$?a800317[][]Requires Tower Formation",
+    "labels": [
+      "504151 effect_value #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 504151,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 504151,
+    "clause": "Embrace your calling, restoring $s1% of your maximum health",
+    "labels": [
+      "504151 effect_value e0 #0",
+      "504151 aura_amount e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 504151,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 504151,
+    "clause": "and Energy, repeating every $t1 sec for $d.",
+    "labels": [
+      "504151 aura_amplitude_ms #1",
+      "504151 aura_duration_ms #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 504151,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 504159,
+    "clause": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+    "labels": [
+      "504159 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504159,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504184,
+    "clause": "Increases your hit chance by $s2%",
+    "labels": [
+      "504184 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504184,
+    "clause": "and expertise by $s1.",
+    "labels": [
+      "504184 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504383,
+    "clause": "Reduces the cooldown of Ram by $/1000;s1 sec",
+    "labels": [
+      "504383 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504383,
+    "clause": "and its critical strike chance by $s2%.",
+    "labels": [
+      "504383 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504385,
+    "clause": "Casting $?s505344[Ballad of the Conqueror][Pulverize] or Ram now has a $h% chance to reset the cooldown of Ram.",
+    "labels": [
+      "504385 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504503,
+    "clause": "Increases your block value by $s1%",
+    "labels": [
+      "504503 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504503,
+    "clause": "and chance to block by $s2%.",
+    "labels": [
+      "504503 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504530,
+    "clause": "Increases the damage of Ram and Broad Sweep by $s1%.",
+    "labels": [
+      "504530 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504531,
+    "clause": "Melee damage dealt now reduces the cooldown of your Chivalry by $/1000;504146s1 sec.",
+    "labels": [
+      "504531 effect_value 504146e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504730,
+    "clause": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+    "labels": [
+      "504730 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504782,
+    "clause": "Triggering a Sound of War now increases your movement speed by $505198s1%",
+    "labels": [
+      "504782 effect_value 505198e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504782,
+    "clause": "and allies' within $505198a2 yds movement speed by $505198s2% for $505198d.",
+    "labels": [
+      "504782 effect_radius 505198e1 #1",
+      "504782 effect_value 505198e1 #2",
+      "504782 spell_duration 505198 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504883,
+    "clause": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+    "labels": [
+      "504883 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504884,
+    "clause": "Increases your block value by $s1%",
+    "labels": [
+      "504884 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504884,
+    "clause": "and chance to block by $s2%.",
+    "labels": [
+      "504884 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504910,
+    "clause": "Steady your resolve, instantly restoring $s1 Energy and causing you to critically block the next attack against you.",
+    "labels": [
+      "504910 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504910,
+    "clause": "Lasts $d.",
+    "labels": [
+      "504910 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505199,
+    "clause": "Each nearby enemy within $a2 yds now reduces your damage taken by 1%,",
+    "labels": [
+      "505199 effect_radius e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505199,
+    "clause": "up to a maximum of $i%.",
+    "labels": [
+      "505199 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505200,
+    "clause": "While standing in your Standard of Valiance, allies have a $525043s1% increased chance to resist stun and grip effects.",
+    "labels": [
+      "505200 effect_value 525043e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505201,
+    "clause": "Increases your critical damage by $s1%.",
+    "labels": [
+      "505201 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505202,
+    "clause": "Damage dealt by Sound of War now has a $h% chance to reduce enemies' resistances by ${-($803513m1+$803513ppl1)}",
+    "labels": [
+      "505202 effect_value #0",
+      "505202 effect_value 803513e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505202,
+    "clause": "and increases their Magic damage taken by $803513s2% for $803513d.",
+    "labels": [
+      "505202 effect_value 803513e1 #2",
+      "505202 spell_duration 803513 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505228,
+    "clause": "Casting a Ballad now grants allies Knight's Song.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 505228,
+    "clause": "Emanate an aura for $d that increases the Armor of party",
+    "labels": [
+      "505228 spell_duration 807460 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505228,
+    "clause": "and raid members by ${$m1+0}.",
+    "labels": [
+      "505228 effect_value 807460e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505228,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 505344,
+    "clause": "You pledge to inspire your allies in the midst of battle, transforming your Pulverize and your Broad Sweep into Ballads.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520650,
+    "clause": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+    "labels": [
+      "520650 effect_value 520651e0 #0",
+      "520650 spell_duration 520651 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520835,
+    "clause": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+    "labels": [
+      "520835 effect_value e0 #0",
+      "520835 aura_amount e0 #0",
+      "520835 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520835,
+    "clause": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+    "labels": [
+      "520835 spell_duration 804457 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524694,
+    "clause": "Critical strikes with Ram now have a $h% chance to strike again for $s1% of the damage dealt.",
+    "labels": [
+      "524694 effect_value #0",
+      "524694 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524885,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 524885,
+    "clause": "Increases your block rating by $s1% of your Strength.",
+    "labels": [
+      "524885 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524932,
+    "clause": "Auto attacks now have a $h% chance to strike an additional time",
+    "labels": [
+      "524932 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524932,
+    "clause": "and reduce your target's chance to hit by $572714s1% for $572714d.",
+    "labels": [
+      "524932 effect_value 572714e0 #1",
+      "524932 spell_duration 572714 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 531515,
+    "clause": "Your Shield of Denial now strikes $s1 additional enemy.",
+    "labels": [
+      "531515 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560093,
+    "clause": "Avoiding an attack now reduces the remaining cooldown of Glorious Arena by $302585s1%.",
+    "labels": [
+      "560093 effect_value 302585e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560093,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560410,
+    "clause": "Reduces the Energy cost of your Formations and increases their effectiveness by $s2%.",
+    "labels": [
+      "560410 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 570713,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 570713,
+    "clause": "Melee attacks now reduce the cooldown of Brace by $/1000;704414S1 sec.",
+    "labels": [
+      "570713 effect_value 704414e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572821,
+    "clause": "$?a803130[][]Requires Line Formation",
+    "labels": [
+      "572821 effect_value #6"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572821,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 572821,
+    "clause": "Play a harrowing melody, dealing ${$m2+0+$AP*.42} Magic damage",
+    "labels": [
+      "572821 effect_value e1 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572821,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 572821,
+    "clause": "and reducing all healing received by enemies within $a1 yds by $s1% for $d.",
+    "labels": [
+      "572821 effect_radius e0 #1",
+      "572821 effect_value e0 #2",
+      "572821 aura_amount e0 #2",
+      "572821 aura_duration_ms #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572821,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 572821,
+    "clause": "In addition, your next Ballad within $572820d is free of cost",
+    "labels": [
+      "572821 spell_duration 572820 #4"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572821,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 572821,
+    "clause": "and deals $572820s2% increased damage.",
+    "labels": [
+      "572821 effect_value 572820e1 #5"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572821,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 572904,
+    "clause": "Instantly transfers $s1% of the ally target's threat to you.",
+    "labels": [
+      "572904 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573047,
+    "clause": "Dealing damage with Ram now dispels $520861s1 magic effect from the target.",
+    "labels": [
+      "573047 effect_value 520861e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574339,
+    "clause": "Removes your placed Standard.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 574340,
+    "clause": "Play the Ballad of the Conqueror, instantly dealing ${$m1+0+$AP*0.29988} Magic damage to an enemy, ignoring resistances.",
+    "labels": [
+      "574340 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574364,
+    "clause": "Play the Ballad of the Dragonslayer, instantly dealing ${$m1+0+$AP*0.179928} Magic damage to all nearby enemies,",
+    "labels": [
+      "574364 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574364,
+    "clause": "ignoring resistances, and reducing their attack power by ${-($m2)} for $d.",
+    "labels": [
+      "574364 effect_value e1 #1",
+      "574364 aura_amount e1 #1",
+      "574364 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582535,
+    "clause": "Increases the target's resistance to Fire spells by $s1 for $d.",
+    "labels": [
+      "582535 effect_value e0 #0",
+      "582535 aura_amount e0 #0",
+      "582535 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582536,
+    "clause": "Increases the target's party and raid members resistance to Fire spells by $s1 for $d.",
+    "labels": [
+      "582536 effect_value e0 #0",
+      "582536 aura_amount e0 #0",
+      "582536 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582901,
+    "clause": "Successful blocks now deal ${$573212m1*$<scalingbp>+$AP*0.05} Physical damage to the attacker, scaling with defense rating.",
+    "labels": [
+      "582901 effect_value 573212e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582901,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 582933,
+    "clause": "Increases your maximum Energy by $s1",
+    "labels": [
+      "582933 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582933,
+    "clause": "and increases the damage of Pulverize and Broad Sweep by $s2%.",
+    "labels": [
+      "582933 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582937,
+    "clause": "Melee ability critical strikes now cause your next Pulverize within $583027d to be free of cost",
+    "labels": [
+      "582937 spell_duration 583027 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 582937,
+    "clause": "and deal $583027s2% increased damage.",
+    "labels": [
+      "582937 effect_value 583027e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653131,
+    "clause": "Reinforce your shield with spikes, causing your blocks to deal ${$803131m1+$803131ppl1+$AP*0.06+$STA*0.0375} High Threat Physical damage to the attacker.",
+    "labels": [
+      "653131 effect_value 803131e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653131,
+    "clause": "Lasts 1 hour.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653277,
+    "clause": "Reinforce your shield with heavy alloys, increasing your attack power by $653409s1%,",
+    "labels": [
+      "653277 effect_value 653409e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653277,
+    "clause": "but reducing your attack speed by $653409s2%.",
+    "labels": [
+      "653277 effect_value 653409e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653277,
+    "clause": "Lasts 1 hr.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653278,
+    "clause": "Reinforce your shield with magic, causing blocking attacks while below 75% health to grant you $653305s1% increased block value for $653305d.",
+    "labels": [
+      "653278 effect_value 653305e0 #0",
+      "653278 spell_duration 653305 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653279,
+    "clause": "Reinforce your shield with razor edges, increasing your critical damage by $653281s2%",
+    "labels": [
+      "653279 effect_value 653281e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653279,
+    "clause": "and giving your blocks a $653281h% chance to guarantee your next attack to critically strike.",
+    "labels": [
+      "653279 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653279,
+    "clause": "Lasts 1 hr.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653279,
+    "clause": "Can only occur once every 5 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653280,
+    "clause": "Reinforce your shield with arcane alloys, reducing your Magic damage taken by $653304s1%,",
+    "labels": [
+      "653280 effect_value 653304e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653280,
+    "clause": "plus an additional $653304s2% from area of effect attacks,",
+    "labels": [
+      "653280 effect_value 653304e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653280,
+    "clause": "and reducing your chance to be hit by spells by $653304s3%.",
+    "labels": [
+      "653280 effect_value 653304e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653280,
+    "clause": "Lasts 1 hr.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680280,
+    "clause": "Declare all nearby allies honorable, increasing their Strength by $s2 for $d.",
+    "labels": [
+      "680280 effect_value e1 #0",
+      "680280 aura_amount e1 #0",
+      "680280 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704150,
+    "clause": "Increases the range of your Net Throw by $s1 yds.",
+    "labels": [
+      "704150 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707704,
+    "clause": "Toss a shield at an enemy that bounces to up 2 nearby enemies,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707704,
+    "clause": "dealing ${$m2+0+$AP*.33} Physical damage",
+    "labels": [
+      "707704 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707704,
+    "clause": "and interrupting their spellcast, preventing any spell from that school of magic from being cast for $d.",
+    "labels": [
+      "707704 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704322,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 704322,
+    "clause": "Critical strikes and killing blows now grant you Favor for $707821d,",
+    "labels": [
+      "704322 spell_duration 707821 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704322,
+    "clause": "stacking $707821u times.",
+    "labels": [
+      "704322 max_stacks 707821 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704322,
+    "clause": "At $707821u stacks,",
+    "labels": [
+      "704322 max_stacks 707821 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704322,
+    "clause": "your next auto attack deals an additional 500% Weapon Damage, consuming the stacks.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704413,
+    "clause": "Increases your block value by $s1%",
+    "labels": [
+      "704413 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704413,
+    "clause": "and your expertise by $s2.",
+    "labels": [
+      "704413 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707713,
+    "clause": "Smash an enemy and enemies behind them in a line, dealing ${$m1+0+$AP*1} High Threat Physical damage",
+    "labels": [
+      "707713 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707713,
+    "clause": "and silencing them for $d.",
+    "labels": [
+      "707713 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704420,
+    "clause": "Sing a beautiful song, instantly resetting the cooldown of Liberation, Harrowing Melody, and Hero's March.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704421,
+    "clause": "Reduces the Energy cost of Pulverize, Ram, and Broad Sweep by $s1%.",
+    "labels": [
+      "704421 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704423,
+    "clause": "Increases your attack power and total Armor by $s1%.",
+    "labels": [
+      "704423 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704513,
+    "clause": "Reduces the cooldown of Battle Rush by $/1000;s2 sec",
+    "labels": [
+      "704513 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704513,
+    "clause": "and Advance by $/1000;s1 sec.",
+    "labels": [
+      "704513 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704514,
+    "clause": "Removes the shared cooldown of your Standards and reduces the cooldown of Guard by $/1000;s2 sec.",
+    "labels": [
+      "704514 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704515,
+    "clause": "While an axe is equipped, your critical strike chance is increased by $s1%",
+    "labels": [
+      "704515 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704515,
+    "clause": "and critical damage increased by $s2%.",
+    "labels": [
+      "704515 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704516,
+    "clause": "Reduces the Energy cost of Broad Sweep, Spear Throw, and Centurion Strike by $s1.",
+    "labels": [
+      "704516 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704524,
+    "clause": "Adds $s2% to the value of Echoes of War.",
+    "labels": [
+      "704524 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704524,
+    "clause": "In addition, performing a Sound of War now has a $587252h% chance to echo,",
+    "labels": [
+      "704524 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704524,
+    "clause": "striking an additional time after $/1000;587253S1 sec.",
+    "labels": [
+      "704524 effect_value 587253e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704524,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704525,
+    "clause": "Triggering a Sound of War now grants you an additional auto attack on your next swing.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704526,
+    "clause": "Reduces the cooldown of Hero's March by $/1000;s1 sec.",
+    "labels": [
+      "704526 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704533,
+    "clause": "Casting a Ballad now increases your haste by $704534s1%,",
+    "labels": [
+      "704533 effect_value 704534e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704533,
+    "clause": "stacking $704534u times,",
+    "labels": [
+      "704533 max_stacks 704534 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704533,
+    "clause": "for $704534d.",
+    "labels": [
+      "704533 spell_duration 704534 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704535,
+    "clause": "The damage increase of Harrowing Melody now affects an additional $s1 Ballad casts",
+    "labels": [
+      "704535 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704535,
+    "clause": "and guarantees them to critically strike and deal $s3% more damage.",
+    "labels": [
+      "704535 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704539,
+    "clause": "Triggering a Sound of War now grants Echoes of War to nearby allies for $801778d.",
+    "labels": [
+      "704539 spell_duration 801778 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704539,
+    "clause": "Next direct ability or spell deals $s1% of their damage as additional Magic Damage.",
+    "labels": [
+      "704539 effect_value 801778e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706410,
+    "clause": "Boost the morale of party and raid members, increasing their attack or spell power by $s1 for $d.",
+    "labels": [
+      "706410 effect_value e0 #0",
+      "706410 aura_amount e0 #0",
+      "706410 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706410,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705315,
+    "clause": "Your Turn the Blade now guarantees you to parry 1 additional attack",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705315,
+    "clause": "and the duration of its parry window is increased by $/1000;s2 sec.",
+    "labels": [
+      "705315 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705316,
+    "clause": "Restores $s1 of your Energy every $t1 sec.",
+    "labels": [
+      "705316 effect_value e0 #0",
+      "705316 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705318,
+    "clause": "Increases the damage dealt by Sound of War  by $s1%.",
+    "labels": [
+      "705318 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705320,
+    "clause": "Placing a Standard now causes you to unleash an additional unique effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705320,
+    "clause": "Increases the magic resistance of party and raid members within $a1 yds by $s1 for $d.",
+    "labels": [
+      "705320 effect_radius 562371e0 #0",
+      "705320 effect_value 562371e0 #1",
+      "705320 spell_duration 562371 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705320,
+    "clause": "Reduces the Armor of enemies within $a1 yds by $s1% for $d.",
+    "labels": [
+      "705320 effect_radius 562372e0 #3",
+      "705320 effect_value 562372e0 #4",
+      "705320 spell_duration 562372 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705320,
+    "clause": "Increases the movement speed of party and raid members within $a1 yds by $s1% for $d.",
+    "labels": [
+      "705320 effect_radius 562373e0 #6",
+      "705320 effect_value 562373e0 #7",
+      "705320 spell_duration 562373 #8"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705320,
+    "clause": "Reduces the melee and ranged attack speed of enemies within $a1 yds by $s1% for $d.",
+    "labels": [
+      "705320 effect_radius 562374e0 #9",
+      "705320 effect_value 562374e0 #10",
+      "705320 spell_duration 562374 #11"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705320,
+    "clause": "Increases the chance for enemies within $a1 yds to be critically struck by $s1% for $d.",
+    "labels": [
+      "705320 effect_radius 562376e0 #12",
+      "705320 effect_value 562376e0 #13",
+      "705320 spell_duration 562376 #14"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705320,
+    "clause": "Increases the healing received for party and raid members within $a1 yds by $s1% for $d.",
+    "labels": [
+      "705320 effect_radius 562377e0 #15",
+      "705320 effect_value 562377e0 #16",
+      "705320 spell_duration 562377 #17"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705323,
+    "clause": "Whenever you reach 3 stacks of Glory or 20 stacks of Favor,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705323,
+    "clause": "your next 2 Pulverizes or Broad Sweeps within $707822d are free of cost.",
+    "labels": [
+      "705323 spell_duration 707822 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705324,
+    "clause": "Reprisal now regenerates an additional $s1 Energy.",
+    "labels": [
+      "705324 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705329,
+    "clause": "Increases the damage of your Centurion Strike and Reprisal by $s1%.",
+    "labels": [
+      "705329 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705330,
+    "clause": "Reduces the Energy cost of Standard of Valiance by $s1.",
+    "labels": [
+      "705330 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705331,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705331,
+    "clause": "Your successful blocks now have a $s1% chance to critically block for twice the normal amount.",
+    "labels": [
+      "705331 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705331,
+    "clause": "Additionally, increases the armor contribution of your shield by $s2%.",
+    "labels": [
+      "705331 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705332,
+    "clause": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
+    "labels": [
+      "705332 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705333,
+    "clause": "Critical strikes with Ram now reduces the remaining cooldown of Hold the Line by $/1000;705334s2 sec.",
+    "labels": [
+      "705333 effect_value 705334e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705336,
+    "clause": "While a mace is equipped, your armor penetration is increased by $s1%.",
+    "labels": [
+      "705336 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705338,
+    "clause": "Increases your maximum Energy by $s1.",
+    "labels": [
+      "705338 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705341,
+    "clause": "Your Reprisal, Broad Sweep, and Spear Throw now deal an additional 2% Weapon Damage for each Energy point you have upon casting it.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705343,
+    "clause": "Your $?s92107[ ][Pulverizes or ]Rams now ignores $s1% of the target's Armor.",
+    "labels": [
+      "705343 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705345,
+    "clause": "Your Heavy Blow now causes you to emanate an aura for $802894d that reduces all damage taken by $802894s1% for party members.",
+    "labels": [
+      "705345 spell_duration 802894 #0",
+      "705345 effect_value 802894e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705346,
+    "clause": "Casting Raise Shield and Heavy Blow now extends the duration of your Brace by $/1000;705347s1 sec.",
+    "labels": [
+      "705346 effect_value 705347e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705346,
+    "clause": "@ext:Brace cannot be extended beyond it's maximum duration.:ext@",
+    "labels": [
+      "705346 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705350,
+    "clause": "Triggering a Sound of War now increases damage of your next Ram by $552780s1% for $552780d.",
+    "labels": [
+      "705350 effect_value 552780e0 #0",
+      "705350 spell_duration 552780 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705351,
+    "clause": "Critical strikes now reduce the cooldown of Hero's March by $/1000;573281s1 sec.",
+    "labels": [
+      "705351 effect_value 573281e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705352,
+    "clause": "Emanate an aura around you for $560530d,",
+    "labels": [
+      "705352 spell_duration 560530 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705352,
+    "clause": "causing allied players within $a yds to deal ${$AP*0.28} additional damage as Holy damage when they deal direct damage.",
+    "labels": [
+      "705352 effect_value #1",
+      "705352 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705352,
+    "clause": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
+    "labels": [
+      "705352 spell_duration 573255 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705356,
+    "clause": "Increases the critical strike chance of your Ballads by $s1%.",
+    "labels": [
+      "705356 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705359,
+    "clause": "Increases your haste by $s1%",
+    "labels": [
+      "705359 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705359,
+    "clause": "and the movement speed granted by Line Formation by $s2%.",
+    "labels": [
+      "705359 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705361,
+    "clause": "Increases your Energy regeneration by $s1%.",
+    "labels": [
+      "705361 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705364,
+    "clause": "Increases your Stamina by $s1%",
+    "labels": [
+      "705364 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705364,
+    "clause": "and critical strike chance by $s2%.",
+    "labels": [
+      "705364 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705368,
+    "clause": "Increases your Strength by $s1%",
+    "labels": [
+      "705368 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705368,
+    "clause": "and expertise by $s2.",
+    "labels": [
+      "705368 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705369,
+    "clause": "Increases the block value provided by Raise Shield by $s1%",
+    "labels": [
+      "705369 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705369,
+    "clause": "and your block chance by $s2%.",
+    "labels": [
+      "705369 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705370,
+    "clause": "Increases your Armor contribution from your shield by $s1%.",
+    "labels": [
+      "705370 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705376,
+    "clause": "Damage dealt by Pulverize is increased by ${$707662m1}, plus an additional amount scaling with your block value.",
+    "labels": [
+      "705376 effect_value 707662e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705377,
+    "clause": "Whenever you block an attack your Strength and Stamina are increased by $524931s1% for $524931d,",
+    "labels": [
+      "705377 effect_value 524931e0 #0",
+      "705377 spell_duration 524931 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705377,
+    "clause": "stacking $524931u times.",
+    "labels": [
+      "705377 max_stacks 524931 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705378,
+    "clause": "Increases your damage dealt against Humanoids by $s1%.",
+    "labels": [
+      "705378 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705379,
+    "clause": "Damage dealt by Heavy Blow now deals an additional $s1% of the damage dealt every $705380t1 sec for $705380d.",
+    "labels": [
+      "705379 effect_value e0 #0",
+      "705379 aura_amplitude_ms #1",
+      "705379 spell_duration 705380 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706333,
+    "clause": "Increases your Agility by $s1%.",
+    "labels": [
+      "706333 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706336,
+    "clause": "Reduces the cooldown of your Raise Shield by $/1000;s1 sec",
+    "labels": [
+      "706336 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706336,
+    "clause": "and reduces its Energy cost by $s2%.",
+    "labels": [
+      "706336 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "Blocking an attack grants you a stack of Paragon for $706516d.",
+    "labels": [
+      "706514 spell_duration 706516 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "Can only occur once every 0.5 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "At $706516u stacks,",
+    "labels": [
+      "706514 max_stacks 706516 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "your Heavy Blow transforms into Paragon Smash for $707138d.",
+    "labels": [
+      "706514 spell_duration 707138 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "Deals ${$m1+0+$AP*.37} Physical damage to all nearby enemies.",
+    "labels": [
+      "706514 effect_value 802629e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "Increases your chance to block by $803432s1%",
+    "labels": [
+      "706514 effect_value 803432e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "and each block reduces the cooldown of Brace by $/1000;712295s1 sec.",
+    "labels": [
+      "706514 effect_value 712295e0 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "Lasts for 5 blocks or $803432d.",
+    "labels": [
+      "706514 spell_duration 803432 #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "Scales with modifiers to Heavy Blow.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706514,
+    "clause": "Casting Heavy Blow instantly grants 3 stacks of this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706515,
+    "clause": "Your Shield Challenge no longer has a cooldown, but now costs $s2 additional Energy.",
+    "labels": [
+      "706515 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706636,
+    "clause": "Allies within $a1 yds of you now gain $s1% chance to resist curses.",
+    "labels": [
+      "706636 effect_radius e0 #0",
+      "706636 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706637,
+    "clause": "Your auto attacks now have a $h% chance to allow the use of Reprisal as if you had recently blocked an attack.",
+    "labels": [
+      "706637 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706639,
+    "clause": "Increases your maximum health by $s1%.",
+    "labels": [
+      "706639 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706805,
+    "clause": "Throw down a Standard of Might for $d,",
+    "labels": [
+      "706805 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 706805,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 706805,
+    "clause": "increasing the base health of allies within $500602a1 yds by $500602s1%",
+    "labels": [
+      "706805 effect_radius 500602e0 #1",
+      "706805 effect_value 500602e0 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 706805,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 706805,
+    "clause": "and reducing the duration of disarm effects against them by $500602s2%.",
+    "labels": [
+      "706805 effect_value 500602e1 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 706805,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 706805,
+    "clause": "Only 1 Standard can be active at a time.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 706805,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 706806,
+    "clause": "Increases the duration of your Raise Shield by $/1000;s1 sec.",
+    "labels": [
+      "706806 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706807,
+    "clause": "Your Centurion Strike and Broad Sweep now bleed an additional ${($706808d*1000/$706808t1)*($m1)}% of the damage dealt over $706808d.",
+    "labels": [
+      "706807 effect_value e0 #0",
+      "706807 spell_duration 706808 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707137,
+    "clause": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
+    "labels": [
+      "707137 effect_value 707140e0 #0",
+      "707137 spell_duration 707140 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707170,
+    "clause": "$?a800317[][]Requires Tower Formation",
+    "labels": [
+      "707170 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 707170,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 707170,
+    "clause": "Parry the next attack against you within $d.",
+    "labels": [
+      "707170 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 707170,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 707170,
+    "clause": "Successfully parrying an attack in this way will disarm the enemy's melee weapons for $707722d.",
+    "labels": [
+      "707170 spell_duration 707722 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 707170,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 707310,
+    "clause": "Centurion Strike is now guaranteed to critically strike against enemies affected by Net Throw.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707372,
+    "clause": "Killing an enemy that yields experience or honor now restores $707373s1 Energy to you.",
+    "labels": [
+      "707372 effect_value 707373e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707372,
+    "clause": "Can only occur once every 5 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707621,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707621,
+    "clause": "After using Raise Shield, Advance or Battle Rush, you are granted High Guard.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707621,
+    "clause": "Your next Heavy Blow within $504586d triggers no cooldown and allows the use of Reprisal as if you had recently blocked an attack.",
+    "labels": [
+      "707621 spell_duration 504586 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707633,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707633,
+    "clause": "Increases your attack power by $s1% of your Strength.",
+    "labels": [
+      "707633 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707716,
+    "clause": "Damage dealt by Hammer of the Law now reduces the damage dealt by affected enemies by $704417s2% for $704417d.",
+    "labels": [
+      "707716 effect_value 704417e1 #0",
+      "707716 spell_duration 704417 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707813,
+    "clause": "Increases your Strength by $s1%",
+    "labels": [
+      "707813 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707813,
+    "clause": "and expertise by $s2.",
+    "labels": [
+      "707813 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707814,
+    "clause": "Increases your Armor contribution from your shield by $s1%.",
+    "labels": [
+      "707814 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707815,
+    "clause": "Increases the block value provided by Raise Shield by $s1%",
+    "labels": [
+      "707815 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707815,
+    "clause": "and your block chance by $s2%.",
+    "labels": [
+      "707815 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707816,
+    "clause": "Increases your Stamina by $s1%",
+    "labels": [
+      "707816 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707816,
+    "clause": "and critical strike chance by $s2%.",
+    "labels": [
+      "707816 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707817,
+    "clause": "Increases your block value by $s1%",
+    "labels": [
+      "707817 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707817,
+    "clause": "and your expertise by $s2.",
+    "labels": [
+      "707817 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707818,
+    "clause": "While an axe is equipped, your critical strike chance is increased by $s1%",
+    "labels": [
+      "707818 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707818,
+    "clause": "and critical damage increased by $s2%.",
+    "labels": [
+      "707818 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707819,
+    "clause": "While a mace is equipped, your armor penetration is increased by $s1%.",
+    "labels": [
+      "707819 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707820,
+    "clause": "Increases the damage of your Centurion Strike and Reprisal by $s1%.",
+    "labels": [
+      "707820 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707825,
+    "clause": "Increases your Energy regeneration by $s1%.",
+    "labels": [
+      "707825 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707826,
+    "clause": "Increases your attack power and total Armor by $s1%.",
+    "labels": [
+      "707826 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707827,
+    "clause": "Increases your haste by $s1%",
+    "labels": [
+      "707827 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707827,
+    "clause": "and the movement speed granted by Line Formation by $s2%.",
+    "labels": [
+      "707827 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712367,
+    "clause": "Increases the attack power of all party and raid members $s1%.",
+    "labels": [
+      "712367 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712367,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 712367,
+    "clause": "In addition, increases your Agility by $s2%.",
+    "labels": [
+      "712367 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712473,
+    "clause": "Increases your Stamina by $s1%",
+    "labels": [
+      "712473 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712473,
+    "clause": "and critical strike chance by $s2%.",
+    "labels": [
+      "712473 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712474,
+    "clause": "While an axe is equipped, your critical strike chance is increased by $s1%",
+    "labels": [
+      "712474 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712474,
+    "clause": "and critical damage increased by $s2%.",
+    "labels": [
+      "712474 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712475,
+    "clause": "While a mace is equipped, your armor penetration is increased by $s1%.",
+    "labels": [
+      "712475 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573292,
+    "clause": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.355} Physical damage.",
+    "labels": [
+      "573292 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800313,
+    "clause": "$?a800317[][]Requires Tower Formation",
+    "labels": [
+      "800313 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 800313,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 800313,
+    "clause": "Fortify your defenses, reducing all damage taken by $s1%",
+    "labels": [
+      "800313 effect_value e0 #0",
+      "800313 aura_amount e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 800313,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 800313,
+    "clause": "and gaining immunity to stun effects for $d.",
+    "labels": [
+      "800313 aura_duration_ms #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 800313,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802744,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802744,
+    "clause": "6 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802744,
+    "clause": "Counterattack an enemy, dealing $s2% Weapon Damage plus ${$m1+0}",
+    "labels": [
+      "802744 effect_value e1 #0",
+      "802744 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802744,
+    "clause": "and restoring $500175s1 Energy.",
+    "labels": [
+      "802744 effect_value 500175e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802744,
+    "clause": "Only usable after blocking an attack.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800317,
+    "clause": "Increases your chance to block by $803431s3%",
+    "labels": [
+      "800317 effect_value 803431e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800317,
+    "clause": "and increases the Armor contribution from your shield by $s2%,",
+    "labels": [
+      "800317 effect_value e1 #1",
+      "800317 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800317,
+    "clause": "but your damage dealt is reduced by $s3%.",
+    "labels": [
+      "800317 effect_value e2 #2",
+      "800317 aura_amount e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803936,
+    "clause": "Throw down a Standard of Valiance for $d,",
+    "labels": [
+      "803936 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803936,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803936,
+    "clause": "nearby enemies within the area take ${$501543m3+$501543ppl3+$AP*0.04} Physical damage every $501543T3 sec",
+    "labels": [
+      "803936 effect_value 501543e2 #1",
+      "803936 aura_amplitude_ms #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803936,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803936,
+    "clause": "and their movement speed is slowed by $800629s1%.",
+    "labels": [
+      "803936 effect_value 800629e0 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803936,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803936,
+    "clause": "Only 1 Standard can be active at a time.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803936,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 800346,
+    "clause": "Throw down a Standard of Supremacy for $d,",
+    "labels": [
+      "800346 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 800346,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 800346,
+    "clause": "increasing the critical damage of Physical attacks by party members within $500299a1 yds by $500299s1%.",
+    "labels": [
+      "800346 effect_radius 500299e0 #1",
+      "800346 effect_value 500299e0 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 800346,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 800346,
+    "clause": "Only 1 Standard can be active at a time.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_60_coa_guardian_standard_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 800346,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 801121,
+    "clause": "Taking Physical damage or blocking a physical attack now restores $803135s1 Energy.",
+    "labels": [
+      "801121 effect_value 803135e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801219,
+    "clause": "Raise your shield and press the attack, dealing $704157s2% Weapon Damage plus ${$704157m1+$704157ppl1} to enemies in front of you and draining $801218s2 Energy every $t3 sec.",
+    "labels": [
+      "801219 effect_value 704157e1 #0",
+      "801219 effect_value 704157e0 #1",
+      "801219 effect_value 801218e1 #2",
+      "801219 effect_value #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801219,
+    "clause": "Lasts $d.",
+    "labels": [
+      "801219 aura_duration_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801219,
+    "clause": "While active you gain $s1% increased block chance and you may block, dodge, and parry while channeling.",
+    "labels": [
+      "801219 effect_value e0 #4",
+      "801219 aura_amount e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801219,
+    "clause": "@ext:You cannot use other abilities while Press the Attack is active.:ext@",
+    "labels": [
+      "801219 effect_value #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801774,
+    "clause": "Beat the drums of war, causing your auto attacks to trigger a Sound of War and increasing your haste by $s2% for $d.",
+    "labels": [
+      "801774 effect_value e1 #0",
+      "801774 aura_amount e1 #0",
+      "801774 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801774,
+    "clause": "In addition, allies within $803524a1 yds of you have a $803524h% chance to trigger a Sound of War on any damage dealt.",
+    "labels": [
+      "801774 effect_radius 803524e0 #2",
+      "801774 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801774,
+    "clause": "@ext:Does not work with Into the Fray.:ext@",
+    "labels": [
+      "801774 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802188,
+    "clause": "$?a803417[][]Requires Assault Formation",
+    "labels": [
+      "802188 effect_value #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802188,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802188,
+    "clause": "You automatically parry the next attack against you.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802188,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802188,
+    "clause": "Lasts for 5 attacks or $d.",
+    "labels": [
+      "802188 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802188,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802188,
+    "clause": "When you expend a charge you deal ${$m2+0} damage to attackers",
+    "labels": [
+      "802188 effect_value e1 #1",
+      "802188 aura_amount e1 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802188,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802188,
+    "clause": "and heal for ${$501535m1+$501535ppl1+$AP*1} health.",
+    "labels": [
+      "802188 effect_value 501535e0 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802188,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 501548,
+    "clause": "$?a803417[][]Requires Assault Formation",
+    "labels": [
+      "501548 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 501548,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 501548,
+    "clause": "Charge an enemy, dealing ${$m2+0+$AP*0.09996} Physical damage",
+    "labels": [
+      "501548 effect_value e1 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 501548,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 501548,
+    "clause": "and stunning them for $d.",
+    "labels": [
+      "501548 aura_duration_ms #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 501548,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802198,
+    "clause": "$?a803130[][]Requires Line Formation",
+    "labels": [
+      "802198 effect_value #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802198,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802198,
+    "clause": "Instantly escape the effects of any root or slow and become immune to movement slowing effects for $d.",
+    "labels": [
+      "802198 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802198,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802283,
+    "clause": "$?a800317[][]Requires Tower Formation",
+    "labels": [
+      "802283 effect_value #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802283,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802283,
+    "clause": "Raise your shield and lead your allies within $a1 yds,",
+    "labels": [
+      "802283 effect_radius e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802283,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802283,
+    "clause": "reducing their damage taken by $s1% for $d.",
+    "labels": [
+      "802283 effect_value e0 #1",
+      "802283 aura_amount e0 #1",
+      "802283 aura_duration_ms #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802283,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 573211,
+    "clause": "Ram an enemy with your shield, dealing ${$m1+0+$AP*0.385} Physical damage,",
+    "labels": [
+      "573211 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573211,
+    "clause": "scaling with your block value, and reduces the target's Armor by ${$807184m1}% for $807184d,",
+    "labels": [
+      "573211 effect_value 807184e0 #1",
+      "573211 spell_duration 807184 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573211,
+    "clause": "stacking up to $807184u times.",
+    "labels": [
+      "573211 max_stacks 807184 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802738,
+    "clause": "Stab an enemy, dealing $s3% Weapon Damage plus an additional effect based on your weapon.",
+    "labels": [
+      "802738 effect_value e2 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261030_01_coa_guardian_centurion_polearm_tooltip.sql",
+      "commit": "958540ed6d",
+      "pr": "#10159",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802738,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802738,
+    "clause": "Sword: Triggers $807967s1 additional auto attacks.",
+    "labels": [
+      "802738 effect_value 807967e0 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261030_01_coa_guardian_centurion_polearm_tooltip.sql",
+      "commit": "958540ed6d",
+      "pr": "#10159",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802738,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802738,
+    "clause": "Axe: Guaranteed to critically strike for $542238s2% increased damage.",
+    "labels": [
+      "802738 effect_value 542238e1 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261030_01_coa_guardian_centurion_polearm_tooltip.sql",
+      "commit": "958540ed6d",
+      "pr": "#10159",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802738,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802738,
+    "clause": "Mace: Ignores $542265s1% of your target's Armor.",
+    "labels": [
+      "802738 effect_value 542265e0 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261030_01_coa_guardian_centurion_polearm_tooltip.sql",
+      "commit": "958540ed6d",
+      "pr": "#10159",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802738,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802738,
+    "clause": "Polearm: Swipe the target and enemies behind them an additional time.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261030_01_coa_guardian_centurion_polearm_tooltip.sql",
+      "commit": "958540ed6d",
+      "pr": "#10159",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802738,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802290,
+    "clause": "Reduces the Energy cost of $?s92107[Ballad of the Conqueror][Pulverize] and $?s92107[Ballad of the Dragonslayer][Broad Sweep] by $s1.",
+    "labels": [
+      "802290 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802295,
+    "clause": "Your melee auto attacks now have a $h% chance to strike 2 additional times.",
+    "labels": [
+      "802295 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802296,
+    "clause": "Increases the movement speed slow of your Standard of Valiance by $s2%.",
+    "labels": [
+      "802296 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802297,
+    "clause": "While a sword is equipped, your melee haste is increased by $s1%.",
+    "labels": [
+      "802297 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802299,
+    "clause": "Allows you to wield polearms and to wield them with a shield equipped.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802299,
+    "clause": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+    "labels": [
+      "802299 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802300,
+    "clause": "Ram now reduces the cooldown of your Battle Rush by $/1000;806544s1 sec when used against a rooted enemy.",
+    "labels": [
+      "802300 effect_value 806544e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802304,
+    "clause": "$?a803417[][]Requires Assault Formation",
+    "labels": [
+      "802304 effect_value #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802304,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802304,
+    "clause": "Toss a weighted net at an enemy that roots them for $d.",
+    "labels": [
+      "802304 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802304,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802304,
+    "clause": "While active, the target cannot dodge attacks.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802304,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 802870,
+    "clause": "Leap into the air, becoming immune to crowd control effects, and then crash back down with incredible speed at your enemy.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802870,
+    "clause": "Upon landing, deal $802874s1% Weapon Damage to enemies in the impact area,",
+    "labels": [
+      "802870 effect_value 802874e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802870,
+    "clause": "plus an additional ${($802874d*1000/$802874T3)*($802874m3+$802874ppl3+$AP*0.2575)} over $802874d, ignoring Armor and knocking them into the air.",
+    "labels": [
+      "802870 effect_value 802874e2 #1",
+      "802870 spell_duration 802874 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803126,
+    "clause": "Melee critical strikes now have a $h% chance to reset the cooldown of Hammer of the Law.",
+    "labels": [
+      "803126 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803126,
+    "clause": "Casting$?s803420[ Hammer of Kings][ Standard of Valiance] now increases your attack power by $803416s1% for $803416d.",
+    "labels": [
+      "803126 effect_value 803416e0 #1",
+      "803126 spell_duration 803416 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803128,
+    "clause": "Increases your chance to parry and dodge by $s2%",
+    "labels": [
+      "803128 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803128,
+    "clause": "and increase your Armor contribution from mail and plate items by $s1%.",
+    "labels": [
+      "803128 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503125,
+    "clause": "Smash an enemy and enemies behind them in a line, dealing ${$m1+0+$AP*0.37} High Threat Physical damage, scaling with your defense rating.",
+    "labels": [
+      "503125 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803130,
+    "clause": "Increases your movement speed by $s3%$?s92105[, reduces your damage taken by $807728s1%,][]",
+    "labels": [
+      "803130 effect_value e2 #0",
+      "803130 aura_amount e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803130,
+    "clause": "and reduces the duration of movement impairing effects on you by ${-($m1)}%.",
+    "labels": [
+      "803130 effect_value e0 #1",
+      "803130 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803134,
+    "clause": "Your Pulverize and Ram now have a $h% chance to reset the cooldown of Raise Shield.",
+    "labels": [
+      "803134 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803417,
+    "clause": "Increases your critical strike chance by $s1%,",
+    "labels": [
+      "803417 effect_value e0 #0",
+      "803417 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803417,
+    "clause": "but increases your damage taken by $s3%.",
+    "labels": [
+      "803417 effect_value e2 #1",
+      "803417 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803571,
+    "clause": "Removes the Energy cost of Shield Challenge.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803683,
+    "clause": "Place down 3 Battle Drums around you for $d.",
+    "labels": [
+      "803683 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803683,
+    "clause": "Allies within $570759a1 yards of the drums have their critical strike chance,",
+    "labels": [
+      "803683 effect_radius 570759e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803683,
+    "clause": "haste, damage, and healing done increased by $570759s1%",
+    "labels": [
+      "803683 effect_value 570759e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803683,
+    "clause": "and their damage dealt will trigger a Sound of War for their next 5 instances of damage or $570759d.",
+    "labels": [
+      "803683 spell_duration 570759 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803738,
+    "clause": "You may now use two-handed Maces and can now equip two-handed Maces with a shield.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803738,
+    "clause": "Your Heavy Blow and Hammer of the Law now gains damage scaling with your Stamina and your Stamina is increased by $s3%.",
+    "labels": [
+      "803738 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803830,
+    "clause": "$?a803130[][]Requires Line Formation",
+    "labels": [
+      "803830 effect_value #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803830,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803830,
+    "clause": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+    "labels": [
+      "803830 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803830,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803831,
+    "clause": "While a sword is equipped, your melee haste is increased by $s1%.",
+    "labels": [
+      "803831 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803832,
+    "clause": "Allows you to wield polearms and to wield them with a shield equipped.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803832,
+    "clause": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+    "labels": [
+      "803832 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803895,
+    "clause": "$?a800317[][]Requires Tower Formation",
+    "labels": [
+      "803895 effect_value #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803895,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803895,
+    "clause": "Rush towards an ally, intercepting the next melee attack made against them and causing you to critically block the next attack against you.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803895,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803895,
+    "clause": "Lasts $d.",
+    "labels": [
+      "803895 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 803895,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 803956,
+    "clause": "Every $T1 sec you emanate Sounds of War,",
+    "labels": [
+      "803956 aura_amplitude_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803956,
+    "clause": "dealing ${$572612m1+$572612ppl1+$AP*0.127449} Physical damage to all enemies within $572612a1 yds.",
+    "labels": [
+      "803956 effect_value 572612e0 #1",
+      "803956 effect_radius 572612e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803956,
+    "clause": "Lasts $d.",
+    "labels": [
+      "803956 aura_duration_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803956,
+    "clause": "Upon expiration, stun all enemies within $572329a1 yds for $572329d.",
+    "labels": [
+      "803956 effect_radius 572329e0 #4",
+      "803956 spell_duration 572329 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803956,
+    "clause": "@ext:Does not work with Into The Fray.:ext@",
+    "labels": [
+      "803956 effect_value #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803963,
+    "clause": "Instantly breaks an ally free of any stun, fear, or polymorph effects and grants immunity to such effects for $d.",
+    "labels": [
+      "803963 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803963,
+    "clause": "Dispels $807140s3 harmful magic effects from the ally.",
+    "labels": [
+      "803963 effect_value 807140e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803963,
+    "clause": "Usable while stunned, feared, or polymorphed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804046,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 804046,
+    "clause": "Increases your block value by $s1%",
+    "labels": [
+      "804046 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804046,
+    "clause": "and your hit rating by $s3% of your Stamina.",
+    "labels": [
+      "804046 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804047,
+    "clause": "Casting a Ballad has a $h% chance to remove the cost of the next Ram",
+    "labels": [
+      "804047 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804047,
+    "clause": "and increase its critical chance by $524615s2%.",
+    "labels": [
+      "804047 effect_value 524615e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804383,
+    "clause": "Blocking an attack or landing an auto attack now grants a stack of Vanguard for $804384d,",
+    "labels": [
+      "804383 spell_duration 804384 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804383,
+    "clause": "stacking $804384u times.",
+    "labels": [
+      "804383 max_stacks 804384 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804383,
+    "clause": "Magic Damage taken reduced by $s1%.",
+    "labels": [
+      "804383 effect_value 804384e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804383,
+    "clause": "Whenever you are hit by a spell, you lose 1 stack of this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804661,
+    "clause": "Increases the reputation gains of your allies within $a1 yds by $s1%",
+    "labels": [
+      "804661 effect_radius e0 #0",
+      "804661 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804661,
+    "clause": "and reduces damage you take by $s2%.",
+    "labels": [
+      "804661 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804691,
+    "clause": "Increases mounted movement speed of all party and raid members within $a1 yds by $s1% for $d.",
+    "labels": [
+      "804691 effect_radius e0 #0",
+      "804691 effect_value e0 #1",
+      "804691 aura_amount e0 #1",
+      "804691 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804691,
+    "clause": "Can be used while Mounted.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804691,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804723,
+    "clause": "Summon a party or raid member to your location.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804891,
+    "clause": "Each time you take damage, you gain $s1% of the damage taken as attack power for $572158d.",
+    "labels": [
+      "804891 effect_value e0 #0",
+      "804891 spell_duration 572158 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804892,
+    "clause": "Casting Advance now resets the cooldown of Raise Shield.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504182,
+    "clause": "Swing at up to $i enemies in front of you, dealing $s1% Weapon Damage plus ${$m2+0}",
+    "labels": [
+      "504182 effect_value #0",
+      "504182 effect_value e0 #1",
+      "504182 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504182,
+    "clause": "and reduces their attack power by ${-($m3)} for $d.",
+    "labels": [
+      "504182 effect_value e2 #3",
+      "504182 aura_amount e2 #3",
+      "504182 aura_duration_ms #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805155,
+    "clause": "Casting Broad Sweep now increases the amount of enemies struck by your next Broad Sweep by $806081s3",
+    "labels": [
+      "805155 effect_value 806081e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805155,
+    "clause": "and reduces its Energy cost by $806081s2% for $806081d,",
+    "labels": [
+      "805155 effect_value 806081e1 #1",
+      "805155 spell_duration 806081 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805155,
+    "clause": "stacking $806081u times.",
+    "labels": [
+      "805155 max_stacks 806081 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806134,
+    "clause": "Increases the range of Standards by $s1 yds",
+    "labels": [
+      "806134 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806134,
+    "clause": "and increases the effectiveness of your Honor by $s2%.",
+    "labels": [
+      "806134 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806140,
+    "clause": "Increases the damage of your Ballads by $s1%.",
+    "labels": [
+      "806140 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806142,
+    "clause": "While standing in your Standard of Valiance, your allies' Physical damage taken is reduced by $524981s1%.",
+    "labels": [
+      "806142 effect_value 524981e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806220,
+    "clause": "$?a803130[][]Requires Line Formation",
+    "labels": [
+      "806220 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806220,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 806220,
+    "clause": "Smash an enemy with great force, destroying any damage absorption or damage immunity effects and reducing their armor by $s1% for $d.",
+    "labels": [
+      "806220 effect_value e0 #0",
+      "806220 aura_amount e0 #0",
+      "806220 aura_duration_ms #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
+      "commit": "6262fe16b2",
+      "pr": "#6839",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806220,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807297,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 807297,
+    "clause": "Casting Ram and Pulverize now increases your attack power based on your block rating for $705381d.",
+    "labels": [
+      "807297 spell_duration 705381 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807346,
+    "clause": "Increases your block value by $s1%.",
+    "labels": [
+      "807346 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807891,
+    "clause": "While a sword is equipped, your melee haste is increased by $s1%.",
+    "labels": [
+      "807891 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807892,
+    "clause": "Allows you to wield polearms and to wield them with a shield equipped.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807892,
+    "clause": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+    "labels": [
+      "807892 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  }
+]
