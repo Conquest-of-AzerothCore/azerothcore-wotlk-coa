@@ -28500,6 +28500,219 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Claim 52 effect half (F8, class ADR 0016): Partners in Flames 500605 Effect[0] is APPLY_AURA 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 4 + 1 = +5% ($500605s1), DurationIndex 1 = 10000 ms ($500605d) (coa-dbc-viewer, server DBC set). The proc casts exactly this spell from the player at the player (AscensionXorothEvents.cpp:194-196), so a real cast of 500605 at the caster reads the aura the proc applies, deterministically (the proc itself is the partners_applied entry). Control: the cast is skipped in the before phase (no aura). The remaining duration 300 ms after the cast reads about 9700 ms of the 10000: the band is 600 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706295,
+      "name": "Mounted Champion (the Xorothian Warsteed cooldown after a cast reads 10 sec)",
+      "variant": "cooldown_read",
+      "label_suffix": "cooldown_read",
+      "quote": "but now has a $/1000;s2 sec cooldown.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804703
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 300,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mounted Champion 706295 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 11 (SPELLMOD_COOLDOWN), BasePoints 9999 + 1 = +10000 ms ($/1000;s2 = 10 sec), on the Xorothian Warsteed 804703. The shared cooldown path skips a spell with no base cooldown, so the Knight code adds the 10000 ms after a real Warsteed cast with 706295 learned (owner Q-kx-10 b, 2026-12-03) and sends the cooldown to the client. The remaining cooldown of 804703 is read 500 ms after the cast: 10000 - 500 = 9500. Control entry cooldown_control: the same cast without 706295 reads 0.",
+      "gate_spell": 706295,
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706295,
+      "name": "Mounted Champion (control: the Xorothian Warsteed has no cooldown without the passive)",
+      "variant": "cooldown_control",
+      "label_suffix": "cooldown_control",
+      "quote": "but now has a $/1000;s2 sec cooldown.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 804703
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm of cooldown_read: the same real Warsteed cast (cast time 1500 ms) with 706295 not learned; the remaining cooldown of 804703 reads 0 once the cast has finished (2000 ms).",
+      "gate_spell": 804703,
+      "cast_in_before": false
+    },
+    {
+      "spell": 804788,
+      "name": "Hellfire Advance (refused in combat)",
+      "kind": "metric_delta",
+      "variant": "combat",
+      "label_suffix": "combat",
+      "quote": "Cannot be used in combat.",
+      "trigger_spell": 804788,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        804703,
+        804702
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804788
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 804702
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The Dreadrider Stomp 804702 hit the dummy once, so the caster is in combat with it."
+          }
+        ]
+      },
+      "observe_source": "Hellfire Advance 804788 is refused with SPELL_FAILED_AFFECTING_COMBAT (1) by the CheckCast of spell_ascension_xoroth_hellfire_advance when the caster is in combat (owner Q-kx-5 a, 2026-12-03). The caster mounts with a real Warsteed cast (804788 needs 804703), enters combat with a real Dreadrider Stomp 804702 at the dummy, then casts Hellfire Advance. Control entry combat_control: the same without the Stomp."
+    },
+    {
+      "spell": 804788,
+      "name": "Hellfire Advance (control: accepted out of combat)",
+      "kind": "metric_delta",
+      "variant": "combat_control",
+      "label_suffix": "combat_control",
+      "quote": "Cannot be used in combat.",
+      "trigger_spell": 804788,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        804703
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804788
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Control arm of combat: the caster mounts with a real Warsteed cast and casts Hellfire Advance 804788 without any damage dealt: accepted (cast_failure 0)."
+    },
+    {
+      "spell": 804703,
+      "name": "Xorothian Warsteed (mounted run speed rate 1.2 after the real cast)",
+      "kind": "metric_delta",
+      "variant": "mounted_speed",
+      "label_suffix": "mounted_speed",
+      "quote": "Mount your Xorothian Warsteed, increasing movement speed by $s1%.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "tolerance": 0.005,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Xorothian Warsteed 804703 Effect[0] aura 32 SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED, BasePoints 19 + 1 = 20 ($s1) percent (owner Q-kx-4 a, 2026-12-03: the Warsteed keeps its own 20 percent against the riding-skill rule). The caster is level 60 with the riding skill that the mount-speed rule reads; the run speed rate of the unmounted caster reads 1.0 and after a real Warsteed cast 1.2."
+    },
+    {
+      "spell": 804703,
+      "name": "Xorothian Warsteed (the stored speed amount of effect 0 is its own 20 after the real cast)",
+      "kind": "metric_delta",
+      "variant": "amount_e0",
+      "label_suffix": "amount_e0",
+      "quote": "Mount your Xorothian Warsteed, increasing movement speed by $s1%.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 804703,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.5,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Xorothian Warsteed 804703 Effect[0] aura 32, BasePoints 19 + 1 = 20 ($s1). The mount-speed rule (AscensionMountSpeed.cpp, learned mount rewrites aura 32 to the riding-skill speed, 100 for a fixture riding skill of 150 or more) must not replace it (owner Q-kx-4 a, 2026-12-03): the amount of effect 0 reads 20 after a real Warsteed cast with the spell learned."
+    },
+    {
+      "spell": 804785,
+      "name": "Hellfire Stirrups (mounted run speed rate 1.95 with the Warsteed's own 20 percent)",
+      "kind": "metric_delta",
+      "variant": "stirrups_speed",
+      "label_suffix": "stirrups_speed",
+      "quote": "Increases the mount speed of Xorothian Warsteed by $s1% for $d.",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 1.95,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        804703
+      ],
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804785,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellfire Stirrups 804785 Effect[0] adds its 75 percent ($s1) to the Warsteed's own 20 percent (card option 'Warsteed +20%, Stirrups +95% for 5 sec', owner Q-kx-4 a, 2026-12-03): the stored aura-32 amount is 95 and the mounted run speed rate reads 1.95 with the Stirrups aura on the caster, 1.2 with the Warsteed aura alone (before phase). The Warsteed is learned, so the mount-speed rule would rewrite it to the riding-skill speed (100) without the Knight's own amount."
     }
   ],
   "value_links": [
