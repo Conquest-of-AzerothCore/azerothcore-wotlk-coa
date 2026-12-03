@@ -77,7 +77,11 @@ class aura_ascension_xoroth_lifecycle : public AuraScript
         if (id == 524913)
             SetRemainingUses(GetAura(), 5);
         if (id == 524920)
-            SetRemainingUses(GetAura(), uint8(6 + State(player).fire));
+        {
+            int32 uses = 6 + int32(State(player).fire);
+            player->ApplySpellMod(id, SPELLMOD_CHARGES, uses);
+            SetRemainingUses(GetAura(), uint8(std::max(uses, 0)));
+        }
         if (id == 712294)
         {
             if (player->HasAura(706502) && !player->HasSpell(504581))
