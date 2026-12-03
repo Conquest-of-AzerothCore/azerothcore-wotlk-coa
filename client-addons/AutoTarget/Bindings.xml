@@ -1,0 +1,9 @@
+<Bindings>
+  <!-- AutoTarget 1.4.0: shown in Esc > Key Bindings under the "AutoTarget" header.
+       While AutoTarget is on, the key is taken over by an override click binding
+       to the secure button AutoTargetLock (both key edges), so this body runs
+       only when AutoTarget is off: it then only drops a hold lock on key up. -->
+  <Binding name="AUTOTARGET_LOCK" header="AUTOTARGET" runOnUp="true">
+    if AutoTarget and AutoTarget.LockKey then AutoTarget.LockKey(keystate) end
+  </Binding>
+</Bindings>

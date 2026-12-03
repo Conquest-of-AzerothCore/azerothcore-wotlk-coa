@@ -1,0 +1,11 @@
+## Interface: 30300
+## Title: AutoTarget
+## Notes: Press an attack and it targets the enemy you look at (mouse, crosshair, or the enemy nameplate nearest the middle of the screen), else the nearest enemy. Heals go to the ally you look at, without changing your target. Per-ability rules and a hold-to-lock key. Shows the enemy the next attack will take. Option in Interface > AddOns.
+## Version: 1.5.2
+## SavedVariables: AutoTargetDB
+## SavedVariablesPerCharacter: AutoTargetCharDB
+Rule.lua
+Mirror.lua
+AutoTarget.lua
+Preview.lua
+Options.lua

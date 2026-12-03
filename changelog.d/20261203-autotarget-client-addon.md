@@ -1,0 +1,1 @@
+- **Client**: Added optional `AutoTarget` client add-on (1.5.2) in `client-addons/AutoTarget/` for reticle/pointer-aimed targeting, directed ally healing, per-ability rules, target lock, bar-hugging nameplate preview glow, and toggleable non-target enemy nameplate dimming.
