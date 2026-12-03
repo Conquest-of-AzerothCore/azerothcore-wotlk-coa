@@ -14482,6 +14482,33 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "AscensionXorothAbilities.cpp:589-590: Unleash Pestilence 801002 casts 805792 on a caster that knows Warpath 805793 (AscensionXorothContracts.cpp:31-32 sets its duration to DurationIndex 27 = 3000 ms); 805792 Effect[0] aura 305 SPELL_AURA_MOD_MINIMUM_SPEED BasePoints 89 + 1 = 90 ($s1), Unit.cpp:12752 floors the run speed at 90% of the base. Pestilence of Famine's slow 802347 Effect[1] aura 33 BasePoints -26 + 1 = -25 stands on the caster in both phases: 0.75 without Warpath, 0.90 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705020,
+      "name": "War Pig (a fixed Physical hit deals 4% more)",
+      "variant": "physical_hit",
+      "label_suffix": "physical_hit",
+      "quote": "Increases your Physical damage dealt by $s1%.",
+      "trigger_spell": 92559,
+      "gate_spell": 705020,
+      "target": "dummy",
+      "learn": [
+        92559
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 92559,
+        "target": "dummy"
+      },
+      "before_expected": 730,
+      "expected": 1489.2,
+      "expected_ratio": 2.04,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "War Pig 705020 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 1 (Physical), BasePoints 3 + 1 = 4 ($s1). Void Zone 92559 (Effect[0] SCHOOL_DAMAGE, SchoolMask 1 Physical, BasePoints 999 + 1 = 1000, DieSides 1, DmgClass 0: no roll, no attack power term, so it neither misses, crits nor meets armor) is cast at the dummy in both phases and learned by the caster as a precondition fixture. The Knight of Xoroth class tuning aura 887005 (Effect[0] aura 341, RealPointsPerLevel -0.4 x (60 - 10) = -20% at level 60) and the dummy's physical mitigation scale the hit (the control reading is about 730, judged only as the ratio); spell_damage_total is a running total, so the after reading is the control hit plus 1.04 times it: ratio 2.04 within 0.02, which excludes 1.0 (no effect) and 2.08 (8 percent)."
     }
   ],
   "player_observations": [],
