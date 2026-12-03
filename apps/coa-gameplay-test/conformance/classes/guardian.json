@@ -260,7 +260,13 @@
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); no SkillLineAbility row, class-neutral tooltip, no Guardian kit listing, no log event and no Guardian code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2), Starcaller and the other classes did"
     }
   ],
-  "disabled_foreign_effects": [],
+  "disabled_foreign_effects": [
+    {
+      "spell": 524608,
+      "effect": 2,
+      "reason": "AscensionGuardianCompletion.cpp:279-284 sets Effects[2].Effect = 0; AscensionGuardianAbilities.cpp:167-168 still applies 10% of the remaining Glorious Arena cooldown per Peril stack (Spell.dbc 524608 e2 BasePoints 9). The value scenario of 300983 stopped reading $524608s3 (Spell effect does not exist, M-2-2)"
+    }
+  ],
   "foreign_aura_grants": [],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
