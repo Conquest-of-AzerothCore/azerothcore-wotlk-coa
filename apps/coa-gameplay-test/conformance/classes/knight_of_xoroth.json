@@ -24558,6 +24558,89 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 300391,
+      "kind": "flat_chance_rate",
+      "name": "Hellish Rebuke (15%: a stack of Demon's Blood triggers a fiery explosion)",
+      "variant": "explosion_rate",
+      "label_suffix": "explosion_rate",
+      "quote": "chance to trigger a fiery explosion",
+      "chance_pct": 15,
+      "talents": [
+        800997,
+        300391
+      ],
+      "weapon_set": "War",
+      "trigger_spell": 501505,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_wait_ms": 1600,
+      "cast_power": 1000,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 501505,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 804011
+      },
+      "cycles": 40,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 42,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "Hellish Rebuke 804011 is cast by Blood() on the player and counted on the caster, so a cast needs no victim; Sever 501505 is single target; the 8 streams stand 14.3 yd apart, so a stream's explosion cannot reach another stream's dummy."
+      },
+      "observe_source": "300391 ProcChance 15 ($h): AscensionXoroth.cpp Blood() rolls Chance(player, 300391) for every Demon's Blood stack the Bloodied Blade 800997 grants (AscensionXorothEvents.cpp:179-183: every non-periodic Physical melee hit, a Sever hit included) and casts Hellish Rebuke 804011 on the player. Trials are landed Sever hits at the dummy, events the casts of 804011 on the caster, 800997 and the passive learned between the arms."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "dummy_distance": 3,
+      "cast_power": 1000,
+      "cycles": 40,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 2,
+      "parts": 22,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "Curse of Xoroth 804169 is single target; the 8 streams stand 14.3 yd apart, each stream a caster of its own at its own dummy; the event is that caster's SMSG_MODIFY_COOLDOWN packet count for 804169."
+      },
+      "weapon_set": "War",
+      "spell": 302548,
+      "name": "A Curse from Hell (15%: periodic damage cuts the Curse of Xoroth cooldown by 3 sec)",
+      "variant": "cooldown_cut_rate",
+      "label_suffix": "cooldown_cut_rate",
+      "quote": "Periodic damage dealt now has a $h% chance to reduce the cooldown of",
+      "chance_pct": 15,
+      "talents": [
+        302548
+      ],
+      "trigger_spell": 804169,
+      "trigger_target": "dummy",
+      "cast_wait_ms": 6500,
+      "attempt_auras": [
+        {
+          "spell": 500906,
+          "stacks": 0,
+          "source": "Demonfire 500906 set to 0 before every cast: 302548 adds 2% chance per Demonfire stack (AscensionXorothEvents.cpp:84 Chance(player, id, 0, Count(player, 500906) * 2.0f)), so the 15% of the tooltip is read with no stacks."
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804169,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cooldown_modify_count",
+        "spell": 804169
+      },
+      "observe_source": "302548 ProcChance 15 ($h) Effect[0] aura 42 trigger 302550: AscensionXorothEvents.cpp Check passes a periodic damage event and rolls Chance(player, 302548, 0, Count(player, 500906) * 2.0f); Proc calls Reduce(player, 804169, abs(Amount(302550))) = 3000 ms (Player::ModifySpellCooldown sends SMSG_MODIFY_COOLDOWN only while the cooldown runs longer than the cut, so the cooldown of Curse of Xoroth (RecoveryTime 90000 ms) is reset before every cast and the packet counts the proc). Trials are the periodic damage ticks of Curse of Xoroth at the dummy (two per cast at a 6.5 s recast, as the Omen of Rage 706590 entry), events the SMSG_MODIFY_COOLDOWN packets for 804169."
     }
   ],
   "player_observations": [],
