@@ -1406,6 +1406,330 @@
       "trials": 20,
       "void_on_cast_failure": true,
       "observe_source": "806140 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 0 (damage), BasePoints 14 + 1 = 15% ($s1; Spell.dbc). The damage of Ballad of the Conqueror 574340 (rank 9, Inspiration Ballads set with 505344, M-1-A1) per non-critical hit, control arm without 806140 against treatment arm after a real learn; spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 704515,
+      "name": "Axe Training (critical strike chance +2%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "While an axe is equipped, your critical strike chance is increased by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 704515,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "704515 Axe Training Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 1 + 1 = 2 ($s1), EquippedItemClass 2 subclass mask 1 (one-handed axe). The Gladiator Axe set's axe 2029 (Cleaver) is worn in both phases; melee_crit_chance_refreshed recomputes PLAYER_CRIT_PERCENTAGE before and after a real learn: the gain is 2 points (Greatness 60235 is the timed self-cast of both phases). Expected from the DBC amount, never from a run."
+    },
+    {
+      "spell": 704515,
+      "name": "Axe Training (critical damage +5%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and critical damage increased by $s2%.",
+      "expected": 1.025,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          704515
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "704515 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (every school), BasePoints 4 + 1 = 5 ($s2), MiscValueB 0 (every damage class), EquippedItemClass 2 subclass mask 1 (axe). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical melee hit does 2.05x instead of 2.00x of the plain hit: expected mean ratio 1.025 of forced-critical Broad Sweep 504182 hits at the dummy with the Gladiator Axe set worn, without and with 704515 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 707818,
+      "name": "Axe Training (critical strike chance +4%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "While an axe is equipped, your critical strike chance is increased by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 707818,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707818 Axe Training Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 3 + 1 = 4 ($s1), EquippedItemClass 2 subclass mask 1 (one-handed axe). The Gladiator Axe set's axe 2029 (Cleaver) is worn in both phases; melee_crit_chance_refreshed recomputes PLAYER_CRIT_PERCENTAGE before and after a real learn: the gain is 4 points (Greatness 60235 is the timed self-cast of both phases). Expected from the DBC amount, never from a run."
+    },
+    {
+      "spell": 707818,
+      "name": "Axe Training (critical damage +10%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and critical damage increased by $s2%.",
+      "expected": 1.05,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707818
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "707818 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (every school), BasePoints 9 + 1 = 10 ($s2), MiscValueB 0 (every damage class), EquippedItemClass 2 subclass mask 1 (axe). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical melee hit does 2.10x instead of 2.00x of the plain hit: expected mean ratio 1.05 of forced-critical Broad Sweep 504182 hits at the dummy with the Gladiator Axe set worn, without and with 707818 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 712474,
+      "name": "Axe Training (critical strike chance +6%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "While an axe is equipped, your critical strike chance is increased by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 712474,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "712474 Axe Training Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 5 + 1 = 6 ($s1), EquippedItemClass 2 subclass mask 1 (one-handed axe). The Gladiator Axe set's axe 2029 (Cleaver) is worn in both phases; melee_crit_chance_refreshed recomputes PLAYER_CRIT_PERCENTAGE before and after a real learn: the gain is 6 points (Greatness 60235 is the timed self-cast of both phases). Expected from the DBC amount, never from a run."
+    },
+    {
+      "spell": 712474,
+      "name": "Axe Training (critical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and critical damage increased by $s2%.",
+      "expected": 1.075,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          712474
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "712474 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (every school), BasePoints 14 + 1 = 15 ($s2), MiscValueB 0 (every damage class), EquippedItemClass 2 subclass mask 1 (axe). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical melee hit does 2.15x instead of 2.00x of the plain hit: expected mean ratio 1.075 of forced-critical Broad Sweep 504182 hits at the dummy with the Gladiator Axe set worn, without and with 712474 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 705336,
+      "name": "Mace Training (armor penetration +8%)",
+      "kind": "hit_ratio",
+      "variant": "armor_penetration",
+      "label_suffix": "armor_penetration",
+      "quote": "While a mace is equipped, your armor penetration is increased by $s1%.",
+      "expected": 1.0274,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705336
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "705336 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 7 + 1 = 8 ($s1), EquippedItemClass 2 subclass mask 16 (one-handed mace; Unit::CalcArmorReducedDamage counts it when HasItemFitToSpellRequirements holds). The engine rule (Unit.cpp CalcArmorReducedDamage; the Felsworn Azzinoth's Rage 804611 armor_penetration entries): the armor removed is 8% of the cap min((armor + C) / 3, armor), C = 85 x 60 + 400 = 5500. The dummy armor is 528 pinned reference armor + 5000 (Lesser Armor 673 effect 0, a fixture size) = 5528; cap (5528 + 5500) / 3 = 3676; armor removed 294.08, leaving 5233.92; the hit scales by (5528 + 5500) / (5233.92 + 5500) = 1.0274. Non-critical hits of Broad Sweep 504182 at the dummy with the Gladiator Mace set worn, without and with 705336 learned; attack power fixture 20000 makes each hit large so rounding adds under 0.1%."
+    },
+    {
+      "spell": 707819,
+      "name": "Mace Training (armor penetration +16%)",
+      "kind": "hit_ratio",
+      "variant": "armor_penetration",
+      "label_suffix": "armor_penetration",
+      "quote": "While a mace is equipped, your armor penetration is increased by $s1%.",
+      "expected": 1.05634,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707819
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "707819 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 15 + 1 = 16 ($s1), EquippedItemClass 2 subclass mask 16 (one-handed mace; Unit::CalcArmorReducedDamage counts it when HasItemFitToSpellRequirements holds). The engine rule (Unit.cpp CalcArmorReducedDamage; the Felsworn Azzinoth's Rage 804611 armor_penetration entries): the armor removed is 16% of the cap min((armor + C) / 3, armor), C = 85 x 60 + 400 = 5500. The dummy armor is 528 pinned reference armor + 5000 (Lesser Armor 673 effect 0, a fixture size) = 5528; cap (5528 + 5500) / 3 = 3676; armor removed 588.16, leaving 4939.84; the hit scales by (5528 + 5500) / (4939.84 + 5500) = 1.05634. Non-critical hits of Broad Sweep 504182 at the dummy with the Gladiator Mace set worn, without and with 707819 learned; attack power fixture 20000 makes each hit large so rounding adds under 0.1%."
+    },
+    {
+      "spell": 712475,
+      "name": "Mace Training (armor penetration +25%)",
+      "kind": "hit_ratio",
+      "variant": "armor_penetration",
+      "label_suffix": "armor_penetration",
+      "quote": "While a mace is equipped, your armor penetration is increased by $s1%.",
+      "expected": 1.09091,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          712475
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "712475 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 24 + 1 = 25 ($s1), EquippedItemClass 2 subclass mask 16 (one-handed mace; Unit::CalcArmorReducedDamage counts it when HasItemFitToSpellRequirements holds). The engine rule (Unit.cpp CalcArmorReducedDamage; the Felsworn Azzinoth's Rage 804611 armor_penetration entries): the armor removed is 25% of the cap min((armor + C) / 3, armor), C = 85 x 60 + 400 = 5500. The dummy armor is 528 pinned reference armor + 5000 (Lesser Armor 673 effect 0, a fixture size) = 5528; cap (5528 + 5500) / 3 = 3676; armor removed 919.00, leaving 4609.00; the hit scales by (5528 + 5500) / (4609.00 + 5500) = 1.09091. Non-critical hits of Broad Sweep 504182 at the dummy with the Gladiator Mace set worn, without and with 712475 learned; attack power fixture 20000 makes each hit large so rounding adds under 0.1%."
     }
   ],
   "player_observations": [],
