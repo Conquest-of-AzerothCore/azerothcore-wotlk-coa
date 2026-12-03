@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Their First Steps: leashed Baby Thunderheads follow the player home to Elder Thunderhoof (#13163)",
-  "contract": "Quest 500007, Elder Thunderhoof 764578 and the Baby Thunderheads 764666 did not exist, so the Leash 661322 (Kodo Leash 993024) had no quest and no target. rev_20261122_73 restores them. The elder offers the quest and hands out the Leash; each leashed calf follows the player through its SmartAI and gives one Baby Thunderhead Escorted credit when it reaches the elder. Three calves complete the quest and the elder rewards it. Before the fix the accept fails, so every later assertion fails too. The elder and calf spawns stand on the ground.",
+  "name": "Their First Steps: friendly calf-sized Baby Thunderheads follow the player home to Elder Thunderhoof (#13163, #13748)",
+  "contract": "Quest 500007, Elder Thunderhoof 764578 and the Baby Thunderheads 764666 did not exist, so the Leash 661322 (Kodo Leash 993024) had no quest and no target. rev_20261122_73 restores them. The elder offers the quest and hands out the Leash; each leashed calf follows the player through its SmartAI and gives one Baby Thunderhead Escorted credit when it reaches the elder. Three calves complete the quest and the elder rewards it. Before the fix the accept fails, so every later assertion fails too. The elder and calf spawns stand on the ground. #13748: the calves had the adult Thunderhead size (DisplayScale 1); a calf's object scale must be 0.5. The fixtures carry faction 35, the template faction since #13746/#14447 (fixtures otherwise default to hostile 14), so the leash, escort credit and turn-in are proven on friendly creatures. Whether players can attack the world spawns is checked by their-first-steps-elder-faces-out-13746 and their-first-steps-calves-friendly-14447.",
   "timeout_ms": 120000,
   "location": {
     "map": 1,
@@ -24,38 +24,46 @@
       "owner": "p",
       "entry": 764578,
       "distance": 1.5,
-      "faction": 7,
-      "level": 25
+      "level": 25,
+      "faction": 35
     },
     {
       "id": "calf_1",
       "owner": "p",
       "entry": 764666,
       "distance": 10,
-      "faction": 7,
-      "level": 20
+      "level": 20,
+      "faction": 35
     },
     {
       "id": "calf_2",
       "owner": "p",
       "entry": 764666,
       "distance": 13,
-      "faction": 7,
-      "level": 20
+      "level": 20,
+      "faction": 35
     },
     {
       "id": "calf_3",
       "owner": "p",
       "entry": 764666,
       "distance": 16,
-      "faction": 7,
-      "level": 20
+      "level": 20,
+      "faction": 35
     }
   ],
   "steps": [
     {
       "action": "wait",
       "ms": 2000
+    },
+    {
+      "label": "DISCRIMINATING: a Baby Thunderhead is calf-sized (#13748)",
+      "action": "assert",
+      "actor": "calf_1",
+      "metric": "object_scale",
+      "min": 0.49,
+      "max": 0.51
     },
     {
       "label": "Elder Thunderhoof stands on the ground",

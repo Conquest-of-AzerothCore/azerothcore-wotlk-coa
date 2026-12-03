@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "Elder Thunderhoof stands friendly and faces away from his hut (#13746)",
+  "contract": "#13746: Elder Thunderhoof (764578, spawn 9012572) used the neutral placeholder faction 7, so players could attack him, and his estimated orientation 3.99 turned him toward the TaurenHutD wall he stands beside. The reporter saw him friendly and facing out from the building. The hut's WMO placement in patch-WB1 Kalimdor_36_37.adt has its centre at (-2936.58, -2150.56); the direction from that centre through his spot (-2940.37, -2135.21) is 1.813 rad. Expected: the loaded world spawn cannot be attacked and faces 1.813.",
+  "timeout_ms": 30000,
+  "location": { "map": 1, "x": -2938.0, "y": -2130.0, "z": 91.7, "o": 0 },
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 24 }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: Elder Thunderhoof is loaded next to the player", "actor": "p", "metric": "nearby_creature_count", "entry": 764578, "min": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: an Alliance player cannot attack Elder Thunderhoof", "actor": "p", "metric": "nearby_creature_can_attack", "entry": 764578, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Elder Thunderhoof faces away from the hut (1.813)", "actor": "p", "metric": "nearby_creature_orientation", "entry": 764578, "min": 1.8125, "max": 1.8135 }
+  ]
+}
