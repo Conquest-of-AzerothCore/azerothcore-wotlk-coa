@@ -17838,6 +17838,75 @@
         ]
       ],
       "observe_source": "300391 Effect[0] aura 42 trigger 524921; AscensionXoroth.cpp Blood(): a Demon's Blood gain with 300391 rolls Chance(300391) and then Cast(player, player, 804011) (Hellish Rebuke, Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 5 + DieSides 1 = 6 plus RealPointsPerLevel 2.0 x (60 - 15) = 96, the C0 label '300391 effect_value 804011e1 #2' reads 96 against the tooltip ${$804011m2+$804011ppl2}). The explosion is cast at the dummy once after the learn; its Fire damage at the dummy is 96 x 0.80 = 76.8 with the class tuning aura 887005 (-20% damage done to a non-player victim, M-6-A1, ADR 0009). Spell penetration 823764 and a crit lock (984954 -1000) on the caster; the chance claim of the same clause is a separate entry."
+    },
+    {
+      "spell": 804169,
+      "name": "Curse of Xoroth (Black Shield absorbs 860 + 2 x Stamina)",
+      "kind": "taken_hit",
+      "variant": "absorb_stamina",
+      "label_suffix": "absorb_stamina",
+      "quote": "absorbing ${$805680m1+$805680ppl1+$STA*2} damage",
+      "judge": "absorb",
+      "strike_spell": 101350,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 6,
+      "strikes": 1,
+      "settle_ms": 500,
+      "cast_power": 1000,
+      "absorb_constant": 860,
+      "absorb_terms": [
+        {
+          "coefficient": 2.0,
+          "reads": [
+            {
+              "metric": "stat",
+              "stat": 2
+            }
+          ]
+        }
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "absorb": "none"
+        },
+        {
+          "name": "shield",
+          "casts": [
+            [
+              804169,
+              "dummy"
+            ],
+            [
+              804353,
+              "dummy"
+            ]
+          ],
+          "absorb": "formula"
+        },
+        {
+          "name": "stamina",
+          "auras": [
+            [
+              9119,
+              1
+            ]
+          ],
+          "casts": [
+            [
+              804169,
+              "dummy"
+            ],
+            [
+              804353,
+              "dummy"
+            ]
+          ],
+          "absorb": "formula"
+        }
+      ],
+      "observe_source": "804169 Curse of Xoroth Effect[0] aura 3 periodic damage; AscensionXorothAbilities.cpp:583-584 casts the hidden window passive 680729 on a Curse cast, and Shieldgore 804353 inside it (Abilities.cpp:496-499) casts Black Shield 805680 with curseShield set. 805680 Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB, EffectBasePoints 499 + 1 = 500 plus EffectRealPointsPerLevel 8.0 x (60 - 15) = 360, i.e. 860 ($805680m1+$805680ppl1); ModifySpellEffectBaseValue (AscensionXorothContracts.cpp:582-583) adds 2 x Stamina when curseShield is set, then the lifecycle aura multiplies by (1 + 0.2 x Demon's Blood stacks) (AscensionXorothAuras.cpp:34-41, 0 stacks here). The absorb is int32(860 + 2 x Stamina), the Stamina stat read on the caster at each arm start. Holy Nova 101350 (2000 Holy) exceeds the shield, so the strike's absorbed amount is the shield amount. The Curse (90 s cooldown) and Shieldgore (350 Rage) are cast at the dummy every trial after a Rage set and cooldown reset; the stamina arm adds Increased Stamina 9119 (+12 Stamina, Effect[0] aura 29 MiscValue 2). No 0-Demonfire control arm (M-6-A2): the control arm takes the same strike without the Curse and Shieldgore."
     }
   ],
   "player_observations": [],
