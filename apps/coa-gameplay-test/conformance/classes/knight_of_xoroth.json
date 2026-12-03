@@ -26710,6 +26710,124 @@
       ],
       "setup_target": "caster",
       "setup_wait_ms": 1200
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504581,
+      "name": "Annihilation (+20% damage above 75% health, 80% against 50%)",
+      "variant": "health_80",
+      "label_suffix": "health_80",
+      "quote": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+      "expected": 1.2,
+      "observe_spell": 504581,
+      "cast_power": 1000,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 80,
+      "parts": 5,
+      "min_trials": 400,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706502,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 712294,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 100,
+        "caster_health_pct": 50
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706502,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 712294,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 100,
+        "caster_health_pct": 80
+      },
+      "expected_source": "Annihilation 504581 needs the Annihilation state aura 712294 for every cast (AscensionXorothAbilities.cpp:271). 712294 Effect[2] periodically triggers 712402 (ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = +20%, duration 2000 ms) every 1000 ms, skipped while the caster is between 35% and 75% health (ADR 0015). Every trial holds the caster at the arm's health percent, casts 712294 on the caster, lets one tick pass (the 1600 ms global cooldown wait of that arm cast) and casts Annihilation at the dummy; penetration 823764 and Dread 706502 are set in both arms, non-critical hits only, so the arm ratio is the 712402 modifier alone: 80% health (above 75%) against 50% (inside the 35% to 75% gap): 1.20."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504581,
+      "name": "Annihilation (+20% damage below 35% health, 30% against 50%)",
+      "variant": "health_30",
+      "label_suffix": "health_30",
+      "quote": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+      "expected": 1.2,
+      "observe_spell": 504581,
+      "cast_power": 1000,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 80,
+      "parts": 5,
+      "min_trials": 400,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706502,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 712294,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 100,
+        "caster_health_pct": 50
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706502,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 712294,
+            "target": "caster"
+          }
+        ],
+        "casts_wait_ms": 100,
+        "caster_health_pct": 30
+      },
+      "expected_source": "Annihilation 504581 needs the Annihilation state aura 712294 for every cast (AscensionXorothAbilities.cpp:271). 712294 Effect[2] periodically triggers 712402 (ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 + 1 = +20%, duration 2000 ms) every 1000 ms, skipped while the caster is between 35% and 75% health (ADR 0015). Every trial holds the caster at the arm's health percent, casts 712294 on the caster, lets one tick pass (the 1600 ms global cooldown wait of that arm cast) and casts Annihilation at the dummy; penetration 823764 and Dread 706502 are set in both arms, non-critical hits only, so the arm ratio is the 712402 modifier alone: 30% health (below 35%) against 50% (inside the 35% to 75% gap): 1.20."
     }
   ],
   "value_links": [
