@@ -49,8 +49,14 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [887005],
-  "probe_auras": [887037, 887038, 887039],
+  "known_auras": [
+    887005
+  ],
+  "probe_auras": [
+    887037,
+    887038,
+    887039
+  ],
   "extra_spells": [
     {
       "spell": 500020,
@@ -306,6 +312,257 @@
       "events_per_proc": 1,
       "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 801065 (AscensionXorothEvents.cpp) passes an incoming block, parry or dodge and rolls Chance(player, 801065): the DBC ProcChance 30, no timer. spell_proc 801065 HitMask 9331 admits blocks (rev_20260909_08_class_block_proc_admission.sql). Trigger: the avoided trigger with block true (ADR 1481): ten stationary strikers 36 rooted by 42716 and hastened by Molten 62531 and Enrage 2116852 (Templar ADR 0161 fixtures) swing every 500 ms at the caster, whose dodge and parry are 0% and block chance 100% before every swing interval, so every swing that does not miss is blocked (Defiance weapon set with its shield 2451). The dodge and parry half of the clause is a separate entry.",
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 804345,
+      "name": "Demon's Blood (damage taken: Rage)",
+      "tooltip": "You are a demon.\r\n\r\nDamage taken has a $h% chance to generate $/10;521226s1 Rage and grant |cffffffffDemon's Blood|r for $800999d.@s:800999:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "trigger_text": "Damage taken",
+      "event_metric": "spell_energize_count",
+      "proc_spell": 521226,
+      "proc_spell_source": "Proc of 804345 casts 521226 on the caster (Cast(player, player, 521226), AscensionXorothEvents.cpp:188-189), an energize of Rage with no damage or aura of its own; each energize event of 521226 is one proc.",
+      "events_per_proc": 1,
+      "energize_amounts": [
+        {
+          "power": 1,
+          "expected": 30,
+          "source": "521226 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 (Rage), BasePoints 29 + 1 = 30 internal units, shown as $/10;521226s1 = 3 Rage"
+        }
+      ],
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 804345 (AscensionXorothEvents.cpp:71-73) passes damage taken (damage > 0) and rolls Chance(player, 804345, 0, bonus): the DBC ProcChance 25 plus 300387's Amount only while 300387 is known, no timer; Proc (AscensionXorothEvents.cpp:188-190) casts 521226 on the caster and then grants Demon's Blood 800999 (Blood(player)). Trigger: a stationary striker (creature 36) casts Light of the Naaru 41394 (Holy, 1100 damage) at the caster, full health before every strike; each landed hit is one trial, as the Felsworn damage-taken entry 805245.",
+      "dbc": {
+        "804345": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "804345": {
+          "ProcFlags": 1048575,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 804345,
+      "name": "Demon's Blood (damage taken, with Brimstone's Blood)",
+      "tooltip": "You are a demon.\r\n\r\nDamage taken has a $h% chance to generate $/10;521226s1 Rage and grant |cffffffffDemon's Blood|r for $800999d.@s:800999:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "trigger_text": "Damage taken",
+      "event_metric": "spell_energize_count",
+      "proc_spell": 521226,
+      "proc_spell_source": "Proc of 804345 casts 521226 on the caster (Cast(player, player, 521226), AscensionXorothEvents.cpp:188-189), an energize of Rage with no damage or aura of its own; each energize event of 521226 is one proc.",
+      "events_per_proc": 1,
+      "energize_amounts": [
+        {
+          "power": 1,
+          "expected": 30,
+          "source": "521226 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 (Rage), BasePoints 29 + 1 = 30 internal units, shown as $/10;521226s1 = 3 Rage"
+        }
+      ],
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 804345 (AscensionXorothEvents.cpp:71-73) passes damage taken (damage > 0) and rolls Chance(player, 804345, 0, bonus): the DBC ProcChance 25 plus 300387's Amount only while 300387 is known, no timer; Proc (AscensionXorothEvents.cpp:188-190) casts 521226 on the caster and then grants Demon's Blood 800999 (Blood(player)). Trigger: a stationary striker (creature 36) casts Light of the Naaru 41394 (Holy, 1100 damage) at the caster, full health before every strike; each landed hit is one trial, as the Felsworn damage-taken entry 805245. Brimstone's Blood 300387 (Effect[0] aura 107 SPELLMOD_CHANCE_OF_SUCCESS, BasePoints 24 + 1 = +25, $s1) is read by the same Check as Amount(300387) added to the chance (AscensionXorothEvents.cpp:73), so the roll is 25 + 25 = 50% with it learned.",
+      "dbc": {
+        "804345": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "804345": {
+          "ProcFlags": 1048575,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "chance_modifiers": [
+        [
+          300387,
+          "$s1"
+        ]
+      ]
+    },
+    {
+      "aura": 706502,
+      "name": "Dread (damage dealt: Dread stack)",
+      "tooltip": "Damage dealt now has a $h% chance to grant a stack of |cffffffffDread|r.\r\n\r\nAt $707131u stacks, your next |cffffffffMeatsaw|r transforms into |cffffffffAnnihilation|r for $712294d.@s:504581:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 501505
+      },
+      "trigger_text": "Damage dealt",
+      "event_metric": "aura_stacks",
+      "stack_aura": 707131,
+      "stack_set": 0,
+      "stack_per_cast": 0,
+      "events_per_proc": 1,
+      "proc_spell": 707131,
+      "proc_spell_source": "Proc of 706502 casts Dread 707131 on the caster (Cast(player, player, 707131), AscensionXorothEvents.cpp:169-171); each cast adds one stack of the aura, so the stack read after a Sever counts the procs.",
+      "attempt_auras": [
+        {
+          "spell": 707131,
+          "stacks": 0,
+          "source": "Dread 707131 set to 0 before every cast: the stack read after the cast counts the Cast(player, player, 707131) events (aura_stacks events, ADR 1254); at 10 stacks the handler removes 707131 and casts Annihilation 712294, which the reset before each cast keeps out of the read."
+        }
+      ],
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 706502 (AscensionXorothEvents.cpp:99-100) passes an outgoing, non-derived damage event and rolls Chance(player, 706502): the DBC ProcChance 15, no timer; Proc (AscensionXorothEvents.cpp:169-175) casts 707131 on the caster. spell_proc 706502 ProcFlags 1048575 (rev_20260909_07_knight_of_xoroth_completion.sql:17). Trigger: Sever 501505, a landed damaging hit at the dummy.",
+      "dbc": {
+        "706502": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "706502": {
+          "ProcFlags": 1048575,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 706590,
+      "name": "Omen of Rage (periodic damage: Demonfire)",
+      "tooltip": "Periodic damage and healing done has a $h% chance to grant a stack of |cffff9933Demonfire|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 804169
+      },
+      "trigger_text": "Periodic damage",
+      "trials_per_attempt": 2,
+      "trials_per_attempt_source": "Curse of Xoroth 804169 Effect[0] aura 3 EffectAmplitude 3000 ms: a recast every 2 x 3000 + 500 ms restarts the tick timer, so each cast lands exactly two ticks (damage events 3 s and 6 s after it).",
+      "event_metric": "aura_stacks",
+      "stack_aura": 500906,
+      "stack_set": 0,
+      "stack_per_cast": 0,
+      "events_per_proc": 1,
+      "proc_spell": 500906,
+      "proc_spell_source": "Proc of 706590 calls Gain(player, 1) (AscensionXorothEvents.cpp:177-179), which adds one stack of Demonfire 500906; no spell is cast.",
+      "attempt_auras": [
+        {
+          "spell": 500906,
+          "stacks": 0,
+          "source": "Demonfire 500906 set to 0 before every cast: the stack read after the cast counts the Gain(player, 1) events (aura_stacks events, ADR 1254), six at most."
+        }
+      ],
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check (AscensionXorothEvents.cpp:79-81) passes a periodic event with damage or an effective heal and rolls Chance(player, 706590): the DBC ProcChance 10, no timer; Proc (AscensionXorothEvents.cpp:177-179) gains 1 Demonfire. spell_proc 706590 ProcFlags 1048575 (rev_20260909_07_knight_of_xoroth_completion.sql:18). Trigger: Curse of Xoroth 804169, a 15 s damage over time with a 3 s period; every tick is a trial.",
+      "dbc": {
+        "706590": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "706590": {
+          "ProcFlags": 1048575,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 704975,
+      "name": "Hell Blender (Meatsaw: Rage refund)",
+      "tooltip": "Casting |cFFFFFFFFMeatsaw|r now has a $h% chance to refund $/10;707376s1 Rage.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 578119
+      },
+      "trial_casts": true,
+      "trigger_text": "Casting Meatsaw",
+      "event_metric": "spell_energize_count",
+      "proc_spell": 707376,
+      "proc_spell_source": "Cast(player, player, 707376) (AscensionXorothAbilities.cpp:615-616), a Rage energize of 707376 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 with no damage or aura of its own; each energize event of 707376 is one proc.",
+      "events_per_proc": 1,
+      "energize_amounts": [
+        {
+          "power": 1,
+          "expected": 100,
+          "source": "707376 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 (Rage), BasePoints 99 + 1 = 100 internal units, shown as $/10;707376s1 = 10 Rage"
+        }
+      ],
+      "handler": "Cast hook (AscensionXorothAbilities.cpp:615-616) in the Xoroth cast script: a completed cast of Meatsaw (Named(info, 800340), the rank 578119 is a twin of it) rolls Chance(player, 704975): the DBC ProcChance 40, no timer, and casts 707376 on the caster; no spell_proc row. Trigger: Meatsaw 578119 at the dummy, a GCD-bound cast whose Rage is paid back before every attempt.",
+      "dbc": {
+        "704975": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 804345,
+      "name": "Demon's Blood (damage taken: Demon's Blood stack)",
+      "tooltip": "You are a demon.\r\n\r\nDamage taken has a $h% chance to generate $/10;521226s1 Rage and grant |cffffffffDemon's Blood|r for $800999d.@s:800999:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "trigger_text": "Damage taken",
+      "event_metric": "aura_stacks",
+      "stack_aura": 800999,
+      "stack_set": 0,
+      "stack_per_cast": 0,
+      "stack_cap": 10,
+      "events_per_proc": 1,
+      "proc_spell": 800999,
+      "proc_spell_source": "Proc of 804345 calls Blood(player) after casting 521226 (AscensionXorothEvents.cpp:188-190), which casts Demon's Blood 800999 on the caster and adds one stack; the stack read after a strike counts the procs.",
+      "attempt_auras": [
+        {
+          "spell": 800999,
+          "stacks": 0,
+          "source": "Demon's Blood 800999 set to 0 before every strike: the stack read after the strike interval counts the grants of one stack each (aura_stacks events, ADR 1279); a read at the 10-stack cap would void the part."
+        }
+      ],
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 804345 (AscensionXorothEvents.cpp:71-73) passes damage taken and rolls Chance(player, 804345): the DBC ProcChance 25; Proc (AscensionXorothEvents.cpp:188-190) casts 521226 and Blood(player), which casts 800999 (AscensionXoroth.cpp:162-163). Trigger: a stationary striker (creature 36) casts Light of the Naaru 41394 at the caster, full health before every strike; each landed hit is one trial.",
+      "dbc": {
+        "804345": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "804345": {
+          "ProcFlags": 1048575,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
@@ -313,9 +570,111 @@
   "rotation": [],
   "stack": [],
   "behaviours": [
-    {"spell": 801067, "kind": "metric_delta", "name": "Imprison (lasts 6 sec on a Demon player)", "variant": "duration_player", "label_suffix": "duration_player", "quote": "Imprison a Demon for $d (6 sec vs players), banishing them", "trigger_spell": 801067, "target": "enemy", "measure_actor": "enemy", "enemy_player_race": 2, "enemy_player_class": 9, "enemy_casts_before": [47241], "cast_in_before": false, "phase_auras": [[823764, 1, "caster", "caster"]], "metric": "aura_duration_ms", "fields": {"spell": 801067, "caster": "caster"}, "before_expected": 0, "expected": 6000, "tolerance": 1500, "wait_ms": 1800, "expire_ms": 500, "void_on_cast_failure": true, "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms on a creature and 6 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."},
-    {"spell": 804168, "kind": "metric_delta", "name": "Hellbound Leash (lasts 8 sec on a Demon player)", "variant": "duration_player", "label_suffix": "duration_player", "quote": "forcing it to do your bidding for $d (8 sec vs players).", "trigger_spell": 804168, "target": "enemy", "measure_actor": "enemy", "enemy_player_race": 2, "enemy_player_class": 9, "enemy_casts_before": [47241], "cast_in_before": false, "cast_power": 1000, "phase_auras": [[823764, 1, "caster", "caster"]], "metric": "aura_duration_ms", "fields": {"spell": 804168, "caster": "caster"}, "before_expected": 0, "expected": 8000, "tolerance": 1500, "wait_ms": 3300, "expire_ms": 500, "void_on_cast_failure": true, "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms on a creature and 8 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."},
-    {"spell": 807247, "kind": "metric_delta", "name": "Hellbound Charge (the Mounted Combat abilities are refused while riding)", "variant": "blocks_mounted_combat", "label_suffix": "blocks_mounted_combat", "quote": "Usable while indoors, but you cannot use your", "trigger_spell": 804702, "target": "caster", "measure_actor": "caster", "gate_spell": 807247, "after_auras": [[807248, 1, "caster", "caster"]], "metric": "cast_failure", "fields": {"spell": 804702}, "before_expected": 0, "expected": 22, "tolerance": 0, "wait_ms": 500, "expire_ms": 2000, "observe_source": "AscensionXorothAbilities.cpp OnSpellCheckCast refuses Dreadrider's Stomp 804702 with SPELL_FAILED_CASTER_AURASTATE (22) while the caster holds the Hellbound Charge ride 807248, which the cast of 807247 adds (OnSpellCast). The Warsteed 804703 (804702 CasterAuraSpell) is set before each Stomp. The ride is a fixture because a real Hellbound Charge cannot land while the Warsteed is up: 807247 lacks SPELL_ATTR0_ALLOW_WHILE_MOUNTED and is refused SPELL_FAILED_NOT_MOUNTED (64), and within the global cooldown of the first Stomp it is refused SPELL_FAILED_NOT_READY (67); cast unmounted it adds 807248 (lane F3 diagnosis g1/g2). expire_ms 2000 clears the 1500 ms global cooldown of the first Stomp. The indoors half is not testable (no indoor map)."},
+    {
+      "spell": 801067,
+      "kind": "metric_delta",
+      "name": "Imprison (lasts 6 sec on a Demon player)",
+      "variant": "duration_player",
+      "label_suffix": "duration_player",
+      "quote": "Imprison a Demon for $d (6 sec vs players), banishing them",
+      "trigger_spell": 801067,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 9,
+      "enemy_casts_before": [
+        47241
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801067,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 1500,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms on a creature and 6 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "name": "Hellbound Leash (lasts 8 sec on a Demon player)",
+      "variant": "duration_player",
+      "label_suffix": "duration_player",
+      "quote": "forcing it to do your bidding for $d (8 sec vs players).",
+      "trigger_spell": 804168,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 9,
+      "enemy_casts_before": [
+        47241
+      ],
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804168,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 1500,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms on a creature and 8 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."
+    },
+    {
+      "spell": 807247,
+      "kind": "metric_delta",
+      "name": "Hellbound Charge (the Mounted Combat abilities are refused while riding)",
+      "variant": "blocks_mounted_combat",
+      "label_suffix": "blocks_mounted_combat",
+      "quote": "Usable while indoors, but you cannot use your",
+      "trigger_spell": 804702,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 807247,
+      "after_auras": [
+        [
+          807248,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804702
+      },
+      "before_expected": 0,
+      "expected": 22,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "AscensionXorothAbilities.cpp OnSpellCheckCast refuses Dreadrider's Stomp 804702 with SPELL_FAILED_CASTER_AURASTATE (22) while the caster holds the Hellbound Charge ride 807248, which the cast of 807247 adds (OnSpellCast). The Warsteed 804703 (804702 CasterAuraSpell) is set before each Stomp. The ride is a fixture because a real Hellbound Charge cannot land while the Warsteed is up: 807247 lacks SPELL_ATTR0_ALLOW_WHILE_MOUNTED and is refused SPELL_FAILED_NOT_MOUNTED (64), and within the global cooldown of the first Stomp it is refused SPELL_FAILED_NOT_READY (67); cast unmounted it adds 807248 (lane F3 diagnosis g1/g2). expire_ms 2000 clears the 1500 ms global cooldown of the first Stomp. The indoors half is not testable (no indoor map)."
+    },
     {
       "kind": "metric_delta",
       "weapon_set": "Hellfire",
@@ -17374,8 +17733,502 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "War Pig 705020 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 1 (Physical), BasePoints 3 + 1 = 4 ($s1). Void Zone 92559 (Effect[0] SCHOOL_DAMAGE, SchoolMask 1 Physical, BasePoints 999 + 1 = 1000, DieSides 1, DmgClass 0: no roll, no attack power term, so it neither misses, crits nor meets armor) is cast at the dummy in both phases and learned by the caster as a precondition fixture. The Knight of Xoroth class tuning aura 887005 (Effect[0] aura 341, RealPointsPerLevel -0.4 x (60 - 10) = -20% at level 60) and the dummy's physical mitigation scale the hit (the control reading is about 730, judged only as the ratio); spell_damage_total is a running total, so the after reading is the control hit plus 1.04 times it: ratio 2.04 within 0.02, which excludes 1.0 (no effect) and 2.08 (8 percent)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578119,
+      "name": "Meatsaw (with Gash it applies Torn Flesh)",
+      "variant": "torn_flesh",
+      "label_suffix": "torn_flesh",
+      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
+      "trigger_spell": 578119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800341,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Meatsaw 578119 tooltip: the sentence applies Torn Flesh 800341 while 514169 (Gash, Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger spell 800341, ProcChance 100) is known. A real Meatsaw at the dummy before and after a real learn of 514169; Torn Flesh 800341 cast by the caster is read on the dummy: 0 without Gash, 1 with it.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_spell": 514169,
+      "cast_power": 1000
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300395,
+      "name": "Boiling Blood (healing received +25% aura after a Suffuse cast)",
+      "variant": "healing_amount",
+      "label_suffix": "healing_amount",
+      "quote": "Casting Suffuse now increases your healing received by $300394s1% for the first $300394d of it's duration.",
+      "trigger_spell": 801063,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 300394,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boiling Blood 300395 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 300394 (AscensionXorothAbilities.cpp:585-586 casts 300394 on the caster for a Suffuse 801063 cast while 300395 is known). 300394 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 24 + 1 = 25 ($300394s1), DurationIndex 32 = 6000 ms ($300394d). A real Suffuse with 3 Demonfire at the caster before and after a real learn of 300395.",
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 300395
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300395,
+      "name": "Boiling Blood (the healing received aura lasts 6 s)",
+      "variant": "healing_duration",
+      "label_suffix": "healing_duration",
+      "quote": "Casting Suffuse now increases your healing received by $300394s1% for the first $300394d of it's duration.",
+      "trigger_spell": 801063,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 300394
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boiling Blood 300395 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 300394 (AscensionXorothAbilities.cpp:585-586 casts 300394 on the caster for a Suffuse 801063 cast while 300395 is known). 300394 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 24 + 1 = 25 ($300394s1), DurationIndex 32 = 6000 ms ($300394d). A real Suffuse with 3 Demonfire at the caster before and after a real learn of 300395.",
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 300395
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300395,
+      "name": "Boiling Blood (a 1000 Greater Heal on the caster reads 1250 after a Suffuse)",
+      "variant": "healing_taken",
+      "label_suffix": "healing_taken",
+      "quote": "Casting Suffuse now increases your healing received by $300394s1% for the first $300394d of it's duration.",
+      "trigger_spell": 801063,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 2050,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1250,
+      "tolerance": 0.5,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boiling Blood 300395 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 300394 (AscensionXorothAbilities.cpp:585-586 casts 300394 on the caster for a Suffuse 801063 cast while 300395 is known). 300394 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 24 + 1 = 25 ($300394s1), DurationIndex 32 = 6000 ms ($300394d). A real Suffuse with 3 Demonfire at the caster before and after a real learn of 300395. The healing received of a 1000 Greater Heal 2050 read on the caster right after the cast: 1000 before, 1000 plus 25% after.",
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 300395
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705018,
+      "name": "Dismemberment (a Demonfire spender lowers the target's healing received by 20%)",
+      "variant": "healing_amount",
+      "label_suffix": "healing_amount",
+      "quote": "Damaging abilities that spend Demonfire now reduces the target's healing received by $705019s1% for $705019d.",
+      "trigger_spell": 803900,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 705019,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": -20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dismemberment 705018 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 705019 (AscensionXorothAbilities.cpp:454-455 casts 705019 on the target of a Demonfire spender, Skulltaker 803900 here, while 705018 is known). 705019 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints -21 + 1 = -20 ($705019s1 = 20), DurationIndex 31 = 8000 ms ($705019d). A real Skulltaker with 1 Demonfire at the dummy before and after a real learn of 705018; 705019 cast by the caster is read on the dummy.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705018
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705018,
+      "name": "Dismemberment (the healing received debuff lasts 8 s)",
+      "variant": "healing_duration",
+      "label_suffix": "healing_duration",
+      "quote": "Damaging abilities that spend Demonfire now reduces the target's healing received by $705019s1% for $705019d.",
+      "trigger_spell": 803900,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 705019,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dismemberment 705018 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 705019 (AscensionXorothAbilities.cpp:454-455 casts 705019 on the target of a Demonfire spender, Skulltaker 803900 here, while 705018 is known). 705019 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints -21 + 1 = -20 ($705019s1 = 20), DurationIndex 31 = 8000 ms ($705019d). A real Skulltaker with 1 Demonfire at the dummy before and after a real learn of 705018; 705019 cast by the caster is read on the dummy.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705018
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803334,
+      "name": "Melt (armor reduced by 4% per Demonfire consumed: 3 consumed, -12)",
+      "variant": "armor_amount",
+      "label_suffix": "armor_amount",
+      "quote": "Incinerate an enemy with hellish flames, reducing their Armor by $704217s1% per Demonfire consumed$?s680900[ and increasing their damage taken from your Blade of Xoroth and Flames of Xoroth by $680900s1%][] for $d.",
+      "trigger_spell": 803334,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803334,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": -12,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Melt 803334 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT misc 1 (armor), BasePoints 0 + 1; the cast script sets the amount to -4 per Demonfire consumed (AscensionXorothAbilities.cpp:426-427) with 704217 Effect[0] aura 107 BasePoints -5 + 1 = -4 ($704217s1 = 4). DurationIndex 106 = 24000 ms ($d). A real Melt with 3 Demonfire at the dummy: the aura amount is -12 and lasts 24 s.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803334,
+      "name": "Melt (the armor reduction lasts 24 s)",
+      "variant": "armor_duration",
+      "label_suffix": "armor_duration",
+      "quote": "Incinerate an enemy with hellish flames, reducing their Armor by $704217s1% per Demonfire consumed$?s680900[ and increasing their damage taken from your Blade of Xoroth and Flames of Xoroth by $680900s1%][] for $d.",
+      "trigger_spell": 803334,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803334,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 24000,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Melt 803334 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT misc 1 (armor), BasePoints 0 + 1; the cast script sets the amount to -4 per Demonfire consumed (AscensionXorothAbilities.cpp:426-427) with 704217 Effect[0] aura 107 BasePoints -5 + 1 = -4 ($704217s1 = 4). DurationIndex 106 = 24000 ms ($d). A real Melt with 3 Demonfire at the dummy: the aura amount is -12 and lasts 24 s.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578119,
+      "name": "Meatsaw (with Gash the Torn Flesh damage ticks hit the dummy)",
+      "variant": "torn_flesh_damage",
+      "label_suffix": "torn_flesh_damage",
+      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
+      "trigger_spell": 578119,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800341
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Second design for the torn_flesh entry: Torn Flesh 800341 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE; with Gash 514169 learned a real Meatsaw must be followed by damage events of 800341 from the caster. Read as the caster's damage events of 800341 after a real Meatsaw before and after a real learn of 514169.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_spell": 514169,
+      "cast_power": 1000,
+      "after_at_least": 1
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578119,
+      "name": "Meatsaw (Gash is applied on the caster once learned)",
+      "variant": "gash_applied",
+      "label_suffix": "gash_applied",
+      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
+      "trigger_spell": 578119,
+      "metric": "aura",
+      "fields": {
+        "spell": 514169,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control for the torn_flesh entries: Gash 514169 is a passive spell (Attributes PASSIVE) whose aura sits on the caster after the learn, so a missing Torn Flesh is not a missing learn.",
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 514169,
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300395,
+      "name": "Boiling Blood (a real Suffuse tick heals 25% more: 230 to 288)",
+      "variant": "heal_event",
+      "label_suffix": "heal_event",
+      "quote": "Casting Suffuse now increases your healing received by $300394s1% for the first $300394d of it's duration.",
+      "trigger_spell": 801063,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 801064
+      },
+      "before_expected": 230.38,
+      "expected": 287.975,
+      "tolerance": 2,
+      "wait_ms": 3500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "Boiling Blood 300395 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 300394 (AscensionXorothAbilities.cpp:585-586 casts 300394 on the caster for a Suffuse 801063 cast while 300395 is known). 300394 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 24 + 1 = 25 ($300394s1), DurationIndex 32 = 6000 ms ($300394d). A real Suffuse with 3 Demonfire at the caster before and after a real learn of 300395. The largest heal event of Suffuse's 801064 on the caster (first tick 3000 ms after the cast, inside the first 6000 ms of 300394) reads 230.38 without 300395 (the heal_event entry of 801063) and 230.38 x 1.25 = 287.975 after a real learn and a second cast (the maximum over both phases), caster at 30% health, regeneration off.",
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 300395,
+      "caster_health_pct": 30,
+      "disable_regeneration": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803334,
+      "name": "Melt (the dummy's armor falls by 12% with 3 Demonfire consumed)",
+      "variant": "armor_value",
+      "label_suffix": "armor_value",
+      "quote": "Incinerate an enemy with hellish flames, reducing their Armor by $704217s1% per Demonfire consumed",
+      "trigger_spell": 803334,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 50,
+      "expected": 44,
+      "expected_ratio": 0.88,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Melt 803334 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT misc 1 (armor), amount -4 per Demonfire consumed (AscensionXorothAbilities.cpp:426-427; 704217 Effect[0] BasePoints -5 + 1 = -4, $704217s1 = 4). The dummy's armor (Unit::GetArmor, the live value) is read before the cast (50) and after a real Melt with 3 Demonfire: 0.88 of it."
+    },
+    {
+      "spell": 680723,
+      "kind": "hit_ratio",
+      "name": "Brute Strength (critical Physical hits deal 10% more)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Increases your critical damage dealt with Physical attacks by $s1%",
+      "expected": 1.1,
+      "observe_spell": 501505,
+      "cast_power": 1000,
+      "control": {},
+      "treatment": {
+        "learn": [
+          680723
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "void_on_cast_failure": true,
+      "expected_source": "680723 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = 10 ($s1), the class contract fixes it at 10 on the Physical mask (AscensionXorothContracts.cpp:407-413). Unit::CalculateMeleeDamage / SpellCriticalDamageBonus (Unit.cpp:10752-10779): a melee critical doubles the hit (crit bonus = damage) and AddPct adds the mod to that doubled amount, so 2.0 x 1.10 = 2.2 of the plain hit against 2.0: expected mean ratio 2.2 / 2.0 = 1.10 of critical hits of Sever 501505 with the passive learned over the same hits without it (forced melee crits).",
+      "parts": 3
+    },
+    {
+      "spell": 704987,
+      "name": "Spiked Chains (the additional Chainwhip hit)",
+      "kind": "script_hit",
+      "quote": "Your Chainwhip now deals ${$806219m1*$<scalingbp>+$AP*.3} additional Physical damage,",
+      "hit_spell": 806219,
+      "casts": [
+        [
+          503365,
+          "dummy"
+        ]
+      ],
+      "settle_ms": 500,
+      "trials": 40,
+      "minimum_hits": 20,
+      "observe_source": "AscensionXorothAbilities.cpp:458-459: a Chainwhip hit (Named 800081, the rank 503365 is a twin) with 704987 known casts Spiked Chains 806219 at the target; 806219 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 320 + 1, DmgClass 2, Physical. Control: the same Chainwhip casts without 704987 (the hit spell hits on the dummy must count 0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Chainwhip (a successful interrupt refunds 20% of the cooldown: about 16000 ms left)",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "target_casts_before": [
+        12051
+      ],
+      "expected": 16000,
+      "tolerance": 1000,
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1). A real Chainwhip at a Kobold Vermin 6 (a Humanoid) that is channeling Evocation 12051: the cooldown read 600 ms after the cast is 20000 x 0.8 less the elapsed 600 ms, within 1000 of 16000."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Chainwhip (no refund without an interrupt: about 19400 ms left)",
+      "variant": "no_refund",
+      "label_suffix": "no_refund",
+      "expected": 19400,
+      "tolerance": 1000,
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1). Control: the same Chainwhip at the same Humanoid that casts nothing leaves the full 20000 ms less the elapsed 600 ms, within 1000 of 19400."
     }
-],
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
