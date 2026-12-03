@@ -2307,6 +2307,50 @@
       "wait_ms": 500,
       "expire_ms": 1600,
       "observe_source": "560410 Effect[1] aura 108 ADD_PCT_MODIFIER misc 8 (SPELLMOD_ALL_EFFECTS) BasePoints 24 + 1 = 25%, EffectSpellClassMask word 1 = 257 (Spell.dbc). Tower Formation 800317 Effect[1] aura 142 MOD_BASE_RESISTANCE_PCT (shield armor subclass mask) BasePoints 49 + 1 = 50%, read by Player::UpdateArmor (StatSystem.cpp:380-392) through the Guardian Tower aura: the shield 17190 armor 1212 (fixture_shield_sub6) x 12.5 points more with 560410 (integer amount 62 or 63, tolerance covers it). The caster's armor after a real cast of Tower Formation, before and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705379,
+      "name": "Bring Down The Hammer! (Heavy Blow bleeds 60% of the damage dealt: 20% x 3 ticks)",
+      "variant": "bleed_heavy_blow",
+      "label_suffix": "bleed_heavy_blow",
+      "quote": "Damage dealt by Heavy Blow now deals an additional $s1% of the damage dealt every $705380t1 sec for $705380d.",
+      "trigger_spell": 503125,
+      "gate_spell": 705379,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 705380,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.6,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 503125,
+          "target": "dummy",
+          "critical": true
+        },
+        "ratio": 0.6,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "705379 Effect[0] aura 354 (scripted to a dummy) BasePoints 19 + 1 = 20 ($s1) every $705380t1 = 1000 ms (Effect[0] amplitude) for $705380d = 3000 ms (DurationIndex 27): 3 ticks of 20% = 60% of the damage dealt (M-1-C item 3); AscensionGuardianEvents.cpp CarryBleed casts 705380 with the parent hit's damage x 20 / 100 per tick; 705380's own description (Shieldforge armor) is an unrelated DBC reuse, the claim is judged on 705379's text"
+      },
+      "observe_source": "705379 Bring Down The Hammer! Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT scripted to a dummy, trigger 705380 (SPELL_AURA_PERIODIC_DAMAGE every 1000 ms for 3000 ms). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Heavy Blow (any rank) by the player and casts 705380 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C), so the expectation is the share of the parent hit's final damage. Every Heavy Blow hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 705379 in the before phase: 0) against the damage of 503125 at the dummy: 60% within 2 points."
     }
   ],
   "player_observations": [],
