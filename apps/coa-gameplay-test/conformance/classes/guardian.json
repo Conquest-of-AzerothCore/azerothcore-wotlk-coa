@@ -2388,6 +2388,196 @@
       "expire_ms": 500,
       "observe_source": "803738 Effect[2] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 2 (Stamina), BasePoints 14 + 1 = 15% ($s3) (Spell.dbc). The Stamina of the caster (Vanguard set, 118 in the class file reference_stats) read before and after a real learn: 118 x 1.15 = 135.7, read exactly as stat_exact.",
       "expected_ratio": 1.15
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon (one block grants one stack)",
+      "variant": "one_block",
+      "label_suffix": "one_block",
+      "quote": "Blocking an attack grants you a stack of Paragon for $706516d.",
+      "trigger_spell": 60235,
+      "gate_spell": 706514,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706516,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706514 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), ProcFlags 40, ProcChance 100, internal cooldown 500 ms; 706516 Paragon StackAmount 10, DurationIndex 1; AscensionGuardianCompletion.cpp AddParagon casts 706516 per block and at 10 stacks removes it and casts 707138. One blocked melee strike of 2118233 (block 100 set by the harness) leaves one stack of 706516 on the caster; without the passive none.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon (0.5 s ICD: three blocks 100 ms apart grant one stack)",
+      "variant": "icd_burst",
+      "label_suffix": "icd_burst",
+      "quote": "Can only occur once every 0.5 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 706514,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706516,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706514 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), ProcFlags 40, ProcChance 100, internal cooldown 500 ms; 706516 Paragon StackAmount 10, DurationIndex 1; AscensionGuardianCompletion.cpp AddParagon casts 706516 per block and at 10 stacks removes it and casts 707138. Three blocked strikes 100 ms apart fall inside the 500 ms cooldown: one stack.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 3,
+        "wait_ms": 100
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon (three blocks 600 ms apart grant three stacks)",
+      "variant": "spaced_three",
+      "label_suffix": "spaced_three",
+      "quote": "Can only occur once every 0.5 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 706514,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706516,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706514 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), ProcFlags 40, ProcChance 100, internal cooldown 500 ms; 706516 Paragon StackAmount 10, DurationIndex 1; AscensionGuardianCompletion.cpp AddParagon casts 706516 per block and at 10 stacks removes it and casts 707138. Three blocked strikes 600 ms apart are each outside the 500 ms cooldown: three stacks.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 3,
+        "wait_ms": 600
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon (nine blocks keep nine stacks, no Smash)",
+      "variant": "nine_blocks",
+      "label_suffix": "nine_blocks",
+      "quote": "At $706516u stacks,",
+      "trigger_spell": 60235,
+      "gate_spell": 706514,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706516,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706514 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), ProcFlags 40, ProcChance 100, internal cooldown 500 ms; 706516 Paragon StackAmount 10, DurationIndex 1; AscensionGuardianCompletion.cpp AddParagon casts 706516 per block and at 10 stacks removes it and casts 707138. Nine blocked strikes 600 ms apart: nine stacks, 10 not reached.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 9,
+        "wait_ms": 600
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon (ten blocks give Paragon Smash 707138)",
+      "variant": "ten_blocks",
+      "label_suffix": "ten_blocks",
+      "quote": "your Heavy Blow transforms into Paragon Smash for $707138d.",
+      "trigger_spell": 60235,
+      "gate_spell": 706514,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707138,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706514 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), ProcFlags 40, ProcChance 100, internal cooldown 500 ms; 706516 Paragon StackAmount 10, DurationIndex 1; AscensionGuardianCompletion.cpp AddParagon casts 706516 per block and at 10 stacks removes it and casts 707138. Ten blocked strikes 600 ms apart reach 10 stacks: 706516 is removed and 707138 is applied.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 10,
+        "wait_ms": 600
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon (casting Heavy Blow grants 3 stacks)",
+      "variant": "heavy_blow_three",
+      "label_suffix": "heavy_blow_three",
+      "quote": "Casting Heavy Blow instantly grants 3 stacks of this effect.",
+      "trigger_spell": 503125,
+      "gate_spell": 706514,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706516,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "706514 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), ProcFlags 40, ProcChance 100, internal cooldown 500 ms; 706516 Paragon StackAmount 10, DurationIndex 1; AscensionGuardianCompletion.cpp AddParagon casts 706516 per block and at 10 stacks removes it and casts 707138. A real cast of Heavy Blow 503125 at the dummy (AscensionGuardianAbilities.cpp AddParagon(player, 3), non triggered cast) leaves 3 stacks.",
+      "cast_power": 100,
+      "disable_regeneration": true
     }
   ],
   "player_observations": [],
