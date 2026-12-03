@@ -15331,7 +15331,7 @@ class TargetCastsDispelTests(unittest.TestCase):
 
 def load_tests(loader, tests, pattern):
     from importlib import import_module
-    for name in ('test_script_hit_target_entry',):
+    for name in ('test_script_hit_target_entry', 'test_hit_ratio_caster_health'):
         tests.addTests(loader.loadTestsFromModule(import_module(name)))
     return tests
 

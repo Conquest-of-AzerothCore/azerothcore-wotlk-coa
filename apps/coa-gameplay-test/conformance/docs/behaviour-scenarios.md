@@ -270,6 +270,10 @@ A `cost_gate` entry's `after_cast_gap_ms` (ADR 0361) waits after each of its `af
 casts 1600 ms apart); the gaps count toward the attempt's wait.
 A `hit_ratio` arm's `target_health_pct` (ADR 0362) sets the dummy to that health percent before every trial's cast, so
 the arms differ by target health (Harvest Plague 583256: the tick at 50% against about 100%).
+A `hit_ratio` arm's `caster_health_pct` (ADR 1500, provisional) sets the casting player to that percent of the
+fixture maximum at the start of every trial, before the arm's auras, so the arms differ by caster health (Annihilation
+504581 with 712294: 80% or 30% against 50%). Both arms set it; it is refused with swings, another casting unit, a
+target health on the caster, or an entry-level `caster_health` or `caster_health_pct` key.
 A `metric_delta` entry's `player_ratings` (ADR 0363) sets class file ratings to other values for its scenario
 (Necromancy 804360: melee hit rating 0, so the Ghouls' swings are dodged and parried).
 `after_at_most` (with `after_at_least`) and [`player_spell_power`](metric_delta_options/player_spell_power.md)
