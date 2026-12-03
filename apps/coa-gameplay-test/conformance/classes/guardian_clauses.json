@@ -182,9 +182,13 @@
     "labels": [
       "301232 effect_value e1 #0",
       "301232 aura_amount e1 #0",
-      "301232 aura_duration_ms #1"
+      "301232 aura_duration_ms #1",
+      "301232 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 300860,
@@ -204,7 +208,8 @@
     "spell": 300927,
     "clause": "$?a800317[][]Requires Tower Formation",
     "labels": [
-      "300927 effect_value #2"
+      "300927 behaviour_cast_gate caster_aura_blocked",
+      "300927 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -216,7 +221,14 @@
       "ruling": null,
       "spell": 300927,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "300927 effect_value #2"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 300927,
@@ -336,7 +348,8 @@
     "spell": 500168,
     "clause": "$?a800317[][]Requires Tower Formation",
     "labels": [
-      "500168 effect_value #3"
+      "500168 behaviour_cast_gate caster_aura_blocked",
+      "500168 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -348,7 +361,14 @@
       "ruling": null,
       "spell": 500168,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "500168 effect_value #3"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 500168,
@@ -408,7 +428,8 @@
     "spell": 503350,
     "clause": "$?a803130[][]Requires Line Formation",
     "labels": [
-      "503350 effect_value #3"
+      "503350 behaviour_cast_gate caster_aura_blocked",
+      "503350 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -420,7 +441,14 @@
       "ruling": null,
       "spell": 503350,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "503350 effect_value #3"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 503350,
@@ -497,7 +525,8 @@
     "spell": 500257,
     "clause": "$?a800317[][]Requires Tower Formation",
     "labels": [
-      "500257 effect_value #1"
+      "500257 behaviour_cast_gate caster_aura_blocked",
+      "500257 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -509,7 +538,14 @@
       "ruling": null,
       "spell": 500257,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "500257 effect_value #1"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 500257,
@@ -952,9 +988,13 @@
     "clause": "Embrace your heroic and brave nature, increasing your Strength by $s2%",
     "labels": [
       "504149 effect_value e1 #0",
-      "504149 aura_amount e1 #0"
+      "504149 aura_amount e1 #0",
+      "504149 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504149,
@@ -962,15 +1002,21 @@
     "labels": [
       "504149 effect_value e2 #1",
       "504149 aura_amount e2 #1",
-      "504149 aura_duration_ms #2"
+      "504149 aura_duration_ms #2",
+      "504149 behaviour_metric_delta crit",
+      "504149 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504151,
     "clause": "$?a800317[][]Requires Tower Formation",
     "labels": [
-      "504151 effect_value #3"
+      "504151 behaviour_cast_gate caster_aura_blocked",
+      "504151 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -982,7 +1028,14 @@
       "ruling": null,
       "spell": 504151,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "504151 effect_value #3"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 504151,
@@ -1526,9 +1579,13 @@
     "labels": [
       "582535 effect_value e0 #0",
       "582535 aura_amount e0 #0",
-      "582535 aura_duration_ms #1"
+      "582535 aura_duration_ms #1",
+      "582535 behaviour_metric_delta fire_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 582536,
@@ -1536,9 +1593,13 @@
     "labels": [
       "582536 effect_value e0 #0",
       "582536 aura_amount e0 #0",
-      "582536 aura_duration_ms #1"
+      "582536 aura_duration_ms #1",
+      "582536 behaviour_metric_delta fire_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 582901,
@@ -1699,9 +1760,13 @@
     "labels": [
       "680280 effect_value e1 #0",
       "680280 aura_amount e1 #0",
-      "680280 aura_duration_ms #1"
+      "680280 aura_duration_ms #1",
+      "680280 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 704150,
@@ -2135,9 +2200,13 @@
     "spell": 705330,
     "clause": "Reduces the Energy cost of Standard of Valiance by $s1.",
     "labels": [
-      "705330 effect_value e0 #0"
+      "705330 effect_value e0 #0",
+      "705330 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 705331,
@@ -2344,17 +2413,25 @@
     "spell": 705368,
     "clause": "Increases your Strength by $s1%",
     "labels": [
-      "705368 effect_value e0 #0"
+      "705368 effect_value e0 #0",
+      "705368 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 705368,
     "clause": "and expertise by $s2.",
     "labels": [
-      "705368 effect_value e1 #1"
+      "705368 effect_value e1 #1",
+      "705368 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 705369,
@@ -2450,9 +2527,13 @@
     "spell": 706336,
     "clause": "and reduces its Energy cost by $s2%.",
     "labels": [
-      "706336 effect_value e1 #1"
+      "706336 effect_value e1 #1",
+      "706336 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 706514,
@@ -2557,9 +2638,13 @@
     "spell": 706639,
     "clause": "Increases your maximum health by $s1%.",
     "labels": [
-      "706639 effect_value e0 #0"
+      "706639 effect_value e0 #0",
+      "706639 behaviour_metric_delta max_health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 706805,
@@ -2662,7 +2747,8 @@
     "spell": 707170,
     "clause": "$?a800317[][]Requires Tower Formation",
     "labels": [
-      "707170 effect_value #2"
+      "707170 behaviour_cast_gate caster_aura_blocked",
+      "707170 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -2674,7 +2760,14 @@
       "ruling": null,
       "spell": 707170,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "707170 effect_value #2"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 707170,
@@ -2784,17 +2877,25 @@
     "spell": 707813,
     "clause": "Increases your Strength by $s1%",
     "labels": [
-      "707813 effect_value e0 #0"
+      "707813 effect_value e0 #0",
+      "707813 behaviour_metric_delta strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 707813,
     "clause": "and expertise by $s2.",
     "labels": [
-      "707813 effect_value e1 #1"
+      "707813 effect_value e1 #1",
+      "707813 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 707814,
@@ -3031,7 +3132,8 @@
     "spell": 800313,
     "clause": "$?a800317[][]Requires Tower Formation",
     "labels": [
-      "800313 effect_value #2"
+      "800313 behaviour_cast_gate caster_aura_blocked",
+      "800313 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -3043,7 +3145,14 @@
       "ruling": null,
       "spell": 800313,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "800313 effect_value #2"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 800313,
@@ -3342,7 +3451,8 @@
     "spell": 802188,
     "clause": "$?a803417[][]Requires Assault Formation",
     "labels": [
-      "802188 effect_value #3"
+      "802188 behaviour_cast_gate caster_aura_blocked",
+      "802188 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -3354,7 +3464,14 @@
       "ruling": null,
       "spell": 802188,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "802188 effect_value #3"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 802188,
@@ -3485,7 +3602,8 @@
     "spell": 802198,
     "clause": "$?a803130[][]Requires Line Formation",
     "labels": [
-      "802198 effect_value #1"
+      "802198 behaviour_cast_gate caster_aura_blocked",
+      "802198 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -3497,7 +3615,14 @@
       "ruling": null,
       "spell": 802198,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "802198 effect_value #1"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 802198,
@@ -3698,9 +3823,14 @@
     "spell": 802290,
     "clause": "Reduces the Energy cost of $?s92107[Ballad of the Conqueror][Pulverize] and $?s92107[Ballad of the Dragonslayer][Broad Sweep] by $s1.",
     "labels": [
-      "802290 effect_value e0 #0"
+      "802290 effect_value e0 #0",
+      "802290 behaviour_metric_delta pulverize_cost",
+      "802290 behaviour_metric_delta broad_sweep_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 802295,
@@ -3755,7 +3885,8 @@
     "spell": 802304,
     "clause": "$?a803417[][]Requires Assault Formation",
     "labels": [
-      "802304 effect_value #1"
+      "802304 behaviour_cast_gate caster_aura_blocked",
+      "802304 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -3767,7 +3898,14 @@
       "ruling": null,
       "spell": 802304,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "802304 effect_value #1"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 802304,
@@ -4371,7 +4509,8 @@
     "spell": 806220,
     "clause": "$?a803130[][]Requires Line Formation",
     "labels": [
-      "806220 effect_value #2"
+      "806220 behaviour_cast_gate caster_aura_blocked",
+      "806220 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -4383,7 +4522,14 @@
       "ruling": null,
       "spell": 806220,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "806220 effect_value #2"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 806220,
@@ -4424,9 +4570,13 @@
     "spell": 807346,
     "clause": "Increases your block value by $s1%.",
     "labels": [
-      "807346 effect_value e0 #0"
+      "807346 effect_value e0 #0",
+      "807346 behaviour_metric_delta block_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 807891,
