@@ -82,6 +82,7 @@ SIZED_ATTEMPTS = 'sized_attempts'
 EVENTS_BASELINE = 'events_baseline_per_attempt'
 CHANCE_REDUCTION = 'chance_reduction'
 STRIKER_SPELL_TRIALS = 'striker_spell_trials'
+PRESENCE_READ = 'presence_read'
 TRIAL_FIELD = 'trial'
 EFFECTIVE_HEAL = 'effective_heal'
 HEAL_POOL = 2000000000
@@ -1371,7 +1372,11 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         steps += striker_spell_steps(entry)
         steps += heal_guard_steps(entry)
     steps += proc_target_state.end_steps(aura, target_state) if target_state else []
-    if entry.get('aura_on_minion'):
+    if presence_read(entry):
+        read = presence_read(entry)
+        steps += [measurement(labels['aura'], CASTER, 'owned_creature_count', entry=read['entry'], spell=read['spell'],
+                              caster=CASTER)]
+    elif entry.get('aura_on_minion'):
         if minion_entry(entry) is None:
             raise ValueError(f'Proc {aura} reads its aura on a minion without a minion trigger')
         steps += [measurement(labels['aura'], CASTER, 'owned_creature_count', entry=minion_entry(entry), spell=aura,
@@ -1413,6 +1418,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
              **({EVENTS_BASELINE: events_baseline(entry)} if events_baseline(entry) else {}),
              'readings': [{key: reading[key] for key in ('name', 'labels', 'minus_events')}
                           for reading in trial_readings(entry)]}
+    if presence_read(entry):
+        model[PRESENCE_READ] = dict(presence_read(entry))
     if counts_charges(entry):
         model['charge_pool'] = charge_pool_label(aura)
     if counts_stacks(entry):
@@ -1502,6 +1509,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                  f', which a {plan.chance_pct:g}% roll passes with under {BASELINE_MISS_RISK:g} probability')
     if casts_self_buff(entry):
         rule += f'; active self-buff {aura} is cast on the caster before trials'
+    if presence_read(entry):
+        read = presence_read(entry)
+        rule += (f'; the aura read is the owned creature {read["entry"]} holding {read["spell"]} at the end of the '
+                 f'part, in place of {aura} (absent: the part is not counted)')
     if target_state:
         rule += proc_target_state.rule(target_state)
     if control_weapon(class_file, entry):
@@ -1564,6 +1575,19 @@ def energize_expectations(entry: dict, part: int, parts: int) -> list[Expectatio
         expectations.append(Expectation(f'{entry["aura"]} {PROC_ENERGIZE_CHECK} {amount["power"]}',
                                         PROC_ENERGIZE_CHECK, entry['aura'], entry['aura'], None, stated, rule, model))
     return expectations
+
+
+def presence_read(entry: dict) -> dict | None:
+    read = entry.get(PRESENCE_READ)
+    if read is None:
+        return None
+    if not isinstance(read, dict) or set(read) != {'entry', 'spell'} or any(
+            isinstance(read[key], bool) or not isinstance(read[key], int) or read[key] <= 0 for key in read):
+        raise ValueError(f'Proc {entry["aura"]} {PRESENCE_READ} is {{"entry", "spell"}}, two positive ids')
+    if entry['trigger']['action'] != MINION or not entry.get('aura_on_minion'):
+        raise ValueError(f'Proc {entry["aura"]} {PRESENCE_READ} replaces the minion aura read of a minion trigger '
+                         f'with aura_on_minion')
+    return read
 
 
 def proc_dummy_distance(entry: dict) -> float:

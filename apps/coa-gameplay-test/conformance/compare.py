@@ -1873,7 +1873,10 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     trials = sum(totals[label] for label in readings[0]['labels']) if no_hit else totals[labels['trials']]
     notes = f'{len(counted)} of {model["parts"]} parts'
     if without_aura:
-        notes += f'; aura {expectation.spell_id} absent in {", ".join(without_aura)}'
+        presence = model.get('presence_read')
+        absent = (f'minion {presence["entry"]} without {presence["spell"]}' if presence
+                  else f'aura {expectation.spell_id} absent')
+        notes += f'; {absent} in {", ".join(without_aura)}'
     if unmeasured:
         notes += f'; no proc measurements in {", ".join(unmeasured)}'
     if reasons:
