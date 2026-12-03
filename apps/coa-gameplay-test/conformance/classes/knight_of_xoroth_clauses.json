@@ -413,7 +413,7 @@
     "dropped_labels": [
       "300398 aura_amplitude_ms #2"
     ],
-    "reason": "The generic aura_amplitude_ms reader cannot read the amplitude of a foreign aura on the pet (unmodelled in C0). The $t2 interval is read by 300398 behaviour_metric_delta lesser_interval (pet_aura_amplitude_ms 5000, T4) and lesser_ticks (2 energize ticks of 806962 on the imp in 12 s, prove t5-3), the amount by lesser_mana (890 = 2 x 445, prove t5-3), with the imp's mana set to 0 after its summon (summoned_pet_power, ADR 1482)."
+    "reason": "The generic aura_amplitude_ms reader cannot read the amplitude of a foreign aura on the pet (unmodelled in C0). The $t2 interval is read by 300398 behaviour_metric_delta lesser_interval (pet_aura_amplitude_ms 5000, T4) and lesser_ticks (2 energize ticks of 806962 on the imp in 12 s, prove t5-3), the amount by lesser_mana (890 = 2 x 445, prove t5-3), with the imp's mana set to 0 after its summon (summoned_pet_power, ADR 1511)."
   },
   {
     "spell": 300398,
@@ -3206,7 +3206,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "t6-1",
     "dropped_labels": [],
-    "reason": "The C0 hit mean of Skulltaker 803900 now models the engine's effect order (weapon_percent_before_flat: roll x 70% + 136, SpellEffects.cpp:4750-4765) and the scripted Spender factor 1.2 at the one Demonfire each cast consumes (scripted_hit_factors, AscensionXorothAbilities.cpp:380, ADR 1484): 245.77 and 245.36 against 245.53, ok in both runs of t6-1."
+    "reason": "The C0 hit mean of Skulltaker 803900 now models the engine's effect order (weapon_percent_before_flat: roll x 70% + 136, SpellEffects.cpp:4750-4765) and the scripted Spender factor 1.2 at the one Demonfire each cast consumes (scripted_hit_factors, AscensionXorothAbilities.cpp:380, ADR 1513): 245.77 and 245.36 against 245.53, ok in both runs of t6-1."
   },
   {
     "spell": 803900,
@@ -4743,7 +4743,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "i6 m/q05 (lot M3 verdicts, no new run)",
     "dropped_labels": [],
-    "reason": "run_speed_rate now promises a mounted speed (coverage.STATE_PROMISES, ADR 1485): the M3 reads path_speed_1 1.44 and path_speed_5 2.4 (ok x2) count. Re-audit of the I-6 inputs with this work ledger: claim 333 behaviour, 290/74/50 (audit-333.json)."
+    "reason": "run_speed_rate now promises a mounted speed (coverage.STATE_PROMISES, ADR 1514): the M3 reads path_speed_1 1.44 and path_speed_5 2.4 (ok x2) count. Re-audit of the I-6 inputs with this work ledger: claim 333 behaviour, 290/74/50 (audit-333.json)."
   },
   {
     "spell": 804703,
@@ -4845,7 +4845,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "m1",
     "dropped_labels": [],
-    "reason": "Ally aura read of ADR 1487 with the ungrouped control: Dreadsteed 23161 reads 0 on the ally after the interaction while ungrouped and 1 once grouped with the caster, ok in both runs (AscensionXorothSummons.cpp:175-183)."
+    "reason": "Ally aura read of ADR 1516 with the ungrouped control: Dreadsteed 23161 reads 0 on the ally after the interaction while ungrouped and 1 once grouped with the caster, ok in both runs (AscensionXorothSummons.cpp:175-183)."
   },
   {
     "spell": 804785,
@@ -5434,7 +5434,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "e6c-03",
     "dropped_labels": [],
-    "reason": "The C0 compare reads 805703 effect_value #0 (the $h chance token) unmodelled. The chance is measured by 805703 proc_rate held 0, whose expected value is the derived 30 + 5 x 2 = 40% (per_stack_chance, ADR 1498: Seeking Flame's own 2 Demonfire are active when it deals damage): 0.4011 and 0.4019, interval inside [0.38, 0.42], both runs ok (prove e6c-03); a value_links row on the label is the other route (ADR 0610). M-10-B5 (integration I-10): the dropped chance-token label is restored and closed by a value_links row (ADR 0610) checked by the measuring label(s) named there."
+    "reason": "The C0 compare reads 805703 effect_value #0 (the $h chance token) unmodelled. The chance is measured by 805703 proc_rate held 0, whose expected value is the derived 30 + 5 x 2 = 40% (per_stack_chance, ADR 1527: Seeking Flame's own 2 Demonfire are active when it deals damage): 0.4011 and 0.4019, interval inside [0.38, 0.42], both runs ok (prove e6c-03); a value_links row on the label is the other route (ADR 0610). M-10-B5 (integration I-10): the dropped chance-token label is restored and closed by a value_links row (ADR 0610) checked by the measuring label(s) named there."
   },
   {
     "spell": 805703,

@@ -1,4 +1,4 @@
-# Summoned pet power (`metric_delta` `summoned_pet_power`, ADR 1482, provisional)
+# Summoned pet power (`metric_delta` `summoned_pet_power`, ADR 1511, provisional)
 
 `summoned_pet_power` is `{"power": 0 to 6, "value": n}` or absent. After the last setup cast of each phase (and its
 `setup_wait_ms`) the current pet's power of that type is set to `value` with the existing harness `set_power` step and

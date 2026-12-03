@@ -32,7 +32,7 @@ blocks strictly twice the normal shield block value (`2 * B` against `B`).
   requires `other == 0` and exact `normal_total == B * normal`, `critical_total == 2 * B * critical` (exact `2.0x`
   ratio; any deviation alerts), and judges `critical / all` with its 99% Wilson interval inside the G-20 band.
 
-## Setup casts (`setup_casts`, ADR 1480)
+## Setup casts (`setup_casts`, ADR 1509)
 
 - Optional `setup_casts` `{"spells": [...], "wait_ms": N, "creature": {"entry": E, "count": C}, "gap_ms": G?}`:
   before every combat window of both arms the caster waits `gap_ms` (default 0, for the previous window's creatures to

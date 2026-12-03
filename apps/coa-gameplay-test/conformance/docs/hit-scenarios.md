@@ -229,7 +229,7 @@ average multiplier over stacks `0, 1, ..., performed - 1`, since the buff is gra
 scenario part starts a fresh character (no stacks carry in). This is additive and class-agnostic: a class file that
 omits `self_stack_bonus` gets multiplier 1.0 (today's unstacked behaviour) for every rank.
 
-## Scripted hit factors (`scripted_hit_factors`, ADR 1484)
+## Scripted hit factors (`scripted_hit_factors`, ADR 1513)
 
 A class script can multiply a hit after the engine computed it, by an amount the tooltip states elsewhere ("Deals
 increased damage per Demonfire consumed"). Knight of Xoroth: `AscensionXorothAbilities.cpp:377-392`

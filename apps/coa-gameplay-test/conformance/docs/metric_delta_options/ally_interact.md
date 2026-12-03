@@ -17,7 +17,7 @@ the interaction distance of the creature with `ally_offsets`, so the step does n
   before phase's trigger and try come 0.9 x the DBC duration of `A` after the first try (refused), the after phase's
   1.1 x after it (accepted). The builder sets the first wait and refuses an `expire_ms` that misplaces the accepted
   try, naming the one that fits.
-- `{"entry": N, "aura": A}` (aura read, ADR 1487): `cast_in_before: true` and the ally's `aura` or `aura_apply_count`
+- `{"entry": N, "aura": A}` (aura read, ADR 1516): `cast_in_before: true` and the ally's `aura` or `aura_apply_count`
   of `A`. The before phase is the ungrouped control: the ally leaves the caster's group (`leave_group`), the caster
   casts the trigger and the ally interacts; the after phase groups the ally again (`group`) and repeats. Each
   interaction waits the trigger's DBC cast time plus 1500 ms after the cast.

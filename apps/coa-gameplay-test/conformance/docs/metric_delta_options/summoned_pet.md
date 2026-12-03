@@ -1,4 +1,4 @@
-# Summoned pet (`metric_delta` `summoned_pet`, ADR 1501, provisional)
+# Summoned pet (`metric_delta` `summoned_pet`, ADR 1530, provisional)
 
 `summoned_pet` is an object or absent. Absent, the scenario is unchanged.
 

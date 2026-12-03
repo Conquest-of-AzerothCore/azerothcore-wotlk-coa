@@ -1,4 +1,4 @@
-# Select ally (`metric_delta` `select_ally`, ADR 1497)
+# Select ally (`metric_delta` `select_ally`, ADR 1526)
 
 `select_ally` is the id of an ally player of the scenario (`ally`, `ally2`, ... from `ally_arm`). Right before every
 cast of the entry's `trigger_spell` by the caster, the scenario adds the harness `select` step (caster -> that ally,

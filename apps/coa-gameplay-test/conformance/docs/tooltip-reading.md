@@ -100,7 +100,7 @@ branch, empty, is read instead; see
 `text`, `effect_index` `None` and `spell_id` the spell they read: the referenced spell for its own tokens and for
 `$d $h $u $i $aN` without an id, the named spell otherwise. Zealotry 92108 thus shows `$s2` 80 of 801450. The mark of
 a multi-rank talent replacement's first rank reads the rank reached at the caster level instead
-(`CasterStats.replacement_ranks`, [ADR 1471](../../../docs/adr/1471-talent-replacement-ranks-are-chains-in-the-conformance-tool.md)):
+(`CasterStats.replacement_ranks`, [ADR 1500](../../../docs/adr/1500-talent-replacement-ranks-are-chains-in-the-conformance-tool.md)):
 Warbringer 570727 shows `${$m1+0}` 83 of 802586 at level 60. Their
 unreadable parts join `unreadable`. A markup stays unreadable, with its reason, when its flags are negative (the
 shift-reveal and partial renderings), when the spell is missing from the DBC set, when it closes a cycle, and when

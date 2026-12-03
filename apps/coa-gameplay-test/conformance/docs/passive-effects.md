@@ -240,7 +240,7 @@ chance 0 and 6%), Scourgebane (Holy, magic) 14 and 45 (2.93% and 8.93%), Physica
 
 An effect listed in the class file's `removed_own_effects` (ADR 0364, the effect a class contract sets to
 `Effect = 0`) that `classify` would otherwise give a plan is `unmodelled: effect a class contract removes
-(removed_own_effects)` with no plan (ADR 1474): the DBC still describes it, the live `SpellInfo` does not, so no
+(removed_own_effects)` with no plan (ADR 1503): the DBC still describes it, the live `SpellInfo` does not, so no
 probe reads it. An effect already unmodelled or closed keeps its own reason. Knight of
 Xoroth: Chop Shop 704953 and Boundless Fury 704954, effect 1. An effect whose aura a contract only replaces (Boundless
 Fury effect 0 turned into `SPELL_AURA_DUMMY`) stays an `unmodelled_effects` entry.

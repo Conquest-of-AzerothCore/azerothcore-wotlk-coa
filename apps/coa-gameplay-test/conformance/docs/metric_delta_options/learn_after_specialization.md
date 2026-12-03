@@ -1,4 +1,4 @@
-# Learn after specialization (`metric_delta` `learn_after_specialization`, ADR 1473)
+# Learn after specialization (`metric_delta` `learn_after_specialization`, ADR 1502)
 
 `learn_after_specialization` is a non-empty list of distinct spell ids. It requires `specialization` and runs at
 `ORDER = 28`, after `specialization` (`ORDER = 26`) and `unlearn_after_specialization` (`ORDER = 27`), emitting

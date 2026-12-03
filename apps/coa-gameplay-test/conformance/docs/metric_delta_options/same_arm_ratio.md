@@ -12,7 +12,7 @@ Refused: `M` with `fields` equal to the entry's own metric and fields, and `expe
 window holds only the after arm when the entry stops its events before each reading (an `attack_swings` entry stops
 attacking before its readings).
 
-`"parts": N` (ADR 1505, provisional; N >= 2, in place of `tolerance`, for `R` below 1) pools N identical
+`"parts": N` (ADR 1534, provisional; N >= 2, in place of `tolerance`, for `R` below 1) pools N identical
 scenarios under one label: `generate` writes them as `-part-<n>` and refuses an entry-level `parts` beside it. Each part
 keeps the checks above except the ratio; a part that is not `ok` decides the verdict (an alert first). The judge sums
 the reading's gains (events) and the gains of `M` (trials) over the parts; gains that are not whole counts with

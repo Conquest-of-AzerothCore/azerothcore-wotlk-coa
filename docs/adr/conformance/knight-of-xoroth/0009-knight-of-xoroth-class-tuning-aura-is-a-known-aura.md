@@ -7,7 +7,7 @@
 
 Every Knight of Xoroth damage read against the dummy came out at 0.8 of the tooltip formula: the C0 `hit_mean` alerts
 of 804169, 503365, 501505, 501518, 804702 and 560668 read 0.797 to 0.803, the 804169 periodic total 0.798, and the
-probe 1000 read 800. ADR 1475 recorded the Shieldgore 0.8 as untraced.
+probe 1000 read 800. ADR 1504 recorded the Shieldgore 0.8 as untraced.
 
 `Unit::SpellPctDamageModsDone` and `Unit::MeleeDamageBonusDone` start from
 `GetAscensionNormalTuningDamageMultiplier`, which multiplies every `SPELL_AURA_ASCENSION_MOD_PVE_DAMAGE_DONE_PCT`
@@ -25,7 +25,7 @@ hit means and periodic totals. The Knight class file had `known_auras: []`.
 
 The class file lists `known_auras: [887005]` and `probe_auras: [887037, 887038, 887039]`. Absolute damage amounts
 are judged as the tooltip formula x 0.80; ratios and slopes are unaffected. This is intended server tuning, not a
-defect, and ADR 1475's "untraced" 0.8 is the same aura.
+defect, and ADR 1504's "untraced" 0.8 is the same aura.
 
 ## Consequences
 

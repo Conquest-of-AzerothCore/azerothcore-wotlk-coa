@@ -1,4 +1,4 @@
-# `rage_per_swing` (metric_delta option, ADR 1494, provisional)
+# `rage_per_swing` (metric_delta option, ADR 1523, provisional)
 
 `"rage_per_swing": {"weapon_speed_ms": MS, "energize_spells": [S, ...]}` judges the Rage auto-attacks generate against
 the stock formula of `Unit::RewardRage`. The entry reads the caster's Rage (`metric: "power"`, `fields: {"power": 1}`)

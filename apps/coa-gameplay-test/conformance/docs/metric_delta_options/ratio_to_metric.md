@@ -19,7 +19,7 @@ increase of the reading over the after phase divided by the increase of the base
 plain ratio. Witch Doctor: Voodoo Strings 705910 `strike_share`, Master of Concoctions 801690 `master_share`, Malefic
 Arrow 707854 `arrow_heal`.
 
-`before_trigger` (ADR 1476, provisional, default false): the base of a judged reading is read right before the last
+`before_trigger` (ADR 1505, provisional, default false): the base of a judged reading is read right before the last
 cast of the entry's `trigger_spell` in that reading's phase (after its setup casts, health and phase auras), still
 labelled `<reading> ratio base`; a phase without that cast keeps the base right after its reading. Use it when the
 unit the base reads does not outlive the trigger cast (an owned creature sacrificed by it). The model and judge are
@@ -27,7 +27,7 @@ unchanged. Refused with `increments`, and when no judged reading follows a trigg
 Circle 805677 `heal_imp` (the 706753 heal from the imp entry 50301 over the imp's `owned_creature_max_health`, 0.25)
 and Soul Furnace 706758 `shield_imp` (the 706759 effect 2 absorb amount over it, 0.15).
 
-`zero_base_before` (ADR 1493, provisional, default false): with `increments` and an event-total measured metric
+`zero_base_before` (ADR 1522, provisional, default false): with `increments` and an event-total measured metric
 (`coverage.metric_evidence()` class `event`), a before reading whose base reads 0 is judged as the measured total
 itself instead of missing: no event without the spell is the control, and any event there alerts against
 `before_expected`. A missing base still leaves it missing; the after reading is unchanged. Refused without
