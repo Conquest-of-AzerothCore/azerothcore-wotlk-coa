@@ -86,7 +86,7 @@ class CostGatePowerChargesTests(unittest.TestCase):
     def test_power_charges_refuse_arms_the_chain_would_spend(self):
         for changes in ({'talent_aura_each_arm': False}, {'next_arm': True}, {'charges': 0}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
-                behaviour_scenario(load_class_file(GUARDIAN), heroism_entry(charges=2, **changes))
+                behaviour_scenario(load_class_file(GUARDIAN), heroism_entry(**{'charges': 2, **changes}))
 
 
 if __name__ == '__main__':
