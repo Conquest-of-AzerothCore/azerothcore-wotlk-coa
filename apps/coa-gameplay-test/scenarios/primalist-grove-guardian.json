@@ -158,14 +158,71 @@
       "stacks": 0
     },
     {
+      "action": "set_aura",
+      "label": "primalist uses War Mode, the ruleset players fight in",
+      "actor": "primalist",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "primalist",
       "enabled": true
     },
     {
+      "action": "set_aura",
+      "label": "ally uses War Mode, the ruleset players fight in",
+      "actor": "ally",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "ally",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy uses War Mode, the ruleset players fight in",
+      "actor": "enemy",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

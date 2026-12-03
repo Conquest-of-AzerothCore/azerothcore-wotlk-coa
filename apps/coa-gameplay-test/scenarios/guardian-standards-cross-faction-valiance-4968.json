@@ -55,6 +55,25 @@
       "o": 0
     },
     {
+      "action": "set_aura",
+      "label": "guardian uses War Mode, the ruleset players fight in",
+      "actor": "guardian",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "guardian",
       "enabled": true
@@ -67,6 +86,25 @@
       "y": -288.949,
       "z": 57.3053,
       "o": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "wh uses War Mode, the ruleset players fight in",
+      "actor": "wh",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -83,6 +121,25 @@
       "o": 0
     },
     {
+      "action": "set_aura",
+      "label": "horde uses War Mode, the ruleset players fight in",
+      "actor": "horde",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "horde",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "horde",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "horde",
       "enabled": true
@@ -95,6 +152,25 @@
       "y": -288.949,
       "z": 57.3053,
       "o": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "alliance uses War Mode, the ruleset players fight in",
+      "actor": "alliance",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "alliance",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "alliance",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

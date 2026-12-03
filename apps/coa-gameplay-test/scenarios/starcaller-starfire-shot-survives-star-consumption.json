@@ -11,7 +11,13 @@
   "steps": [
     { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
     { "action": "relocate", "label": "A ranged weapon attack needs room in front", "actor": "victim", "dx": 12.0 },
+    { "action": "set_aura", "label": "starcaller uses War Mode, the ruleset players fight in", "actor": "starcaller", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "starcaller", "enabled": true },
+    { "action": "set_aura", "label": "victim uses War Mode, the ruleset players fight in", "actor": "victim", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "victim", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "victim", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "victim", "enabled": true },
     { "action": "set_health", "actor": "victim", "maximum": 1000000, "value": 1000000 },
     { "action": "add_item", "label": "Starfire Shot needs a ranged weapon", "actor": "starcaller", "item": 2504 },

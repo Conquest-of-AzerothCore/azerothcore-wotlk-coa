@@ -25,7 +25,13 @@
     { "action": "set_health", "label": "Leave the ally room to be healed", "actor": "ally", "value": 1000 },
     { "action": "snapshot", "actor": "ally", "metric": "health", "save_as": "ally_health" },
     { "action": "snapshot", "actor": "cleric", "metric": "health", "save_as": "cleric_health" },
+    { "action": "set_aura", "label": "cleric uses War Mode, the ruleset players fight in", "actor": "cleric", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "cleric", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "cleric", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "cleric", "enabled": true },
+    { "action": "set_aura", "label": "attacker uses War Mode, the ruleset players fight in", "actor": "attacker", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "attacker", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "attacker", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "attacker", "enabled": true },
     { "action": "attack", "label": "A hostile player swings at the Sun Cleric", "actor": "attacker", "target": "cleric" },
     {

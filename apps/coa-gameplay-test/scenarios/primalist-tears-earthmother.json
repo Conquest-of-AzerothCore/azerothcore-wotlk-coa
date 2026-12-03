@@ -94,9 +94,47 @@
   "timeout_ms": 120000,
   "steps": [
     {
+      "action": "set_aura",
+      "label": "primalist uses War Mode, the ruleset players fight in",
+      "actor": "primalist",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "primalist",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy0 uses War Mode, the ruleset players fight in",
+      "actor": "enemy0",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy0",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy0",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -117,6 +155,25 @@
       "y": -288.949,
       "z": 57.3053,
       "o": 3.14159
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy1 uses War Mode, the ruleset players fight in",
+      "actor": "enemy1",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy1",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy1",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

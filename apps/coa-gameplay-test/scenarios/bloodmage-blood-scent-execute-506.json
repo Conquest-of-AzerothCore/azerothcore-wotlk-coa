@@ -40,9 +40,47 @@
       "ms": 5000
     },
     {
+      "action": "set_aura",
+      "label": "mage uses War Mode, the ruleset players fight in",
+      "actor": "mage",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "mage",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "dummy uses War Mode, the ruleset players fight in",
+      "actor": "dummy",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dummy",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dummy",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

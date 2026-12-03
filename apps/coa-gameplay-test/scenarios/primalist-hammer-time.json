@@ -53,9 +53,47 @@
   "timeout_ms": 180000,
   "steps": [
     {
+      "action": "set_aura",
+      "label": "primalist uses War Mode, the ruleset players fight in",
+      "actor": "primalist",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "primalist",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "target uses War Mode, the ruleset players fight in",
+      "actor": "target",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "target",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "target",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -78,6 +116,25 @@
       "value": 90000
     },
     {
+      "action": "set_aura",
+      "label": "extra1 uses War Mode, the ruleset players fight in",
+      "actor": "extra1",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra1",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra1",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "extra1",
       "enabled": true
@@ -96,6 +153,25 @@
       "actor": "extra1",
       "maximum": 100000,
       "value": 90000
+    },
+    {
+      "action": "set_aura",
+      "label": "extra2 uses War Mode, the ruleset players fight in",
+      "actor": "extra2",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra2",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra2",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -118,6 +194,25 @@
       "value": 90000
     },
     {
+      "action": "set_aura",
+      "label": "extra3 uses War Mode, the ruleset players fight in",
+      "actor": "extra3",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra3",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra3",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "extra3",
       "enabled": true
@@ -138,6 +233,25 @@
       "value": 90000
     },
     {
+      "action": "set_aura",
+      "label": "extra4 uses War Mode, the ruleset players fight in",
+      "actor": "extra4",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra4",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra4",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "extra4",
       "enabled": true
@@ -156,6 +270,25 @@
       "actor": "extra4",
       "maximum": 100000,
       "value": 90000
+    },
+    {
+      "action": "set_aura",
+      "label": "extra5 uses War Mode, the ruleset players fight in",
+      "actor": "extra5",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra5",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "extra5",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

@@ -37,14 +37,71 @@
       "ms": 3000
     },
     {
+      "action": "set_aura",
+      "label": "n uses War Mode, the ruleset players fight in",
+      "actor": "n",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "n",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "n",
       "enabled": true
     },
     {
+      "action": "set_aura",
+      "label": "mage uses War Mode, the ruleset players fight in",
+      "actor": "mage",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "mage",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "ally uses War Mode, the ruleset players fight in",
+      "actor": "ally",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

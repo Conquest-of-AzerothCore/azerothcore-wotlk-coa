@@ -68,9 +68,47 @@
       "ms": 3000
     },
     {
+      "action": "set_aura",
+      "label": "s uses War Mode, the ruleset players fight in",
+      "actor": "s",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "s",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "e uses War Mode, the ruleset players fight in",
+      "actor": "e",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "e",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "e",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

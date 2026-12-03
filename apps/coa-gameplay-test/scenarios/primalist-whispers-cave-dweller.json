@@ -194,9 +194,47 @@
       "equals": 0
     },
     {
+      "action": "set_aura",
+      "label": "base uses War Mode, the ruleset players fight in",
+      "actor": "base",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "base",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "base",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy0 uses War Mode, the ruleset players fight in",
+      "actor": "enemy0",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy0",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy0",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -329,9 +367,47 @@
       "equals": 1
     },
     {
+      "action": "set_aura",
+      "label": "rank1 uses War Mode, the ruleset players fight in",
+      "actor": "rank1",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "rank1",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "rank1",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "rank1",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy1 uses War Mode, the ruleset players fight in",
+      "actor": "enemy1",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy1",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy1",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -482,9 +558,47 @@
       "equals": 0
     },
     {
+      "action": "set_aura",
+      "label": "rank2 uses War Mode, the ruleset players fight in",
+      "actor": "rank2",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "rank2",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "rank2",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "rank2",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy2 uses War Mode, the ruleset players fight in",
+      "actor": "enemy2",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy2",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy2",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -635,9 +749,47 @@
       "equals": 0
     },
     {
+      "action": "set_aura",
+      "label": "removed uses War Mode, the ruleset players fight in",
+      "actor": "removed",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "removed",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "removed",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "removed",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy3 uses War Mode, the ruleset players fight in",
+      "actor": "enemy3",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy3",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy3",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

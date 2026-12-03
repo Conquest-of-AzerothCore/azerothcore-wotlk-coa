@@ -37,6 +37,25 @@
       "ms": 3000
     },
     {
+      "action": "set_aura",
+      "label": "p uses War Mode, the ruleset players fight in",
+      "actor": "p",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "p",
       "enabled": true
@@ -46,6 +65,25 @@
       "actor": "p",
       "value": 100000,
       "maximum": 100000
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy uses War Mode, the ruleset players fight in",
+      "actor": "enemy",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

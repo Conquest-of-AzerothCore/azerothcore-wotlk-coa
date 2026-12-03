@@ -58,9 +58,47 @@
       "command": "coa gamemode WildCard on Harnessa"
     },
     {
+      "action": "set_aura",
+      "label": "hero uses War Mode, the ruleset players fight in",
+      "actor": "hero",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "hero",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "defender uses War Mode, the ruleset players fight in",
+      "actor": "defender",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "defender",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "defender",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

@@ -48,9 +48,47 @@
       "spell": 500952
     },
     {
+      "action": "set_aura",
+      "label": "doctor uses War Mode, the ruleset players fight in",
+      "actor": "doctor",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "doctor",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "doctor",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "doctor",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "victim uses War Mode, the ruleset players fight in",
+      "actor": "victim",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "victim",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "victim",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

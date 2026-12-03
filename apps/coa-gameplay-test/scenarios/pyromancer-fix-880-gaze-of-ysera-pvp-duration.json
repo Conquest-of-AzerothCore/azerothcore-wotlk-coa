@@ -12,7 +12,13 @@
   ],
   "steps": [
     { "action": "learn", "actor": "pyro", "spell": 806148 },
+    { "action": "set_aura", "label": "pyro uses War Mode, the ruleset players fight in", "actor": "pyro", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "pyro", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "pyro", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "pyro", "enabled": true },
+    { "action": "set_aura", "label": "enemy uses War Mode, the ruleset players fight in", "actor": "enemy", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "enemy", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "enemy", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "enemy", "enabled": true },
     { "action": "teleport", "actor": "enemy", "map": 0, "x": -9614.06, "y": -288.949, "z": 57.3053, "o": 3.141593 },
     { "action": "wait", "ms": 1000 },
