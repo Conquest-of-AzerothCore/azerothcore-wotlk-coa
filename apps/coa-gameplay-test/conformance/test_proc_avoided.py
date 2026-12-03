@@ -377,7 +377,7 @@ class AvoidedProcPreconditionTest(unittest.TestCase):
 
     def test_an_attempt_aura_on_another_trigger_than_a_cast_or_an_avoided_swing_is_refused(self):
         from procs import attempt_auras
-        entry = {**self.entry, 'trigger': {'action': 'taken_hit'},
+        entry = {**self.entry, 'trigger': {'action': 'minion'},
                  'attempt_auras': [{'spell': self.CONDITION, 'stacks': 1, 'source': 'seeded'}]}
         with self.assertRaises(ValueError):
             attempt_auras(entry)
