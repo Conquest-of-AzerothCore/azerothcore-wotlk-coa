@@ -78,9 +78,14 @@
     "spell": 92104,
     "clause": "In addition, increases your total health by $706935s1% for each stack of Demon's Blood.",
     "labels": [
-      "92104 effect_value 706935e0 #2"
+      "92104 effect_value 706935e0 #2",
+      "92104 behaviour_metric_delta total_health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e2",
+    "dropped_labels": []
   },
   {
     "spell": 300374,
@@ -218,16 +223,18 @@
     "labels": [
       "300388 spell_duration 800341 #1",
       "300388 behaviour_metric_delta torn_flesh",
-      "300388 behaviour_hit_ratio ap_slope"
+      "300388 behaviour_hit_ratio ap_slope",
+      "300388 behaviour_metric_delta tick_total",
+      "300388 behaviour_metric_delta ap_ref"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "e6",
+    "source_prove": "e5b-02",
     "dropped_labels": [
       "300388 effect_value 800341e0 #0"
     ],
-    "reason": "The flat part of the bleed amount (800341 Effect[0] BasePoints 19 + 1 plus RealPointsPerLevel 1.0) is unmodelled in C0 (the label reads unmodelled); the clause is read by torn_flesh (aura 800341 on the dummy after a Shieldgore cast, absent before 300388 is learned) and ap_slope (0.075 x the attack power per tick, 120 at a 2000 attack power difference after the class tuning 0.8, prove e6); the flat base amount is not separately measured."
+    "reason": "Reproved by e5b-02 (integration I-8): metric_delta tick_total and ap_ref read the absolute amount of the bleed, 750 exact (2 x 5 x int(75.2)), with the 300388-unlearned control at 0. Earlier note (prove e6, superseded for the flat amount): The flat part of the bleed amount (800341 Effect[0] BasePoints 19 + 1 plus RealPointsPerLevel 1.0) is unmodelled in C0 (the label reads unmodelled); the clause is read by torn_flesh (aura 800341 on the dummy after a Shieldgore cast, absent before 300388 is learned) and ap_slope (0.075 x the attack power per tick, 120 at a 2000 attack power difference after the class tuning 0.8, prove e6); the flat base amount is not separately measured."
   },
   {
     "spell": 300390,
@@ -619,9 +626,15 @@
     "spell": 501490,
     "clause": "Hook an enemy, pulling them to you, dealing ${$m1+0+$AP*0.37125} Physical damage",
     "labels": [
-      "501490 effect_value e0 #0"
+      "501490 effect_value e0 #0",
+      "501490 behaviour_metric_delta direct_base",
+      "501490 behaviour_metric_delta direct_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5b-13",
+    "dropped_labels": []
   },
   {
     "spell": 501490,
@@ -856,9 +869,20 @@
     "spell": 524897,
     "clause": "Explode with hellish fire, dealing ${$m2+0+$STR*0.25+$spfi*.5+$AP*.1} Fire damage to nearby enemies,",
     "labels": [
-      "524897 effect_value e1 #0"
+      "524897 effect_value e1 #0",
+      "524897 hit_mean",
+      "524897 behaviour_metric_delta direct_base",
+      "524897 behaviour_metric_delta direct_ap",
+      "524897 behaviour_metric_delta direct_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "e5b-09",
+      "t6-1"
+    ],
+    "dropped_labels": []
   },
   {
     "spell": 524897,
@@ -1522,9 +1546,16 @@
     "spell": 704952,
     "clause": "Damage dealt by Meatsaw now increases the damage dealt by subsequent Meatsaws by $553279s1%",
     "labels": [
-      "704952 effect_value 553279e0 #0"
+      "704952 effect_value 553279e0 #0",
+      "704952 behaviour_hit_ratio butcher_1",
+      "704952 behaviour_hit_ratio butcher_3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "w1",
+    "dropped_labels": [],
+    "reason": "Kept data label 704952 effect_value 553279e0 #0 is ok in the C0 compare and not rejudged here. The stacks of 553279 are set to 0 before every trial in both arms (lane F4 diagnosis, incorrect test): butcher_1 expects (1.0 + 1.1) / 2 = 1.05 (measured 1.0489 / 1.0510) and butcher_3 (1.0 + 1.1 + 1.2 + 1.3) / 4 = 1.15 (1.1475 / 1.1526), ok in both runs."
   },
   {
     "spell": 704952,
@@ -1549,7 +1580,9 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f04"
+    "source_prove": "w1",
+    "dropped_labels": [],
+    "reason": "butcher_6_capped re-entered with the stacks cleared per trial: expected (1.0 + 1.1 + 1.2 + 1.3 + 1.4 + 1.5 + 1.5) / 7 = 1.2857, measured 1.2852 / 1.2839, ok in both runs; stacks_cap 5 ok."
   },
   {
     "spell": 704953,
@@ -1701,9 +1734,14 @@
     "spell": 704964,
     "clause": "Reduces the chance that you will lose your Path of Hellfire stacks from taking damage by $s1%",
     "labels": [
-      "704964 effect_value e0 #0"
+      "704964 effect_value e0 #0",
+      "704964 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5a-131",
+    "dropped_labels": []
   },
   {
     "spell": 704964,
@@ -1872,9 +1910,15 @@
     "spell": 704981,
     "clause": "Increases the critical damage of your Pestilences by $s1%.",
     "labels": [
-      "704981 effect_value e0 #0"
+      "704981 effect_value e0 #0",
+      "704981 behaviour_hit_ratio unleash_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "w2",
+    "dropped_labels": [],
+    "reason": "Kept data label 704981 effect_value e0 #0 is ok in the C0 compare and not rejudged here. Expected 2.30 / 1.65 = 1.3939 with 801054 Effect[1] aura 163 +10% at its DBC amount (lane F4 diagnosis, incorrect test): measured 1.3935 / 1.3932, ok in both runs."
   },
   {
     "spell": 704986,
@@ -2149,9 +2193,14 @@
     "clause": "Damaging abilities that spend Demonfire now reduces the target's healing received by $705019s1% for $705019d.",
     "labels": [
       "705018 effect_value 705019e0 #0",
-      "705018 spell_duration 705019 #1"
+      "705018 spell_duration 705019 #1",
+      "705018 behaviour_metric_delta heal_received"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5b-03",
+    "dropped_labels": []
   },
   {
     "spell": 705020,
@@ -2299,8 +2348,14 @@
   {
     "spell": 706502,
     "clause": "Scales with modifiers to Infernal Strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504581 behaviour_hit_ratio scales_infernal_strike"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5b-20",
+    "dropped_labels": []
   },
   {
     "spell": 706563,
@@ -2347,7 +2402,8 @@
     "clause": "Your Hellfire Imps now have a $h% chance on hit to launch a firebolt dealing ${$800444m1*$800444ppl1+$STR*.4} Fire damage",
     "labels": [
       "706565 effect_value #0",
-      "706565 effect_value 800444e0 #1"
+      "706565 effect_value 800444e0 #1",
+      "706565 proc_rate"
     ],
     "kind": "claim"
   },
@@ -2356,7 +2412,8 @@
     "clause": "and reducing enemy attack power by ${-($578318m1+$578318ppl1)} for $578318d.",
     "labels": [
       "706565 effect_value 578318e0 #2",
-      "706565 spell_duration 578318 #3"
+      "706565 spell_duration 578318 #3",
+      "706565 proc_rate"
     ],
     "kind": "claim"
   },
@@ -2618,9 +2675,14 @@
     "spell": 707614,
     "clause": "Increases your Rage generated from damage dealt by $s1%.",
     "labels": [
-      "707614 effect_value e0 #0"
+      "707614 effect_value e0 #0",
+      "707614 behaviour_metric_delta rage_per_swing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5a-207",
+    "dropped_labels": []
   },
   {
     "spell": 707631,
@@ -2637,9 +2699,16 @@
     "spell": 707632,
     "clause": "Your Burning Blade now affects $s1 additional attacks.",
     "labels": [
-      "707632 effect_value e0 #0"
+      "707632 effect_value e0 #0",
+      "707632 behaviour_metric_delta hits_df1_extra",
+      "707632 behaviour_metric_delta hits_df3_extra"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f5e",
+    "dropped_labels": [],
+    "reason": "Burning Blade 524920 now applies the caster's SPELLMOD_CHARGES to its 6 + Demonfire uses (M-8-A, class ADR 0011, commit 9d3dca43ab). Prove f5e, both runs: hits_df1_extra 7 -> 11 and hits_df3_extra 9 -> 13 with Burning Swings learned between the phases (gate_timing removed); controls 524920 charges_df1/df3 and hits_df1/df3 read 7 / 9 / 7 / 9."
   },
   {
     "spell": 707696,
@@ -2869,9 +2938,17 @@
     "spell": 503365,
     "clause": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
     "labels": [
-      "503365 effect_value 800835e0 #2"
+      "503365 effect_value 800835e0 #2",
+      "503365 behaviour_metric_delta refund_after",
+      "503365 behaviour_metric_delta refund_before",
+      "503365 behaviour_metric_delta no_refund_early",
+      "503365 behaviour_metric_delta no_refund_late"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5b-04",
+    "dropped_labels": []
   },
   {
     "spell": 803900,
@@ -3039,8 +3116,15 @@
   {
     "spell": 800710,
     "clause": "Scales with modifiers to Sever.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520005 behaviour_hit_ratio scales_hand_of_doom"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "w3",
+    "dropped_labels": [],
+    "reason": "Hand of Doom 704186 Effect[0] SPELLMOD_EFFECT2 +10 points on the 250% weapon percent of Brimstone Bludgeon: +4% (M-6-A4, not a defect). Expected 1.04, measured +3.83% and +3.61% over 498 trials per arm (99% intervals +2.97..+4.69 and +2.74..+4.47), ok in both runs. The first pair (w2, 332 trials per arm) was insufficient_trials, so the entry went to 3 parts."
   },
   {
     "spell": 800997,
@@ -3197,10 +3281,17 @@
     "spell": 801054,
     "clause": "Emanate a pestilence, increasing your critical damage by $s2%.",
     "labels": [
-      "801054 effect_value e1 #0",
-      "801054 aura_amount e1 #0"
+      "801054 aura_amount e1 #0",
+      "801054 behaviour_hit_ratio crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5b-16",
+    "dropped_labels": [
+      "801054 effect_value e1 #0"
+    ],
+    "reason": "The label reads not_measured in the base results; the same Effect[1] amount is read by 801054 aura_amount e1 #0 (ok) and judged against the stated 10% by the hit_ratio crit_damage entry (e5b-16, +9.83% and +9.79%, 99% interval inside the band, both runs)."
   },
   {
     "spell": 801054,
@@ -3224,10 +3315,21 @@
     "spell": 573448,
     "clause": "Burn up to $801003i enemies in front of you for ${$m1+0+$spfi*0.45+$AP*.15} Fire damage.",
     "labels": [
-      "573448 effect_value #0",
-      "573448 effect_value e0 #1"
+      "573448 effect_value e0 #1",
+      "573448 hit_mean",
+      "573448 behaviour_metric_delta direct_base",
+      "573448 behaviour_metric_delta direct_ap",
+      "573448 behaviour_metric_delta direct_sp",
+      "573448 effect_value #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "e5b-09",
+      "t6-1"
+    ],
+    "reason": "The effect_value label of the tooltip amount ${$m1+0+$spfi*0.45+$AP*.15} is unmodelled in C0 (the $spfi token cannot be read from the reference character); the amount is judged by the hit_mean of the Spender-factor model (ok in both runs of t6-1: 278.98 and 279.80 against 280.90) and by the metric_delta direct_base, direct_ap and direct_sp over 30 casts per phase (e5b-09: the flat 203 + 0.15 AP + 0.45 SP at 1.5 x 0.8, within 3%) Integration I-8 (M-9-E8): held unproven. The clause also promises \"up to $801003i enemies\" (MaxAffectedTargets 6), which no label proves (E5b gaps.md); the label 573448 effect_value #0 stays on the row, unreadable in C0, so the row does not count until E6a adds the count half."
   },
   {
     "spell": 573448,
@@ -3244,9 +3346,14 @@
     "spell": 573448,
     "clause": "@ifknown:704997:Infernal Strike blasts nearby enemies affected by this for bonus Fire damage.:ifknown@",
     "labels": [
+      "704997 script_hit 801037",
       "573448 effect_value #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5b-15",
+    "reason": "The effect_value label #2 of the blast amount (801037, $801037m1*$<scalingbp>+$spfi*0.1+$AP*0.05) is unreadable in C0 (272 measured, no model); the blast is judged by the script_hit of 704997: 40 and 38 usable hits of 801037 on the marked dummy, mean 65.5 and 67.8 against the model 66.25 (99% interval), 0 hits in the control arm without 704997 (prove e5b-15) Integration I-8 (M-9-E8): held unproven. The clause also promises \"nearby enemies\" (the chain beyond the marked target), which no label proves (E5b gaps.md); the label 573448 effect_value #2 stays on the row, unreadable in C0, so the row does not count until E6a adds the count half."
   },
   {
     "spell": 801061,
@@ -3305,7 +3412,9 @@
     "labels": [
       "801065 effect_value #0",
       "801065 effect_value 801019e0 #1",
-      "801065 spell_duration 801019 #2"
+      "801065 spell_duration 801019 #2",
+      "801065 proc_rate avoided blocked",
+      "801065 proc_rate avoided"
     ],
     "kind": "claim"
   },
@@ -3614,9 +3723,17 @@
     "clause": "the enemy will suffer ${$m1+0} Physical damage.",
     "labels": [
       "803185 effect_value e0 #2",
+      "803185 behaviour_metric_delta tick_damage",
+      "803185 behaviour_metric_delta ticks_full"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e5b-08",
+    "dropped_labels": [
       "803185 aura_amount e0 #2"
     ],
-    "kind": "claim"
+    "reason": "The aura amount readback (39 in the C0 compare) is the amount of one cast after the class tuning factor 887005 (a roll of 49 x 0.8 = 39.2), which the clause ${$m1+0} (48 or 49 before the tuning) does not state; the damage events are judged by tick_damage: one full cast of 803185 deals 216 in 6 ticks (35 per tick on the 48 roll, 36 on the 49 roll), the m1 mean 48.5 x 0.8 x (1 - 0.08759 armor reduction of the dummy) = 212.4 within 3%, ticks_full reads the 6 ticks (prove e5b-08)"
   },
   {
     "spell": 803185,
@@ -3970,16 +4087,17 @@
     "clause": "While active, $s2% of all damage it takes is redirected to you.",
     "labels": [
       "804168 effect_value e1 #2",
-      "804168 behaviour_metric_delta redirect_amount"
+      "804168 behaviour_metric_delta redirect_amount",
+      "804168 behaviour_metric_delta redirect_damage"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19",
+    "source_prove": "e5a-310",
     "dropped_labels": [
       "804168 aura_amount e1 #2"
     ],
-    "reason": "the 20% is read as the aura amount by the redirect_amount entry; the redirected damage itself is not read"
+    "reason": "the 20% is read as the aura amount by the redirect_amount entry and the redirected share by the redirect_damage entry (the charmed demon damages itself with 28601, the split lands on the Leash caster: 0.25 of the damage it keeps = 20/80, 0 before the Leash)"
   },
   {
     "spell": 804169,
@@ -4180,12 +4298,16 @@
     "clause": "Command your steed to stomp, dealing ${$m1+$AP*.55} Flamestrike Damage to nearby enemies.",
     "labels": [
       "804702 effect_value e0 #0",
-      "804702 hit_mean"
+      "804702 hit_mean",
+      "804702 behaviour_metric_delta stomp_0"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "t5-1",
+    "source_prove": [
+      "t5-1",
+      "q04"
+    ],
     "dropped_labels": []
   },
   {
@@ -4387,8 +4509,15 @@
   {
     "spell": 804774,
     "clause": "Allies can interact with the portal to mount a Dreadsteed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804774 behaviour_metric_delta ally_mount"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m1",
+    "dropped_labels": [],
+    "reason": "Ally aura read of ADR 1487 with the ungrouped control: Dreadsteed 23161 reads 0 on the ally after the interaction while ungrouped and 1 once grouped with the caster, ok in both runs (AscensionXorothSummons.cpp:175-183)."
   },
   {
     "spell": 804785,
@@ -5168,7 +5297,6 @@
     "spell": 807671,
     "clause": "Damage dealt is increased by an additional $707630s1% for each Demonfire you have active.",
     "labels": [
-      "807671 behaviour_hit_ratio per_demonfire",
       "807671 behaviour_hit_ratio per_demonfire_4",
       "807671 behaviour_hit_ratio per_demonfire_6"
     ],
@@ -5176,7 +5304,10 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p17",
-    "reason": "Pass 2 (M-3-A3): the Demonfire count is read when the damage is taken, after Seeking Flame generated its 2 Demonfire (Spell.cpp:2751 then 2913), so the stated +20% is measured as 1 + (20 + 2 x 10)/100 = 1.40 with 0 stacks and 1.70 with 3 stacks. Discriminating arms at 4 and 6 stacks both read 1.80 (1 + (20 + 6 x 10)/100), not 2.00: the 807671 term is 20, not 40. Not a defect; the pass-1 fix note is withdrawn."
+    "reason": "Pass 2 (M-3-A3): the Demonfire count is read when the damage is taken, after Seeking Flame generated its 2 Demonfire (Spell.cpp:2751 then 2913), so the stated +20% is measured as 1 + (20 + 2 x 10)/100 = 1.40 with 0 stacks and 1.70 with 3 stacks. Discriminating arms at 4 and 6 stacks both read 1.80 (1 + (20 + 6 x 10)/100), not 2.00: the 807671 term is 20, not 40. Not a defect; the pass-1 fix note is withdrawn. Integration I-8: the 3-stack entry per_demonfire was removed from the class file by H3 (77d4b3ada1) in favour of per_demonfire_4 and per_demonfire_6, which read the Demonfire count after Seeking Flame generated its 2; the clause is proved by those two labels.",
+    "dropped_labels": [
+      "807671 behaviour_hit_ratio per_demonfire"
+    ]
   },
   {
     "spell": 807730,
