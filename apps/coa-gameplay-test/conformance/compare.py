@@ -51,7 +51,7 @@ from expiry import BEHAVIOUR_EXPIRY, EXPIRY_KIND, combined_status, expiry_readin
 from hits import (CLOSED, HEAL, MEAN_HALF_WIDTH, SCHOOL_DAMAGE, UNMODELLED, WEAPON_FLAT_EFFECTS,
                   WEAPON_PERCENT_DAMAGE, Z_99, HitModel, Modifier, Unmodelled, magic_schools, measured_hit_model)
 from kinds import kind_judge, kind_pooled_judge
-from metric_delta_options import option_run, option_verdict
+from metric_delta_options import option_run, option_verdict, same_arm_ratio
 from mitigation import TargetProfile, expected_mitigation
 from observations import player_observations
 from tooltip_readings import player_tooltip_readings, reading_band, reading_for
@@ -3994,6 +3994,11 @@ def behaviour_trigger_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
     return replace(base, status=status, measured=with_delta, expected=expected, explanation=explanation)
 
 
+def same_arm_ratio_pooled_verdict(base: Verdict, runs: list[Run], model: dict) -> Verdict:
+    return same_arm_ratio.pooled_verdict(base, [behaviour_metric_delta_verdict(base, run, model) for run in runs],
+                                         model[same_arm_ratio.NAME])
+
+
 def behaviour_metric_delta_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
     run = option_run(run, model)
     verdict = option_verdict(forced_or_plain_metric_delta_verdict(base, run, model), run, model)
@@ -6679,7 +6684,8 @@ POOLED_CHECKS = frozenset({BEHAVIOUR_HIT_RATIO, BEHAVIOUR_TAKEN_HIT, BEHAVIOUR_C
 
 def pooled_parts(check: str, model: dict | None) -> bool:
     model = model or {}
-    return model.get('parts', 1) > 1 and (check in POOLED_CHECKS or kind_pooled_judge(model.get('kind')) is not None)
+    return model.get('parts', 1) > 1 and (check in POOLED_CHECKS or kind_pooled_judge(model.get('kind')) is not None
+                                          or check == BEHAVIOUR_METRIC_DELTA and same_arm_ratio.pooled(model))
 
 
 def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource | None = None,
@@ -6765,7 +6771,8 @@ def evaluate(manifest_path: Path, results_dir: Path, *, tooltips: TooltipSource 
                        expectation.check)
         present = [run for _, run, _ in parts if run is not None]
         kind_pooled = kind_pooled_judge((expectation.model or {}).get('kind'))
-        pooled_judge = (behaviour_hit_ratio_verdict if expectation.check == BEHAVIOUR_HIT_RATIO
+        pooled_judge = (same_arm_ratio_pooled_verdict if same_arm_ratio.pooled(expectation.model)
+                        else behaviour_hit_ratio_verdict if expectation.check == BEHAVIOUR_HIT_RATIO
                         else behaviour_crit_rate_pooled_verdict if expectation.check == BEHAVIOUR_CRIT_RATE
                         else kind_pooled if kind_pooled
                         else behaviour_taken_rate_verdict)
