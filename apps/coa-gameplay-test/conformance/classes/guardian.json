@@ -2584,6 +2584,147 @@
       "trials": 20,
       "void_on_cast_failure": true,
       "observe_source": "572820 Harrowing Taste (triggered by 572821 Effect[2]) Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 49 + 1 = 50% ($572820s2) on SpellClassMask word 2 4104 = the Ballads (574340 SpellFamilyFlags[2] 4096). 572820 is set on the caster by harness set_aura before every treatment cast (the Melody's own cast is proven by its gate); non-critical Ballad of the Conqueror hits averaged with and without it."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 574340,
+      "gate_spell": 505228,
+      "target": "dummy",
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "spell": 505228,
+      "name": "Knight's Song (a Ballad grants a grouped ally Knight's Song)",
+      "variant": "ally_aura",
+      "label_suffix": "ally_aura",
+      "quote": "Casting a Ballad now grants allies Knight's Song.",
+      "metric": "aura",
+      "fields": {
+        "spell": 807460
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "observe_source": "505228 Knight's Song Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 807460 on a Ballad cast (ProcChance 100); 807460 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1 (Armor), BasePoints 399 + 1 = 400 plus RealPointsPerLevel 25 x (60 - SpellLevel 30) = 750 (SpellInfo::CalcValue, per-level points as M-2-6 item 3), radius index 12. A grouped ally at the spawn holds 807460 after one Ballad (0 before the learn)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 574340,
+      "gate_spell": 505228,
+      "target": "dummy",
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "spell": 505228,
+      "name": "Knight's Song (armor of the ally +1150)",
+      "variant": "ally_armor",
+      "label_suffix": "ally_armor",
+      "quote": "Casting a Ballad now grants allies Knight's Song.",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 207,
+      "expected": 1357,
+      "expected_gain": 1150,
+      "tolerance": 2,
+      "observe_source": "505228 Knight's Song Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 807460 on a Ballad cast (ProcChance 100); 807460 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1 (Armor), BasePoints 399 + 1 = 400 plus RealPointsPerLevel 25 x (60 - SpellLevel 30) = 750 (SpellInfo::CalcValue, per-level points as M-2-6 item 3), radius index 12. Ally armor 207 (measured by the harness before the learn, p05 2026-12-03) gains 1150 = 400 + 25 x 30 after one Ballad; the tooltip $m1 reads 400 (text-align, status 2)."
+    },
+    {
+      "spell": 505201,
+      "kind": "hit_ratio",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "name": "War's Muse (melee critical damage +20%)",
+      "quote": "Increases your critical damage by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          505201
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 30,
+      "parts": 1,
+      "void_on_cast_failure": true,
+      "expected_source": "505201 War's Muse Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools), BasePoints 19 + 1 = 20% ($s1; Spell.dbc). Bonus-only scaling as the other crit-damage claims of the class (ADR 1441): a forced melee critical hit does 2.00x of the plain hit, 20% scales the 100% bonus: 2.2x, mean ratio 1.10 of forced-critical Broad Sweep 504182 hits at the dummy without and with 505201 learned."
+    },
+    {
+      "spell": 505201,
+      "kind": "hit_ratio",
+      "variant": "spell_crit",
+      "label_suffix": "spell_crit",
+      "name": "War's Muse (spell critical damage +20%)",
+      "quote": "Increases your critical damage by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          505201
+        ]
+      },
+      "critical": true,
+      "force_crit": "weapon",
+      "trials": 20,
+      "parts": 1,
+      "void_on_cast_failure": true,
+      "expected_source": "505201 War's Muse Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools), BasePoints 19 + 1 = 20% ($s1; Spell.dbc). Bonus-only scaling as the other crit-damage claims of the class (ADR 1441): Ballad of the Conqueror 574340 has DmgClass 2 (SPELL_DAMAGE_CLASS_MELEE, Spell.dbc), so its critical hit (forced through force_crit weapon, ADR 1456) does 2.00x of the plain hit and the 20% scales the 100% bonus: 2.2x, mean ratio 1.10 of forced-critical Ballad hits at the dummy without and with 505201 learned."
+    },
+    {
+      "spell": 803963,
+      "kind": "cast_state",
+      "name": "Liberation (usable while stunned)",
+      "quote": "Usable while stunned, feared, or polymorphed.",
+      "state_aura": 56,
+      "control_spell": 801774,
+      "blocked_result": 108
     }
   ],
   "player_observations": [],
