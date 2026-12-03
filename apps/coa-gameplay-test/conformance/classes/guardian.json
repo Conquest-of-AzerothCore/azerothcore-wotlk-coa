@@ -5886,6 +5886,33 @@
       "wait_ms": 200,
       "expire_ms": 11000,
       "observe_source": "804891 Shield Unit Effect[0] aura 354 (scripted to a dummy, M-1-C item 4) BasePoints 4 + 1 = 5 ($s1), trigger 572158 (aura 99 MOD_ATTACK_POWER, DurationIndex 3). aura_ascension_guardian_event fires on damage taken and casts 572158 with an amount of the damage taken x 5% (AscensionGuardianEvents.cpp:146-162; the code divides by 20 instead of reading the effect amount: an observation, equal to $s1 today). The 804891 spell_proc row has AttributesMask 0, so a triggered strike never reaches the check (Aura::GetProcEffectMask, M-3-1a): the striker casts Light of the Naaru 41394 untriggered (strike.triggered false, ADR 1536; 1100 exact Holy damage, non-crit via striker 16255 -100% crit) at the caster held at 100000 of 100000 health, far below the 20% maximum-health cap. Before learning 804891: no 572158 on the caster; after learning, one strike: 572158 present (1 stack)."
+    },
+    {
+      "spell": 500258,
+      "name": "Final Verdict (a killing blow resets the cooldown)",
+      "kind": "metric_delta",
+      "variant": "kill_reset",
+      "label_suffix": "kill_reset",
+      "quote": "Killing blows reset the cooldown of this ability.",
+      "trigger_spell": 500258,
+      "target": "dummy",
+      "metric": "client_cooldown_clears",
+      "fields": {
+        "spell": 500258
+      },
+      "cast_in_before": true,
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
+      "after_target_health": 1,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 31000,
+      "observe_source": "500258 Final Verdict: RecoveryTime 30000, TargetAuraState 13 (below 35% health), Effect[0] SCHOOL_DAMAGE (Spell.dbc). On a hit on a dead non-friendly target the class script calls RemoveSpellCooldown(500258, true) (AscensionGuardianAbilities.cpp:194-195), which sends SMSG_CLEAR_COOLDOWN; client_cooldown_clears counts a clear of 500258 that arrives while the client cooldown still runs. Control: dummy at 30% (phase_target_health_pct), Final Verdict lands and cannot kill the 50000000 dummy: 0 clears. Treatment: after_target_health 1 (ADR 1537), the cast kills the dummy: exactly 1 clear. expire_ms 31000 lets the control cast's 30 s cooldown end before the treatment's reset_cooldown fixture, so that fixture's clear is not counted."
     }
   ],
   "player_observations": [],
