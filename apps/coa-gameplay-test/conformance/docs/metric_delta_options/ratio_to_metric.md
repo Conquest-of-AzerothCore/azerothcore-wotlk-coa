@@ -33,3 +33,9 @@ itself instead of missing: no event without the spell is the control, and any ev
 `before_expected`. A missing base still leaves it missing; the after reading is unchanged. Refused without
 `increments` or on a state metric. Knight of Xoroth: Hellbound Leash 804168 `redirect_damage` (the 804168 split over
 the 28601 damage the demon keeps: 0 before, with no Leash and no self cast, and 20 / 80 = 0.25 after).
+
+`sum_fields` (ADR 1494, provisional): the fields of a second read of the base metric, read right after the base and
+added to it, so each judged reading is divided by the sum of the two reads (`<reading> ratio base part`). Refused with
+`increments` or `before_trigger`, or when it names the base read itself or the measured reading. Venomancer: Beetle
+Form 803183 `max_health_stats` (maximum health over Intellect plus Agility gains `$803216q2` / 100 = 5 on a real
+cast).

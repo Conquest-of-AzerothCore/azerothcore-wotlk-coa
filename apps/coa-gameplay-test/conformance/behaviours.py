@@ -17,6 +17,7 @@ from hits import (ARMOR_LABEL, DAMAGE_TAKEN, DRAIN_MS, HEAL_KINDS, MAIN_HAND, MA
                   SCHOOL_DAMAGE, magic_schools, model_record, reference_script_hit_model, resistance_label, timed)
 from kinds import kind_module, kind_names
 from metric_delta_options import shield_after_learn
+from metric_delta_options.use_time_contrast import class_model as use_time_class_model
 from metric_delta_options import (checked_options, forbids_expected, option_after_trigger_steps,
                                   option_attack_phase_steps, option_class_file, option_fixtures, option_model,
                                   option_phase_steps, option_setup_cast_steps, option_setup_cast_target,
@@ -1722,6 +1723,7 @@ class MetricDeltaStrike:
     reaction: int | None = None
     striker_entry: int | None = None
     attack_after: bool = False
+    melee_hit_bonus: bool = False
 
 
 def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
@@ -1742,7 +1744,8 @@ def striker_creature(class_file: dict, strike: 'MetricDeltaStrike') -> dict:
     return {'id': STRIKER, 'owner': CASTER,
             'entry': TAKEN_HIT_STRIKER_ENTRY if strike.striker_entry is None else strike.striker_entry,
             'level': class_file['level'], 'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE,
-            'reaction': 1 if strike.reaction is None else strike.reaction, 'spell_hit_bonus': 100}
+            'reaction': 1 if strike.reaction is None else strike.reaction, 'spell_hit_bonus': 100,
+            **({'melee_hit_bonus': 100} if strike.melee_hit_bonus else {})}
 
 
 SCRIPTED_CRIT_METRIC = 'spell_done_crit_chance_scripted'
@@ -1803,7 +1806,7 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
     if raw is None:
         return None
     unknown = set(raw) - {'spell', 'health', 'max_health', 'count', 'wait_ms', 'dx', 'after_trigger_ms', 'in_before',
-                          'owned_entry', 'reaction', 'striker_entry', 'attack_after'}
+                          'owned_entry', 'reaction', 'striker_entry', 'attack_after', 'melee_hit_bonus'}
     if unknown:
         raise ValueError(f'metric_delta strike fields {sorted(unknown)} are unknown')
     strike = MetricDeltaStrike(int(raw['spell']), int(raw['health']), int(raw['max_health']),
@@ -1811,7 +1814,10 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
                                None if raw.get('after_trigger_ms') is None else int(raw['after_trigger_ms']),
                                raw.get('in_before', False),
                                None if raw.get('owned_entry') is None else int(raw['owned_entry']),
-                               raw.get('reaction'), raw.get('striker_entry'), raw.get('attack_after', False))
+                               raw.get('reaction'), raw.get('striker_entry'), raw.get('attack_after', False),
+                               raw.get('melee_hit_bonus', False))
+    if type(strike.melee_hit_bonus) is not bool:
+        raise ValueError('metric_delta strike melee_hit_bonus is a boolean')
     if strike.striker_entry is not None and (type(strike.striker_entry) is not int or strike.striker_entry < 1):
         raise ValueError('metric_delta strike striker_entry names a positive creature entry')
     if strike.reaction is not None and (type(strike.reaction) is not int or strike.reaction not in (0, 1, 2)):
@@ -2369,6 +2375,9 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         if spec.strike.attack_after:
             scenario['contract'] += (' After its strikes in each phase the striker melees the caster '
                                      '(creature_attack), so it engages only after the setup and the equipment.')
+        if spec.strike.melee_hit_bonus:
+            scenario['contract'] += (' The striker\'s melee_hit_bonus is 100, so its melee strikes cannot miss the '
+                                     'caster.')
         if spec.strike.reaction is not None:
             scenario['contract'] += (f' The striker\'s react state is {reaction}, so it fights only through its '
                                      f'scripted casts.' if reaction == 0 else
@@ -2409,6 +2418,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         if spec.game_time[1] is not None:
             model['game_time'].update({'expired_label': expired_stamp, 'expired_window': list(spec.game_time[1])})
     model.update(option_model(spec))
+    model = use_time_class_model(class_file, spec, model)
     displayed = 'direction' if spec.expected is None else str(spec.expected)
     expectation = Expectation(label, BEHAVIOUR_METRIC_DELTA, spec.spell, spec.trigger_spell, None,
                               displayed, prose_rule(entry.quote, spec.spell), model)
@@ -4562,6 +4572,7 @@ class CostGateSpec:
     priming_arm_states: tuple[tuple[int, str, int], ...] = ()
     relocate_before_attempt: float | None = None
     rooted_dummy: bool = False
+    force_crit: str | None = None
     target_auras: tuple[tuple[int, int], ...] = ()
     location: dict | None = None
     cooldown_from_cast_end: bool = False
@@ -4987,6 +4998,8 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                                         rule, {**model, 'arm': 'released', 'reading': 'spell_mod_mutants'}))
     unit = 'power' if spec.resource == 'power' else 'ms after a cast'
     players = [{**player_fixture(class_file), 'allow_regeneration': False}]
+    if spec.force_crit is not None:
+        players[0][FORCE_CRIT_RATINGS[spec.force_crit]] = FORCED_CRIT_RATING
     if ALLY in (spec.target, *(target for _, target in (*spec.setup_casts, *spec.after_casts))):
         players.append({**player_fixture(class_file), 'id': ALLY})
     scenario = {
@@ -5035,6 +5048,9 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                     + (f' {[spell for spell, _ in spec.after_casts]} are cast {spec.after_wait_ms} ms after the '
                        f'priming cast, in every arm except {spec.spell} itself, which only the arms with it cast and '
                        f'learn.' if spec.after_casts else '')
+                    + (f' The caster holds {FORCED_CRIT_RATING} {FORCE_CRIT_RATINGS[spec.force_crit]} in every arm, '
+                       f'so every after cast strikes critically (a forced-crit fixture).'
+                       if spec.force_crit is not None else '')
                     + (f' This scenario runs the {spec.only_arm} arm alone, so no other arm leaves an aura or a cooldown '
                        f'behind.' if spec.only_arm else '')
                     + (f' Before the priming cast of {spec.gated_spell}, the auras {[aura for aura, _ in spec.priming_reads]} '
@@ -5121,8 +5137,19 @@ def cost_gate_spec(entry: dict) -> CostGateSpec:
                         cost_gate_extra_reads(entry), entry.get('only_arm'), cost_gate_priming_reads(entry),
                         cost_gate_area_dummies(entry), cost_gate_priming_arm_states(entry),
                         cost_gate_relocate_before_attempt(entry), cost_gate_rooted_dummy(entry),
-                        cost_gate_target_auras(entry), cost_gate_location(entry),
+                        cost_gate_force_crit(entry), cost_gate_target_auras(entry), cost_gate_location(entry),
                         cost_gate_cooldown_from_cast_end(entry), cost_gate_clear_excluding_aura(entry))
+
+
+def cost_gate_force_crit(entry: dict) -> str | None:
+    raw = entry.get('force_crit')
+    if raw is None:
+        return None
+    if raw not in FORCE_CRIT_RATINGS or entry.get('resource') != 'cooldown' or not entry.get('after_casts') \
+            or entry.get('resets'):
+        raise ValueError(f'{entry["spell"]} cost_gate force_crit is one of {sorted(FORCE_CRIT_RATINGS)} on a cooldown '
+                         f'gate cut by after_casts, with no reset, not {raw!r}')
+    return raw
 
 
 def cost_gate_cooldown_from_cast_end(entry: dict) -> bool:
@@ -5525,13 +5552,25 @@ def cast_gate_spec(entry: dict) -> CastGateSpec:
 SPELL_FAILED_ONLY_OUTDOORS = 93
 SPELL_FAILED_ONLY_MOUNTED = 91
 SPELL_FAILED_AFFECTING_COMBAT = 1
+SPELL_FAILED_NOT_IN_ARENA = 151
 NOT_IN_COMBAT_ONLY_PEACEFUL = 0x10000000
+NOT_IN_ARENA_OR_RATED_BATTLEGROUND = 0x10000
+IGNORE_DEFAULT_ARENA_RESTRICTIONS = 0x20000
+ARENA_DEFAULT_RECOVERY_MS = 600000
 CAST_CONDITION_OUTDOORS = 'outdoors'
 CAST_CONDITION_MOUNTED = 'mounted'
 CAST_CONDITION_AVOIDED = 'avoided'
 CAST_CONDITION_OUT_OF_COMBAT = 'out_of_combat'
+CAST_CONDITION_NOT_IN_ARENA = 'not_in_arena'
 CAST_CONDITIONS = (CAST_CONDITION_OUTDOORS, CAST_CONDITION_MOUNTED, CAST_CONDITION_AVOIDED,
-                   CAST_CONDITION_OUT_OF_COMBAT)
+                   CAST_CONDITION_OUT_OF_COMBAT, CAST_CONDITION_NOT_IN_ARENA)
+WAR_GAMES_TERI_ENTRY = 9990001
+WAR_GAMES_TERI = 'teri'
+WAR_GAMES_RIVAL = 'rival'
+WAR_GAMES_NAGRAND_OPTION = 1
+WAR_GAMES_ACCEPT_OPTION = 0
+WAR_GAMES_CHALLENGE_WITHIN_MS = 3000
+WAR_GAMES_ENTER_WITHIN_MS = 30000
 AVOIDING_ATTACKER = 'attacker'
 AVOIDING_ROOT = 42716
 AVOIDING_DODGE = 26669
@@ -5553,6 +5592,7 @@ class CastConditionSpec:
     learn: tuple[int, ...] = ()
     target: str = CASTER
     corpse: tuple[int, int, float, int] | None = None
+    dead_target: bool = False
 
 
 def cast_condition_corpse(raw) -> tuple[int, int, float, int]:
@@ -5576,11 +5616,12 @@ def cast_condition_label(spell: int, moment: str) -> str:
     return f'{spell} cast_condition {moment}'
 
 
-def cast_condition_attempt(spell: int, facts, moment: str, target: str = CASTER) -> list[dict]:
+def cast_condition_attempt(spell: int, facts, moment: str, target: str = CASTER,
+                           wait_ms: int = CAST_GATE_WAIT_MS) -> list[dict]:
     label = cast_condition_label(spell, moment)
     return ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spell}] + cast_gate_power_step(facts)
             + [{'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': target},
-               {'action': 'wait', 'ms': CAST_GATE_WAIT_MS},
+               {'action': 'wait', 'ms': wait_ms},
                measurement(label, CASTER, 'cast_failure', spell=spell)])
 
 
@@ -5653,6 +5694,91 @@ def cast_condition_scenario(class_file: dict, spec: CastConditionSpec) -> tuple[
                         prose_rule(entry.quote, spec.spell), allowed_model),
         ]
         return timed(scenario, waited_ms(steps)), expectations
+    if spec.condition == CAST_CONDITION_NOT_IN_ARENA:
+        attr4 = int(records.field('Spell', spec.spell, 'AttributesEx4') or 0)
+        recovery_ms = facts.recast_ms
+        if not (attr4 & NOT_IN_ARENA_OR_RATED_BATTLEGROUND
+                or (recovery_ms >= ARENA_DEFAULT_RECOVERY_MS and not (attr4 & IGNORE_DEFAULT_ARENA_RESTRICTIONS))):
+            raise ValueError(f'{spec.spell} cast_condition {CAST_CONDITION_NOT_IN_ARENA} needs '
+                             f'SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND or a >= 10 min RecoveryTime')
+        arena_allowed = cast_condition_label(spec.spell, 'arena_allowed')
+        arena_blocked = cast_condition_label(spec.spell, 'arena_blocked')
+        ally_arena_blocked = cast_condition_label(spec.spell, 'ally_arena_blocked')
+        target_alive_allowed = cast_condition_label(spec.spell, 'target_alive_allowed')
+        target_alive_blocked = cast_condition_label(spec.spell, 'target_alive_blocked')
+        learned = list(dict.fromkeys((spec.spell, *spec.learn)))
+        players = [player_fixture(class_file)]
+        if spec.target == ALLY:
+            players.append({**player_fixture(class_file), 'id': ALLY})
+        players.append({**player_fixture(class_file), 'id': WAR_GAMES_RIVAL})
+        creatures = [creature_fixture(class_file),
+                     {'id': WAR_GAMES_TERI, 'owner': CASTER, 'entry': WAR_GAMES_TERI_ENTRY, 'distance': 2,
+                      'faction': 35}]
+        allowed_pre = ([{'action': 'die', 'actor': ALLY}] if spec.dead_target else []) + [
+            measurement(arena_allowed, CASTER, 'in_arena')]
+        if spec.dead_target:
+            allowed_pre.append(measurement(target_alive_allowed, ALLY, 'alive'))
+        revive_steps = (resurrect_response('accept the resurrection before entering the arena') if spec.dead_target
+                        else [{'action': 'cancel_aura', 'actor': CASTER, 'spell': spec.spell},
+                              {'action': 'wait', 'ms': GCD_WAIT_MS}])
+        enter_arena = (([{'action': 'group', 'actor': CASTER, 'target': ALLY}] if spec.target == ALLY else [])
+                       + [{'action': 'gossip_hello', 'actor': CASTER, 'target': WAR_GAMES_TERI},
+                          {'action': 'gossip_select', 'actor': CASTER, 'option': WAR_GAMES_NAGRAND_OPTION,
+                           'code_actor': WAR_GAMES_RIVAL},
+                          {'action': 'assert', 'label': 'rival sees the wargame challenge',
+                           'actor': WAR_GAMES_RIVAL, 'metric': 'gossip_options', 'equals': 2,
+                           'within_ms': WAR_GAMES_CHALLENGE_WITHIN_MS},
+                          {'action': 'gossip_select', 'actor': WAR_GAMES_RIVAL, 'option': WAR_GAMES_ACCEPT_OPTION},
+                          {'action': 'assert', 'label': 'caster enters the arena', 'actor': CASTER,
+                           'metric': 'in_arena', 'equals': 1, 'within_ms': WAR_GAMES_ENTER_WITHIN_MS}]
+                       + ([{'action': 'assert', 'label': 'ally enters the arena', 'actor': ALLY,
+                            'metric': 'in_arena', 'equals': 1, 'within_ms': WAR_GAMES_ENTER_WITHIN_MS}]
+                          if spec.target == ALLY else []))
+        blocked_pre = ([{'action': 'die', 'actor': ALLY}] if spec.dead_target else []) + [
+            measurement(arena_blocked, CASTER, 'in_arena')]
+        if spec.target == ALLY:
+            blocked_pre.append(measurement(ally_arena_blocked, ALLY, 'in_arena'))
+        if spec.dead_target:
+            blocked_pre.append(measurement(target_alive_blocked, ALLY, 'alive'))
+        steps = (base_steps(class_file)
+                 + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
+                 + allowed_pre
+                 + required_aura_steps(facts)
+                 + cast_condition_attempt(spec.spell, facts, 'allowed', target=spec.target,
+                                          wait_ms=facts.cast_time_ms + CAST_GATE_WAIT_MS)
+                 + revive_steps
+                 + enter_arena
+                 + blocked_pre
+                 + required_aura_steps(facts)
+                 + cast_condition_attempt(spec.spell, facts, 'blocked', target=spec.target))
+        allowed_void = {arena_allowed: 0, **({target_alive_allowed: 0} if spec.dead_target else {})}
+        blocked_void = {arena_blocked: 1,
+                        **({ally_arena_blocked: 1} if spec.target == ALLY else {}),
+                        **({target_alive_blocked: 0} if spec.dead_target else {})}
+        target_note = ' on a dead ally' if spec.dead_target else f' on {spec.target}'
+        scenario = {
+            'schema': 1,
+            'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cast condition',
+            'contract': (f'Outside-arena and inside-arena cast-attempt check of {spec.spell}\'s own "{spec.quote}" '
+                         f'clause (Spell::CheckCast SPELL_FAILED_NOT_IN_ARENA {spec.blocked_result}): outside an '
+                         f'arena (in_arena 0) the spell is attempted{target_note}, expecting {NO_CAST_FAILURE} (no '
+                         f'failure), then Teri Glozilk ({WAR_GAMES_TERI_ENTRY}) sends the caster'
+                         f'{" and grouped ally" if spec.target == ALLY else ""} into a private Nagrand Arena War Game '
+                         f'against a consenting rival (in_arena 1) and the same cast is attempted{target_note}, '
+                         f'expecting refusal with code {spec.blocked_result} (SPELL_FAILED_NOT_IN_ARENA). Each arm '
+                         f'verifies its arena and target preconditions and is unmeasured if they did not hold.'),
+            'players': players,
+            'creatures': creatures,
+            'steps': steps}
+        blocked_model = {'kind': 'cast_condition', 'quote': entry.quote, 'priming_void': blocked_void}
+        allowed_model = {'kind': 'cast_condition', 'quote': entry.quote, 'priming_void': allowed_void}
+        expectations = [
+            Expectation(blocked_label, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.spell, None,
+                        str(spec.blocked_result), prose_rule(entry.quote, spec.spell), blocked_model),
+            Expectation(allowed_label, BEHAVIOUR_CAST_CONDITION, spec.spell, spec.spell, None, str(NO_CAST_FAILURE),
+                        prose_rule(entry.quote, spec.spell), allowed_model),
+        ]
+        return timed(scenario, waited_ms(steps) + WAR_GAMES_ENTER_WITHIN_MS), expectations
     if spec.condition == CAST_CONDITION_OUTDOORS:
         setup_blocked = [{'action': 'teleport', 'actor': CASTER, **INDOOR_LOCATION},
                          {'action': 'wait', 'ms': 2000}]
@@ -5711,27 +5837,38 @@ def cast_condition_scenario(class_file: dict, spec: CastConditionSpec) -> tuple[
 
 def cast_condition_spec(entry: dict) -> CastConditionSpec:
     condition = entry['condition']
-    blocked_result = entry.get('blocked_result', SPELL_FAILED_AFFECTING_COMBAT
-                               if condition == CAST_CONDITION_OUT_OF_COMBAT else None)
+    default_blocked = (SPELL_FAILED_AFFECTING_COMBAT if condition == CAST_CONDITION_OUT_OF_COMBAT
+                       else SPELL_FAILED_NOT_IN_ARENA if condition == CAST_CONDITION_NOT_IN_ARENA else None)
+    blocked_result = entry.get('blocked_result', default_blocked)
     if condition == CAST_CONDITION_OUT_OF_COMBAT and blocked_result != SPELL_FAILED_AFFECTING_COMBAT:
         raise ValueError(f'{entry["spell"]} cast_condition {CAST_CONDITION_OUT_OF_COMBAT} expects '
                          f'blocked_result {SPELL_FAILED_AFFECTING_COMBAT}, not {blocked_result!r}')
+    if condition == CAST_CONDITION_NOT_IN_ARENA and blocked_result != SPELL_FAILED_NOT_IN_ARENA:
+        raise ValueError(f'{entry["spell"]} cast_condition {CAST_CONDITION_NOT_IN_ARENA} expects '
+                         f'blocked_result {SPELL_FAILED_NOT_IN_ARENA}, not {blocked_result!r}')
     if blocked_result is None:
         raise KeyError('blocked_result')
     target = entry.get('target', CASTER)
-    if target not in (CASTER, TARGET):
-        raise ValueError(f'{entry["spell"]} cast_condition target must be {CASTER!r} or {TARGET!r}, not {target!r}')
-    if target != CASTER and condition != CAST_CONDITION_OUT_OF_COMBAT:
+    allowed_targets = (CASTER, ALLY) if condition == CAST_CONDITION_NOT_IN_ARENA else (CASTER, TARGET)
+    if target not in allowed_targets:
+        raise ValueError(f'{entry["spell"]} cast_condition target must be in {allowed_targets!r}, not {target!r}')
+    if target != CASTER and condition not in (CAST_CONDITION_OUT_OF_COMBAT, CAST_CONDITION_NOT_IN_ARENA):
         raise ValueError(f'{entry["spell"]} cast_condition target {target!r} is only supported for '
-                         f'{CAST_CONDITION_OUT_OF_COMBAT}')
+                         f'{CAST_CONDITION_OUT_OF_COMBAT} or {CAST_CONDITION_NOT_IN_ARENA}')
     corpse = entry.get('corpse')
     if corpse is not None:
         if condition != CAST_CONDITION_OUT_OF_COMBAT:
             raise ValueError(f'{entry["spell"]} cast_condition corpse is only supported for '
                              f'{CAST_CONDITION_OUT_OF_COMBAT}')
         corpse = cast_condition_corpse(corpse)
+    raw_dead_target = entry.get('dead_target', False)
+    if not isinstance(raw_dead_target, bool):
+        raise ValueError(f'{entry["spell"]} cast_condition dead_target must be a boolean, not {raw_dead_target!r}')
+    if raw_dead_target and (condition != CAST_CONDITION_NOT_IN_ARENA or target != ALLY):
+        raise ValueError(f'{entry["spell"]} cast_condition dead_target requires condition '
+                         f'{CAST_CONDITION_NOT_IN_ARENA} and target {ALLY!r}')
     return CastConditionSpec(entry['spell'], entry['name'], entry['quote'], condition,
-                             blocked_result, tuple(entry.get('learn', ())), target, corpse)
+                             blocked_result, tuple(entry.get('learn', ())), target, corpse, raw_dead_target)
 
 
 CAST_COMBAT_SETTLE_MS = CAST_MARGIN_MS
@@ -7301,6 +7438,7 @@ class ChargeRechargeSpec:
     target: str = CASTER
     tolerance: float = DEFAULT_CHARGE_RECHARGE_TOLERANCE
     dummy_distance: float | None = None
+    charge_at_cast_end: bool = False
     setup_casts: tuple[int, ...] = ()
     cancel_auras: tuple[int, ...] = ()
 
@@ -7381,7 +7519,11 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     before_recharge_label = charge_recharge_label(spec, 'before_recharge')
     after_recharge_label = charge_recharge_label(spec, 'after_recharge')
 
-    elapsed_since_first_charge_consumed_ms = (spec.max_charges + 1) * interval_ms
+    if spec.charge_at_cast_end and facts.cast_time_ms <= 0:
+        raise ValueError(f'{spec.spell} charge_recharge charge_at_cast_end shifts the recharge clock by the cast time, '
+                         f'but the spell is instant')
+    consumed_after_ms = facts.cast_time_ms if spec.charge_at_cast_end else 0
+    elapsed_since_first_charge_consumed_ms = (spec.max_charges + 1) * interval_ms - consumed_after_ms
     target_before_ms = spec.recharge_ms * (1.0 - spec.tolerance)
     target_after_ms = spec.recharge_ms * (1.0 + spec.tolerance)
     if elapsed_since_first_charge_consumed_ms >= target_before_ms:
@@ -7426,6 +7568,10 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
         if returns:
             scenario['contract'] += (f' {spec.spell} closes the distance, so the caster steps {placement:g} yd back '
                                      f'from the dummy before every cast after the first.')
+    if consumed_after_ms:
+        scenario['contract'] += (f' A charge is spent when the cast ends, so the recharge window is timed from '
+                                 f'{consumed_after_ms} ms (the {spec.spell} cast time, SpellCastTimes.dbc) after the '
+                                 f'first cast starts.')
     if spec.setup_casts:
         scenario['contract'] += (f' Before the first charge, {list(spec.setup_casts)} are cast for real on the caster '
                                  f'and their auras read on it; an absent aura makes the verdict unmeasured.')
@@ -7441,6 +7587,8 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
              'before_recharge_label': before_recharge_label, 'after_recharge_label': after_recharge_label,
              'max_charges': spec.max_charges, 'recharge_ms': spec.recharge_ms, 'tolerance': spec.tolerance,
              'quote': entry.quote}
+    if consumed_after_ms:
+        model['consumed_after_ms'] = consumed_after_ms
     if setup_labels:
         model['setup_aura_labels'] = setup_labels
     if cancel_labels:
@@ -7456,7 +7604,15 @@ def charge_recharge_spec(entry: dict) -> ChargeRechargeSpec:
                               entry['recharge_ms'], entry.get('target', CASTER),
                               entry.get('tolerance', DEFAULT_CHARGE_RECHARGE_TOLERANCE),
                               None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
-                              tuple(entry.get('setup_casts', ())), tuple(entry.get('cancel_auras', ())))
+                              charge_at_cast_end(entry), tuple(entry.get('setup_casts', ())),
+                              tuple(entry.get('cancel_auras', ())))
+
+
+def charge_at_cast_end(entry: dict) -> bool:
+    raw = entry.get('charge_at_cast_end', False)
+    if not isinstance(raw, bool):
+        raise ValueError(f'{entry["spell"]} charge_recharge charge_at_cast_end is true or false, not {raw!r}')
+    return raw
 
 
 HIT_RATIO_TRIALS = 60

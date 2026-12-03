@@ -731,6 +731,11 @@ the caster steps `dummy_distance` yd back along -x before every cast after the f
 the dummy (inside a minimum range) casts from the placement again; a return farther than one relocate step (20 yd)
 is refused. Witch Hunter: Hunt 802006 (5-30 yd charge, 15 yd).
 
+An optional `charge_at_cast_end: true` (ADR 1481, provisional) is for a spell with a cast time, which spends its
+charge when the cast ends: the recharge window is timed from the end of the first cast, so both waits before the
+recharge reads grow by the spell's cast time (SpellCastTimes.dbc) and the model carries `consumed_after_ms`. An instant
+spell or a non-boolean value is refused. Venomancer: Alkahest 578310 (2000 ms cast, 2 charges, 12000 ms).
+
 Two opt-in fields (ADR 1399, provisional) prepare the caster. `setup_casts` (distinct spell ids) casts each spell for
 real on the caster after `spell` is learned and before the `initial` read (learned unless it is `spell`, cooldown
 reset, power set, its `CasterAuraSpell` set, then a wait of its cast time plus the global cooldown) and reads its aura
@@ -1226,6 +1231,12 @@ dash. Reachwalker 705135 (Chaos Rush before Felhoof Charge) uses it.
 (`set_aura` with the dummy as target and caster, as `aggro_redirect`'s `rooted`). `Spell::EffectKnockBack` skips a
 rooted target, so a gated spell that knocks the dummy back leaves it in range for the next attempt. Ranger Snapseed
 804027 (Effect[2] triggers the knockback 807167) uses it (ADR 1347).
+
+`force_crit` (`melee`, `spell` or `ranged`; cooldown gates with `after_casts` and no `resets`, ADR 1483, provisional)
+gives the caster's player fixture the forced crit rating of `metric_delta`'s `force_crit` (`FORCED_CRIT_RATING`) in
+every arm, so an after cast whose crit feeds the cut strikes critically; the steps and the judge are unchanged.
+Venomancer Protogenesis 707620: one critical Venom Fang brings Protogenesis 504404 (9 stacks set by `cast_auras`) to
+its cap, and the consumption cuts Expulsion 807598 by 3000 ms.
 
 `target_auras` (`[[aura, stacks], ...]`, positive whole numbers, dummy target only, ADR 1395) has the dummy set those
 auras on itself (`set_aura` with the dummy as target and no `caster`, as `absorb_pierce_ratio`'s `target_auras`) right
@@ -2350,6 +2361,15 @@ the one 3 yd behind never.
   (`before`) using a symmetric `swing_interval + CAST_MARGIN_MS` (`500 ms`) window (refusing `forced_chance`,
   `expected_gain`, and `expected_ratio` because `after` precedes `before`).
   Bloodmage: Moon Gaze 562723 and Blood Feast 706605.
+- `cast_condition` `condition: "not_in_arena"` (optional `target` `'caster'`/`'ally'` and optional
+  `dead_target: true` for `target: 'ally'`) verifies `SPELL_ATTR4_NOT_IN_ARENA_OR_RATED_BATTLEGROUND` (`0x10000`) or
+  the 10-minute default arena cooldown rule (`Spell.cpp:6195-6199`, `SPELL_FAILED_NOT_IN_ARENA = 151`). The outside-arena
+  control arm runs first (`in_arena == 0`, optional dead ally `alive == 0`, `cast_failure == 0`, then `ally` accepts the
+  resurrection so it can enter the War Game). Teri Glozilk (`9990001`) then starts a private Nagrand Arena War Game
+  against a consenting `rival` (grouping `caster` and `ally` when `target == 'ally'`, no global arena queue), kills
+  `ally` inside the arena when `dead_target` is set, verifies `in_arena == 1` (and `alive == 0`), and attempts `spell`
+  again expecting `151`. Each arm voids via `priming_void` if its arena or target-life precondition did not hold.
+  Venomancer: Spawn 807675.
 - `script_hit` `receiver: "caster"` reads a heal the script casts on the caster (a damage hit on the caster is refused);
   `model_auras` names auras the treatment casts put on the caster, which the hit model then counts among its modifiers
   (they must be cast by the entry), and `unresisted: true` drops the resistance mitigation for a hit that ignores it.
@@ -2499,6 +2519,9 @@ A `strike` may set `attack_after: true` (ADR 1426): after its strikes in each ph
 striker engages at spawn and the weapon set equip is refused in combat). It needs a strike at the caster (no
 `owned_entry`) and a reaction other than 2; `cost_gate` refuses it. Spiritual Reflexes 705436: dodged swings at 30%
 health against Soul Harvest 573050 hits (`ratio_to_metric` increments).
+A `strike` may set `melee_hit_bonus: true` (ADR 1471): the striker fixture carries `melee_hit_bonus` 100, so its
+melee-class strikes skip the miss roll (`spell_hit_bonus` 100 does not reach a melee spell's miss chance). Agitation
+705969: three strikes at a caster with dodge 100 must all reach the dodge roll.
 A `script_hit` entry may name `strike_owned_entry`: the striker casts `strike_spell` at that owned creature in the
 treatment arm only, after the arm's casts and one `settle_ms`, while the control arm waits the same time unstruck, so
 `control_casts` may repeat the casts (Raise: Abomination 500335: the cloud fires when the Abomination is attacked).
@@ -2537,6 +2560,8 @@ every module imports, names its kind and has a test file); its page is `docs/kin
   `cast_until_aura` feed and read before each judged cast (ADR 1195, provisional)
 - [`aura_keep_rate`](kinds/aura_keep_rate.md): the chance that a consumable aura survives the cast that consumes
   it, pooled over parts (ADR 0672, provisional)
+- [`aura_tick_period`](kinds/aura_tick_period.md): the tick period of a foreign or passive aura from stamped damage,
+  heal, energize or cooldown-modify events, with a control arm without the talent (ADR 1473, provisional)
 - [`aura_window`](kinds/aura_window.md): a cast's aura duration on the dummy without and with a talent, from stamped
   windows (ADR 0551)
 - [`block_charge_strikes`](kinds/block_charge_strikes.md): how many real blocks a block-charge aura lasts without and
@@ -2606,8 +2631,13 @@ every module imports, names its kind and has a test file); its page is `docs/kin
   0592)
 - [`shot_ramp`](kinds/shot_ramp.md): each shot of a chained channel against its first, by the stacks the earlier
   shots added (ADR 0910, provisional)
+- [`spawn_front`](kinds/spawn_front.md): a summoned creature without an owner GUID stands in front of its caster,
+  from the caster's position and facing and a relocation onto the creature (ADR 1488, provisional)
 - [`spawn_fuse`](kinds/spawn_fuse.md): the time from a summoned creature's first spawn to its first fuse cast,
-  read on an encounter timeline (ADR 0602)
+  read on an encounter timeline (ADR 0602; owner fuse, talent-less and anchored forms ADR 1487, provisional)
+- [`spawn_placement`](kinds/spawn_placement.md): how many owned creatures a cast, talent or kill summons, each copy's
+  distance to the target within a DBC radius and its victim, against an uncast, unlearned or critter-kill arm (ADR 1477,
+  provisional)
 - [`strike_bursts`](kinds/strike_bursts.md): a minion's scripted strikes per Command at falling dummy health (ADR 0383)
 - [`summon_edge`](kinds/summon_edge.md): a summon-centred field or pulse bracketed by two players placed at its edge
   from the summon itself, with the layout read back (ADR 1111, provisional)
@@ -2718,6 +2748,11 @@ Options with a module:
   trigger cast to the reading after it (ADR 0731)
 - [`relocate_during_wait`](metric_delta_options/relocate_during_wait.md): the caster moved back and forth at fixed
   intervals after each trigger cast, through the named point `after_trigger_steps` (ADR 0993)
+- [`teleport_site`](metric_delta_options/teleport_site.md): the caster teleported once, right after the base steps,
+  to cited coordinates, such as a flying area for a flight form (ADR 1474, provisional)
+- [`submerge_arms`](metric_delta_options/submerge_arms.md): pairs `teleport_site` at surface water with an identical
+  `control` player arm, submerges both by `dive_dz` (after casting the form on `caster` only), proves submersion on
+  both arms and form survival on `caster`, and checks `SMSG_START_MIRROR_TIMER` (473, `BREATH_TIMER = 1`)
 - [`player_attack_power`](metric_delta_options/player_attack_power.md): the caster's attack-power fixture; with
   `player_spell_power` `hit_arm`, the spell power a hit ran at recorded on its verdict (ADR 0734)
 - [`caster_avoidance`](metric_delta_options/caster_avoidance.md): the caster's dodge and parry set right before each

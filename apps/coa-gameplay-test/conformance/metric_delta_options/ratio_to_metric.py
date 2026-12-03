@@ -5,19 +5,23 @@ SUMMED = ('fields_sum', 'area_sum', 'ring_sum')
 BEFORE_TRIGGER = 'before_trigger'
 ZERO_BASE_BEFORE = 'zero_base_before'
 FLAGS = ('increments', BEFORE_TRIGGER, ZERO_BASE_BEFORE)
+KEYS = {'metric', 'fields', 'sum_fields', *FLAGS}
 
 
 def parse(raw) -> dict:
-    if not isinstance(raw, dict) or set(raw) - {'metric', 'fields', *FLAGS} \
+    if not isinstance(raw, dict) or set(raw) - KEYS \
             or not isinstance(raw.get('metric'), str) or not isinstance(raw.get('fields', {}), dict) \
-            or any(type(raw.get(flag, False)) is not bool for flag in FLAGS):
+            or any(type(raw.get(flag, False)) is not bool for flag in FLAGS) \
+            or not isinstance(raw.get('sum_fields', {}), dict) or raw.get('sum_fields') == {}:
         raise ValueError(f'ratio_to_metric is {{"metric": name, "fields": {{...}}, "increments": bool, '
-                         f'"{BEFORE_TRIGGER}": bool, "{ZERO_BASE_BEFORE}": bool}}, the read each judged reading is '
-                         f'divided by, not {raw!r}')
+                         f'"{BEFORE_TRIGGER}": bool, "{ZERO_BASE_BEFORE}": bool, "sum_fields": {{...}}}}, the read '
+                         f'each judged reading is divided by, not {raw!r}')
     parsed = {'metric': raw['metric'], 'fields': dict(raw.get('fields', {}))}
     for flag in FLAGS:
         if raw.get(flag):
             parsed[flag] = True
+    if 'sum_fields' in raw:
+        parsed['sum_fields'] = dict(raw['sum_fields'])
     return parsed
 
 
@@ -37,10 +41,23 @@ def check(spec, base):
         if not base.get('increments') or metric_evidence().get(spec.metric) != EVENT:
             raise ValueError(f'{spec.spell} ratio_to_metric {ZERO_BASE_BEFORE} judges a before reading on a zero base '
                              f'as its numerator, which needs increments and an event total, not {spec.metric}')
+    if 'sum_fields' in base:
+        if base['sum_fields'] == base['fields'] or (base['metric'] == spec.metric
+                                                    and base['sum_fields'] == spec.fields):
+            raise ValueError(f'{spec.spell} ratio_to_metric sum_fields names a second read of the base metric, not '
+                             f'the base itself or the measured reading')
+        if base.get('increments'):
+            raise ValueError(f'{spec.spell} ratio_to_metric sums its divisor or divides increments, not both')
+        if base.get(BEFORE_TRIGGER):
+            raise ValueError(f'{spec.spell} ratio_to_metric sums its divisor or reads it {BEFORE_TRIGGER}, not both')
 
 
 def base_label(label: str) -> str:
     return f'{label} ratio base'
+
+
+def sum_label(label: str) -> str:
+    return f'{label} ratio base part'
 
 
 def fixtures(class_file: dict, spec, base: dict, scenario: dict):
@@ -57,6 +74,9 @@ def fixtures(class_file: dict, spec, base: dict, scenario: dict):
             trigger = trigger_cast_index(steps, phase_start, spec.trigger_spell) if base.get(BEFORE_TRIGGER) else None
             if trigger is None:
                 steps.append(read)
+                if 'sum_fields' in base:
+                    steps.append(measurement(sum_label(step['label']), step['actor'], base['metric'],
+                                             **base['sum_fields']))
             else:
                 steps.insert(trigger, read)
                 moved += 1
@@ -70,6 +90,10 @@ def fixtures(class_file: dict, spec, base: dict, scenario: dict):
                                  f'{base["fields"]}, read right before the cast of {spec.trigger_spell} that precedes '
                                  f'it in its phase (the unit the base reads does not outlive that cast), or right '
                                  f'after the reading in a phase without that cast.')
+    elif 'sum_fields' in base:
+        scenario['contract'] += (f' Each judged reading is {spec.metric} {spec.fields} divided by the sum of '
+                                 f'{base["metric"]} {base["fields"]} and {base["metric"]} {base["sum_fields"]} of '
+                                 f'the same unit, read right after it.')
     else:
         scenario['contract'] += (f' Each judged reading is {spec.metric} {spec.fields} divided by {base["metric"]} '
                                  f'{base["fields"]} of the same unit, read right after it.')
@@ -96,14 +120,22 @@ def model(spec, base: dict) -> dict:
         found['increments'] = {'before': metric_delta_label(spec, 'before'), 'after': metric_delta_label(spec, 'after')}
     if base.get(ZERO_BASE_BEFORE):
         found[ZERO_BASE_BEFORE] = metric_delta_label(spec, 'before')
+    if 'sum_fields' in base:
+        found['sum_fields'] = base['sum_fields']
+        found['parts'] = {metric_delta_label(spec, moment): sum_label(metric_delta_label(spec, moment))
+                          for moment in JUDGED_MOMENTS}
     return {NAME: found}
 
 
 def run_values(values: dict, ratio: dict) -> dict:
     out = dict(values)
+    parts = ratio.get('parts', {})
     for label, base in ratio['bases'].items():
         if label in out:
             divisor = values.get(base)
+            if label in parts:
+                part = values.get(parts[label])
+                divisor = None if divisor is None or part is None else divisor + part
             if divisor == 0 and label == ratio.get(ZERO_BASE_BEFORE):
                 continue
             out[label] = out[label] / divisor if divisor else None

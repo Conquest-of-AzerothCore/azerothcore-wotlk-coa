@@ -1498,7 +1498,8 @@ public:
     static bool HandleSegmentRuntimeMapCommand(
         ChatHandler* handler,
         uint32 segmentId,
-        uint32 mapId)
+        uint32 mapId,
+        Optional<uint32> startGameTeleId)
     {
         QueryResult segmentResult =
             WorldDatabase.Query(
@@ -1542,12 +1543,52 @@ public:
             }
         }
 
-        WorldDatabase.DirectExecute(
-            "UPDATE `manastorm_segment` "
-            "SET `runtime_map_id` = {} "
-            "WHERE `segment_id` = {}",
-            mapId,
-            segmentId);
+        uint32 const targetMapId =
+            mapId ? mapId : nativeMapId;
+
+        if (startGameTeleId && *startGameTeleId)
+        {
+            GameTele const* tele =
+                sObjectMgr->GetGameTele(*startGameTeleId);
+
+            if (!tele)
+            {
+                handler->PSendSysMessage(
+                    "Manastorm: game_tele {} does not exist.",
+                    *startGameTeleId);
+                return true;
+            }
+
+            if (tele->mapId != targetMapId)
+            {
+                handler->PSendSysMessage(
+                    "Manastorm: game_tele {} is on map {}, not target map {}.",
+                    *startGameTeleId,
+                    tele->mapId,
+                    targetMapId);
+                return true;
+            }
+        }
+
+        if (startGameTeleId)
+        {
+            WorldDatabase.DirectExecute(
+                "UPDATE `manastorm_segment` "
+                "SET `runtime_map_id` = {}, `start_game_tele_id` = {} "
+                "WHERE `segment_id` = {}",
+                mapId,
+                *startGameTeleId,
+                segmentId);
+        }
+        else
+        {
+            WorldDatabase.DirectExecute(
+                "UPDATE `manastorm_segment` "
+                "SET `runtime_map_id` = {} "
+                "WHERE `segment_id` = {}",
+                mapId,
+                segmentId);
+        }
 
         if (!ReloadAfterAuthoring(handler))
             return false;
@@ -1556,7 +1597,7 @@ public:
             "Manastorm: segment {} nativeMap={} runtimeMap={}{}.",
             segmentId,
             nativeMapId,
-            mapId ? mapId : nativeMapId,
+            targetMapId,
             mapId ? " (override)" : " (native)");
 
         return true;

@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "13c1df87162f36c459ba19c5fae6cc865df1cf29f418a86cc32056ef29266172",
+        "manifest.json": "b3453b289fc00fcdc1425af55bbfcd5e536663b44ab85499ddb85d562ccbf4e6",
         "scenarios/conformance-witch-doctor-behaviour-300660-ally-heal-reach-hex-jump.json": "032bb2e0d4c45960f5190171369160af84e3b75138161944e342764c735e56c7",
         "scenarios/conformance-witch-doctor-behaviour-300660-hit-ratio-bottle.json": "24cb861e159598d79dfd67453ae395ebc186ef73982854610bc729728a0e99b7",
         "scenarios/conformance-witch-doctor-behaviour-300660-hit-ratio-loas-brew.json": "789f99a6019827e6efd90fddf5799358d2a329eca774b35b3dd3784db53d504e",
@@ -481,8 +481,8 @@
         "scenarios/conformance-witch-doctor-behaviour-560545-hit-ratio-damage.json": "9943281c3ff19da3a3f517fd07413bda312cf9f24d36694bc3eaf40a8c65b986",
         "scenarios/conformance-witch-doctor-behaviour-560545-hit-ratio-no-stack.json": "0a719931571ea7393824933a6c5f96e38953c8829d77db0f25dada511836d26c",
         "scenarios/conformance-witch-doctor-behaviour-560545-hit-ratio-party.json": "9cc19fbeee4b6232ea6792caa0fcef286555507aaa6e6a5de2d679dc220fe1a5",
-        "scenarios/conformance-witch-doctor-behaviour-560748-hit-ratio-crit-damage-spirits.json": "0fbee9e323990df56e96dcc27d13be4e17e4c1390f750667ebd680598ccb43e4",
-        "scenarios/conformance-witch-doctor-behaviour-560748-hit-ratio-crit-damage-two.json": "f27728a0e9a96cb26ea66904ba023ed03dde5d29df87dce106fd56a642559189",
+        "scenarios/conformance-witch-doctor-behaviour-560748-hit-ratio-crit-damage-spirits.json": "04746fd80f79f7e6f19eb0a5e450fa3a6d71e2cca77982bb1bb72ce77b1f7d93",
+        "scenarios/conformance-witch-doctor-behaviour-560748-hit-ratio-crit-damage-two.json": "1089d9475abfba00d02a7da297509ac5a0f11932cb896f072b5e0cce526f9bff",
         "scenarios/conformance-witch-doctor-behaviour-560748-metric-delta-heal-one.json": "bb0a4643dfb26bfe631c10e499601ce44799b3d932877322d368f3e02fdc31dd",
         "scenarios/conformance-witch-doctor-behaviour-560748-metric-delta-heal-three.json": "3751d7e5f86e980c82262eb2d30baabd3560b74186a7d6b230aba0787b233058",
         "scenarios/conformance-witch-doctor-behaviour-560748-metric-delta-lasts-two.json": "826dc625c589ea9edac18924dcde63c2e28d5ce5016da2c2ee1d1690c08965e2",
@@ -1249,7 +1249,7 @@
         "scenarios/conformance-witch-doctor-behaviour-807076-metric-delta-drink.json": "d45451427df26e8dbdafa9e8043df3beec4523410bdd35b868ab159409c63344",
         "scenarios/conformance-witch-doctor-behaviour-807076-metric-delta-items.json": "a01af77e41b9167dc7a3c2b4d902a924aa9ef4d3e44e9366c172aef496e5172c",
         "scenarios/conformance-witch-doctor-behaviour-807076-metric-delta-logout-expiry.json": "2be773d83b79b3bb0b471a8e0206748eca6be9b485835a10870276c38221fa99",
-        "scenarios/conformance-witch-doctor-behaviour-807296-hit-ratio-crit-damage.json": "56e77356c1ef03db25ce4572ecce7cc0a0f1c4c5c75a6548c7813a52dd37bd8f",
+        "scenarios/conformance-witch-doctor-behaviour-807296-hit-ratio-crit-damage.json": "605eb6c4c65f31934fa1148227a609c1990ae7e156c69ae46c6b6ca3d7be367e",
         "scenarios/conformance-witch-doctor-behaviour-807296-metric-delta-bad-juju-crit.json": "505cba539df27f015cdedbb74b267bcd93b2bc59d616840e199a72735fe16f1e",
         "scenarios/conformance-witch-doctor-behaviour-807450-flat-chance-rate-ward-rate-part-1.json": "6041915d153396c0ee649bb90baa873d2774813c16139e4baa0b74a029be68ec",
         "scenarios/conformance-witch-doctor-behaviour-807450-flat-chance-rate-ward-rate-part-10.json": "68e4050e428cf9151e323144e7354767a760e000b61ecd8bcfa0ded245a00dee",

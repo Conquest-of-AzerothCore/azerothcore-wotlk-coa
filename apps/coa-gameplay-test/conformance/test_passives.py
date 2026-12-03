@@ -1047,6 +1047,24 @@ class PassiveScenarioTest(unittest.TestCase):
         with self.assertRaises(NotModelled):
             reference_spell(self.class_file, Records(dataset(DBC_DIR)), 'spell_healing_taken', 0)
 
+    def test_reference_spell_honors_dmg_class_mask_for_crit_damage_bonus(self):
+        witch_hunter_path = Path(__file__).resolve().parent / 'classes' / 'witch_hunter.json'
+        witch_hunter = json.loads(witch_hunter_path.read_text(encoding='utf-8'))
+        records = Records(dataset(DBC_DIR))
+        self.assertEqual(reference_spell(witch_hunter, records, 'spell_critical_damage', 1), 681350)
+        self.assertEqual(reference_spell(witch_hunter, records, 'spell_critical_damage', 1, 8), 802269)
+        extra_spells = tuple(entry['spell'] for entry in witch_hunter.get('extra_spells', []))
+        heartless = next(spell for spell in class_spells(DBC_DIR, witch_hunter['class_id'], HEADER,
+                                                         witch_hunter['level'], extra_spells)
+                         if spell.max_rank == 680327)
+        scenario, expectations = passive_scenario(witch_hunter, heartless)
+        probe = next(step for step in scenario['steps'] if step.get('metric') == 'spell_critical_damage')
+        self.assertEqual(probe['spell'], 802269)
+        self.assertEqual(expectations[0].model['target'], 802269)
+        run.validate(scenario)
+        with self.assertRaises(NotModelled):
+            reference_spell(witch_hunter, records, 'spell_critical_damage', 1, 1)
+
     def test_points_only_effect_override_keeps_the_spell_dbc_misc_value(self):
         class_file = {'effect_overrides': [{'spell': UPHEAVE, 'effect': 0, 'base_points': 9, 'citation': 'points'}]}
         self.assertIsNone(effect_override(class_file, {UPHEAVE}, 0))

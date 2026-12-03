@@ -37,6 +37,7 @@ SCHOOL_DAMAGE_EFFECT = 2
 HEAL_EFFECT = 10
 VERSUS_AURA_STATE = 303
 DAMAGE_DONE_PERCENT = 79
+CRIT_DAMAGE_BONUS_AURA = 163
 PARRY_CHANCE = 'parry_chance'
 STAT_METRIC = 'stat'
 STAT_EXACT_METRIC = 'stat_exact'
@@ -849,17 +850,32 @@ def reference_school_mask(effect: PassiveEffect) -> int:
     return effect.misc or ALL_SCHOOLS_MASK
 
 
-def reference_spell(class_file: dict, records: Records, metric: str, school_mask: int) -> int:
+def reference_dmg_class_mask(effect: PassiveEffect) -> int:
+    return effect.misc_b if effect.aura == CRIT_DAMAGE_BONUS_AURA else 0
+
+
+def reference_spell(class_file: dict, records: Records, metric: str, school_mask: int,
+                    dmg_class_mask: int = 0) -> int:
     kind = REFERENCE_KINDS[metric]
     dbc_dir = Path(class_file.get('dbc_dir', DBC_DIR))
+
+    def matches_dmg_class(rank_id: int) -> bool:
+        if not dmg_class_mask:
+            return True
+        dmg_class = records.field('Spell', rank_id, 'DmgClass')
+        return 0 <= dmg_class < 32 and bool((1 << dmg_class) & dmg_class_mask)
+
     for rank_id in active_class_ranks(dbc_dir, class_file['class_id'], class_file['level']):
-        if records.field('Spell', rank_id, 'SchoolMask') & school_mask and serves(records, rank_id, kind):
+        if (records.field('Spell', rank_id, 'SchoolMask') & school_mask and matches_dmg_class(rank_id)
+                and serves(records, rank_id, kind)):
             return rank_id
     extra_spells = tuple(entry['spell'] for entry in class_file.get('extra_spells', []))
     for rank_id in active_class_ranks(dbc_dir, class_file['class_id'], class_file['level'], extra_spells):
-        if records.field('Spell', rank_id, 'SchoolMask') & school_mask and serves(records, rank_id, kind):
+        if (records.field('Spell', rank_id, 'SchoolMask') & school_mask and matches_dmg_class(rank_id)
+                and serves(records, rank_id, kind)):
             return rank_id
-    raise NotModelled(f'no active class spell with {kind} in school mask {school_mask}')
+    raise NotModelled(f'no active class spell with {kind} in school mask {school_mask}'
+                      + (f' and dmg class mask {dmg_class_mask}' if dmg_class_mask else ''))
 
 
 def probe_label(rank_id: int, effect: int, metric: str, qualifiers) -> str:
@@ -895,7 +911,8 @@ def plan_probes(class_file: dict, records: Records, effect: PassiveEffect, plan:
             probes.append(probe(target.spell_id, target.named, target.in_mask, reason))
         return probes
     try:
-        return [probe(reference_spell(class_file, records, plan.metric, reference_school_mask(effect)))]
+        return [probe(reference_spell(class_file, records, plan.metric, reference_school_mask(effect),
+                                      reference_dmg_class_mask(effect)))]
     except NotModelled as error:
         return [probe(None, reason=UNMODELLED + str(error))]
 

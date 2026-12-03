@@ -3209,12 +3209,12 @@
       "name": "Skirmisher's Quiver (critical Quick Shot damage +10% on top of +10%)",
       "variant": "critical",
       "label_suffix": "critical",
-      "expected": 1.21,
+      "expected": 1.155,
       "critical": true,
       "force_crit": "ranged",
       "trials": 166,
       "parts": 4,
-      "expected_source": "801069 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = +10% ($s2), authored with MiscValue 8 (Nature); owner ruling Q-inv9-1 all_schools (Ranger ADR 0021): ApplySkirmishersQuiverCriticalDamageSchools (AscensionRangerArchery.cpp) sets MiscValue 127, so the bonus reaches Physical crits. A critical damage percent is the whole critical hit (owner ruling Q-rg-9 whole_crit), and the +10% Physical damage of Effect[0] applies too: a forced ranged critical Quick Shot 572732 reads 1.10 x 1.10 = 1.21 against the control without the quiver aura. Before the fix inv9 prove-01 read +10.11 / +10.09%."
+      "expected_source": "801069 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = +10% ($s2), authored with MiscValue 8 (Nature); owner ruling Q-inv9-1 all_schools (Ranger ADR 0021): ApplySkirmishersQuiverCriticalDamageSchools (AscensionRangerArchery.cpp) sets MiscValue 127, so the bonus reaches Physical crits. Aura 163 scales only the 100% ranged critical bonus portion (+5% total on ranged crits: 2.10x / 2.00x = 1.05), and the +10% Physical damage of Effect[0] applies too: a forced ranged critical Quick Shot 572732 reads 1.10 x 1.05 = 1.155 against the control without the quiver aura."
     },
     {
       "spell": 801069,
@@ -3251,12 +3251,12 @@
       "name": "Skirmisher's Quiver (critical Falconstrike damage +10%, Nature)",
       "variant": "nature_critical",
       "label_suffix": "nature_critical",
-      "expected": 1.1,
+      "expected": 1.05,
       "critical": true,
       "force_crit": "ranged",
       "trials": 166,
       "parts": 10,
-      "expected_source": "801069 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = +10% ($s2), MiscValue 127 after ApplySkirmishersQuiverCriticalDamageSchools (owner ruling Q-inv9-1 all_schools, Ranger ADR 0021): Nature crits keep the bonus. Falconstrike 806443 is Nature (SchoolMask 8) and deals ranged weapon damage (Ranger ADR 0019), so a forced ranged critical hit reads 1.10 against the control (the +10% Physical damage of Effect[0] does not reach Nature). The ready aura 573338 is set in both arms."
+      "expected_source": "801069 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = +10% ($s2), MiscValue 127 after ApplySkirmishersQuiverCriticalDamageSchools (owner ruling Q-inv9-1 all_schools, Ranger ADR 0021): Nature crits keep the bonus. Falconstrike 806443 is Nature (SchoolMask 8) and deals ranged weapon damage (Ranger ADR 0019), so +10% on the 100% critical bonus makes a forced ranged critical hit read 2.10 / 2.00 = 1.05 against the control (the +10% Physical damage of Effect[0] does not reach Nature). The ready aura 573338 is set in both arms."
     },
     {
       "spell": 523493,
@@ -4782,7 +4782,7 @@
       "label_suffix": "above_80",
       "quote": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
       "effect": 0,
-      "expected": 1.15,
+      "expected": 1.075,
       "observe_spell": 572732,
       "cast_power": 100,
       "dummy_distance": 10,
@@ -4800,7 +4800,7 @@
       },
       "trials": 50,
       "parts": 4,
-      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 99% health before every cast, without the passive (control) and with it learned: the condition 'above 80% health' holds: expected mean ratio 1.15 (band 2 points)."
+      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Unit::CalculateSpellDamageTaken scales only the 100% ranged critical bonus by +15% (2.15 / 2.00 = 1.075). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 99% health before every cast, without the passive (control) and with it learned: the condition 'above 80% health' holds: expected mean ratio 1.075 (band 2 points)."
     },
     {
       "spell": 706483,
@@ -4838,7 +4838,7 @@
       "label_suffix": "below_20",
       "quote": "Increases your critical damage dealt by $s1% on enemies above 80% health or below 20% health.",
       "effect": 0,
-      "expected": 1.15,
+      "expected": 1.075,
       "observe_spell": 572732,
       "cast_power": 100,
       "dummy_distance": 10,
@@ -4856,7 +4856,7 @@
       },
       "trials": 50,
       "parts": 4,
-      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 10% health before every cast, without the passive (control) and with it learned: the condition 'below 20% health' holds: expected mean ratio 1.15 (band 2 points)."
+      "expected_source": "706483 Effect[0] and Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20001, BasePoints 14 + 1 = +15 ($s1), converted by AscensionConditionalCombatData.h to a masked crit damage bonus under the target health conditions (above 80%, below 20%). Unit::CalculateSpellDamageTaken scales only the 100% ranged critical bonus by +15% (2.15 / 2.00 = 1.075). Forced ranged critical hits of Quick Shot 572732 at the dummy 10 yd away held at 10% health before every cast, without the passive (control) and with it learned: the condition 'below 20% health' holds: expected mean ratio 1.075 (band 2 points)."
     },
     {
       "spell": 705047,

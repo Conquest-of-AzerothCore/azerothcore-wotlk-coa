@@ -116,8 +116,9 @@ MythicPlus.Caches.WeeklyCap = 80
 #    MythicPlus.Caps.StartWeek
 #        Description: The coin and cache caps add up: every week since this week adds one
 #                     WeeklyCap, and everything obtained since then counts against the total.
-#                     The week number counts from Tuesday 1970-01-06. 0 starts at the first
-#                     week any character obtained coins or opened a cache.
+#                     Calendar week (ISO 8601) followed by the two-digit year: 4826 is week 48
+#                     of 2026, 0127 week 1 of 2027. Caps follow the Tuesday of that week. 0
+#                     starts at the first week any character obtained coins or opened a cache.
 #        Default:     0
 
 MythicPlus.Caps.StartWeek = 0

@@ -217,11 +217,18 @@ void Mana(Player* player, uint32 amount)
     if (amount)
         player->EnergizeBySpell(player, 681318, int32(std::min<uint32>(amount, INT32_MAX)), POWER_MANA);
 }
+bool Roll(Player* player, SpellInfo const* info)
+{
+    if (!player || !info)
+        return false;
+    float chance = float(info->ProcChance);
+    player->ApplySpellMod(info->Id, SPELLMOD_CHANCE_OF_SUCCESS, chance);
+    return roll_chance_f(std::clamp(chance, 0.0f, 100.0f));
+}
 bool Chance(Player* player, uint32 id, uint32 cooldown)
 {
     SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
-    if (!info || !player->HasAura(id) || State(player).timers.HasTimeUntilEvent(id) ||
-        !roll_chance_i(std::min<uint32>(100, info->ProcChance)))
+    if (!info || !player->HasAura(id) || State(player).timers.HasTimeUntilEvent(id) || !Roll(player, info))
         return false;
     if (cooldown)
         State(player).timers.ScheduleEvent(id, Milliseconds(cooldown));

@@ -2324,7 +2324,17 @@ class TakenHitStackEventsTest(unittest.TestCase):
         self.assertEqual([step['spell'] for step in attempt_auras(self.entry(event_metric='spell_cast_count'))],
                          [self.STACK, self.CONDITION])
         with self.assertRaises(ValueError):
-            attempt_auras(self.entry(trigger={'action': 'attack'}))
+            attempt_auras({**self.entry(), 'trigger': {'action': 'attack', 'spell': 0}})
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_an_attack_trigger_can_count_summon_events(self):
+        entry = {**templar_proc(WARRIOR_OF_DAWN), 'event_metric': 'owned_creature_summon_count', 'event_entry': 999299}
+        scenario, [expectation] = proc_scenario(CLASS_FILE, entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = [step for step in scenario['steps'] if step.get('metric') == 'owned_creature_summon_count']
+        self.assertEqual(len(reads), 1)
+        self.assertEqual(reads[0]['entry'], 999299)
+        self.assertEqual(expectation.model['event_metric'], 'owned_creature_summon_count')
 
 
 class TakenHitCastEventsTest(unittest.TestCase):

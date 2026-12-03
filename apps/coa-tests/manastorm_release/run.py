@@ -107,7 +107,10 @@ def check_runtime_guards(compiler):
         method(greedy, 'bool IsCandidateAllowedForReleaseStage(uint32 itemEntry, uint32 releasedStage)'),
         method(greedy, 'uint32 ManastormGreedyDemon::SelectLootItem('),
         method(cache_loot, 'bool IsItemAllowedForManastormStage(ItemTemplate const* proto, uint32 releasedStage)'),
+        method(cache_loot, 'bool IsStageTrackedManastormCache(uint32 itemEntry)'),
+        method(cache_loot, 'bool IsManastormCacheLockedByReleaseStage(uint32 cacheItemEntry)'),
         method(cache_loot, 'bool WasItemCountedInUnlooted(LootItem const& entry, ItemTemplate const* proto, Loot const& loot, Player* lootOwner)'),
+        method(cache_loot, 'void SanitizeStoredManastormCacheLoot(Player* player, Item* item)'),
         method(cache_loot, 'class manastorm_release_loot_guard final : public MiscScript') + ';',
     ])
 
@@ -288,12 +291,6 @@ struct Map
     bool IsScriptedPrivateInstance() const { return scriptedPrivate; }
 };
 
-struct Item
-{
-    uint32 entry = 0;
-    uint32 GetEntry() const { return entry; }
-};
-
 struct Player;
 struct Group;
 
@@ -306,6 +303,8 @@ struct LootItem
     bool freeforall = false;
     std::list<int> conditions;
     bool allowed = true;
+    uint32 count = 1;
+    bool is_counted = false;
     bool AllowedForPlayer(Player const*, ObjectGuid) const { return allowed; }
 };
 
@@ -316,6 +315,52 @@ struct Loot
     ObjectGuid sourceWorldObjectGUID;
     uint32 unlootedCount = 0;
 };
+
+struct Item
+{
+    uint32 entry = 0;
+    ObjectGuid guid{};
+    bool m_lootGenerated = false;
+    Loot loot{};
+    uint32 GetEntry() const { return entry; }
+    ObjectGuid GetGUID() const { return guid; }
+};
+
+struct LootItemStorage
+{
+    std::unordered_map<uint64, std::vector<LootItem>> stored;
+    std::vector<uint32> removedItemIds;
+    bool LoadStoredLoot(Item* item, Player*)
+    {
+        if (!item || item->loot.containerGUID.value != item->guid.value)
+            return false;
+        auto it = stored.find(item->guid.value);
+        if (it == stored.end())
+            return false;
+        item->loot.items = it->second;
+        item->loot.unlootedCount = static_cast<uint32>(item->loot.items.size());
+        item->m_lootGenerated = true;
+        return true;
+    }
+    void RemoveStoredLootItem(ObjectGuid containerGUID, uint32 itemid, uint32 count, Loot*, uint32 itemIndex)
+    {
+        removedItemIds.push_back(itemid);
+        auto it = stored.find(containerGUID.value);
+        if (it == stored.end())
+            return;
+        auto& vec = it->second;
+        for (auto vit = vec.begin(); vit != vec.end(); ++vit)
+        {
+            if (vit->itemid == itemid && vit->count == count && vit->itemIndex == itemIndex)
+            {
+                vec.erase(vit);
+                break;
+            }
+        }
+    }
+};
+static LootItemStorage lootItemStorageInstance;
+static LootItemStorage* sLootItemStorage = &lootItemStorageInstance;
 
 struct GroupReference
 {
@@ -437,8 +482,10 @@ int main()
     Map normalMap{false};
     Player owner;
     owner.map = &normalMap;
-    owner.bagItems[42] = Item{1278050};
-    owner.bagItems[43] = Item{777777};
+    owner.bagItems[42] = Item{1278050, ObjectGuid{42}};
+    owner.bagItems[43] = Item{777777, ObjectGuid{43}};
+    owner.bagItems[44] = Item{1278056, ObjectGuid{44}};
+    owner.bagItems[45] = Item{1278051, ObjectGuid{45}};
 
     g_raidReleaseStage = 0;
     g_followReleaseStage = true;
@@ -487,6 +534,37 @@ int main()
     unfollowedCacheLoot.unlootedCount = 1;
     guard.OnAfterLootTemplateProcess(&unfollowedCacheLoot, nullptr, LootTemplates_Item, &owner, true, false, 1);
     assert(unfollowedCacheLoot.items.size() == 1 && unfollowedCacheLoot.unlootedCount == 1);
+
+    // Disabled cache bracket: stage-table lookup still locks and filters cache 1278056.
+    rewards._cacheBrackets.clear();
+    g_followReleaseStage = true;
+    g_raidReleaseStage = RaidRelease::StageHeroicDungeons;
+    assert(IsManastormCacheLockedByReleaseStage(1278056));
+    assert(!IsManastormCacheLockedByReleaseStage(1278051));
+
+    Loot disabledBracketCacheLoot;
+    disabledBracketCacheLoot.containerGUID = ObjectGuid{44};
+    disabledBracketCacheLoot.items = { { 17076, 0, false, false, false, {}, true } };
+    disabledBracketCacheLoot.unlootedCount = 1;
+    guard.OnAfterLootTemplateProcess(&disabledBracketCacheLoot, nullptr, LootTemplates_Item, &owner, true, false, 1);
+    assert(disabledBracketCacheLoot.items.empty() && disabledBracketCacheLoot.unlootedCount == 0);
+
+    // Saved cache loot loaded on reopen without FillLoot removes disallowed items without rerolling eligible slots.
+    sLootItemStorage->stored[45] = {
+        { 17076, 0, false, false, false, {}, true, 1, false },
+        { 323198, 1, false, false, false, {}, true, 1, false }
+    };
+    Item& reopenedCache = owner.bagItems[45];
+    assert(!reopenedCache.m_lootGenerated);
+    SanitizeStoredManastormCacheLoot(&owner, &reopenedCache);
+    assert(reopenedCache.m_lootGenerated);
+    assert(reopenedCache.loot.items.size() == 2);
+    assert(reopenedCache.loot.items[0].is_looted);
+    assert(!reopenedCache.loot.items[1].is_looted && reopenedCache.loot.items[1].itemid == 323198 &&
+        reopenedCache.loot.items[1].itemIndex == 1);
+    assert(reopenedCache.loot.unlootedCount == 1);
+    assert(sLootItemStorage->removedItemIds.size() == 1 && sLootItemStorage->removedItemIds[0] == 17076);
+    assert(sLootItemStorage->stored[45].size() == 1 && sLootItemStorage->stored[45][0].itemid == 323198);
 
     return 0;
 }

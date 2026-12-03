@@ -211,6 +211,7 @@ void ApplyContracts(SpellInfo* info)
     {
         dummy(1);
         info->Effects[1].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
+        info->Effects[1].TargetB = SpellImplicitTargetInfo(TARGET_DEST_DYNOBJ_ALLY);
     }
     if (id == 804978)
     {
@@ -239,6 +240,14 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].BasePoints = 30;
         info->Effects[1].DieSides = 0;
         info->Effects[2].Effect = 0;
+        info->CasterAuraSpell = info->TargetAuraSpell = 0;
+    }
+    if (id == 706271)
+        info->Effects[EFFECT_0].TriggerSpell = 706272;
+    if (id == 803202)
+    {
+        info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
+        info->Effects[EFFECT_1].Effect = 0;
     }
     if (id == 805932)
         info->Effects[1].Effect = 0;
@@ -340,6 +349,22 @@ void ApplyContracts(SpellInfo* info)
         info->StackAmount = 0;
     if (id == 706037)
         aura(2, SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL, 1, SPELL_SCHOOL_MASK_SHADOW | SPELL_SCHOOL_MASK_NATURE);
+    constexpr uint32 Lethargy = 804979;
+    constexpr uint32 LethargyHitChance = 503952;
+    if (id == Lethargy)
+    {
+        info->Effects[EFFECT_1].Effect = 0;
+        info->Effects[EFFECT_1].TriggerSpell = 0;
+        if (SpellInfo const* hit = sSpellMgr->GetSpellInfo(LethargyHitChance))
+        {
+            auto& effect = info->Effects[0];
+            effect.ApplyAuraName = hit->Effects[0].ApplyAuraName;
+            effect.BasePoints = hit->Effects[0].BasePoints;
+            effect.DieSides = hit->Effects[0].DieSides;
+        }
+    }
+    if (Named(info,804977))
+        info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
     info->_InitializeExplicitTargetMask();
 }
 }
@@ -362,7 +387,7 @@ public:
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
         if (index == EFFECT_0)
-            ScaleRejuvenatingVenomBaseValue(caster, info, value);
+            ScaleVenomPeriodicBaseValue(caster, info, value);
         Player* player = Owner(caster);
         if (!player && caster && info && info->Id == EnvenomedJet && std::isfinite(value))
         {
@@ -378,12 +403,11 @@ public:
         }
         if (!player || !info || info->SpellFamilyName != 35 || Derived(info) || !std::isfinite(value))
             return;
-        for (uint32 curved : {503929,504543,503925,503857,705985,570208,707234,807342,807611})
-            if (info->Id == curved && (index == 0 || (info->Id == 707234 && index == 1)))
-            {
-                double level = player->GetLevel();
-                value *= float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
-            }
+        if (info->Id == 807342 && index == EFFECT_0)
+        {
+            double level = player->GetLevel();
+            value *= float(.0267291844060354 + .0048541098014737 * level + .0001859597762293 * level * level);
+        }
         for (auto const& row : VenomancerCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
@@ -392,8 +416,12 @@ public:
                 if (Named(info,706962) && player->HasAura(706038))
                     sp *= 1 + Amount(706038) / 100.0f;
                 if (Named(info,800946))
-                    if (AuraEffect const* talent = player->GetAuraEffectOfRankedSpell(560194,EFFECT_1))
-                        sp *= 1 + talent->GetAmount() / 100.0f;
+                    for (uint32 rank : {561349u,560194u})
+                        if (AuraEffect const* talent = player->GetAuraEffect(rank,EFFECT_1))
+                        {
+                            sp *= 1 + talent->GetAmount() / 100.0f;
+                            break;
+                        }
                 if (info->Id == 504543)
                     sp = State(player).mushroomCoefficient;
                 if (info->Id == 560202 || Named(info,800899) || Named(info,800901))

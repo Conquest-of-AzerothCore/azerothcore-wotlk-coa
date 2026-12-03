@@ -174,7 +174,6 @@ PER_LEVEL_ROUNDING = 'per_level_rounding'
 PER_LEVEL_UNMODELLED = 'per-level truncation, engine computation not modelled'
 PER_LEVEL_TERM_TOLERANCE = 1e-3
 CRITICAL_DAMAGE_BASE = 1000
-DIRECT_CRIT_DAMAGE_AURA = 163
 DURATION_KIND = 'duration_ms'
 PASSIVE_METRIC = 'metric'
 STACKED_SAME = 'stacked_same'
@@ -3343,8 +3342,6 @@ def delta_readings(manifest: dict, run: Run, model: dict, before: float, value: 
     if relation == 'haste':
         return [DeltaReading('divides', before * 100 / (100 + value) - before, f'after = before / (1 {value:+g}%)')]
     if relation == 'crit_damage':
-        if model.get('aura') == DIRECT_CRIT_DAMAGE_AURA:
-            return [DeltaReading('whole', before * value / 100, f'the whole critical hit x (1 {value:+g}%)')]
         return [DeltaReading('bonus', (before - CRITICAL_DAMAGE_BASE) * value / 100,
                              f'the critical bonus above the fixed base {CRITICAL_DAMAGE_BASE} x (1 {value:+g}%)')]
     if relation == 'composition':
