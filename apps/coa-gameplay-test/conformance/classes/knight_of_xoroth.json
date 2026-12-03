@@ -13498,6 +13498,310 @@
       "parts": 3,
       "void_on_cast_failure": true,
       "expected_source": "804801 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, MiscValue 4 (Fire), BasePoints 9 + 1 = 10 ($804801s3), applied to every enemy within 10 yd each second by the Pestilence of Apocalypse tick (AscensionXorothAuras.cpp:109-115). Non-critical Flames of Xoroth 573448 hits (Fire) at the dummy with 1 Demonfire and spell penetration 823764, without and with 804786 set on the caster: mean ratio 1.10."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804702,
+      "name": "Dreadrider's Stomp (damage with no Path of Hellfire stack)",
+      "variant": "stomp_0",
+      "label_suffix": "stomp_0",
+      "quote": "Command your steed to stomp, dealing ${$m1+$AP*.55} Flamestrike Damage to nearby enemies.",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804702,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 472.6,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Dreadrider's Stomp 804702 Effect[0] SCHOOL_DAMAGE base 85 + 1 (die 1) + 6.9 per level x 40 (level 60 less spell level 20) + 0.55 AP ($m1 + $AP*.55) with the reference AP 416 = 590.8 before the class tuning and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path of Hellfire 804787 stack, Amount(804787, 1) = 24 + 1). The Knight of Xoroth class tuning aura 887005 (AscensionClassTuningData.h:24, Effect[0] aura 341 BasePoints -1 + 1 = 0, RealPointsPerLevel -0.4 x (60 - spell level 10) = -20%, no spec aura on the reference character) scales the hit by 0.8: 472.6. The Warsteed aura 804703 (the cast requires it), spell penetration 823764 and a crit lock 984954 (-1000) stand on the caster; Path of Hellfire 804787 stacks are set by the entry. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804702,
+      "name": "Dreadrider's Stomp (damage with 2 Path of Hellfire stacks, +50%)",
+      "variant": "stomp_2",
+      "label_suffix": "stomp_2",
+      "quote": "Damage increased by $804787s2% for each stack of",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804702,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 709.0,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Dreadrider's Stomp 804702 Effect[0] SCHOOL_DAMAGE base 85 + 1 (die 1) + 6.9 per level x 40 (level 60 less spell level 20) + 0.55 AP ($m1 + $AP*.55) with the reference AP 416 = 590.8 before the class tuning and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path of Hellfire 804787 stack, Amount(804787, 1) = 24 + 1). The Knight of Xoroth class tuning aura 887005 (AscensionClassTuningData.h:24, Effect[0] aura 341 BasePoints -1 + 1 = 0, RealPointsPerLevel -0.4 x (60 - spell level 10) = -20%, no spec aura on the reference character) scales the hit by 0.8: 472.6. The Warsteed aura 804703 (the cast requires it), spell penetration 823764 and a crit lock 984954 (-1000) stand on the caster; Path of Hellfire 804787 stacks are set by the entry. 2 stacks: x1.5 (709.0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804702,
+      "name": "Dreadrider's Stomp (damage with 5 Path of Hellfire stacks, +125%)",
+      "variant": "stomp_5",
+      "label_suffix": "stomp_5",
+      "quote": "Damage increased by $804787s2% for each stack of",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804702,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1063.4,
+      "tolerance": 3.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Dreadrider's Stomp 804702 Effect[0] SCHOOL_DAMAGE base 85 + 1 (die 1) + 6.9 per level x 40 (level 60 less spell level 20) + 0.55 AP ($m1 + $AP*.55) with the reference AP 416 = 590.8 before the class tuning and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path of Hellfire 804787 stack, Amount(804787, 1) = 24 + 1). The Knight of Xoroth class tuning aura 887005 (AscensionClassTuningData.h:24, Effect[0] aura 341 BasePoints -1 + 1 = 0, RealPointsPerLevel -0.4 x (60 - spell level 10) = -20%, no spec aura on the reference character) scales the hit by 0.8: 472.6. The Warsteed aura 804703 (the cast requires it), spell penetration 823764 and a crit lock 984954 (-1000) stand on the caster; Path of Hellfire 804787 stacks are set by the entry. 5 stacks: x2.25 (1063.4)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804704,
+      "name": "Hellfire Trample (damage with no Path of Hellfire stack)",
+      "variant": "trample_0",
+      "label_suffix": "trample_0",
+      "quote": "and deals ${$m2+0+$AP*1+$SP*0.255} Fire damage to enemies in your path.",
+      "trigger_spell": 804704,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 348.4,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Hellfire Trample 804704 Effect[1] SCHOOL_DAMAGE base 17, die 4 (18 to 21, mean 19.5, $m2) + 1.0 AP ($AP*1) with the reference AP 416 + SP 0 = 435.5 before the class tuning (aura 887005, -20% at level 60: 348.4, band 347.2 to 349.6) and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path stack). The Warsteed aura 804703, spell penetration 823764 and the crit lock 984954 stand on the caster; the dummy stands in the path, 8 yd ahead. ",
+      "dummy_distance": 8.0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804704,
+      "name": "Hellfire Trample (damage with 3 Path of Hellfire stacks, +75%)",
+      "variant": "trample_3",
+      "label_suffix": "trample_3",
+      "quote": "Gains $804787s2% increased damage for every stack of",
+      "trigger_spell": 804704,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 609.7,
+      "tolerance": 3.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Hellfire Trample 804704 Effect[1] SCHOOL_DAMAGE base 17, die 4 (18 to 21, mean 19.5, $m2) + 1.0 AP ($AP*1) with the reference AP 416 + SP 0 = 435.5 before the class tuning (aura 887005, -20% at level 60: 348.4, band 347.2 to 349.6) and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path stack). The Warsteed aura 804703, spell penetration 823764 and the crit lock 984954 stand on the caster; the dummy stands in the path, 8 yd ahead. 3 stacks: x1.75 (609.7).",
+      "dummy_distance": 8.0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804704,
+      "name": "Hellfire Trample (the Warsteed surges 25 yd forward)",
+      "variant": "trample_distance",
+      "label_suffix": "trample_distance",
+      "quote": "Warsteed surges forward $a1 yds",
+      "trigger_spell": 804704,
+      "target": "dummy",
+      "dummy_distance": 40.0,
+      "cast_in_before": false,
+      "metric": "position_x",
+      "fields": {},
+      "displacement": {
+        "bearing": 0
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "after_at_least": 23.0,
+      "after_at_most": 26.0,
+      "tolerance": 1.5,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellfire Trample 804704 Effect[0] CHARGE_DEST, RadiusIndex 212 = 25 yd (SpellRadius 212: RadiusMin = RadiusMax = 25, $a1): the caster's 2D displacement from its position before the cast to its position after the charge, dummy 40 yd ahead so it is not struck or blocking."
     }
   ],
   "player_observations": [],
