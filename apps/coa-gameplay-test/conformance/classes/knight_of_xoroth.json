@@ -22719,6 +22719,34 @@
       "learn": [
         501505
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "spell": 707839,
+      "name": "Consuming Blade (Gore critical strike chance +60%)",
+      "variant": "crit_gore",
+      "label_suffix": "crit_gore",
+      "quote": "Increases the critical strike chance of",
+      "gate_spell": 707839,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 680944,
+        "target": "dummy"
+      },
+      "select_dummy": true,
+      "learn": [
+        680944
+      ],
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "tolerance": 0.05,
+      "observe_source": "707839 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7), BasePoints 59 + 1 = +60% ($s1; Spell.dbc). Scripted spell-done crit chance of Gore 680944 against the dummy before and after the learn: +60 expected. No contract rewrites 707839 (grep of src/server/coa)."
     }
   ],
   "value_links": [
