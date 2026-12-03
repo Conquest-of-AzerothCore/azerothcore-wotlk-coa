@@ -2350,6 +2350,94 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "observe_source": "500258 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 500645 Final Verdict, whose Effect[0] is SPELL_EFFECT_HEAL_PCT BasePoints 14 + 1 = 15% of the caster's maximum health on TARGET_UNIT_CASTER. The caster is held at 50% of the 10000 health fixture before the cast (a hit of 15% never overheals) and the heal done by 500645 is read before the cast (0) and after one real Final Verdict at the dummy lowered to 30% health (state 13): 15% of the 10000 maximum = 1500."
+    },
+    {
+      "spell": 706807,
+      "name": "Deadly Blow (Centurion Strike bleeds 40% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "bleed_centurion",
+      "label_suffix": "bleed_centurion",
+      "quote": "Your Centurion Strike and Broad Sweep now bleed an additional ${($706808d*1000/$706808t1)*($m1)}% of the damage dealt over $706808d.",
+      "trigger_spell": 802738,
+      "gate_spell": 706807,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706808,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.4,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 802738,
+          "target": "dummy",
+          "critical": true
+        },
+        "ratio": 0.4,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp CarryBleed casts 706808 with damage x 10 x 4 / 100 over its four 500 ms ticks"
+      },
+      "observe_source": "706807 Deadly Blow Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 9 + 1 = 10 ($m1), trigger 706808 (SPELL_AURA_PERIODIC_DAMAGE every 500 ms, DurationIndex 39 = the $706808d of the tooltip). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Centurion Strike by the player and casts 706808 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C item 2), so the expectation is the share of the parent hit's final damage. Every Centurion Strike hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 706807 in the before phase: 0) against the damage of 802738 at the dummy: 40% within 2 points."
+    },
+    {
+      "spell": 706807,
+      "name": "Deadly Blow (Broad Sweep bleeds 40% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "bleed_broad_sweep",
+      "label_suffix": "bleed_broad_sweep",
+      "quote": "Your Centurion Strike and Broad Sweep now bleed an additional ${($706808d*1000/$706808t1)*($m1)}% of the damage dealt over $706808d.",
+      "trigger_spell": 504182,
+      "gate_spell": 706807,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706808,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.4,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 504182,
+          "target": "dummy",
+          "critical": true
+        },
+        "ratio": 0.4,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp CarryBleed casts 706808 with damage x 10 x 4 / 100 over its four 500 ms ticks"
+      },
+      "observe_source": "706807 Deadly Blow Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 9 + 1 = 10 ($m1), trigger 706808 (SPELL_AURA_PERIODIC_DAMAGE every 500 ms, DurationIndex 39 = the $706808d of the tooltip). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Broad Sweep by the player and casts 706808 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C item 2), so the expectation is the share of the parent hit's final damage. Every Broad Sweep hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 706807 in the before phase: 0) against the damage of 504182 at the dummy: 40% within 2 points."
     }
   ],
   "player_observations": [],
