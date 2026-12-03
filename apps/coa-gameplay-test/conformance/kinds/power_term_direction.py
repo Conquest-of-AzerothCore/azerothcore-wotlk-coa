@@ -28,10 +28,11 @@ COMBAT_RATING_AURA = 189
 DEFENSE_RATING = 1
 DEFENSE_RATING_MASK = 1 << DEFENSE_RATING
 HEALTH_AURAS = frozenset({34, 133})
+BLOCK_VALUE_AURAS = frozenset({150, 158})
 ABSORB_AURA = 69
 ATTACK_POWER = 'attack_power'
 POWER_METRICS = {ATTACK_POWER: 'attack power', 'agility': 'Agility', 'max_health': 'maximum health',
-                 'defense_rating': 'defense rating'}
+                 'defense_rating': 'defense rating', 'block_value': 'block value'}
 ABSORB = 'absorb'
 STRIKE_SETTLE_MS = 500
 ARMS = ('control low', 'control high', 'learned high', 'learned low')
@@ -166,6 +167,10 @@ def check_power_aura(records: Records, spec: PowerTermDirectionSpec) -> None:
                    for effect, aura in enumerate(auras)):
             raise ValueError(f'{spec.spell} {KIND} power aura {spec.power_aura} carries no SPELL_AURA_MOD_RATING '
                              f'of defense rating')
+    elif spec.power_metric == 'block_value':
+        if not BLOCK_VALUE_AURAS & set(auras):
+            raise ValueError(f'{spec.spell} {KIND} power aura {spec.power_aura} carries no shield block value aura '
+                             f'{sorted(BLOCK_VALUE_AURAS)}')
     elif not HEALTH_AURAS & set(auras):
         raise ValueError(f'{spec.spell} {KIND} power aura {spec.power_aura} carries no maximum health aura '
                          f'{sorted(HEALTH_AURAS)}')

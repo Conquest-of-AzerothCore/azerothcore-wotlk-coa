@@ -6043,6 +6043,32 @@
         "armor": true
       },
       "expected_source": "Heavy Blow (attack power term 0.37): tooltip ${$m1+0+$AP*0.37} of Heavy Blow 503125. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the shield's block value is the same in both arms, so the per-hit difference is the attack-power term alone: 0.37 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764 in both arms, non-critical hits only (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). The dummy's armor (528 at level 60, read before every cast) mitigates a Physical hit: stat_slope armor (ADR 1539) scales the stated difference by 1 - armor reduction at the caster's level 60 (528 / (528 + 5500) = 0.0876), so the judged coefficient stays the tooltip's."
+    },
+    {
+      "spell": 705376,
+      "name": "Footman's Call (Pulverize gains a block value term)",
+      "kind": "power_term_direction",
+      "variant": "block_value_direction",
+      "label_suffix": "block_value_direction",
+      "quote": "plus an additional amount scaling with your block value.",
+      "talent": 705376,
+      "cast_spell": 800311,
+      "power_aura": 10037,
+      "power_aura_source": "QA Test +100 Block Value 10037 Effect[0] aura 158 SPELL_AURA_MOD_SHIELD_BLOCKVALUE BasePoints 99 + 1 = 100 per stack, StackAmount 500; 10 stacks = +1000 block value on the equipped shield",
+      "power_metric": "block_value",
+      "power_stacks": 10,
+      "power_settle_ms": 1100,
+      "casts": 20,
+      "cast_wait_ms": 1600,
+      "cast_power": 100,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "spell penetration (brief rule for damage reads)"
+        }
+      ],
+      "observe_source": "705376 Footman's Call applies 707662 on learn (AscensionGuardianCompletion.cpp:169-170), a Dynamic aura whose Effect[0] amount is 15 + int(ShieldValue x 0.3) (DynamicAmount, :72; 0.3 is a local-policy number, M-1-D) refreshed every 1000 ms (Periodic/Tick, :128-146), SpellClassMask set to Pulverize (:285-286). The tooltip states the block value term without a figure, so the direction is judged (power_term_direction block_value, ADR 1540): Pulverize 800311 damage at the dummy with and without +1000 block value, before and after learning 705376; power_settle_ms 1100 lets the 1 s refresh follow each toggle."
     }
   ],
   "player_observations": [],

@@ -39,7 +39,9 @@ Options (ADR 1269; without them the scenario, model and verdict text stay byte-i
 
 - `power_metric`: `agility` (the power aura carries `SPELL_AURA_MOD_STAT` of Agility, read `stat` 1), `max_health`
   (aura 34 or 133, read `max_health`), or `defense_rating` (ADR 1301: aura 189 `SPELL_AURA_MOD_RATING` with bit `1 << 1`
-  `CR_DEFENSE_SKILL` set, read `combat_rating` 1). The stat and the attack power are read before and after each arm; a
+  `CR_DEFENSE_SKILL` set, read `combat_rating` 1), or `block_value` (ADR 1540: aura 158
+  `SPELL_AURA_MOD_SHIELD_BLOCKVALUE` or 150 `SPELL_AURA_MOD_SHIELD_BLOCKVALUE_PCT`, read `block_value`; the class
+  file's shield must be equipped). The stat and the attack power are read before and after each arm; a
   high arm
   that does not read above its low arm before or after, a stat that moved inside an arm, or an attack power that is
   not the same in all eight reads is `unmeasured` (a moved fixture voids the run, never alerts; mentor D-94
@@ -69,3 +71,7 @@ Sun Cleric: Sun's Gift 680656 on Horusath Blast 572801, Attack Power 980 35785, 
 Felsworn (ADR 1269): Felcaked Blades 574145 and Felblade 574146 on Sargeron Smite 802060, Twin Slice 801901 (read on
 808303) and Fel Fireball 801312, +300 Agility with the attack power held equal; Pure Hatred 803478 on Hateforged
 Barrier 707527 with Infernal Constitution 805256, Ray of Pain 54416 and Full Heal 17683.
+
+Guardian (ADR 1540): Footman's Call 705376 on Pulverize 800311, QA Test +100 Block Value 10037 at 10 stacks (+1000
+block value), `power_settle_ms` 1100 for the 1 s refresh of 707662's dynamic amount. A spell whose own damage scales
+with block value (Ram 573211) has no talent to learn, so its control arms already grow: this kind does not judge it.
