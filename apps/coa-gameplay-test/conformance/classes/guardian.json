@@ -4366,6 +4366,27 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). spell_damage_count of 802874 from the caster on the dummy 5000 ms after the leap cast: at least one landing hit."
+    },
+    {
+      "spell": 803130,
+      "name": "Line Formation (movement speed +15%)",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Increases your movement speed by $s3%",
+      "observe_source": "803130 Line Formation Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 14 + 1 = 15 ($s3) (Spell.dbc). run_speed_rate 1 before, 1.15 after one cast.",
+      "fields": {},
+      "tolerance": 1e-05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803130,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "run_speed_rate",
+      "before_expected": 1.0,
+      "expected": 1.15
     }
   ],
   "player_observations": [],
