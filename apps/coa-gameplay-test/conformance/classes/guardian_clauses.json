@@ -4854,17 +4854,24 @@
     "spell": 803963,
     "clause": "Instantly breaks an ally free of any stun, fear, or polymorph effects and grants immunity to such effects for $d.",
     "labels": [
+      "803963 behaviour_metric_delta breaks_stun",
       "803963 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 803963,
     "clause": "Dispels $807140s3 harmful magic effects from the ally.",
     "labels": [
-      "803963 effect_value 807140e2 #1"
+      "803963 behaviour_metric_delta dispels_ally",
+      "803963 behaviour_dispel_count dispel_two_magic no_cast magic",
+      "803963 behaviour_dispel_count dispel_two_magic cast magic"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 803963,
