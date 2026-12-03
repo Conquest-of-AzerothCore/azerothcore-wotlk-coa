@@ -12266,7 +12266,7 @@
     {
       "spell": 800999,
       "kind": "metric_delta",
-      "name": "Demon's Blood (10 stacks raise a real heal by 10%: a Suffuse tick 230 to 253)",
+      "name": "Demon's Blood (10 stacks raise a real heal by 10%: a Suffuse tick over its own aura amount, 1.00 to 1.10)",
       "variant": "heal_event",
       "label_suffix": "heal_event",
       "quote": "Embrace your inner demon, increasing healing received by $s1%$?s302581[ and Armor by $302581s1%][], stacking up to $u times.",
@@ -12295,13 +12295,20 @@
       "fields": {
         "spell": 801064
       },
-      "before_expected": 230.38,
-      "expected": 253.418,
-      "tolerance": 2,
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "tolerance": 0.005,
       "wait_ms": 3500,
       "expire_ms": 7000,
       "void_on_cast_failure": true,
-      "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, BasePoints 0 + 1 = 1 ($s1) per stack, ten stacks: +10% healing received. A real Suffuse 801063 (Demonfire 3) heals the caster by ticks of 801064 (230.38, the heal_event entry of 801063); the largest 801064 heal event reads 230 in the before phase and, with ten stacks of 800999 set in the after phase only, 230.38 x 1.10 = 253.4 (the maximum over both phases)."
+      "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, BasePoints 0 + 1 = 1 ($s1) per stack, ten stacks: +10% healing received. A real Suffuse 801063 (Demonfire 3) heals the caster by ticks of 801064, whose amount rolls with EffectBasePoints 199 + DieSides 2 (the post-pair diagnostic 20261203-150250 read amounts 229 and 230); the largest 801064 heal event is divided by the 801064 Effect[0] aura amount read right after it, so the roll cancels: 1.00 in the before phase and, with ten stacks of 800999 set in the after phase only, floor(1.10 x amount) / amount = 251 / 229 = 1.0961 or 253 / 230 = 1.1000 (Unit::SpellHealingBonusTaken truncates), inside 1.10 +- 0.005, while nine stacks would read at most 1.0873.",
+      "ratio_to_metric": {
+        "metric": "aura_amount",
+        "fields": {
+          "spell": 801064,
+          "effect": 0
+        }
+      }
     },
     {
       "spell": 801042,
