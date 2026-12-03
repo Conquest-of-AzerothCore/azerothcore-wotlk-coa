@@ -554,7 +554,7 @@ class xoroth_scaling : public UnitScript
         : UnitScript("xoroth_scaling", true,
                      {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_PERIODIC_DAMAGE_RESULT,
-                      UNITHOOK_ON_DAMAGE, UNITHOOK_MODIFY_MELEE_DAMAGE})
+                      UNITHOOK_ON_DAMAGE, UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_ON_UPDATE_RUN_SPEED})
     {
     }
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
@@ -684,6 +684,31 @@ class xoroth_scaling : public UnitScript
                     !player->HasAura(805746) && !roll_chance_i(player->HasAura(704964) ? std::abs(Amount(704964)) : 0))
                     Cast(player, player, 805746);
             }
+    }
+    void OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& stackBonus, float& nonStackBonus) override
+    {
+        Player* player = Owner(unit);
+        if (!player || !player->IsMounted() || !player->HasAura(804703))
+            return;
+
+        int32 baseMod = 0;
+        for (uint32 sid : {804703u, 804785u, 803889u})
+            for (AuraEffect const* eff : player->GetAuraEffectsByType(SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED))
+                if (eff->GetId() == sid)
+                    baseMod = std::max(baseMod, eff->GetAmount());
+
+        int32 pathPct = 0;
+        if (AuraEffect const* path = player->GetAuraEffect(804787, EFFECT_0))
+            pathPct = std::max(0, path->GetAmount());
+
+        constexpr float MaxWarsteedRate = 2.40f;
+        float targetRate = player->HasAura(804785) && pathPct > 0
+            ? 1.0f + (baseMod + pathPct) / 100.0f
+            : (1.0f + baseMod / 100.0f) * (1.0f + pathPct / 100.0f);
+
+        mainSpeedMod = 0;
+        stackBonus = 1.0f;
+        nonStackBonus = std::min(targetRate, MaxWarsteedRate);
     }
 };
 }
