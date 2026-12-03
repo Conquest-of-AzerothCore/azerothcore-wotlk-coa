@@ -274,6 +274,11 @@ A `hit_ratio` arm's `caster_health_pct` (ADR 1500, provisional) sets the casting
 fixture maximum at the start of every trial, before the arm's auras, so the arms differ by caster health (Annihilation
 504581 with 712294: 80% or 30% against 50%). Both arms set it; it is refused with swings, another casting unit, a
 target health on the caster, or an entry-level `caster_health` or `caster_health_pct` key.
+A `hit_ratio` or `crit_rate` entry's `restore_charges: true` (ADR 1504, provisional) restores the player's native
+charges of the trial's cast spell (the harness `restore_charges` action) right before its `reset_cooldown`, for every
+trial cast of both arms, so a spell with charges casts at the global cooldown instead of its recharge (Gore 680944 under
+Consuming Blade 707388). It is refused unless `true` or `false`, with swings, or with a casting unit other than the
+player; the harness refuses a spell without native charges.
 A `metric_delta` entry's `player_ratings` (ADR 0363) sets class file ratings to other values for its scenario
 (Necromancy 804360: melee hit rating 0, so the Ghouls' swings are dodged and parried).
 `after_at_most` (with `after_at_least`) and [`player_spell_power`](metric_delta_options/player_spell_power.md)
