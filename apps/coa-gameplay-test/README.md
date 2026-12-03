@@ -1390,7 +1390,8 @@ selection packet through the packet hook and typed session handler, and does not
 in-instance restrictions. `raid_difficulty_packet` does the same for raids with `value` 0-3 (3 is Ascended).
 A `teleport` step with `ignore_access: true` skips the entry checks, as the scenario `location` does, so a solo
 actor can enter a raid on the difficulty it selected outside. `map_id` and `map_difficulty` observe the current
-map after a normal teleport.
+map after a normal teleport. `keep_combat: true` teleports without the core's `CombatStop()`, so an attack
+started before the teleport is still running when the actor lands.
 `nearby_creature_template` requires `entry` and exactly one creature within 60 yards, then returns its
 selected difficulty template. `spawn_respawn_remaining` requires a player and a creature `spawn` (its database
 guid) and returns the seconds until the actor's map respawns that spawn, from the map's saved respawn times

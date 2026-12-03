@@ -10184,7 +10184,10 @@ private:
             float z = step.get<float>("z");
             float o = step.get<float>("o", 0.0f);
             Require(sMapStore.LookupEntry(map) != nullptr, "Unknown map to teleport to");
-            player->TeleportTo(map, x, y, z, o, step.get<bool>("ignore_access", false) ? TELE_TO_GM_MODE : 0);
+            uint32 options = step.get<bool>("ignore_access", false) ? TELE_TO_GM_MODE : 0;
+            if (step.get<bool>("keep_combat", false))
+                options |= TELE_TO_NOT_LEAVE_COMBAT;
+            player->TeleportTo(map, x, y, z, o, options);
             record.put("result", "teleport sent");
         }
         else if (action == "teleport_to_spawn")
