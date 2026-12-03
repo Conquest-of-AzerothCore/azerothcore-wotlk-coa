@@ -13114,6 +13114,225 @@
         "casts": []
       },
       "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. Non-critical Meatsaw 800340 hits at the dummy after earlier Meatsaws of the same trial, without and with 704952 learned: no earlier Meatsaw: no stack, no bonus (mean ratio 1.0)."
+    },
+    {
+      "spell": 705008,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Demonic Frenzy (Sever raises the attack speed by 20%)",
+      "variant": "attack_speed",
+      "label_suffix": "attack_speed",
+      "quote": "now increases your attack speed by",
+      "void_on_cast_failure": true,
+      "expire_ms": 1700,
+      "wait_ms": 500,
+      "trigger_spell": 501505,
+      "gate_spell": 705008,
+      "target": "dummy",
+      "learn": [
+        501505
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3600,
+      "expected": 3000,
+      "tolerance": 1,
+      "cast_power": 1000,
+      "observe_source": "680992 Effect[0] aura 9 SPELL_AURA_MOD_ATTACKSPEED BasePoints 19 + 1 = +20% ($680992s1), cast on the caster by 705008's proc (PROC_TRIGGER_SPELL) when Sever is cast. Main hand attack time of the reference weapon 2531 (3600 ms) read 500 ms after a real Sever without and with 705008 learned: 3600 / 1.20 = 3000."
+    },
+    {
+      "spell": 705008,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Demonic Frenzy (the attack speed buff lasts 10 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "now increases your attack speed by",
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 9200,
+      "tolerance": 0,
+      "trigger_spell": 501505,
+      "gate_spell": 705008,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680992,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1700,
+      "game_time": {
+        "after": [
+          9050,
+          9400
+        ],
+        "expired": [
+          10800,
+          11200
+        ]
+      },
+      "observe_source": "680992 duration 10000 ms ($680992d, the C0 spell_duration label). The aura 680992 on the caster after one real Sever with 705008 learned, read present 9050 to 9400 ms after the cast and gone 10800 to 11200 ms after it.",
+      "learn": [
+        501505
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1000
+    },
+    {
+      "spell": 524920,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Burning Blade (lasts 9 attacks with 3 Demonfire consumed)",
+      "variant": "hits_df3",
+      "label_suffix": "hits_df3",
+      "quote": "Lasts for 1 additional attack per",
+      "trigger_spell": 524920,
+      "gate_spell": 524920,
+      "gate_timing": "start",
+      "target": "caster",
+      "force_crit": "melee",
+      "learn": [
+        501505
+      ],
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_since": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524919,
+        "target": "dummy"
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        }
+      ],
+      "before_expected": 9,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1000,
+      "observe_source": "524920 ProcCharges 6 plus 1 per Demonfire consumed (AscensionXorothAuras.cpp:79-80): 9 uses with 3 Demonfire. Fourteen Sever hits with forced melee criticals after a real Burning Blade cast: each spends one use and casts the line 524919 on a critical hit, so the number of lines is the number of attacks it affects: 9 in both phases (the gate is already learned in both)."
     }
   ],
   "player_observations": [],
