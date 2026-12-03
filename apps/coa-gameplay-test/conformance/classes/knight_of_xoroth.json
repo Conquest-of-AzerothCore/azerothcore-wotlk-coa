@@ -26550,6 +26550,31 @@
       "void_on_cast_failure": true,
       "weapon_set": "War",
       "observe_source": "Xorothian Sigil 801061: AscensionXorothAbilities.cpp:578-581 casts Xorothian Sigil 302555 on the caster and on every raid member within 20 yd of it; 302555 Effect[0] is retargeted to an aura on the target (AscensionXorothContracts.cpp:139-143), aura 287 SPELL_AURA_DEFLECT_SPELLS BasePoints 99 + 1 = 100%, DurationIndex 27; a deflected spell removes 302555 (AscensionXorothAbilities.cpp:319-325), which is the stated 'next harmful spell'. 302555 Effect[0] RadiusIndex 9 = SpellRadius RadiusMax 20.0 yd (server DBC set, the tooltip's $302555a1). A grouped ally of the caster's class stands at ally_offsets yd from the caster (0 yd: the shared spawn). The striker casts the damage spell 41394 at the ally twice, 500 ms apart: without the Sigil (control, the before phase) both land, with the Sigil cast by the caster first the first is deflected and the second lands, so the ally keeps 1100 more health (41394 leaves a 10000 health ally at 8900 after one strike, the before_expected of the Bloodmage Slaughterhouse Offering entry spell_damage_taken). The radius edge is not read by a strike: the deflect needs the victim to face the attacker (Unit.cpp:3900, 4182, HasInArc(M_PI)), and ally_offsets moves the ally along +x past the striker, so an ally at 5 yd or more has the striker behind it and is not deflected whatever the Sigil does (probes e6b, e6p, held); the radius is the effect_radius label (20 yd)."
+    },
+    {
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (the 40 yd damage reduction aura 302580 edge: the radius plus both combat reaches)",
+      "kind": "summon_edge",
+      "label_suffix": "abyssal_edge",
+      "variant": "abyssal_edge",
+      "quote": "emits an aura that reduces the damage taken by party and raid members within",
+      "summon_spell": 805074,
+      "summon_entry": 50375,
+      "radius": 40.0,
+      "role": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 302580
+      },
+      "inside_yd": -0.5,
+      "beyond_yd": 0.5,
+      "wait_ms": 2000,
+      "settle_ms": 1000,
+      "learn": [
+        805074
+      ],
+      "bearing": 0.0,
+      "observe_source": "AscensionXorothSummons.cpp:162 casts the area aura 302580 on the Hellfire Abyssal 50375 (summoned by 704247 from 805074). 302580 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID, RadiusIndex 23 = 40 yd (SpellRadius.dbc, $302580a1). UnitAura::FillTargetMap tests WorldObject::IsWithinDistInMap with both object sizes added (Object.cpp _IsWithinDist). summon_edge places two grouped allies 0.5 yd inside and 0.5 yd beyond the edge (40 yd plus the Abyssal combat reach plus the ally combat reach, both read) and verifies aura 302580 inside and none beyond."
     }
   ],
   "value_links": [
