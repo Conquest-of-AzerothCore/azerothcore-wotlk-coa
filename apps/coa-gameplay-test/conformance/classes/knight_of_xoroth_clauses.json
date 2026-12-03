@@ -284,12 +284,14 @@
     "spell": 300393,
     "clause": "and its duration is increased by $/1000;s3 sec.",
     "labels": [
-      "300393 behaviour_metric_delta unleash_duration"
+      "300393 behaviour_metric_delta unleash_duration",
+      "300393 behaviour_metric_delta duration_presence",
+      "300393 behaviour_metric_delta duration_expiry"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p31"
+    "source_prove": "h06"
   },
   {
     "spell": 300395,
@@ -329,8 +331,14 @@
   {
     "spell": 300398,
     "clause": "You can only apply a Lesser Pestilence to your pet every 10 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300398 behaviour_metric_delta lesser_icd_blocked",
+      "300398 behaviour_metric_delta lesser_icd_open"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h4a"
   },
   {
     "spell": 300398,
@@ -1678,8 +1686,16 @@
   {
     "spell": 704961,
     "clause": "The Imp's unleash effect is equivalent to your own unleash effect for the equivalent Pestilence.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704961 behaviour_metric_delta imp_unleash_conquest",
+      "704961 behaviour_metric_delta imp_unleash_famine",
+      "704961 behaviour_metric_delta imp_unleash_war",
+      "704961 behaviour_metric_delta imp_unleash"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h4g"
   },
   {
     "spell": 704964,
@@ -1897,9 +1913,14 @@
     "spell": 704988,
     "clause": "Increases the attack power and spell power scaling of Seeking Flame by $s1%.",
     "labels": [
-      "704988 effect_value e0 #0"
+      "704988 effect_value e0 #0",
+      "704988 behaviour_hit_ratio scaling_ap",
+      "704988 behaviour_hit_ratio scaling_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h4g"
   },
   {
     "spell": 704989,
@@ -3320,46 +3341,52 @@
     "spell": 802342,
     "clause": "Create a hellstorm, dealing ${$801004m1+$spfi*0.25+$AP*0.08} Fire damage to up to $801004i nearby enemies.",
     "labels": [
-      "802342 behaviour_metric_delta hit_damage"
+      "802342 behaviour_metric_delta hit_damage",
+      "802342 behaviour_metric_delta hit_event",
+      "802342 targets behaviour_fixed_count"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p35"
+    "source_prove": "h12"
   },
   {
     "spell": 802342,
     "clause": "Embers then flare every $801017t1 sec for $801017d,",
     "labels": [
       "802342 behaviour_metric_delta ember_interval",
-      "802342 behaviour_metric_delta ember_duration_d1"
+      "802342 behaviour_metric_delta ember_duration_d1",
+      "802342 behaviour_metric_delta ember_interval_events",
+      "802342 behaviour_metric_delta ember_ticks_d1"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p35"
+    "source_prove": "h12"
   },
   {
     "spell": 802342,
     "clause": "dealing ${$801018m1+$spfi*0.05+$AP*0.05} Fire damage.",
     "labels": [
-      "802342 behaviour_metric_delta ember_damage"
+      "802342 behaviour_metric_delta ember_damage",
+      "802342 behaviour_metric_delta ember_event"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p35"
+    "source_prove": "h12"
   },
   {
     "spell": 802342,
     "clause": "Duration is increased by $500906s1% for each stack of Demonfire consumed.",
     "labels": [
-      "802342 behaviour_metric_delta ember_duration_d3"
+      "802342 behaviour_metric_delta ember_duration_d3",
+      "802342 behaviour_metric_delta ember_ticks_d3"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p35"
+    "source_prove": "h12"
   },
   {
     "spell": 802344,
@@ -3509,8 +3536,13 @@
   {
     "spell": 802615,
     "clause": "up to 3 stacks.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802615 behaviour_metric_delta fury_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h10"
   },
   {
     "spell": 802615,
@@ -3528,12 +3560,13 @@
     "clause": "causing your next Infernal Strike within $802618d to be guaranteed to critically strike.",
     "labels": [
       "802615 behaviour_metric_delta rage_crit",
-      "802615 spell_duration 802618 #2"
+      "802615 spell_duration 802618 #2",
+      "802615 behaviour_metric_delta rage_crit_event"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19",
+    "source_prove": "h10",
     "reason": "Kept data labels 802615 spell_duration 802618 #2 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
@@ -4818,12 +4851,15 @@
     "spell": 805693,
     "clause": "and cost $520021s2% less Rage.",
     "labels": [
-      "805693 behaviour_metric_delta steel_cost"
+      "805693 behaviour_metric_delta steel_cost",
+      "805693 cost_gate 573336 steel_cost_gate without",
+      "805693 cost_gate 573336 steel_cost_gate with",
+      "805693 cost_gate 573336 steel_cost_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p20"
+    "source_prove": "h06"
   },
   {
     "spell": 805695,
@@ -4900,12 +4936,13 @@
     "spell": 805706,
     "clause": "When you spend at least 4 Demonfire stacks you now refresh the duration of your Unleash Apocalypse on the target.",
     "labels": [
-      "805706 behaviour_metric_delta unleash_refresh"
+      "805706 behaviour_metric_delta unleash_refresh",
+      "805706 behaviour_metric_delta refresh_presence"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p31"
+    "source_prove": "h06"
   },
   {
     "spell": 805793,
@@ -4925,27 +4962,49 @@
     "spell": 573336,
     "clause": "Burn an enemy with a fiery strike, dealing ${$m1+0+$AP*0.1+$SP*0.18)} Shadowflame Damage,",
     "labels": [
+      "573336 behaviour_metric_delta direct_base",
+      "573336 behaviour_metric_delta direct_sp",
+      "573336 behaviour_metric_delta direct_ap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h4d",
+    "dropped_labels": [
       "573336 effect_value e0 #0",
       "573336 aura_amount e0 #0"
     ],
-    "kind": "claim"
+    "reason": "the stated hit value (a CalcValue read of an effect whose amount the class code sets) is judged by the sums of the real hit at attack power 416 and 3416 and spell power 0 and 3000"
   },
   {
     "spell": 573336,
     "clause": "plus an additional ${($d*1000/$t1)*($m1+0+$AP*0.14+$SP*0.143)} over $d.",
     "labels": [
-      "573336 effect_value #1",
-      "573336 aura_duration_ms #2"
+      "573336 aura_duration_ms #2",
+      "573336 behaviour_metric_delta dot_base",
+      "573336 behaviour_metric_delta dot_sp",
+      "573336 behaviour_metric_delta dot_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h4e",
+    "dropped_labels": [
+      "573336 effect_value #1"
+    ],
+    "reason": "the stated periodic total (unmodelled: effect 0 shows several values, tool gap in c3/lot-h/tool-gaps.md) is judged by the sums of the real periodic events at attack power 416 and 3416 and spell power 0 and 3000"
   },
   {
     "spell": 573336,
     "clause": "Deals $704217s3% increased damage per Demonfire consumed.",
     "labels": [
-      "573336 effect_value 704217e2 #3"
+      "573336 effect_value 704217e2 #3",
+      "573336 behaviour_hit_ratio per_consumed_3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h4d"
   },
   {
     "spell": 807144,
