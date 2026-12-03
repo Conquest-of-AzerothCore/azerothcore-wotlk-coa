@@ -2822,6 +2822,76 @@
       "caster_avoidance": {
         "block": 100
       }
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 707716,
+      "name": "Order in the Court 707716 (Hammer of the Law reduces damage dealt by the target, 8 sec)",
+      "variant": "dmg_reduction",
+      "label_suffix": "dmg_reduction",
+      "quote": "Damage dealt by Hammer of the Law now reduces the damage dealt by affected enemies by $704417s2% for $704417d.",
+      "expected_ms": 8000,
+      "applied_aura": 704417,
+      "target": "dummy",
+      "cast_spell": 707713,
+      "cast_target": "dummy",
+      "read_after_ms": 499,
+      "observe_source": "707716 (Spell.dbc) grants Order In The Court 704417, DurationIndex 31 = SpellDuration.dbc 8000 ms (the tooltip's $704417d). Hammer of the Law 707713 is a missile (Speed 10): the aura 704417 is read on the dummy 499 ms after the real cast, after the hit lands, and the expiry pair times it from the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705345,
+      "name": "Vanguard's Might 705345 (Heavy Blow grants the party damage reduction aura 802894)",
+      "variant": "heavy_blow_aura",
+      "label_suffix": "heavy_blow_aura",
+      "quote": "Your Heavy Blow now causes you to emanate an aura for $802894d that reduces all damage taken by $802894s1% for party members.",
+      "trigger_spell": 503125,
+      "gate_spell": 705345,
+      "target": "dummy",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802894,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "705345 (Spell.dbc) grants Vanguard's Might 802894, DurationIndex 28 = SpellDuration.dbc 5000 ms; AscensionClassMechanics.cpp casts 802894 on the player after a Heavy Blow. One real Heavy Blow 503125 cast at the dummy: 802894 on the caster, none before the learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707621,
+      "name": "High Guard 707621 (Raise Shield grants High Guard effects 504586)",
+      "variant": "raise_shield",
+      "label_suffix": "raise_shield",
+      "quote": "After using Raise Shield, Advance or Battle Rush, you are granted High Guard.",
+      "trigger_spell": 500168,
+      "gate_spell": 707621,
+      "target": "caster",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504586,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "707621 Effect[0] aura 42 trigger 504586 (Spell.dbc); AscensionClassMechanics.cpp casts 504586 after Raise Shield 500168 while 707621 is held. Tower Formation 800317 is set first (Raise Shield requires it, caster_aura_gate entry), one real Raise Shield cast: 504586 on the caster, none before the learn."
     }
   ],
   "player_observations": [],
