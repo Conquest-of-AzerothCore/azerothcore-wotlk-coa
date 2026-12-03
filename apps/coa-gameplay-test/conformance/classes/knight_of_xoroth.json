@@ -21908,6 +21908,89 @@
       "parts": 4,
       "expected": 1.05,
       "expected_source": "800703 (the aura the Hellknight 800702 casts, StackAmount 5, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN BasePoints -6 + 1 = -5 ($s1), Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE Physical, Effect[2] aura 290 MOD_CRIT_PCT BasePoints 0 + 1 = 1 ($s3), server DBC set), cast by AscensionXorothEvents.cpp:192-193. Five stacks set on the caster in the treatment arm: aura 79 misc 1 = Physical +1% per stack = +5% on a Physical hit of 800340, the class tuning aura 887005 in both arms."
+    },
+    {
+      "spell": 524920,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Burning Blade (each critical strike sends a line of fire: 7 lines at attack power 416)",
+      "variant": "line_damage",
+      "label_suffix": "line_damage",
+      "quote": "Lasts for",
+      "trigger_spell": 524920,
+      "gate_spell": 524920,
+      "gate_cast": true,
+      "target": "dummy",
+      "attack_swings": 14,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 524919,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2269.1,
+      "expected_gain": 2269.1,
+      "tolerance": 68.1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Blade 524920 as the hits_df1 entry: auto attacks at the dummy with a forced melee critical rating, before the cast (no line) and after a real cast of 524920 with 1 Demonfire set (6 uses + 1 = 7 lines); each critical melee hit casts 524919 (AscensionXorothEvents.cpp:135-141), Effect[1] SCHOOL_DAMAGE (BasePoints 109 + int(60 - BaseLevel 28 x RealPointsPerLevel 5.0) = 269, DieSides 1: 270) plus the spell_bonus_data row {524919, 1, AP 0.325} (AscensionXorothData.h:28): 270 + 0.325 x 416 = 405.2 per line at the reference attack power, x 0.8 for the class tuning aura 887005 = 324.16; seven lines = 2269.1, the band 3%. Spell penetration 823764 on the caster keeps resists out of the lines."
+    },
+    {
+      "spell": 520372,
+      "name": "Conqueror's Will (a Physical critical strike makes the target take 4% more Physical damage)",
+      "kind": "hit_ratio",
+      "variant": "physical_taken",
+      "label_suffix": "physical_taken",
+      "weapon_set": "War",
+      "quote": "Physical critical strikes",
+      "observe_spell": 800340,
+      "cast_power": 1000,
+      "learn": [
+        800340
+      ],
+      "force_crit": "weapon",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          520372
+        ]
+      },
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 4,
+      "expected": 1.04,
+      "expected_source": "520372 Effect[1] aura 42 proc dummy triggers 520542 on a Physical critical strike (AscensionXorothEvents.cpp:90-91, 133): 520542 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints 3 + 1 = +4%, DurationIndex 18 (8 sec; server DBC set). Forced weapon crits in both arms; the observed Meatsaw hit 800340 every GCD keeps the 8 sec debuff up, so each critical hit after the first lands on a target taking 4% more Physical damage in the treatment arm only (520372 learned there): the per-hit mean ratio of the critical hits is 1.04."
     }
   ],
   "value_links": [
