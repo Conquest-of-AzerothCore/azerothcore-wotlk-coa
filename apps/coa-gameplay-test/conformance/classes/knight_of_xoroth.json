@@ -1740,7 +1740,7 @@
         ]
       },
       "critical": false,
-      "trials": 20,
+      "trials": 39,
       "cast_unit_auras": [
         [
           823764,
@@ -1748,7 +1748,8 @@
         ]
       ],
       "weapon_set": "Hellfire",
-      "expected_source": "300963 Effect[0] 65 APPLY_AREA_AURA_RAID, aura 79 MOD_DAMAGE_PERCENT_DONE misc 127, BasePoints 2 + 1 = 3%. A grouped ally casts Seeking Flame 560668 at the dummy; the caster learns 300963 in the treatment arm only (Reaper 520371 shape)."
+      "expected_source": "300963 Effect[0] 65 APPLY_AREA_AURA_RAID, aura 79 MOD_DAMAGE_PERCENT_DONE misc 127, BasePoints 2 + 1 = 3%. A grouped ally casts Seeking Flame 560668 at the dummy; the caster learns 300963 in the treatment arm only (Reaper 520371 shape).",
+      "min_trials": 39
     },
     {
       "kind": "metric_delta",
@@ -4071,7 +4072,9 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack'; docs/coa/knight-of-xoroth-completion.md and apps/coa-gameplay-test/scenarios/knight-of-xoroth-demonfire-spender-scaling.json cite the same record; no later archived record changes it. The tooltip gives no number. Non-critical hits of Skulltaker 803900 at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: expected mean ratio (1 + 6 x 0.20) / (1 + 0.20) = 1.8333."
+      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack'; docs/coa/knight-of-xoroth-completion.md and apps/coa-gameplay-test/scenarios/knight-of-xoroth-demonfire-spender-scaling.json cite the same record; no later archived record changes it. The tooltip gives no number. Non-critical hits of Skulltaker 803900 at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: expected mean ratio (1 + 6 x 0.20) / (1 + 0.20) = 1.8333.",
+      "trials": 133,
+      "min_trials": 133
     },
     {
       "spell": 573448,
@@ -4109,7 +4112,10 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "expected_source": "Client aura 704195 Demonfire Hidden Effect[1] SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 49 + 1 = +50% per stack on the Flames of Xoroth family mask (docs/coa/knight-of-xoroth-completion.md: 'Flames +50% damage per stack'; scenario knight-of-xoroth-demonfire-spender-scaling.json). The tooltip gives no number. Non-critical hits of Flames of Xoroth 573448 with 1 and 6 Demonfire: expected mean ratio (1 + 6 x 0.5) / (1 + 0.5) = 2.6667."
+      "expected_source": "Client aura 704195 Demonfire Hidden Effect[1] SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 49 + 1 = +50% per stack on the Flames of Xoroth family mask (docs/coa/knight-of-xoroth-completion.md: 'Flames +50% damage per stack'; scenario knight-of-xoroth-demonfire-spender-scaling.json). The tooltip gives no number. Non-critical hits of Flames of Xoroth 573448 with 1 and 6 Demonfire: expected mean ratio (1 + 6 x 0.5) / (1 + 0.5) = 2.6667.",
+      "trials": 91,
+      "min_trials": 91,
+      "parts": 2
     },
     {
       "spell": 578119,
@@ -4124,9 +4130,10 @@
       "metric": "spell_damage_count",
       "cast_spell": 578119,
       "cast_target": "caster",
-      "repeats": 1,
+      "repeats": 5,
       "cast_power": 1000,
-      "observe_source": "Meatsaw 578119 MaxAffectedTargets 5 with six enemies inside the 6 yd radius: five are struck, the primary and four more."
+      "observe_source": "Meatsaw 578119 MaxAffectedTargets 5 with six enemies inside the 6 yd radius: five are struck, the primary and four more.",
+      "settle_ms": 1600
     },
     {
       "spell": 520294,
@@ -8286,11 +8293,12 @@
         ]
       },
       "critical": false,
-      "trials": 40,
-      "parts": 4,
+      "trials": 159,
+      "parts": 17,
       "void_on_cast_failure": true,
       "expected": 1.25,
-      "expected_source": "300393 Calamity: Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($s1) and Effect[2] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 4999 + 1 = 5000 ms ($/1000;s3). Unleash Apocalypse 560817 (SCHOOL_DAMAGE BasePoints 149, DieSides 1, periodic E1 68, DurationIndex 31 = 8000 ms). Unleash Apocalypse is cast at the dummy, non-critical hits, without and with 300393 learned."
+      "expected_source": "300393 Calamity: Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($s1) and Effect[2] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION BasePoints 4999 + 1 = 5000 ms ($/1000;s3). Unleash Apocalypse 560817 (SCHOOL_DAMAGE BasePoints 149, DieSides 1, periodic E1 68, DurationIndex 31 = 8000 ms). Unleash Apocalypse is cast at the dummy, non-critical hits, without and with 300393 learned.",
+      "min_trials": 159
     },
     {
       "kind": "metric_delta",
@@ -11069,8 +11077,8 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 80,
-      "parts": 2,
+      "trials": 133,
+      "parts": 3,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -11100,7 +11108,8 @@
         ]
       },
       "expected": 1.1,
-      "expected_source": "704186 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) BasePoints 9 + 1 = 10 points, raised by 10 ($707630s1: 707630 Effect[0] BasePoints 9 + 1) for each Demonfire (AscensionXoroth.cpp:216-217), on the weapon percent effect (Effect[1], 100%) of Sever 501505, which multiplies the whole weapon hit (Spell::EffectWeaponDmg: (weapon damage + fixed bonus) x percent). Non-critical Sever hits at the dummy without and with 704186 learned, with 0 Demonfire set before every trial: 1 + (10 + 10 x 0)/100 = 1.1."
+      "expected_source": "704186 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) BasePoints 9 + 1 = 10 points, raised by 10 ($707630s1: 707630 Effect[0] BasePoints 9 + 1) for each Demonfire (AscensionXoroth.cpp:216-217), on the weapon percent effect (Effect[1], 100%) of Sever 501505, which multiplies the whole weapon hit (Spell::EffectWeaponDmg: (weapon damage + fixed bonus) x percent). Non-critical Sever hits at the dummy without and with 704186 learned, with 0 Demonfire set before every trial: 1 + (10 + 10 x 0)/100 = 1.1.",
+      "min_trials": 133
     },
     {
       "spell": 704186,
@@ -11116,7 +11125,7 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 80,
+      "trials": 166,
       "parts": 2,
       "void_on_cast_failure": true,
       "control": {
@@ -11147,7 +11156,8 @@
         ]
       },
       "expected": 1.7,
-      "expected_source": "704186 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) BasePoints 9 + 1 = 10 points, raised by 10 ($707630s1: 707630 Effect[0] BasePoints 9 + 1) for each Demonfire (AscensionXoroth.cpp:216-217), on the weapon percent effect (Effect[1], 100%) of Sever 501505, which multiplies the whole weapon hit (Spell::EffectWeaponDmg: (weapon damage + fixed bonus) x percent). Non-critical Sever hits at the dummy without and with 704186 learned, with 6 Demonfire set before every trial: 1 + (10 + 10 x 6)/100 = 1.7."
+      "expected_source": "704186 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 12 (SPELLMOD_EFFECT2) BasePoints 9 + 1 = 10 points, raised by 10 ($707630s1: 707630 Effect[0] BasePoints 9 + 1) for each Demonfire (AscensionXoroth.cpp:216-217), on the weapon percent effect (Effect[1], 100%) of Sever 501505, which multiplies the whole weapon hit (Spell::EffectWeaponDmg: (weapon damage + fixed bonus) x percent). Non-critical Sever hits at the dummy without and with 704186 learned, with 6 Demonfire set before every trial: 1 + (10 + 10 x 6)/100 = 1.7.",
+      "min_trials": 166
     },
     {
       "spell": 520005,
@@ -11164,8 +11174,8 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 80,
-      "parts": 3,
+      "trials": 154,
+      "parts": 4,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -11195,7 +11205,8 @@
         ]
       },
       "expected": 1.04,
-      "expected_source": "704186 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 (misc 12) BasePoints 9 + 1 = +10 points, class mask word 2 = 2, which Brimstone Bludgeon 520005 (SpellFamilyFlags[2] 4194306) carries, on its Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE of 250%: 260 / 250 = 1.04 (Sever, 100%, reads 110 / 100 = 1.10); the +10 per Demonfire is AscensionXoroth.cpp:216-217. Ruling M-6-A4 (the DBC points win over the ambiguous sentence). Non-critical Brimstone Bludgeon 520005 hits at the dummy without and with 704186 learned, 0 Demonfire set before every trial."
+      "expected_source": "704186 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 (misc 12) BasePoints 9 + 1 = +10 points, class mask word 2 = 2, which Brimstone Bludgeon 520005 (SpellFamilyFlags[2] 4194306) carries, on its Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE of 250%: 260 / 250 = 1.04 (Sever, 100%, reads 110 / 100 = 1.10); the +10 per Demonfire is AscensionXoroth.cpp:216-217. Ruling M-6-A4 (the DBC points win over the ambiguous sentence). Non-critical Brimstone Bludgeon 520005 hits at the dummy without and with 704186 learned, 0 Demonfire set before every trial.",
+      "min_trials": 154
     },
     {
       "spell": 524913,
@@ -11213,8 +11224,8 @@
       "target": "dummy",
       "force_crit": "melee",
       "critical": true,
-      "trials": 60,
-      "parts": 2,
+      "trials": 72,
+      "parts": 3,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -11248,7 +11259,8 @@
         "casts_wait_ms": 300
       },
       "expected": 2.0,
-      "expected_source": "Tooltip 524913: 'Your next 5 (1 vs players) Skulltaker or Warbringer is guaranteed to critically strike for 100% (25% vs players) increased damage'; AscensionXorothAbilities.cpp:390-391 applies x2.0 against a non-player. Critical Warbringer 802586 hits at the dummy with 1 Demonfire in both arms (forced critical melee rating), without and with a real Decimation cast before every trial: x2.0 on a creature."
+      "expected_source": "Tooltip 524913: 'Your next 5 (1 vs players) Skulltaker or Warbringer is guaranteed to critically strike for 100% (25% vs players) increased damage'; AscensionXorothAbilities.cpp:390-391 applies x2.0 against a non-player. Critical Warbringer 802586 hits at the dummy with 1 Demonfire in both arms (forced critical melee rating), without and with a real Decimation cast before every trial: x2.0 on a creature.",
+      "min_trials": 72
     },
     {
       "spell": 802586,
@@ -11264,8 +11276,8 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 60,
-      "parts": 3,
+      "trials": 143,
+      "parts": 4,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -11292,7 +11304,8 @@
         ]
       },
       "expected": 1.3051,
-      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack' (the record that backs the Skulltaker entry 803900 demonfire; the tooltip of 570727/802586 states no figure, mentor ruling M-4-B3 reads claim 87 as directional: damage rises with every Demonfire consumed). Non-critical Warbringer 802586 hits at the dummy with 1 Demonfire (control) and 3 Demonfire (treatment) set before every trial: (1 + 3 x 0.18) / 1.18 = 1.3051. The arms 1, 3 and 6 rise strictly."
+      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack' (the record that backs the Skulltaker entry 803900 demonfire; the tooltip of 570727/802586 states no figure, mentor ruling M-4-B3 reads claim 87 as directional: damage rises with every Demonfire consumed). Non-critical Warbringer 802586 hits at the dummy with 1 Demonfire (control) and 3 Demonfire (treatment) set before every trial: (1 + 3 x 0.18) / 1.18 = 1.3051. The arms 1, 3 and 6 rise strictly.",
+      "min_trials": 143
     },
     {
       "spell": 802586,
@@ -11308,7 +11321,7 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 60,
+      "trials": 166,
       "parts": 3,
       "void_on_cast_failure": true,
       "control": {
@@ -11336,7 +11349,8 @@
         ]
       },
       "expected": 1.7627,
-      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack' (the record that backs the Skulltaker entry 803900 demonfire; the tooltip of 570727/802586 states no figure, mentor ruling M-4-B3 reads claim 87 as directional: damage rises with every Demonfire consumed). Non-critical Warbringer 802586 hits at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: (1 + 6 x 0.18) / 1.18 = 1.7627. The arms 1, 3 and 6 rise strictly."
+      "expected_source": "Ascension changelog record 66622 (2025-12-22, realm 4): 'Skulltaker and Warbringer benefit from Demonfire reduced to 20/18% from 35/25% per stack' (the record that backs the Skulltaker entry 803900 demonfire; the tooltip of 570727/802586 states no figure, mentor ruling M-4-B3 reads claim 87 as directional: damage rises with every Demonfire consumed). Non-critical Warbringer 802586 hits at the dummy with 1 Demonfire (control) and 6 Demonfire (treatment) set before every trial: (1 + 6 x 0.18) / 1.18 = 1.7627. The arms 1, 3 and 6 rise strictly.",
+      "min_trials": 166
     },
     {
       "spell": 681449,
@@ -12252,7 +12266,7 @@
     {
       "spell": 800999,
       "kind": "metric_delta",
-      "name": "Demon's Blood (10 stacks raise a real heal by 10%: a Suffuse tick 230 to 253)",
+      "name": "Demon's Blood (10 stacks raise a real heal by 10%: a Suffuse tick over its own aura amount, 1.00 to 1.10)",
       "variant": "heal_event",
       "label_suffix": "heal_event",
       "quote": "Embrace your inner demon, increasing healing received by $s1%$?s302581[ and Armor by $302581s1%][], stacking up to $u times.",
@@ -12281,13 +12295,20 @@
       "fields": {
         "spell": 801064
       },
-      "before_expected": 230.38,
-      "expected": 253.418,
-      "tolerance": 2,
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "tolerance": 0.005,
       "wait_ms": 3500,
       "expire_ms": 7000,
       "void_on_cast_failure": true,
-      "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, BasePoints 0 + 1 = 1 ($s1) per stack, ten stacks: +10% healing received. A real Suffuse 801063 (Demonfire 3) heals the caster by ticks of 801064 (230.38, the heal_event entry of 801063); the largest 801064 heal event reads 230 in the before phase and, with ten stacks of 800999 set in the after phase only, 230.38 x 1.10 = 253.4 (the maximum over both phases)."
+      "observe_source": "800999 Effect[0] aura 118 MOD_HEALING_PCT, BasePoints 0 + 1 = 1 ($s1) per stack, ten stacks: +10% healing received. A real Suffuse 801063 (Demonfire 3) heals the caster by ticks of 801064, whose amount rolls with EffectBasePoints 199 + DieSides 2 (the post-pair diagnostic 20261203-150250 read amounts 229 and 230); the largest 801064 heal event is divided by the 801064 Effect[0] aura amount read right after it, so the roll cancels: 1.00 in the before phase and, with ten stacks of 800999 set in the after phase only, floor(1.10 x amount) / amount = 251 / 229 = 1.0961 or 253 / 230 = 1.1000 (Unit::SpellHealingBonusTaken truncates), inside 1.10 +- 0.005, while nine stacks would read at most 1.0873.",
+      "ratio_to_metric": {
+        "metric": "aura_amount",
+        "fields": {
+          "spell": 801064,
+          "effect": 0
+        }
+      }
     },
     {
       "spell": 801042,
@@ -14634,8 +14655,8 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 80,
-      "parts": 2,
+      "trials": 124,
+      "parts": 3,
       "void_on_cast_failure": true,
       "learn": [
         801016
@@ -14659,7 +14680,8 @@
           92100
         ]
       },
-      "expected_source": "92100 tooltip: doubles the base Weapon Damage of Infernal Strike; AscensionXorothContracts.cpp:589-590 doubles Effect[1] (the 55% weapon percent effect, BasePoints 54 + 1) of Infernal Strike 801016 with 92100 known, and Spell::EffectWeaponDmg multiplies (weapon damage + fixed bonus) by the percent, so the whole non-critical hit doubles. Non-critical Infernal Strike hits at the dummy without and with 92100 learned: mean ratio 2.0."
+      "expected_source": "92100 tooltip: doubles the base Weapon Damage of Infernal Strike; AscensionXorothContracts.cpp:589-590 doubles Effect[1] (the 55% weapon percent effect, BasePoints 54 + 1) of Infernal Strike 801016 with 92100 known, and Spell::EffectWeaponDmg multiplies (weapon damage + fixed bonus) by the percent, so the whole non-critical hit doubles. Non-critical Infernal Strike hits at the dummy without and with 92100 learned: mean ratio 2.0.",
+      "min_trials": 124
     },
     {
       "kind": "hit_ratio",
@@ -14820,7 +14842,7 @@
       "variant": "unleash_crit_damage",
       "label_suffix": "unleash_crit_damage",
       "quote": "Increases the critical damage of your",
-      "expected": 1.3939,
+      "expected": 1.3333,
       "observe_spell": 801055,
       "cast_spell": 520005,
       "learn": [
@@ -14868,7 +14890,7 @@
           704981
         ]
       },
-      "expected_source": "704981 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 99 + 1 = +100% ($s1) with class mask 512 in flags[2], which Unleash Death 801055 (SpellFamilyFlags[2] 512, DmgClass 1 magic) carries; Pestilence of Death 801054 Effect[1] aura 163 MOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = +10% (misc 127, Fire and Shadow) stays at its DBC amount in both arms. Unit::SpellCriticalDamageBonus (Unit.cpp:10749-10789): critical = d + d / 2, then +10% from 801054 = 1.65 d; the 704981 modifier doubles the bonus above d (0.65 d -> 1.30 d) = 2.30 d. Critical hits of Unleash Death after a real Brimstone Bludgeon 520005 with Pestilence of Death set and a forced spell critical rating, without and with 704981 learned: mean ratio 2.30 / 1.65 = 1.3939 (lane F4 diagnosis, probe d2 read 1.3328 / 1.3329 against 1.3333 with 801054 Effect[1] at 0)."
+      "expected_source": "704981 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 99 + 1 = +100% ($s1) with class mask 512 in flags[2], which Unleash Death 801055 (SpellFamilyFlags[2] 512, DmgClass 1 magic) carries. Pestilence of Death 801054 Effect[1] aura 163 (+10%) has MiscValueB 4 (1 << SPELL_DAMAGE_CLASS_MELEE), so Unit::GetTotalCritDamageBonusAuraModifier (ADR 1441, DmgClass filter) leaves it off the magic Unleash Death in both arms. Unit::SpellCriticalDamageBonus: the spell crit bonus is d / 2 (1.50 d); the 704981 modifier, applied after the aura terms, doubles that bonus (0.50 d -> 1.00 d) = 2.00 d. Critical hits of Unleash Death after a real Brimstone Bludgeon 520005 with Pestilence of Death set and a forced spell critical rating, without and with 704981 learned: mean ratio 2.00 / 1.50 = 1.3333 (lane F4 probe d2 read 1.3328 / 1.3329 with 801054 Effect[1] at 0)."
     },
     {
       "kind": "hit_ratio",
@@ -15157,7 +15179,7 @@
       "weapon_set": "War",
       "target": "dummy",
       "critical": false,
-      "trials": 36,
+      "trials": 83,
       "parts": 4,
       "void_on_cast_failure": true,
       "learn": [
@@ -15202,7 +15224,8 @@
           }
         ]
       },
-      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. The stacks of 553279 are set to 0 before every trial in both arms (they last 10 s and would carry over between trials, lane F4 diagnosis, probe d1). A trial sums every Meatsaw hit it casts, so the expected ratio is the mean over the hits of the trial of (1 + 0.1 x stacks before the hit), without and with 704952 learned: two hits, stacks 0 and 1: (1.0 + 1.1) / 2 = 1.05."
+      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. The stacks of 553279 are set to 0 before every trial in both arms (they last 10 s and would carry over between trials, lane F4 diagnosis, probe d1). A trial sums every Meatsaw hit it casts, so the expected ratio is the mean over the hits of the trial of (1 + 0.1 x stacks before the hit), without and with 704952 learned: two hits, stacks 0 and 1: (1.0 + 1.1) / 2 = 1.05.",
+      "min_trials": 83
     },
     {
       "kind": "hit_ratio",
@@ -18591,7 +18614,7 @@
       "cast_spell": 802342,
       "target_rank": 801004,
       "cast_target": "caster",
-      "repeats": 3,
+      "repeats": 5,
       "cast_power": 1000,
       "auras": [
         [
@@ -18600,7 +18623,8 @@
         ]
       ],
       "weapon_set": "Hellfire",
-      "observe_source": "Hellstorm 802342 (CasterAuraSpell 500906: one Demonfire stack is set before the cast, a precondition) with nine enemies inside the 15 yd radius: eight are struck by 801004, the primary and seven more."
+      "observe_source": "Hellstorm 802342 (CasterAuraSpell 500906: one Demonfire stack is set before the cast, a precondition) with nine enemies inside the 15 yd radius: eight are struck by 801004, the primary and seven more.",
+      "settle_ms": 1600
     },
     {
       "kind": "metric_delta",
@@ -19845,11 +19869,12 @@
         ]
       },
       "critical": false,
-      "trials": 60,
-      "parts": 7,
+      "trials": 153,
+      "parts": 11,
       "void_on_cast_failure": true,
       "expected": 1.3333,
-      "expected_source": "704217 Effect[2] BasePoints 19 + 1 = 20% ($704217s3). Hellmaw 573336 is rank 60 of 806965 (AscensionSpellProgressionData.h:763), a Spender (AscensionXoroth.cpp:87-92): its hit is multiplied by 1 + .2 x Demonfire consumed (AscensionXorothAbilities.cpp:387-388) and its periodic amount likewise (:418-423); 704217 itself is dummied (AscensionXorothContracts.cpp:77) and removed (AscensionXoroth.cpp:214), so the class code carries the 20%. Demonfire 500906 set to 1 stack (control) and 3 stacks (treatment) before every cast: 1 and 3 consumed, expected mean ratio (1 + 3 x 0.2) / (1 + 1 x 0.2) = 1.3333 (mentor ruling M-6-A2: a Spender arm never has 0 consumed). Non-critical events of 573336 at the dummy, 823764 as the resist fixture."
+      "expected_source": "704217 Effect[2] BasePoints 19 + 1 = 20% ($704217s3). Hellmaw 573336 is rank 60 of 806965 (AscensionSpellProgressionData.h:763), a Spender (AscensionXoroth.cpp:87-92): its hit is multiplied by 1 + .2 x Demonfire consumed (AscensionXorothAbilities.cpp:387-388) and its periodic amount likewise (:418-423); 704217 itself is dummied (AscensionXorothContracts.cpp:77) and removed (AscensionXoroth.cpp:214), so the class code carries the 20%. Demonfire 500906 set to 1 stack (control) and 3 stacks (treatment) before every cast: 1 and 3 consumed, expected mean ratio (1 + 3 x 0.2) / (1 + 1 x 0.2) = 1.3333 (mentor ruling M-6-A2: a Spender arm never has 0 consumed). Non-critical events of 573336 at the dummy, 823764 as the resist fixture.",
+      "min_trials": 153
     },
     {
       "kind": "metric_delta",
@@ -21574,7 +21599,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your critical damage dealt with Physical attacks by $s1%",
-      "expected": 1.1,
+      "expected": 1.05,
       "observe_spell": 501505,
       "cast_power": 1000,
       "control": {},
@@ -21586,8 +21611,10 @@
       "critical": true,
       "force_crit": "melee",
       "void_on_cast_failure": true,
-      "expected_source": "680723 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = 10 ($s1), the class contract fixes it at 10 on the Physical mask (AscensionXorothContracts.cpp:407-413). Unit::CalculateMeleeDamage / SpellCriticalDamageBonus (Unit.cpp:10752-10779): a melee critical doubles the hit (crit bonus = damage) and AddPct adds the mod to that doubled amount, so 2.0 x 1.10 = 2.2 of the plain hit against 2.0: expected mean ratio 2.2 / 2.0 = 1.10 of critical hits of Sever 501505 with the passive learned over the same hits without it (forced melee crits).",
-      "parts": 3
+      "expected_source": "680723 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = 10 ($s1), the class contract fixes it at 10 on the Physical mask (AscensionXorothContracts.cpp:407-413), MiscValueB 0 (every damage class). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling: the +10% applies to the 100% melee crit bonus only (Unit::GetTotalCritDamageBonusAuraModifier, Unit::CalculateSpellDamageTaken's melee branch), so a critical Sever 501505 does 2.10x instead of 2.00x of the plain hit: expected mean ratio 2.10 / 2.00 = 1.05 of critical hits with the passive learned over the same hits without it (forced melee crits).",
+      "parts": 3,
+      "trials": 166,
+      "min_trials": 166
     },
     {
       "spell": 704987,
@@ -24567,7 +24594,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "increasing your critical damage by $s2%",
-      "expected": 1.1,
+      "expected": 1.05,
       "observe_spell": 501505,
       "cast_power": 1000,
       "control": {},
@@ -24583,7 +24610,9 @@
       "force_crit": "melee",
       "void_on_cast_failure": true,
       "parts": 3,
-      "expected_source": "801054 Effect[1] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), misc 127 (every school), BasePoints 9 + 1 = 10 ($s2): the caster's critical damage dealt rises by 10%, the same aura and amount as Brute Strength 680723 (crit_damage, 1.1 proven). The Sever strike 501505 is cast at the dummy with every hit forced to a melee critical, in a control arm without 801054 and a treatment arm with the aura 801054 set before each trial; the ratio of the mean critical hits is 1.1."
+      "expected_source": "801054 Effect[1] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), misc 127 (every school), MiscValueB 4 (1 << SPELL_DAMAGE_CLASS_MELEE), BasePoints 9 + 1 = 10 ($s2): the caster's critical damage dealt rises by 10%. Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical Sever strike 501505 (DmgClass melee, inside the MiscValueB mask) does 2.10x instead of 2.00x. The strike is cast at the dummy with every hit forced to a melee critical, in a control arm without 801054 and a treatment arm with the aura 801054 set before each trial; the ratio of the mean critical hits is 2.10 / 2.00 = 1.05.",
+      "trials": 166,
+      "min_trials": 166
     },
     {
       "kind": "hit_ratio",
@@ -25481,10 +25510,11 @@
       },
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 40,
+      "trials": 166,
       "parts": 4,
       "expected": 1.05,
-      "expected_source": "800703 (the aura the Hellknight 800702 casts, StackAmount 5, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN BasePoints -6 + 1 = -5 ($s1), Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE Physical, Effect[2] aura 290 MOD_CRIT_PCT BasePoints 0 + 1 = 1 ($s3), server DBC set), cast by AscensionXorothEvents.cpp:192-193. Five stacks set on the caster in the treatment arm: aura 79 misc 1 = Physical +1% per stack = +5% on a Physical hit of 800340, the class tuning aura 887005 in both arms."
+      "expected_source": "800703 (the aura the Hellknight 800702 casts, StackAmount 5, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN BasePoints -6 + 1 = -5 ($s1), Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE Physical, Effect[2] aura 290 MOD_CRIT_PCT BasePoints 0 + 1 = 1 ($s3), server DBC set), cast by AscensionXorothEvents.cpp:192-193. Five stacks set on the caster in the treatment arm: aura 79 misc 1 = Physical +1% per stack = +5% on a Physical hit of 800340, the class tuning aura 887005 in both arms.",
+      "min_trials": 166
     },
     {
       "spell": 524920,
@@ -25564,10 +25594,11 @@
       },
       "critical": true,
       "void_on_cast_failure": true,
-      "trials": 40,
+      "trials": 166,
       "parts": 4,
       "expected": 1.04,
-      "expected_source": "520372 Effect[1] aura 42 proc dummy triggers 520542 on a Physical critical strike (AscensionXorothEvents.cpp:90-91, 133): 520542 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints 3 + 1 = +4%, DurationIndex 18 (8 sec; server DBC set). Forced weapon crits in both arms; the observed Meatsaw hit 800340 every GCD keeps the 8 sec debuff up, so each critical hit after the first lands on a target taking 4% more Physical damage in the treatment arm only (520372 learned there): the per-hit mean ratio of the critical hits is 1.04."
+      "expected_source": "520372 Effect[1] aura 42 proc dummy triggers 520542 on a Physical critical strike (AscensionXorothEvents.cpp:90-91, 133): 520542 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints 3 + 1 = +4%, DurationIndex 18 (8 sec; server DBC set). Forced weapon crits in both arms; the observed Meatsaw hit 800340 every GCD keeps the 8 sec debuff up, so each critical hit after the first lands on a target taking 4% more Physical damage in the treatment arm only (520372 learned there): the per-hit mean ratio of the critical hits is 1.04.",
+      "min_trials": 166
     },
     {
       "kind": "metric_delta",
@@ -28555,7 +28586,7 @@
       "force_crit": "melee",
       "critical": true,
       "void_on_cast_failure": true,
-      "parts": 3,
+      "parts": 4,
       "control": {
         "auras": [
           [
@@ -28584,7 +28615,9 @@
           }
         ]
       },
-      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): a Burning target holds any harmful Fire periodic damage or leech aura, from any caster (class ADR 0017). 805697 Effect[0] aura 112, BasePoints 19 + 1 = 20 ($s1), MiscValue set to ASCENSION_STATE_GLOBAL_CRIT_DAMAGE by the class contract, MiscValueB 30; Unit::GetAscensionConditionalCombatModifier reads condition 30 for class 17 as Burning (class ADR 0024). A melee critical adds crit_bonus = damage raised by crit_mod (Unit.cpp CalculateSpellDamageTaken), so the critical Sever 501505 ratio is (2 + (M + 20)/100) / (2 + M/100), M the critical damage modifier of the fixture (M = 0, read in the lane F9c diagnostic): 1.1. Both arms learn 805697; the control casts the Shadow periodic Shadow Word: Pain 589 at the dummy before every Sever, the treatment the Fire periodic Flame Shock 8050, a Fire DoT not of the Knight."
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): a Burning target holds any harmful Fire periodic damage or leech aura, from any caster (class ADR 0017). 805697 Effect[0] aura 112, BasePoints 19 + 1 = 20 ($s1), MiscValue set to ASCENSION_STATE_GLOBAL_CRIT_DAMAGE by the class contract, MiscValueB 30; Unit::GetAscensionConditionalCombatModifier reads condition 30 for class 17 as Burning (class ADR 0024). A melee critical adds crit_bonus = damage raised by crit_mod (Unit.cpp CalculateSpellDamageTaken), so the critical Sever 501505 ratio is (2 + (M + 20)/100) / (2 + M/100), M the critical damage modifier of the fixture (M = 0, read in the lane F9c diagnostic): 1.1. Both arms learn 805697; the control casts the Shadow periodic Shadow Word: Pain 589 at the dummy before every Sever, the treatment the Fire periodic Flame Shock 8050, a Fire DoT not of the Knight.",
+      "trials": 78,
+      "min_trials": 78
     },
     {
       "spell": 807899,
