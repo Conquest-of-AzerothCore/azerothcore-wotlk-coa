@@ -311,7 +311,11 @@
       "proc_spell_source": "The handler casts Enrage 801019 on the caster (Cast(player, player, 801019), AscensionXorothEvents.cpp case 801065).",
       "events_per_proc": 1,
       "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 801065 (AscensionXorothEvents.cpp) passes an incoming block, parry or dodge and rolls Chance(player, 801065): the DBC ProcChance 30, no timer. spell_proc 801065 HitMask 9331 admits blocks (rev_20260909_08_class_block_proc_admission.sql). Trigger: the avoided trigger with block true (ADR 1481): ten stationary strikers 36 rooted by 42716 and hastened by Molten 62531 and Enrage 2116852 (Templar ADR 0161 fixtures) swing every 500 ms at the caster, whose dodge and parry are 0% and block chance 100% before every swing interval, so every swing that does not miss is blocked (Defiance weapon set with its shield 2451). The dodge and parry half of the clause is a separate entry.",
-      "internal_cooldown_ms": 0
+      "internal_cooldown_ms": 0,
+      "striker_spell_trials": {
+        "spell": 975011,
+        "source": "Fierce Blow 975011 (CoA.FierceBlow.Enable, CoAFierceBlow.cpp) replaces a striker swing every 6-9.5 s; with block 100% it is fully blocked and its taken event rolls the block handler of 801065 without sending a swing packet (fix note D4-1, mentor M-8-D2)"
+      }
     },
     {
       "aura": 801065,
@@ -376,7 +380,11 @@
       "proc_spell_source": "the handler casts Firebolt 800444 and Hellfire Reprimand Fire 578318 from the imp at its target (Cast(GetTarget(), target, 800444), AscensionXorothEvents.cpp:198-201)",
       "events_per_proc": 1,
       "handler": "Call: Hellfire Imp 804883 raises a Hellfire Imp 50301, which receives the aura 800443 from its owner at summon (AscensionXorothSummons.cpp:156, Cast(player, me, 800443)). aura_ascension_xoroth_event Check case 800443 (AscensionXorothEvents.cpp:47-49) passes an outgoing damaging hit of the imp that is not a Derived spell when the owner knows 706565 and roll_chance_i(ProcChance of 706565 = 20) succeeds; spell_proc 800443 has Chance 100 (rev_20261003_10_coa_script_rolled_proc_chance.sql) so the script roll is the only one, and no cooldown.",
-      "internal_cooldown_ms": 0
+      "internal_cooldown_ms": 0,
+      "presence_read": {
+        "entry": 50301,
+        "spell": 800443
+      }
     },
     {
       "aura": 804345,
@@ -627,6 +635,45 @@
           "Cooldown": 0
         }
       },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 704964,
+      "name": "Bloodrider",
+      "tooltip": "Reduces the chance that you will lose your |cffffffffPath of Hellfire|r stacks from taking damage by $s1% and increases the duration of |cFFFFFFFFLosing Momentum|r by $s2%. ",
+      "chance_token": "$s1",
+      "chance_reduction": true,
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "trigger_text": "from taking damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805746,
+      "proc_spell_source": "xoroth_scaling::OnDamage casts Losing Momentum 805746 on the caster unless the Bloodrider keep roll passes (AscensionXorothContracts.cpp:665-668).",
+      "events_per_proc": 1,
+      "attempt_auras": [
+        {
+          "spell": 804703,
+          "stacks": 1,
+          "source": "Warsteed 804703 held before every strike: OnDamage rolls only for a mounted caster (HasAura(804703), AscensionXorothContracts.cpp:666)."
+        },
+        {
+          "spell": 804787,
+          "stacks": 1,
+          "source": "Path of Hellfire 804787 at 1 before every strike: OnDamage rolls only with a stack to lose (Count(player, 804787), AscensionXorothContracts.cpp:666)."
+        },
+        {
+          "spell": 805746,
+          "stacks": 0,
+          "source": "Losing Momentum 805746 at 0 before every strike: OnDamage does not roll while it is active (AscensionXorothContracts.cpp:667)."
+        }
+      ],
+      "handler": "xoroth_scaling::OnDamage (UnitScript, AscensionXorothContracts.cpp:659-670): for the damaged player with Warsteed 804703, Path of Hellfire 804787, no Stirrups 804785 and no Losing Momentum 805746, casts 805746 unless roll_chance_i(abs(Amount(704964))) = 25 passes (ADR 0012). No spell_proc row. Trigger: a stationary striker 36 casts Light of the Naaru 41394 at the caster (procs taken_hit trigger, ADR 0710); each damage event on the caster is one trial.",
+      "spell_proc": {},
       "internal_cooldown_ms": 0
     }
   ],
@@ -21466,6 +21513,88 @@
       },
       "observe_source": "Dreadsteed Portal 804774 summons the portal creature 50268; its gossip hello casts Dreadsteed 23161 on an interacting player who is the summoner or in its group or raid, alive, out of combat and within 5 yd (AscensionXorothSummons.cpp:175-183). The grouped ally 3 yd from the portal: aura 23161 reads 0 after an interaction while ungrouped (the control, the before phase) and 1 after the same interaction once grouped with the caster.",
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "trigger_spell": 804168,
+      "target": "dummy",
+      "target_entry": 3470,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "quote": "While active, $s2% of all damage it takes is redirected to you.",
+      "name": "Hellbound Leash (20% of the damage the Demon takes is redirected: split share of the damage it keeps)",
+      "variant": "redirect_damage",
+      "label_suffix": "redirect_damage",
+      "target_casts": [
+        28601
+      ],
+      "enemy_cast_wait_ms": 1000,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804168,
+        "caster": "dummy",
+        "target": "caster"
+      },
+      "expected": 0.25,
+      "tolerance": 0.005,
+      "wait_ms": 3500,
+      "observe_source": "Hellbound Leash 804168 Effect[1] SPLIT_DAMAGE_PCT 20% (EffectBasePoints 19 + 1), misc value 127 (all schools). The charmed Rathorian 3470 casts the test spell Wyatt Test 28601 (Shadow, SCHOOL_DAMAGE, target type TARGET_UNIT_TARGET_ANY, EffectBasePoints 999 with 1 die side) at itself after the Leash cast: the harness has no other actor that can damage a charmed creature, and an enemy-only damage spell is refused on a self target (Light of the Naaru 41394: Creature cast failed 12, SPELL_FAILED_BAD_TARGETS). Unit::CalcAbsorbResist moves 20% of the damage to the Leash caster (SendSpellNonMeleeDamageLog under the Leash spell id, read as spell_damage_total of 804168 from the dummy to the caster) and the demon keeps the other 80%, read as spell_damage_total of 28601 from the dummy to the dummy; the split over the kept damage is 20/80 = 0.25 whatever the damage amount (a probe with the absolute amounts read 700 total damage, 560 kept and 140 split, not 1000: the 28601 amount was not modified by this entry's claim, so only the share is judged). The before phase has no Leash and no self cast: 0.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 28601,
+          "caster": "dummy",
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707614,
+      "name": "Jagged Edge (Rage per swing)",
+      "label_suffix": "rage_per_swing",
+      "quote": "Increases your Rage generated from damage dealt by $s1%.",
+      "trigger_spell": 707614,
+      "gate_spell": 707614,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 8,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "disable_regeneration": true,
+      "before_expected": 1,
+      "expected": 1.2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "rage_per_swing": {
+        "weapon_speed_ms": 3600,
+        "energize_spells": []
+      },
+      "phase_auras": [
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
