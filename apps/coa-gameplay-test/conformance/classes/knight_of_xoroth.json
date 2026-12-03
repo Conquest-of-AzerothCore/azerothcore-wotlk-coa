@@ -21727,6 +21727,148 @@
         ]
       },
       "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. No interrupt: the attempt 500 ms after the full 20000 ms cooldown runs, 2 casts (the attempt mechanism works)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "quote": "Every $t1 sec, the enemy will suffer ${$m1+0} Physical damage.",
+      "measure_actor": "caster",
+      "before_expected": 0,
+      "wait_ms": 5600,
+      "name": "Chains of Malice (the damage events of one cast total 212.4: 6 ticks of 48.5 x 0.8, less the dummy's armor)",
+      "variant": "tick_damage",
+      "label_suffix": "tick_damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803185,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 212.4,
+      "tolerance": 6.4,
+      "observe_source": "Chains of Malice 803185 (DBC /srv/coa/server-data/dbc): Effect[0] SPELL_AURA_PERIODIC_DAMAGE BasePoints 15, DieSides 2, RealPointsPerLevel 1.0, BaseLevel 28, SpellLevel 28, EffectAmplitude 1000 ms ($t1 = 1 sec), DurationIndex 28 = 5000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD (a first tick at the cast: 4 ticks in 3550 ms, ticks_3550), Physical school, no bleed mechanic. SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): 15 + int((60 - 28) x 1.0) + a roll of 1 to 2 = 48 or 49 at level 60, mean 48.5 ($m1; the tooltip adds no attack power or spell power term, +0). The caster's damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Physical periodic damage is reduced by the dummy's armor (Unit.cpp:2485-2506, SpellAuraEffects.cpp:6660-6664; no bleed mechanic): armor 528 at level 60 against a level 60 caster (the dummy_armor entry reads it in the same run), reduction 528 / (85 x 60 + 400) = 0.0961, 0.0961 / 1.0961 = 0.08759 (mitigation.armor_reduction, the formula the hit_mean models use). One real cast at the dummy 8 yd away (later casts at a dummy already dragged to the caster tick fewer times, pilot e5b-06: 6, 3, 2 ticks), spell penetration 823764 and -100% critical modifier 16255 on the caster, non-critical ticks only. Per cast: 6 ticks x 48.5 x 0.8 x (1 - 0.08759) = 212.4 (210.2 with the 48 roll, 214.6 with the 49 roll); the band 3% of 212.4 holds both rolls and the integer rounding of a tick, and excludes a missing 0.8 factor (265.5) and a doubled one (136). "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "quote": "Every $t1 sec, the enemy will suffer ${$m1+0} Physical damage.",
+      "measure_actor": "caster",
+      "before_expected": 0,
+      "wait_ms": 5600,
+      "name": "Chains of Malice (a full cast ticks 6 times: the first tick at the cast, then every 1 sec for 5 sec)",
+      "variant": "ticks_full",
+      "label_suffix": "ticks_full",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803185,
+        "target": "dummy"
+      },
+      "expected": 6,
+      "tolerance": 0,
+      "observe_source": "Chains of Malice 803185 Effect[0] EffectAmplitude 1000 ms over DurationIndex 28 = 5000 ms with SPELL_ATTR5_EXTRA_INITIAL_PERIOD: ticks at 0, 1000, 2000, 3000, 4000 and 5000 ms (the ticks_3550 entry reads 4 by 3550 ms). One real cast at the dummy, the damage events of 803185 on the dummy 5600 ms after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "quote": "Every $t1 sec, the enemy will suffer ${$m1+0} Physical damage.",
+      "measure_actor": "dummy",
+      "before_expected": 528,
+      "wait_ms": 500,
+      "name": "Chains of Malice (the dummy's armor is 528)",
+      "variant": "dummy_armor",
+      "label_suffix": "dummy_armor",
+      "metric": "armor",
+      "fields": {},
+      "expected": 528,
+      "tolerance": 0.5,
+      "observe_source": "The armor of the dummy (creature 36) read in both phases: 528 at level 60, the value tick_damage's armor reduction is derived from."
     }
   ],
   "player_observations": [],
