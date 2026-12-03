@@ -927,58 +927,6 @@
     },
     {
       "kind": "metric_delta",
-      "spell": 705332,
-      "name": "Battle Wary 705332 (Advance cooldown -30%)",
-      "variant": "cd_503350",
-      "label_suffix": "cd_503350",
-      "quote": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
-      "trigger_spell": 503350,
-      "gate_spell": 705332,
-      "target": "dummy",
-      "metric": "cooldown_ms",
-      "fields": {
-        "spell": 503350
-      },
-      "before_expected": 89000,
-      "tolerance": 0.02,
-      "wait_ms": 500,
-      "expire_ms": 8000,
-      "expected_ratio": 0.7,
-      "expected": 62300.0,
-      "void_on_cast_failure": true,
-      "relocate_before_trigger": {
-        "dx": -10
-      },
-      "observe_source": "705332 Effect[0] aura 108 ADD_PCT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -31 + 1 = -30% ($s1) (Spell.dbc). The cooldown of Advance 503350 read before and after a real learn."
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 705332,
-      "name": "Battle Wary 705332 (Battle Rush cooldown -30%)",
-      "variant": "cd_501548",
-      "label_suffix": "cd_501548",
-      "quote": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
-      "trigger_spell": 501548,
-      "gate_spell": 705332,
-      "target": "dummy",
-      "metric": "cooldown_ms",
-      "fields": {
-        "spell": 501548
-      },
-      "before_expected": 29000,
-      "tolerance": 0.02,
-      "wait_ms": 500,
-      "expire_ms": 1600,
-      "expected_ratio": 0.7,
-      "expected": 20300.0,
-      "void_on_cast_failure": true,
-      "relocate_before_trigger": {
-        "dx": -10
-      },
-      "observe_source": "705332 Effect[0] aura 108 ADD_PCT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -31 + 1 = -30% ($s1) (Spell.dbc). The cooldown of Battle Rush 501548 read before and after a real learn."
-    },
-    {
-      "kind": "metric_delta",
       "spell": 705369,
       "name": "Knight's Conviction 705369 (block chance +1%)",
       "variant": "block",
@@ -1892,7 +1840,10 @@
         42716,
         62531,
         2116852,
-        35785
+        35785,
+        35786,
+        35868,
+        35866
       ],
       "window_ms": 10000,
       "control_windows": 1,
@@ -1900,6 +1851,117 @@
       "parts": 6,
       "setup_wait_ms": 1000,
       "observe_source": "705331 Effect[0] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 49 + 1 = 50% ($s1) (Spell.dbc; Unit::isBlockCritical). The Vanguard shield 17190 is worn; ten stationary strikers (entry 36 rooted with haste and attack power fixtures) hit the caster in a control window without the passive and in treatment windows with it; the share of blocks that block for twice the amount is judged against 50% (Starcaller Enchanted Aegis 704795 design, ADR 1310)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705332,
+      "name": "Battle Wary 705332 (Advance cooldown -30%, without arm)",
+      "variant": "cd_503350_without",
+      "label_suffix": "cd_503350",
+      "quote": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
+      "gated_spell": 503350,
+      "resource": "cooldown",
+      "reduction": 27000,
+      "target": "dummy",
+      "margin_ms": 500,
+      "relocate_before_attempt": {
+        "dx": -10
+      },
+      "only_arm": "without",
+      "observe_source": "705332 Effect[0] aura 108 ADD_PCT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -31 + 1 = -30% ($s1) (Spell.dbc). Advance 503350 has CategoryRecoveryTime 90000 ms (Spell.dbc): a real cast, then an attempt 27000 ms (30%) less the cooldown plus 500 ms later must go through with the talent and be refused without, and the attempt 27000 ms less than 500 ms before the reduced end must be refused (beyond arm). One scenario per arm (only_arm): a successful attempt of Advance leaves its aura, and the next priming cast would be the recast that stomps (Advance Description: you can recast the ability to stomp) without a cooldown."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705332,
+      "name": "Battle Wary 705332 (Advance cooldown -30%, with arm)",
+      "variant": "cd_503350_with",
+      "label_suffix": "cd_503350",
+      "quote": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
+      "gated_spell": 503350,
+      "resource": "cooldown",
+      "reduction": 27000,
+      "target": "dummy",
+      "margin_ms": 500,
+      "relocate_before_attempt": {
+        "dx": -10
+      },
+      "only_arm": "with",
+      "observe_source": "705332 Effect[0] aura 108 ADD_PCT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -31 + 1 = -30% ($s1) (Spell.dbc). Advance 503350 has CategoryRecoveryTime 90000 ms (Spell.dbc): a real cast, then an attempt 27000 ms (30%) less the cooldown plus 500 ms later must go through with the talent and be refused without, and the attempt 27000 ms less than 500 ms before the reduced end must be refused (beyond arm). One scenario per arm (only_arm): a successful attempt of Advance leaves its aura, and the next priming cast would be the recast that stomps (Advance Description: you can recast the ability to stomp) without a cooldown."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705332,
+      "name": "Battle Wary 705332 (Advance cooldown -30%, beyond arm)",
+      "variant": "cd_503350_beyond",
+      "label_suffix": "cd_503350",
+      "quote": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
+      "gated_spell": 503350,
+      "resource": "cooldown",
+      "reduction": 27000,
+      "target": "dummy",
+      "margin_ms": 500,
+      "relocate_before_attempt": {
+        "dx": -10
+      },
+      "only_arm": "beyond",
+      "observe_source": "705332 Effect[0] aura 108 ADD_PCT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -31 + 1 = -30% ($s1) (Spell.dbc). Advance 503350 has CategoryRecoveryTime 90000 ms (Spell.dbc): a real cast, then an attempt 27000 ms (30%) less the cooldown plus 500 ms later must go through with the talent and be refused without, and the attempt 27000 ms less than 500 ms before the reduced end must be refused (beyond arm). One scenario per arm (only_arm): a successful attempt of Advance leaves its aura, and the next priming cast would be the recast that stomps (Advance Description: you can recast the ability to stomp) without a cooldown."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705332,
+      "name": "Battle Wary 705332 (Battle Rush cooldown -30%, without arm)",
+      "variant": "cd_501548_without",
+      "label_suffix": "cd_501548",
+      "quote": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
+      "gated_spell": 501548,
+      "resource": "cooldown",
+      "reduction": 9000,
+      "target": "dummy",
+      "margin_ms": 500,
+      "relocate_before_attempt": {
+        "dx": -12
+      },
+      "only_arm": "without",
+      "observe_source": "705332 Effect[0] aura 108 ADD_PCT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -31 + 1 = -30% ($s1) (Spell.dbc). Battle Rush 501548 has CategoryRecoveryTime 30000 ms (Spell.dbc): a real cast, then an attempt 9000 ms (30%) less the cooldown plus 500 ms later must go through with the talent and be refused without, and the attempt 9000 ms less than 500 ms before the reduced end must be refused (beyond arm). One scenario per arm (only_arm): a successful attempt of Advance leaves its aura, and the next priming cast would be the recast that stomps (Advance Description: you can recast the ability to stomp) without a cooldown.",
+      "dummy_distance": 14
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705332,
+      "name": "Battle Wary 705332 (Battle Rush cooldown -30%, with arm)",
+      "variant": "cd_501548_with",
+      "label_suffix": "cd_501548",
+      "quote": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
+      "gated_spell": 501548,
+      "resource": "cooldown",
+      "reduction": 9000,
+      "target": "dummy",
+      "margin_ms": 500,
+      "relocate_before_attempt": {
+        "dx": -12
+      },
+      "only_arm": "with",
+      "observe_source": "705332 Effect[0] aura 108 ADD_PCT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -31 + 1 = -30% ($s1) (Spell.dbc). Battle Rush 501548 has CategoryRecoveryTime 30000 ms (Spell.dbc): a real cast, then an attempt 9000 ms (30%) less the cooldown plus 500 ms later must go through with the talent and be refused without, and the attempt 9000 ms less than 500 ms before the reduced end must be refused (beyond arm). One scenario per arm (only_arm): a successful attempt of Advance leaves its aura, and the next priming cast would be the recast that stomps (Advance Description: you can recast the ability to stomp) without a cooldown.",
+      "dummy_distance": 14
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705332,
+      "name": "Battle Wary 705332 (Battle Rush cooldown -30%, beyond arm)",
+      "variant": "cd_501548_beyond",
+      "label_suffix": "cd_501548",
+      "quote": "Reduces the cooldown of your Advance and Battle Rush by $s1%.",
+      "gated_spell": 501548,
+      "resource": "cooldown",
+      "reduction": 9000,
+      "target": "dummy",
+      "margin_ms": 500,
+      "relocate_before_attempt": {
+        "dx": -12
+      },
+      "only_arm": "beyond",
+      "observe_source": "705332 Effect[0] aura 108 ADD_PCT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -31 + 1 = -30% ($s1) (Spell.dbc). Battle Rush 501548 has CategoryRecoveryTime 30000 ms (Spell.dbc): a real cast, then an attempt 9000 ms (30%) less the cooldown plus 500 ms later must go through with the talent and be refused without, and the attempt 9000 ms less than 500 ms before the reduced end must be refused (beyond arm). One scenario per arm (only_arm): a successful attempt of Advance leaves its aura, and the next priming cast would be the recast that stomps (Advance Description: you can recast the ability to stomp) without a cooldown.",
+      "dummy_distance": 14
     }
   ],
   "player_observations": [],
