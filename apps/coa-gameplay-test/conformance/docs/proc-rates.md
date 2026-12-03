@@ -84,6 +84,15 @@ A `procs` entry of the class file describes one proc aura:
 | | rate; `baseline: true` is required and its arm must read exactly one event per trial (an empty arm is |
 | | `unmeasured`, another count alerts); refused with `applied_by`, `chance_modifiers`, stack events or more |
 | | than one event per proc (ADR 1489, provisional) |
+| `per_stack_chance` | `{"token", "aura", "added", "source"}` for a chance that rises by a percent token per stack |
+| | of an aura the caster holds at the roll (Brimstone Splinters 805703: `$h` 30 plus `$707630s2` 5 per Demonfire |
+| | 500906): the expected chance is the chance token plus the token's value x (the stacks of `aura` held by its |
+| | `attempt_auras` fixture + `added`, the whole stacks the trigger itself adds before the roll, with its `source`), |
+| | the stack count capped at the aura's `StackAmount`, the chance at 100; sizing and the band use it. The token is |
+| | read from the tooltip that shows the chance. The label gains `held <n>`, so entries at two held counts are |
+| | separate rolls. Refused without a `source`, without one caster `attempt_auras` fixture of `aura`, with a token |
+| | the tooltip does not show or with `chance_reduction`; `unmodelled` when a caster fixture spell modifies |
+| | `SPELLMOD_MAX_AURA_STACKS` (ADR 1498, provisional) |
 | `question` | the log query of an `ambiguous_tooltip` entry ([questions](generate-and-compare.md#open-conformance-checks)) |
 
 The trigger comes from the tooltip text only. When the text does not say what triggers the proc, the entry is

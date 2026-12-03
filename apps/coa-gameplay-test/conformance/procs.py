@@ -28,7 +28,10 @@ BAND_RELATIVE = 0.05
 BAND_POINTS = 0.02
 CHANCE_KIND = 'chance_pct'
 ADD_FLAT_MODIFIER = 107
+ADD_PCT_MODIFIER = 108
 SPELLMOD_CHANCE_OF_SUCCESS = 18
+SPELLMOD_MAX_AURA_STACKS = 31
+PER_STACK_CHANCE = 'per_stack_chance'
 PERCENT_KIND = 'percent'
 ATTACK = 'attack'
 CAST = 'cast'
@@ -303,6 +306,7 @@ def cast_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list[d
 def same_roll(entry: dict, other: dict) -> bool:
     from proc_avoided import blocks, is_avoided, learned
     return other['aura'] == entry['aura'] and chance_modifiers(other) == chance_modifiers(entry) \
+        and per_stack_held(other) == per_stack_held(entry) \
         and is_avoided(other) == is_avoided(entry) \
         and (not is_avoided(entry) or learned(other) == learned(entry) and blocks(other) == blocks(entry)) \
         and taken_hit_blocks(other) == taken_hit_blocks(entry)
@@ -333,7 +337,8 @@ def modifier_key(entry: dict) -> tuple:
     return tuple(part for spell, _ in chance_modifiers(entry) for part in ('with', spell)) \
         + ((AVOIDED,) if is_avoided(entry) else ()) \
         + ((BLOCKED,) if is_avoided(entry) and blocks(entry) or taken_hit_blocks(entry) else ()) \
-        + (tuple(part for spell in learned(entry) for part in ('learn', spell)) if is_avoided(entry) else ())
+        + (tuple(part for spell in learned(entry) for part in ('learn', spell)) if is_avoided(entry) else ()) \
+        + (('held', per_stack_held(entry)) if per_stack_chance(entry) else ())
 
 
 def entry_proc_label(class_file: dict, entry: dict) -> str:
@@ -428,7 +433,78 @@ def proc_chance(class_file: dict, entry: dict) -> float:
         raise ValueError(f'The tooltip of {shown} shows no chance token {entry["chance_token"]}')
     if reduces_chance(entry):
         return event_chance(chance)
-    return chance + modifier_points(class_file, entry) if chance_modifiers(entry) else chance
+    chance = chance + modifier_points(class_file, entry) if chance_modifiers(entry) else chance
+    if per_stack_chance(entry):
+        chance = min(100.0, chance + per_stack_points(class_file, entry) * per_stack_count(class_file, entry))
+    return chance
+
+
+def per_stack_chance(entry: dict) -> dict | None:
+    added = entry.get(PER_STACK_CHANCE)
+    if added is None:
+        return None
+    where = f'Proc {entry["aura"]} {PER_STACK_CHANCE}'
+    if not isinstance(added, dict) or set(added) != {'token', 'aura', 'added', 'source'} \
+            or not isinstance(added['token'], str) or not added['token'].strip() \
+            or type(added['aura']) is not int or added['aura'] <= 0 \
+            or type(added['added']) is not int or added['added'] < 0 \
+            or not isinstance(added['source'], str) or not added['source'].strip():
+        raise ValueError(f'{where} is {{"token", "aura", "added", "source"}}: a percent token, the stack aura, the '
+                         f'whole stacks the trigger adds before the roll and where that count comes from')
+    if CHANCE_REDUCTION in entry:
+        raise ValueError(f'{where} cannot combine with {CHANCE_REDUCTION}')
+    held = [aura for aura in entry.get('attempt_auras', []) if aura.get('spell') == added['aura']]
+    if len(held) != 1 or 'target' in held[0]:
+        raise ValueError(f'{where} needs one attempt_auras fixture of {added["aura"]} on the caster, which holds the '
+                         f'stacks before every attempt')
+    return added
+
+
+def per_stack_held(entry: dict) -> int | None:
+    added = per_stack_chance(entry)
+    if added is None:
+        return None
+    return next(aura['stacks'] for aura in entry['attempt_auras'] if aura['spell'] == added['aura'])
+
+
+def per_stack_count(class_file: dict, entry: dict) -> int:
+    added = per_stack_chance(entry)
+    records = records_of(class_file)
+    raising = [spell for spell in caster_fixture_spells(entry) for effect in EFFECTS
+               if records.has_spell(spell)
+               and records.field('Spell', spell, f'EffectApplyAuraName[{effect}]') in (ADD_FLAT_MODIFIER,
+                                                                                        ADD_PCT_MODIFIER)
+               and records.field('Spell', spell, f'EffectMiscValue[{effect}]') == SPELLMOD_MAX_AURA_STACKS]
+    if raising:
+        raise Unmodelled(f'{sorted(set(raising))} modify the maximum stacks, so the cap of {added["aura"]} is not its '
+                         f'StackAmount')
+    cap = records.field('Spell', added['aura'], 'StackAmount')
+    return min(per_stack_held(entry) + added['added'], cap) if cap > 0 else per_stack_held(entry) + added['added']
+
+
+def per_stack_points(class_file: dict, entry: dict) -> float:
+    token = per_stack_chance(entry)['token']
+    shown, _ = chance_source(entry)
+    points = chance_of(read_tooltip(records_of(class_file).dbc, shown, reference_caster(class_file)).values, token,
+                       PERCENT_KIND)
+    if points is None:
+        raise ValueError(f'The tooltip of {shown} shows no percent token {token} for {PER_STACK_CHANCE}')
+    return points
+
+
+def per_stack_model(class_file: dict, entry: dict) -> dict:
+    if not per_stack_chance(entry):
+        return {}
+    return {PER_STACK_CHANCE: {'tooltip': chance_source(entry)[0], 'token': per_stack_chance(entry)['token'],
+                               'stacks': per_stack_count(class_file, entry)}}
+
+
+def per_stack_rule(class_file: dict, entry: dict) -> str:
+    added = per_stack_chance(entry)
+    return (f'; the expected chance is {entry["chance_token"]} plus {added["token"]} for each {added["aura"]} stack '
+            f'at the roll: {per_stack_held(entry)} held by attempt_auras plus {added["added"]} the trigger adds '
+            f'before the roll ({added["source"]}), capped at the StackAmount of {added["aura"]}, '
+            f'{per_stack_count(class_file, entry)} stacks in all')
 
 
 def event_chance(reduction: float) -> float:
@@ -1489,6 +1565,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
              'trigger': dict(entry['trigger']), 'proc_spell': entry['proc_spell'],
              **chance_model(entry), **({'chance_modifiers': [list(pair) for pair in chance_modifiers(entry)]}
                                         if chance_modifiers(entry) else {}), **modifier_tooltips(class_file, entry),
+             **per_stack_model(class_file, entry),
              'event_metric': entry['event_metric'], 'events_per_proc': entry.get('events_per_proc', 1),
              'measurements': labels, 'event_labels': event_labels(entry, plan),
              'exclude_trigger_casts': excludes_trigger_casts(entry),
@@ -1577,6 +1654,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         rule += stack_rule(entry, baseline_attempts(plan.chance_pct))
     if striker_spell_trials(entry):
         rule += striker_spell_rule(entry)
+    if per_stack_chance(entry):
+        rule += per_stack_rule(class_file, entry)
     if events_baseline(entry):
         rule += events_baseline_rule(entry, plan)
     elif reduces_chance(entry):
