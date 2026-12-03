@@ -27836,13 +27836,266 @@
         ]
       },
       "observe_source": "Lesser Pestilence on the Greater Imp (cast of 801053 with Impish Pestilence 300398 known) makes the imp's damaging hits cast Lesser Pestilence of Conquest 803255 at the enemy (AscensionXorothEvents.cpp:202-211, ProcChance 20). The imp is raised once by a real cast of 520661 with its spells off and melees the dummy for 60 swing intervals in both phases (about 100 hits): without the Pestilence cast, 0 applications of 803255 on the dummy; after it, at least one."
+    },
+    {
+      "spell": 573448,
+      "name": "Flames of Xoroth (burns every enemy in the cone: ten enemies struck, no cap at 6)",
+      "kind": "fixed_count",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "quote": "enemies in front of you",
+      "expected": 9,
+      "uncapped": true,
+      "radius": 12,
+      "radius_reason": "Flames of Xoroth 573448 Effect[0] uses TARGET_UNIT_CONE_ENEMY (24) with EffectRadiusIndex 32 (SpellRadius RadiusMax 12.0 yd, server DBC set), MaxAffectedTargets 0 on 573448 and on every rank (801059, 802411-802415); the 6 of the tooltip's $801003i is the cap of the visual helper 801003 (AscensionXorothAbilities.cpp:27, 565), not of the hit.",
+      "metric": "spell_damage_count",
+      "cast_spell": 573448,
+      "repeats": 1,
+      "cast_power": 1000,
+      "auras": [
+        [
+          500906,
+          1
+        ]
+      ],
+      "behind_yd": 3.0,
+      "layout": "caster",
+      "weapon_set": "War",
+      "observe_source": "Mentor ruling M-10-A4 (live over DBC over tooltip text, the server follows the DBC): the raw combat logs of Ascension live (coa-log-history ids 178, 179, 20, 21, 87) show per-cast distinct targets struck of 5, 7, 8, 9, 10, 11, 12 and 19, so live struck more than 6 enemies; 573448 has MaxAffectedTargets 0. Ten enemies stand in the cone (the primary and nine more, all inside 12 yd), Flames of Xoroth 573448 is cast once at the primary with Demonfire 500906 set before the cast, and every one of the ten must be struck; one dummy 5 yd beyond the radius and one 3 yd behind the caster must stay unhit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800702,
+      "name": "Hellknight (five stacks: a second Meatsaw 900 ms after the first runs, 1125 ms global cooldown with 225 ms left, 2 casts)",
+      "variant": "gcd_accept",
+      "label_suffix": "gcd_accept",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800340,
+      "trigger_spell": 800340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "War",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 800340,
+          "target": "dummy",
+          "delay_ms": 900,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            800340,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Hellknight 800703 (aura of the Hellknight 800702, StackAmount 5): Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN (misc 21) BasePoints -6 + 1 = -5 per stack ($s1), SpellClassMask of Effect[0] all ones, so the family-23 Meatsaw 800340 (SpellFamilyFlags[1] 0x800000, StartRecoveryTime 1500, StartRecoveryCategory 133, DmgClass 2 melee so no haste, no cooldown; server DBC set) is affected (a probe of the spell_modifier read for op 21, base 1500, gave 1500, 1425 and 1125 with 0, 1 and 5 stacks). Spell::TriggerGlobalCooldown (Spell.cpp:9255-9302) applies the mod to a start recovery between MIN_GCD 1000 and MAX_GCD 1500 and clamps to [1000, 1500]: the global cooldown is 1500 ms with no stack and 1500 x (1 - 5 x 0.05) = 1125 ms with five stacks. A real Meatsaw 800340 at the dummy, then a second Meatsaw attempt delay_ms after the first one with no cooldown reset. The spell queue (SpellQueue.Enabled, Window 400 ms, WorldConfig.cpp:801-802; Player::CanRequestSpellCast, PlayerUpdates.cpp:2485-2508) holds an attempt made while at most 400 ms of the global cooldown remain and casts it when the cooldown ends, and refuses one made with more than 400 ms left (SPELL_FAILED_NOT_READY 67, which the entry allows): the second cast therefore runs exactly when the global cooldown minus delay_ms is at most 400 ms, and the event read is the count of Meatsaw casts that ran (spell_cast_count 800340). The attempt delay_ms with no stack and with five stacks brackets the global cooldown. Hellknight 800702 is not learned, so the first hit grants no stack of its own (the stacks are the fixture's).",
+      "after_auras": [
+        [
+          800703,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800702,
+      "name": "Hellknight (no stack: a second Meatsaw 900 ms after the first is refused, 1500 ms global cooldown with 600 ms left, 1 cast)",
+      "variant": "gcd_control",
+      "label_suffix": "gcd_control",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800340,
+      "trigger_spell": 800340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "War",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 800340,
+          "target": "dummy",
+          "delay_ms": 900,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            800340,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Hellknight 800703 (aura of the Hellknight 800702, StackAmount 5): Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN (misc 21) BasePoints -6 + 1 = -5 per stack ($s1), SpellClassMask of Effect[0] all ones, so the family-23 Meatsaw 800340 (SpellFamilyFlags[1] 0x800000, StartRecoveryTime 1500, StartRecoveryCategory 133, DmgClass 2 melee so no haste, no cooldown; server DBC set) is affected (a probe of the spell_modifier read for op 21, base 1500, gave 1500, 1425 and 1125 with 0, 1 and 5 stacks). Spell::TriggerGlobalCooldown (Spell.cpp:9255-9302) applies the mod to a start recovery between MIN_GCD 1000 and MAX_GCD 1500 and clamps to [1000, 1500]: the global cooldown is 1500 ms with no stack and 1500 x (1 - 5 x 0.05) = 1125 ms with five stacks. A real Meatsaw 800340 at the dummy, then a second Meatsaw attempt delay_ms after the first one with no cooldown reset. The spell queue (SpellQueue.Enabled, Window 400 ms, WorldConfig.cpp:801-802; Player::CanRequestSpellCast, PlayerUpdates.cpp:2485-2508) holds an attempt made while at most 400 ms of the global cooldown remain and casts it when the cooldown ends, and refuses one made with more than 400 ms left (SPELL_FAILED_NOT_READY 67, which the entry allows): the second cast therefore runs exactly when the global cooldown minus delay_ms is at most 400 ms, and the event read is the count of Meatsaw casts that ran (spell_cast_count 800340). The attempt delay_ms with no stack and with five stacks brackets the global cooldown. Hellknight 800702 is not learned, so the first hit grants no stack of its own (the stacks are the fixture's)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800702,
+      "name": "Hellknight (five stacks: a second Meatsaw 500 ms after the first is refused, 1125 ms global cooldown with 625 ms left, 1 cast)",
+      "variant": "gcd_early",
+      "label_suffix": "gcd_early",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800340,
+      "trigger_spell": 800340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "War",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 800340,
+          "target": "dummy",
+          "delay_ms": 500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            800340,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Hellknight 800703 (aura of the Hellknight 800702, StackAmount 5): Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN (misc 21) BasePoints -6 + 1 = -5 per stack ($s1), SpellClassMask of Effect[0] all ones, so the family-23 Meatsaw 800340 (SpellFamilyFlags[1] 0x800000, StartRecoveryTime 1500, StartRecoveryCategory 133, DmgClass 2 melee so no haste, no cooldown; server DBC set) is affected (a probe of the spell_modifier read for op 21, base 1500, gave 1500, 1425 and 1125 with 0, 1 and 5 stacks). Spell::TriggerGlobalCooldown (Spell.cpp:9255-9302) applies the mod to a start recovery between MIN_GCD 1000 and MAX_GCD 1500 and clamps to [1000, 1500]: the global cooldown is 1500 ms with no stack and 1500 x (1 - 5 x 0.05) = 1125 ms with five stacks. A real Meatsaw 800340 at the dummy, then a second Meatsaw attempt delay_ms after the first one with no cooldown reset. The spell queue (SpellQueue.Enabled, Window 400 ms, WorldConfig.cpp:801-802; Player::CanRequestSpellCast, PlayerUpdates.cpp:2485-2508) holds an attempt made while at most 400 ms of the global cooldown remain and casts it when the cooldown ends, and refuses one made with more than 400 ms left (SPELL_FAILED_NOT_READY 67, which the entry allows): the second cast therefore runs exactly when the global cooldown minus delay_ms is at most 400 ms, and the event read is the count of Meatsaw casts that ran (spell_cast_count 800340). The attempt delay_ms with no stack and with five stacks brackets the global cooldown. Hellknight 800702 is not learned, so the first hit grants no stack of its own (the stacks are the fixture's).",
+      "after_auras": [
+        [
+          800703,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300391,
+      "name": "Hellish Rebuke (the fiery explosion strikes up to 5 nearby enemies)",
+      "kind": "fixed_count",
+      "variant": "explosion_targets",
+      "label_suffix": "explosion_targets",
+      "quote": "fiery explosion on up to",
+      "expected": 4,
+      "radius": 10,
+      "cast_target": "caster",
+      "metric": "spell_damage_count",
+      "cast_spell": 804011,
+      "target_rank": 804011,
+      "repeats": 5,
+      "settle_ms": 1600,
+      "cast_power": 1000,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "weapon_set": "War",
+      "radius_reason": "Hellish Rebuke 804011 has MaxAffectedTargets 5 (the tooltip's $804011i) and its school damage Effect[1] is retargeted to TARGET_UNIT_SRC_AREA_ENEMY with SpellRadius index 13 (RadiusMax 10.0 yd, server DBC set; AscensionXorothContracts.cpp:250-257).",
+      "observe_source": "Demon's Blood gain with 300391 known rolls Chance(300391) and then casts the explosion 804011 on the player (AscensionXoroth.cpp:168-169; the chance half of the clause is the explosion_rate entry). The explosion is cast at the caster here, as the explosion_damage entry casts it, with 6 enemies inside 10 yd (the dummy the harness calls primary, the 4 more that make the stated 5, and 1 more) and one dummy 5 yd beyond the radius: exactly 5 of the 6 must be struck by 804011 (spell_damage_count 804011 on each: the primary and 4 extras), the one extra beyond the cap and the one beyond the radius unhit. Five casts, because the cap keeps a random 5 of the 6 enemies inside the radius (MaxAffectedTargets) and the verdict judges the casts that struck the primary: it is left out of a cast with probability 1/6, of all five with 1.3e-4. Spell penetration 823764 on the caster keeps resists out of the count."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801061,
+      "name": "Xorothian Sigil (an ally 0 yd away deflects the next hostile spell: two strikes of 1100, one lands)",
+      "variant": "deflect_inside",
+      "label_suffix": "deflect_inside",
+      "quote": "causing them to deflect the next harmful spell cast against them",
+      "trigger_spell": 801061,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 2,
+        "wait_ms": 500,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true
+      },
+      "metric": "health",
+      "fields": {},
+      "before_expected": 7800,
+      "expected": 8900,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "weapon_set": "War",
+      "observe_source": "Xorothian Sigil 801061: AscensionXorothAbilities.cpp:578-581 casts Xorothian Sigil 302555 on the caster and on every raid member within 20 yd of it; 302555 Effect[0] is retargeted to an aura on the target (AscensionXorothContracts.cpp:139-143), aura 287 SPELL_AURA_DEFLECT_SPELLS BasePoints 99 + 1 = 100%, DurationIndex 27; a deflected spell removes 302555 (AscensionXorothAbilities.cpp:319-325), which is the stated 'next harmful spell'. 302555 Effect[0] RadiusIndex 9 = SpellRadius RadiusMax 20.0 yd (server DBC set, the tooltip's $302555a1). A grouped ally of the caster's class stands at ally_offsets yd from the caster (0 yd: the shared spawn). The striker casts the damage spell 41394 at the ally twice, 500 ms apart: without the Sigil (control, the before phase) both land, with the Sigil cast by the caster first the first is deflected and the second lands, so the ally keeps 1100 more health (41394 leaves a 10000 health ally at 8900 after one strike, the before_expected of the Bloodmage Slaughterhouse Offering entry spell_damage_taken). The radius edge is not read by a strike: the deflect needs the victim to face the attacker (Unit.cpp:3900, 4182, HasInArc(M_PI)), and ally_offsets moves the ally along +x past the striker, so an ally at 5 yd or more has the striker behind it and is not deflected whatever the Sigil does (probes e6b, e6p, held); the radius is the effect_radius label (20 yd)."
+    },
+    {
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (the 40 yd damage reduction aura 302580 edge: the radius plus both combat reaches)",
+      "kind": "summon_edge",
+      "label_suffix": "abyssal_edge",
+      "variant": "abyssal_edge",
+      "quote": "emits an aura that reduces the damage taken by party and raid members within",
+      "summon_spell": 805074,
+      "summon_entry": 50375,
+      "radius": 40.0,
+      "role": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 302580
+      },
+      "inside_yd": -0.5,
+      "beyond_yd": 0.5,
+      "wait_ms": 2000,
+      "settle_ms": 1000,
+      "learn": [
+        805074
+      ],
+      "bearing": 0.0,
+      "observe_source": "AscensionXorothSummons.cpp:162 casts the area aura 302580 on the Hellfire Abyssal 50375 (summoned by 704247 from 805074). 302580 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID, RadiusIndex 23 = 40 yd (SpellRadius.dbc, $302580a1). UnitAura::FillTargetMap tests WorldObject::IsWithinDistInMap with both object sizes added (Object.cpp _IsWithinDist). summon_edge places two grouped allies 0.5 yd inside and 0.5 yd beyond the edge (40 yd plus the Abyssal combat reach plus the ally combat reach, both read) and verifies aura 302580 inside and none beyond."
     }
   ],
   "value_links": [
     {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"},
     {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"},
     {"label": "300398 effect_value #3", "checked_by": ["300398 behaviour_metric_delta famine_chance_a", "300398 behaviour_metric_delta famine_chance_b", "300398 behaviour_metric_delta famine_chance_c"], "arithmetic": "$h of Pestilence of Famine's Lesser aura 802603 = its DBC ProcChance 20 (the roll in the class event handler, AscensionXorothEvents.cpp:52, roll_chance_i(ProcChance)). The three famine_chance entries measure it as the casts of Withered 520418 by the Greater Imp per melee hit of the imp with 802603 on it: 0.182/0.210/0.192 in run 1 and 0.189/0.198/0.207 in run 2, each over about 775 hits and judged within +-0.05 of 0.20 (pooled 913 casts in 4654 hits, 0.196)."},
-    {"label": "300398 effect_value #6", "checked_by": ["300398 behaviour_metric_delta conquest_chance_a", "300398 behaviour_metric_delta conquest_chance_b", "300398 behaviour_metric_delta conquest_chance_c"], "arithmetic": "$h of Pestilence of Conquest's Lesser aura 802605 = its DBC ProcChance 20 (AscensionXorothEvents.cpp:52). The three conquest_chance entries measure it as the casts of 803255 by the Greater Imp per melee hit of the imp with 802605 on it: 0.227/0.231/0.171 in run 1 and 0.211/0.169/0.200 in run 2, each over about 775 hits and judged within +-0.05 of 0.20 (pooled 941 casts in 4650 hits, 0.202)."}
+    {"label": "300398 effect_value #6", "checked_by": ["300398 behaviour_metric_delta conquest_chance_a", "300398 behaviour_metric_delta conquest_chance_b", "300398 behaviour_metric_delta conquest_chance_c"], "arithmetic": "$h of Pestilence of Conquest's Lesser aura 802605 = its DBC ProcChance 20 (AscensionXorothEvents.cpp:52). The three conquest_chance entries measure it as the casts of 803255 by the Greater Imp per melee hit of the imp with 802605 on it: 0.227/0.231/0.171 in run 1 and 0.211/0.169/0.200 in run 2, each over about 775 hits and judged within +-0.05 of 0.20 (pooled 941 casts in 4650 hits, 0.202)."},
+    {"label": "573448 effect_value #0", "checked_by": ["573448 targets behaviour_fixed_count"], "arithmetic": "$801003i of 'Burn up to $801003i enemies' is MaxAffectedTargets 6 of the visual helper 801003 (AscensionXorothAbilities.cpp:27, 565); Flames of Xoroth 573448 and every rank (801059, 802411-802415) carry MaxAffectedTargets 0 in the server DBC set. Mentor ruling M-10-A4 (owner rule live over DBC over tooltip text, the server follows the DBC): live struck more than 6 enemies per cast (distinct targets of 5 to 19 in the raw combat logs), so the stated 6 is text to align, not a cap; the fixed_count entry targets measures that all ten enemies of the cone are struck, the beyond-radius and the behind-the-caster dummies unhit (ADR 0610)"},
+    {"label": "300391 effect_value #1", "checked_by": ["300391 explosion_targets behaviour_fixed_count"], "arithmetic": "$804011i of 'a fiery explosion on up to $804011i nearby enemies' is MaxAffectedTargets 5 of Hellish Rebuke 804011 (server DBC set), whose school damage effect is retargeted to TARGET_UNIT_SRC_AREA_ENEMY with SpellRadius index 13 (10 yd, AscensionXorothContracts.cpp:250-257); the explosion_targets entry casts it with 6 enemies inside 10 yd and counts the targets of 804011 per cast: the primary and 4 extras (5 in all) on every cast, the sixth and the dummy beyond 10 yd unhit"}
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
