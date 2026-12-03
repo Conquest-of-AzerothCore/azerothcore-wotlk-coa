@@ -2431,13 +2431,8 @@
   {
     "spell": 705320,
     "clause": "Reduces the Armor of enemies within $a1 yds by $s1% for $d.",
-    "labels": [
-      "705320 behaviour_metric_delta might"
-    ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "labels": [],
+    "kind": "claim"
   },
   {
     "spell": 705320,
@@ -2453,35 +2448,20 @@
   {
     "spell": 705320,
     "clause": "Reduces the melee and ranged attack speed of enemies within $a1 yds by $s1% for $d.",
-    "labels": [
-      "705320 behaviour_metric_delta recovery"
-    ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "labels": [],
+    "kind": "claim"
   },
   {
     "spell": 705320,
     "clause": "Increases the chance for enemies within $a1 yds to be critically struck by $s1% for $d.",
-    "labels": [
-      "705320 behaviour_metric_delta supremacy"
-    ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "labels": [],
+    "kind": "claim"
   },
   {
     "spell": 705320,
     "clause": "Increases the healing received for party and raid members within $a1 yds by $s1% for $d.",
-    "labels": [
-      "705320 behaviour_metric_delta valiance"
-    ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "labels": [],
+    "kind": "claim"
   },
   {
     "spell": 705323,
