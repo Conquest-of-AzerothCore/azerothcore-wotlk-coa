@@ -24154,6 +24154,115 @@
       ],
       "observe_source": "524897 Implosion (SpellLevel 27, CasterAuraSpell 500906, RecoveryTime 40000 ms reset before every cast): Effect[1] SCHOOL_DAMAGE BasePoints 50, DieSides 45 (a roll of 1 to 45: mean 23), RealPointsPerLevel 2.15: 50 + int((60 - 27) x 2.15) = 120 + 23 = 143 (SpellInfo.cpp:480-517); AscensionXorothData.h:27 row {524897, effect 1, SP 0.5, AP 0.1, STR 0.25} adds 0.5 x spell power + 0.1 x attack power + 0.25 x Strength 128 (reference) in ModifySpellEffectBaseValue (AscensionXorothContracts.cpp:564-575), the tooltip's $STR*0.25+$spfi*.5+$AP*.1, and CalcValue truncates the sum to an integer (mean less 0.5). scripted_hit_factors root 524897 (AscensionXorothAbilities.cpp:382): x (1 + Demonfire consumed), 1 consumed: 2.0 (t6-1 ratio 2.0). The caster's damage-done factor 0.8 (aura 887005, ADR 0009). Demonfire 500906 is the cast precondition (set to 1 stack before every cast). Attack power 416 and spell power 0 (reference), auras 10031 and 10030 raised to 3000 for the stat arms. Spell penetration 823764 and -100% critical modifier 16255 on the caster; non-critical events only (the imps' own damage is another spell). 30 real casts 1700 ms apart in both phases (the metric is cumulative over the scenario): (120 + 23 + 0.25 x 128 + 0.1 x 416 + 0.5 x 3000 - 0.5) x 2 x 0.8 = 2745.76; expected 2745.76 per hit x 30 casts per phase; the die rolls (12 percent of the base hit) give 0.6% (30 casts) at 1 sigma, the band 3% of the second reading holds both phases.",
       "weapon_set": "Defiance"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 501490,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "trigger_spell": 501490,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flesh Hook (one hit at attack power 416: 195 to 214)",
+      "variant": "direct_base",
+      "label_suffix": "direct_base",
+      "quote": "dealing ${$m1+0+$AP*0.37125} Physical damage",
+      "cast_in_before": false,
+      "cast_power": 300,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501490,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 204.5,
+      "after_at_least": 195,
+      "after_at_most": 214,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "501490 Flesh Hook (rank 4, SpellLevel 54): Effect[0] SCHOOL_DAMAGE BasePoints 110, DieSides 23 (a roll k of 1 to 23), RealPointsPerLevel 0.7857: 110 + int((60 - 54) x 0.7857) = 114 + k (SpellInfo.cpp:480-517); the tooltip's $AP*0.37125 is the attack power term the server adds (C0 effect_value e0 #0: 280.64 against 280.0 = 126 + 0.37125 x 416 - 0.5 for the truncation of CalcValue), and CalcValue truncates the sum. The caster's damage-done factor 0.8 (class tuning aura 887005, ADR 0009), then the dummy's armor 528 at level 60 (Unit.cpp:1790, mitigation.armor_reduction = 0.08759); a roll k gives int(114 + k + 0.37125 x AP) x 0.8 x 0.91241, one unit either way for the integer steps. Spell hit rating 10000 and a -100% critical modifier 16255 on the caster (spell penetration 823764): a hit that lands, not critical. One real cast at the dummy 12 yd away (a second hook is refused by its minimum range, SPELL_FAILED_TOO_CLOSE, and by the Gripped debuff 800067 for 5000 ms: pilots e5b-10 and e5b-11 read one hit per phase), the damage event of 501490 on the dummy read once and judged inside the range of the die (the Darkflock 562025 shape). Attack power 416: the hit lies in [195, 214]; a server without the 0.8 factor, without the attack power term or without the level and base points lies outside."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 501490,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "trigger_spell": 501490,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flesh Hook (one hit at attack power 3416: 1008 to 1027)",
+      "variant": "direct_ap",
+      "label_suffix": "direct_ap",
+      "quote": "dealing ${$m1+0+$AP*0.37125} Physical damage",
+      "cast_in_before": false,
+      "cast_power": 300,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501490,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 1017.5,
+      "after_at_least": 1008,
+      "after_at_most": 1027,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          3000
+        ]
+      ],
+      "observe_source": "501490 Flesh Hook (rank 4, SpellLevel 54): Effect[0] SCHOOL_DAMAGE BasePoints 110, DieSides 23 (a roll k of 1 to 23), RealPointsPerLevel 0.7857: 110 + int((60 - 54) x 0.7857) = 114 + k (SpellInfo.cpp:480-517); the tooltip's $AP*0.37125 is the attack power term the server adds (C0 effect_value e0 #0: 280.64 against 280.0 = 126 + 0.37125 x 416 - 0.5 for the truncation of CalcValue), and CalcValue truncates the sum. The caster's damage-done factor 0.8 (class tuning aura 887005, ADR 0009), then the dummy's armor 528 at level 60 (Unit.cpp:1790, mitigation.armor_reduction = 0.08759); a roll k gives int(114 + k + 0.37125 x AP) x 0.8 x 0.91241, one unit either way for the integer steps. Spell hit rating 10000 and a -100% critical modifier 16255 on the caster (spell penetration 823764): a hit that lands, not critical. One real cast at the dummy 12 yd away (a second hook is refused by its minimum range, SPELL_FAILED_TOO_CLOSE, and by the Gripped debuff 800067 for 5000 ms: pilots e5b-10 and e5b-11 read one hit per phase), the damage event of 501490 on the dummy read once and judged inside the range of the die (the Darkflock 562025 shape). Attack power 3416: the hit lies in [1008, 1027]; a server without the 0.8 factor, without the attack power term or without the level and base points lies outside."
     }
   ],
   "player_observations": [],
