@@ -3,7 +3,9 @@ CLI_DESCRIPTION = """Exercise the actual Worldforged item proc rules.
 The harness compiles AscensionWorldforgedItemProcRules.cpp. With --spell-dbc it also checks the rules against the
 installed spell data: each proc aura that waits for its own item's use spell triggers the effect that spell's item
 describes, each consumed mark is the debuff its tier's mark proc applies, each whetstone tier marker belongs to the
-tier whose damage spell the rule casts, and each crystal buff stacks its own Corrupted Essence.
+tier whose damage spell the rule casts, each whetstone trinket marker belongs to the trinket whose use spell
+applies the enchant the rule removes, each whetstone passive is the equip spell of the enchant the rule clears,
+and each crystal buff stacks its own Corrupted Essence.
 """
 import argparse
 import os
@@ -29,6 +31,12 @@ REQUIRED = {202044: 202042, 312558: 312555, 316558: 316555, 320558: 320555,
 MARK_PROCS = {202118: (202115, 202116), 312678: (312675, 312676), 316678: (316675, 316676),
               320678: (320675, 320676)}
 WHETSTONE = {320474: 320476, 316474: 316476}
+WHETSTONE_ENCHANTS = {201176: (201173, 1005), 312474: (312471, 25189), 316474: (316471, 25189),
+                      320474: (320471, 25189)}
+MISC_VALUE = 110
+ENCHANT_ITEM_TEMPORARY = 54
+WHETSTONE_PASSIVES = {1005: 201174, 25189: 312475}
+ENCHANT_EQUIP_SPELL = 3
 ESSENCE = {901981: 901973, 313918: 313919, 317918: 317919, 321918: 321919}
 STACK_AMOUNT = 49
 ESSENCE_STACKS = 5
@@ -58,6 +66,7 @@ def check_dbc(path):
     wanted = set(REQUIRED) | set(REQUIRED.values()) | set(MARK_PROCS)
     wanted |= {spell for pair in MARK_PROCS.values() for spell in pair} | set(WHETSTONE) | set(WHETSTONE.values())
     wanted |= set(ESSENCE) | set(ESSENCE.values())
+    wanted |= set(WHETSTONE_ENCHANTS) | {use for use, _ in WHETSTONE_ENCHANTS.values()}
     rows, text = records(path, wanted)
     assert set(rows) == wanted, sorted(wanted - set(rows))
     for aura, spell in REQUIRED.items():
@@ -69,10 +78,21 @@ def check_dbc(path):
     for marker, damage in WHETSTONE.items():
         assert is_proc_trigger(rows[marker]) and rows[marker][TRIGGER] == damage, marker
         assert "spellid_2" in text(rows[marker][NAME]), marker
+    for marker, (use, enchant) in WHETSTONE_ENCHANTS.items():
+        assert is_proc_trigger(rows[marker]) and "spellid_2" in text(rows[marker][NAME]), marker
+        assert (rows[use][EFFECT], rows[use][MISC_VALUE]) == (ENCHANT_ITEM_TEMPORARY, enchant), use
     for use, essence in ESSENCE.items():
         assert (rows[use][EFFECT + 1], rows[use][AURA + 1], rows[use][TRIGGER + 1]) == (
             APPLY_AURA, PROC_TRIGGER_SPELL, essence), use
         assert rows[essence][STACK_AMOUNT] == ESSENCE_STACKS, essence
+    enchants = path.with_name("SpellItemEnchantment.dbc").read_bytes()
+    count, fields, size = struct.unpack_from("<3I", enchants, 4)
+    found = {}
+    for index in range(count):
+        row = struct.unpack_from(f"<{fields}I", enchants, 20 + index * size)
+        if row[0] in WHETSTONE_PASSIVES:
+            found[row[0]] = (row[2], row[11])
+    assert found == {enchant: (ENCHANT_EQUIP_SPELL, passive) for enchant, passive in WHETSTONE_PASSIVES.items()}, found
     print("PASS: every Worldforged item proc rule matches the installed spell data")
 
 

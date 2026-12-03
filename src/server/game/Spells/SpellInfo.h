@@ -367,7 +367,6 @@ public:
     uint32 AttributesCu;
     // Override only the stat source of native damage AP coefficients.
     bool UseRangedAttackPowerForDamage = false;
-    bool UseMeleeAttackPowerForDamage = false;
     bool UsesMaxManaForCost = false;
     bool UsesMaxHealthForCost = false;
     bool AscensionIgnoreAbsorbAndResistance = false;

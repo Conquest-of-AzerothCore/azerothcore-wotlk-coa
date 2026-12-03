@@ -72,121 +72,6 @@ inline void ApplySpellFix(std::initializer_list<uint32> spellIds, void(*fix)(Spe
     }
 }
 
-static void ApplyWorldforgedItemSpellFixes()
-{
-    // Worldforged arrows, Scalding Shells and Arcane Bolt: their tooltips scale with ranged attack power
-    ApplySpellFix({ 304243, 313439, 317439, 321439 }, [](SpellInfo* spellInfo)
-    {
-        if (spellInfo->SpellFamilyName == SPELLFAMILY_GENERIC && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_MELEE)
-            spellInfo->UseRangedAttackPowerForDamage = true;
-    });
-
-    ApplySpellFix({ 304070, 313102, 317102, 321102, 304113, 313186, 317186, 321186, 202024, 312521, 316521, 320521 },
-        [](SpellInfo* spellInfo)
-    {
-        if (spellInfo->SpellFamilyName == SPELLFAMILY_GENERIC && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_RANGED)
-            spellInfo->UseRangedAttackPowerForDamage = true;
-    });
-
-    ApplySpellFix({ 901964, 313894, 317894, 321894 }, [](SpellInfo* spellInfo)
-    {
-        if (spellInfo->SpellFamilyName == SPELLFAMILY_GENERIC && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_NONE)
-            spellInfo->UseRangedAttackPowerForDamage = true;
-    });
-
-    // Thistlefur, Blessed Shell and Fiery Charge: ranged-slot procs whose tooltips scale with melee attack power
-    ApplySpellFix({ 303065, 312881, 316881, 320881, 304238, 313428, 317428, 321428 }, [](SpellInfo* spellInfo)
-    {
-        if (spellInfo->SpellFamilyName == SPELLFAMILY_GENERIC && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_RANGED)
-            spellInfo->UseMeleeAttackPowerForDamage = true;
-    });
-
-    ApplySpellFix({ 201063 }, [](SpellInfo* spellInfo)
-    {
-        if (spellInfo->SpellFamilyName == SPELLFAMILY_HUNTER && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_RANGED)
-            spellInfo->UseMeleeAttackPowerForDamage = true;
-    });
-
-    // Branch of Mourning tiers tick below the base item; raise them above it
-    ApplySpellFix({ 312430, 316430, 320430 }, [](SpellInfo* spellInfo)
-    {
-        struct Tick { uint32 id; int32 before; int32 after; };
-        static constexpr Tick ticks[] = { { 312430, 50, 69 }, { 316430, 58, 77 }, { 320430, 65, 84 } };
-        SpellEffectInfo& effect = spellInfo->Effects[EFFECT_0];
-        if (spellInfo->SpellFamilyName != SPELLFAMILY_PRIEST || !effect.IsAura(SPELL_AURA_PERIODIC_DAMAGE))
-            return;
-        for (Tick const& tick : ticks)
-            if (spellInfo->Id == tick.id && effect.BasePoints == tick.before)
-                effect.BasePoints = tick.after;
-    });
-
-    // Moltenflow Tome tiers heal less than the base item
-    ApplySpellFix({ 312373, 316373, 320373 }, [](SpellInfo* spellInfo)
-    {
-        struct Heal { uint32 id; int32 basePoints; int32 dieSides; int32 newBasePoints; int32 newDieSides; };
-        static constexpr Heal heals[] = { { 312373, 44, 13, 72, 26 }, { 316373, 51, 15, 83, 30 },
-            { 320373, 57, 17, 96, 34 } };
-        SpellEffectInfo& effect = spellInfo->Effects[EFFECT_0];
-        if (spellInfo->SpellFamilyName != SPELLFAMILY_SHAMAN || effect.Effect != SPELL_EFFECT_HEAL)
-            return;
-        for (Heal const& heal : heals)
-        {
-            if (spellInfo->Id != heal.id || effect.BasePoints != heal.basePoints || effect.DieSides != heal.dieSides)
-                continue;
-            effect.BasePoints = heal.newBasePoints;
-            effect.DieSides = heal.newDieSides;
-        }
-    });
-
-    // Eldara's Stargazer tiers last 8 sec against the base item's 12 sec
-    ApplySpellFix({ 312272, 316272, 320272 }, [](SpellInfo* spellInfo)
-    {
-        if (spellInfo->SpellFamilyName == SPELLFAMILY_SHAMAN &&
-            spellInfo->Effects[EFFECT_0].IsAura(SPELL_AURA_MOD_RATING) && spellInfo->GetMaxDuration() == 8000)
-            spellInfo->DurationEntry = sSpellDurationStore.LookupEntry(29); // 12 sec
-    });
-
-    // Murloc Crown: summon creature 18152 (304184 does not exist) for 10 sec, +5 sec per tier
-    ApplySpellFix({ 304184, 313330, 317330, 321330 }, [](SpellInfo* spellInfo)
-    {
-        struct Summon { uint32 id; uint32 durationEntry; };
-        static constexpr Summon summons[] = { { 304184, 1 }, { 313330, 8 }, { 317330, 18 }, { 321330, 63 } };
-        SpellEffectInfo& effect = spellInfo->Effects[EFFECT_0];
-        if (spellInfo->SpellFamilyName != SPELLFAMILY_GENERIC || effect.Effect != SPELL_EFFECT_SUMMON ||
-            spellInfo->GetMaxDuration() != 30000)
-            return;
-        for (Summon const& summon : summons)
-        {
-            if (spellInfo->Id != summon.id)
-                continue;
-            spellInfo->DurationEntry = sSpellDurationStore.LookupEntry(summon.durationEntry);
-            if (effect.MiscValue == 304184)
-                effect.MiscValue = 18152;
-        }
-    });
-
-    // Corrupted Dragon Eye: grant the tooltip's mana as one-second mana ticks
-    ApplySpellFix({ 304176, 313313, 317313, 321313 }, [](SpellInfo* spellInfo)
-    {
-        struct Mana { uint32 id; AuraType aura; int32 basePoints; };
-        static constexpr Mana ticks[] = { { 304176, SPELL_AURA_PERIODIC_ENERGIZE, 49 },
-            { 313313, SPELL_AURA_MOD_POWER_REGEN, 62 }, { 317313, SPELL_AURA_MOD_POWER_REGEN, 71 },
-            { 321313, SPELL_AURA_MOD_POWER_REGEN, 81 } };
-        SpellEffectInfo& effect = spellInfo->Effects[EFFECT_0];
-        if (spellInfo->SpellFamilyName != SPELLFAMILY_DRUID)
-            return;
-        for (Mana const& tick : ticks)
-        {
-            if (spellInfo->Id != tick.id || !effect.IsAura(tick.aura))
-                continue;
-            effect.ApplyAuraName = SPELL_AURA_PERIODIC_ENERGIZE;
-            effect.MiscValue = POWER_MANA;
-            effect.Amplitude = 1000;
-            effect.BasePoints = tick.basePoints;
-        }
-    });
-}
-
 void SpellMgr::LoadSpellInfoCorrections()
 {
     uint32 oldMSTime = getMSTime();
@@ -268,8 +153,6 @@ void SpellMgr::LoadSpellInfoCorrections()
         effect.Amplitude = 6000;
         effect.TriggerSpell = 313224;
     });
-
-    ApplyWorldforgedItemSpellFixes();
 
     ApplySpellFix({
         467,    // Thorns (Rank 1)

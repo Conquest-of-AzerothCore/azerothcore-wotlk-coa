@@ -18,9 +18,9 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
 (302995, 0, 0, 0, 0, 0, 20, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
-(312777, 0, 0, 0, 0, 0, 20, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
-(316777, 0, 0, 0, 0, 0, 20, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
-(320777, 0, 0, 0, 0, 0, 20, 1, 2, 0, 0, 0, 0, 0, 45000, 0);
+(312777, 0, 0, 0, 0, 0, 16, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
+(316777, 0, 0, 0, 0, 0, 16, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
+(320777, 0, 0, 0, 0, 0, 16, 1, 2, 0, 0, 0, 0, 0, 45000, 0);
 -- Gravedigger's Delight - Item spell (Gravedigger's Delight)
 DELETE FROM `spell_proc` WHERE `SpellId` IN (303110, 312944, 316944, 320944);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
@@ -59,15 +59,16 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
 (321264, 0, 0, 0, 0, 0, 20, 1, 2, 0, 0, 0, 0, 0, 0, 0);
 
 -- A2 Melee auto attacks only
--- Bleakheart Heartpiercer (Bleakheart Piercer, Scourgewarped Bow, Tarothae's Vow)
+-- Bleakheart Heartpiercer (Bleakheart Piercer, Scourgewarped Bow, Tarothae's Vow) - melee and ranged auto
+-- attacks, because the bow carries the same proc
 DELETE FROM `spell_proc` WHERE `SpellId` IN (313530, 317530, 321530, 355048);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(313530, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-(317530, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-(321530, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-(355048, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+(313530, 0, 0, 0, 0, 0, 68, 1, 2, 0, 0, 0, 0, 0, 0, 0),
+(317530, 0, 0, 0, 0, 0, 68, 1, 2, 0, 0, 0, 0, 0, 0, 0),
+(321530, 0, 0, 0, 0, 0, 68, 1, 2, 0, 0, 0, 0, 0, 0, 0),
+(355048, 0, 0, 0, 0, 0, 68, 1, 2, 0, 0, 0, 0, 0, 0, 0);
 
 -- A3 Melee abilities only
 -- Toughened Gavel
@@ -168,9 +169,9 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
 (304122, 0, 0, 0, 0, 0, 65536, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
-(313202, 0, 0, 0, 0, 0, 65536, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
-(317202, 0, 0, 0, 0, 0, 65536, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
-(321202, 0, 0, 0, 0, 0, 65536, 1, 2, 0, 0, 0, 0, 0, 45000, 0);
+(313202, 0, 0, 0, 0, 0, 65808, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
+(317202, 0, 0, 0, 0, 0, 65808, 1, 2, 0, 0, 0, 0, 0, 45000, 0),
+(321202, 0, 0, 0, 0, 0, 65808, 1, 2, 0, 0, 0, 0, 0, 45000, 0);
 -- Arctikus' Imbued Stick (Arctic Imbued Stick)
 DELETE FROM `spell_proc` WHERE `SpellId` IN (303043, 312837, 316837, 320837);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
@@ -382,10 +383,10 @@ DELETE FROM `spell_proc` WHERE `SpellId` IN (202080, 312610, 316610, 320610);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(202080, 8, 0, 0, 0, 0, 262144, 1, 2, 0, 0, 0, 0, 0, 0, 0),
-(312610, 8, 0, 0, 0, 0, 262144, 1, 2, 0, 0, 0, 0, 0, 0, 0),
-(316610, 8, 0, 0, 0, 0, 262144, 1, 2, 0, 0, 0, 0, 0, 0, 0),
-(320610, 8, 0, 0, 0, 0, 262144, 1, 2, 0, 0, 0, 0, 0, 0, 0);
+(202080, 8, 0, 0, 0, 0, 262144, 3, 2, 0, 0, 0, 0, 0, 0, 0),
+(312610, 8, 0, 0, 0, 0, 262144, 3, 2, 0, 0, 0, 0, 0, 0, 0),
+(316610, 8, 0, 0, 0, 0, 262144, 3, 2, 0, 0, 0, 0, 0, 0, 0),
+(320610, 8, 0, 0, 0, 0, 262144, 3, 2, 0, 0, 0, 0, 0, 0, 0);
 -- Toxic (Syndicate Stinger)
 DELETE FROM `spell_proc` WHERE `SpellId` IN (313905, 317905, 321905, 901969);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
@@ -553,12 +554,12 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
 (312888, 0, 0, 0, 0, 0, 680, 1, 0, 0, 0, 0, 0, 0, 8000, 0),
 (316888, 0, 0, 0, 0, 0, 680, 1, 0, 0, 0, 0, 0, 0, 8000, 0),
 (320888, 0, 0, 0, 0, 0, 680, 1, 0, 0, 0, 0, 0, 0, 8000, 0);
--- Tuel Rune Item (Beth'Amara Shard) - base 8% like its tiers (DBC 15%), no cooldown
+-- Tuel Rune Item (Beth'Amara Shard) - DBC chance (base 15%, tiers 8%), no cooldown
 DELETE FROM `spell_proc` WHERE `SpellId` IN (201052, 312283, 316283, 320283);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(201052, 0, 0, 0, 0, 0, 680, 1, 0, 0, 0, 0, 0, 8, 0, 0),
+(201052, 0, 0, 0, 0, 0, 680, 1, 0, 0, 0, 0, 0, 0, 0, 0),
 (312283, 0, 0, 0, 0, 0, 680, 1, 0, 0, 0, 0, 0, 0, 0, 0),
 (316283, 0, 0, 0, 0, 0, 680, 1, 0, 0, 0, 0, 0, 0, 0, 0),
 (320283, 0, 0, 0, 0, 0, 680, 1, 0, 0, 0, 0, 0, 0, 0, 0);

@@ -1,9 +1,11 @@
+#include <algorithm>
 #include <array>
 #include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <initializer_list>
 #include <iostream>
-#include <set>
+#include <iterator>
 using uint32 = std::uint32_t;
 using int32 = std::int32_t;
 enum AuraType : uint32
@@ -30,6 +32,7 @@ enum WeaponAttackType
     RANGED_ATTACK,
 };
 constexpr uint32 SPELL_EFFECT_APPLY_AURA = 6;
+constexpr uint32 SPELL_EFFECT_SCHOOL_DAMAGE = 2;
 constexpr uint32 SPELL_EFFECT_HEAL = 10;
 constexpr uint32 SPELL_EFFECT_SUMMON = 28;
 constexpr uint32 SPELLFAMILY_GENERIC = 0;
@@ -41,6 +44,12 @@ constexpr uint32 SPELL_DAMAGE_CLASS_NONE = 0;
 constexpr uint32 SPELL_DAMAGE_CLASS_MAGIC = 1;
 constexpr uint32 SPELL_DAMAGE_CLASS_MELEE = 2;
 constexpr uint32 SPELL_DAMAGE_CLASS_RANGED = 3;
+constexpr int32 ITEM_SUBCLASS_MASK_WEAPON_RANGED = (1 << 2) | (1 << 3) | (1 << 16) | (1 << 18) | (1 << 19);
+constexpr int32 THISTLEFUR_SUBCLASS_MASK = 262156;
+enum SpellAttr0 : uint32
+{
+    SPELL_ATTR0_USES_RANGED_SLOT = 0x2,
+};
 struct SpellDurationEntry
 {
     uint32 ID;
@@ -77,26 +86,19 @@ public:
     uint32 SpellFamilyName = 0;
     uint32 DmgClass = SPELL_DAMAGE_CLASS_MAGIC;
     bool RangedWeapon = false;
+    uint32 Attributes = 0;
+    int32 EquippedItemClass = -1;
+    int32 EquippedItemSubClassMask = 0;
     bool UseRangedAttackPowerForDamage = false;
-    bool UseMeleeAttackPowerForDamage = false;
     SpellDurationEntry const* DurationEntry = nullptr;
     std::array<SpellEffectInfo, 3> Effects;
     int32 GetMaxDuration() const { return DurationEntry ? DurationEntry->Duration[2] : 0; }
-    bool IsRangedWeaponSpell() const { return RangedWeapon; }
-};
-
-SpellInfo* Loaded = nullptr;
-std::set<uint32> FixedIds;
-
-void ApplySpellFix(std::initializer_list<uint32> spellIds, void(*fix)(SpellInfo*))
-{
-    for (uint32 spellId : spellIds)
+    bool IsRangedWeaponSpell() const
     {
-        FixedIds.insert(spellId);
-        if (Loaded && Loaded->Id == spellId)
-            fix(Loaded);
+        return RangedWeapon || (EquippedItemSubClassMask & ITEM_SUBCLASS_MASK_WEAPON_RANGED);
     }
-}
+    bool HasAttribute(SpellAttr0 attribute) const { return Attributes & attribute; }
+};
 
 // ACTUAL_SOURCE
 
@@ -108,9 +110,7 @@ WeaponAttackType SelectedAttackPower(SpellInfo const* spellProto)
 
 void Fix(SpellInfo& spellInfo)
 {
-    Loaded = &spellInfo;
-    ApplyWorldforgedItemSpellFixes();
-    Loaded = nullptr;
+    ApplyWorldforgedItemSpellContracts(&spellInfo);
 }
 
 SpellInfo Spell(uint32 id, uint32 family, uint32 damageClass, bool rangedWeapon)
@@ -143,7 +143,8 @@ void CheckAttackPower()
         { { 304243, 313439, 317439, 321439 }, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_MELEE, true },
         { { 304070, 313102, 317102, 321102, 304113, 313186, 317186, 321186, 202024, 312521, 316521, 320521 },
             SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_RANGED, false },
-        { { 901964, 313894, 317894, 321894 }, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_NONE, false },
+        { { 901964, 313894, 317894, 321894, 313289, 317289, 321289 }, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_NONE,
+            false },
     };
     for (Expected const& group : ranged)
         for (uint32 id : group.ids)
@@ -151,23 +152,43 @@ void CheckAttackPower()
             SpellInfo spell = Spell(id, group.family, group.damageClass, group.rangedWeapon);
             assert(SelectedAttackPower(&spell) == BASE_ATTACK);
             Fix(spell);
-            assert(spell.UseRangedAttackPowerForDamage && !spell.UseMeleeAttackPowerForDamage);
+            assert(spell.UseRangedAttackPowerForDamage);
             assert(SelectedAttackPower(&spell) == RANGED_ATTACK);
         }
 
-    Expected const melee[] = {
-        { { 303065, 312881, 316881, 320881, 304238, 313428, 317428, 321428 }, SPELLFAMILY_GENERIC,
-            SPELL_DAMAGE_CLASS_RANGED, true },
+    for (uint32 id : { 303065u, 312881u, 316881u, 320881u })
+    {
+        SpellInfo thorns = Spell(id, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_RANGED, false);
+        thorns.EquippedItemSubClassMask = THISTLEFUR_SUBCLASS_MASK;
+        assert(SelectedAttackPower(&thorns) == RANGED_ATTACK);
+        Fix(thorns);
+        assert(thorns.EquippedItemSubClassMask == 0 && !thorns.UseRangedAttackPowerForDamage);
+        assert(SelectedAttackPower(&thorns) == BASE_ATTACK);
+
+        SpellInfo equipped = Spell(id, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_RANGED, false);
+        equipped.EquippedItemClass = 2;
+        equipped.EquippedItemSubClassMask = THISTLEFUR_SUBCLASS_MASK;
+        Fix(equipped);
+        assert(equipped.EquippedItemSubClassMask == THISTLEFUR_SUBCLASS_MASK);
+
+        SpellInfo rangedSlot = Spell(id, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_RANGED, false);
+        rangedSlot.Attributes = SPELL_ATTR0_USES_RANGED_SLOT;
+        rangedSlot.EquippedItemSubClassMask = THISTLEFUR_SUBCLASS_MASK;
+        Fix(rangedSlot);
+        assert(rangedSlot.EquippedItemSubClassMask == THISTLEFUR_SUBCLASS_MASK);
+    }
+
+    Expected const nativeRanged[] = {
+        { { 304238, 313428, 317428, 321428 }, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_RANGED, true },
         { { 201063 }, SPELLFAMILY_HUNTER, SPELL_DAMAGE_CLASS_RANGED, true },
     };
-    for (Expected const& group : melee)
+    for (Expected const& group : nativeRanged)
         for (uint32 id : group.ids)
         {
             SpellInfo spell = Spell(id, group.family, group.damageClass, group.rangedWeapon);
-            assert(SelectedAttackPower(&spell) == RANGED_ATTACK);
             Fix(spell);
-            assert(spell.UseMeleeAttackPowerForDamage && !spell.UseRangedAttackPowerForDamage);
-            assert(SelectedAttackPower(&spell) == BASE_ATTACK);
+            assert(!spell.UseRangedAttackPowerForDamage);
+            assert(SelectedAttackPower(&spell) == RANGED_ATTACK);
         }
 
     for (SpellInfo changed : { Spell(304243, 0, SPELL_DAMAGE_CLASS_RANGED, true),
@@ -175,7 +196,7 @@ void CheckAttackPower()
              Spell(201063, 0, SPELL_DAMAGE_CLASS_RANGED, true), Spell(312303, 0, SPELL_DAMAGE_CLASS_RANGED, true) })
     {
         Fix(changed);
-        assert(!changed.UseRangedAttackPowerForDamage && !changed.UseMeleeAttackPowerForDamage);
+        assert(!changed.UseRangedAttackPowerForDamage);
     }
 
     SpellInfo flagged = Spell(2, 0, SPELL_DAMAGE_CLASS_NONE, false);
@@ -185,6 +206,26 @@ void CheckAttackPower()
 
 void CheckSpellValues()
 {
+    struct Bolt { uint32 id; int32 damage; };
+    Bolt const bolts[] = { { 901964, 30 }, { 313894, 76 }, { 317894, 98 }, { 321894, 112 } };
+    int32 previousBolt = 0;
+    for (Bolt const& expected : bolts)
+    {
+        SpellInfo bolt = Spell(expected.id, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_NONE, false);
+        bolt.Effects[0].Effect = SPELL_EFFECT_SCHOOL_DAMAGE;
+        bolt.Effects[0].BasePoints = 29;
+        Fix(bolt);
+        assert(bolt.Effects[0].BasePoints + 1 == expected.damage && expected.damage > previousBolt);
+        Fix(bolt);
+        assert(bolt.Effects[0].BasePoints + 1 == expected.damage);
+        previousBolt = expected.damage;
+    }
+    SpellInfo otherBolt = Spell(313894, SPELLFAMILY_GENERIC, SPELL_DAMAGE_CLASS_NONE, false);
+    otherBolt.Effects[0].Effect = SPELL_EFFECT_SCHOOL_DAMAGE;
+    otherBolt.Effects[0].BasePoints = 40;
+    Fix(otherBolt);
+    assert(otherBolt.Effects[0].BasePoints == 40);
+
     uint32 const branchIds[] = { 312430, 316430, 320430 };
     int32 const branchBefore[] = { 50, 58, 65 };
     int32 const branchTick[] = { 70, 78, 85 };
@@ -275,14 +316,10 @@ int main()
 {
     CheckAttackPower();
     CheckSpellValues();
-    std::set<uint32> const listed = { 304243, 313439, 317439, 321439, 304070, 313102, 317102, 321102, 304113, 313186,
-        317186, 321186, 202024, 312521, 316521, 320521, 901964, 313894, 317894, 321894, 303065, 312881, 316881, 320881,
-        304238, 313428, 317428, 321428, 201063, 312430, 316430, 320430, 312373, 316373, 320373, 312272, 316272, 320272,
-        304184, 313330, 317330, 321330, 304176, 313313, 317313, 321313 };
-    assert(FixedIds == listed);
-    std::cout << "PASS: Worldforged arrows, Scalding Shells and Arcane Bolt use ranged AP; Thistlefur, Blessed Shell "
-                 "and Fiery Charge use melee AP; Branch of Mourning ticks 70/78/85, Moltenflow tiers heal "
-                 "73-98/84-113/97-130, Eldara tiers last 12 sec, baby murlocs last 10/15/20/25 sec, Corrupted Mana "
-                 "grants 200/252/288/328 mana\n";
+    std::cout << "PASS: Worldforged arrows, Scalding Shells, Arcane Bolt and Sorrow Bolt are switched to ranged AP; "
+                 "Fiery Charge and Blessed Shell keep their native ranged AP; Thistlefur cloak thorns use melee AP; "
+                 "Branch of Mourning ticks 70/78/85, Moltenflow tiers heal 73-98/84-113/97-130, Eldara tiers last "
+                 "12 sec, baby murlocs last 10/15/20/25 sec, Corrupted Mana grants 200/252/288/328 mana, Arcane Bolt "
+                 "deals 30/76/98/112\n";
     return 0;
 }

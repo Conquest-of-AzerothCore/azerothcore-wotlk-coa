@@ -1,8 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionWorldforgedItemProcRules.h"
-#include <algorithm>
-#include <iterator>
 
 namespace
 {
@@ -44,17 +42,26 @@ constexpr SpellPair CorruptedEssences[] =
     { 321918, 321919 },
 };
 
-constexpr uint32 ShenDralarArcaneBolts[] = { 901964, 313894, 317894, 321894 };
-constexpr uint32 ShenDralarBaseItemLevel = 47;
-constexpr int32 ShenDralarBaseDamage = 30;
-constexpr int32 ShenDralarDamagePerItemLevel = 2;
-
 constexpr uint32 WhetstoneTierOnePassive = 312475;
 
 constexpr WorldforgedTierDamage WhetstoneTierDamage[] =
 {
     { 320474, 320476 },
     { 316474, 316476 },
+};
+
+constexpr WorldforgedMarkerEnchant WhetstoneMarkerEnchants[] =
+{
+    { 201176, 1005 },
+    { 312474, 25189 },
+    { 316474, 25189 },
+    { 320474, 25189 },
+};
+
+constexpr SpellPair WhetstonePassiveEnchants[] =
+{
+    { 201174, 1005 },
+    { 312475, 25189 },
 };
 
 template <typename Entry, std::size_t Size>
@@ -92,11 +99,31 @@ uint32 WorldforgedCorruptedEssence(uint32 auraId)
     return pair ? pair->spell : 0;
 }
 
-int32 WorldforgedItemLevelDamage(uint32 spellId, uint32 itemLevel)
+bool WorldforgedIsInstantCast(int32 castTime, bool channeled)
 {
-    bool const known = std::find(std::begin(ShenDralarArcaneBolts), std::end(ShenDralarArcaneBolts), spellId) !=
-        std::end(ShenDralarArcaneBolts);
-    if (!known || itemLevel <= ShenDralarBaseItemLevel)
-        return 0;
-    return ShenDralarBaseDamage + ShenDralarDamagePerItemLevel * int32(itemLevel - ShenDralarBaseItemLevel);
+    return castTime == 0 && !channeled;
+}
+
+bool WorldforgedEssenceResets(uint32 stacks, uint32 maxStacks)
+{
+    return stacks + 1 >= maxStacks;
+}
+
+uint32 WorldforgedWhetstoneEnchant(uint32 markerAura)
+{
+    for (WorldforgedMarkerEnchant const& entry : WhetstoneMarkerEnchants)
+        if (entry.marker == markerAura)
+            return entry.enchant;
+    return 0;
+}
+
+std::span<WorldforgedMarkerEnchant const> WorldforgedWhetstoneMarkerEnchants()
+{
+    return WhetstoneMarkerEnchants;
+}
+
+uint32 WorldforgedWhetstonePassiveEnchant(uint32 passiveAura)
+{
+    SpellPair const* pair = Find(WhetstonePassiveEnchants, passiveAura);
+    return pair ? pair->spell : 0;
 }

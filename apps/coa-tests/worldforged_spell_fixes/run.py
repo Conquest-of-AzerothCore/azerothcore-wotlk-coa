@@ -1,8 +1,10 @@
 CLI_DESCRIPTION = """Exercise the actual Worldforged item spell fixes and the native AP stat selector.
 
-The harness compiles ApplyWorldforgedItemSpellFixes from SpellInfoCorrections.cpp and the selector expression from
-Unit.cpp. With --dbc-dir it also checks that every listed spell still carries the family, damage class, aura, base
-points, tick interval and duration the fixes expect to replace, and that the attack power overrides are needed.
+The harness compiles AscensionWorldforgedSpellContracts.cpp, which the Worldforged item proc script applies from the
+spell custom attribute hook, and the selector expression from Unit.cpp. With --dbc-dir it also checks that every
+listed spell still carries the family, damage class, aura, base points, tick interval and duration the contracts
+expect to replace, that the attack power overrides are needed, and that each spell ends on the attack power its
+tooltip names ($RAP ranged, $AP melee) unless it is a listed ranged-weapon override.
 """
 import argparse
 import os
@@ -20,10 +22,15 @@ NONE, MELEE, RANGED_CLASS = 0, 2, 3
 RANGED = {**{spell: (GENERIC, MELEE) for spell in (304243, 313439, 317439, 321439)},
           **{spell: (GENERIC, RANGED_CLASS) for spell in (304070, 313102, 317102, 321102, 304113, 313186, 317186,
                                                           321186, 202024, 312521, 316521, 320521)},
-          **{spell: (GENERIC, NONE) for spell in (901964, 313894, 317894, 321894)}}
-MELEE_AP = {**{spell: (GENERIC, RANGED_CLASS) for spell in (303065, 312881, 316881, 320881, 304238, 313428, 317428,
-                                                           321428)},
-            201063: (HUNTER, RANGED_CLASS)}
+          **{spell: (GENERIC, NONE) for spell in (901964, 313894, 317894, 321894, 313289, 317289, 321289)}}
+NATIVE_RANGED = {**{spell: (GENERIC, RANGED_CLASS) for spell in (304238, 313428, 317428, 321428)},
+                 201063: (HUNTER, RANGED_CLASS)}
+CLOAK_THORNS = {spell: (GENERIC, RANGED_CLASS) for spell in (303065, 312881, 316881, 320881)}
+EQUIPPED_ITEM_CLASS = 68
+TOOLTIP_SOURCE = {313289: 313288, 317289: 317288, 321289: 321288, 304113: 304116, 313186: 313185, 317186: 317185,
+                  321186: 321185, 201063: 201062}
+RANGED_DESPITE_AP_TOOLTIP = {304243, 313439, 317439, 321439, 304113, 304238, 201063}
+DESCRIPTION = 170
 ATTRIBUTES = 4
 DURATION_INDEX = 40
 EQUIPPED_ITEM_SUBCLASS_MASK = 69
@@ -40,7 +47,9 @@ DAMAGE_CLASS = 213
 RANGED_WEAPON_MASK = (1 << 2) | (1 << 3) | (1 << 16) | (1 << 18) | (1 << 19)
 SPELL_ATTR0_USES_RANGED_SLOT = 0x2
 APPLY_AURA = 6
+SCHOOL_DAMAGE = 2
 HEAL = 10
+ARCANE_BOLT = {901964: 29, 313894: 29, 317894: 29, 321894: 29}
 SUMMON = 28
 BRANCH = {312430: (PRIEST, 3, 50, 3000, 70), 316430: (PRIEST, 3, 58, 3000, 78), 320430: (PRIEST, 3, 65, 3000, 85)}
 ELDARA = {312272: (SHAMAN, 189, 8000), 316272: (SHAMAN, 189, 8000), 320272: (SHAMAN, 189, 8000)}
@@ -56,56 +65,77 @@ TWELVE_SECONDS = 29
 def records(path, wanted):
     raw = path.read_bytes()
     count, fields, size = struct.unpack_from("<3I", raw, 4)
+    strings = raw[20 + count * size:]
     rows = {}
     for index in range(count):
         start = 20 + index * size
         key = struct.unpack_from("<I", raw, start)[0]
         if key in wanted:
-            rows[key] = (struct.unpack_from(f"<{fields}i", raw, start), struct.unpack_from(f"<{fields}f", raw, start))
+            ints = struct.unpack_from(f"<{fields}i", raw, start)
+            offset = ints[DESCRIPTION] if fields > DESCRIPTION else 0
+            text = strings[offset:strings.index(b"\0", offset)].decode("utf-8", "replace") if offset else ""
+            rows[key] = (ints, struct.unpack_from(f"<{fields}f", raw, start), text)
     return rows
 
 
+def tooltip_attack_power(text):
+    return {token.upper() for token in re.findall(r"\$(rap|ap)(?![a-z])", text, re.I)}
+
+
 def check_attack_power(rows):
-    for spell, (family, damage_class) in {**RANGED, **MELEE_AP}.items():
-        ints, _ = rows[spell]
+    for spell, (family, damage_class) in {**RANGED, **NATIVE_RANGED, **CLOAK_THORNS}.items():
+        ints, _, _ = rows[spell]
         assert (ints[SPELL_FAMILY_NAME], ints[DAMAGE_CLASS]) == (family, damage_class), spell
         ranged_weapon = ((ints[SPELL_FAMILY_NAME] == HUNTER and not ints[SPELL_FAMILY_FLAGS_1] & 0x10000000)
                          or bool(ints[EQUIPPED_ITEM_SUBCLASS_MASK] & RANGED_WEAPON_MASK)
                          or bool(ints[ATTRIBUTES] & SPELL_ATTR0_USES_RANGED_SLOT))
         native_ranged = ranged_weapon and ints[DAMAGE_CLASS] != MELEE
-        assert native_ranged == (spell in MELEE_AP), spell
+        assert native_ranged == (spell not in RANGED), spell
+        if spell in CLOAK_THORNS:
+            assert ints[EQUIPPED_ITEM_CLASS] == -1 and not ints[ATTRIBUTES] & SPELL_ATTR0_USES_RANGED_SLOT, spell
+            assert ints[EQUIPPED_ITEM_SUBCLASS_MASK] & RANGED_WEAPON_MASK, spell
+        tokens = tooltip_attack_power(rows[TOOLTIP_SOURCE.get(spell, spell)][2])
+        if spell in RANGED_DESPITE_AP_TOOLTIP:
+            assert tokens == {"AP"}, (spell, tokens)
+        elif tokens:
+            assert tokens == ({"AP"} if spell in CLOAK_THORNS else {"RAP"}), (spell, tokens)
 
 
 def check_spell_values(rows, durations):
     assert durations[TWELVE_SECONDS] == 12000, durations.get(TWELVE_SECONDS)
+    for spell, before in ARCANE_BOLT.items():
+        ints, floats, _ = rows[spell]
+        values = (ints[SPELL_FAMILY_NAME], ints[EFFECT], ints[BASE_POINTS], ints[DIE_SIDES])
+        assert values == (GENERIC, SCHOOL_DAMAGE, before, 1), spell
+        assert floats[REAL_POINTS_PER_LEVEL] == 0.0, spell
     for spell, (family, aura, before, amplitude, tick) in BRANCH.items():
-        ints, floats = rows[spell]
+        ints, floats, _ = rows[spell]
         assert (ints[SPELL_FAMILY_NAME], ints[EFFECT], ints[AURA]) == (family, APPLY_AURA, aura), spell
         assert (ints[BASE_POINTS], ints[DIE_SIDES], ints[AMPLITUDE]) == (before, 1, amplitude), spell
         assert floats[REAL_POINTS_PER_LEVEL] == 0.0, spell
         assert tick > before + 1, spell
-    base_ints, base_floats = rows[MOLTENFLOW_BASE]
+    base_ints, base_floats, _ = rows[MOLTENFLOW_BASE]
     base_low = base_ints[BASE_POINTS] + 1 + int(base_floats[REAL_POINTS_PER_LEVEL] * 10)
     assert base_low == 70, base_low
     for spell, (family, before, die, low) in MOLTENFLOW.items():
-        ints, floats = rows[spell]
+        ints, floats, _ = rows[spell]
         values = (ints[SPELL_FAMILY_NAME], ints[EFFECT], ints[BASE_POINTS], ints[DIE_SIDES])
         assert values == (family, HEAL, before, die), spell
         assert floats[REAL_POINTS_PER_LEVEL] == 0.0, spell
         assert before + 1 < base_low < low, spell
     expected_seconds = 10
     for spell, entry in MURLOC.items():
-        ints, _ = rows[spell]
+        ints, _, _ = rows[spell]
         assert (ints[SPELL_FAMILY_NAME], ints[EFFECT], durations[ints[DURATION_INDEX]]) == (0, SUMMON, 30000), spell
         assert ints[MISC_VALUE] == 304184, spell
         assert durations[entry] == expected_seconds * 1000, (spell, entry)
         expected_seconds += 5
     for spell, (family, aura, before) in ELDARA.items():
-        ints, _ = rows[spell]
+        ints, _, _ = rows[spell]
         assert (ints[SPELL_FAMILY_NAME], ints[EFFECT], ints[AURA]) == (family, APPLY_AURA, aura), spell
         assert durations[ints[DURATION_INDEX]] == before, spell
     for spell, (family, aura, before, amplitude, total) in MANA.items():
-        ints, floats = rows[spell]
+        ints, floats, _ = rows[spell]
         assert (ints[SPELL_FAMILY_NAME], ints[EFFECT], ints[AURA]) == (family, APPLY_AURA, aura), spell
         values = (ints[BASE_POINTS], ints[DIE_SIDES], ints[AMPLITUDE], ints[MISC_VALUE])
         assert values == (before, 1, amplitude, 0), spell
@@ -116,9 +146,10 @@ def check_spell_values(rows, durations):
 
 
 def check_dbc(directory):
-    durations = {key: ints[1] for key, (ints, _) in records(directory / "SpellDuration.dbc", range(1 << 16)).items()}
-    wanted = (set(RANGED) | set(MELEE_AP) | set(BRANCH) | set(ELDARA) | set(MANA) | set(MOLTENFLOW) | set(MURLOC)
-              | {MOLTENFLOW_BASE})
+    durations = {key: ints[1]
+                 for key, (ints, _, _) in records(directory / "SpellDuration.dbc", range(1 << 16)).items()}
+    wanted = (set(RANGED) | set(NATIVE_RANGED) | set(CLOAK_THORNS) | set(TOOLTIP_SOURCE.values()) | set(BRANCH)
+              | set(ELDARA) | set(MANA) | set(MOLTENFLOW) | set(MURLOC) | set(ARCANE_BOLT) | {MOLTENFLOW_BASE})
     rows = records(directory / "Spell.dbc", wanted)
     assert set(rows) == wanted, sorted(wanted - set(rows))
     check_attack_power(rows)
@@ -127,11 +158,11 @@ def check_dbc(directory):
 
 
 def fixes():
-    corrections = (ROOT / "src/server/game/Spells/SpellInfoCorrections.cpp").read_text(encoding="utf-8")
-    matches = re.findall(r"^static void ApplyWorldforgedItemSpellFixes\(\)\n\{\n.*?^\}\n", corrections, re.S | re.M)
-    assert len(matches) == 1, len(matches)
-    assert corrections.count("    ApplyWorldforgedItemSpellFixes();\n") == 1
-    return matches[0]
+    procs = (ROOT / "src/server/coa/AscensionWorldforgedItemProcs.cpp").read_text(encoding="utf-8")
+    assert procs.count("ApplyWorldforgedItemSpellContracts(spellInfo);") == 1
+    assert "GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR" in procs and "new worldforged_item_spell_contracts();" in procs
+    source = (ROOT / "src/server/coa/AscensionWorldforgedSpellContracts.cpp").read_text(encoding="utf-8")
+    return re.sub(r"^#include.*\n", "", source, flags=re.M)
 
 
 def selector():

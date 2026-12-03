@@ -43,15 +43,15 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
 (316316, 0, 0, 0, 0, 0, 17408, 2, 2, 0, 0, 0, 0, 0, 0, 0),
 (320316, 0, 0, 0, 0, 0, 17408, 2, 2, 0, 0, 0, 0, 0, 0, 0);
 
--- Desperate Defense - taking damage while below 35%, 45 sec cooldown
+-- Desperate Defense - taking damage (periodic too) while below 35%, 45 sec cooldown
 DELETE FROM `spell_proc` WHERE `SpellId` IN (304192, 313347, 317347, 321347);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(304192, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 45000, 0),
-(313347, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 45000, 0),
-(317347, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 45000, 0),
-(321347, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 45000, 0);
+(304192, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 45000, 0),
+(313347, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 45000, 0),
+(317347, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 45000, 0),
+(321347, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 45000, 0);
 
 -- Fragment of K'aresh - creature damage that leaves you below 35%, 120 sec cooldown
 DELETE FROM `spell_proc` WHERE `SpellId` IN (201136, 312413, 316413, 320413);
@@ -73,15 +73,15 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
 (316235, 0, 0, 0, 0, 0, 40, 1, 0, 0, 0, 0, 0, 0, 60000, 0),
 (320235, 0, 0, 0, 0, 0, 40, 1, 0, 0, 0, 0, 0, 0, 60000, 0);
 
--- Winter's Last Embrace - taking damage while below 20%, 30 sec cooldown
+-- Winter's Last Embrace - taking damage (periodic too) while below 20%, 30 sec cooldown
 DELETE FROM `spell_proc` WHERE `SpellId` IN (202112, 312668, 316668, 320668);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(202112, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 30000, 0),
-(312668, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 30000, 0),
-(316668, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 30000, 0),
-(320668, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 30000, 0);
+(202112, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 30000, 0),
+(312668, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 30000, 0),
+(316668, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 30000, 0),
+(320668, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 30000, 0);
 
 -- Zipcoil's Zapper Cap - melee and ranged attacks while above 80%
 DELETE FROM `spell_proc` WHERE `SpellId` IN (304178, 313316, 317316, 321316);
@@ -93,25 +93,25 @@ INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFami
 (317316, 0, 0, 0, 0, 0, 340, 1, 2, 0, 0, 0, 0, 0, 0, 0),
 (321316, 0, 0, 0, 0, 0, 340, 1, 2, 0, 0, 0, 0, 0, 0, 0);
 
--- Bastion of the Fallen - taking damage from undead, 8 sec cooldown
+-- Bastion of the Fallen - taking damage (periodic too) from undead, 8 sec cooldown
 DELETE FROM `spell_proc` WHERE `SpellId` IN (201151, 312437, 316437, 320437);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(201151, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 8000, 0),
-(312437, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 8000, 0),
-(316437, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 8000, 0),
-(320437, 0, 0, 0, 0, 0, 139944, 1, 0, 0, 0, 0, 0, 0, 8000, 0);
+(201151, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 8000, 0),
+(312437, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 8000, 0),
+(316437, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 8000, 0),
+(320437, 0, 0, 0, 0, 0, 664232, 1, 0, 0, 0, 0, 0, 0, 8000, 0);
 
 -- Scarlet Doctrine - Judgement against undead
 DELETE FROM `spell_proc` WHERE `SpellId` IN (202140, 312737, 316737, 320737);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(202140, 0, 10, 8388608, 0, 0, 87312, 7, 2, 0, 0, 0, 0, 0, 0, 0),
-(312737, 0, 10, 8388608, 0, 0, 87312, 7, 2, 0, 0, 0, 0, 0, 0, 0),
-(316737, 0, 10, 8388608, 0, 0, 87312, 7, 2, 0, 0, 0, 0, 0, 0, 0),
-(320737, 0, 10, 8388608, 0, 0, 87312, 7, 2, 0, 0, 0, 0, 0, 0, 0);
+(202140, 0, 10, 8388608, 0, 8, 87312, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(312737, 0, 10, 8388608, 0, 8, 87312, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(316737, 0, 10, 8388608, 0, 8, 87312, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(320737, 0, 10, 8388608, 0, 8, 87312, 7, 2, 0, 0, 0, 0, 0, 0, 0);
 
 -- Overwatch Longrifle - damage to creatures more than 30 yards away
 DELETE FROM `spell_proc` WHERE `SpellId` IN (304204, 313372, 317372, 321372);

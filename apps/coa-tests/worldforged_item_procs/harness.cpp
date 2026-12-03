@@ -35,20 +35,37 @@ int main()
     assert(tiers[1].marker == 316474 && tiers[1].damage == 316476);
     for (uint32 id : { 201174u, 316475u, 320475u })
         assert(WorldforgedWhetstoneTierDamage(id).empty());
+    assert(WorldforgedWhetstoneEnchant(201176) == 1005);
+    for (uint32 id : { 312474u, 316474u, 320474u })
+        assert(WorldforgedWhetstoneEnchant(id) == 25189);
+    assert(WorldforgedWhetstoneEnchant(312475) == 0);
+    std::span<WorldforgedMarkerEnchant const> markers = WorldforgedWhetstoneMarkerEnchants();
+    assert(markers.size() == 4);
+    for (WorldforgedMarkerEnchant const& entry : markers)
+        assert(WorldforgedWhetstoneEnchant(entry.marker) == entry.enchant);
+    assert(WorldforgedWhetstonePassiveEnchant(201174) == 1005);
+    assert(WorldforgedWhetstonePassiveEnchant(312475) == 25189);
+    for (uint32 id : { 316475u, 320475u, 201176u })
+        assert(WorldforgedWhetstonePassiveEnchant(id) == 0);
 
     uint32 const essences[][2] = { { 901981, 901973 }, { 313918, 313919 }, { 317918, 317919 }, { 321918, 321919 } };
     for (auto const& essence : essences)
         assert(WorldforgedCorruptedEssence(essence[0]) == essence[1]);
     assert(WorldforgedCorruptedEssence(901974) == 0);
+    uint32 stacks = 0;
+    uint32 const expectedStacks[] = { 1, 2, 3, 4, 0, 1, 2, 3, 4, 0 };
+    for (uint32 expected : expectedStacks)
+    {
+        stacks = WorldforgedEssenceResets(stacks, 5) ? 0 : stacks + 1;
+        assert(stacks == expected);
+    }
 
-    assert(WorldforgedItemLevelDamage(313894, 47) == 0);
-    assert(WorldforgedItemLevelDamage(313894, 60) == 56);
-    assert(WorldforgedItemLevelDamage(313894, 64) == 64);
-    assert(WorldforgedItemLevelDamage(321894, 88) == 112);
-    assert(WorldforgedItemLevelDamage(901964, 40) == 0);
-    assert(WorldforgedItemLevelDamage(202945, 64) == 0);
+    assert(WorldforgedIsInstantCast(0, false));
+    assert(!WorldforgedIsInstantCast(0, true));
+    assert(!WorldforgedIsInstantCast(1500, false));
 
     std::cout << "PASS: Worldforged item procs fire only from their own use spells, consume their marks, "
-                 "pick the whetstone tier, cycle Corrupted Essence and scale Arcane Bolt by item level\n";
+                 "pick the whetstone tier, map each whetstone trinket to its enchant, reset Corrupted Essence on "
+                 "its fifth stack and skip channeled spells for instant casts\n";
     return 0;
 }

@@ -342,6 +342,8 @@
     "src/server/coa/AscensionWorldforgedItemProcRules.cpp",
     "src/server/coa/AscensionWorldforgedItemProcRules.h",
     "src/server/coa/AscensionWorldforgedItemProcs.cpp",
+    "src/server/coa/AscensionWorldforgedSpellContracts.cpp",
+    "src/server/coa/AscensionWorldforgedSpellContracts.h",
     "src/server/coa/CoABattlegroundRewards.cpp",
     "src/server/coa/CoABattlegroundRewardsPolicy.h",
     "src/server/coa/CoABossLeash.cpp",

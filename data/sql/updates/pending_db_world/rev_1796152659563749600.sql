@@ -88,10 +88,10 @@ DELETE FROM `spell_proc` WHERE `SpellId` IN (201183, 312487, 316487, 320487);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(201183, 0, 7, 0, 4194308, 0, 16384, 7, 1, 0, 0, 0, 0, 0, 0, 0),
-(312487, 0, 7, 0, 4194308, 0, 16384, 7, 1, 0, 0, 0, 0, 0, 0, 0),
-(316487, 0, 7, 0, 4194308, 0, 16384, 7, 1, 0, 0, 0, 0, 0, 0, 0),
-(320487, 0, 7, 0, 4194308, 0, 16384, 7, 1, 0, 0, 0, 0, 0, 0, 0);
+(201183, 0, 7, 0, 4194308, 0, 16384, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(312487, 0, 7, 0, 4194308, 0, 16384, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(316487, 0, 7, 0, 4194308, 0, 16384, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(320487, 0, 7, 0, 4194308, 0, 16384, 7, 2, 0, 0, 0, 0, 0, 0, 0);
 -- Idol of the Broodmother
 DELETE FROM `spell_proc` WHERE `SpellId` IN (304099, 313156, 317156, 321156);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
@@ -115,10 +115,10 @@ DELETE FROM `spell_proc` WHERE `SpellId` IN (202041, 312550, 316550, 320550);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(202041, 0, 7, 0, 1, 0, 4096, 7, 1, 0, 0, 0, 0, 0, 0, 0),
-(312550, 0, 7, 0, 1, 0, 4096, 7, 1, 0, 0, 0, 0, 0, 0, 0),
-(316550, 0, 7, 0, 1, 0, 4096, 7, 1, 0, 0, 0, 0, 0, 0, 0),
-(320550, 0, 7, 0, 1, 0, 4096, 7, 1, 0, 0, 0, 0, 0, 0, 0);
+(202041, 0, 7, 0, 1, 0, 4096, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(312550, 0, 7, 0, 1, 0, 4096, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(316550, 0, 7, 0, 1, 0, 4096, 7, 2, 0, 0, 0, 0, 0, 0, 0),
+(320550, 0, 7, 0, 1, 0, 4096, 7, 2, 0, 0, 0, 0, 0, 0, 0);
 -- Timbermaw Idol
 DELETE FROM `spell_proc` WHERE `SpellId` IN (202149, 312757, 316757, 320757);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
@@ -152,7 +152,7 @@ DELETE FROM `spell_proc` WHERE `SpellId` IN (202115, 312675, 316675, 320675);
 INSERT INTO `spell_proc` (`SpellId`, `SchoolMask`, `SpellFamilyName`, `SpellFamilyMask0`, `SpellFamilyMask1`,
   `SpellFamilyMask2`, `ProcFlags`, `SpellTypeMask`, `SpellPhaseMask`, `HitMask`, `AttributesMask`,
   `DisableEffectsMask`, `ProcsPerMinute`, `Chance`, `Cooldown`, `Charges`) VALUES
-(202115, 16, 0, 0, 0, 0, 65536, 1, 2, 0, 0, 0, 0, 0, 0, 0),
-(312675, 16, 0, 0, 0, 0, 65536, 1, 2, 0, 0, 0, 0, 0, 0, 0),
-(316675, 16, 0, 0, 0, 0, 65536, 1, 2, 0, 0, 0, 0, 0, 0, 0),
-(320675, 16, 0, 0, 0, 0, 65536, 1, 2, 0, 0, 0, 0, 0, 0, 0);
+(202115, 16, 0, 0, 0, 0, 65808, 1, 2, 0, 0, 0, 0, 0, 0, 0),
+(312675, 16, 0, 0, 0, 0, 65808, 1, 2, 0, 0, 0, 0, 0, 0, 0),
+(316675, 16, 0, 0, 0, 0, 65808, 1, 2, 0, 0, 0, 0, 0, 0, 0),
+(320675, 16, 0, 0, 0, 0, 65808, 1, 2, 0, 0, 0, 0, 0, 0, 0);

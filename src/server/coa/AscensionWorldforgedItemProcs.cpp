@@ -1,7 +1,9 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionWorldforgedItemProcRules.h"
+#include "AscensionWorldforgedSpellContracts.h"
 #include "Item.h"
+#include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuraEffects.h"
 #include "Spell.h"
@@ -33,7 +35,7 @@ class aura_worldforged_instant_cast_proc : public AuraScript
     bool CheckProc(ProcEventInfo& eventInfo)
     {
         Spell const* spell = eventInfo.GetProcSpell();
-        return spell && spell->GetCastTime() == 0;
+        return spell && WorldforgedIsInstantCast(spell->GetCastTime(), spell->GetSpellInfo()->IsChanneled());
     }
 
     void Register() override { DoCheckProc += AuraCheckProcFn(aura_worldforged_instant_cast_proc::CheckProc); }
@@ -93,52 +95,126 @@ class aura_worldforged_whetstone_tier : public AuraScript
     }
 };
 
-class aura_worldforged_corrupted_essence : public AuraScript
+class aura_worldforged_whetstone_marker : public AuraScript
 {
-    PrepareAuraScript(aura_worldforged_corrupted_essence);
+    PrepareAuraScript(aura_worldforged_whetstone_marker);
 
-    void HandleProc(AuraEffect const*, ProcEventInfo&)
+    void DropEnchant(AuraEffect const*, AuraEffectHandleModes)
     {
-        Aura* essence = GetTarget()->GetAura(WorldforgedCorruptedEssence(GetId()));
-        if (essence && essence->GetStackAmount() >= essence->GetSpellInfo()->StackAmount)
-            essence->Remove();
+        Player* player = GetTarget()->ToPlayer();
+        if (!player || !player->IsInWorld() || player->GetSession()->PlayerLogout() ||
+            GetTargetApplication()->GetRemoveMode() != AURA_REMOVE_BY_DEFAULT)
+            return;
+
+        uint32 const enchant = WorldforgedWhetstoneEnchant(GetId());
+        for (WorldforgedMarkerEnchant const& entry : WorldforgedWhetstoneMarkerEnchants())
+            if (entry.enchant == enchant && player->HasAura(entry.marker))
+                return;
+
+        for (uint8 slot : { EQUIPMENT_SLOT_MAINHAND, EQUIPMENT_SLOT_OFFHAND, EQUIPMENT_SLOT_RANGED })
+        {
+            Item* weapon = player->GetItemByPos(INVENTORY_SLOT_BAG_0, slot);
+            if (!weapon || weapon->GetEnchantmentId(TEMP_ENCHANTMENT_SLOT) != enchant)
+                continue;
+
+            player->ApplyEnchantment(weapon, TEMP_ENCHANTMENT_SLOT, false);
+            weapon->ClearEnchantment(TEMP_ENCHANTMENT_SLOT);
+        }
     }
 
     void Register() override
     {
+        AfterEffectRemove += AuraEffectRemoveFn(aura_worldforged_whetstone_marker::DropEnchant, EFFECT_0,
+            SPELL_AURA_PROC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
+    }
+};
+
+class aura_worldforged_whetstone_enchant : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_whetstone_enchant);
+
+    void ClearWhenStored(AuraEffect const*, AuraEffectHandleModes)
+    {
+        Player* player = GetTarget()->ToPlayer();
+        if (!player || !player->IsInWorld() || player->GetSession()->PlayerLogout())
+            return;
+
+        ObjectGuid const weaponGuid = GetAura()->GetCastItemGUID();
+        uint32 const enchant = WorldforgedWhetstonePassiveEnchant(GetId());
+        player->m_Events.AddEventAtOffset([player, weaponGuid, enchant]
+        {
+            Item* weapon = player->GetItemByGuid(weaponGuid);
+            if (weapon && !weapon->IsEquipped() && weapon->GetEnchantmentId(TEMP_ENCHANTMENT_SLOT) == enchant)
+                weapon->ClearEnchantment(TEMP_ENCHANTMENT_SLOT);
+        }, 0ms);
+    }
+
+    void Register() override
+    {
+        AfterEffectRemove += AuraEffectRemoveFn(aura_worldforged_whetstone_enchant::ClearWhenStored, EFFECT_0,
+            SPELL_AURA_PROC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
+    }
+};
+
+class aura_worldforged_corrupted_essence : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_corrupted_essence);
+
+    bool CheckProc(ProcEventInfo& eventInfo)
+    {
+        SpellInfo const* spell = eventInfo.GetSpellInfo();
+        if (!spell)
+            return false;
+
+        for (SpellEffects effect : { SPELL_EFFECT_SCHOOL_DAMAGE, SPELL_EFFECT_HEALTH_LEECH, SPELL_EFFECT_HEAL,
+                 SPELL_EFFECT_HEAL_PCT, SPELL_EFFECT_HEAL_MECHANICAL })
+            if (spell->HasEffect(effect))
+                return true;
+
+        for (AuraType aura : { SPELL_AURA_PERIODIC_DAMAGE, SPELL_AURA_PERIODIC_DAMAGE_PERCENT,
+                 SPELL_AURA_PERIODIC_LEECH, SPELL_AURA_PERIODIC_HEAL, SPELL_AURA_OBS_MOD_HEALTH })
+            if (spell->HasAura(aura))
+                return true;
+
+        return false;
+    }
+
+    void HandleProc(AuraEffect const*, ProcEventInfo&)
+    {
+        Aura* essence = GetTarget()->GetAura(WorldforgedCorruptedEssence(GetId()));
+        if (!essence || !WorldforgedEssenceResets(essence->GetStackAmount(), essence->GetSpellInfo()->StackAmount))
+            return;
+
+        PreventDefaultAction();
+        essence->Remove();
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_worldforged_corrupted_essence::CheckProc);
         OnEffectProc += AuraEffectProcFn(aura_worldforged_corrupted_essence::HandleProc, EFFECT_1,
             SPELL_AURA_PROC_TRIGGER_SPELL);
     }
 };
 
-class spell_worldforged_item_level_damage : public SpellScript
+class worldforged_item_spell_contracts : public GlobalScript
 {
-    PrepareSpellScript(spell_worldforged_item_level_damage);
+public:
+    worldforged_item_spell_contracts() : GlobalScript("worldforged_item_spell_contracts",
+        { GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR }) { }
 
-    void SetDamage(SpellEffIndex)
-    {
-        Item* item = GetCastItem();
-        if (!item)
-            return;
-
-        if (int32 const damage = WorldforgedItemLevelDamage(GetSpellInfo()->Id, item->GetTemplate()->ItemLevel))
-            SetEffectValue(damage);
-    }
-
-    void Register() override
-    {
-        OnEffectLaunchTarget += SpellEffectFn(spell_worldforged_item_level_damage::SetDamage, EFFECT_0,
-            SPELL_EFFECT_SCHOOL_DAMAGE);
-    }
+    void OnLoadSpellCustomAttr(SpellInfo* spellInfo) override { ApplyWorldforgedItemSpellContracts(spellInfo); }
 };
 }
 
 void AddSC_AscensionWorldforgedItemProcs()
 {
+    new worldforged_item_spell_contracts();
     RegisterSpellScript(aura_worldforged_proc_from_spell);
     RegisterSpellScript(aura_worldforged_instant_cast_proc);
     RegisterSpellScript(aura_worldforged_chill_mark_proc);
     RegisterSpellScript(aura_worldforged_whetstone_tier);
+    RegisterSpellScript(aura_worldforged_whetstone_marker);
+    RegisterSpellScript(aura_worldforged_whetstone_enchant);
     RegisterSpellScript(aura_worldforged_corrupted_essence);
-    RegisterSpellScript(spell_worldforged_item_level_damage);
 }
