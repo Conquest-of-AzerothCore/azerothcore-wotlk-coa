@@ -135,7 +135,7 @@ namespace
 
     uint32 FactionBoard(Player const* player)
     {
-        return player->GetTeamId() == TEAM_ALLIANCE ? HeroCallBoard : WarchiefCommandBoard;
+        return player->GetTeamId(true) == TEAM_ALLIANCE ? HeroCallBoard : WarchiefCommandBoard;
     }
 
     bool IsZoneOrder(Quest const* quest)
