@@ -15813,6 +15813,1363 @@
       "void_on_cast_failure": true,
       "cast_power": 1000,
       "observe_source": "524920 ProcCharges 6 plus 1 per Demonfire consumed (AscensionXorothAuras.cpp:79-80): 9 uses with 3 Demonfire. Fourteen Sever hits with forced melee criticals after a real Burning Blade cast: each spends one use and casts the line 524919 on a critical hit, so the number of lines is the number of attacks it affects: 9 in both phases (the gate is already learned in both)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 803671,
+      "name": "Mark of Zeliek (Infernal Strike Rage cost -5%)",
+      "variant": "cost_gate",
+      "label_suffix": "cost_gate",
+      "quote": "reducing their resource costs by $s2%",
+      "gated_spell": 501518,
+      "resource": "power",
+      "reduction": 20,
+      "target": "dummy",
+      "talent_aura": 803671,
+      "talent_cast": true,
+      "observe_source": "803671 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT misc 127 (all schools), BasePoints -6 + DieSides 1 = -5 ($s2, Spell.dbc); SpellInfo::CalcPowerCost applies the caster's modifier. Infernal Strike 501518 ManaCost 400 tenths of Rage: 380 allowed with the mark, 379 beyond. Arms: 380 Rage tenths before any cast of the mark (refused, SPELL_FAILED_NO_POWER 85, the control), after a real cast of the mark at the caster (through), and 379 with it (refused). The mark is cast at the caster itself (TargetA 21 allows the caster as the ally)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 803731,
+      "name": "Greater Mark of Zeliek (Infernal Strike Rage cost -5%)",
+      "variant": "cost_gate",
+      "label_suffix": "cost_gate",
+      "quote": "reducing their resource costs by $s2%",
+      "gated_spell": 501518,
+      "resource": "power",
+      "reduction": 20,
+      "target": "dummy",
+      "talent_aura": 803731,
+      "talent_cast": true,
+      "observe_source": "803731 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT misc 127 (all schools), BasePoints -6 + DieSides 1 = -5 ($s2, Spell.dbc); SpellInfo::CalcPowerCost applies the caster's modifier. Infernal Strike 501518 ManaCost 400 tenths of Rage: 380 allowed with the mark, 379 beyond. Arms: 380 Rage tenths before any cast of the mark (refused, SPELL_FAILED_NO_POWER 85, the control), after a real cast of the mark at the caster (through), and 379 with it (refused). The mark reaches the caster as a party member (TargetA 56 caster area party, 10 yd)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704980,
+      "name": "Mark of Korth'azz (lasts 45 min with Darkrider)",
+      "variant": "mark_present",
+      "label_suffix": "mark_present",
+      "quote": "Increases the duration of your Mark spells by $s2%",
+      "trigger_spell": 707345,
+      "gate_spell": 704980,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 707345
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 2500000,
+      "expiry_wait_ms": 360000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2450000,
+          2550000
+        ],
+        "expired": [
+          2850000,
+          2950000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Darkrider 704980 Effect[1] aura 108 SPELLMOD_DURATION (misc 1) BasePoints 49 + 1 = +50% ($s2) on the Mark class mask; Mark of Korth'azz 707345 DurationIndex 30 = 1800000 ms, so 2700000 ms with Darkrider. The aura 707345 on the grouped ally reads 0 before the cast, 1 at game time 2450000..2550000 ms (above 1980000 ms, 10% over the unextended 1800000 ms, and below 2700000 ms) and 0 at 2850000..2950000 ms (above 2700000 ms, below 3000000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704980,
+      "name": "Greater Mark of Korth'azz (lasts 45 min with Darkrider)",
+      "variant": "greater_mark_present",
+      "label_suffix": "greater_mark_present",
+      "quote": "Increases the duration of your Mark spells by $s2%",
+      "trigger_spell": 680300,
+      "gate_spell": 704980,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680300
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 2500000,
+      "expiry_wait_ms": 360000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2450000,
+          2550000
+        ],
+        "expired": [
+          2850000,
+          2950000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Darkrider 704980 Effect[1] aura 108 SPELLMOD_DURATION (misc 1) BasePoints 49 + 1 = +50% ($s2) on the Mark class mask; Greater Mark of Korth'azz 680300 DurationIndex 30 = 1800000 ms, so 2700000 ms with Darkrider. The aura 680300 on the grouped ally reads 0 before the cast, 1 at game time 2450000..2550000 ms (above 1980000 ms, 10% over the unextended 1800000 ms, and below 2700000 ms) and 0 at 2850000..2950000 ms (above 2700000 ms, below 3000000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704980,
+      "name": "Darkrider (spell penetration, level 60)",
+      "variant": "spell_pen",
+      "label_suffix": "spell_pen",
+      "quote": "and increases your spell penetration by ${-($m3)}, scaling with level.",
+      "trigger_spell": 803671,
+      "gate_spell": 704980,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 150,
+      "expected": 150,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          976,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          976,
+          0,
+          150
+        ]
+      ],
+      "evidence_metric": "spell_resist_chance",
+      "shifted_control": {
+        "aura": [
+          976,
+          0
+        ],
+        "amount": 150,
+        "shift": 60,
+        "shift_spell": [
+          704980,
+          2
+        ],
+        "school": 5,
+        "tolerance_share": 0.05,
+        "discrimination_share": 0.5,
+        "source": "the shift is -(704980 Effect[2]) at the caster level; equality within 5% of the control span separates a penetration 10% off the shift (54 or 66 at level 60) under a resist chance linear in resistance, and at least half the span below the control excludes no penetration and any penetration of half the shift or less"
+      },
+      "observe_source": "Darkrider 704980 Effect[2] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 124 (Fire, Nature, Frost, Shadow, Arcane), EffectBasePoints -1, EffectDieSides 1, EffectRealPointsPerLevel -1.0 (server DBC): -1 + L x -1 + 1 = -L at level 60. Unit::GetEffectiveResistChance adds the caster's MOD_TARGET_RESISTANCE total to the victim's resistance before the floor at 0, so a learned 704980 must read the resist chance of a resistance lowered by L. Fixture: Shadow Protection 976 on the dummy at 150 by set_aura amount, read in every arm (150, 150 - L, 150); Mark of Zeliek 803671 is the harmless self cast in both phases. Shape of Felsworn Unphased 803645 spell_pen (D-110)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801053,
+      "name": "Pestilence of Conquest (casting speed of the dummy slowed by 10%)",
+      "variant": "cast_speed",
+      "label_suffix": "cast_speed",
+      "quote": "Emanate a pestilence, slowing the casting speed of all enemies within $801071a1 yds by $801071s1%.",
+      "trigger_spell": 801053,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "expected_ratio": 1.1,
+      "tolerance": 0.0005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801071 Effect[0] aura 65 SPELL_AURA_MOD_CASTING_SPEED_NOT_STACK BasePoints -11 + 1 = -10 ($801071s1); Unit::ApplyCastTimePercentMod(-10) multiplies the cast speed multiplier by 1.10 (tol 0.0005 excludes 1.0 and 1.2). Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms).",
+      "enemy_player_race": 2
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802344,
+      "name": "Pestilence of Famine (movement speed of the dummy slowed by 25%)",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Emanate a pestilence reducing the movement speed by $802347s2%",
+      "trigger_spell": 802344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.142857,
+      "expected": 0.857143,
+      "expected_ratio": 0.75,
+      "tolerance": 0.001,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802347 Effect[1] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -26 + 1 = -25 ($802347s2): the dummy's run speed rate falls to 0.75 of its uncast value (tol 0.001). Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802344,
+      "name": "Pestilence of Famine (attack speed of the dummy slowed by 10%)",
+      "variant": "attack_speed",
+      "label_suffix": "attack_speed",
+      "quote": "and attack speed of nearby enemies by $802347s1%.",
+      "trigger_spell": 802344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2200.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802347 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints -11 + 1 = -10 ($802347s1): Unit::ApplyAttackTimePercentMod multiplies the main-hand attack time by 1.10 (ratio tol 0.005 excludes 1.0 and 1.2). Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704182,
+      "name": "Harbinger of Pestilence (Conquest cast speed slow 15 percent)",
+      "variant": "harbinger_cast_speed",
+      "label_suffix": "harbinger_cast_speed",
+      "quote": "Increases the effectiveness of your Pestilences by $s1%.",
+      "trigger_spell": 801053,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.15,
+      "expected_ratio": 1.15,
+      "tolerance": 0.0005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704182 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS (misc 8) BasePoints 49 + 1 = +50% ($s1) on class mask word 2 128, which every Pestilence and its child aura carry (801071 SpellFamilyFlags[2] 128): the slow 10 percent reads 15. Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms).",
+      "enemy_player_race": 2,
+      "gate_spell": 704182
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704182,
+      "name": "Harbinger of Pestilence (Famine movement slow 37 percent, 25 x 1.5 truncated)",
+      "variant": "harbinger_slow",
+      "label_suffix": "harbinger_slow",
+      "quote": "Increases the effectiveness of your Pestilences by $s1%.",
+      "trigger_spell": 802344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.142857,
+      "expected": 0.72,
+      "expected_ratio": 0.63,
+      "tolerance": 0.001,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704182 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 49 + 1 = +50% on class mask word 2 128 (802347 SpellFamilyFlags[2] 128): the 25 percent slow is 37.5 and the aura amount is a whole number (engine rounding, G-26): 37, so the run speed rate reads 0.63 of the uncast value. Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms).",
+      "gate_spell": 704182
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704182,
+      "name": "Harbinger of Pestilence (Famine attack speed slow 15 percent)",
+      "variant": "harbinger_attack_speed",
+      "label_suffix": "harbinger_attack_speed",
+      "quote": "Increases the effectiveness of your Pestilences by $s1%.",
+      "trigger_spell": 802344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2300.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704182 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 49 + 1 = +50% on class mask word 2 128 (802347 SpellFamilyFlags[2] 128): the 10 percent attack speed slow reads 15, attack time ratio 1.15. Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms).",
+      "gate_spell": 704182
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804786,
+      "name": "Pestilence of Apocalypse (the dummy takes 10% more Fire damage from you)",
+      "variant": "fire_taken",
+      "label_suffix": "fire_taken",
+      "quote": "Emanate the Pestilence of Apocalypse, causing nearby enemies to take $804801s3% increased Fire damage from you.",
+      "expected": 1.1,
+      "observe_spell": 573448,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            804786,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "804801 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, MiscValue 4 (Fire), BasePoints 9 + 1 = 10 ($804801s3), applied to every enemy within 10 yd each second by the Pestilence of Apocalypse tick (AscensionXorothAuras.cpp:109-115). Non-critical Flames of Xoroth 573448 hits (Fire) at the dummy with 1 Demonfire and spell penetration 823764, without and with 804786 set on the caster: mean ratio 1.10."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804702,
+      "name": "Dreadrider's Stomp (damage with no Path of Hellfire stack)",
+      "variant": "stomp_0",
+      "label_suffix": "stomp_0",
+      "quote": "Command your steed to stomp, dealing ${$m1+$AP*.55} Flamestrike Damage to nearby enemies.",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804702,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 472.6,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Dreadrider's Stomp 804702 Effect[0] SCHOOL_DAMAGE base 85 + 1 (die 1) + 6.9 per level x 40 (level 60 less spell level 20) + 0.55 AP ($m1 + $AP*.55) with the reference AP 416 = 590.8 before the class tuning and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path of Hellfire 804787 stack, Amount(804787, 1) = 24 + 1). The Knight of Xoroth class tuning aura 887005 (AscensionClassTuningData.h:24, Effect[0] aura 341 BasePoints -1 + 1 = 0, RealPointsPerLevel -0.4 x (60 - spell level 10) = -20%, no spec aura on the reference character) scales the hit by 0.8: 472.6. The Warsteed aura 804703 (the cast requires it), spell penetration 823764 and a crit lock 984954 (-1000) stand on the caster; Path of Hellfire 804787 stacks are set by the entry. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804702,
+      "name": "Dreadrider's Stomp (damage with 2 Path of Hellfire stacks, +50%)",
+      "variant": "stomp_2",
+      "label_suffix": "stomp_2",
+      "quote": "Damage increased by $804787s2% for each stack of",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804702,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 709.0,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Dreadrider's Stomp 804702 Effect[0] SCHOOL_DAMAGE base 85 + 1 (die 1) + 6.9 per level x 40 (level 60 less spell level 20) + 0.55 AP ($m1 + $AP*.55) with the reference AP 416 = 590.8 before the class tuning and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path of Hellfire 804787 stack, Amount(804787, 1) = 24 + 1). The Knight of Xoroth class tuning aura 887005 (AscensionClassTuningData.h:24, Effect[0] aura 341 BasePoints -1 + 1 = 0, RealPointsPerLevel -0.4 x (60 - spell level 10) = -20%, no spec aura on the reference character) scales the hit by 0.8: 472.6. The Warsteed aura 804703 (the cast requires it), spell penetration 823764 and a crit lock 984954 (-1000) stand on the caster; Path of Hellfire 804787 stacks are set by the entry. 2 stacks: x1.5 (709.0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804702,
+      "name": "Dreadrider's Stomp (damage with 5 Path of Hellfire stacks, +125%)",
+      "variant": "stomp_5",
+      "label_suffix": "stomp_5",
+      "quote": "Damage increased by $804787s2% for each stack of",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804702,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1063.4,
+      "tolerance": 3.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Dreadrider's Stomp 804702 Effect[0] SCHOOL_DAMAGE base 85 + 1 (die 1) + 6.9 per level x 40 (level 60 less spell level 20) + 0.55 AP ($m1 + $AP*.55) with the reference AP 416 = 590.8 before the class tuning and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path of Hellfire 804787 stack, Amount(804787, 1) = 24 + 1). The Knight of Xoroth class tuning aura 887005 (AscensionClassTuningData.h:24, Effect[0] aura 341 BasePoints -1 + 1 = 0, RealPointsPerLevel -0.4 x (60 - spell level 10) = -20%, no spec aura on the reference character) scales the hit by 0.8: 472.6. The Warsteed aura 804703 (the cast requires it), spell penetration 823764 and a crit lock 984954 (-1000) stand on the caster; Path of Hellfire 804787 stacks are set by the entry. 5 stacks: x2.25 (1063.4)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804704,
+      "name": "Hellfire Trample (damage with no Path of Hellfire stack)",
+      "variant": "trample_0",
+      "label_suffix": "trample_0",
+      "quote": "and deals ${$m2+0+$AP*1+$SP*0.255} Fire damage to enemies in your path.",
+      "trigger_spell": 804704,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 348.4,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Hellfire Trample 804704 Effect[1] SCHOOL_DAMAGE base 17, die 4 (18 to 21, mean 19.5, $m2) + 1.0 AP ($AP*1) with the reference AP 416 + SP 0 = 435.5 before the class tuning (aura 887005, -20% at level 60: 348.4, band 347.2 to 349.6) and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path stack). The Warsteed aura 804703, spell penetration 823764 and the crit lock 984954 stand on the caster; the dummy stands in the path, 8 yd ahead. ",
+      "dummy_distance": 8.0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804704,
+      "name": "Hellfire Trample (damage with 3 Path of Hellfire stacks, +75%)",
+      "variant": "trample_3",
+      "label_suffix": "trample_3",
+      "quote": "Gains $804787s2% increased damage for every stack of",
+      "trigger_spell": 804704,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804704,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 609.7,
+      "tolerance": 3.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "Hellfire Trample 804704 Effect[1] SCHOOL_DAMAGE base 17, die 4 (18 to 21, mean 19.5, $m2) + 1.0 AP ($AP*1) with the reference AP 416 + SP 0 = 435.5 before the class tuning (aura 887005, -20% at level 60: 348.4, band 347.2 to 349.6) and stacks (AscensionXorothAbilities.cpp:389-390 multiplies by 1 + 0.25 per Path stack). The Warsteed aura 804703, spell penetration 823764 and the crit lock 984954 stand on the caster; the dummy stands in the path, 8 yd ahead. 3 stacks: x1.75 (609.7).",
+      "dummy_distance": 8.0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804704,
+      "name": "Hellfire Trample (the Warsteed surges 25 yd forward)",
+      "variant": "trample_distance",
+      "label_suffix": "trample_distance",
+      "quote": "Warsteed surges forward $a1 yds",
+      "trigger_spell": 804704,
+      "target": "dummy",
+      "dummy_distance": 40.0,
+      "cast_in_before": false,
+      "metric": "position_x",
+      "fields": {},
+      "displacement": {
+        "bearing": 0
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "after_at_least": 23.0,
+      "after_at_most": 26.0,
+      "tolerance": 1.5,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Hellfire Trample 804704 Effect[0] CHARGE_DEST, RadiusIndex 212 = 25 yd (SpellRadius 212: RadiusMin = RadiusMax = 25, $a1): the caster's 2D displacement from its position before the cast to its position after the charge, dummy 40 yd ahead so it is not struck or blocking."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (1 stack: mounted run speed 1.44)",
+      "variant": "path_speed_1",
+      "label_suffix": "path_speed_1",
+      "quote": "Mounted speed increased by $s1%.",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 1.44,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Unit::UpdateSpeed MOVE_RUN while mounted (Unit.cpp:12576-12600): the mounted base +20% (804703 Effect[0] aura 32 BasePoints 19 + 1) and Path of Hellfire 804787 Effect[0] aura 172 SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK BasePoints 19 + 1 = 20 ($s1) per stack as non_stack_bonus, speed = max(non_stack, stack) then AddPct(main). 1 stack: 1.2 x 1.2 = 1.44.",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804787,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (5 stacks: mounted run speed 2.4)",
+      "variant": "path_speed_5",
+      "label_suffix": "path_speed_5",
+      "quote": "Mounted speed increased by $s1%.",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 2.4,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Unit::UpdateSpeed MOVE_RUN while mounted (Unit.cpp:12576-12600): the mounted base +20% (804703 Effect[0] aura 32 BasePoints 19 + 1) and Path of Hellfire 804787 Effect[0] aura 172 SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK BasePoints 19 + 1 = 20 ($s1) per stack as non_stack_bonus, speed = max(non_stack, stack) then AddPct(main). 5 stacks: 1.2 x (1 + 5 x 0.2) = 2.4.",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (damage taken starts Losing Momentum)",
+      "variant": "momentum_aura",
+      "label_suffix": "momentum_aura",
+      "quote": "When you take damage, you begin",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805746
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker (the harness fixture creature) casts Light of the Naaru 41394 at the caster (a 1100 Holy hit); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster when it has the Warsteed aura 804703, Path of Hellfire stacks, no Stirrups 804785 and no Losing Momentum already; AscensionXorothAuras.cpp:148-149 removes every Path stack when 805746 expires. The caster stands on the mount aura 804703 and 5 Path stacks set by the entry (the cap at level 60). Read 1000 ms after the trigger: Losing Momentum present (control phase, not struck: absent).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (the stacks are still there 1.3 s after the hit)",
+      "variant": "momentum_delay",
+      "label_suffix": "momentum_delay",
+      "quote": "When you take damage, you begin",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker (the harness fixture creature) casts Light of the Naaru 41394 at the caster (a 1100 Holy hit); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster when it has the Warsteed aura 804703, Path of Hellfire stacks, no Stirrups 804785 and no Losing Momentum already; AscensionXorothAuras.cpp:148-149 removes every Path stack when 805746 expires. The caster stands on the mount aura 804703 and 5 Path stacks set by the entry (the cap at level 60). Stacks still 5 about 1.3 s after the hit (Losing Momentum lasts 2.0 s).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (all stacks are removed after the 2 sec delay)",
+      "variant": "momentum_removes",
+      "label_suffix": "momentum_removes",
+      "quote": "When you take damage, you begin",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker (the harness fixture creature) casts Light of the Naaru 41394 at the caster (a 1100 Holy hit); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster when it has the Warsteed aura 804703, Path of Hellfire stacks, no Stirrups 804785 and no Losing Momentum already; AscensionXorothAuras.cpp:148-149 removes every Path stack when 805746 expires. The caster stands on the mount aura 804703 and 5 Path stacks set by the entry (the cap at level 60). Control phase not struck: 5. Treatment: 0 about 2.6 s after the hit (805746 expired at 2.0 s; the next stack needs 3 s without damage).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804785,
+      "name": "Hellfire Stirrups (the Path stacks are kept while it is active)",
+      "variant": "stirrups_keeps_path",
+      "label_suffix": "stirrups_keeps_path",
+      "quote": "While active, you cannot lose your",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 5,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker (the harness fixture creature) casts Light of the Naaru 41394 at the caster (a 1100 Holy hit); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster when it has the Warsteed aura 804703, Path of Hellfire stacks, no Stirrups 804785 and no Losing Momentum already; AscensionXorothAuras.cpp:148-149 removes every Path stack when 805746 expires. The caster stands on the mount aura 804703 and 5 Path stacks set by the entry (the cap at level 60). Treatment: Stirrups 804785 set on the caster, AscensionXorothContracts.cpp:668 skips Losing Momentum while it is active: 5 stacks 2.6 s after the hit. The same timeline without Stirrups is momentum_removes (0 stacks).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          804785,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 20000,
+        "max_health": 20000,
+        "count": 1,
+        "wait_ms": 200
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804787,
+      "name": "Path of Hellfire (Losing Momentum lasts 2 sec: present at 1.3 s, gone by 2.6 s)",
+      "variant": "momentum_window",
+      "label_suffix": "momentum_window",
+      "quote": "When you take damage, you begin",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805746
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker casts Light of the Naaru 41394 at the caster 100 ms after the Stomp (a 1100 Holy hit, treatment phase only); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster that has the Warsteed aura 804703, 5 Path stacks (set by the entry), no Stirrups 804785 and no Losing Momentum. No Bloodrider: present about 1.3 s after the hit, gone about 2.6 s after it (DurationIndex 39 = 2000 ms).",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 804703,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 100,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1400,
+      "game_time": {
+        "after": [
+          1250,
+          1750
+        ],
+        "expired": [
+          2600,
+          2990
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804703,
+      "name": "Warsteed (no Path of Hellfire stack while damage is taken every 1.5 s)",
+      "variant": "path_damage_gate",
+      "label_suffix": "path_damage_gate",
+      "quote": "Generate Path of Hellfire if you haven't dealt or taken damage for $t3 sec,",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms: the Path stack is only generated when 3 s passed since damage dealt or taken (AscensionXorothContracts.cpp:661-667 OnDamage reschedules the 3 s timer for the target of a hit). A real Warsteed cast (CastingTimeIndex 16 = 1500 ms, ticks at about 4.5 s and 7.5 s after the cast start); the striker hits the caster 1.7, 3.2 and 4.7 s after it, so no tick finds 3 quiet seconds: 0 stacks at the read 8 s after the cast. Control entry path_idle_gen: the same cast and wait without the hits read 1.",
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 1700,
+        "count": 3,
+        "wait_ms": 1500
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804703,
+      "name": "Warsteed (one Path of Hellfire stack after 8 sec without damage)",
+      "variant": "path_idle_gen",
+      "label_suffix": "path_idle_gen",
+      "quote": "Generate Path of Hellfire if you haven't dealt or taken damage for $t3 sec,",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804787
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warsteed 804703 Effect[2] aura 23 periodic, EffectAmplitude 3000 ms: AscensionXorothAuras.cpp:95-107 casts Path of Hellfire 804787 at each tick when no damage was dealt or taken. A real Warsteed cast (1500 ms cast, ticks at about 4.5 s and 7.5 s after the cast start): 1 stack at the read 8 s after the cast (the first stack at the second tick: AscensionXorothAuras.cpp:89-90 schedules the 3 s idle timer when the aura is applied, so the first tick at 3 s finds it pending, the second at 6 s generates; path_damage_gate is the same timeline with hits: 0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704964,
+      "name": "Bloodrider (Losing Momentum lasts 3 sec instead of 2)",
+      "variant": "bloodrider_duration",
+      "label_suffix": "bloodrider_duration",
+      "quote": "and increases the duration of",
+      "trigger_spell": 804702,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 805746
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "The striker casts Light of the Naaru 41394 at the caster 100 ms after the Stomp (a 1100 Holy hit, treatment phase only); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster that has the Warsteed aura 804703, 5 Path stacks (set by the entry), no Stirrups 804785 and no Losing Momentum. Bloodrider 704964 is learned at the start: AscensionXorothAbilities.cpp:309-310 multiplies the 805746 duration by 1 + Amount(704964, 1) / 100 = 1.5 (Effect[1] BasePoints 49 + 1 = 50, $s2): 3000 ms. Present about 2.5 s after the hit (momentum_window: gone by 2.6 s without it), gone about 3.5 s after it.",
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 704964,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 100,
+        "count": 1,
+        "wait_ms": 100
+      },
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 1100,
+      "game_time": {
+        "after": [
+          2450,
+          2950
+        ],
+        "expired": [
+          3500,
+          3890
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804788,
+      "name": "Hellfire Advance (no Path of Hellfire stack: launch speed 25.4)",
+      "variant": "advance_speed_0",
+      "label_suffix": "advance_speed_0",
+      "quote": "Distance scales with",
+      "trigger_spell": 804788,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": 25.4,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellfire Advance 804788 Effect[0] LEAP_BACK MiscValue 254, BasePoints 85 + 1 (AscensionXorothAbilities.cpp:741-749): Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ) with speedXY = 254 / 10 x (1 + Path of Hellfire 804787 Effect[2] amount / 100) = 25.4 x factor, stored by the socketless harness session. A read of a packet that never came is -1. The mount 804703 is set, so the cast needs no real mount. No stack: factor 1.",
+      "cast_power": 0,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804788,
+      "name": "Hellfire Advance (2 Path of Hellfire stacks: launch speed scaled)",
+      "variant": "advance_speed_2",
+      "label_suffix": "advance_speed_2",
+      "quote": "Distance scales with",
+      "trigger_spell": 804788,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": 40.64,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellfire Advance 804788 Effect[0] LEAP_BACK MiscValue 254, BasePoints 85 + 1 (AscensionXorothAbilities.cpp:741-749): Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ) with speedXY = 254 / 10 x (1 + Path of Hellfire 804787 Effect[2] amount / 100) = 25.4 x factor, stored by the socketless harness session. A read of a packet that never came is -1. The mount 804703 is set, so the cast needs no real mount. 2 stacks: Path e2 base 29 + 1 = 30 per stack = 60%: 25.4 x 1.6 = 40.64.",
+      "cast_power": 0,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          2,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804788,
+      "name": "Hellfire Advance (5 Path of Hellfire stacks: launch speed scaled)",
+      "variant": "advance_speed_5",
+      "label_suffix": "advance_speed_5",
+      "quote": "Distance scales with",
+      "trigger_spell": 804788,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": 63.5,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellfire Advance 804788 Effect[0] LEAP_BACK MiscValue 254, BasePoints 85 + 1 (AscensionXorothAbilities.cpp:741-749): Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ) with speedXY = 254 / 10 x (1 + Path of Hellfire 804787 Effect[2] amount / 100) = 25.4 x factor, stored by the socketless harness session. A read of a packet that never came is -1. The mount 804703 is set, so the cast needs no real mount. 5 stacks: 150%: 25.4 x 2.5 = 63.5.",
+      "cast_power": 0,
+      "phase_auras": [
+        [
+          804703,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          804787,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 707835,
+      "name": "Mounted Reaver (Hellfire Stirrups cooldown -20%: 30000 to 24000 ms)",
+      "variant": "cooldown_stirrups",
+      "label_suffix": "cooldown_stirrups",
+      "quote": "Reduces the cooldown of all Mounted Combat abilities by $s1%.",
+      "gated_spell": 804785,
+      "resource": "cooldown",
+      "reduction": 6000,
+      "margin_ms": 500,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 804785,
+          "auras": [
+            804703
+          ],
+          "reason": "the Warsteed aura 804703 is the CasterAuraSpell of every Mounted Combat ability: a precondition of each cast, not the subject"
+        }
+      ],
+      "observe_source": "707835 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -21 + 1 = -20 ($s1) on class mask [0, 8196, 0], which carries Hellfire Stirrups 804785 (SpellFamilyFlags[1] 8192). Stirrups RecoveryTime 30000 ms: 24000 ms with the talent."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 707835,
+      "name": "Mounted Reaver (Hellfire Trample cooldown -20%: 60000 to 48000 ms)",
+      "variant": "cooldown_trample",
+      "label_suffix": "cooldown_trample",
+      "quote": "Reduces the cooldown of all Mounted Combat abilities by $s1%.",
+      "gated_spell": 804704,
+      "resource": "cooldown",
+      "reduction": 12000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "cast_auras": [
+        {
+          "spell": 804704,
+          "auras": [
+            804703,
+            823764
+          ],
+          "reason": "the Warsteed aura 804703 is the CasterAuraSpell of every Mounted Combat ability: a precondition of each cast, not the subject"
+        }
+      ],
+      "observe_source": "707835 Effect[0] aura 108 SPELLMOD_COOLDOWN BasePoints -21 + 1 = -20 ($s1) on class mask [0, 8196, 0], which carries Hellfire Trample 804704 (SpellFamilyFlags[1] 8192). Trample RecoveryTime 60000 ms: 48000 ms with the talent.",
+      "dummy_distance": 8.0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803889,
+      "name": "Hellrider (5 Demonfire: the aura lasts 20 sec)",
+      "variant": "window_5_demonfire",
+      "label_suffix": "window_5_demonfire",
+      "quote": "Duration and effectiveness increased by 20% per Demonfire consumed.",
+      "trigger_spell": 803889,
+      "gate_spell": 803889,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19150,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          19150,
+          19650
+        ],
+        "expired": [
+          20700,
+          21090
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:297-309 OnCalcMaxDuration: 803889 duration x (1 + 0.2 x Demonfire consumed); Hellrider 803889 DurationIndex 1 (10000 ms) with 5 Demonfire consumed = 20000 ms: present 19.2 s after the cast and gone 20.7 s after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807247,
+      "name": "Hellbound Charge (movement speed +70% for 3 sec)",
+      "variant": "speed_window",
+      "label_suffix": "speed_window",
+      "quote": "increasing your movement speed by $807248s2% for $807248d.",
+      "trigger_spell": 807247,
+      "gate_spell": 807247,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.7,
+      "tolerance": 0.005,
+      "after_expiry_expected": 1.0,
+      "wait_ms": 2150,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2150,
+          2650
+        ],
+        "expired": [
+          3700,
+          4090
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:575-576 adds Hellbound Charge 807248 to the caster on a real 807247 cast; 807248 Effect[0] aura 78 SPELL_AURA_MOUNTED and Effect[1] aura 32 SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED BasePoints 69 + 1 = 70 ($s2), DurationIndex 27 = 3000 ms ($d): the run speed rate reads 1.7 (Unit::UpdateSpeed mounted branch, no other mounted aura) 2.2 s after the cast and 1.0 once the aura is gone 3.7 s after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805793,
+      "name": "Warpath (movement speed is kept at 90% while Unleash Pestilence is active)",
+      "variant": "min_speed",
+      "label_suffix": "min_speed",
+      "quote": "protects your movement speed from being reduced below $805792s1% of normal speed.",
+      "trigger_spell": 801002,
+      "target": "caster",
+      "phase_auras": [
+        [
+          802347,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.75,
+      "expected": 0.9,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:589-590: Unleash Pestilence 801002 casts 805792 on a caster that knows Warpath 805793 (AscensionXorothContracts.cpp:31-32 sets its duration to DurationIndex 27 = 3000 ms); 805792 Effect[0] aura 305 SPELL_AURA_MOD_MINIMUM_SPEED BasePoints 89 + 1 = 90 ($s1), Unit.cpp:12752 floors the run speed at 90% of the base. Pestilence of Famine's slow 802347 Effect[1] aura 33 BasePoints -26 + 1 = -25 stands on the caster in both phases: 0.75 without Warpath, 0.90 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705020,
+      "name": "War Pig (a fixed Physical hit deals 4% more)",
+      "variant": "physical_hit",
+      "label_suffix": "physical_hit",
+      "quote": "Increases your Physical damage dealt by $s1%.",
+      "trigger_spell": 92559,
+      "gate_spell": 705020,
+      "target": "dummy",
+      "learn": [
+        92559
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 92559,
+        "target": "dummy"
+      },
+      "before_expected": 730,
+      "expected": 1489.2,
+      "expected_ratio": 2.04,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "War Pig 705020 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 1 (Physical), BasePoints 3 + 1 = 4 ($s1). Void Zone 92559 (Effect[0] SCHOOL_DAMAGE, SchoolMask 1 Physical, BasePoints 999 + 1 = 1000, DieSides 1, DmgClass 0: no roll, no attack power term, so it neither misses, crits nor meets armor) is cast at the dummy in both phases and learned by the caster as a precondition fixture. The Knight of Xoroth class tuning aura 887005 (Effect[0] aura 341, RealPointsPerLevel -0.4 x (60 - 10) = -20% at level 60) and the dummy's physical mitigation scale the hit (the control reading is about 730, judged only as the ratio); spell_damage_total is a running total, so the after reading is the control hit plus 1.04 times it: ratio 2.04 within 0.02, which excludes 1.0 (no effect) and 2.08 (8 percent)."
     }
 ],
   "player_observations": [],
