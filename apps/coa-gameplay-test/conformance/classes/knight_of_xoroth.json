@@ -24561,6 +24561,297 @@
     },
     {
       "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 802610,
+      "name": "Ascended Warlock (a second Doom 47 s after Skulltaker at 6 Demonfire is ready with the cut, not without it)",
+      "variant": "cut_ready",
+      "label_suffix": "cut_ready",
+      "quote": "Your Skulltaker used with 6 stacks of Demonfire now reduces the cooldown of Doom by $/1000;802611s1 seconds.",
+      "gate_spell": 802610,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802602
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "Ascended Warlock 802611 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -5001 + 1 = -5000, MiscValue 802602 (AscensionXorothAbilities.cpp:515-517, 640-644): a Skulltaker at 6 Demonfire with 802610 known shortens the Doom cooldown (RecoveryTime 60000) by 5000 ms. Doom is cast as a setup cast and the Greater Imp is raised first; Skulltaker follows 10500 ms later; a second Doom attempt is made 47000 ms after Skulltaker with no cooldown reset (Rage set to 100 first, in both phases): Doom is ready 49500 ms after Skulltaker without the cut and 44500 ms with it, so an attempt at 47000 ms runs only with the 5000 ms cut. The event read is the count of Doom casts that ran.",
+      "learn": [
+        92101,
+        520661,
+        802602
+      ],
+      "setup_casts": [
+        520661,
+        802602
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ],
+          [
+            802602,
+            67
+          ]
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 802602,
+          "target": "caster",
+          "delay_ms": 47000,
+          "reset_cooldown": false,
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 802610,
+      "name": "Ascended Warlock (a second Doom 42 s after Skulltaker is refused even with the cut)",
+      "variant": "cut_not_over",
+      "label_suffix": "cut_not_over",
+      "quote": "Your Skulltaker used with 6 stacks of Demonfire now reduces the cooldown of Doom by $/1000;802611s1 seconds.",
+      "gate_spell": 802610,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802602
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "observe_source": "Ascended Warlock 802611 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN, BasePoints -5001 + 1 = -5000, MiscValue 802602 (AscensionXorothAbilities.cpp:515-517, 640-644): a Skulltaker at 6 Demonfire with 802610 known shortens the Doom cooldown (RecoveryTime 60000) by 5000 ms. Doom is cast as a setup cast and the Greater Imp is raised first; Skulltaker follows 10500 ms later; a second Doom attempt is made 42000 ms after Skulltaker with no cooldown reset (Rage set to 100 first, in both phases): Doom is ready 49500 ms after Skulltaker without the cut and 44500 ms with it, so an attempt at 42000 ms is refused in both phases (a cut over 7500 ms would run it). The event read is the count of Doom casts that ran.",
+      "learn": [
+        92101,
+        520661,
+        802602
+      ],
+      "setup_casts": [
+        520661,
+        802602
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ],
+          [
+            802602,
+            67
+          ]
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 802602,
+          "target": "caster",
+          "delay_ms": 42000,
+          "reset_cooldown": false,
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 801059,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "spell": 704452,
+      "name": "Rain of Chaos (the rain burns the dummy for its stated total over 9 seconds)",
+      "variant": "rain_total",
+      "label_suffix": "rain_total",
+      "quote": "now calls down a Rain of Chaos.",
+      "gate_spell": 704452,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801006,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 182.4,
+      "tolerance": 3.0,
+      "void_on_cast_failure": true,
+      "observe_source": "Rain of Chaos 801006 Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA periodic damage, BasePoints 74 + DieSides 3 (75..77), amplitude 3000 ms, duration index 105 = 9000 ms, radius index 13 = 10 yd (Spell.dbc, SpellDuration.dbc, SpellRadius.dbc); a Flames of Xoroth 801059 cast with exactly 6 Demonfire and 704452 known casts 801006 on the caster (AscensionXorothAbilities.cpp:610-611). The periodic damage of 801006 on the dummy 3 yd from the caster is read after the rain ends.",
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (a Hellfire Imp about 10 yd from the caster is sacrificed: the cast runs)",
+      "variant": "sac_in",
+      "label_suffix": "sac_in",
+      "quote": "Hellfire Imps sacrificed in this way leave behind corpses.",
+      "target": "caster",
+      "trigger_spell": 805677,
+      "cast_in_before": false,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 805677
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805677 Sacrificial Circle Effect[0] SPELL_EFFECT_TRIGGER_SPELL at TARGET_UNIT_SRC_AREA_ALLY, RadiusIndex 18 = 15 yd (SpellRadius.dbc); its cast check refuses the cast with SPELL_FAILED_CASTER_AURASTATE (22) unless an own Hellfire Imp 50301 stands within the radius (AscensionXorothSummons.cpp:224-235). A real Call: Hellfire Imp 804883 raises the imp beside the caster; the caster is moved dx yd along x away from the dummy right before the cast (the imp follows at 1.15 x the owner speed but is still near its first place), and the count of Sacrificial Circle casts that ran is read.",
+      "relocate_before_trigger": {
+        "dx": -10
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (a Hellfire Imp about 20 yd from the caster is out of the 15 yd radius: the cast is refused)",
+      "variant": "sac_out",
+      "label_suffix": "sac_out",
+      "quote": "Hellfire Imps sacrificed in this way leave behind corpses.",
+      "target": "caster",
+      "trigger_spell": 805677,
+      "cast_in_before": false,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 805677
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            805677,
+            22
+          ]
+        ]
+      },
+      "observe_source": "805677 Sacrificial Circle Effect[0] SPELL_EFFECT_TRIGGER_SPELL at TARGET_UNIT_SRC_AREA_ALLY, RadiusIndex 18 = 15 yd (SpellRadius.dbc); its cast check refuses the cast with SPELL_FAILED_CASTER_AURASTATE (22) unless an own Hellfire Imp 50301 stands within the radius (AscensionXorothSummons.cpp:224-235). A real Call: Hellfire Imp 804883 raises the imp beside the caster; the caster is moved dx yd along x away from the dummy right before the cast (the imp follows at 1.15 x the owner speed but is still near its first place), and the count of Sacrificial Circle casts that ran is read.",
+      "relocate_before_trigger": {
+        "dx": -20
+      }
+    },
+    {
+      "kind": "metric_delta",
       "spell": 706565,
       "name": "Hellfire Reprimand (the Firebolt debuff lowers the enemy's attack power by 190)",
       "variant": "reprimand_ap",
