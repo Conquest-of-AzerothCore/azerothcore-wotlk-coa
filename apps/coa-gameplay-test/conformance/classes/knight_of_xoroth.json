@@ -15745,7 +15745,6 @@
       "quote": "now affects",
       "trigger_spell": 524920,
       "gate_spell": 707632,
-      "gate_timing": "start",
       "target": "caster",
       "force_crit": "melee",
       "learn": [
@@ -15913,7 +15912,6 @@
       "quote": "now affects",
       "trigger_spell": 524920,
       "gate_spell": 707632,
-      "gate_timing": "start",
       "target": "caster",
       "force_crit": "melee",
       "learn": [
@@ -17412,10 +17410,10 @@
       "before_expected": 0,
       "expected": 1,
       "tolerance": 0,
-      "wait_ms": 2400,
+      "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "The striker casts Light of the Naaru 41394 at the caster 100 ms after the Stomp (a 1100 Holy hit, treatment phase only); AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster that has the Warsteed aura 804703, 5 Path stacks (set by the entry), no Stirrups 804785 and no Losing Momentum. Bloodrider 704964 is learned at the start: AscensionXorothAbilities.cpp:309-310 multiplies the 805746 duration by 1 + Amount(704964, 1) / 100 = 1.5 (Effect[1] BasePoints 49 + 1 = 50, $s2): 3000 ms. Present about 2.5 s after the hit (momentum_window: gone by 2.6 s without it), gone about 3.5 s after it.",
+      "observe_source": "The striker casts Light of the Naaru 41394 (instant, a 1100 Holy hit) at the caster 7 times in one step 100 ms after the Stomp (treatment phase only; caster health 20000 so the strikes cannot kill it). AscensionXorothContracts.cpp:661-671 OnDamage casts Losing Momentum 805746 (DurationIndex 39 = 2000 ms) on the caster that has the Warsteed aura 804703, 5 Path stacks (set by the entry), no Stirrups 804785 and no Losing Momentum, unless the Bloodrider keep roll (25%, $s1) passes; later strikes do not roll while 805746 is active, so the first loss anchors the window and P(no loss in 7) = 0.25^7 = 6.1e-5. Bloodrider 704964 is learned at the start: AscensionXorothAbilities.cpp:309-310 multiplies the 805746 duration by 1 + Amount(704964, 1) / 100 = 1.5 (Effect[1] BasePoints 49 + 1 = 50, $s2): 3000 ms. Present about 2.5 s after the strikes (momentum_window: gone by 2.6 s without it), gone about 3.5 s after them.",
       "phase_auras": [
         [
           804703,
@@ -17433,11 +17431,15 @@
       "gate_spell": 704964,
       "gate_timing": "start",
       "trigger_only_after": true,
+      "caster_health": [
+        20000,
+        20000
+      ],
       "after_trigger_strike": {
         "spell": 41394,
         "delay_ms": 100,
-        "count": 1,
-        "wait_ms": 100
+        "count": 7,
+        "wait_ms": 0
       },
       "after_expiry_expected": 0,
       "expiry_wait_ms": 1100,

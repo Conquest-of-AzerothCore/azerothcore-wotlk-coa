@@ -664,7 +664,7 @@ class xoroth_scaling : public UnitScript
             {
                 State(player).timers.RescheduleEvent(804703, 3s);
                 if (player == target && player->HasAura(804703) && Count(player, 804787) && !player->HasAura(804785) &&
-                    !player->HasAura(805746) && !roll_chance_i(player->HasAura(704964) ? Amount(704964) : 0))
+                    !player->HasAura(805746) && !roll_chance_i(player->HasAura(704964) ? std::abs(Amount(704964)) : 0))
                     Cast(player, player, 805746);
             }
     }
