@@ -279,7 +279,15 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 572821,
+      "name": "Harrowing Melody (refused without Line Formation, accepted with it)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Line Formation",
+      "expected_source": "572821 CasterAuraSpell 803130 Line Formation (Spell.dbc server set), so the engine refuses a cast without 803130 on the caster with SPELL_FAILED_CASTER_AURASTATE (22). Arms: without 803130 the attempt is refused (22); with 803130 set by harness set_aura (the gate fixture, not the claim's subject) it succeeds (0)."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
