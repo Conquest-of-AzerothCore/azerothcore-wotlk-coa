@@ -1899,6 +1899,1514 @@
       "kind": "caster_aura_gate",
       "quote": "Requires Tower Formation",
       "observe_source": "Spell.dbc 803895 Guard has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 803895 (TARGET_UNIT_TARGET_ALLY, SpellRange 95 8-25 yd) at a friendly player 16.5 yd away without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 704515,
+      "name": "Axe Training (critical strike chance +2%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "While an axe is equipped, your critical strike chance is increased by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 704515,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "704515 Axe Training Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 1 + 1 = 2 ($s1), EquippedItemClass 2 subclass mask 1 (one-handed axe). The Gladiator Axe set's axe 2029 (Cleaver) is worn in both phases; melee_crit_chance_refreshed recomputes PLAYER_CRIT_PERCENTAGE before and after a real learn: the gain is 2 points (Greatness 60235 is the timed self-cast of both phases). Expected from the DBC amount, never from a run."
+    },
+    {
+      "spell": 704515,
+      "name": "Axe Training (critical damage +5%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and critical damage increased by $s2%.",
+      "expected": 1.025,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          704515
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "704515 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (every school), BasePoints 4 + 1 = 5 ($s2), MiscValueB 0 (every damage class), EquippedItemClass 2 subclass mask 1 (axe). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical melee hit does 2.05x instead of 2.00x of the plain hit: expected mean ratio 1.025 of forced-critical Broad Sweep 504182 hits at the dummy with the Gladiator Axe set worn, without and with 704515 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 707818,
+      "name": "Axe Training (critical strike chance +4%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "While an axe is equipped, your critical strike chance is increased by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 707818,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707818 Axe Training Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 3 + 1 = 4 ($s1), EquippedItemClass 2 subclass mask 1 (one-handed axe). The Gladiator Axe set's axe 2029 (Cleaver) is worn in both phases; melee_crit_chance_refreshed recomputes PLAYER_CRIT_PERCENTAGE before and after a real learn: the gain is 4 points (Greatness 60235 is the timed self-cast of both phases). Expected from the DBC amount, never from a run."
+    },
+    {
+      "spell": 707818,
+      "name": "Axe Training (critical damage +10%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and critical damage increased by $s2%.",
+      "expected": 1.05,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707818
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "707818 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (every school), BasePoints 9 + 1 = 10 ($s2), MiscValueB 0 (every damage class), EquippedItemClass 2 subclass mask 1 (axe). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical melee hit does 2.10x instead of 2.00x of the plain hit: expected mean ratio 1.05 of forced-critical Broad Sweep 504182 hits at the dummy with the Gladiator Axe set worn, without and with 707818 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 712474,
+      "name": "Axe Training (critical strike chance +6%)",
+      "kind": "metric_delta",
+      "variant": "crit_chance",
+      "label_suffix": "crit_chance",
+      "quote": "While an axe is equipped, your critical strike chance is increased by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 712474,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6,
+      "expected_gain": 6,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "712474 Axe Training Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 5 + 1 = 6 ($s1), EquippedItemClass 2 subclass mask 1 (one-handed axe). The Gladiator Axe set's axe 2029 (Cleaver) is worn in both phases; melee_crit_chance_refreshed recomputes PLAYER_CRIT_PERCENTAGE before and after a real learn: the gain is 6 points (Greatness 60235 is the timed self-cast of both phases). Expected from the DBC amount, never from a run."
+    },
+    {
+      "spell": 712474,
+      "name": "Axe Training (critical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and critical damage increased by $s2%.",
+      "expected": 1.075,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          712474
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "712474 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (every school), BasePoints 14 + 1 = 15 ($s2), MiscValueB 0 (every damage class), EquippedItemClass 2 subclass mask 1 (axe). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical melee hit does 2.15x instead of 2.00x of the plain hit: expected mean ratio 1.075 of forced-critical Broad Sweep 504182 hits at the dummy with the Gladiator Axe set worn, without and with 712474 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 705336,
+      "name": "Mace Training (armor penetration +8%)",
+      "kind": "hit_ratio",
+      "variant": "armor_penetration",
+      "label_suffix": "armor_penetration",
+      "quote": "While a mace is equipped, your armor penetration is increased by $s1%.",
+      "expected": 1.0274,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705336
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "705336 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 7 + 1 = 8 ($s1), EquippedItemClass 2 subclass mask 16 (one-handed mace; Unit::CalcArmorReducedDamage counts it when HasItemFitToSpellRequirements holds). The engine rule (Unit.cpp CalcArmorReducedDamage; the Felsworn Azzinoth's Rage 804611 armor_penetration entries): the armor removed is 8% of the cap min((armor + C) / 3, armor), C = 85 x 60 + 400 = 5500. The dummy armor is 528 pinned reference armor + 5000 (Lesser Armor 673 effect 0, a fixture size) = 5528; cap (5528 + 5500) / 3 = 3676; armor removed 294.08, leaving 5233.92; the hit scales by (5528 + 5500) / (5233.92 + 5500) = 1.0274. Non-critical hits of Broad Sweep 504182 at the dummy with the Gladiator Mace set worn, without and with 705336 learned; attack power fixture 20000 makes each hit large so rounding adds under 0.1%."
+    },
+    {
+      "spell": 707819,
+      "name": "Mace Training (armor penetration +16%)",
+      "kind": "hit_ratio",
+      "variant": "armor_penetration",
+      "label_suffix": "armor_penetration",
+      "quote": "While a mace is equipped, your armor penetration is increased by $s1%.",
+      "expected": 1.05634,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707819
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "707819 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 15 + 1 = 16 ($s1), EquippedItemClass 2 subclass mask 16 (one-handed mace; Unit::CalcArmorReducedDamage counts it when HasItemFitToSpellRequirements holds). The engine rule (Unit.cpp CalcArmorReducedDamage; the Felsworn Azzinoth's Rage 804611 armor_penetration entries): the armor removed is 16% of the cap min((armor + C) / 3, armor), C = 85 x 60 + 400 = 5500. The dummy armor is 528 pinned reference armor + 5000 (Lesser Armor 673 effect 0, a fixture size) = 5528; cap (5528 + 5500) / 3 = 3676; armor removed 588.16, leaving 4939.84; the hit scales by (5528 + 5500) / (4939.84 + 5500) = 1.05634. Non-critical hits of Broad Sweep 504182 at the dummy with the Gladiator Mace set worn, without and with 707819 learned; attack power fixture 20000 makes each hit large so rounding adds under 0.1%."
+    },
+    {
+      "spell": 712475,
+      "name": "Mace Training (armor penetration +25%)",
+      "kind": "hit_ratio",
+      "variant": "armor_penetration",
+      "label_suffix": "armor_penetration",
+      "quote": "While a mace is equipped, your armor penetration is increased by $s1%.",
+      "expected": 1.09091,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          712475
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "712475 Effect[0] aura 280 SPELL_AURA_MOD_ARMOR_PENETRATION_PCT, BasePoints 24 + 1 = 25 ($s1), EquippedItemClass 2 subclass mask 16 (one-handed mace; Unit::CalcArmorReducedDamage counts it when HasItemFitToSpellRequirements holds). The engine rule (Unit.cpp CalcArmorReducedDamage; the Felsworn Azzinoth's Rage 804611 armor_penetration entries): the armor removed is 25% of the cap min((armor + C) / 3, armor), C = 85 x 60 + 400 = 5500. The dummy armor is 528 pinned reference armor + 5000 (Lesser Armor 673 effect 0, a fixture size) = 5528; cap (5528 + 5500) / 3 = 3676; armor removed 919.00, leaving 4609.00; the hit scales by (5528 + 5500) / (4609.00 + 5500) = 1.09091. Non-critical hits of Broad Sweep 504182 at the dummy with the Gladiator Mace set worn, without and with 712475 learned; attack power fixture 20000 makes each hit large so rounding adds under 0.1%."
+    },
+    {
+      "spell": 504503,
+      "name": "Tactical Combat (block value +10%)",
+      "kind": "metric_delta",
+      "variant": "block_value",
+      "label_suffix": "block_value",
+      "quote": "Increases your block value by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 504503,
+      "target": "caster",
+      "metric": "block_value",
+      "fields": {},
+      "before_expected": 1,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "504503 Tactical Combat Effect[0] aura 150 SPELL_AURA_MOD_SHIELD_BLOCKVALUE_PCT, BasePoints 9 + 1 = 10 ($s1). Player::GetShieldBlockValue multiplies (shield flat block value + Strength x 0.5 - 10) by m_auraBasePctMod[SHIELD_BLOCK_VALUE] (Player.cpp), so the native block value read before and after a real learn scales by 1.10; the Ornate Buckler 17190 of the Gladiator set is worn in both phases; ratio judged within 0.01 for the uint32 truncation (a block value near 70).",
+      "expected_ratio": 1.1,
+      "expected": 1.1
+    },
+    {
+      "spell": 504503,
+      "name": "Tactical Combat (chance to block +2%)",
+      "kind": "metric_delta",
+      "variant": "block_chance",
+      "label_suffix": "block_chance",
+      "quote": "and chance to block by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 504503,
+      "target": "caster",
+      "metric": "block_chance",
+      "fields": {},
+      "before_expected": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "504503 Tactical Combat Effect[1] aura 51 SPELL_AURA_MOD_BLOCK_PERCENT, BasePoints 1 + 1 = 2 ($s2). Player::UpdateBlockPercentage adds GetTotalAuraModifier(SPELL_AURA_MOD_BLOCK_PERCENT) to the block chance (StatSystem.cpp:806); the player's block percentage is read before and after a real learn with the Ornate Buckler worn: gain 2 points.",
+      "expected": 2,
+      "expected_gain": 2
+    },
+    {
+      "spell": 504884,
+      "name": "Tactical Combat (block value +20%)",
+      "kind": "metric_delta",
+      "variant": "block_value",
+      "label_suffix": "block_value",
+      "quote": "Increases your block value by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 504884,
+      "target": "caster",
+      "metric": "block_value",
+      "fields": {},
+      "before_expected": 1,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "504884 Tactical Combat Effect[0] aura 150 SPELL_AURA_MOD_SHIELD_BLOCKVALUE_PCT, BasePoints 19 + 1 = 20 ($s1). Player::GetShieldBlockValue multiplies (shield flat block value + Strength x 0.5 - 10) by m_auraBasePctMod[SHIELD_BLOCK_VALUE] (Player.cpp), so the native block value read before and after a real learn scales by 1.20; the Ornate Buckler 17190 of the Gladiator set is worn in both phases; ratio judged within 0.01 for the uint32 truncation (a block value near 70).",
+      "expected_ratio": 1.2,
+      "expected": 1.2
+    },
+    {
+      "spell": 504884,
+      "name": "Tactical Combat (chance to block +4%)",
+      "kind": "metric_delta",
+      "variant": "block_chance",
+      "label_suffix": "block_chance",
+      "quote": "and chance to block by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 504884,
+      "target": "caster",
+      "metric": "block_chance",
+      "fields": {},
+      "before_expected": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "504884 Tactical Combat Effect[1] aura 51 SPELL_AURA_MOD_BLOCK_PERCENT, BasePoints 3 + 1 = 4 ($s2). Player::UpdateBlockPercentage adds GetTotalAuraModifier(SPELL_AURA_MOD_BLOCK_PERCENT) to the block chance (StatSystem.cpp:806); the player's block percentage is read before and after a real learn with the Ornate Buckler worn: gain 4 points.",
+      "expected": 4,
+      "expected_gain": 4
+    },
+    {
+      "spell": 524885,
+      "name": "Shield Training (block rating from Strength)",
+      "kind": "metric_delta",
+      "variant": "block_rating",
+      "label_suffix": "block_rating",
+      "quote": "Increases your block rating by $s1% of your Strength.",
+      "trigger_spell": 60235,
+      "gate_spell": 524885,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 4
+      },
+      "before_expected": 0,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "524885 Shield Training Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 16 (1 << CR_BLOCK 4), BasePoints 19 + 1 = 20 ($s1). Block rating (native CR_BLOCK 4) read before and after a real learn; Strength 124 (class file reference_stats), gain 0.20 x 124 = 24.8, tolerance 1 for integer rating rounding.",
+      "expected": 24.8,
+      "expected_gain": 24.8
+    },
+    {
+      "spell": 504184,
+      "name": "Double Duty (hit chance +5%)",
+      "kind": "metric_delta",
+      "variant": "hit_chance",
+      "label_suffix": "hit_chance",
+      "quote": "Increases your hit chance by $s2%",
+      "trigger_spell": 60235,
+      "gate_spell": 504184,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "504184 Double Duty Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 4 + 1 = 5 ($s2). Player::UpdateMeleeHitChances sets m_modMeleeHitChance from SPELL_AURA_MOD_HIT_CHANCE and aura 333 (StatSystem.cpp:1040); read before and after a real learn: gain 5.",
+      "expected": 5,
+      "expected_gain": 5
+    },
+    {
+      "spell": 504184,
+      "name": "Double Duty (expertise +4)",
+      "kind": "metric_delta",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and expertise by $s1.",
+      "trigger_spell": 60235,
+      "gate_spell": 504184,
+      "target": "caster",
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 0,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "504184 Double Duty Effect[0] aura 240 SPELL_AURA_MOD_EXPERTISE, BasePoints 3 + 1 = 4 ($s1). Main-hand expertise read before and after a real learn: gain 4.",
+      "expected": 4,
+      "expected_gain": 4
+    },
+    {
+      "spell": 704516,
+      "name": "Waste No Movement (Broad Sweep Energy cost -5)",
+      "kind": "cost_gate",
+      "variant": "broad_sweep",
+      "quote": "Reduces the Energy cost of Broad Sweep, Spear Throw, and Centurion Strike by $s1.",
+      "gated_spell": 504182,
+      "resource": "power",
+      "reduction": 5,
+      "target": "dummy",
+      "observe_source": "704516 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 14 SPELLMOD_COST, EffectBasePoints[0] -6 + 1 = -5 ($s1), class mask word 0 262160 and word 2 2048 (Broad Sweep 16, Spear Throw 262144, Centurion Strike 2048). Broad Sweep 504182 costs 50 Energy (ManaCost, Spell.dbc) and 45 with it. Arms: 45 Energy without the talent refused, 45 with it goes through, 44 with it refused."
+    },
+    {
+      "spell": 704516,
+      "name": "Waste No Movement (Centurion Strike Energy cost -5)",
+      "kind": "cost_gate",
+      "variant": "centurion_strike",
+      "quote": "Reduces the Energy cost of Broad Sweep, Spear Throw, and Centurion Strike by $s1.",
+      "gated_spell": 802738,
+      "resource": "power",
+      "reduction": 5,
+      "target": "dummy",
+      "observe_source": "704516 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 14 SPELLMOD_COST, EffectBasePoints[0] -6 + 1 = -5 ($s1), class mask word 0 262160 and word 2 2048 (Broad Sweep 16, Spear Throw 262144, Centurion Strike 2048). Centurion Strike 802738 costs 25 Energy (ManaCost, Spell.dbc) and 20 with it. Arms: 20 Energy without the talent refused, 20 with it goes through, 19 with it refused."
+    },
+    {
+      "spell": 704516,
+      "name": "Waste No Movement (Spear Throw Energy cost -5)",
+      "kind": "cost_gate",
+      "variant": "spear_throw",
+      "quote": "Reduces the Energy cost of Broad Sweep, Spear Throw, and Centurion Strike by $s1.",
+      "gated_spell": 572145,
+      "resource": "power",
+      "reduction": 5,
+      "target": "dummy",
+      "observe_source": "704516 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 14 SPELLMOD_COST, EffectBasePoints[0] -6 + 1 = -5 ($s1), class mask word 0 262160 and word 2 2048 (Broad Sweep 16, Spear Throw 262144, Centurion Strike 2048). Spear Throw 572145 costs 55 Energy (ManaCost, Spell.dbc) and 50 with it. Arms: 50 Energy without the talent refused, 50 with it goes through, 49 with it refused.",
+      "dummy_distance": 14,
+      "cast_auras": [
+        {
+          "spell": 572145,
+          "auras": [
+            803417
+          ],
+          "reason": "Spear Throw 572145 has CasterAuraSpell 803417 (Assault Formation): a precondition of every cast, not the subject"
+        }
+      ]
+    },
+    {
+      "spell": 504730,
+      "name": "Legionnaire (Centurion Strike critical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "crit_centurion",
+      "label_suffix": "crit_centurion",
+      "quote": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504730
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "504730 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = 15 ($s1), EffectSpellClassMask word 2 2048 = SpellFamilyFlags[2] 2048 of Centurion Strike 802738 (added by AscensionGuardianResources.cpp: the DBC mask carries only word 1). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 15% scales the 100% bonus, 1.075x: expected mean ratio 1.075 of forced-critical Centurion Strike 802738 hits at the dummy, without and with 504730 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 504730,
+      "name": "Legionnaire (Reprisal critical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "crit_reprisal",
+      "label_suffix": "crit_reprisal",
+      "quote": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 800316,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ],
+        "learn": [
+          504730
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "504730 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = 15 ($s1), EffectSpellClassMask word 1 1074790400 includes 1073741824 = SpellFamilyFlags[1] of Reprisal 800316 (CasterAuraSpell 504885 Reprisal Ready, set on the caster by harness set_aura in both arms before every trial: a precondition fixture, not the claim's subject). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 15% scales the 100% bonus, 1.075x: expected mean ratio 1.075 of forced-critical Reprisal 800316 hits at the dummy, without and with 504730 learned; 823764 removes resists in both arms.",
+      "restore_charges": true
+    },
+    {
+      "spell": 504883,
+      "name": "Legionnaire (Centurion Strike critical damage +30%)",
+      "kind": "hit_ratio",
+      "variant": "crit_centurion",
+      "label_suffix": "crit_centurion",
+      "quote": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504883
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "504883 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 29 + 1 = 30 ($s1), EffectSpellClassMask word 2 2048 = SpellFamilyFlags[2] 2048 of Centurion Strike 802738 (added by AscensionGuardianResources.cpp: the DBC mask carries only word 1). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 30% scales the 100% bonus, 1.150x: expected mean ratio 1.15 of forced-critical Centurion Strike 802738 hits at the dummy, without and with 504883 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 504883,
+      "name": "Legionnaire (Reprisal critical damage +30%)",
+      "kind": "hit_ratio",
+      "variant": "crit_reprisal",
+      "label_suffix": "crit_reprisal",
+      "quote": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 800316,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ],
+        "learn": [
+          504883
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "504883 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 29 + 1 = 30 ($s1), EffectSpellClassMask word 1 1074790400 includes 1073741824 = SpellFamilyFlags[1] of Reprisal 800316 (CasterAuraSpell 504885 Reprisal Ready, set on the caster by harness set_aura in both arms before every trial: a precondition fixture, not the claim's subject). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 30% scales the 100% bonus, 1.150x: expected mean ratio 1.15 of forced-critical Reprisal 800316 hits at the dummy, without and with 504883 learned; 823764 removes resists in both arms.",
+      "restore_charges": true
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (sword: 3 additional auto attacks)",
+      "kind": "metric_delta",
+      "variant": "sword_attacks",
+      "label_suffix": "sword_attacks",
+      "quote": "Sword: Triggers $807967s1 additional auto attacks.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "melee_damage_count",
+      "fields": {
+        "hand": 0
+      },
+      "cast_in_before": false,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "weapon_set": "Vanguard",
+      "observe_source": "807967 Effect[0] SPELL_EFFECT_ADD_EXTRA_ATTACKS, BasePoints 2 + 1 = 3 ($807967s1); AscensionClassMechanics.cpp casts it when Centurion Strike 802738 hits its original target with a sword (subclass 7 Scimitar 2027 of the default set) in the main hand. Hits of the main-hand melee swings (melee_damage_count hand 0, positive damage) read 0 before the cast and 3 after one real cast at the dummy (hit and expertise ratings remove misses): gain 3."
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (axe: guaranteed critical strike)",
+      "kind": "crit_rate",
+      "variant": "axe_guaranteed_crit",
+      "label_suffix": "axe_guaranteed_crit",
+      "quote": "Axe: Guaranteed to critically strike for $542238s2% increased damage.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Axe",
+      "control": {
+        "observe_spell": 504182
+      },
+      "treatment": {},
+      "trials": 160,
+      "expected_source": "542238 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 99 + 1 = +100 on SpellFamilyFlags[2] 2048 (Centurion Strike), EquippedItemClass 2 subclass mask 3 (axes); AscensionClassMechanics.cpp casts it on the caster before each Centurion Strike cast with an axe. Treatment arm: Centurion Strike at the dummy with the Gladiator Axe set worn, every landed hit critical (share 100). Control arm: the natural critical share of Broad Sweep 504182 with the same weapon (no Centurion Strike guarantee)."
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (reference: sword, forced critical hits)",
+      "kind": "hit_ratio",
+      "variant": "sword_forced_crit",
+      "label_suffix": "sword_forced_crit",
+      "quote": "Stab an enemy, dealing $s3% Weapon Damage plus an additional effect based on your weapon.",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504182
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "weapon_set": "Vanguard",
+      "expected_source": "Reference arm of the axe crit-damage comparison: Centurion Strike 802738 with the Vanguard sword (Scimitar 2027), every hit forced critical (2.00x), the same fixtures as the axe entry; both arms identical, so the ratio is 1.0.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (axe: critical hits +25% critical damage)",
+      "kind": "hit_ratio",
+      "variant": "axe_crit_damage",
+      "label_suffix": "axe_crit_damage",
+      "quote": "Axe: Guaranteed to critically strike for $542238s2% increased damage.",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504182
+        ]
+      },
+      "critical": true,
+      "weapon_set": "Gladiator Axe",
+      "mean_ratio": {
+        "of": "802738 behaviour_hit_ratio sword_forced_crit",
+        "arm": "treatment",
+        "expected": 1.125
+      },
+      "expected_source": "542238 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 24 + 1 = 25 ($542238s2) on SpellFamilyFlags[2] 2048; bonus-only scaling (ADR 1441): an axe critical hit of Centurion Strike does (2 + 0.25)/2 = 1.125 of the plain-crit 2.00x of a sword critical hit. Normalized weapon damage is the weapon roll plus attack power / 14 x 2.4 for both weapons, and the attack power fixture 20000 (3429 added) makes the weapon rolls 23.1 (Cleaver 2029) and 23.0 (Scimitar 2027) a 0.003% difference. The label's own ratio between its two identical arms is 1.0; the mean_ratio against the sword entry is 1.125. The guarantee makes every axe hit critical.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (reference: sword, plain hits against armor)",
+      "kind": "hit_ratio",
+      "variant": "sword_plain_armor",
+      "label_suffix": "sword_plain_armor",
+      "quote": "Stab an enemy, dealing $s3% Weapon Damage plus an additional effect based on your weapon.",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          504182
+        ]
+      },
+      "critical": false,
+      "weapon_set": "Vanguard",
+      "expected_source": "Reference arm of the mace armor comparison: Centurion Strike 802738 with the Vanguard sword, non-critical hits at the dummy with Lesser Armor 673 effect 0 at 5000 (armor 528 + 5000 = 5528), attack power fixture 20000; both arms identical, so the ratio is 1.0.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (mace: ignores 50% of target armor)",
+      "kind": "hit_ratio",
+      "variant": "mace_ignore_armor",
+      "label_suffix": "mace_ignore_armor",
+      "quote": "Mace: Ignores $542265s1% of your target's Armor.",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          504182
+        ]
+      },
+      "critical": false,
+      "weapon_set": "Gladiator Mace",
+      "mean_ratio": {
+        "of": "802738 behaviour_hit_ratio sword_plain_armor",
+        "arm": "treatment",
+        "expected": 1.3344
+      },
+      "expected_source": "542265 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 13 (SPELLMOD_IGNORE_ARMOR), BasePoints -51 + 1 = -50 ($542265s1 = 50) on SpellFamilyFlags[2] 2048, EquippedItemClass 2 subclass mask 48 (maces); AscensionClassMechanics.cpp casts it before each Centurion Strike cast with a mace. Unit::CalcArmorReducedDamage applies SPELLMOD_IGNORE_ARMOR to the armor first: 5528 x 0.5 = 2764. Kept fraction K / (armor + K), K = 85 x 60 + 400 = 5500: the mace hit over the sword hit is (5528 + 5500) / (2764 + 5500) = 1.3344. The weapon rolls (Hammer 2028 average 26.64, Scimitar 23.0) differ by 0.1% of the normalized damage once the attack power fixture 20000 adds 3429. The label's own ratio between its two identical arms is 1.0; the mean_ratio against the sword entry is 1.3344.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 500258,
+      "name": "Final Verdict (only usable below 35% health)",
+      "kind": "cast_gate",
+      "quote": "Only usable on enemies below 35% health.",
+      "observe_source": "500258 Final Verdict TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT, Spell.dbc). cast_gate attempts it at the dummy at full health (refused SPELL_FAILED_TARGET_AURASTATE 111) and with the dummy lowered by required_target_health_steps to the health state 13 needs (goes through)."
+    },
+    {
+      "spell": 500258,
+      "name": "Final Verdict (heals 15% of maximum health)",
+      "kind": "metric_delta",
+      "variant": "heal",
+      "label_suffix": "heal",
+      "quote": "and healing you for 15% of your maximum health.",
+      "trigger_spell": 500258,
+      "gate_spell": 500258,
+      "target": "dummy",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500645
+      },
+      "cast_in_before": false,
+      "caster_health_pct": 50,
+      "target_health_pct": 30,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1500,
+      "expected_gain": 1500,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "500258 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 500645 Final Verdict, whose Effect[0] is SPELL_EFFECT_HEAL_PCT BasePoints 14 + 1 = 15% of the caster's maximum health on TARGET_UNIT_CASTER. The caster is held at 50% of the 10000 health fixture before the cast (a hit of 15% never overheals) and the heal done by 500645 is read before the cast (0) and after one real Final Verdict at the dummy lowered to 30% health (state 13): 15% of the 10000 maximum = 1500."
+    },
+    {
+      "spell": 706807,
+      "name": "Deadly Blow (Centurion Strike bleeds 40% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "bleed_centurion",
+      "label_suffix": "bleed_centurion",
+      "quote": "Your Centurion Strike and Broad Sweep now bleed an additional ${($706808d*1000/$706808t1)*($m1)}% of the damage dealt over $706808d.",
+      "trigger_spell": 802738,
+      "gate_spell": 706807,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706808,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.4,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 802738,
+          "target": "dummy",
+          "critical": true
+        },
+        "ratio": 0.4,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp CarryBleed casts 706808 with damage x 10 x 4 / 100 over its four 500 ms ticks"
+      },
+      "observe_source": "706807 Deadly Blow Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 9 + 1 = 10 ($m1), trigger 706808 (SPELL_AURA_PERIODIC_DAMAGE every 500 ms, DurationIndex 39 = the $706808d of the tooltip). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Centurion Strike by the player and casts 706808 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C item 2), so the expectation is the share of the parent hit's final damage. Every Centurion Strike hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 706807 in the before phase: 0) against the damage of 802738 at the dummy: 40% within 2 points."
+    },
+    {
+      "spell": 706807,
+      "name": "Deadly Blow (Broad Sweep bleeds 40% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "bleed_broad_sweep",
+      "label_suffix": "bleed_broad_sweep",
+      "quote": "Your Centurion Strike and Broad Sweep now bleed an additional ${($706808d*1000/$706808t1)*($m1)}% of the damage dealt over $706808d.",
+      "trigger_spell": 504182,
+      "gate_spell": 706807,
+      "target": "dummy",
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706808,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.4,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 504182,
+          "target": "dummy",
+          "critical": true
+        },
+        "ratio": 0.4,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp CarryBleed casts 706808 with damage x 10 x 4 / 100 over its four 500 ms ticks"
+      },
+      "observe_source": "706807 Deadly Blow Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 9 + 1 = 10 ($m1), trigger 706808 (SPELL_AURA_PERIODIC_DAMAGE every 500 ms, DurationIndex 39 = the $706808d of the tooltip). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Broad Sweep by the player and casts 706808 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C item 2), so the expectation is the share of the parent hit's final damage. Every Broad Sweep hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 706807 in the before phase: 0) against the damage of 504182 at the dummy: 40% within 2 points."
+    },
+    {
+      "spell": 92106,
+      "name": "Glory (Ram grants a stack of Glory)",
+      "kind": "metric_delta",
+      "variant": "glory_stack",
+      "label_suffix": "glory_stack",
+      "quote": "Your Ram now grants you a stack of Glory for $802302d.",
+      "trigger_spell": 573211,
+      "gate_spell": 92106,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          802302,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802303,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802302
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "92106 Glory Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 802302 Glory (the stack aura, DurationIndex 9 = $802302d). The stacks of 802302 on the caster are read before and after a Ram 573211 cast at the dummy in the phase that has learned 92106 (before: 92106 unknown; Glory and Glorious Executioner cleared by harness set_aura 0 at the start of each phase): the cast adds exactly 1."
+    },
+    {
+      "spell": 92106,
+      "name": "Glory (at 3 stacks Glorious Executioner)",
+      "kind": "metric_delta",
+      "variant": "glory_threshold",
+      "label_suffix": "glory_threshold",
+      "quote": "At 3 stacks,",
+      "trigger_spell": 573211,
+      "gate_spell": 92106,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          802302,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          802303,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802303
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "92106 Glory Effect[0] aura 42 adds one stack of 802302 per Ram; the tooltip states the empowered Ram at 3 stacks (the resource of M-2: 3 stacks of 802302 lead to Glorious Executioner 802303). Glory stacks are set to 2 by harness set_aura at the start of each phase (a precondition fixture, the cap below the third stack); the third stack comes from a real Ram 573211 cast at the dummy. The stacks of Glorious Executioner 802303 read 0 before (92106 unknown, the Ram adds nothing) and 1 after the learn."
+    },
+    {
+      "spell": 92106,
+      "name": "Glory (Glorious Executioner Ram +150%)",
+      "kind": "hit_ratio",
+      "variant": "glory_executioner",
+      "label_suffix": "glory_executioner",
+      "quote": "your next Ram within $802303d deals $802303s1% increased damage.",
+      "expected": 2.5,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            802303,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "802303 Glorious Executioner Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 149 + 1 = 150% ($802303s1), class mask word 1 268435456 (a bit of Ram 573211's SpellFamilyFlags[1] 268435584). Non-critical hits of Ram at the dummy without and with 802303 set on the caster (the state Glory leaves at 3 stacks, set by harness set_aura before each trial): ratio 2.5; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 301057,
+      "name": "Heroic Effort (Centurion Strike grants a stack of Glory)",
+      "kind": "metric_delta",
+      "variant": "glory_stack",
+      "label_suffix": "glory_stack",
+      "quote": "Casting Centurion Strike now grants 1 stack of Glory.",
+      "trigger_spell": 802738,
+      "gate_spell": 301057,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          802302,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802303,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802302
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "301057 Heroic Effort Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 802302 Glory. The stacks of 802302 on the caster are read before and after a Centurion Strike 802738 cast at the dummy in the phase that has learned 301057 (Glory cleared by harness set_aura 0 at the start of each phase): the cast adds exactly 1."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "name": "Favor (a critical strike grants a stack)",
+      "variant": "crit_stack",
+      "label_suffix": "crit_stack",
+      "quote": "Critical strikes and killing blows now grant you Favor for $707821d,",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          707821,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20 = $707821u, DurationIndex 3 = $707821d); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) casts 707821 on a critical hit or a kill by the player. Broad Sweep 504182 cast at the dummy with every hit forced to a melee critical; the stacks of 707821 read 0 before (704322 unknown, the critical adds nothing) and 1 after the learn."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "name": "Favor (stacks up to 20)",
+      "variant": "stack_to_cap",
+      "label_suffix": "stack_to_cap",
+      "quote": "stacking $707821u times.",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          707821,
+          19,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 19,
+      "expected": 20,
+      "expected_gain": 1,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20 = $707821u, DurationIndex 3 = $707821d); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) casts 707821 on a critical hit or a kill by the player. Broad Sweep 504182 with every hit forced critical at 19 stacks of 707821 (harness set_aura, a precondition): 19 before the learn (no gain), 20 after, the StackAmount $707821u."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "name": "Favor (no stack above the 20 cap)",
+      "variant": "cap_held",
+      "label_suffix": "cap_held",
+      "quote": "stacking $707821u times.",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          707821,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 20,
+      "expected": 20,
+      "expected_gain": 0,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20 = $707821u, DurationIndex 3 = $707821d); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) casts 707821 on a critical hit or a kill by the player. At 20 stacks (harness set_aura) a forced-critical Broad Sweep 504182 adds nothing after the learn: the stack count stays 20, so the stacking stops at $707821u."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 704322,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          707821,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "quote": "your next auto attack deals an additional 500% Weapon Damage, consuming the stacks.",
+      "name": "Favor (the auto attack at 20 stacks adds a 500% weapon damage hit)",
+      "variant": "auto_hit",
+      "label_suffix": "auto_hit",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 712476,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "observe_source": "704322 Favor; 712476 Favor Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% (Spell.dbc); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) removes 707821 and casts 712476 on the target of a main-hand auto attack made at 20 stacks. 20 stacks of 707821 are a harness set_aura precondition. One auto-attack swing at the dummy with 20 stacks: 712476 damage events 0 before the learn, 1 after."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 704322,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          707821,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "quote": "your next auto attack deals an additional 500% Weapon Damage, consuming the stacks.",
+      "name": "Favor (the extra hit is 500% weapon damage, 5 times the auto attack)",
+      "variant": "auto_ratio",
+      "label_suffix": "auto_ratio",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712476,
+        "target": "dummy"
+      },
+      "force_crit": "melee",
+      "player_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "same_arm_ratio": {
+        "metric": "melee_damage_total",
+        "fields": {
+          "hand": 0,
+          "critical": true
+        },
+        "ratio": 5,
+        "tolerance": 0.5,
+        "least": 1,
+        "source": "712476 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% Weapon Damage, against the main-hand auto attack at 100% weapon damage, both forced critical, same armour and the same attack power fixture"
+      },
+      "observe_source": "704322 Favor; 712476 Favor Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% (Spell.dbc); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) removes 707821 and casts 712476 on the target of a main-hand auto attack made at 20 stacks. 20 stacks of 707821 are a harness set_aura precondition. The 712476 damage total over the same swing's main-hand auto attack total is 5 (500% of weapon damage against 100%)."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 704322,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          707821,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "quote": "your next auto attack deals an additional 500% Weapon Damage, consuming the stacks.",
+      "name": "Favor (the auto attack consumes the 20 stacks)",
+      "variant": "auto_consume",
+      "label_suffix": "auto_consume",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "before_expected": 20,
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 1,
+      "observe_source": "704322 Favor; 712476 Favor Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% (Spell.dbc); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) removes 707821 and casts 712476 on the target of a main-hand auto attack made at 20 stacks. 20 stacks of 707821 are a harness set_aura precondition. Stacks of 707821 read 20 before the learn (the auto attack consumes nothing) and 0 after (1 at most: a natural critical hit of the same swing re-grants one stack after the consumption)."
+    },
+    {
+      "spell": 705323,
+      "kind": "metric_delta",
+      "gate_spell": 705323,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707822
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "quote": "Whenever you reach 3 stacks of Glory or 20 stacks of Favor,",
+      "name": "Heroism (the third Glory stack grants the free casts)",
+      "variant": "glory_trigger",
+      "label_suffix": "glory_trigger",
+      "trigger_spell": 573211,
+      "learn": [
+        92106
+      ],
+      "phase_auras": [
+        [
+          802302,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          802303,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707822,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "705323 Heroism Effect[0] aura 4 SPELL_AURA_DUMMY; AscensionGuardianResources.cpp AddGuardianGlory and aura_ascension_guardian_favor_gain cast 707822 Heroism (SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COST -101%, ProcCharges 2) when 705323 is known at the third Glory stack or the twentieth Favor stack. Glory 92106 learned in both phases, 2 stacks of 802302 set by harness set_aura, the third from a real Ram 573211: 707822 reads 0 before and 1 after the learn of 705323."
+    },
+    {
+      "spell": 705323,
+      "kind": "metric_delta",
+      "gate_spell": 705323,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707822
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "quote": "Whenever you reach 3 stacks of Glory or 20 stacks of Favor,",
+      "name": "Heroism (the twentieth Favor stack grants the free casts)",
+      "variant": "favor_trigger",
+      "label_suffix": "favor_trigger",
+      "trigger_spell": 504182,
+      "learn": [
+        704322
+      ],
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          707821,
+          19,
+          "caster",
+          "caster"
+        ],
+        [
+          707822,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "705323 Heroism Effect[0] aura 4 SPELL_AURA_DUMMY; AscensionGuardianResources.cpp AddGuardianGlory and aura_ascension_guardian_favor_gain cast 707822 Heroism (SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COST -101%, ProcCharges 2) when 705323 is known at the third Glory stack or the twentieth Favor stack. Favor 704322 learned in both phases, 19 stacks of 707821 set by harness set_aura, the twentieth from a forced-critical Broad Sweep 504182: 707822 reads 0 before and 1 after the learn of 705323."
+    },
+    {
+      "spell": 705323,
+      "name": "Heroism (Broad Sweep is free of cost)",
+      "kind": "cost_gate",
+      "variant": "broad_sweep",
+      "quote": "your next 2 Pulverizes or Broad Sweeps within $707822d are free of cost.",
+      "gated_spell": 504182,
+      "resource": "power",
+      "reduction": 50,
+      "target": "dummy",
+      "talent_aura": 707822,
+      "talent_aura_each_arm": true
+    },
+    {
+      "spell": 705323,
+      "name": "Heroism (Pulverize is free of cost)",
+      "kind": "cost_gate",
+      "variant": "pulverize",
+      "quote": "your next 2 Pulverizes or Broad Sweeps within $707822d are free of cost.",
+      "gated_spell": 800311,
+      "resource": "power",
+      "reduction": 45,
+      "target": "dummy",
+      "talent_aura": 707822,
+      "talent_aura_each_arm": true
     }
   ],
   "player_observations": [],
