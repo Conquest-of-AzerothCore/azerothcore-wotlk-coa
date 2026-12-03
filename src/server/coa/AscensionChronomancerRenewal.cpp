@@ -34,6 +34,18 @@ class aura_ascension_epoch_renewal : public AuraScript
         effect->SetPeriodicTimer(_contributions.Delay(now));
     }
 
+public:
+    void SkipDue()
+    {
+        uint64 now = Now();
+        _contributions.Advance(now);
+        if (!_contributions.Remaining(now))
+            GetAura()->Remove();
+        else
+            Schedule(now);
+    }
+
+private:
     void Tick(AuraEffect const*)
     {
         if (_nativeTick)
@@ -68,7 +80,21 @@ class aura_ascension_epoch_renewal : public AuraScript
     }
 };
 
+class epoch_renewal_skipped_ticks final : public UnitScript
+{
+public:
+    epoch_renewal_skipped_ticks()
+        : UnitScript("epoch_renewal_skipped_ticks", true, {UNITHOOK_ON_AURA_EFFECT_PERIODIC_TICK_SKIPPED}) { }
+
+    void OnAuraEffectPeriodicTickSkipped(AuraEffect const* effect, AuraApplication const*) override
+    {
+        if (auto* renewal = effect->GetBase()->GetScript<aura_ascension_epoch_renewal>("aura_ascension_epoch_renewal"))
+            renewal->SkipDue();
+    }
+};
+
 void AddSC_AscensionChronomancerRenewal()
 {
     RegisterSpellScript(aura_ascension_epoch_renewal);
+    new epoch_renewal_skipped_ticks();
 }
