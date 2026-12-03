@@ -761,6 +761,71 @@
         "added": 2,
         "source": "Seeking Flame 805671 (560668 twin) Effect[1] is SPELL_EFFECT_TRIGGER_SPELL 524955 (Spell.dbc), whose Effect[0] is SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS (175) on 500906 with 2; Spell::EffectTriggerSpell runs at SPELL_EFFECT_HANDLE_LAUNCH, so the 2 stacks land when the spell leaves the caster, before the missile (Speed 30) hits and OnSpellHitResult rolls Chance(player, 805703, 0, Count(player, 500906) * 5) (AscensionXorothAbilities.cpp:480-483); H4 pilot h4f read 0.398 and 0.400 at 0 held, the 40% of 30 + 5 x 2"
       }
+    },
+    {
+      "aura": 92104,
+      "name": "Defiance (blocked hits summon a Hellfire Imp)",
+      "tooltip": "|cFF66DDFFLevel 10 Passive|r\r\nSuccessful blocks now have a $h% chance to summon 1 |cffffffffHellfire Imp|r to aid you in battle for $805966d. Can only occur once every 3 sec.\r\n\r\nIn addition, increases your total health by $706935s1% for each stack of |cffffffffDemon's Blood|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 2816,
+        "striker_entry": 36,
+        "block": true
+      },
+      "trigger_text": "Successful blocks",
+      "events_per_proc": 1,
+      "spell_proc": {},
+      "event_metric": "spell_cast_count",
+      "proc_spell": 800443,
+      "proc_spell_source": "A proc calls Summon(player, 50301, ImpPosition(player), duration of 805966) (AscensionXorothEvents.cpp case 92104); npc_ascension_xoroth_summon::IsSummonedBy then casts Hellfire Imp aura 800443 on the new imp as the player (AscensionXorothSummons.cpp:158), so each cast of 800443 by the caster is one summoned imp; no other spell of this scenario casts 800443",
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 92104 (AscensionXorothEvents.cpp:57-58) passes an incoming successful block (PROC_HIT_BLOCK) and rolls Chance(player, 92104, 3000): the DBC ProcChance 30 and a 3000 ms timer the script owns (State(player).timers), scheduled only when the roll succeeds (AscensionXoroth.cpp:155-164). spell_proc 92104 has ProcFlags 1048575 (every proc flag, so PROC_FLAG_TAKEN_SPELL_MELEE_DMG_CLASS of the striker's spell), SpellTypeMask 7, SpellPhaseMask 2 (hit), HitMask 9331 (admits PROC_HIT_BLOCK 0x40 and the full block 0x2000, rev_20260909_08_class_block_proc_admission.sql), AttributesMask 2 (triggered spells may proc: the harness striker cast is triggered), Chance 100, Cooldown 0. Trigger: ADR 1496 taken_hit block: a passive striker (creature 36) casts Bark of Doom 2816: Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Physical (SchoolMask 1), DmgClass 2 (melee), instant, no attributes (not next-swing, not SPELL_ATTR0_NO_ACTIVE_DEFENSE or SPELL_ATTR3_ALWAYS_HIT), so Unit::isSpellBlocked rolls the caster's block on it (Unit.cpp:3768-3800); the striker casts it triggered at the caster; the caster's dodge and parry are 0 and its block 100 before every strike, each strike spaced beyond the 3000 ms timer by the taken_hit interval, and the trials are the striker's logs of 2816 at the caster (a full block logs no damage event).",
+      "dbc": {
+        "92104": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "internal_cooldown_ms": 3000
+    },
+    {
+      "aura": 704971,
+      "name": "Pestilent Retaliation (blocked hits unleash Pestilence at half effectiveness)",
+      "tooltip": "When you block an attack you now have a $h% chance to unleash your active |cFFFfFFFFPestilence|r at half of its effectiveness.\r\n\r\nCan only occur once every 5 sec.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 2816,
+        "striker_entry": 36,
+        "block": true
+      },
+      "trigger_text": "When you block an attack",
+      "events_per_proc": 1,
+      "spell_proc": {},
+      "event_metric": "spell_cast_count",
+      "proc_spell": 801055,
+      "attempt_auras": [
+        {
+          "spell": 801054,
+          "stacks": 1,
+          "source": "Pestilence of Death 801054 held before every strike: Unleash(player, player, .5) casts the unleash spell of the active Pestilence only while one of 801053, 802344, 802345, 804786 or 801054 is on the caster (AscensionXoroth.cpp:278-299), and 801054 gives Unleash Death 801055."
+        }
+      ],
+      "proc_spell_source": "A proc calls Unleash(player, player, .5f) (AscensionXorothEvents.cpp case 704971), which casts Unleash Death 801055 at every valid attack target within 10 yd of the caster in line of sight, at most 10 (AscensionXoroth.cpp:306-313): the one striker, so one cast of 801055 by the caster is one proc",
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 704971 (AscensionXorothEvents.cpp:67-68) passes an incoming successful block and rolls Chance(player, 704971, 5000): the DBC ProcChance 5 and a 5000 ms timer the script owns, scheduled only when the roll succeeds (AscensionXoroth.cpp:155-164). spell_proc 704971 has ProcFlags 1048575, SpellTypeMask 7, SpellPhaseMask 2, HitMask 9331 (block 0x40 and full block 0x2000, rev_20260909_08_class_block_proc_admission.sql), AttributesMask 2, Chance 100, Cooldown 0. Trigger: ADR 1496 taken_hit block with the striker casting Bark of Doom 2816: Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Physical (SchoolMask 1), DmgClass 2 (melee), instant, no attributes (not next-swing, not SPELL_ATTR0_NO_ACTIVE_DEFENSE or SPELL_ATTR3_ALWAYS_HIT), so Unit::isSpellBlocked rolls the caster's block on it (Unit.cpp:3768-3800); the striker casts it triggered at the caster; trials are the striker's logs of 2816 at the caster, each strike spaced beyond the 5000 ms timer.",
+      "dbc": {
+        "704971": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "internal_cooldown_ms": 5000
     }
   ],
   "triggers": [],
