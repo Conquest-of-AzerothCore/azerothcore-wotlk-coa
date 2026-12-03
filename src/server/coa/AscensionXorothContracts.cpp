@@ -277,6 +277,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 804703)
     {
+        info->Attributes |= SPELL_ATTR0_ONLY_OUTDOORS;
         info->Effects[2].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
         info->Effects[2].TriggerSpell = 0;
     }
