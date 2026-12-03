@@ -21674,6 +21674,47 @@
       "void_on_cast_failure": true,
       "expected": 1.1,
       "expected_source": "801019 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (all schools), BasePoints 9 + DieSides 1 = +10% ($801019s1; server DBC set /srv/coa/server-data/dbc), the aura the Bulwark proc casts on the player (AscensionXorothEvents.cpp:186). Seeking Flame 560668 damage at the dummy over 40 casts in the control arm and 40 in the treatment arm with Enrage 801019 set before every trial; the class tuning aura 887005 (-20%) is in both arms and cancels in the ratio. Penetration 823764 keeps resists out of both arms. The proc rate and the block, parry and dodge trials are measured by the 801065 proc entries."
+    },
+    {
+      "spell": 300963,
+      "name": "Hellbringer (a real Seeking Flame hit with Runic Power also learned stays +3%, not +6%)",
+      "kind": "hit_ratio",
+      "variant": "stack_cap_hit",
+      "label_suffix": "stack_cap_hit",
+      "quote": "Does not stack with similar effects.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "cast_wait_ms": 2000,
+      "weapon_set": "Hellfire",
+      "control": {
+        "learn": [
+          300963
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300963,
+          300944
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.0,
+      "expected_source": "300963 Effect[0] 65 APPLY_AREA_AURA_RAID, aura 79 MOD_DAMAGE_PERCENT_DONE misc 127, BasePoints 2 + 1 = +3%; 300944 Runic Power Effect[0] the same aura, +3%; both in spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, pending_db_world/rev_20260922_27_raid_damage_percent_group.sql). Real Seeking Flame 560668 hits at the dummy: control arm with 300963 alone, treatment arm with 300944 learned as well; the damage events (an event metric) must keep the same per-hit mean, ratio 1.0; a server that stacked the two would read 1.0609 / 1.03 = 1.03 against the control. The stack_cap entry of this spell reads the in-process spell_damage_done and stays a readback."
     }
   ],
   "value_links": [
