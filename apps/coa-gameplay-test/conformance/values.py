@@ -71,6 +71,7 @@ MAX_VALUE_SETTLE_MS = 5000
 UNREADABLE = 'unreadable: '
 UNMEASURABLE = 'unmeasurable: '
 REMOVED_RADIUS = 'radius of an effect a class contract removes (removed_own_effects)'
+REMOVED_VALUE = 'value of an effect a class contract removes (removed_own_effects)'
 CALC_AMOUNT_HOOKS_METRIC = 'spell_calc_amount_hooks'
 CALC_AMOUNT_HOOKS_SUFFIX = ' calc_amount_hooks'
 GENERIC = 'generic: '
@@ -925,6 +926,10 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             measured.extend(effect_measurements(label, read['effect_spell'], read['effect']))
             expect(label, 'effect_value', None, shown.text, note_rule(f'read {shown.kind}', note), read)
             sample_rolled(label, ordinal, shown.text, read['effect_spell'], read['effect'])
+            return
+        if shown.kind in EFFECT_KINDS and effect in removed_effects:
+            expect(f'{rank_id} effect_value e{effect} #{ordinal}', 'effect_value', effect, shown.text,
+                   note_rule(UNMEASURABLE + REMOVED_VALUE, note))
             return
         periodic = (periodic_reason(records, rank_id, caster, shown)
                    if effect is not None and shown.kind in EFFECT_KINDS else '')

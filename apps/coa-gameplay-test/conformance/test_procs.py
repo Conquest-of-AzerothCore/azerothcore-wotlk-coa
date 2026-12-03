@@ -1495,8 +1495,9 @@ class SpearsOfGloryScenarioTest(unittest.TestCase):
                          {added: f'{SPEARS_OF_GLORY} proc baseline trials {RADIANT_FLAME_TICK}'})
         self.assertIs(expectation.model['trigger_lands_no_hit'], True)
 
-from test_proc_avoided import (AvoidedProcJudgeTest, AvoidedProcLabelTest, AvoidedProcMissesTest,  # noqa: E402,F401
-                               AvoidedProcPreconditionTest, AvoidedProcScenarioTest, AvoidedProcStackEventsTest)
+from test_proc_avoided import (AvoidedProcBlocksTest, AvoidedProcJudgeTest, AvoidedProcLabelTest,  # noqa: E402,F401
+                               AvoidedProcMissesTest, AvoidedProcPreconditionTest, AvoidedProcScenarioTest,
+                               AvoidedProcStackEventsTest)
 from test_proc_target_state import ProcTargetStateJudgeTests, ProcTargetStateScenarioTests  # noqa: E402,F401
 
 
@@ -2317,7 +2318,7 @@ class TakenHitStackEventsTest(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 proc_plan(load_fixture_class_file(23), self.entry(**change))
 
-    def test_attempt_auras_on_a_taken_hit_trigger_allow_cast_and_stack_events(self):
+    def test_attempt_auras_on_a_taken_hit_trigger_take_any_event_metric(self):
         from procs import attempt_auras
         self.assertEqual([step['spell'] for step in attempt_auras(self.entry())], [self.STACK, self.CONDITION])
         self.assertEqual([step['spell'] for step in attempt_auras(self.entry(event_metric='spell_cast_count'))],
@@ -2334,6 +2335,52 @@ class TakenHitStackEventsTest(unittest.TestCase):
         self.assertEqual(len(reads), 1)
         self.assertEqual(reads[0]['entry'], 999299)
         self.assertEqual(expectation.model['event_metric'], 'owned_creature_summon_count')
+
+
+class TakenHitCastEventsTest(unittest.TestCase):
+    BLOODRIDER = 92122
+    STRIKER_SPELL = 41394
+    PATH = 804787
+    LOSS = 805746
+    FIXTURES = [{'spell': PATH, 'stacks': 1, 'source': 'one stack to lose'},
+                {'spell': LOSS, 'stacks': 0, 'source': 'no loss carried from the previous strike'}]
+
+    def entry(self, **changes) -> dict:
+        from profile import load_fixture_class_file
+        entry = next(entry for entry in load_fixture_class_file(23)['procs'] if entry['aura'] == self.BLOODRIDER)
+        entry = {**entry, 'trigger': {'action': 'taken_hit', 'spell': self.STRIKER_SPELL, 'striker_entry': 36},
+                 'baseline': True, 'event_metric': 'spell_cast_count', 'proc_spell': self.LOSS,
+                 'attempt_auras': self.FIXTURES, **changes}
+        return {key: value for key, value in entry.items() if value is not None}
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_fixtures_precede_every_strike_in_both_arms_and_the_cast_count_is_the_event(self):
+        from profile import load_fixture_class_file
+        scenario, [expectation] = proc_scenario(load_fixture_class_file(23), self.entry())
+        steps = run.validate(scenario)['steps']
+        strikes = [index for index, step in enumerate(steps)
+                   if step['action'] == 'cast' and step['actor'] == 'striker']
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step.get('spell') == self.BLOODRIDER)
+        self.assertTrue([strike for strike in strikes if strike < learn])
+        self.assertTrue([strike for strike in strikes if strike > learn])
+        for strike in strikes:
+            self.assertEqual([(steps[strike - offset]['spell'], steps[strike - offset]['stacks'])
+                              for offset in (2, 1)], [(self.PATH, 1), (self.LOSS, 0)])
+        events = [step for step in steps if step.get('metric') == 'spell_cast_count' and step.get('spell') == self.LOSS]
+        self.assertEqual(len(events), 2)
+        self.assertFalse([step for step in steps if step.get('metric') == 'aura_stacks'])
+        self.assertEqual(expectation.model['event_metric'], 'spell_cast_count')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_without_attempt_auras_the_taken_hit_scenario_sets_no_aura_before_a_strike(self):
+        from profile import load_fixture_class_file
+        scenario, _ = proc_scenario(load_fixture_class_file(23), self.entry(attempt_auras=None))
+        steps = scenario['steps']
+        strikes = [index for index, step in enumerate(steps)
+                   if step['action'] == 'cast' and step['actor'] == 'striker']
+        self.assertTrue(strikes)
+        self.assertFalse([strike for strike in strikes if steps[strike - 1]['action'] == 'set_aura'])
 
 
 class TakenHitStackCompareTest(unittest.TestCase):
@@ -2459,6 +2506,14 @@ class ActiveSelfBuffAttackProcTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 proc_scenario(PRIMALIST_FIXTURE, {**self.entry(), **bad})
+
+
+def load_tests(loader, tests, pattern):
+    from importlib import import_module
+    for name in ('test_striker_spell_trials', 'test_taken_hit_block', 'test_per_stack_chance',
+                 'test_taken_hit_volley'):
+        tests.addTests(loader.loadTestsFromModule(import_module(name)))
+    return tests
 
 
 if __name__ == '__main__':

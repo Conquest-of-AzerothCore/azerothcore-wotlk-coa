@@ -15,6 +15,10 @@ FIRST_LABEL = 'ally interact first'
 REFUSED_LABEL = 'ally interact refused'
 ACCEPTED_LABEL = 'ally interact accepted'
 BLINK_LABEL = 'ally interact'
+UNGROUPED_LABEL = 'ally interact ungrouped'
+GROUPED_LABEL = 'ally interact grouped'
+GATE_LABEL = 'gate'
+AURA_METRICS = ('aura', 'aura_apply_count')
 LOCKOUT_WAIT_LABEL = 'ally lockout wait'
 RELOCATE_STEP_YD = 20.0
 RECORD_LABEL = 'record'
@@ -28,6 +32,7 @@ class AllyInteract:
     bearing: float | None = None
     bearing_tolerance: float = DEFAULT_BEARING_TOLERANCE
     judged_spell: int | None = None
+    aura: int | None = None
 
 
 def number(raw, key: str) -> float:
@@ -37,11 +42,16 @@ def number(raw, key: str) -> float:
 
 
 def parse(raw) -> AllyInteract:
-    keys = {'entry', 'lockout_aura', 'return_yd', 'bearing', 'bearing_tolerance', 'judged_spell'}
+    keys = {'entry', 'lockout_aura', 'return_yd', 'bearing', 'bearing_tolerance', 'judged_spell', 'aura'}
     if not isinstance(raw, dict) or not set(raw) <= keys or isinstance(raw.get('entry'), bool) \
             or not isinstance(raw.get('entry'), int) or raw['entry'] <= 0:
         raise ValueError(f'ally_interact is {{"entry": creature, "lockout_aura"?, "return_yd"?, "bearing"?, '
-                         f'"bearing_tolerance"?, "judged_spell"?}}, not {raw!r}')
+                         f'"bearing_tolerance"?, "judged_spell"?, "aura"?}}, not {raw!r}')
+    if 'aura' in raw:
+        aura = raw['aura']
+        if set(raw) != {'entry', 'aura'} or isinstance(aura, bool) or not isinstance(aura, int) or aura <= 0:
+            raise ValueError(f'ally_interact aura is a spell id, alone with the entry, not {raw!r}')
+        return AllyInteract(raw['entry'], aura=aura)
     lockout = raw.get('lockout_aura')
     if lockout is not None and (isinstance(lockout, bool) or not isinstance(lockout, int) or lockout <= 0):
         raise ValueError(f'ally_interact lockout_aura is a spell id, not {lockout!r}')
@@ -74,6 +84,10 @@ def lockout(value: AllyInteract) -> bool:
     return value.lockout_aura is not None
 
 
+def aura_read(value: AllyInteract) -> bool:
+    return value.aura is not None
+
+
 def judged_spell(value: AllyInteract) -> int | None:
     return value.lockout_aura if value.judged_spell is None else value.judged_spell
 
@@ -93,6 +107,12 @@ def check(spec, value):
             or spec.attack_swings or spec.setup_casts:
         raise ValueError(f'{spec.spell} ally_interact needs a grouped {ACTOR} as the measured actor, a self-cast '
                          f'trigger, no setup casts and no swings')
+    if aura_read(value) and (not spec.cast_in_before or spec.metric not in AURA_METRICS
+                             or spec.fields != {'spell': value.aura}):
+        raise ValueError(f'{spec.spell} ally_interact aura casts in both phases and reads the {ACTOR}\'s '
+                         f'{" or ".join(AURA_METRICS)} of {value.aura}')
+    if aura_read(value):
+        return
     if lockout(value) and (not spec.cast_in_before or spec.cast_power is None or spec.metric != 'aura_apply_count'
                            or spec.fields != {'spell': judged_spell(value)}):
         raise ValueError(f'{spec.spell} ally_interact lockout casts in both phases with cast_power and reads the '
@@ -117,6 +137,9 @@ def relocated(actor: str, distance: float) -> list[dict]:
 
 def phase_steps(spec, value: AllyInteract, after: bool) -> list[dict]:
     from profile import CASTER
+    if aura_read(value):
+        return ([{'action': 'group', 'actor': CASTER, 'target': ACTOR}] if after
+                else [{'action': 'leave_group', 'actor': ACTOR}])
     if not lockout(value) or after:
         return []
     return ([{'action': 'set_power', 'actor': CASTER, 'power': 0, 'value': spec.cast_power},
@@ -130,7 +153,9 @@ def phase_steps(spec, value: AllyInteract, after: bool) -> list[dict]:
 
 def after_trigger_steps(spec, value: AllyInteract, after: bool) -> list[dict]:
     from profile import CASTER
-    steps = [{'action': 'wait', 'label': 'gate', 'ms': SETTLE_MS}]
+    steps = [{'action': 'wait', 'label': GATE_LABEL, 'ms': SETTLE_MS}]
+    if aura_read(value):
+        return steps + [gossip(value, GROUPED_LABEL if after else UNGROUPED_LABEL)]
     if not lockout(value):
         return steps + [gossip(value, BLINK_LABEL)] if after else []
     if after:
@@ -227,9 +252,32 @@ def blink_fixtures(spec, value: AllyInteract, scenario: dict):
            if value.bearing is not None else ''))
 
 
+def cast_time_ms(class_file: dict, spell: int) -> int:
+    from pathlib import Path
+    from profile import DBC_DIR
+    from values import dataset, facts_of
+    from tooltip import Records
+    return facts_of(Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR)))), spell).cast_time_ms
+
+
+def aura_fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
+    gate_ms = cast_time_ms(class_file, spec.trigger_spell) + SETTLE_MS
+    for step in scenario['steps']:
+        if step['action'] == 'wait' and step.get('label') == GATE_LABEL:
+            step['ms'] = gate_ms
+    scenario['contract'] += (
+        f' In the before phase the grouped {ACTOR} leaves the caster\'s group (native group disband), the caster casts '
+        f'and, {gate_ms} ms later (cast time plus {SETTLE_MS} ms), the {ACTOR} interacts with {value.entry} (native '
+        f'gossip_hello within the interaction distance, no walk): the ungrouped control. In the after phase the {ACTOR} '
+        f'is grouped again and interacts the same way. The judged readings are the {ACTOR}\'s {spec.metric} of '
+        f'{value.aura}.')
+
+
 def fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
     from hits import MAX_ACCELERATED_SCENARIO_MS, timed
-    if lockout(value):
+    if aura_read(value):
+        aura_fixtures(class_file, spec, value, scenario)
+    elif lockout(value):
         lockout_fixtures(class_file, spec, value, scenario)
     else:
         blink_fixtures(spec, value, scenario)
@@ -239,6 +287,8 @@ def fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
 
 
 def model(spec, value: AllyInteract) -> dict:
+    if aura_read(value):
+        return {NAME: {'aura': value.aura, 'control': 'ungrouped'}}
     if lockout(value):
         if value.judged_spell is None:
             return {NAME: {'lockout_aura': value.lockout_aura}}

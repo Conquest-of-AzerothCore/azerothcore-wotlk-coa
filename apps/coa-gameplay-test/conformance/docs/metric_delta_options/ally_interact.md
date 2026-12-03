@@ -17,8 +17,16 @@ the interaction distance of the creature with `ally_offsets`, so the step does n
   before phase's trigger and try come 0.9 x the DBC duration of `A` after the first try (refused), the after phase's
   1.1 x after it (accepted). The builder sets the first wait and refuses an `expire_ms` that misplaces the accepted
   try, naming the one that fits.
+- `{"entry": N, "aura": A}` (aura read, ADR 1516): `cast_in_before: true` and the ally's `aura` or `aura_apply_count`
+  of `A`. The before phase is the ungrouped control: the ally leaves the caster's group (`leave_group`), the caster
+  casts the trigger and the ally interacts; the after phase groups the ally again (`group`) and repeats. Each
+  interaction waits the trigger's DBC cast time plus 1500 ms after the cast.
 
 The scenario timeout is recomputed with the added waits. Absent, the scenario is unchanged.
 
 Sun Cleric: Sun Gate 802161 `ally_blink` (ledger row 327, claim 2: the ally blinks 25 yd forward) and
 `ally_lockout` (row 328: "Allies can only use Sun Gate every $802148d", refused at 81 s, accepted at 99 s).
+
+Knight of Xoroth: Dreadsteed Portal 804774 (claim 340, "Allies can interact with the portal to mount a Dreadsteed"):
+the portal 50268 casts 23161 on a grouped interacting player (`AscensionXorothSummons.cpp:175-183`). An exploratory
+read of a draft entry (lot T6, 2026-12-03) gave 0 ungrouped and 1 grouped; the entry and its proof are lot M4's.

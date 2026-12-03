@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "name": "Imprison and Hellbound Leash last 6 sec and 8 sec on players",
+  "contract": "Imprison 801067 reads 'Imprison a Demon for $d (6 sec vs players)' and Hellbound Leash 804168 'forcing it to do your bidding for $d (8 sec vs players)'. Server Spell.dbc (/srv/coa/server-data/dbc, sha256 4e4ed9ba) has no player duration field: DurationIndex 9 (30000 ms) and 5 (300000 ms) are the creature durations, so the player durations come from the tooltip text. The diminishing-returns player limit capped both at 10000 ms; the class OnCalcMaxDuration hook (AscensionXorothAbilities.cpp) sets 6000 and 8000 ms when the aura owner is player-controlled, before that limit applies. Each target is an enemy level 60 Warlock player in Metamorphosis 47241 (creature type Demon), a separate one per spell so the first spell's immunity cannot refuse the second. The remaining duration is read after each cast time; the pre-fix reads were about 9200 and 9694 ms.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "knight",
+      "race": 1,
+      "class": 17,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "imprisoned",
+      "race": 2,
+      "class": 9,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "leashed",
+      "race": 2,
+      "class": 9,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "pvp",
+      "actor": "knight",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "imprisoned",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "leashed",
+      "enabled": true
+    },
+    {
+      "action": "wait",
+      "label": "pvp settle",
+      "ms": 500
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 801067
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 804168
+    },
+    {
+      "action": "set_aura",
+      "actor": "knight",
+      "spell": 823764,
+      "stacks": 1,
+      "label": "Spell penetration so no partial resist shortens the read"
+    },
+    {
+      "action": "learn",
+      "actor": "imprisoned",
+      "spell": 47241
+    },
+    {
+      "action": "cast",
+      "actor": "imprisoned",
+      "spell": 47241,
+      "target": "imprisoned"
+    },
+    {
+      "action": "wait",
+      "label": "Metamorphosis makes the imprisoned Warlock a Demon",
+      "ms": 500
+    },
+    {
+      "action": "learn",
+      "actor": "leashed",
+      "spell": 47241
+    },
+    {
+      "action": "cast",
+      "actor": "leashed",
+      "spell": 47241,
+      "target": "leashed"
+    },
+    {
+      "action": "wait",
+      "label": "Metamorphosis makes the leashed Warlock a Demon",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "knight",
+      "spell": 801067
+    },
+    {
+      "action": "cast",
+      "actor": "knight",
+      "spell": 801067,
+      "target": "imprisoned"
+    },
+    {
+      "action": "wait",
+      "label": "Imprison cast time and settle",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Imprison lasts 6 sec on a Demon player (remaining after the cast)",
+      "actor": "imprisoned",
+      "metric": "aura_duration_ms",
+      "spell": 801067,
+      "caster": "knight",
+      "min": 4000,
+      "max": 6000
+    },
+    {
+      "action": "set_power",
+      "actor": "knight",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "knight",
+      "spell": 804168
+    },
+    {
+      "action": "cast",
+      "actor": "knight",
+      "spell": 804168,
+      "target": "leashed",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Hellbound Leash cast time and settle",
+      "ms": 3300
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Hellbound Leash lasts 8 sec on a Demon player (remaining after the cast)",
+      "actor": "leashed",
+      "metric": "aura_duration_ms",
+      "spell": 804168,
+      "caster": "knight",
+      "min": 6000,
+      "max": 8000
+    }
+  ]
+}

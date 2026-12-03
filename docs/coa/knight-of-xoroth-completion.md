@@ -37,12 +37,15 @@ archived removal notice. The active Black Shield uses its base absorb; only Curs
 Shieldgore grants the additional +2 Stamina term. Sieger doubles either shield below 35% health.
 Suffuse retains base 200 plus 10% Stamina, 5% AP and 20% defense rating, using the explicit current
 tooltip and record 69189 (2026-07-23). Defense rating means the rating field, not total defense skill.
+Its active effect also reduces the Knight's damage taken by 10%: an owner value (Q-kx-8 c, 2026-12-03) with
+no recovered source, to be adjusted later (ADR 0019).
 
 The coefficient table has 65 exact effect slots, including separate Hellmaw direct/periodic terms,
 owned summon Firebolt/Imp Rush and the described triggered helpers. SQL removes stock bonus coefficients
-for these rows and actual-result copies. Shieldgore adds block value one for one; its exact private
-coefficient was not recovered, so this is an explicit local choice. Existing rank base points and native
-level scaling remain. Sever's native 142-to-804079 value forwarding is retained for all ten ranks.
+for these rows and actual-result copies. Shieldgore adds block value one for one (owner ruling Q-kx-1,
+2026-12-03). Existing rank base points and native level scaling remain, except that the Hellfire Reprimand
+Firebolt deals 40% of Strength with no base value (owner ruling Q-kx-13 a, ADR 0020). Sever's native
+142-to-804079 value forwarding is retained for all ten ranks.
 
 ## Finite effects and proc ownership
 
@@ -86,7 +89,8 @@ ten enemies within ten yards; Unbound Inferno uses an eight-yard area around the
 Native immunity, phase and target checks remain; several reconstructed area limits are local choices.
 
 Legion's Presence grants raid damage, plus the separate imp Fire/health bonuses. Demonic Grit reduces
-incoming damage and increases summon health. Infernal Bulwark absorbs 20% of the damage left after a
+the damage taken by the owner's imps by 10% (rank 1) or 20% (rank 2) and increases summon health (owner
+ruling Q-kx-3 b, ADR 0018). Infernal Bulwark absorbs 20% of the damage left after a
 real block. Resolve updates Strength from half the block rating, retaining native Strength-to-hit
 rating. Live owned imp GUIDs determine block, Strength, damage reduction, critical-block chance and
 the Abyssal Rage discount. Blood stacks update the owner's Buckler health bonus.
@@ -119,6 +123,86 @@ are handled. Hellbound has two sixty-second charges and forbids full mounted-com
 its short ride. Path scales mounted attacks and the native forward jump; the local jump scaling
 affects the native speed parameter and needs in-game movement acceptance. The portal accepts its owner
 or raid members within five yards, alive and out of combat.
+
+Xorothian Warsteed keeps its own 20% speed whatever the riding skill, and Stirrups add to that 20% (owner
+ruling Q-kx-4 a, ADR 0021). Hellfire Advance is refused in combat (Q-kx-5 a, ADR 0022). With Mounted
+Champion known, a Warsteed cast starts a ten-second cooldown on the Warsteed (Q-kx-10 b, ADR 0023). Seething
+Strikes and Inferno Blast treat any harmful Fire damage-over-time or leech aura, from any caster, as Burning
+(Q-kx-2 a, ADR 0017 and 0024). Burning Rage is usable under Gouge-type effects (Q-kx-6 b, ADR 0025).
+
+## Conformance pass (class 17)
+
+Count of record: **412 of 414** claim parts (99.5%): 410 at status 1, one at status 4 (claim 346), one at status 5
+(claim 81); 2 not final (claims 248 and 263). The working record is `.agents/plans/knight-of-xoroth-conformance`
+(gitignored, on the workstation); the per-class decisions are the ADRs in
+[`docs/adr/conformance/knight-of-xoroth/`](../adr/conformance/knight-of-xoroth/README.md).
+
+| Part | What ran | Result |
+|---|---|---|
+| Class-end pair `final01` | runs `20261203-141039` and `20261203-142948`, build `54d03e13` | 390 of 414; 24 not final |
+| Post-pair close | focused pair `20261203-150625`, `20261203-150756` (82 scenarios), build `190aaf2b` | 412 of 414 |
+
+Build `54d03e13` is worldserver sha256 `54d03e13902f95648459a4c0c7e038dad16dd0637e9d6114240251726590ea1b`; `190aaf2b` is
+the same sources built in another worktree path. The 24 not-final parts were 19 unproven and 5 flips. Every label of the
+focused pair was ok in both runs.
+
+The 19 unproven claims were 15 hit-ratio parts that ran at the class file's pilot trial counts instead of the counts
+their proves had been sized for, 3 expectations written before main's crit-damage change (PR 14653: aura 163 scales
+the bonus only), and 1 stale rank label (claim 85). The fixes are test-side only (`classes/knight_of_xoroth.json`
+and `classes/knight_of_xoroth_clauses.json`); the post-pair close changed no server code. Flips 231, 266 and 320 are
+fixed and passed five of five; the source stage at the close passed (69 passed, 0 failed).
+
+Not final, with causes:
+
+- 248 (`801042` heal_duration): a creature corpse left by the previous scenario in the same lane makes the control
+  phase's Flay Corpse succeed, so its global cooldown refuses the treatment phase's Sever. Reproduced in a one-lane
+  diagnostic. The fix needs a harness change (despawn corpses at scenario end) or a tool option, which is a shared
+  tool decision, not made here.
+- 263 (`801065` proc_rate, avoided blocked): in one run 2 part, 6846 attacks taken against 6509 blocked and 335 missed
+  (2 swings unaccounted). Not reproduced in six diagnostic runs; the cause is not established (the three counters are
+  read one step per world update, a hypothesis not proven).
+
+Standing claims:
+
+- 81 (status 5, owner ruling Q-kx-15 b): a follow-up PR is owed (engine hook, a new kind and the finished-class
+  rerun). Fierce Blow 975011 can be blocked but cannot be dodged, parried or missed (DBC attributes and code read;
+  not tested in game).
+- 346 (status 4): Hellfire Advance 804788 "launches forward 30 yds" is client-simulated and no lab read was
+  available; the server packet speeds give 22.6 yd on level ground with the core gravity. A computed deviation from the
+  tooltip, kept as an open observation.
+- 262 (Suffuse `801063`): the tooltip names the duration of another spell and no source gives the percent. Owner
+  ruling Q-kx-8 c of 2026-12-03 sets the damage reduction to 10% as a provisional value, to be adjusted when a source
+  is found (Knight of Xoroth ADR 0019).
+
+Owner rulings of 2026-12-03 (12 cards, decision C-100): Q-kx-1 keep 1:1; Q-kx-2 any harmful Fire damage-over-time is
+Burning (ADRs 0017 and 0024); Q-kx-3 summons take the tooltip's reduction (ADR 0018); Q-kx-4 Warsteed keeps its own
+20% (ADR 0021); Q-kx-5 Hellfire Advance is refused in combat (ADR 0022); Q-kx-6 Burning Rage is usable under
+Gouge-type effects (ADR 0025); Q-kx-8 Suffuse 10% (ADR 0019); Q-kx-10 the Mounted Champion fix is Knight-only (ADR
+0023); Q-kx-12 Gash is unobtainable and its Torn Flesh entries are removed; Q-kx-13 Firebolt 800444 deals Strength only
+(ADR 0020); Q-kx-14 keep claim 156's behaviour (no change); Q-kx-15 b as above.
+
+Finished-class rerun waived (owner ruling C-112, 2026-12-03). The source stage prints the engine rerun of every
+finished class because the diff touches `Unit.cpp` and `Spell.cpp`; the owner waived it because neither change can
+reach another class. Only the Knight was tested (the class-end pair). The two guards:
+
+- `Unit.cpp` `GetAscensionConditionalCombatModifier`: the "against Burning targets" branch runs only for
+  `condition == 30` and `getClass() == CLASS_FLESHWARDEN`; every other class and condition takes the unchanged path.
+- `Spell.cpp` `CheckCasterAuras`: the knockout-mechanic allowance applies only when
+  `GetFirstSpellInChain(spellId) == 520295` (Burning Rage), in both stun-aura loops.
+
+The short rerun was stopped before it finished and no record of it is claimed. The finished-class records map was not
+edited: the owner's choice of record (O-4, ADR 1438) is not recorded for this class; the pair's two `compare` outputs
+(build `54d03e13`) with the focused pair's `compare` folders layered on top, as merged for the tally, are the candidate.
+
+Class 17 is registered in `FINISHED_CLASSES` and `GENERATIONS` of
+`apps/coa-gameplay-test/conformance/snapshots.py` with `snapshots/knight_of_xoroth.json` (2546 generated files: 2545
+scenarios plus `manifest.json`).
+
+Observations, not changed: `RescheduleEvent(804703, 3s)` in `AscensionXorothContracts.cpp:681` and
+`ScheduleEvent(300398, 10s)` in `AscensionXorothAbilities.cpp:608` pass spell ids above 65535 to the 16-bit `EventId`
+of `EventMap` (the compiler warns of the overflow; pre-existing since 2026-09-09; `ScheduleEvent(id, ...)` at
+`AscensionXoroth.cpp:173` takes spell ids as well); Unleash Apocalypse chaining (801037) reaches further than its
+script's 8 yd through the engine's jump.
 
 ## Installation boundary
 

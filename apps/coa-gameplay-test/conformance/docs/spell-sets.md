@@ -15,6 +15,10 @@
   triggers it ([ADR 0094](../../../../docs/adr/0094-conformance-triggered-rank-chains-come-from-the-dbc.md)). The
   rule is the same for every class (`classes.triggered_chains`), and `passives.progression_ranks` reads the same
   chains.
+- A multi-rank row of `AscensionTalentReplacementData.h` (`TalentReplacements`) chains its later ranks to its first
+  replacement rank (`classes.talent_replacement_chains`); a header row of the same first spell wins, and a single-rank
+  row never chains. An `@s:` mark of that first rank reads the rank reached at the class file level
+  ([ADR 1500](../../../../docs/adr/1500-talent-replacement-ranks-are-chains-in-the-conformance-tool.md)).
 - `passive` is attribute bit 0x40 of the `Spell.dbc` record.
 - `class_spells(..., extra_spells=())` adds base spells that `CharacterAdvancement` lacks (ADR 0016), with ranks
   from the same header and `required_level` the `Spell.dbc` `BaseLevel` of the base spell. A listed spell already in

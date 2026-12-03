@@ -11,11 +11,11 @@ from unittest import mock
 import compare
 from classes import PROGRESSION_HEADER as HEADER, ClassSpell, class_spells, table_rows
 from passives import (ALIASED_REASON_MARKER, AURA_STATE_METRIC, FAMILIES, MAX_SPELLMOD, PARRY_CHANCE, PASSIVE_DELTA,
-                      PHRASES, STAT_EXACT_METRIC, STAT_METRIC, MetricPlan, NotModelled, PassiveTarget,
+                      PHRASES, REMOVED_EFFECT, STAT_EXACT_METRIC, STAT_METRIC, MetricPlan, NotModelled, PassiveTarget,
                       active_class_ranks, classify, crit_plans, effect_override, family_of, literal_token,
                       named_targets, own_token, passive_effects, passive_scenario, reference_spell, stat_after_token)
 from procs import proc_scenario
-from profile import CASTER, load_fixture_class_file, spell_power_label, stat_label
+from profile import CASTER, load_class_file, load_fixture_class_file, spell_power_label, stat_label
 from tooltip import Displayed, Records
 from values import TARGET, dataset
 import schemas
@@ -1257,6 +1257,58 @@ class DisabledForeignEffectProbeTest(unittest.TestCase):
                 (probe,) = self.probes(disabled)
                 self.assertEqual(probe.reason, '')
                 self.assertEqual(probe.fields, {'effect': 1, 'spell': self.TARGET_SPELL})
+
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class RemovedOwnEffectPassiveTest(unittest.TestCase):
+    CHOP_SHOP = 704953
+    BOUNDLESS_FURY = 704954
+
+    @classmethod
+    def setUpClass(cls):
+        cls.class_file = load_class_file(17)
+
+    def without(self, spell_id: int, effect: int) -> dict:
+        kept = [entry for entry in self.class_file['removed_own_effects']
+                if (entry['spell'], entry['effect']) != (spell_id, effect)]
+        return {**self.class_file, 'removed_own_effects': kept}
+
+    def effect(self, class_file: dict, spell_id: int, effect: int):
+        spell = ClassSpell(spell_id, '', (spell_id,), spell_id, 1, True)
+        return next(found for found in passive_effects(class_file, spell) if found.effect == effect)
+
+    def test_a_removed_own_effect_is_unmodelled_with_no_plan(self):
+        for spell_id in (self.CHOP_SHOP, self.BOUNDLESS_FURY):
+            with self.subTest(spell=spell_id):
+                effect = self.effect(self.class_file, spell_id, 1)
+                self.assertEqual(effect.reason, 'unmodelled: ' + REMOVED_EFFECT)
+                self.assertEqual(effect.plans, ())
+
+    def test_without_the_entry_the_effect_is_read_as_a_spell_modifier(self):
+        for spell_id in (self.CHOP_SHOP, self.BOUNDLESS_FURY):
+            with self.subTest(spell=spell_id):
+                effect = self.effect(self.without(spell_id, 1), spell_id, 1)
+                self.assertEqual(effect.family, 'P1')
+                self.assertTrue(effect.plans)
+
+    def test_an_already_unmodelled_removed_effect_keeps_its_reason(self):
+        witch_hunter = load_class_file(15)
+        evil_doers = 681328
+        self.assertIn((evil_doers, 0), {(entry['spell'], entry['effect'])
+                                        for entry in witch_hunter['removed_own_effects']})
+        effect = self.effect(witch_hunter, evil_doers, 0)
+        self.assertEqual(effect.reason, 'unmodelled: no own token and no sibling token with equal points')
+
+    def test_chop_shop_keeps_no_passive_scenario(self):
+        spell = ClassSpell(self.CHOP_SHOP, '', (self.CHOP_SHOP,), self.CHOP_SHOP, 1, True)
+        scenario, expectations = passive_scenario(self.class_file, spell)
+        self.assertIsNone(scenario)
+        self.assertEqual({(expectation.label, expectation.check) for expectation in expectations},
+                         {(f'{self.CHOP_SHOP} e0', 'unmodelled'), (f'{self.CHOP_SHOP} e1', 'unmodelled')})
+        mutant, checks = passive_scenario(self.without(self.CHOP_SHOP, 1), spell)
+        self.assertIsNotNone(mutant)
+        self.assertIn(PASSIVE_DELTA, {expectation.check for expectation in checks})
 
 
 if __name__ == '__main__':

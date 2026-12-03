@@ -23,12 +23,14 @@ bool First(AuraEffect const* effect)
 class aura_ascension_xoroth_lifecycle : public AuraScript
 {
     PrepareAuraScript(aura_ascension_xoroth_lifecycle);
-    void Calculate(AuraEffect const* effect, int32& amount, bool&)
+    void Calculate(AuraEffect const* effect, int32& amount, bool& canBeRecalculated)
     {
         Player* player = Owner(GetCaster());
         if (!player)
             return;
         uint32 id = GetId();
+        if (id == 804703 && effect->GetEffIndex() == EFFECT_0)
+            canBeRecalculated = false;
         if (id == 520294 && effect->GetEffIndex() == EFFECT_1)
             amount = int32(amount * (1 + .2f * State(player).blood));
         if (id == 805680 && effect->GetEffIndex() == EFFECT_0)
@@ -41,15 +43,20 @@ class aura_ascension_xoroth_lifecycle : public AuraScript
         if (id == 803889)
             amount = int32(amount * (1 + .2f * State(player).fire));
         if (id == 804785 && effect->GetEffIndex() == EFFECT_0)
-            if (AuraEffect const* mount = player->GetAuraEffect(804703, EFFECT_0))
-                amount += mount->GetAmount();
+            if (player->GetAuraEffect(804703, EFFECT_0))
+                amount += Amount(804703, EFFECT_0);
         if (id == 801019 && effect->GetEffIndex() == EFFECT_1)
             amount = player->HasAura(300386) ? Amount(300386, 0) : 0;
     }
     void Apply(AuraEffect const* effect, AuraEffectHandleModes)
     {
         if (GetId() == 804703 && effect->GetEffIndex() == EFFECT_1)
+        {
+            int32 const own = Amount(804703, EFFECT_0);
+            if (AuraEffect* speed = GetAura()->GetEffect(EFFECT_0); speed && speed->GetAmount() != own)
+                speed->ChangeAmount(own);
             GetTarget()->UpdateSpeed(MOVE_RUN, true);
+        }
         if (!First(effect))
             return;
         Player* player = Owner(GetCaster());
@@ -77,7 +84,11 @@ class aura_ascension_xoroth_lifecycle : public AuraScript
         if (id == 524913)
             SetRemainingUses(GetAura(), 5);
         if (id == 524920)
-            SetRemainingUses(GetAura(), uint8(6 + State(player).fire));
+        {
+            int32 uses = 6 + int32(State(player).fire);
+            player->ApplySpellMod(id, SPELLMOD_CHARGES, uses);
+            SetRemainingUses(GetAura(), uint8(std::max(uses, 0)));
+        }
         if (id == 712294)
         {
             if (player->HasAura(706502) && !player->HasSpell(504581))
@@ -98,6 +109,9 @@ class aura_ascension_xoroth_lifecycle : public AuraScript
         if (!player)
             return;
         uint32 id = GetId();
+        if (id == 712294 && effect->GetEffIndex() == EFFECT_2 && !player->HealthAbovePct(75) &&
+            !player->HealthBelowPct(35))
+            PreventDefaultAction();
         if (id == 804703 && effect->GetEffIndex() == EFFECT_2)
         {
             PreventDefaultAction();

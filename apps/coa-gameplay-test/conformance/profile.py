@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from typing import Mapping
 
+from classes import PROGRESSION_HEADER, reached_replacement_ranks
 from tooltip import (BONUS_HEALING, BONUS_HEALING_READER, DAMAGE_MULTIPLIER_READER, MAX_MANA_VARIABLE,
                      SKILL_PER_LEVEL, TOKEN_READS, CasterStats)
 
@@ -499,7 +500,9 @@ def bonus_healing_label(class_file: dict) -> str | None:
 def character_of(class_file: dict, skills: dict[int, float]) -> dict:
     return {'level': class_file['level'], 'skills': skills, 'weapon_subclass': weapon_subclass(class_file),
             'race': class_file.get('race'), 'class_id': class_file.get('class_id'),
-            'token_reads': token_reads(class_file), 'readers': frozenset(tooltip_readers(class_file))}
+            'token_reads': token_reads(class_file), 'readers': frozenset(tooltip_readers(class_file)),
+            'replacement_ranks': reached_replacement_ranks(PROGRESSION_HEADER, class_file.get('class_id'),
+                                                           class_file['level'])}
 
 
 def caster_stats_from(measured: Mapping[str, float], class_file: dict,
