@@ -24714,6 +24714,141 @@
           }
         }
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 801059,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "spell": 704452,
+      "name": "Rain of Chaos (the rain burns the dummy for its stated total over 9 seconds)",
+      "variant": "rain_total",
+      "label_suffix": "rain_total",
+      "quote": "now calls down a Rain of Chaos.",
+      "gate_spell": 704452,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 801006,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "phase_auras": [
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 182.4,
+      "tolerance": 3.0,
+      "void_on_cast_failure": true,
+      "observe_source": "Rain of Chaos 801006 Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA periodic damage, BasePoints 74 + DieSides 3 (75..77), amplitude 3000 ms, duration index 105 = 9000 ms, radius index 13 = 10 yd (Spell.dbc, SpellDuration.dbc, SpellRadius.dbc); a Flames of Xoroth 801059 cast with exactly 6 Demonfire and 704452 known casts 801006 on the caster (AscensionXorothAbilities.cpp:610-611). The periodic damage of 801006 on the dummy 3 yd from the caster is read after the rain ends.",
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (a Hellfire Imp about 10 yd from the caster is sacrificed: the cast runs)",
+      "variant": "sac_in",
+      "label_suffix": "sac_in",
+      "quote": "Hellfire Imps sacrificed in this way leave behind corpses.",
+      "target": "caster",
+      "trigger_spell": 805677,
+      "cast_in_before": false,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 805677
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805677 Sacrificial Circle Effect[0] SPELL_EFFECT_TRIGGER_SPELL at TARGET_UNIT_SRC_AREA_ALLY, RadiusIndex 18 = 15 yd (SpellRadius.dbc); its cast check refuses the cast with SPELL_FAILED_CASTER_AURASTATE (22) unless an own Hellfire Imp 50301 stands within the radius (AscensionXorothSummons.cpp:224-235). A real Call: Hellfire Imp 804883 raises the imp beside the caster; the caster is moved dx yd along x away from the dummy right before the cast (the imp follows at 1.15 x the owner speed but is still near its first place), and the count of Sacrificial Circle casts that ran is read.",
+      "relocate_before_trigger": {
+        "dx": -10
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805677,
+      "name": "Sacrificial Circle (a Hellfire Imp about 20 yd from the caster is out of the 15 yd radius: the cast is refused)",
+      "variant": "sac_out",
+      "label_suffix": "sac_out",
+      "quote": "Hellfire Imps sacrificed in this way leave behind corpses.",
+      "target": "caster",
+      "trigger_spell": 805677,
+      "cast_in_before": false,
+      "learn": [
+        805677,
+        804883
+      ],
+      "setup_casts": [
+        804883
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 805677
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            805677,
+            22
+          ]
+        ]
+      },
+      "observe_source": "805677 Sacrificial Circle Effect[0] SPELL_EFFECT_TRIGGER_SPELL at TARGET_UNIT_SRC_AREA_ALLY, RadiusIndex 18 = 15 yd (SpellRadius.dbc); its cast check refuses the cast with SPELL_FAILED_CASTER_AURASTATE (22) unless an own Hellfire Imp 50301 stands within the radius (AscensionXorothSummons.cpp:224-235). A real Call: Hellfire Imp 804883 raises the imp beside the caster; the caster is moved dx yd along x away from the dummy right before the cast (the imp follows at 1.15 x the owner speed but is still near its first place), and the count of Sacrificial Circle casts that ran is read.",
+      "relocate_before_trigger": {
+        "dx": -20
+      }
     }
   ],
   "player_observations": [],
