@@ -279,7 +279,85 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 300927,
+      "name": "Reflective Shield (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 300927 Reflective Shield has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 300927 without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 500168,
+      "name": "Raise Shield (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 500168 Raise Shield has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 500168 without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 503350,
+      "name": "Advance (requires Line Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Line Formation",
+      "observe_source": "Spell.dbc 503350 Advance has CasterAuraSpell 803130 (Line Formation); caster_aura_gate attempts 503350 without Line Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 500257,
+      "name": "Shield Challenge (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 500257 Shield Challenge has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 500257 without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 504151,
+      "name": "Knight's Calling (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 504151 Knight's Calling has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 504151 without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 707170,
+      "name": "Turn the Blade (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 707170 Turn the Blade has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 707170 without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 800313,
+      "name": "Brace (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 800313 Brace has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 800313 without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 802188,
+      "name": "Counter Stance (requires Assault Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Assault Formation",
+      "observe_source": "Spell.dbc 802188 Counter Stance has CasterAuraSpell 803417 (Assault Formation); caster_aura_gate attempts 802188 without Assault Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 802198,
+      "name": "Shrug It Off (requires Line Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Line Formation",
+      "observe_source": "Spell.dbc 802198 Shrug It Off has CasterAuraSpell 803130 (Line Formation); caster_aura_gate attempts 802198 without Line Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 802304,
+      "name": "Net Throw (requires Assault Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Assault Formation",
+      "observe_source": "Spell.dbc 802304 Net Throw has CasterAuraSpell 803417 (Assault Formation); caster_aura_gate attempts 802304 without Assault Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 806220,
+      "name": "Linebreaker (requires Line Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Line Formation",
+      "observe_source": "Spell.dbc 806220 Linebreaker has CasterAuraSpell 803130 (Line Formation); caster_aura_gate attempts 806220 without Line Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
