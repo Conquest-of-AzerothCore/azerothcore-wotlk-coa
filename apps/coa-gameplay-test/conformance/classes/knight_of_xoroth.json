@@ -376,7 +376,11 @@
       "proc_spell_source": "the handler casts Firebolt 800444 and Hellfire Reprimand Fire 578318 from the imp at its target (Cast(GetTarget(), target, 800444), AscensionXorothEvents.cpp:198-201)",
       "events_per_proc": 1,
       "handler": "Call: Hellfire Imp 804883 raises a Hellfire Imp 50301, which receives the aura 800443 from its owner at summon (AscensionXorothSummons.cpp:156, Cast(player, me, 800443)). aura_ascension_xoroth_event Check case 800443 (AscensionXorothEvents.cpp:47-49) passes an outgoing damaging hit of the imp that is not a Derived spell when the owner knows 706565 and roll_chance_i(ProcChance of 706565 = 20) succeeds; spell_proc 800443 has Chance 100 (rev_20261003_10_coa_script_rolled_proc_chance.sql) so the script roll is the only one, and no cooldown.",
-      "internal_cooldown_ms": 0
+      "internal_cooldown_ms": 0,
+      "presence_read": {
+        "entry": 50301,
+        "spell": 800443
+      }
     },
     {
       "aura": 804345,
