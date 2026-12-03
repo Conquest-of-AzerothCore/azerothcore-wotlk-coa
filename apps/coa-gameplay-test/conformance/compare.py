@@ -62,8 +62,8 @@ from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
 from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK, DELTA_SANITY_FACTOR,
-                   PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, chance_of, event_chance, rate_band,
-                   residual_note, wilson_interval)
+                   PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, STRIKER_SPELL_TRIALS, chance_of,
+                   event_chance, rate_band, residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1662,6 +1662,21 @@ def reduction_baseline_judgement(base: Verdict, baseline_trials: float | None,
     return None
 
 
+def striker_spell_unblocked(model: dict, values: dict[str, float]) -> str | None:
+    added = model.get(STRIKER_SPELL_TRIALS)
+    guard = added['guard'] if added else {}
+    if not guard:
+        return None
+    logs = sum(values[label] for label in added['logs'])
+    count, highest = values.get(guard['spell_damage_count']), values.get(guard['spell_damage_max'])
+    if count is None or highest is None:
+        return f'no {added["spell"]} block guard reads'
+    if count != logs or highest > 0:
+        return (f'{count:g} damage events of {added["spell"]} for {logs:g} logs, the highest {highest:g}: not every '
+                f'added trial was a fully blocked hit')
+    return None
+
+
 def heal_spoiled(guards: dict[str, str], run: Run) -> str:
     overheal = run.values[guards['ally total']] - run.values[guards['ally effective']]
     caster = run.values[guards['caster effective']]
@@ -1723,7 +1738,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     totals = dict.fromkeys(wanted[1:], 0.0)
     events = 0.0
     counted, without_aura, unmeasured, reasons, ungranted, spoiled = [], [], [], [], [], []
-    imbalanced, stateless = [], []
+    imbalanced, stateless, unblocked = [], [], []
     granted = 0
     per_part: list[tuple[dict[str, float], float]] = []
     baseline_trials = baseline_events = None
@@ -1755,6 +1770,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                               f'so a capped gain was not read)')
         elif heal_guards and heal_spoiled(heal_guards, run):
             spoiled.append(f'{run.key} ({heal_spoiled(heal_guards, run)})')
+        elif striker_spell_unblocked(part.model, run.values):
+            unblocked.append(f'{run.key} ({striker_spell_unblocked(part.model, run.values)})')
         elif target_state_missing(part.model, run.values):
             stateless.append(f'{run.key} ({target_state_missing(part.model, run.values)})')
         elif balance and attack_imbalance(balance, run.values):
@@ -1797,6 +1814,10 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                        explanation=f'not every heal of the trigger was an effective heal on the ally in '
                                    f'{", ".join(spoiled)}: the trials would hold heals that never roll, so the proc '
                                    f'rate is not judged')
+    if unblocked:
+        return replace(base, status='unmeasured', expected=0.0,
+                       explanation=f'the added striker spell trials were not all fully blocked hits in '
+                                   f'{", ".join(unblocked)}, so the proc rate is not judged')
     if stateless:
         return replace(base, status='unmeasured', expected=0.0,
                        explanation=f'the dummy did not hold the trigger\'s health state through the trials in '

@@ -81,6 +81,7 @@ MIN_DETECTABLE = 'min_detectable'
 SIZED_ATTEMPTS = 'sized_attempts'
 EVENTS_BASELINE = 'events_baseline_per_attempt'
 CHANCE_REDUCTION = 'chance_reduction'
+STRIKER_SPELL_TRIALS = 'striker_spell_trials'
 TRIAL_FIELD = 'trial'
 EFFECTIVE_HEAL = 'effective_heal'
 HEAL_POOL = 2000000000
@@ -748,6 +749,7 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
     trigger_spells(entry)
     trigger_lands_no_hit(entry)
     counts_effective_heals(entry)
+    striker_spell_trials(entry)
     chance = proc_chance(class_file, entry)
     needed = band_trials_needed(chance / 100) if entry.get('band') else trials_needed(chance / 100)
     from proc_avoided import is_avoided
@@ -1174,6 +1176,67 @@ def added_trial_steps(entry: dict) -> list[dict]:
              **(critical_fields(entry) if term['metric'] == LANDED_HIT_METRIC else {})} for label, term in terms.items()]
 
 
+def striker_spell_trials(entry: dict) -> dict | None:
+    added = entry.get(STRIKER_SPELL_TRIALS)
+    if added is None:
+        return None
+    from proc_avoided import is_avoided
+    spell = added.get('spell') if isinstance(added, dict) else None
+    if not isinstance(added, dict) or not is_avoided(entry) or counts_stacks(entry) \
+            or set(added) != {'spell', 'source'} or isinstance(spell, bool) or not isinstance(spell, int) \
+            or spell <= 0 or not isinstance(added['source'], str) or not added['source'].strip():
+        raise ValueError(f'Proc {entry["aura"]} {STRIKER_SPELL_TRIALS} is {{"spell", "source"}} on an avoided trigger '
+                         f'without stack events')
+    return added
+
+
+def striker_spell_log_label(entry: dict, striker: str, baseline: bool = False) -> str:
+    trials = baseline_labels(entry['aura'])['trials'] if baseline else proc_measurements(entry['aura'])['trials']
+    return f'{trials} {striker_spell_trials(entry)["spell"]} logs {striker}'
+
+
+def striker_spell_guard_labels(entry: dict) -> dict[str, str]:
+    from proc_avoided import blocks
+    if not blocks(entry):
+        return {}
+    spell = striker_spell_trials(entry)['spell']
+    return {metric: f'{entry["aura"]} proc {spell} {metric}' for metric in ('spell_damage_count', 'spell_damage_max')}
+
+
+def striker_spell_steps(entry: dict, baseline: bool = False) -> list[dict]:
+    if striker_spell_trials(entry) is None:
+        return []
+    from proc_avoided import striker_ids
+    spell = striker_spell_trials(entry)['spell']
+    steps = [measurement(striker_spell_log_label(entry, striker, baseline), CASTER, 'spell_log_count', spell=spell,
+                         caster=striker, target=CASTER) for striker in striker_ids(entry)]
+    if baseline:
+        return steps
+    return steps + [measurement(label, CASTER, metric, spell=spell, caster_entry=entry['trigger']['striker_entry'],
+                                target=CASTER) for metric, label in striker_spell_guard_labels(entry).items()]
+
+
+def striker_spell_model(entry: dict) -> dict:
+    from proc_avoided import striker_ids
+    return {'spell': striker_spell_trials(entry)['spell'],
+            'logs': [striker_spell_log_label(entry, striker) for striker in striker_ids(entry)],
+            'guard': striker_spell_guard_labels(entry)}
+
+
+def striker_spell_rule(entry: dict) -> str:
+    added = striker_spell_trials(entry)
+    trigger = entry['trigger']
+    rule = (f'; the {added["spell"]} hits of every striker {trigger["striker_entry"]} at the caster are trials too '
+            f'({added["source"]}): spell_log_count of {added["spell"]} per striker, added to the trials of the '
+            f'reading, its held baseline subtracted like the swings')
+    from proc_avoided import blocks
+    if blocks(entry):
+        rule += (f'; every {added["spell"]} hit must be a fully blocked damage event (spell_damage_count of '
+                 f'{added["spell"]} from strikers {trigger["striker_entry"]} equal to the logs and spell_damage_max '
+                 f'0), otherwise the part is unmeasured')
+    return rule
+
+
 STREAMS_FIELD = 'streams'
 
 
@@ -1286,7 +1349,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         steps += aura_steps(entry, class_file)
     elif avoided:
         from proc_avoided import baseline_steps
-        steps = baseline_steps(entry, plan, entry.get('baseline', False) and part == 0) + aura_steps(entry, class_file)
+        steps = (baseline_steps(entry, plan, entry.get('baseline', False) and part == 0)
+                 + striker_spell_steps(entry, baseline=True) + aura_steps(entry, class_file))
     elif taken_baseline:
         steps = taken_hit_baseline_steps(entry, plan) + aura_steps(entry, class_file)
     elif attack_baseline:
@@ -1304,6 +1368,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     steps += attempt_steps(class_file, entry, plan, labels)
     if limit is None:
         steps += added_trial_steps(entry) + event_steps(entry) + energize_steps(entry) + excluded_trial_steps(entry)
+        steps += striker_spell_steps(entry)
         steps += heal_guard_steps(entry)
     steps += proc_target_state.end_steps(aura, target_state) if target_state else []
     if entry.get('aura_on_minion'):
@@ -1380,6 +1445,13 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
             model[ATTACK_BALANCE] = attack_balance(labels['trials'], labels['attempts'], blocks(entry))
         if miss_exclusion_model(entry, labels['trials']):
             model['miss_exclusion'] = miss_exclusion_model(entry, labels['trials'])
+        if striker_spell_trials(entry):
+            from proc_avoided import striker_ids
+            model['readings'][0]['labels'] += striker_spell_model(entry)['logs']
+            model['baseline']['added_trials'].update({
+                striker_spell_log_label(entry, striker): striker_spell_log_label(entry, striker, baseline=True)
+                for striker in striker_ids(entry)})
+            model[STRIKER_SPELL_TRIALS] = striker_spell_model(entry)
     if control:
         model['baseline'] = {**baseline_labels(aura), 'attempts': baseline_attempts(plan.chance_pct),
                              CONTROL_WEAPON: entry[CONTROL_WEAPON], 'control_item': control['item'],
@@ -1416,6 +1488,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                  f'events counted on every dummy')
     if counts_stacks(entry):
         rule += stack_rule(entry, baseline_attempts(plan.chance_pct))
+    if striker_spell_trials(entry):
+        rule += striker_spell_rule(entry)
     if events_baseline(entry):
         rule += events_baseline_rule(entry, plan)
     elif reduces_chance(entry):
