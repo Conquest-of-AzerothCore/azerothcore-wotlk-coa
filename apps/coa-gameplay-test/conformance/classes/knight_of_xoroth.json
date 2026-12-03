@@ -26489,12 +26489,39 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 300391,
+      "name": "Hellish Rebuke (the fiery explosion strikes up to 5 nearby enemies)",
+      "kind": "fixed_count",
+      "variant": "explosion_targets",
+      "label_suffix": "explosion_targets",
+      "quote": "fiery explosion on up to",
+      "expected": 4,
+      "radius": 10,
+      "cast_target": "caster",
+      "metric": "spell_damage_count",
+      "cast_spell": 804011,
+      "target_rank": 804011,
+      "repeats": 5,
+      "settle_ms": 1600,
+      "cast_power": 1000,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "weapon_set": "War",
+      "radius_reason": "Hellish Rebuke 804011 has MaxAffectedTargets 5 (the tooltip's $804011i) and its school damage Effect[1] is retargeted to TARGET_UNIT_SRC_AREA_ENEMY with SpellRadius index 13 (RadiusMax 10.0 yd, server DBC set; AscensionXorothContracts.cpp:250-257).",
+      "observe_source": "Demon's Blood gain with 300391 known rolls Chance(300391) and then casts the explosion 804011 on the player (AscensionXoroth.cpp:168-169; the chance half of the clause is the explosion_rate entry). The explosion is cast at the caster here, as the explosion_damage entry casts it, with 6 enemies inside 10 yd (the dummy the harness calls primary, the 4 more that make the stated 5, and 1 more) and one dummy 5 yd beyond the radius: exactly 5 of the 6 must be struck by 804011 (spell_damage_count 804011 on each: the primary and 4 extras), the one extra beyond the cap and the one beyond the radius unhit. Five casts, because the cap keeps a random 5 of the 6 enemies inside the radius (MaxAffectedTargets) and the verdict judges the casts that struck the primary: it is left out of a cast with probability 1/6, of all five with 1.3e-4. Spell penetration 823764 on the caster keeps resists out of the count."
     }
   ],
   "value_links": [
     {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"},
     {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"},
-    {"label": "573448 effect_value #0", "checked_by": ["573448 targets behaviour_fixed_count"], "arithmetic": "$801003i of 'Burn up to $801003i enemies' is MaxAffectedTargets 6 of the visual helper 801003 (AscensionXorothAbilities.cpp:27, 565); Flames of Xoroth 573448 and every rank (801059, 802411-802415) carry MaxAffectedTargets 0 in the server DBC set. Mentor ruling M-10-A4 (owner rule live over DBC over tooltip text, the server follows the DBC): live struck more than 6 enemies per cast (distinct targets of 5 to 19 in the raw combat logs), so the stated 6 is text to align, not a cap; the fixed_count entry targets measures that all ten enemies of the cone are struck, the beyond-radius and the behind-the-caster dummies unhit (ADR 0610)"}
+    {"label": "573448 effect_value #0", "checked_by": ["573448 targets behaviour_fixed_count"], "arithmetic": "$801003i of 'Burn up to $801003i enemies' is MaxAffectedTargets 6 of the visual helper 801003 (AscensionXorothAbilities.cpp:27, 565); Flames of Xoroth 573448 and every rank (801059, 802411-802415) carry MaxAffectedTargets 0 in the server DBC set. Mentor ruling M-10-A4 (owner rule live over DBC over tooltip text, the server follows the DBC): live struck more than 6 enemies per cast (distinct targets of 5 to 19 in the raw combat logs), so the stated 6 is text to align, not a cap; the fixed_count entry targets measures that all ten enemies of the cone are struck, the beyond-radius and the behind-the-caster dummies unhit (ADR 0610)"},
+    {"label": "300391 effect_value #1", "checked_by": ["300391 explosion_targets behaviour_fixed_count"], "arithmetic": "$804011i of 'a fiery explosion on up to $804011i nearby enemies' is MaxAffectedTargets 5 of Hellish Rebuke 804011 (server DBC set), whose school damage effect is retargeted to TARGET_UNIT_SRC_AREA_ENEMY with SpellRadius index 13 (10 yd, AscensionXorothContracts.cpp:250-257); the explosion_targets entry casts it with 6 enemies inside 10 yd and counts the targets of 804011 per cast: the primary and 4 extras (5 in all) on every cast, the sixth and the dummy beyond 10 yd unhit"}
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
