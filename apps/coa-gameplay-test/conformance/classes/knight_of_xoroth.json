@@ -17733,6 +17733,327 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "War Pig 705020 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 1 (Physical), BasePoints 3 + 1 = 4 ($s1). Void Zone 92559 (Effect[0] SCHOOL_DAMAGE, SchoolMask 1 Physical, BasePoints 999 + 1 = 1000, DieSides 1, DmgClass 0: no roll, no attack power term, so it neither misses, crits nor meets armor) is cast at the dummy in both phases and learned by the caster as a precondition fixture. The Knight of Xoroth class tuning aura 887005 (Effect[0] aura 341, RealPointsPerLevel -0.4 x (60 - 10) = -20% at level 60) and the dummy's physical mitigation scale the hit (the control reading is about 730, judged only as the ratio); spell_damage_total is a running total, so the after reading is the control hit plus 1.04 times it: ratio 2.04 within 0.02, which excludes 1.0 (no effect) and 2.08 (8 percent)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578119,
+      "name": "Meatsaw (with Gash it applies Torn Flesh)",
+      "variant": "torn_flesh",
+      "label_suffix": "torn_flesh",
+      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
+      "trigger_spell": 578119,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 800341,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Meatsaw 578119 tooltip: the sentence applies Torn Flesh 800341 while 514169 (Gash, Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger spell 800341, ProcChance 100) is known. A real Meatsaw at the dummy before and after a real learn of 514169; Torn Flesh 800341 cast by the caster is read on the dummy: 0 without Gash, 1 with it.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_spell": 514169,
+      "cast_power": 1000
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300395,
+      "name": "Boiling Blood (healing received +25% aura after a Suffuse cast)",
+      "variant": "healing_amount",
+      "label_suffix": "healing_amount",
+      "quote": "Casting Suffuse now increases your healing received by $300394s1% for the first $300394d of it's duration.",
+      "trigger_spell": 801063,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 300394,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boiling Blood 300395 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 300394 (AscensionXorothAbilities.cpp:585-586 casts 300394 on the caster for a Suffuse 801063 cast while 300395 is known). 300394 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 24 + 1 = 25 ($300394s1), DurationIndex 32 = 6000 ms ($300394d). A real Suffuse with 3 Demonfire at the caster before and after a real learn of 300395.",
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 300395
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300395,
+      "name": "Boiling Blood (the healing received aura lasts 6 s)",
+      "variant": "healing_duration",
+      "label_suffix": "healing_duration",
+      "quote": "Casting Suffuse now increases your healing received by $300394s1% for the first $300394d of it's duration.",
+      "trigger_spell": 801063,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 300394
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boiling Blood 300395 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 300394 (AscensionXorothAbilities.cpp:585-586 casts 300394 on the caster for a Suffuse 801063 cast while 300395 is known). 300394 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 24 + 1 = 25 ($300394s1), DurationIndex 32 = 6000 ms ($300394d). A real Suffuse with 3 Demonfire at the caster before and after a real learn of 300395.",
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 300395
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300395,
+      "name": "Boiling Blood (a 1000 Greater Heal on the caster reads 1250 after a Suffuse)",
+      "variant": "healing_taken",
+      "label_suffix": "healing_taken",
+      "quote": "Casting Suffuse now increases your healing received by $300394s1% for the first $300394d of it's duration.",
+      "trigger_spell": 801063,
+      "metric": "spell_healing_taken",
+      "fields": {
+        "spell": 2050,
+        "target": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 1250,
+      "tolerance": 0.5,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Boiling Blood 300395 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 300394 (AscensionXorothAbilities.cpp:585-586 casts 300394 on the caster for a Suffuse 801063 cast while 300395 is known). 300394 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 24 + 1 = 25 ($300394s1), DurationIndex 32 = 6000 ms ($300394d). A real Suffuse with 3 Demonfire at the caster before and after a real learn of 300395. The healing received of a 1000 Greater Heal 2050 read on the caster right after the cast: 1000 before, 1000 plus 25% after.",
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 300395
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705018,
+      "name": "Dismemberment (a Demonfire spender lowers the target's healing received by 20%)",
+      "variant": "healing_amount",
+      "label_suffix": "healing_amount",
+      "quote": "Damaging abilities that spend Demonfire now reduces the target's healing received by $705019s1% for $705019d.",
+      "trigger_spell": 803900,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 705019,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": -20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dismemberment 705018 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 705019 (AscensionXorothAbilities.cpp:454-455 casts 705019 on the target of a Demonfire spender, Skulltaker 803900 here, while 705018 is known). 705019 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints -21 + 1 = -20 ($705019s1 = 20), DurationIndex 31 = 8000 ms ($705019d). A real Skulltaker with 1 Demonfire at the dummy before and after a real learn of 705018; 705019 cast by the caster is read on the dummy.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705018
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705018,
+      "name": "Dismemberment (the healing received debuff lasts 8 s)",
+      "variant": "healing_duration",
+      "label_suffix": "healing_duration",
+      "quote": "Damaging abilities that spend Demonfire now reduces the target's healing received by $705019s1% for $705019d.",
+      "trigger_spell": 803900,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 705019,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Dismemberment 705018 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 705019 (AscensionXorothAbilities.cpp:454-455 casts 705019 on the target of a Demonfire spender, Skulltaker 803900 here, while 705018 is known). 705019 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints -21 + 1 = -20 ($705019s1 = 20), DurationIndex 31 = 8000 ms ($705019d). A real Skulltaker with 1 Demonfire at the dummy before and after a real learn of 705018; 705019 cast by the caster is read on the dummy.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 705018
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803334,
+      "name": "Melt (armor reduced by 4% per Demonfire consumed: 3 consumed, -12)",
+      "variant": "armor_amount",
+      "label_suffix": "armor_amount",
+      "quote": "Incinerate an enemy with hellish flames, reducing their Armor by $704217s1% per Demonfire consumed$?s680900[ and increasing their damage taken from your Blade of Xoroth and Flames of Xoroth by $680900s1%][] for $d.",
+      "trigger_spell": 803334,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803334,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": -12,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Melt 803334 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT misc 1 (armor), BasePoints 0 + 1; the cast script sets the amount to -4 per Demonfire consumed (AscensionXorothAbilities.cpp:426-427) with 704217 Effect[0] aura 107 BasePoints -5 + 1 = -4 ($704217s1 = 4). DurationIndex 106 = 24000 ms ($d). A real Melt with 3 Demonfire at the dummy: the aura amount is -12 and lasts 24 s.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803334,
+      "name": "Melt (the armor reduction lasts 24 s)",
+      "variant": "armor_duration",
+      "label_suffix": "armor_duration",
+      "quote": "Incinerate an enemy with hellish flames, reducing their Armor by $704217s1% per Demonfire consumed$?s680900[ and increasing their damage taken from your Blade of Xoroth and Flames of Xoroth by $680900s1%][] for $d.",
+      "trigger_spell": 803334,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803334,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 24000,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Melt 803334 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT misc 1 (armor), BasePoints 0 + 1; the cast script sets the amount to -4 per Demonfire consumed (AscensionXorothAbilities.cpp:426-427) with 704217 Effect[0] aura 107 BasePoints -5 + 1 = -4 ($704217s1 = 4). DurationIndex 106 = 24000 ms ($d). A real Melt with 3 Demonfire at the dummy: the aura amount is -12 and lasts 24 s.",
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578119,
+      "name": "Meatsaw (with Gash the Torn Flesh damage ticks hit the dummy)",
+      "variant": "torn_flesh_damage",
+      "label_suffix": "torn_flesh_damage",
+      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
+      "trigger_spell": 578119,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 800341
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Second design for the torn_flesh entry: Torn Flesh 800341 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE; with Gash 514169 learned a real Meatsaw must be followed by damage events of 800341 from the caster. Read as the caster's damage events of 800341 after a real Meatsaw before and after a real learn of 514169.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_spell": 514169,
+      "cast_power": 1000,
+      "after_at_least": 1
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 578119,
+      "name": "Meatsaw (Gash is applied on the caster once learned)",
+      "variant": "gash_applied",
+      "label_suffix": "gash_applied",
+      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
+      "trigger_spell": 578119,
+      "metric": "aura",
+      "fields": {
+        "spell": 514169,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control for the torn_flesh entries: Gash 514169 is a passive spell (Attributes PASSIVE) whose aura sits on the caster after the learn, so a missing Torn Flesh is not a missing learn.",
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 514169,
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
