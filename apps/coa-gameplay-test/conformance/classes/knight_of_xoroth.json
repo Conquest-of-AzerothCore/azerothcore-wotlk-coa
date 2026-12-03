@@ -18046,6 +18046,25 @@
         ]
       ],
       "observe_source": "573035 Hellfire Resolve Effect[0] aura 23 PERIODIC_TRIGGER_SPELL (amplitude 4000) triggers 573075 (Effect[0] aura 29 SPELL_AURA_MOD_STAT Strength, Effect[1] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT misc 160, BasePoints 7 + 1 = 8, the $s2 of the tooltip); Refresh (AscensionXoroth.cpp:221) sets 573075's Effect[0] to the combat rating Block (CR_BLOCK) / 2 while 573035 is held and Contracts.cpp:586 reads the same. Block rating comes from the enchant aura 80434 (+15 Shield Block Rating, aura 189 MOD_RATING, MiscValue 16 = CR_BLOCK) set on the caster in both phases with its Effect[0] amount forced to 1000, a precondition fixture, so 573035 is the only thing that changes between the phases. 573075 Effect[1] aura 220 gives hit rating (misc 160) 8% of Strength: Strength 128 + 500 = 628 after the learn gives 50.24; the melee hit rating (CR_HIT_MELEE 5) read before (class fixture 10000) and after learning 573035."
+    },
+    {
+      "kind": "radius_edge",
+      "spell": 805074,
+      "name": "Call: Hellfire Abyssal (damage radius 8 yd)",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Call down a Hellfire Abyssal from the sky to crash down upon the targeted $a2 yd area,",
+      "gate_spell": 805074,
+      "cast_spell": 805074,
+      "hit_spell": 805074,
+      "hit_metric": "spell_damage_count",
+      "power": 1000,
+      "radius": 8,
+      "dummy_reach": 1.275,
+      "repeats": 1,
+      "settle_ms": 1500,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, Templar 1161 run 20261112-053731), the object size term of the area test; the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "$a2 = 8 yd (Spell.dbc 805074 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE TargetA 16 TARGET_DEST_TARGET_ENEMY area, EffectRadiusIndex 14 = 8 yd, SpellRadius 14 RadiusMin 8). Rage 1000 is set before the cast. Dummies stand 0.5 yd inside and 0.5 yd beyond the edge (radius plus the dummy combat reach) from the primary target: the damage hit 805074 lands on the primary and the inside dummy only."
     }
   ],
   "player_observations": [],
