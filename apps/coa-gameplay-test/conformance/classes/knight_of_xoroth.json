@@ -21482,6 +21482,2969 @@
       "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1). Control: the same Chainwhip at the same Humanoid that casts nothing leaves the full 20000 ms less the elapsed 600 ms, within 1000 of 19400."
     },
     {
+      "kind": "metric_delta",
+      "spell": 300388,
+      "name": "Torn Flesh (periodic damage of 2 Shieldgore casts at attack power 416: 5 ticks each)",
+      "variant": "tick_total",
+      "label_suffix": "tick_total",
+      "quote": "causing the target to bleed for ${($800341d*1000/$800341T1)*($800341m1+$AP*0.075)} over $800341d.",
+      "trigger_spell": 804353,
+      "gate_spell": 300388,
+      "target": "dummy",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800341,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 750,
+      "tolerance": 15.0,
+      "wait_ms": 15800,
+      "expire_ms": 16000,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 804353,
+          "target": "dummy",
+          "delay_ms": 15600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "300388 Effect[0] aura 42 PROC_TRIGGER_SPELL trigger 800341; Shieldgore 804353 casts Torn Flesh 800341 at its target while 300388 is held (AscensionXorothAbilities.cpp:449). 800341 (DBC /srv/coa/server-data/dbc): Effect[0] SPELL_AURA_PERIODIC_DAMAGE BasePoints 19, DieSides 1 (+1), RealPointsPerLevel 1.0, BaseLevel 17, SpellLevel 17, amplitude 3000 ms, DurationIndex 8 = 15000 ms (5 ticks), Mechanic 15 bleed, school Physical. SpellEffectInfo::CalcValue (SpellInfo.cpp:480-499): 19 + int((60 - 17) x 1.0) + 1 = 63 at level 60; the server adds 0.075 x the attack power (AscensionXorothData.h row 800341 effect 0: ap 0.075; ModifySpellEffectBaseValue, AscensionXorothContracts.cpp:564-575), the $AP*0.075 of the 300388 tooltip. Bleed ticks are not reduced by armor (Unit.cpp:2496-2503). Damage-done factor 0.8 on the caster's damage (class tuning aura 887005 Effect[0] -20% at level 60, ADR 0009). Attack power 416 (reference: 3 x 60 + 2 x STR 128 - 20; the Defiance read of the companion entry ap_ref is judged in the same run)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300388,
+      "name": "Torn Flesh (the attack power of the caster in the Defiance weapon set: 416)",
+      "variant": "ap_ref",
+      "label_suffix": "ap_ref",
+      "quote": "causing the target to bleed for ${($800341d*1000/$800341T1)*($800341m1+$AP*0.075)} over $800341d.",
+      "trigger_spell": 804353,
+      "gate_spell": 300388,
+      "target": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 416,
+      "expected": 416,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "weapon_set": "Defiance",
+      "observe_source": "The caster's attack power in the Defiance weapon set (one-hand sword 2027 and shield 2451) read in both phases: 3 x level 60 + 2 x STR 128 - 20 = 416, the reference attack power of the class file (reference_stats); the tick_total entry derives its expectation from it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705018,
+      "variant": "heal_received",
+      "label_suffix": "heal_received",
+      "name": "Dismemberment (a heal the enemy player receives after a Demonfire spender is 20% smaller)",
+      "quote": "Damaging abilities that spend Demonfire now reduces the target's healing received by $705019s1% for $705019d.",
+      "trigger_spell": 803900,
+      "gate_spell": 705018,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        9840
+      ],
+      "enemy_cast_wait_ms": 7500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 9840,
+        "target": "enemy"
+      },
+      "cast_power": 1000,
+      "cast_in_before": true,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 156,
+      "expected": 124.8,
+      "expected_ratio": 0.8,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "phase_since": true,
+      "observe_source": "Dismemberment 705018 Effect[0] aura 42 PROC_TRIGGER_SPELL trigger 705019 (AscensionXorothAbilities.cpp:454-455 casts 705019 on the target of a Demonfire spender, Skulltaker 803900 with 1 Demonfire, while 705018 is known). 705019 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints -21 + 1 = -20 ($705019s1), DurationIndex 31 = 8000 ms ($705019d). Healing reduction is not touched by the class damage factor 887005 (damage only). The heal read follows the Witch Doctor Hex of Death heal_cut entry (706557): an enemy player (race 2, PvP flagged) puts Rejuvenation 9840 on itself (78 every 3000 ms for 15000 ms, a HoT that does not crit) and its own heal events are read. Both phases cast a real Skulltaker 803900 at the enemy with 1 Demonfire (500906) and 823764 on the caster; 705018 is learned between them. 500 ms after the strike the enemy casts the Rejuvenation; its ticks come 3000 and 6000 ms later, both inside the 8000 ms debuff, and the read 7500 ms after the cast stops before the third tick (9000 ms, past the debuff). Each phase is read from its own trigger cast (phase_since); expire_ms 9000 lets the control Rejuvenation run out before the treatment snapshot. Control (705018 not known): 2 x 78 = 156. Treatment: 2 x floor(78 x 0.8) = 124, the ratio 0.795 against 0.8 within 0.01 (the integer tick moves it by 0.005; a missing cut reads 1.0, a doubled one 0.6)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "name": "Chainwhip (an interrupted Chainwhip is ready again 16500 ms later: the second cast runs, 2 casts)",
+      "variant": "refund_after",
+      "label_suffix": "refund_after",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 503365,
+          "target": "dummy",
+          "delay_ms": 16500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            503365,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. Interrupt (the dummy channels Evocation 12051 before the cast), attempt 500 ms after the refunded end 16000: 2 casts. A refund under 17.5% (cooldown over 16500 ms) leaves the attempt refused.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "name": "Chainwhip (an interrupted Chainwhip is not ready 15500 ms later: the second cast is refused, 1 cast)",
+      "variant": "refund_before",
+      "label_suffix": "refund_before",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 503365,
+          "target": "dummy",
+          "delay_ms": 15500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            503365,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. Interrupt, attempt 500 ms before the refunded end 16000: refused, 1 cast. A refund over 22.5% (cooldown under 15500 ms) lets the attempt run. With refund_after the share lies between 17.5% and 22.5%, the stated 20%.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "name": "Chainwhip (without an interrupt the cooldown still runs 16500 ms later: the second cast is refused, 1 cast)",
+      "variant": "no_refund_early",
+      "label_suffix": "no_refund_early",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 503365,
+          "target": "dummy",
+          "delay_ms": 16500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            503365,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. No interrupt (the dummy casts nothing): the cooldown is the full 20000 ms, the attempt at 16500 ms is refused, 1 cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "name": "Chainwhip (without an interrupt the second cast runs once the 20000 ms cooldown has ended, 2 casts)",
+      "variant": "no_refund_late",
+      "label_suffix": "no_refund_late",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 503365,
+          "target": "dummy",
+          "delay_ms": 20500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            503365,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. No interrupt: the attempt 500 ms after the full 20000 ms cooldown runs, 2 casts (the attempt mechanism works)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "quote": "Every $t1 sec, the enemy will suffer ${$m1+0} Physical damage.",
+      "measure_actor": "caster",
+      "before_expected": 0,
+      "wait_ms": 5600,
+      "name": "Chains of Malice (the damage events of one cast total 212.4: 6 ticks of 48.5 x 0.8, less the dummy's armor)",
+      "variant": "tick_damage",
+      "label_suffix": "tick_damage",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803185,
+        "target": "dummy",
+        "critical": false
+      },
+      "expected": 212.4,
+      "tolerance": 6.4,
+      "observe_source": "Chains of Malice 803185 (DBC /srv/coa/server-data/dbc): Effect[0] SPELL_AURA_PERIODIC_DAMAGE BasePoints 15, DieSides 2, RealPointsPerLevel 1.0, BaseLevel 28, SpellLevel 28, EffectAmplitude 1000 ms ($t1 = 1 sec), DurationIndex 28 = 5000 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD (a first tick at the cast: 4 ticks in 3550 ms, ticks_3550), Physical school, no bleed mechanic. SpellEffectInfo::CalcValue (SpellInfo.cpp:480-517): 15 + int((60 - 28) x 1.0) + a roll of 1 to 2 = 48 or 49 at level 60, mean 48.5 ($m1; the tooltip adds no attack power or spell power term, +0). The caster's damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Physical periodic damage is reduced by the dummy's armor (Unit.cpp:2485-2506, SpellAuraEffects.cpp:6660-6664; no bleed mechanic): armor 528 at level 60 against a level 60 caster (the dummy_armor entry reads it in the same run), reduction 528 / (85 x 60 + 400) = 0.0961, 0.0961 / 1.0961 = 0.08759 (mitigation.armor_reduction, the formula the hit_mean models use). One real cast at the dummy 8 yd away (later casts at a dummy already dragged to the caster tick fewer times, pilot e5b-06: 6, 3, 2 ticks), spell penetration 823764 and -100% critical modifier 16255 on the caster, non-critical ticks only. Per cast: 6 ticks x 48.5 x 0.8 x (1 - 0.08759) = 212.4 (210.2 with the 48 roll, 214.6 with the 49 roll); the band 3% of 212.4 holds both rolls and the integer rounding of a tick, and excludes a missing 0.8 factor (265.5) and a doubled one (136). "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "quote": "Every $t1 sec, the enemy will suffer ${$m1+0} Physical damage.",
+      "measure_actor": "caster",
+      "before_expected": 0,
+      "wait_ms": 5600,
+      "name": "Chains of Malice (a full cast ticks 6 times: the first tick at the cast, then every 1 sec for 5 sec)",
+      "variant": "ticks_full",
+      "label_suffix": "ticks_full",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803185,
+        "target": "dummy"
+      },
+      "expected": 6,
+      "tolerance": 0,
+      "observe_source": "Chains of Malice 803185 Effect[0] EffectAmplitude 1000 ms over DurationIndex 28 = 5000 ms with SPELL_ATTR5_EXTRA_INITIAL_PERIOD: ticks at 0, 1000, 2000, 3000, 4000 and 5000 ms (the ticks_3550 entry reads 4 by 3550 ms). One real cast at the dummy, the damage events of 803185 on the dummy 5600 ms after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803185,
+      "weapon_set": "War",
+      "trigger_spell": 803185,
+      "target": "dummy",
+      "dummy_distance": 8.0,
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "quote": "Every $t1 sec, the enemy will suffer ${$m1+0} Physical damage.",
+      "measure_actor": "dummy",
+      "before_expected": 528,
+      "wait_ms": 500,
+      "name": "Chains of Malice (the dummy's armor is 528)",
+      "variant": "dummy_armor",
+      "label_suffix": "dummy_armor",
+      "metric": "armor",
+      "fields": {},
+      "expected": 528,
+      "tolerance": 0.5,
+      "observe_source": "The armor of the dummy (creature 36) read in both phases: 528 at level 60, the value tick_damage's armor reduction is derived from."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 573448,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 573448,
+      "name": "Flames of Xoroth (direct hit over 30 casts, attack power 416, spell power 0)",
+      "variant": "direct_base",
+      "label_suffix": "direct_base",
+      "quote": "Burn up to $801003i enemies in front of you for ${$m1+0+$spfi*0.45+$AP*.15} Fire damage.",
+      "gate_spell": 573448,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573448,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 9536.4,
+      "expected": 19072.8,
+      "tolerance": 572.2,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573448 Flames of Xoroth (rank 60, SpellLevel 56, CasterAuraSpell 500906, ManaCost 150 = 15 Rage): Effect[0] SCHOOL_DAMAGE BasePoints 175, DieSides 39 (a roll of 1 to 39: mean 20), RealPointsPerLevel 2.1875: 175 + int((60 - 56) x 2.1875) = 183 + 20 = 203 (SpellInfo.cpp:480-517); AscensionXorothData.h:38 row {573448, effect 0, SP 0.45, AP 0.15} adds 0.45 x spell power + 0.15 x attack power in ModifySpellEffectBaseValue (AscensionXorothContracts.cpp:564-575), the tooltip's $spfi*0.45 + $AP*.15, and CalcValue truncates the sum to an integer (mean less 0.5). scripted_hit_factors root 801059 (AscensionXorothAbilities.cpp:384): x (1 + .5 x Demonfire consumed), 1 consumed: 1.5 (t6-1 ratios 1.5 at 1 against 3). The caster's damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed). Attack power 416 (reference) and spell power 0 (reference), QA Test auras 10031 (attack power) and 10030 (spell power) raised to 3000 for the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only; one enemy in front, so one hit per cast. 30 real casts 1700 ms apart in both phases (the learn is the only difference and changes nothing here: the metric is cumulative over the scenario): (203 + 0.15 x 416 - 0.5) x 1.5 x 0.8 = 317.88; expected 317.88 per hit x 30 casts per phase; the die rolls give 0.8% (30 casts) and 0.6% (60) at 1 sigma, the band 3% of the second reading holds both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 573448,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 573448,
+      "name": "Flames of Xoroth (direct hit over 30 casts, attack power 3416, spell power 0)",
+      "variant": "direct_ap",
+      "label_suffix": "direct_ap",
+      "quote": "Burn up to $801003i enemies in front of you for ${$m1+0+$spfi*0.45+$AP*.15} Fire damage.",
+      "gate_spell": 573448,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573448,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 25736.4,
+      "expected": 51472.8,
+      "tolerance": 1544.2,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573448 Flames of Xoroth (rank 60, SpellLevel 56, CasterAuraSpell 500906, ManaCost 150 = 15 Rage): Effect[0] SCHOOL_DAMAGE BasePoints 175, DieSides 39 (a roll of 1 to 39: mean 20), RealPointsPerLevel 2.1875: 175 + int((60 - 56) x 2.1875) = 183 + 20 = 203 (SpellInfo.cpp:480-517); AscensionXorothData.h:38 row {573448, effect 0, SP 0.45, AP 0.15} adds 0.45 x spell power + 0.15 x attack power in ModifySpellEffectBaseValue (AscensionXorothContracts.cpp:564-575), the tooltip's $spfi*0.45 + $AP*.15, and CalcValue truncates the sum to an integer (mean less 0.5). scripted_hit_factors root 801059 (AscensionXorothAbilities.cpp:384): x (1 + .5 x Demonfire consumed), 1 consumed: 1.5 (t6-1 ratios 1.5 at 1 against 3). The caster's damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed). Attack power 416 (reference) and spell power 0 (reference), QA Test auras 10031 (attack power) and 10030 (spell power) raised to 3000 for the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only; one enemy in front, so one hit per cast. 30 real casts 1700 ms apart in both phases (the learn is the only difference and changes nothing here: the metric is cumulative over the scenario): (203 + 0.15 x 3416 - 0.5) x 1.5 x 0.8 = 857.88; expected 857.88 per hit x 30 casts per phase; the die rolls give 0.8% (30 casts) and 0.6% (60) at 1 sigma, the band 3% of the second reading holds both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 573448,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 573448,
+      "name": "Flames of Xoroth (direct hit over 30 casts, attack power 416, spell power 3000)",
+      "variant": "direct_sp",
+      "label_suffix": "direct_sp",
+      "quote": "Burn up to $801003i enemies in front of you for ${$m1+0+$spfi*0.45+$AP*.15} Fire damage.",
+      "gate_spell": 573448,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573448,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 58136.4,
+      "expected": 116272.8,
+      "tolerance": 3488.2,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573448,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573448 Flames of Xoroth (rank 60, SpellLevel 56, CasterAuraSpell 500906, ManaCost 150 = 15 Rage): Effect[0] SCHOOL_DAMAGE BasePoints 175, DieSides 39 (a roll of 1 to 39: mean 20), RealPointsPerLevel 2.1875: 175 + int((60 - 56) x 2.1875) = 183 + 20 = 203 (SpellInfo.cpp:480-517); AscensionXorothData.h:38 row {573448, effect 0, SP 0.45, AP 0.15} adds 0.45 x spell power + 0.15 x attack power in ModifySpellEffectBaseValue (AscensionXorothContracts.cpp:564-575), the tooltip's $spfi*0.45 + $AP*.15, and CalcValue truncates the sum to an integer (mean less 0.5). scripted_hit_factors root 801059 (AscensionXorothAbilities.cpp:384): x (1 + .5 x Demonfire consumed), 1 consumed: 1.5 (t6-1 ratios 1.5 at 1 against 3). The caster's damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed). Attack power 416 (reference) and spell power 0 (reference), QA Test auras 10031 (attack power) and 10030 (spell power) raised to 3000 for the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only; one enemy in front, so one hit per cast. 30 real casts 1700 ms apart in both phases (the learn is the only difference and changes nothing here: the metric is cumulative over the scenario): (203 + 0.15 x 416 + 0.45 x 3000 - 0.5) x 1.5 x 0.8 = 1937.88; expected 1937.88 per hit x 30 casts per phase; the die rolls give 0.8% (30 casts) and 0.6% (60) at 1 sigma, the band 3% of the second reading holds both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 524897,
+      "name": "Implosion (direct hit over 30 casts, attack power 416, spell power 0)",
+      "variant": "direct_base",
+      "label_suffix": "direct_base",
+      "quote": "Explode with hellish fire, dealing ${$m2+0+$STR*0.25+$spfi*.5+$AP*.1} Fire damage to nearby enemies,",
+      "gate_spell": 524897,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 524897,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 10372.8,
+      "expected": 20745.6,
+      "tolerance": 622.4,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "524897 Implosion (SpellLevel 27, CasterAuraSpell 500906, RecoveryTime 40000 ms reset before every cast): Effect[1] SCHOOL_DAMAGE BasePoints 50, DieSides 45 (a roll of 1 to 45: mean 23), RealPointsPerLevel 2.15: 50 + int((60 - 27) x 2.15) = 120 + 23 = 143 (SpellInfo.cpp:480-517); AscensionXorothData.h:27 row {524897, effect 1, SP 0.5, AP 0.1, STR 0.25} adds 0.5 x spell power + 0.1 x attack power + 0.25 x Strength 128 (reference) in ModifySpellEffectBaseValue (AscensionXorothContracts.cpp:564-575), the tooltip's $STR*0.25+$spfi*.5+$AP*.1, and CalcValue truncates the sum to an integer (mean less 0.5). scripted_hit_factors root 524897 (AscensionXorothAbilities.cpp:382): x (1 + Demonfire consumed), 1 consumed: 2.0 (t6-1 ratio 2.0). The caster's damage-done factor 0.8 (aura 887005, ADR 0009). Demonfire 500906 is the cast precondition (set to 1 stack before every cast). Attack power 416 and spell power 0 (reference), auras 10031 and 10030 raised to 3000 for the stat arms. Spell penetration 823764 and -100% critical modifier 16255 on the caster; non-critical events only (the imps' own damage is another spell). 30 real casts 1700 ms apart in both phases (the metric is cumulative over the scenario): (120 + 23 + 0.25 x 128 + 0.1 x 416 - 0.5) x 2 x 0.8 = 345.76; expected 345.76 per hit x 30 casts per phase; the die rolls (12 percent of the base hit) give 0.6% (30 casts) at 1 sigma, the band 3% of the second reading holds both phases.",
+      "weapon_set": "Defiance"
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 524897,
+      "name": "Implosion (direct hit over 30 casts, attack power 3416, spell power 0)",
+      "variant": "direct_ap",
+      "label_suffix": "direct_ap",
+      "quote": "Explode with hellish fire, dealing ${$m2+0+$STR*0.25+$spfi*.5+$AP*.1} Fire damage to nearby enemies,",
+      "gate_spell": 524897,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 524897,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 24772.8,
+      "expected": 49545.6,
+      "tolerance": 1486.4,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "524897 Implosion (SpellLevel 27, CasterAuraSpell 500906, RecoveryTime 40000 ms reset before every cast): Effect[1] SCHOOL_DAMAGE BasePoints 50, DieSides 45 (a roll of 1 to 45: mean 23), RealPointsPerLevel 2.15: 50 + int((60 - 27) x 2.15) = 120 + 23 = 143 (SpellInfo.cpp:480-517); AscensionXorothData.h:27 row {524897, effect 1, SP 0.5, AP 0.1, STR 0.25} adds 0.5 x spell power + 0.1 x attack power + 0.25 x Strength 128 (reference) in ModifySpellEffectBaseValue (AscensionXorothContracts.cpp:564-575), the tooltip's $STR*0.25+$spfi*.5+$AP*.1, and CalcValue truncates the sum to an integer (mean less 0.5). scripted_hit_factors root 524897 (AscensionXorothAbilities.cpp:382): x (1 + Demonfire consumed), 1 consumed: 2.0 (t6-1 ratio 2.0). The caster's damage-done factor 0.8 (aura 887005, ADR 0009). Demonfire 500906 is the cast precondition (set to 1 stack before every cast). Attack power 416 and spell power 0 (reference), auras 10031 and 10030 raised to 3000 for the stat arms. Spell penetration 823764 and -100% critical modifier 16255 on the caster; non-critical events only (the imps' own damage is another spell). 30 real casts 1700 ms apart in both phases (the metric is cumulative over the scenario): (120 + 23 + 0.25 x 128 + 0.1 x 3416 - 0.5) x 2 x 0.8 = 825.76; expected 825.76 per hit x 30 casts per phase; the die rolls (12 percent of the base hit) give 0.6% (30 casts) at 1 sigma, the band 3% of the second reading holds both phases.",
+      "weapon_set": "Defiance"
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 524897,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 524897,
+      "name": "Implosion (direct hit over 30 casts, attack power 416, spell power 3000)",
+      "variant": "direct_sp",
+      "label_suffix": "direct_sp",
+      "quote": "Explode with hellish fire, dealing ${$m2+0+$STR*0.25+$spfi*.5+$AP*.1} Fire damage to nearby enemies,",
+      "gate_spell": 524897,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 524897,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 82372.8,
+      "expected": 164745.6,
+      "tolerance": 4942.4,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 524897,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "524897 Implosion (SpellLevel 27, CasterAuraSpell 500906, RecoveryTime 40000 ms reset before every cast): Effect[1] SCHOOL_DAMAGE BasePoints 50, DieSides 45 (a roll of 1 to 45: mean 23), RealPointsPerLevel 2.15: 50 + int((60 - 27) x 2.15) = 120 + 23 = 143 (SpellInfo.cpp:480-517); AscensionXorothData.h:27 row {524897, effect 1, SP 0.5, AP 0.1, STR 0.25} adds 0.5 x spell power + 0.1 x attack power + 0.25 x Strength 128 (reference) in ModifySpellEffectBaseValue (AscensionXorothContracts.cpp:564-575), the tooltip's $STR*0.25+$spfi*.5+$AP*.1, and CalcValue truncates the sum to an integer (mean less 0.5). scripted_hit_factors root 524897 (AscensionXorothAbilities.cpp:382): x (1 + Demonfire consumed), 1 consumed: 2.0 (t6-1 ratio 2.0). The caster's damage-done factor 0.8 (aura 887005, ADR 0009). Demonfire 500906 is the cast precondition (set to 1 stack before every cast). Attack power 416 and spell power 0 (reference), auras 10031 and 10030 raised to 3000 for the stat arms. Spell penetration 823764 and -100% critical modifier 16255 on the caster; non-critical events only (the imps' own damage is another spell). 30 real casts 1700 ms apart in both phases (the metric is cumulative over the scenario): (120 + 23 + 0.25 x 128 + 0.1 x 416 + 0.5 x 3000 - 0.5) x 2 x 0.8 = 2745.76; expected 2745.76 per hit x 30 casts per phase; the die rolls (12 percent of the base hit) give 0.6% (30 casts) at 1 sigma, the band 3% of the second reading holds both phases.",
+      "weapon_set": "Defiance"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 501490,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "trigger_spell": 501490,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flesh Hook (one hit at attack power 416: 195 to 214)",
+      "variant": "direct_base",
+      "label_suffix": "direct_base",
+      "quote": "dealing ${$m1+0+$AP*0.37125} Physical damage",
+      "cast_in_before": false,
+      "cast_power": 300,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501490,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 204.5,
+      "after_at_least": 195,
+      "after_at_most": 214,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "501490 Flesh Hook (rank 4, SpellLevel 54): Effect[0] SCHOOL_DAMAGE BasePoints 110, DieSides 23 (a roll k of 1 to 23), RealPointsPerLevel 0.7857: 110 + int((60 - 54) x 0.7857) = 114 + k (SpellInfo.cpp:480-517); the tooltip's $AP*0.37125 is the attack power term the server adds (C0 effect_value e0 #0: 280.64 against 280.0 = 126 + 0.37125 x 416 - 0.5 for the truncation of CalcValue), and CalcValue truncates the sum. The caster's damage-done factor 0.8 (class tuning aura 887005, ADR 0009), then the dummy's armor 528 at level 60 (Unit.cpp:1790, mitigation.armor_reduction = 0.08759); a roll k gives int(114 + k + 0.37125 x AP) x 0.8 x 0.91241, one unit either way for the integer steps. Spell hit rating 10000 and a -100% critical modifier 16255 on the caster (spell penetration 823764): a hit that lands, not critical. One real cast at the dummy 12 yd away (a second hook is refused by its minimum range, SPELL_FAILED_TOO_CLOSE, and by the Gripped debuff 800067 for 5000 ms: pilots e5b-10 and e5b-11 read one hit per phase), the damage event of 501490 on the dummy read once and judged inside the range of the die (the Darkflock 562025 shape). Attack power 416: the hit lies in [195, 214]; a server without the 0.8 factor, without the attack power term or without the level and base points lies outside."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 501490,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "trigger_spell": 501490,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Flesh Hook (one hit at attack power 3416: 1008 to 1027)",
+      "variant": "direct_ap",
+      "label_suffix": "direct_ap",
+      "quote": "dealing ${$m1+0+$AP*0.37125} Physical damage",
+      "cast_in_before": false,
+      "cast_power": 300,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 501490,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 0,
+      "expected": 1017.5,
+      "after_at_least": 1008,
+      "after_at_most": 1027,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          3000
+        ]
+      ],
+      "observe_source": "501490 Flesh Hook (rank 4, SpellLevel 54): Effect[0] SCHOOL_DAMAGE BasePoints 110, DieSides 23 (a roll k of 1 to 23), RealPointsPerLevel 0.7857: 110 + int((60 - 54) x 0.7857) = 114 + k (SpellInfo.cpp:480-517); the tooltip's $AP*0.37125 is the attack power term the server adds (C0 effect_value e0 #0: 280.64 against 280.0 = 126 + 0.37125 x 416 - 0.5 for the truncation of CalcValue), and CalcValue truncates the sum. The caster's damage-done factor 0.8 (class tuning aura 887005, ADR 0009), then the dummy's armor 528 at level 60 (Unit.cpp:1790, mitigation.armor_reduction = 0.08759); a roll k gives int(114 + k + 0.37125 x AP) x 0.8 x 0.91241, one unit either way for the integer steps. Spell hit rating 10000 and a -100% critical modifier 16255 on the caster (spell penetration 823764): a hit that lands, not critical. One real cast at the dummy 12 yd away (a second hook is refused by its minimum range, SPELL_FAILED_TOO_CLOSE, and by the Gripped debuff 800067 for 5000 ms: pilots e5b-10 and e5b-11 read one hit per phase), the damage event of 501490 on the dummy read once and judged inside the range of the die (the Darkflock 562025 shape). Attack power 3416: the hit lies in [1008, 1027]; a server without the 0.8 factor, without the attack power term or without the level and base points lies outside."
+    },
+    {
+      "spell": 704997,
+      "name": "Unbound Inferno (the blast of an Infernal Strike on an enemy marked by Flames of Xoroth)",
+      "kind": "script_hit",
+      "quote": "now blasts nearby enemies for ${$801037m1*$<scalingbp>+$spfi*0.1+$AP*0.05} Fire damage.",
+      "hit_spell": 801037,
+      "casts": [
+        [
+          573448,
+          "dummy"
+        ],
+        [
+          801016,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1000,
+      "settle_ms": 800,
+      "trials": 40,
+      "minimum_hits": 20
+    },
+    {
+      "spell": 801054,
+      "kind": "hit_ratio",
+      "name": "Pestilence of Death (critical hits deal 10% more)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "increasing your critical damage by $s2%",
+      "expected": 1.1,
+      "observe_spell": 501505,
+      "cast_power": 1000,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            801054,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "void_on_cast_failure": true,
+      "parts": 3,
+      "expected_source": "801054 Effect[1] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), misc 127 (every school), BasePoints 9 + 1 = 10 ($s2): the caster's critical damage dealt rises by 10%, the same aura and amount as Brute Strength 680723 (crit_damage, 1.1 proven). The Sever strike 501505 is cast at the dummy with every hit forced to a melee critical, in a control arm without 801054 and a treatment arm with the aura 801054 set before each trial; the ratio of the mean critical hits is 1.1."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504581,
+      "name": "Dread (Annihilation scales with the Infernal Strike modifiers)",
+      "variant": "scales_infernal_strike",
+      "label_suffix": "scales_infernal_strike",
+      "quote": "Scales with modifiers to Infernal Strike.",
+      "expected": 1.1,
+      "observe_spell": 504581,
+      "cast_power": 1000,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 166,
+      "parts": 6,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706502,
+            1
+          ],
+          [
+            712294,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706502,
+            1
+          ],
+          [
+            712294,
+            1
+          ]
+        ],
+        "learn": [
+          805695
+        ]
+      },
+      "expected_source": "805695 Mutilation Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% on the Infernal Strike class mask (entry 805695 damage_infernal proves it on Infernal Strike 801016); Annihilation 504581 shares that mask (claim 180). Non-critical Annihilation hits at the dummy with the aura 712294 set before every trial, without and with 805695 learned: mean ratio 1.1."
+    },
+    {
       "spell": 804774,
       "name": "Dreadsteed Portal (a grouped ally mounts a Dreadsteed at the portal)",
       "kind": "metric_delta",
