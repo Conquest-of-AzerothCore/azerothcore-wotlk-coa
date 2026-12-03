@@ -2619,7 +2619,7 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "f9a-01",
     "dropped_labels": [],
-    "reason": "owner ruling Q-kx-13 a (2026-12-03), class ADR 0020; 706565 effect_value 800444e0 #1 read 51 against 51.2 on the F9a build (single value run f9a-pilot2, not a counted pair); 706565 effect_value #0 ($h) and proc_rate unchanged"
+    "reason": "owner ruling Q-kx-13 a (2026-12-03), class ADR 0020; 706565 effect_value 800444e0 #1 read 51 against 51.2 on the F9a build (single value run f9a-pilot2, not a counted pair); 706565 effect_value #0 ($h) and proc_rate unchanged Integration I-12: the $h token (706565 effect_value #0) is closed by a value_links row on 706565 proc_rate (ProcChance 20, ok in both runs of e5a-185); 706565 effect_value 800444e0 #1 reads ok in both runs of the I-12 value pair (expected 0.4 x Strength)."
   },
   {
     "spell": 706565,
@@ -4641,7 +4641,6 @@
     "spell": 804703,
     "clause": "Mount your Xorothian Warsteed, increasing movement speed by $s1%.",
     "labels": [
-      "804703 effect_value e0 #0",
       "804703 aura_amount e0 #0",
       "804703 behaviour_metric_delta amount_e0",
       "804703 behaviour_metric_delta mounted_speed"
@@ -4650,8 +4649,10 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "n4",
-    "dropped_labels": [],
-    "reason": " Ruling: owner Q-kx-4 a (2026-12-03), ADR 0021."
+    "dropped_labels": [
+      "804703 effect_value e0 #0"
+    ],
+    "reason": " Ruling: owner Q-kx-4 a (2026-12-03), ADR 0021. Integration I-12: the label reads not_measured (a DoEffectCalcAmount hook of the Knight sets the aura amount after CalcValue, so the read does not measure the applied amount); the stated 20 percent is read by 804703 aura_amount e0 #0 (ok in both runs of the I-12 value pair, the aura of a real cast holds 20), amount_e0 and mounted_speed (1.0 to 1.2)."
   },
   {
     "spell": 804703,
@@ -4848,7 +4849,6 @@
     "spell": 804785,
     "clause": "Increases the mount speed of Xorothian Warsteed by $s1% for $d.",
     "labels": [
-      "804785 effect_value e0 #0",
       "804785 behaviour_metric_delta stirrups_speed",
       "804785 aura_duration_ms #1"
     ],
@@ -4857,9 +4857,10 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "n4",
     "dropped_labels": [
-      "804785 aura_amount e0 #0"
+      "804785 aura_amount e0 #0",
+      "804785 effect_value e0 #0"
     ],
-    "reason": " Ruling: owner Q-kx-4 a (2026-12-03), ADR 0021. Dropped label 804785 aura_amount e0 #0: its expected 75 is the clause's increment, not the stored sum: the Knight stores Warsteed 20 + Stirrups 75 = 95 in one aura-32 amount because mounted speed takes the maximum aura-32 modifier (Unit.cpp:12617-12621); the label stirrups_speed (1.2 to 1.95) carries the clause (mentor M-12 A4)."
+    "reason": " Ruling: owner Q-kx-4 a (2026-12-03), ADR 0021. Dropped label 804785 aura_amount e0 #0: its expected 75 is the clause's increment, not the stored sum: the Knight stores Warsteed 20 + Stirrups 75 = 95 in one aura-32 amount because mounted speed takes the maximum aura-32 modifier (Unit.cpp:12617-12621); the label stirrups_speed (1.2 to 1.95) carries the clause (mentor M-12 A4). Integration I-12: the label reads not_measured (a DoEffectCalcAmount hook sets the aura amount after CalcValue, so the read does not measure the applied amount); the stated 75 percent is read by 804785 behaviour_metric_delta stirrups_speed (1.2 to 1.95: the Warsteed 20 plus the Stirrups 75 stored in one aura-32 amount)."
   },
   {
     "spell": 804785,
