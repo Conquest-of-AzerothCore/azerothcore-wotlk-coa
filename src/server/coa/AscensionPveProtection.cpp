@@ -24,6 +24,9 @@ enum PveProtectionSpells : uint32
     SPELL_PVE = 9931032
 };
 
+constexpr char const* PveAssistRefusedMessage =
+    "You can't heal or buff War Mode or High-Risk players in the open world while in PvE Mode.";
+
 bool IsPveProtected(Player const* player)
 {
     return player->HasAura(SPELL_PVE) && !player->pvpInfo.IsInFFAPvPArea && !InEnemyTerritory(player)
@@ -165,9 +168,10 @@ public:
     {
         if (result != SPELL_CAST_OK)
             return;
-        Unit* target = AscensionAssistTarget::Of(spell);
-        if ((target && AssistBlocked(spell->GetCaster(), target)) || HostileSpellBlocked(spell))
+        if (HostileSpellBlocked(spell))
             result = SPELL_FAILED_BAD_TARGETS;
+        else if (Unit* target = AscensionAssistTarget::Of(spell); target && AssistBlocked(spell->GetCaster(), target))
+            AscensionAssistTarget::Refuse(spell, result, PveAssistRefusedMessage);
     }
 };
 

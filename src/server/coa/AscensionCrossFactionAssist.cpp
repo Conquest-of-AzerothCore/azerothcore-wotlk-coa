@@ -16,6 +16,10 @@ enum CrossFactionAssistSpells : uint32
     SPELL_PVE = 9931032
 };
 
+constexpr char const* CrossFactionAssistRefusedMessage =
+    "You can only heal or buff players of the other faction if you are both in PvE Mode, "
+    "or both Mercenaries in the same group.";
+
 bool Both(Player const* first, Player const* second, uint32 spellId)
 {
     return first->HasAura(spellId) && second->HasAura(spellId);
@@ -61,7 +65,7 @@ public:
     {
         Unit* target = AscensionAssistTarget::Of(spell);
         if (result == SPELL_CAST_OK && target && CrossFactionAssistBlocked(spell->GetCaster(), target))
-            result = SPELL_FAILED_BAD_TARGETS;
+            AscensionAssistTarget::Refuse(spell, result, CrossFactionAssistRefusedMessage);
     }
 };
 }

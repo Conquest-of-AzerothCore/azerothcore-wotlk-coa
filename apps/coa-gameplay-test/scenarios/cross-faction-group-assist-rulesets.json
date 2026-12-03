@@ -10,10 +10,13 @@
     "are unaffected. A grouped PvE Human priest and PvE Undead priest heal each other, but a War Mode Undead",
     "priest in their group cannot heal the PvE Human (refused with 12, nothing healed). A High-Risk Human priest,",
     "a High-Risk Undead priest and a second High-Risk Human priest group in Elwynn. The Human's and the Undead's",
-    "Lesser Heal 2050 on each other are refused with SPELL_FAILED_BAD_TARGETS (12) and heal nothing, while the",
+    "Lesser Heal 2050 on each other are refused with SPELL_FAILED_DONT_REPORT (27) and heal nothing, while the",
     "second Human's heal on the Human lands. In the Deadmines the Human's heal on the Undead lands. Back in",
     "Elwynn both take up Mercenary for Hire! and their heals on each other land. Heals are counted from combat",
-    "packets on hurt targets."
+    "packets on hurt targets.",
+    "Each refused assist fails with SPELL_FAILED_DONT_REPORT (27) and tells the caster why in a centre-screen notice",
+    "(the PR author's request, 2026-12-03): \"You can only heal or buff players of the other faction if you are both",
+    "in PvE Mode, or both Mercenaries in the same group.\""
   ],
   "timeout_ms": 150000,
   "location": {
@@ -287,12 +290,20 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the heal is refused as an invalid target",
+      "label": "DISCRIMINATING: the heal is refused",
       "actor": "human",
       "metric": "cast_failure",
       "spell": 2050,
-      "equals": 12,
+      "equals": 27,
       "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the caster is told why in the middle of the screen",
+      "actor": "human",
+      "metric": "notification_contains",
+      "text": "You can only heal or buff players of the other faction if you are both in PvE Mode, or both Mercenaries in the same group.",
+      "equals": 1
     },
     {
       "action": "wait",
@@ -328,7 +339,7 @@
       "actor": "undead",
       "metric": "cast_failure",
       "spell": 2050,
-      "equals": 12,
+      "equals": 27,
       "within_ms": 1000
     },
     {
@@ -427,7 +438,7 @@
       "actor": "war_undead",
       "metric": "cast_failure",
       "spell": 2050,
-      "equals": 12,
+      "equals": 27,
       "within_ms": 1000
     },
     {

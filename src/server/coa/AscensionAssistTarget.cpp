@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionAssistTarget.h"
+#include "Chat.h"
 #include "Corpse.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -36,4 +37,16 @@ Unit* AscensionAssistTarget::Of(Spell const* spell)
     if (spellInfo->IsPositive() && (spellInfo->GetExplicitTargetMask() & AllyTargetMask))
         return target;
     return spell->GetCaster()->IsFriendlyTo(target) ? target : nullptr;
+}
+
+void AscensionAssistTarget::Refuse(Spell const* spell, SpellCastResult& result, char const* message)
+{
+    Player* player = spell->GetCaster()->ToPlayer();
+    if (!player)
+    {
+        result = SPELL_FAILED_BAD_TARGETS;
+        return;
+    }
+    result = SPELL_FAILED_DONT_REPORT;
+    ChatHandler(player->GetSession()).SendNotification(message);
 }

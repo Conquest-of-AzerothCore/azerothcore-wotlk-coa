@@ -12,7 +12,7 @@
     "players. A Human Mercenary priest groups a High-Risk Human priest and a High-Risk Undead priest,",
     "neither of them Mercenaries. The Mercenary must be sent both with the Human faction (1) and without",
     "free-for-all PvP and attack neither. It heals the Human, but its heal on the Undead is refused in",
-    "the open world with SPELL_FAILED_BAD_TARGETS (12): by the PR author's 2026-12-02 ruling, which",
+    "the open world with SPELL_FAILED_DONT_REPORT (27): by the PR author's 2026-12-02 ruling, which",
     "replaces the 2026-12-01 one for this case, opposite-faction group members can heal or buff each",
     "other there only when both are Mercenaries or both are in PvE Mode. The members keep being sent the",
     "Mercenary with their own faction (Human 1, Undead 5), and their heals on it are still refused, as",
@@ -157,7 +157,7 @@
       "actor": "mercenary",
       "metric": "cast_failure",
       "spell": 2050,
-      "equals": 12,
+      "equals": 27,
       "within_ms": 1000
     },
     { "action": "wait", "label": "Give a heal time to land", "ms": 3000 },
