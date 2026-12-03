@@ -93,15 +93,15 @@ TEST(CoAFastFlags, DisjointDomainsAndBoundaryGuids)
         EXPECT_EQ(table.Load(guid), allSet);
 
         table.UpdateBits(guid, FLAG_CHAR_MASK | FLAG_CHAR_ADVENTURE, FLAG_CHAR_UNKNOWN);
-        EXPECT_EQ(table.Load(guid) & (FLAG_CHAR_MASK | FLAG_CHAR_ADVENTURE), 0u);
-        EXPECT_EQ(table.Load(guid) & FLAG_MODE_MASK, FLAG_MODE_WITH_RULES);
-        EXPECT_EQ(table.Load(guid) & FLAG_PERMA_MASK, FLAG_PERMA_FAILED);
+        EXPECT_EQ(uint8_t(table.Load(guid) & (FLAG_CHAR_MASK | FLAG_CHAR_ADVENTURE)), 0u);
+        EXPECT_EQ(uint8_t(table.Load(guid) & FLAG_MODE_MASK), FLAG_MODE_WITH_RULES);
+        EXPECT_EQ(uint8_t(table.Load(guid) & FLAG_PERMA_MASK), FLAG_PERMA_FAILED);
         EXPECT_TRUE(HasCursesTracked(table.Load(guid)));
 
         table.UpdateBits(guid, FLAG_CURSES_TRACKED, 0u);
         EXPECT_FALSE(HasCursesTracked(table.Load(guid)));
-        EXPECT_EQ(table.Load(guid) & FLAG_MODE_MASK, FLAG_MODE_WITH_RULES);
-        EXPECT_EQ(table.Load(guid) & FLAG_PERMA_MASK, FLAG_PERMA_FAILED);
+        EXPECT_EQ(uint8_t(table.Load(guid) & FLAG_MODE_MASK), FLAG_MODE_WITH_RULES);
+        EXPECT_EQ(uint8_t(table.Load(guid) & FLAG_PERMA_MASK), FLAG_PERMA_FAILED);
 
         table.ResetGuid(guid);
         EXPECT_EQ(table.Load(guid), 0u);
@@ -193,10 +193,10 @@ TEST(CoAFastFlags, ConcurrentDisjointDomainUpdates)
                 for (uint32_t const g : guids)
                 {
                     uint8_t const bits = table.Load(g);
-                    EXPECT_NE(bits & FLAG_CHAR_MASK, 0x03u);
-                    EXPECT_NE(bits & FLAG_PERMA_MASK, 0x30u);
+                    EXPECT_NE(uint8_t(bits & FLAG_CHAR_MASK), 0x03u);
+                    EXPECT_NE(uint8_t(bits & FLAG_PERMA_MASK), 0x30u);
                     if (bits & FLAG_CHAR_ADVENTURE)
-                        EXPECT_EQ(bits & FLAG_CHAR_MASK, FLAG_CHAR_ACTIVE);
+                        EXPECT_EQ(uint8_t(bits & FLAG_CHAR_MASK), FLAG_CHAR_ACTIVE);
                 }
             }
         });

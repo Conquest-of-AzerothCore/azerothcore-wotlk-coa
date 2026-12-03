@@ -1423,8 +1423,17 @@ namespace CoAChallenges
     uint32 RestrictedTappingChallenge(ObjectGuid guid)
     {
         uint32 const counter = guid.GetCounter();
-        if (!PlayerHasAnyChallenge(counter))
+        uint8 const bits = FastFlagsLoad(counter);
+        if (CoAFastFlags::HasNoChallenge(bits))
             return 0;
+        if ((bits & CoAFastFlags::FLAG_CHAR_MASK) == CoAFastFlags::FLAG_CHAR_UNKNOWN
+            && !ObjectAccessor::FindConnectedPlayer(guid))
+        {
+            for (auto const& [cid, unusedLevel] : LoadCharChallenges(counter))
+                if (ChallengeHasRule(cid, "CHALLENGE_RULES_TYPE_STRICT_CHALLENGE_RESTRICTED_TAPPING"))
+                    return cid;
+            return 0;
+        }
         for (auto const& [cid, unusedLevel] : CachedCharChallenges(counter))
             if (ChallengeHasRule(cid, "CHALLENGE_RULES_TYPE_STRICT_CHALLENGE_RESTRICTED_TAPPING"))
                 return cid;
@@ -3253,7 +3262,12 @@ namespace CoAChallenges
 
             uint32 const guid = player->GetGUID().GetCounter();
             Player* online = player->GetConnectedPlayer();
-            std::set<uint32> const actives = ActiveChallenges(guid);
+            std::set<uint32> actives;
+            if (online)
+                actives = ActiveChallenges(guid);
+            else
+                for (auto const& [cid, unusedLevel] : LoadCharChallenges(guid))
+                    actives.insert(cid);
             if (online)
                 handler->PSendSysMessage("{}, level {}, {} active challenge(s):",
                     player->GetName(), online->GetLevel(), actives.size());

@@ -671,7 +671,7 @@ namespace CoAChallenges
         std::vector<ObjectGuid> kick;
         for (Group::MemberSlot const& slot : group->GetMemberSlots())
         {
-            if (slot.guid == player->GetGUID())
+            if (slot.guid == player->GetGUID() || !ObjectAccessor::FindPlayer(slot.guid))
                 continue;
             if (ActiveChallenges(slot.guid.GetCounter()) != mine)
                 kick.push_back(slot.guid);
@@ -1071,18 +1071,6 @@ namespace CoAChallenges
         if (CoAFastFlags::HasActiveChallengeKnown(bits))
             return true;
         return !CachedCharChallenges(guid).empty();
-    }
-
-    bool PlayerHasAnyChallengeOrMode(uint32 guid)
-    {
-        uint8 const bits = FastFlags().Load(guid);
-        if (CoAFastFlags::HasNoChallengeOrMode(bits))
-            return false;
-        if (CoAFastFlags::HasActiveChallengeKnown(bits))
-            return true;
-        if (CoAFastFlags::HasNoChallenge(bits))
-            return CachedGameModeMask(guid) != 0;
-        return PlayerHasAnyChallenge(guid) || CachedGameModeMask(guid) != 0;
     }
 
     bool PlayerHasAnyChallengeOrRuleMode(uint32 guid)

@@ -206,14 +206,28 @@ struct GTestRegistrar
 {
     explicit GTestRegistrar(void(*fn)()) { GTestRegistry().push_back(fn); }
 };
-#define TEST(suite, name) void suite##_##name(); static GTestRegistrar reg_##suite##_##name(&suite##_##name); void suite##_##name()
-#define EXPECT_EQ(a, b) do { if (!((a) == (b))) std::abort(); } while (0)
-#define EXPECT_NE(a, b) do { if (!((a) != (b))) std::abort(); } while (0)
+template <typename T1, typename T2>
+inline bool GTestEq(T1 const& a, T2 const& b)
+{
+    return a == b;
+}
+template <typename T1, typename T2>
+inline bool GTestNe(T1 const& a, T2 const& b)
+{
+    return a != b;
+}
+#define TEST(suite, name) \
+    void suite##_##name(); \
+    static GTestRegistrar reg_##suite##_##name(&suite##_##name); \
+    void suite##_##name()
+#define EXPECT_EQ(a, b) do { if (!GTestEq((a), (b))) std::abort(); } while (0)
+#define EXPECT_NE(a, b) do { if (!GTestNe((a), (b))) std::abort(); } while (0)
 #define EXPECT_TRUE(cond) do { if (!(cond)) std::abort(); } while (0)
 #define EXPECT_FALSE(cond) do { if ((cond)) std::abort(); } while (0)
 ''', encoding='utf-8')
         unit_src = Path(folder) / 'fast_flags_unit.cpp'
-        unit_code = (ROOT / 'modules/mod-coa-challenges/tests/CoAChallengeFastFlagsTest.cpp').read_text(encoding='utf-8')
+        fast_flags_test = ROOT / 'modules/mod-coa-challenges/tests/CoAChallengeFastFlagsTest.cpp'
+        unit_code = fast_flags_test.read_text(encoding='utf-8')
         unit_src.write_text(unit_code + '''
 int main()
 {
@@ -225,9 +239,11 @@ int main()
 }
 ''', encoding='utf-8')
         unit_exe = Path(folder) / ('fast_flags_unit.exe' if os.name == 'nt' else 'fast_flags_unit')
-        unit_flags = (['/std:c++20', '/EHsc', '/I' + str(folder), '/I' + str(mod), str(unit_src), f'/Fe:{unit_exe}']
+        unit_flags = (['/std:c++20', '/W4', '/WX', '/EHsc', '/I' + str(folder), '/I' + str(mod),
+                       str(unit_src), f'/Fe:{unit_exe}']
                       if is_cl
-                      else ['-std=c++20', '-pthread', '-I' + str(folder), '-I' + str(mod), str(unit_src), '-o', str(unit_exe)])
+                      else ['-std=c++20', '-Wall', '-Wextra', '-Werror', '-pthread',
+                            '-I' + str(folder), '-I' + str(mod), str(unit_src), '-o', str(unit_exe)])
         subprocess.run([compiler, *unit_flags], check=True)
         subprocess.run([str(unit_exe)], check=True, timeout=60)
     print('PASS: mod-coa-challenges hot-path guards, CosmeticElite throttle, and cache queries verified')

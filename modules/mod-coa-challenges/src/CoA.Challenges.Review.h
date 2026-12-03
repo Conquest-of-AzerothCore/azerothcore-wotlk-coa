@@ -357,6 +357,7 @@ uint32 PlayerToggleMaskFor(uint32 guid);
 void ClearPlayerToggleBit(uint32 guid, uint32 bit);
 uint32 LoadGameModeMask(uint32 guid);
 bool CacheGenerationGuardEnabled();
+std::vector<std::pair<uint32, uint32>> LoadCharChallenges(uint32 guid);
 std::vector<std::pair<uint32, uint32>> CachedCharChallenges(uint32 guid);
 void ClearCharChallengeCache(uint32 guid);
 struct ActiveChallengeRow
@@ -376,7 +377,6 @@ uint8 FastFlagsLoad(uint32 guid) noexcept;
 void FastFlagsUpdateBits(uint32 guid, uint8 mask, uint8 value) noexcept;
 bool AnyAdventureModeActive() noexcept;
 bool PlayerHasAnyChallenge(uint32 guid);
-bool PlayerHasAnyChallengeOrMode(uint32 guid);
 bool PlayerHasAnyChallengeOrRuleMode(uint32 guid);
 bool HasActiveChallenge(uint32 guid, uint32 challengeID);
 void ClearPermaDeathFailureCache(uint32 guid);
