@@ -28132,6 +28132,392 @@
         "spell": 804169
       },
       "observe_source": "302548 ProcChance 15 ($h) plus $707630s3 = 2 per Demonfire stack (Spell.dbc 707630 Effect[2] BasePoints 1 + 1; AscensionXorothEvents.cpp:84 adds Count(500906) x 2.0). With 2 Demonfire stacks held before every cast the expected chance is 15 + 2 x 2 = 19%. Trials are the periodic damage ticks of Curse of Xoroth 804169 at the dummy, events the SMSG_MODIFY_COOLDOWN packets for 804169 (the cooldown is reset before every cast so the packet counts the proc), as the cooldown_cut_rate entry."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "measure_actor": "caster",
+      "trigger_spell": 60235,
+      "spell": 704994,
+      "name": "Xorothian Empowerment (30802 cast by a grouped ally, b: allylearn_b_ap)",
+      "variant": "allylearn_b_ap",
+      "label_suffix": "allylearn_b_ap",
+      "quote": "Does not stack with similar effects.",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 432.64,
+      "expected": 436.8,
+      "tolerance": 0.01,
+      "wait_ms": 3000,
+      "expire_ms": 3000,
+      "observe_source": "Claim 156 (mentor M-11-B2): the clause \"Does not stack with similar effects.\" promises that Xorothian Empowerment 704994 and a similar raid attack power aura do not add up; it does not say which one stays. In play the Knight meets Unleashed Rage 30802 as a party member's buff cast by another unit: here a grouped ally of the caster's class learns 30802 (its raid area aura +4% reaches the caster with the ally as the aura's caster) and the caster learns 704994 afterwards (order B, the real-ally form). 704994 Effect[0]/[1] area aura 166/167 +5% (BasePoints 4 + 1) and 30802 Effect[1]/[2] area aura 166/167 +4% (BasePoints 3 + 1), both in spell_group 2000180 (stack_rule 3, pending_db_world/rev_20260908_05_guardian_completion.sql). The caster's attack power is 416 at the reference character: 416 x 1.04 = 432.64 with 30802 alone (the control reading before the learn), 416 x 1.05 = 436.8 after 704994 is learned; both stacked would read 416 x 1.09 = 453.44, so the reading proves the two do not add. Reads the caster's attack power.",
+      "gate_spell": 704994,
+      "ally_setup_casts": {
+        "learn": [
+          30802
+        ],
+        "spells": [
+          60235
+        ],
+        "settle_ms": 500
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "measure_actor": "caster",
+      "trigger_spell": 60235,
+      "spell": 704994,
+      "name": "Xorothian Empowerment (30802 cast by a grouped ally, b: allylearn_b_aura_704994)",
+      "variant": "allylearn_b_aura_704994",
+      "label_suffix": "allylearn_b_aura_704994",
+      "quote": "Does not stack with similar effects.",
+      "metric": "aura",
+      "fields": {
+        "spell": 704994,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0.01,
+      "wait_ms": 3000,
+      "expire_ms": 3000,
+      "observe_source": "Claim 156 (mentor M-11-B2): the clause \"Does not stack with similar effects.\" promises that Xorothian Empowerment 704994 and a similar raid attack power aura do not add up; it does not say which one stays. In play the Knight meets Unleashed Rage 30802 as a party member's buff cast by another unit: here a grouped ally of the caster's class learns 30802 (its raid area aura +4% reaches the caster with the ally as the aura's caster) and the caster learns 704994 afterwards (order B, the real-ally form). 704994 Effect[0]/[1] area aura 166/167 +5% (BasePoints 4 + 1) and 30802 Effect[1]/[2] area aura 166/167 +4% (BasePoints 3 + 1), both in spell_group 2000180 (stack_rule 3, pending_db_world/rev_20260908_05_guardian_completion.sql). The caster's attack power is 416 at the reference character: 416 x 1.04 = 432.64 with 30802 alone (the control reading before the learn), 416 x 1.05 = 436.8 after 704994 is learned; both stacked would read 416 x 1.09 = 453.44, so the reading proves the two do not add. Reads that 704994 is on the caster after the learn (0 before).",
+      "gate_spell": 704994,
+      "ally_setup_casts": {
+        "learn": [
+          30802
+        ],
+        "spells": [
+          60235
+        ],
+        "settle_ms": 500
+      }
+    },
+    {
+      "spell": 573448,
+      "name": "Unbound Inferno (Infernal Strike blasts the 4 marked enemies around the struck one, none beyond 8 yd)",
+      "kind": "fixed_count",
+      "variant": "blast_count",
+      "label_suffix": "blast_count",
+      "quote": "blasts nearby enemies affected by this for bonus Fire damage.",
+      "expected": 4,
+      "uncapped": true,
+      "radius": 8,
+      "radius_reason": "Unbound Inferno 801037 blasts the enemies within 8 yd of the struck target (Nearby(primary, 8), AscensionXorothAbilities.cpp:329-340); the extras stand within 8 yd of the primary, in the 12 yd cone of the Flames of Xoroth cast that marks them (573448 Effect[0] TARGET_UNIT_CONE_ENEMY, EffectRadiusIndex 32).",
+      "metric": "spell_damage_count",
+      "cast_spell": 801016,
+      "target_rank": 801037,
+      "learn": [
+        704997
+      ],
+      "repeats": 1,
+      "cast_power": 1000,
+      "auras": [
+        [
+          500906,
+          1
+        ]
+      ],
+      "setup_casts": [
+        [
+          573448,
+          "primary"
+        ]
+      ],
+      "settle_ms": 900,
+      "weapon_set": "Hellfire",
+      "observe_source": "Unbound Inferno: Infernal Strike 801016 at an enemy carrying the caster's Flames of Xoroth mark (aura 271 of 573448/801059 E1) with 704997 known casts the blast 801037 at it (AscensionXorothAbilities.cpp:460-470). 801037 has EffectChainTarget 5 and DamageMultiplier 0.8 in the DBC (mentor M-10-C2), and OnSpellBeforeEffects adds the valid enemies within 8 yd of the primary as script targets, at most 10 in all (AscensionXorothAbilities.cpp:329-340). Flames of Xoroth 573448 is cast at the primary first (setup cast, Demonfire 500906 set), marking every enemy of its cone within 12 yd; Infernal Strike then strikes the primary, and the damage count of 801037 is read on every extra dummy. The extras stand in the cone within 8 yd of the primary, so all are marked; the dummy beyond the 8 yd of the blast must stay unhit. Unbound Inferno 704997 states: \"Your Infernal Strikes against enemies affected by your Hellmaw or Flames of Xoroth now blasts nearby enemies for ... Fire damage\" (DBC description); the mark is the condition on the struck target, and the blast hits the nearby enemies (mentor M-11-B1)."
+    },
+    {
+      "spell": 573448,
+      "name": "Unbound Inferno (the blast also hits an enemy that Flames of Xoroth never marked, 6 yd from the struck one; one 20 yd away stays unhit)",
+      "kind": "metric_delta",
+      "variant": "blast_unmarked",
+      "label_suffix": "blast_unmarked",
+      "quote": "blasts nearby enemies affected by this for bonus Fire damage.",
+      "weapon_set": "Hellfire",
+      "trigger_spell": 801016,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "gate_spell": 704997,
+      "setup_casts": [
+        573448
+      ],
+      "setup_actor_aura": 500906,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": -3,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": -17,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801037,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Claim 258 (mentor M-11-B1): the 704997 tooltip states the rule: Infernal Strikes against an enemy affected by Flames of Xoroth blast nearby enemies, with no mark condition on the nearby enemies; 573448's short form \"affected by this\" qualifies the struck target. The script matches: AscensionXorothAbilities.cpp:460-470 tests the mark on the struck target and :329-340 adds the valid enemies within 8 yd of it (Nearby(primary, 8)). Flames of Xoroth 573448 (cone, 12 yd, EffectRadiusIndex 32) is cast at the primary dummy 3 yd in front (setup cast, Demonfire 500906 set), marking the cone; Infernal Strike 801016 then strikes the marked primary, in both phases, and Unbound Inferno 704997 is learned between them (the control reads 0 hits of 801037 everywhere). area1 stands 3 yd behind the caster, outside the cone so never marked, 6 yd from the primary (inside the 8 yd of Nearby(primary, 8)): it must be blasted (1 hit of 801037). area2 stands 17 yd behind the caster, 20 yd from the primary and 14 yd from area1, beyond the 8 yd of Nearby(primary, 8) and beyond every chain jump of the engine chain of 801037 (EffectChainTarget 5, DmgClass magic, jump radius 10 yd, plus the two combat reaches of the dummy, 1.275 yd each: 12.55 yd, Spell.cpp:2213-2231): it must stay at 0. Two earlier placements of area2 read it struck (probes e258b at 13 yd from the primary and e258c at 17 yd): each lay within a chain jump of area1, so they tested the engine chain, not the radius.",
+      "setup_wait_ms": 1500
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of War (the heal of War Heal Pet lands on the Knight)",
+      "variant": "war_heal_lands",
+      "label_suffix": "war_heal_lands",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802345,
+      "attack_swings": 60,
+      "gate_spell": 802345,
+      "gate_cast": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 803254
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Claim 31 effect half (F8: 803254 now targets the caster, class ADR 0016): AscensionXorothEvents.cpp:202-211: with Impish Pestilence 300398 known, a cast of Pestilence of War 802345 puts Lesser Pestilence of War 802604 on the Greater Imp 510100; each damaging hit of the imp rolls the DBC ProcChance 20 and casts War Heal Pet 803254 from the player at the player. The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (about 99 in 60 swing intervals); the chance that none of them procs is 0.8^99, about 2e-10. The caster is held at 5000 of 10000 health in both phases (no overheal; the heal total of 840 at most stays below the 5000 missing). Control phase: Pestilence of War not cast, no Lesser aura, no heal. Treatment phase: a real cast of 802345. The count of heal events of 803254 on the caster is read: at least one in the treatment phase, 0 in the control.",
+      "caster_health": [
+        5000,
+        10000
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of War (each heal is 1 + 10% of the Knight attack power)",
+      "variant": "war_heal_amount",
+      "label_suffix": "war_heal_amount",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 1.0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802345,
+      "attack_swings": 60,
+      "gate_spell": 802345,
+      "gate_cast": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 803254,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 42.6,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Claim 31 effect half (F8: 803254 now targets the caster, class ADR 0016): AscensionXorothEvents.cpp:202-211: with Impish Pestilence 300398 known, a cast of Pestilence of War 802345 puts Lesser Pestilence of War 802604 on the Greater Imp 510100; each damaging hit of the imp rolls the DBC ProcChance 20 and casts War Heal Pet 803254 from the player at the player. The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (about 99 in 60 swing intervals); the chance that none of them procs is 0.8^99, about 2e-10. The caster is held at 5000 of 10000 health in both phases (no overheal; the heal total of 840 at most stays below the 5000 missing). Control phase: Pestilence of War not cast, no Lesser aura, no heal. Treatment phase: a real cast of 802345. Tooltip: heal for ${$803254m1+$803254ppl1+$AP*.1}: $803254m1 = BasePoints 0 + 1 = 1, $803254ppl1 = 0, AP coefficient 0.10 (AscensionXorothData.h:57). The reference Knight with the Hellfire weapons has attack power 416 (read in the 704994 entries and in the F8 diagnostic): 1 + 0.1 x 416 = 42.6, the largest non-critical heal of 803254 in the window; the engine truncates to 42 (F8 diagnostic: heal 42 at AP 416), so the band is 1.",
+      "caster_health": [
+        5000,
+        10000
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 500578,
+      "name": "Partners in Flames (the empowerment aura lands on the Knight)",
+      "variant": "partners_applied",
+      "label_suffix": "partners_applied",
+      "quote": "Fire damage dealt by your",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 800168,
+      "attack_swings": 150,
+      "gate_spell": 500578,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 500605
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            true
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Claim 52 effect half (F8: 500605 now targets the caster, class ADR 0016): AscensionXorothEvents.cpp:25-45, 194-196: Partners in Flames 500578 is rolled on each Fire damage event of the Greater Imp (host aura 520662 on the imp, DBC ProcChance 25) and casts Partners in Flames 500605 from the player at the player. The imp is raised once by a real cast of 520661 with Burning Slap 630930 autocast on and Imp Rush off, so its Fire damage events are its Burning Slap hits (about 32 in 60 swing intervals in the E7b diagnostic, about 80 in 150); the chance that none of them procs is 0.75^80, about 1e-10. Control phase: 500578 not learned, no application of 500605. Treatment phase: 500578 learned; the applications of 500605 on the caster are counted: at least one."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "measure_actor": "caster",
+      "spell": 500578,
+      "name": "Partners in Flames (the empowerment increases the damage dealt by 5%)",
+      "variant": "partners_amount",
+      "label_suffix": "partners_amount",
+      "quote": "increasing your damage dealt by $500605s1% for $500605d.",
+      "trigger_spell": 500605,
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500605,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Claim 52 effect half (F8, class ADR 0016): Partners in Flames 500605 Effect[0] is APPLY_AURA 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 4 + 1 = +5% ($500605s1), DurationIndex 1 = 10000 ms ($500605d) (coa-dbc-viewer, server DBC set). The proc casts exactly this spell from the player at the player (AscensionXorothEvents.cpp:194-196), so a real cast of 500605 at the caster reads the aura the proc applies, deterministically (the proc itself is the partners_applied entry). Control: the cast is skipped in the before phase (no aura). The amount of effect 0 on the caster 300 ms after the cast: 5."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "measure_actor": "caster",
+      "spell": 500578,
+      "name": "Partners in Flames (the empowerment lasts 10 sec)",
+      "variant": "partners_duration",
+      "label_suffix": "partners_duration",
+      "quote": "increasing your damage dealt by $500605s1% for $500605d.",
+      "trigger_spell": 500605,
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 500605
+      },
+      "before_expected": 0,
+      "expected": 10000,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Claim 52 effect half (F8, class ADR 0016): Partners in Flames 500605 Effect[0] is APPLY_AURA 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 4 + 1 = +5% ($500605s1), DurationIndex 1 = 10000 ms ($500605d) (coa-dbc-viewer, server DBC set). The proc casts exactly this spell from the player at the player (AscensionXorothEvents.cpp:194-196), so a real cast of 500605 at the caster reads the aura the proc applies, deterministically (the proc itself is the partners_applied entry). Control: the cast is skipped in the before phase (no aura). The remaining duration 300 ms after the cast reads about 9700 ms of the 10000: the band is 600 ms."
     }
   ],
   "value_links": [
