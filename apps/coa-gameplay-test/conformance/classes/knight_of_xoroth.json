@@ -22413,6 +22413,52 @@
       "learn": [
         800340
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 680944,
+      "name": "Gore (100% weapon damage plus 105 at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Quickly gore an enemy, dealing $s2% Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 680944,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680944,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 227.8,
+      "tolerance": 13.8,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. 680944 Effect[0]=121 NORMALIZED_WEAPON_DMG bp 104+1 = 105 flat, Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 99+1 = 100%: (1.0 x W_base + 105) x 0.72993 = [214.5, 241.1]. One cast, one damage event of 680944 on the dummy."
     }
   ],
   "value_links": [
