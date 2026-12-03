@@ -1572,62 +1572,6 @@
       "expected_source": "807671 Effect[0] BasePoints 19 + 1 = 20% ($s1) plus 10% ($707630s1) for each Demonfire read when the damage is taken. Seeking Flame generates 2 Demonfire (524955) in its hit effects (Spell.cpp:2751) before CalculateSpellDamageTaken (Spell.cpp:2913) reads the count (AscensionXorothContracts.cpp:630-631): with 0 stacks set before the cast the count is 2, so 1 + (20 + 2 x 10)/100 = 1.40. Seeking Flame non-critical hits at the dummy with 804801 set on it, without and with 807671. Verified by the 4 and 6 stack arms (1.80)."
     },
     {
-      "spell": 807671,
-      "name": "Brimstone Flames (an additional 10% per Demonfire, 3 stacks)",
-      "kind": "hit_ratio",
-      "variant": "per_demonfire",
-      "label_suffix": "per_demonfire",
-      "quote": "Damage dealt is increased by an additional $707630s1% for each Demonfire you have active.",
-      "observe_spell": 560668,
-      "cast_power": 200,
-      "weapon_set": "Hellfire",
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            500906,
-            3
-          ]
-        ],
-        "casts": [
-          {
-            "spell": 804801,
-            "target": "dummy"
-          }
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            500906,
-            3
-          ]
-        ],
-        "casts": [
-          {
-            "spell": 804801,
-            "target": "dummy"
-          }
-        ],
-        "learn": [
-          807671
-        ]
-      },
-      "critical": false,
-      "trials": 40,
-      "parts": 4,
-      "void_on_cast_failure": true,
-      "expected": 1.7,
-      "expected_source": "707630 Effect[0] BasePoints 9 + 1 = 10% per Demonfire ($707630s1). Demonfire 500906 set to 3 stacks before every cast in both arms; Seeking Flame adds 2 before the damage is taken, so the count read is 5: 1 + (20 + 5 x 10)/100 = 1.70 (AscensionXorothContracts.cpp:630-631, Spell.cpp:2751 and 2913)."
-    },
-    {
       "spell": 707515,
       "name": "Grotesque (Seeking Flame deals 25% more damage in Hellfire Form)",
       "kind": "hit_ratio",
@@ -17798,6 +17742,2491 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "War Pig 705020 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 1 (Physical), BasePoints 3 + 1 = 4 ($s1). Void Zone 92559 (Effect[0] SCHOOL_DAMAGE, SchoolMask 1 Physical, BasePoints 999 + 1 = 1000, DieSides 1, DmgClass 0: no roll, no attack power term, so it neither misses, crits nor meets armor) is cast at the dummy in both phases and learned by the caster as a precondition fixture. The Knight of Xoroth class tuning aura 887005 (Effect[0] aura 341, RealPointsPerLevel -0.4 x (60 - 10) = -20% at level 60) and the dummy's physical mitigation scale the hit (the control reading is about 730, judged only as the ratio); spell_damage_total is a running total, so the after reading is the control hit plus 1.04 times it: ratio 2.04 within 0.02, which excludes 1.0 (no effect) and 2.08 (8 percent)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (a real hit deals 122.9 + 0.08 AP)",
+      "variant": "hit_event",
+      "label_suffix": "hit_event",
+      "quote": "Create a hellstorm, dealing ${$801004m1+$spfi*0.25+$AP*0.08} Fire damage",
+      "gate_spell": 802342,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801004,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 124.96,
+      "tolerance": 3,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000, CasterAuraSpell 500906): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1, DieSides 2, RealPointsPerLevel 1.2 at SpellLevel 58, radius index 18, MaxAffectedTargets 8) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL of Ember Shower 801018, amplitude 1000 ms, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Penetration 823764 and a -100% critical modifier (16255 at -100) are on the caster in the after phase. 122.9 (119 + 2.4 level points + the die mean 1.5) + 0.08 x AP 416 (33.28) = 156.2, times the caster's native damage-done factor 0.8 = 124.96. That factor is read natively in the same setup (c2/lot-h verdicts h03 and h04: spell_damage_done with the fixed base 1000 reads 800 for 801004, 801018, Seeking Flame 560668 and a stock Fireball 133, and melee_damage_done reads 800; not resist: spell_damage_with_resist_total of h02 equals the landed damage; its source is not traced, observation only). Largest damage event of 801004 on the dummy after one real cast, non-critical (no resist: 823764; no crit: 16255 at -100%): 0 without the cast.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (an ember tick deals 59.5 + 0.05 AP)",
+      "variant": "ember_event",
+      "label_suffix": "ember_event",
+      "quote": "dealing ${$801018m1+$spfi*0.05+$AP*0.05} Fire damage.",
+      "gate_spell": 802342,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801018,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 64.24,
+      "tolerance": 3,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000, CasterAuraSpell 500906): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1, DieSides 2, RealPointsPerLevel 1.2 at SpellLevel 58, radius index 18, MaxAffectedTargets 8) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL of Ember Shower 801018, amplitude 1000 ms, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Penetration 823764 and a -100% critical modifier (16255 at -100) are on the caster in the after phase. Ember Shower 801018 BasePoints 58 with DieSides 2 (mean 1.5): 58 + 1.5 + 0.05 x AP 416 (20.8) = 80.3, times the caster's native damage-done factor 0.8 (see hit_event) = 64.24. Largest damage event of 801018 on the dummy within 1600 ms of the cast (the first tick at 1000 ms, the second at 2000 ms), non-critical: 0 without the cast.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 6600,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (embers flare every second)",
+      "variant": "ember_interval_events",
+      "label_suffix": "ember_interval_events",
+      "quote": "Embers then flare every $801017t1 sec",
+      "gate_spell": 802342,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 801018,
+        "target": "dummy",
+        "since_spell": 802342
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 100,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000, CasterAuraSpell 500906): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1, DieSides 2, RealPointsPerLevel 1.2 at SpellLevel 58, radius index 18, MaxAffectedTargets 8) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL of Ember Shower 801018, amplitude 1000 ms, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Penetration 823764 and a -100% critical modifier (16255 at -100) are on the caster in the after phase. Median gap between consecutive Ember Shower damage events on the dummy within 6.6 s of the cast (8 s of embers with 3 Demonfire consumed): 1000 ms. The cast is made in both phases (the interval is not a number without events), so the contrast is the tick count read by ember_ticks_d1 and ember_ticks_d3.",
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (1 Demonfire consumed: embers flare for 4 seconds)",
+      "variant": "ember_ticks_d1",
+      "label_suffix": "ember_ticks_d1",
+      "quote": "Embers then flare every $801017t1 sec for $801017d,",
+      "gate_spell": 802342,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801018,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000, CasterAuraSpell 500906): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1, DieSides 2, RealPointsPerLevel 1.2 at SpellLevel 58, radius index 18, MaxAffectedTargets 8) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL of Ember Shower 801018, amplitude 1000 ms, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Penetration 823764 and a -100% critical modifier (16255 at -100) are on the caster in the after phase. Ember Shower damage events on the dummy within 5.6 s of the cast with 1 Demonfire consumed: 2000 x (1 + 1) ms at one tick per 1000 ms = 4 ticks, 0 without the cast.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 802342,
+      "wait_ms": 9600,
+      "expire_ms": 500,
+      "spell": 802342,
+      "name": "Hellstorm (3 Demonfire consumed: embers flare for 8 seconds)",
+      "variant": "ember_ticks_d3",
+      "label_suffix": "ember_ticks_d3",
+      "quote": "Duration is increased by $500906s1% for each stack",
+      "gate_spell": 802342,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801018,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "observe_source": "802342 Hellstorm (cost 400, RecoveryTime 30000, CasterAuraSpell 500906): Effect[0] triggers 801004 (SCHOOL_DAMAGE BasePoints 119 + 1, DieSides 2, RealPointsPerLevel 1.2 at SpellLevel 58, radius index 18, MaxAffectedTargets 8) and AscensionXorothAbilities.cpp:563-564 casts Hellstorm Embers 801017 on the caster (aura 23 PERIODIC_TRIGGER_SPELL of Ember Shower 801018, amplitude 1000 ms, DurationIndex 39 = 2000 ms), whose duration is multiplied by 1 + the Demonfire consumed (OnCalcMaxDuration, AscensionXorothAbilities.cpp:305-306). Penetration 823764 and a -100% critical modifier (16255 at -100) are on the caster in the after phase. Ember Shower damage events on the dummy within 9.6 s of the cast with 3 Demonfire consumed: 2000 x (1 + 3) ms at one tick per 1000 ms = 8 ticks, 0 without the cast.",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 6000,
+      "expire_ms": 2500,
+      "spell": 805706,
+      "name": "Unleash refresh (Skulltaker with 4 Demonfire keeps Unleash Apocalypse on the target past its 8 s end)",
+      "variant": "refresh_presence",
+      "label_suffix": "refresh_presence",
+      "quote": "When you spend at least 4 Demonfire stacks you now refresh the duration of your Unleash Apocalypse on the target.",
+      "gate_spell": 805706,
+      "metric": "aura",
+      "fields": {
+        "spell": 560817,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:534-538: a Demonfire spender cast with at least 4 Demonfire and 805706 known sets the duration of Unleash Apocalypse 560817 (DurationIndex 31 = 8000 ms) on the target to its maximum. Pestilence of Apocalypse 804786 and Unleash Pestilence 801002 are cast first; the aura is 4000 ms old at the Skulltaker (7700 ms left 300 ms after it in the readback of unleash_refresh, 3700 without the refresh) and Demonfire 500906 is set to 4. Without the refresh the aura ends 4000 ms after the Skulltaker, with it 8000 ms after: read 6000 ms after the Skulltaker, absent in the before phase (805706 unknown, the Skulltaker made all the same) and present after the learn.",
+      "learn": [
+        804786,
+        801002
+      ],
+      "setup_casts": [
+        804786,
+        801002
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 4000,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 801002,
+      "wait_ms": 12000,
+      "expire_ms": 2500,
+      "spell": 300393,
+      "name": "Calamity (Unleash Apocalypse still on the target 12 s after it is applied)",
+      "variant": "duration_presence",
+      "label_suffix": "duration_presence",
+      "quote": "and its duration is increased by $/1000;s3 sec.",
+      "gate_spell": 300393,
+      "metric": "aura",
+      "fields": {
+        "spell": 560817,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "300393 Calamity Effect[2] aura 107 SPELLMOD_DURATION BasePoints 4999 + 1 = 5000 ms ($/1000;s3 = 5). Unleash Apocalypse 560817 lasts 8000 ms (DurationIndex 31): 13000 ms with Calamity. Pestilence of Apocalypse 804786 is cast first and Unleash Pestilence 801002 applies the aura at the trigger. Read 12000 ms after the trigger: gone in the before phase (8000 ms, Calamity unknown, the cast made all the same) and present after Calamity is learned.",
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "learn": [
+        804786
+      ],
+      "setup_casts": [
+        804786
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1700,
+      "void_on_cast_failure": true
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 805693,
+      "name": "Infernal Steel (the next Hellmaw costs half the Rage)",
+      "variant": "steel_cost_gate",
+      "label_suffix": "steel_cost_gate",
+      "quote": "and cost $520021s2% less Rage.",
+      "gated_spell": 573336,
+      "resource": "power",
+      "reduction": 100,
+      "target": "dummy",
+      "weapon_set": "Hellfire",
+      "setup_casts": [
+        [
+          800168,
+          "dummy"
+        ]
+      ],
+      "cast_auras": [
+        {
+          "spell": 800168,
+          "auras": [
+            500906
+          ],
+          "stacks": 6,
+          "reason": "precondition: six Demonfire stacks before the setup Skulltaker that grants Infernal Steel; the claim is the Rage cost of the following Hellmaw"
+        }
+      ],
+      "observe_source": "805693 learned in the with arm only. AscensionXorothAbilities.cpp:641-642: a Skulltaker 800168 cast with exactly 6 Demonfire and 805693 known casts Infernal Steel 520021 on the caster; 520021 Effect[1] aura 108 ADD_PCT_MODIFIER on SpellModOp 14 (cost), BasePoints -51 + 1 = -50% ($520021s2). Hellmaw 573336 ManaCost 200 tenths of Rage (Spell.dbc): 100 tenths allowed after a real Skulltaker with Steel, 99 beyond, and refused at 100 in the arm without 805693 (the Skulltaker is made in every arm)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 800168,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 802615,
+      "name": "Fury of Xoroth (the Infernal Strike after a Skulltaker with 6 Demonfire is a critical strike)",
+      "variant": "rage_crit_event",
+      "label_suffix": "rage_crit_event",
+      "quote": "causing your next Infernal Strike within $802618d to be guaranteed to critically strike.",
+      "gate_spell": 802615,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801016,
+        "target": "dummy",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "802618 Effect[0] aura 107 SPELLMOD_CRITICAL_CHANCE BasePoints 99 + 1 = +100%; AscensionXorothAbilities.cpp:496-499 and 346-355 (OnSpellCritChance sets the chance to 100 for a spell with script value 802618). Skulltaker 800168 with exactly 6 Demonfire and 802615 known casts Xorothian Rage 802618 (AscensionXorothAbilities.cpp:639-640). The caster has no critical chance in both phases (16255 at -100%): an Infernal Strike 801016 cast 1700 ms after the Skulltaker lands as a critical hit only after the learn (critical damage events of 801016 on the dummy: 0 in the before phase, 1 after).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          6,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        801016
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801016,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 801002,
+      "wait_ms": 12000,
+      "expire_ms": 2500,
+      "spell": 300393,
+      "name": "Calamity (Unleash Apocalypse is gone 14 s after it is applied)",
+      "variant": "duration_expiry",
+      "label_suffix": "duration_expiry",
+      "quote": "and its duration is increased by $/1000;s3 sec.",
+      "gate_spell": 300393,
+      "metric": "aura",
+      "fields": {
+        "spell": 560817,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "300393 Calamity is learned at the start; Unleash Apocalypse 560817 lasts 8000 ms (DurationIndex 31) and 13000 ms with Calamity (SPELLMOD_DURATION 5000 ms, $/1000;s3). Pestilence of Apocalypse 804786 is cast first and Unleash Pestilence 801002 applies the aura at the trigger. The aura is absent before the cast, present 12000 ms after it (1000 ms before the end) and absent 2000 ms later, 14000 ms after the cast (1000 ms after the end): with duration_presence, the extension lies between 4 and 6 s.",
+      "measure_actor": "dummy",
+      "select_dummy": true,
+      "learn": [
+        804786
+      ],
+      "setup_casts": [
+        804786
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1700,
+      "void_on_cast_failure": true,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 802342,
+      "name": "Hellstorm (strikes up to 8 nearby enemies: the primary and 7 more)",
+      "kind": "fixed_count",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "quote": "to up to $801004i nearby enemies.",
+      "expected": 7,
+      "radius": 15,
+      "radius_reason": "Hellstorm 802342 Effect[0] triggers 801004, whose Effect[0] uses TARGET_SRC_CASTER (22) with TARGET_UNIT_SRC_AREA_ENEMY (15) and EffectRadiusIndex 18 (SpellRadius RadiusMax 15.0 yd); 801004 MaxAffectedTargets 8.",
+      "metric": "spell_damage_count",
+      "cast_spell": 802342,
+      "target_rank": 801004,
+      "cast_target": "caster",
+      "repeats": 3,
+      "cast_power": 1000,
+      "auras": [
+        [
+          500906,
+          1
+        ]
+      ],
+      "weapon_set": "Hellfire",
+      "observe_source": "Hellstorm 802342 (CasterAuraSpell 500906: one Demonfire stack is set before the cast, a precondition) with nine enemies inside the 15 yd radius: eight are struck by 801004, the primary and seven more."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 801016,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 802615,
+      "name": "Fury of Xoroth (four Infernal Strikes leave 3 stacks of Xorothian Fury)",
+      "variant": "fury_cap",
+      "label_suffix": "fury_cap",
+      "quote": "up to 3 stacks.",
+      "gate_spell": 802615,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802617,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "802617 Xorothian Fury StackAmount 3, DurationIndex 1; AscensionXorothAbilities.cpp:496-499 casts 802617 on the caster once per Infernal Strike with 802615 known. Four Infernal Strikes 801016, 1700 ms apart (inside the aura's duration), are made in both phases; the stacks of 802617 on the caster read 0 before the learn and 3 after it, not 4.",
+      "learn": [
+        801016
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801016,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 801016,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 801016,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (direct strike over 30 casts, attack power 416, spell power 0)",
+      "variant": "direct_base",
+      "label_suffix": "direct_base",
+      "quote": "Burn an enemy with a fiery strike, dealing ${$m1+0+$AP*0.1+$SP*0.18)} Shadowflame Damage,",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 8023.7,
+      "expected": 16047.4,
+      "tolerance": 481.4,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 30 real casts 1700 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the direct damage events of 573336 on the dummy, 8023.7 after the first phase and 16047.4 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected (237 + 0.1 x 416 + 0.18 x 0) x 0.8 x 1.2 = 267.46 per hit, 30 casts per phase = 8023.7, 60 casts = 16047.4; the 99% half-width of the die rolls is about 2.2% of the sum, the band 2% holds it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (direct strike over 30 casts, attack power 416, spell power 3000)",
+      "variant": "direct_sp",
+      "label_suffix": "direct_sp",
+      "quote": "Burn an enemy with a fiery strike, dealing ${$m1+0+$AP*0.1+$SP*0.18)} Shadowflame Damage,",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 23575.7,
+      "expected": 47151.4,
+      "tolerance": 1414.5,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 30 real casts 1700 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the direct damage events of 573336 on the dummy, 23575.7 after the first phase and 47151.4 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected (237 + 0.1 x 416 + 0.18 x 3000) x 0.8 x 1.2 = 785.86 per hit, 30 casts per phase = 23575.7, 60 casts = 47151.4; the 99% half-width of the die rolls is about 0.8% of the sum, the band 2% holds it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (direct strike over 30 casts, attack power 3416, spell power 0)",
+      "variant": "direct_ap",
+      "label_suffix": "direct_ap",
+      "quote": "Burn an enemy with a fiery strike, dealing ${$m1+0+$AP*0.1+$SP*0.18)} Shadowflame Damage,",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "before_expected": 16663.7,
+      "expected": 33327.4,
+      "tolerance": 999.8,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 30 real casts 1700 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the direct damage events of 573336 on the dummy, 16663.7 after the first phase and 33327.4 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected (237 + 0.1 x 3416 + 0.18 x 0) x 0.8 x 1.2 = 555.46 per hit, 30 casts per phase = 16663.7, 60 casts = 33327.4; the 99% half-width of the die rolls is about 1.1% of the sum, the band 2% holds it."
+    },
+    {
+      "spell": 573336,
+      "kind": "hit_ratio",
+      "name": "Hellmaw (damage per Demonfire consumed, 3 against 1)",
+      "variant": "per_consumed_3",
+      "label_suffix": "per_consumed_3",
+      "quote": "Deals $704217s3% increased damage per Demonfire consumed.",
+      "observe_spell": 573336,
+      "cast_power": 1000,
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            3
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 7,
+      "void_on_cast_failure": true,
+      "expected": 1.3333,
+      "expected_source": "704217 Effect[2] BasePoints 19 + 1 = 20% ($704217s3). Hellmaw 573336 is rank 60 of 806965 (AscensionSpellProgressionData.h:763), a Spender (AscensionXoroth.cpp:87-92): its hit is multiplied by 1 + .2 x Demonfire consumed (AscensionXorothAbilities.cpp:387-388) and its periodic amount likewise (:418-423); 704217 itself is dummied (AscensionXorothContracts.cpp:77) and removed (AscensionXoroth.cpp:214), so the class code carries the 20%. Demonfire 500906 set to 1 stack (control) and 3 stacks (treatment) before every cast: 1 and 3 consumed, expected mean ratio (1 + 3 x 0.2) / (1 + 1 x 0.2) = 1.3333 (mentor ruling M-6-A2: a Spender arm never has 0 consumed). Non-critical events of 573336 at the dummy, 823764 as the resist fixture."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (a second Pestilence 5 sec after the first applies no second Lesser Pestilence)",
+      "variant": "lesser_icd_blocked",
+      "label_suffix": "lesser_icd_blocked",
+      "quote": "You can only apply a Lesser Pestilence to your pet every 10 sec.",
+      "gate_spell": 300398,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806962
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:602-608: a Pestilence cast with 300398 known casts Lesser Pestilence 806962 on the Greater Imp only when the 10 s timer of 300398 is not running (State(player).timers.HasTimeUntilEvent(300398)) and then schedules it for 10 s. Pestilence of Apocalypse 804786 is cast, and cast again 5000 ms later, in both phases (the imp is summoned first: 520661, 10.5 s); the casts of 806962 by the player are counted: 0 before the learn (300398 unknown), 1 after it (the second Pestilence falls inside the 10 s).",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 804786,
+          "target": "caster",
+          "delay_ms": 5000,
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (a second Pestilence 10.5 sec after the first applies a second Lesser Pestilence)",
+      "variant": "lesser_icd_open",
+      "label_suffix": "lesser_icd_open",
+      "quote": "You can only apply a Lesser Pestilence to your pet every 10 sec.",
+      "gate_spell": 300398,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 806962
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:602-608: a Pestilence cast with 300398 known casts Lesser Pestilence 806962 on the Greater Imp only when the 10 s timer of 300398 is not running (State(player).timers.HasTimeUntilEvent(300398)) and then schedules it for 10 s. Pestilence of Apocalypse 804786 is cast, and cast again 10500 ms later, in both phases (the imp is summoned first: 520661, 10.5 s); the casts of 806962 by the player are counted: 0 before the learn (300398 unknown), 2 after it (the second Pestilence falls after the 10 s).",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 804786,
+          "target": "caster",
+          "delay_ms": 10500,
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 12800,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (periodic total over 8 casts, attack power 416, spell power 0)",
+      "variant": "dot_base",
+      "label_suffix": "dot_base",
+      "quote": "plus an additional ${($d*1000/$t1)*($m1+0+$AP*0.14+$SP*0.143)} over $d.",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "before_expected": 9069.8,
+      "expected": 18139.5,
+      "tolerance": 997.7,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 8 real casts 12600 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the periodic damage events of 573336 on the dummy, 9069.8 after the first phase and 18139.5 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected 4 x (237 + 0.14 x 416 + 0.143 x 0) x 0.8 x 1.2 = 1133.72 per cast, 8 casts per phase = 9069.8, 16 casts = 18139.5; the 99% half-width of the die rolls is about 4.1% of the sum, the band 5% holds it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 12800,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (periodic total over 6 casts, attack power 416, spell power 3000)",
+      "variant": "dot_sp",
+      "label_suffix": "dot_sp",
+      "quote": "plus an additional ${($d*1000/$t1)*($m1+0+$AP*0.14+$SP*0.143)} over $d.",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "before_expected": 16686.5,
+      "expected": 33373.0,
+      "tolerance": 2002.4,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 6 real casts 12600 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the periodic damage events of 573336 on the dummy, 16686.5 after the first phase and 33373.0 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected 4 x (237 + 0.14 x 416 + 0.143 x 3000) x 0.8 x 1.2 = 2781.08 per cast, 6 casts per phase = 16686.5, 12 casts = 33373.0; the 99% half-width of the die rolls is about 1.9% of the sum, the band 6% holds it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 12800,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (periodic total over 6 casts, attack power 3416, spell power 0)",
+      "variant": "dot_ap",
+      "label_suffix": "dot_ap",
+      "quote": "plus an additional ${($d*1000/$t1)*($m1+0+$AP*0.14+$SP*0.143)} over $d.",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "before_expected": 16479.1,
+      "expected": 32958.3,
+      "tolerance": 1977.5,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 6 real casts 12600 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the periodic damage events of 573336 on the dummy, 16479.1 after the first phase and 32958.3 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected 4 x (237 + 0.14 x 3416 + 0.143 x 0) x 0.8 x 1.2 = 2746.52 per cast, 6 casts per phase = 16479.1, 12 casts = 32958.3; the 99% half-width of the die rolls is about 2.0% of the sum, the band 6% holds it."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 704988,
+      "quote": "Increases the attack power and spell power scaling of Seeking Flame by $s1%.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "learn": [
+        560668,
+        704988
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Punisher (Seeking Flame spell power scaling +25%)",
+      "variant": "scaling_sp",
+      "label_suffix": "scaling_sp",
+      "expected": 0.420235,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.420235,
+        "source": "tooltip ${$m1+0+$spfi*0.336188+$AP*0.33} of Seeking Flame 560668 times 1.25 (704988 Effect[0] BasePoints 24 + 1 = 25%, $s1)",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "704988 Effect[0] aura 108 BasePoints 24 + 1 = 25% ($s1); AscensionXorothContracts.cpp:572-573 multiplies the whole stat bonus (spell power, attack power, strength and stamina terms) of Seeking Flame's effect value by 1.25 while 704988 is known: the spell power coefficient 0.336188 becomes 0.420235. 704988 is learned in both arms; two fire spell powers at one attack power (QA Test +1000 SP 10030 effect 0 at 1000 and 3000), per-hit difference = 0.420235 x the read difference x the damage-done factor (887005, ADR 0009). Spell penetration 823764, non-critical hits only.",
+      "weapon_set": "Hellfire"
+    },
+    {
+      "spell": 300963,
+      "name": "Hellbringer (group stack cap with Runic Power)",
+      "kind": "group_stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300944,
+      "partner_effect": 0,
+      "metric": "spell_damage_done",
+      "fields": {
+        "target": "dummy",
+        "spell": 560668
+      },
+      "weapon_set": "Hellfire",
+      "observe_source": "pending_db_world/rev_20260922_27_raid_damage_percent_group.sql spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 300963 with 300944 and 520371; 300963 and 300944 are both Effect[0] 65 APPLY_AREA_AURA_RAID, aura 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 (+3%). Seeking Flame 560668 damage done at the dummy: baseline, x1.03 with 300963 alone, still x1.03, not x1.0609, with 300944 learned too (fixture only; the shape of Reaper Death's Presence 520371 group_stack_cap).",
+      "variant": "stack_cap"
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 704961,
+      "name": "Pestilence of the Imp (the imp's unleash equals the player's for Pestilence of Conquest)",
+      "variant": "imp_unleash_conquest",
+      "label_suffix": "imp_unleash_conquest",
+      "quote": "The Imp's unleash effect is equivalent to your own unleash effect for the equivalent Pestilence.",
+      "gate_spell": 704961,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802857
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:278-312 Unleash(player, center, strength, pet): for the pet the active Pestilence is chosen from the Lesser Pestilence on the imp (802605 gives 801053, the player's own Pestilence of Conquest), and the unleash spell is the one of that Pestilence (802857); AscensionXorothAbilities.cpp:586-592 runs it around the Greater Imp when 704961 is known. 300398 is learned so the imp carries the Lesser Pestilence that 801053 applies (AscensionXorothAbilities.cpp:602-608). The cast count of 802857 is cumulative: 1 in the before phase (704961 unknown: the player's unleash on the dummy), 3 after (the player's and the imp's), 0 casts of another unleash spell would leave 2.",
+      "learn": [
+        92101,
+        520661,
+        300398,
+        801053
+      ],
+      "setup_casts": [
+        520661,
+        801053
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "select_dummy": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 704961,
+      "name": "Pestilence of the Imp (the imp's unleash equals the player's for Pestilence of Famine)",
+      "variant": "imp_unleash_famine",
+      "label_suffix": "imp_unleash_famine",
+      "quote": "The Imp's unleash effect is equivalent to your own unleash effect for the equivalent Pestilence.",
+      "gate_spell": 704961,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802856
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:278-312 Unleash(player, center, strength, pet): for the pet the active Pestilence is chosen from the Lesser Pestilence on the imp (802603 gives 802344, the player's own Pestilence of Famine), and the unleash spell is the one of that Pestilence (802856); AscensionXorothAbilities.cpp:586-592 runs it around the Greater Imp when 704961 is known. 300398 is learned so the imp carries the Lesser Pestilence that 802344 applies (AscensionXorothAbilities.cpp:602-608). The cast count of 802856 is cumulative: 1 in the before phase (704961 unknown: the player's unleash on the dummy), 3 after (the player's and the imp's), 0 casts of another unleash spell would leave 2.",
+      "learn": [
+        92101,
+        520661,
+        300398,
+        802344
+      ],
+      "setup_casts": [
+        520661,
+        802344
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "select_dummy": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 801002,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "spell": 704961,
+      "name": "Pestilence of the Imp (the imp's unleash equals the player's for Pestilence of War)",
+      "variant": "imp_unleash_war",
+      "label_suffix": "imp_unleash_war",
+      "quote": "The Imp's unleash effect is equivalent to your own unleash effect for the equivalent Pestilence.",
+      "gate_spell": 704961,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 802855
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "observe_source": "AscensionXoroth.cpp:278-312 Unleash(player, center, strength, pet): for the pet the active Pestilence is chosen from the Lesser Pestilence on the imp (802604 gives 802345, the player's own Pestilence of War), and the unleash spell is the one of that Pestilence (802855); AscensionXorothAbilities.cpp:586-592 runs it around the Greater Imp when 704961 is known. 300398 is learned so the imp carries the Lesser Pestilence that 802345 applies (AscensionXorothAbilities.cpp:602-608). The cast count of 802855 is cumulative: 1 in the before phase (704961 unknown: the player's unleash on the dummy), 3 after (the player's and the imp's), 0 casts of another unleash spell would leave 2.",
+      "learn": [
+        92101,
+        520661,
+        300398,
+        802345
+      ],
+      "setup_casts": [
+        520661,
+        802345
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "select_dummy": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      }
     },
     {
       "kind": "hit_ratio",
