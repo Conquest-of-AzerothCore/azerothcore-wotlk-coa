@@ -22517,6 +22517,55 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. 504581 Effect[0]=121 NORMALIZED_WEAPON_DMG BasePoints 352, DieSides 76: flat 352 + k (k 1 to 76) = [353, 428]; Effect[2]=31 WEAPON_PERCENT_DAMAGE bp 149+1 = 150%. The flat effect comes before the percent effect and AscensionFlatAfterWeaponPercent is set for Meatsaw only (AscensionXorothContracts.cpp:88-89), so SpellEffects.cpp:4743-4776 gives (W + flat) x 1.5. SchoolMask 36 (Fire and Shadow): the dummy's armor does not apply; the class tuning aura 887005 multiplies by 0.8. (W + flat) x 1.5 x 0.8 = [650.3, 784.0]; 1.5 W + flat (percent on the weapon only) would give [(188.917 x 1.5 + 353) x 0.8, (225.357 x 1.5 + 428) x 0.8] = [509.1, 612.8]. Dread learned (706502) and Annihilation 712294 applied after the learn, one cast at the dummy; the caster is held at 50% health so that the health bonus of the tooltip (above 75% or below 35%) is out of the picture. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 578119,
+      "name": "Meatsaw (55% weapon damage plus 142 to 177 at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "dealing $s2% Weapon Damage plus $s1",
+      "trigger_spell": 578119,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "learn": [
+        578119
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 578119,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 199.6,
+      "tolerance": 20.6,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. 578119 Meatsaw (rank 5, BaseLevel 58) Effect[0]=121 NORMALIZED_WEAPON_DMG BasePoints 141, DieSides 36: flat 141 + k (k 1 to 36) = [142, 177]; Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 54+1 = 55%. AscensionFlatAfterWeaponPercent is set for Meatsaw (AscensionXorothContracts.cpp:88-89), so the percent applies to the weapon damage and the flat part is added after (SpellEffects.cpp:4743-4746): 0.55 W + flat. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993: (0.55 W + flat) x 0.72993 = [179.5, 219.7]; percent on the sum (W + flat) x 0.55 would give [132.8, 161.5]. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. One cast at the dummy."
     }
   ],
   "value_links": [
