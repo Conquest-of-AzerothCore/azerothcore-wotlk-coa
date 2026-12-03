@@ -49,8 +49,14 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [887005],
-  "probe_auras": [887037, 887038, 887039],
+  "known_auras": [
+    887005
+  ],
+  "probe_auras": [
+    887037,
+    887038,
+    887039
+  ],
   "extra_spells": [
     {
       "spell": 500020,
@@ -306,6 +312,34 @@
       "events_per_proc": 1,
       "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 801065 (AscensionXorothEvents.cpp) passes an incoming block, parry or dodge and rolls Chance(player, 801065): the DBC ProcChance 30, no timer. spell_proc 801065 HitMask 9331 admits blocks (rev_20260909_08_class_block_proc_admission.sql). Trigger: the avoided trigger with block true (ADR 1481): ten stationary strikers 36 rooted by 42716 and hastened by Molten 62531 and Enrage 2116852 (Templar ADR 0161 fixtures) swing every 500 ms at the caster, whose dodge and parry are 0% and block chance 100% before every swing interval, so every swing that does not miss is blocked (Defiance weapon set with its shield 2451). The dodge and parry half of the clause is a separate entry.",
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 801065,
+      "name": "Forgefiend's Bulwark (dodged and parried swings)",
+      "tooltip": "Successful blocks, parries and dodges now have a $h% chance to Enrage you, increasing your damage dealt by $801019s1% for $801019d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "avoided",
+        "striker_entry": 36,
+        "swing_ms": 500,
+        "dodge": 50,
+        "parry": 50,
+        "strikers": 10,
+        "striker_auras": [
+          42716,
+          62531,
+          2116852
+        ]
+      },
+      "trigger_text": "parries and dodges",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 801019,
+      "proc_spell_source": "The handler casts Enrage 801019 on the caster (Cast(player, player, 801019), AscensionXorothEvents.cpp case 801065).",
+      "events_per_proc": 1,
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 801065 (AscensionXorothEvents.cpp:69) passes an incoming block, parry or dodge and rolls Chance(player, 801065): the DBC ProcChance 30, no timer. spell_proc 801065 HitMask 9331 admits dodges and parries (rev_20260909_08_class_block_proc_admission.sql). Trigger: the avoided trigger (ADR 0900) with dodge 50 and parry 50: ten stationary strikers 36 rooted by 42716 and hastened by Molten 62531 and Enrage 2116852 (Templar ADR 0161 fixtures) swing every 500 ms at the caster, whose dodge and parry are set to 50% and 50% before every swing interval, so no swing lands (Defiance weapon set with its shield 2451, block 0%). Fierce Blow 975011 (CoA.FierceBlow, CoAFierceBlow.cpp) cannot be dodged or parried and rolls nothing here; its hits are not block events with block 0 (fix note fb-block-trials.md). The block half of the clause is the other entry.",
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
@@ -313,9 +347,111 @@
   "rotation": [],
   "stack": [],
   "behaviours": [
-    {"spell": 801067, "kind": "metric_delta", "name": "Imprison (lasts 6 sec on a Demon player)", "variant": "duration_player", "label_suffix": "duration_player", "quote": "Imprison a Demon for $d (6 sec vs players), banishing them", "trigger_spell": 801067, "target": "enemy", "measure_actor": "enemy", "enemy_player_race": 2, "enemy_player_class": 9, "enemy_casts_before": [47241], "cast_in_before": false, "phase_auras": [[823764, 1, "caster", "caster"]], "metric": "aura_duration_ms", "fields": {"spell": 801067, "caster": "caster"}, "before_expected": 0, "expected": 6000, "tolerance": 1500, "wait_ms": 1800, "expire_ms": 500, "void_on_cast_failure": true, "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms on a creature and 6 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."},
-    {"spell": 804168, "kind": "metric_delta", "name": "Hellbound Leash (lasts 8 sec on a Demon player)", "variant": "duration_player", "label_suffix": "duration_player", "quote": "forcing it to do your bidding for $d (8 sec vs players).", "trigger_spell": 804168, "target": "enemy", "measure_actor": "enemy", "enemy_player_race": 2, "enemy_player_class": 9, "enemy_casts_before": [47241], "cast_in_before": false, "cast_power": 1000, "phase_auras": [[823764, 1, "caster", "caster"]], "metric": "aura_duration_ms", "fields": {"spell": 804168, "caster": "caster"}, "before_expected": 0, "expected": 8000, "tolerance": 1500, "wait_ms": 3300, "expire_ms": 500, "void_on_cast_failure": true, "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms on a creature and 8 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."},
-    {"spell": 807247, "kind": "metric_delta", "name": "Hellbound Charge (the Mounted Combat abilities are refused while riding)", "variant": "blocks_mounted_combat", "label_suffix": "blocks_mounted_combat", "quote": "Usable while indoors, but you cannot use your", "trigger_spell": 804702, "target": "caster", "measure_actor": "caster", "gate_spell": 807247, "after_auras": [[807248, 1, "caster", "caster"]], "metric": "cast_failure", "fields": {"spell": 804702}, "before_expected": 0, "expected": 22, "tolerance": 0, "wait_ms": 500, "expire_ms": 2000, "observe_source": "AscensionXorothAbilities.cpp OnSpellCheckCast refuses Dreadrider's Stomp 804702 with SPELL_FAILED_CASTER_AURASTATE (22) while the caster holds the Hellbound Charge ride 807248, which the cast of 807247 adds (OnSpellCast). The Warsteed 804703 (804702 CasterAuraSpell) is set before each Stomp. The ride is a fixture because a real Hellbound Charge cannot land while the Warsteed is up: 807247 lacks SPELL_ATTR0_ALLOW_WHILE_MOUNTED and is refused SPELL_FAILED_NOT_MOUNTED (64), and within the global cooldown of the first Stomp it is refused SPELL_FAILED_NOT_READY (67); cast unmounted it adds 807248 (lane F3 diagnosis g1/g2). expire_ms 2000 clears the 1500 ms global cooldown of the first Stomp. The indoors half is not testable (no indoor map)."},
+    {
+      "spell": 801067,
+      "kind": "metric_delta",
+      "name": "Imprison (lasts 6 sec on a Demon player)",
+      "variant": "duration_player",
+      "label_suffix": "duration_player",
+      "quote": "Imprison a Demon for $d (6 sec vs players), banishing them",
+      "trigger_spell": 801067,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 9,
+      "enemy_casts_before": [
+        47241
+      ],
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801067,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 1500,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Imprison 801067 DurationIndex 9 = 30000 ms on a creature and 6 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "name": "Hellbound Leash (lasts 8 sec on a Demon player)",
+      "variant": "duration_player",
+      "label_suffix": "duration_player",
+      "quote": "forcing it to do your bidding for $d (8 sec vs players).",
+      "trigger_spell": 804168,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_player_class": 9,
+      "enemy_casts_before": [
+        47241
+      ],
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804168,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 1500,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hellbound Leash 804168 DurationIndex 5 = 300000 ms on a creature and 8 sec against players by the tooltip: an enemy player Warlock in Metamorphosis 47241 (creature type Demon) is the target; the remaining duration is read after the cast time."
+    },
+    {
+      "spell": 807247,
+      "kind": "metric_delta",
+      "name": "Hellbound Charge (the Mounted Combat abilities are refused while riding)",
+      "variant": "blocks_mounted_combat",
+      "label_suffix": "blocks_mounted_combat",
+      "quote": "Usable while indoors, but you cannot use your",
+      "trigger_spell": 804702,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_spell": 807247,
+      "after_auras": [
+        [
+          807248,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804702
+      },
+      "before_expected": 0,
+      "expected": 22,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "AscensionXorothAbilities.cpp OnSpellCheckCast refuses Dreadrider's Stomp 804702 with SPELL_FAILED_CASTER_AURASTATE (22) while the caster holds the Hellbound Charge ride 807248, which the cast of 807247 adds (OnSpellCast). The Warsteed 804703 (804702 CasterAuraSpell) is set before each Stomp. The ride is a fixture because a real Hellbound Charge cannot land while the Warsteed is up: 807247 lacks SPELL_ATTR0_ALLOW_WHILE_MOUNTED and is refused SPELL_FAILED_NOT_MOUNTED (64), and within the global cooldown of the first Stomp it is refused SPELL_FAILED_NOT_READY (67); cast unmounted it adds 807248 (lane F3 diagnosis g1/g2). expire_ms 2000 clears the 1500 ms global cooldown of the first Stomp. The indoors half is not testable (no indoor map)."
+    },
     {
       "kind": "metric_delta",
       "weapon_set": "Hellfire",
@@ -17374,8 +17510,336 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "War Pig 705020 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 1 (Physical), BasePoints 3 + 1 = 4 ($s1). Void Zone 92559 (Effect[0] SCHOOL_DAMAGE, SchoolMask 1 Physical, BasePoints 999 + 1 = 1000, DieSides 1, DmgClass 0: no roll, no attack power term, so it neither misses, crits nor meets armor) is cast at the dummy in both phases and learned by the caster as a precondition fixture. The Knight of Xoroth class tuning aura 887005 (Effect[0] aura 341, RealPointsPerLevel -0.4 x (60 - 10) = -20% at level 60) and the dummy's physical mitigation scale the hit (the control reading is about 730, judged only as the ratio); spell_damage_total is a running total, so the after reading is the control hit plus 1.04 times it: ratio 2.04 within 0.02, which excludes 1.0 (no effect) and 2.08 (8 percent)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 805074,
+      "quote": "${$m2+0+$SP*1+$AP*1} Fire damage",
+      "observe_spell": 805074,
+      "cast_power": 1000,
+      "learn": [
+        805074
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Call: Hellfire Abyssal (fire spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "coefficient": 1.0,
+        "source": "tooltip ${$m2+0+$SP*1+$AP*1} of Call: Hellfire Abyssal 805074",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "805074 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE (BasePoints 1499 + 1 = 1500, DmgClass 1, school 4 Fire): the server adds 1.0 x the fire spell power and 1.0 x the attack power to the effect value (AscensionXorothData.h XorothCoefficients row 805074 effect 1 school 4: sp 1, ap 1; AscensionXorothContracts.cpp ModifySpellEffectBaseValue), tooltip ${$m2+0+$SP*1+$AP*1}. Two fire spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT (MiscValue 127, all schools), read as spell_power school 2 before every cast set to 1000 (control) and 3000 (treatment). Spell penetration 823764 in both arms, non-critical hits only. The damage-done factor is read before every cast (spell_damage_done, a 1000 probe of the observed spell at the dummy: the class tuning aura 887005 gives 800, ADR 0009), so the per-hit difference judged is the coefficient x the read stat difference x that factor."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 805074,
+      "quote": "${$m2+0+$SP*1+$AP*1} Fire damage",
+      "observe_spell": 805074,
+      "cast_power": 1000,
+      "learn": [
+        805074
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Call: Hellfire Abyssal (attack power term)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 1.0,
+        "source": "tooltip ${$m2+0+$SP*1+$AP*1} of Call: Hellfire Abyssal 805074",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "805074 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE (BasePoints 1499 + 1 = 1500, DmgClass 1, school 4 Fire): the server adds 1.0 x the fire spell power and 1.0 x the attack power to the effect value (AscensionXorothData.h XorothCoefficients row 805074 effect 1 school 4: sp 1, ap 1; AscensionXorothContracts.cpp ModifySpellEffectBaseValue), tooltip ${$m2+0+$SP*1+$AP*1}. Two attack powers at one fire spell power: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment). Spell penetration 823764 in both arms, non-critical hits only. The damage-done factor is read before every cast (spell_damage_done, a 1000 probe of the observed spell at the dummy: the class tuning aura 887005 gives 800, ADR 0009), so the per-hit difference judged is the coefficient x the read stat difference x that factor."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807587,
+      "quote": "@s:520292:0@",
+      "observe_spell": 520292,
+      "cast_power": 1000,
+      "learn": [
+        520292
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Hellfire Bellows (fire spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.4,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "coefficient": 0.4,
+        "source": "tooltip ${$m1*$<scalingbp>+$AP*0.27625+$spfi*.4} of Hellfire Bellows 520292",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "807587 Effect[0] aura 42 trigger 704541 transforms Flames of Xoroth into Hellfire Bellows 520292 (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, DmgClass 2, school 4 Fire); the server adds 0.4 x the fire spell power and 0.27625 x the attack power to the effect value (AscensionXorothData.h XorothCoefficients row 520292 effect 0 school 4: sp 0.4, ap 0.27625; AscensionXorothContracts.cpp ModifySpellEffectBaseValue), tooltip ${$m1*$<scalingbp>+$AP*0.27625+$spfi*.4}. Hellfire Bellows is a Spender (AscensionXoroth.cpp Spender) and AscensionXorothAbilities.cpp:377-392 has no scripted factor for 520292. Demonfire 500906 at 1 stack is set on the caster before every cast (the cast precondition, consumed by the hit). Two fire spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT (MiscValue 127, all schools), read as spell_power school 2 before every cast set to 1000 (control) and 3000 (treatment). Spell penetration 823764 in both arms, non-critical hits only. The damage-done factor is read before every cast (melee_spell_damage_done_scripted, a 1000 probe of the observed spell at the dummy: the class tuning aura 887005 gives 800, ADR 0009), so the per-hit difference judged is the coefficient x the read stat difference x that factor."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 807587,
+      "quote": "@s:520292:0@",
+      "observe_spell": 520292,
+      "cast_power": 1000,
+      "learn": [
+        520292
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Hellfire Bellows (attack power term)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.27625,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            500906,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.27625,
+        "source": "tooltip ${$m1*$<scalingbp>+$AP*0.27625+$spfi*.4} of Hellfire Bellows 520292",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "807587 Effect[0] aura 42 trigger 704541 transforms Flames of Xoroth into Hellfire Bellows 520292 (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, DmgClass 2, school 4 Fire); the server adds 0.4 x the fire spell power and 0.27625 x the attack power to the effect value (AscensionXorothData.h XorothCoefficients row 520292 effect 0 school 4: sp 0.4, ap 0.27625; AscensionXorothContracts.cpp ModifySpellEffectBaseValue), tooltip ${$m1*$<scalingbp>+$AP*0.27625+$spfi*.4}. Hellfire Bellows is a Spender (AscensionXoroth.cpp Spender) and AscensionXorothAbilities.cpp:377-392 has no scripted factor for 520292. Demonfire 500906 at 1 stack is set on the caster before every cast (the cast precondition, consumed by the hit). Two attack powers at one fire spell power: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment). Spell penetration 823764 in both arms, non-critical hits only. The damage-done factor is read before every cast (melee_spell_damage_done_scripted, a 1000 probe of the observed spell at the dummy: the class tuning aura 887005 gives 800, ADR 0009), so the per-hit difference judged is the coefficient x the read stat difference x that factor."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 804011,
+      "spell": 300391,
+      "name": "Hellish Rebuke (the explosion deals 96 Fire damage before the class tuning)",
+      "variant": "explosion_damage",
+      "label_suffix": "explosion_damage",
+      "quote": "dealing ${$804011m2+$804011ppl2} Fire damage.",
+      "gate_spell": 300391,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "learn": [],
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804011,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 76.8,
+      "tolerance": 1.5,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          984954,
+          0,
+          -1000
+        ]
+      ],
+      "observe_source": "300391 Effect[0] aura 42 trigger 524921; AscensionXoroth.cpp Blood(): a Demon's Blood gain with 300391 rolls Chance(300391) and then Cast(player, player, 804011) (Hellish Rebuke, Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 5 + DieSides 1 = 6 plus RealPointsPerLevel 2.0 x (60 - 15) = 96, the C0 label '300391 effect_value 804011e1 #2' reads 96 against the tooltip ${$804011m2+$804011ppl2}). The explosion is cast at the dummy once after the learn; its Fire damage at the dummy is 96 x 0.80 = 76.8 with the class tuning aura 887005 (-20% damage done to a non-player victim, M-6-A1, ADR 0009). Spell penetration 823764 and a crit lock (984954 -1000) on the caster; the chance claim of the same clause is a separate entry."
     }
-],
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
