@@ -21466,6 +21466,88 @@
       },
       "observe_source": "Dreadsteed Portal 804774 summons the portal creature 50268; its gossip hello casts Dreadsteed 23161 on an interacting player who is the summoner or in its group or raid, alive, out of combat and within 5 yd (AscensionXorothSummons.cpp:175-183). The grouped ally 3 yd from the portal: aura 23161 reads 0 after an interaction while ungrouped (the control, the before phase) and 1 after the same interaction once grouped with the caster.",
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 804168,
+      "kind": "metric_delta",
+      "trigger_spell": 804168,
+      "target": "dummy",
+      "target_entry": 3470,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "quote": "While active, $s2% of all damage it takes is redirected to you.",
+      "name": "Hellbound Leash (20% of the damage the Demon takes is redirected: split share of the damage it keeps)",
+      "variant": "redirect_damage",
+      "label_suffix": "redirect_damage",
+      "target_casts": [
+        28601
+      ],
+      "enemy_cast_wait_ms": 1000,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 804168,
+        "caster": "dummy",
+        "target": "caster"
+      },
+      "expected": 0.25,
+      "tolerance": 0.005,
+      "wait_ms": 3500,
+      "observe_source": "Hellbound Leash 804168 Effect[1] SPLIT_DAMAGE_PCT 20% (EffectBasePoints 19 + 1), misc value 127 (all schools). The charmed Rathorian 3470 casts the test spell Wyatt Test 28601 (Shadow, SCHOOL_DAMAGE, target type TARGET_UNIT_TARGET_ANY, EffectBasePoints 999 with 1 die side) at itself after the Leash cast: the harness has no other actor that can damage a charmed creature, and an enemy-only damage spell is refused on a self target (Light of the Naaru 41394: Creature cast failed 12, SPELL_FAILED_BAD_TARGETS). Unit::CalcAbsorbResist moves 20% of the damage to the Leash caster (SendSpellNonMeleeDamageLog under the Leash spell id, read as spell_damage_total of 804168 from the dummy to the caster) and the demon keeps the other 80%, read as spell_damage_total of 28601 from the dummy to the dummy; the split over the kept damage is 20/80 = 0.25 whatever the damage amount (a probe with the absolute amounts read 700 total damage, 560 kept and 140 split, not 1000: the 28601 amount was not modified by this entry's claim, so only the share is judged). The before phase has no Leash and no self cast: 0.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 28601,
+          "caster": "dummy",
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707614,
+      "name": "Jagged Edge (Rage per swing)",
+      "label_suffix": "rage_per_swing",
+      "quote": "Increases your Rage generated from damage dealt by $s1%.",
+      "trigger_spell": 707614,
+      "gate_spell": 707614,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 8,
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "disable_regeneration": true,
+      "before_expected": 1,
+      "expected": 1.2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "rage_per_swing": {
+        "weapon_speed_ms": 3600,
+        "energize_spells": []
+      },
+      "phase_auras": [
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
