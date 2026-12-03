@@ -362,7 +362,12 @@ local function ApplyBindings()
       b:SetAttribute("at-page", t.page)
       SecureHandlerSetFrameRef(b, "btn", real)
       if t.bonus and _G[t.bonus] then SecureHandlerSetFrameRef(b, "bonus", _G[t.bonus]) end
-      if t.veh and _G[t.veh] then SecureHandlerSetFrameRef(b, "veh", _G[t.veh]) end
+      if t.veh and _G[t.veh] then
+        SecureHandlerSetFrameRef(b, "veh", _G[t.veh])
+        b:SetAttribute("at-hasveh", 1)
+      else
+        b:SetAttribute("at-hasveh", 0)
+      end
       SetOverrideBindingClick(header, true, t.key, b:GetName())
       t.button = b:GetName()
       t.keyButton = b
@@ -434,7 +439,7 @@ function AT.Apply()
     ClearOverrideBindings(header)
     applied.enabled = false
     pending = {}
-    return true
+    return false, "failed"
   end
   header:SetAttribute("enabled", applied.enabled and 1 or 0)
   ApplyBindings()
@@ -458,9 +463,11 @@ function AT.Set(field, value)
     AT.PreviewRefresh()
     return true
   end
-  if AT.Apply() then return true end
+  local ok, reason = AT.Apply()
+  if ok then return true end
+  if reason == "failed" then return false, "failed" end
   Print("In combat: the change applies when combat ends.")
-  return false
+  return false, "combat"
 end
 
 -- 1.4.0: a per-ability rule ("auto" removes it). Saved at once; the secure side
@@ -470,9 +477,11 @@ function AT.SetRule(name, mode)
   if not k then return false end
   if mode ~= "never" and mode ~= "always" then mode = nil end
   CharDB().rules[k] = mode
-  if AT.Apply() then return true end
+  local ok, reason = AT.Apply()
+  if ok then return true end
+  if reason == "failed" then return false, "failed" end
   Print("In combat: the change applies when combat ends.")
-  return false
+  return false, "combat"
 end
 
 ---------------------------------------------------------------------------

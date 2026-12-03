@@ -893,7 +893,7 @@ AT.KEY_SNIPPET = [=[
   local kdn = "kd"
   local slot
   if kind == "blizzmain" then
-    local veh = self:GetFrameRef("veh")
+    local veh = (self:GetAttribute("at-hasveh") == 1) and self:GetFrameRef("veh") or nil
     local bon = self:GetFrameRef("bonus")
     local page = GetActionBarPage()
     if veh and veh:IsVisible() then

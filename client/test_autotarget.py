@@ -566,9 +566,13 @@ class PreviewDimmingAndBadgeTest(unittest.TestCase):
         self.assertTrue(res)
 
     def test_version_constant_matches_toc(self):
+        import re
+        toc = (ROOT / 'client-addons/AutoTarget/AutoTarget.toc').read_text(encoding='utf-8')
+        m = re.search(r'^##\s*Version:\s*(\S+)', toc, re.M)
+        self.assertIsNotNone(m, 'AutoTarget.toc missing ## Version:')
         lua = LuaRuntime(unpack_returned_tuples=True)
         lua.execute((ROOT / 'client-addons/AutoTarget/Rule.lua').read_text(encoding='utf-8'))
-        self.assertEqual(lua.eval('AutoTarget.VERSION'), '1.5.2')
+        self.assertEqual(lua.eval('AutoTarget.VERSION'), m.group(1))
 
 
 if __name__ == '__main__':

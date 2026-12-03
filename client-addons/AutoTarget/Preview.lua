@@ -557,10 +557,6 @@ local function UpdateDimming(pickPlate, allyPlate)
     return
   end
   local targetPlate = PlateOf("target")
-  if not (targetPlate or pickPlate) then
-    RestoreAllDimmed()
-    return
-  end
   local keepT, keepP, keepA = DimTargetOf(targetPlate), DimTargetOf(pickPlate), DimTargetOf(allyPlate)
   local want = {}
   local TOK = AT.PLATE_TOKENS
@@ -572,13 +568,13 @@ local function UpdateDimming(pickPlate, allyPlate)
         if p and p.IsVisible and p:IsVisible() then
           local t = DimTargetOf(p)
           if t and t ~= keepT and t ~= keepP and t ~= keepA then
-            local cur = dimmed[t]
-            if cur ~= nil then
-              want[t] = cur
+            local live = GetPlateAlpha(t)
+            -- Skip plates intentionally hidden by nameplate add-ons (alpha near 0), even if dimmed earlier.
+            if live < 0.05 then
+              dimmed[t] = nil
             else
-              local orig = GetPlateAlpha(t)
-              -- Skip plates intentionally hidden by nameplate add-ons (alpha near 0).
-              if orig >= 0.05 then want[t] = orig end
+              local cur = dimmed[t]
+              want[t] = cur ~= nil and cur or live
             end
           end
         end
@@ -643,8 +639,11 @@ local function OnTickerEvent(_, event, unit)
     local p = AT.PlateForUnit and AT.PlateForUnit(unit)
     local t = DimTargetOf(p)
     if t and dimmed[t] then
-      SetPlateAlpha(t, 1)
+      local orig = dimmed[t]
       dimmed[t] = nil
+      if GetPlateAlpha(t) >= 0.05 then
+        SetPlateAlpha(t, type(orig) == "number" and orig or 1)
+      end
     end
   end
 end

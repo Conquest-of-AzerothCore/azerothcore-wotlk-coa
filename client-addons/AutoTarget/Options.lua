@@ -316,11 +316,19 @@ pageText:SetPoint("TOPLEFT", hsub, "BOTTOMLEFT", 110, -262 - ROWS * 24 - 4)
 local prevBtn = CreateFrame("Button", "AutoTargetOptRulesPrev", hpanel, "UIPanelButtonTemplate")
 prevBtn:SetPoint("TOPLEFT", hsub, "BOTTOMLEFT", 4, -262 - ROWS * 24)
 prevBtn:SetWidth(90); prevBtn:SetHeight(20); prevBtn:SetText("Previous")
-prevBtn:SetScript("OnClick", function() if page > 1 then page = page - 1 end ShowRules() end)
+prevBtn:SetScript("OnClick", function()
+  if InCombatLockdown and InCombatLockdown() then return end
+  if page > 1 then page = page - 1 end
+  ShowRules()
+end)
 local nextBtn = CreateFrame("Button", "AutoTargetOptRulesNext", hpanel, "UIPanelButtonTemplate")
 nextBtn:SetPoint("TOPLEFT", hsub, "BOTTOMLEFT", 170, -262 - ROWS * 24)
 nextBtn:SetWidth(90); nextBtn:SetHeight(20); nextBtn:SetText("Next")
-nextBtn:SetScript("OnClick", function() page = page + 1; ShowRules() end)
+nextBtn:SetScript("OnClick", function()
+  if InCombatLockdown and InCombatLockdown() then return end
+  page = page + 1
+  ShowRules()
+end)
 AT.OptionsShowRules = ShowRules
 
 hpanel:SetScript("OnShow", function()
@@ -351,8 +359,12 @@ SlashCmdList.AUTOTARGET = function(msg)
   local a, b, rest = (msg or ""):match("^%s*(%S*)%s*(%S*)%s*(.*)$")
   a, b = (a or ""):lower(), (b or ""):lower()
   if a == "on" or a == "off" then
-    AT.Set("enabled", a == "on")
-    AT.Print("Target automatically: " .. a)
+    local ok, reason = AT.Set("enabled", a == "on")
+    if reason == "failed" then
+      AT.Print("Target automatically: not active (could not read action bars).")
+    else
+      AT.Print("Target automatically: " .. a)
+    end
   elseif a == "attack" and (b == "on" or b == "off") then
     AT.Set("startAttack", b == "on")
     AT.Print("Also start auto attack: " .. b)
