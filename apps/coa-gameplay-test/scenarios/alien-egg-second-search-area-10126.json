@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "Alien Egg has an egg in its second search area (#10126)",
+  "contract": "#10126: quest 4821 marks two search areas in Thousand Needles, but both Alien Egg spawns (175565, guids 17196 and 17197) stood in the first, so the second area (quest_poi 2, centre near -5612, -2087) held no egg. The third egg from pfQuest and Questie, spawn 9004821 at that centre, must be loaded there and stand on the ground.",
+  "timeout_ms": 30000,
+  "location": { "map": 1, "x": -5606.0, "y": -2087.0, "z": -62.0, "o": 3.14 },
+  "players": [
+    { "id": "p", "race": 2, "class": 1, "level": 26 }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: an Alien Egg stands in the second search area", "actor": "p", "metric": "nearby_gameobject_count", "entry": 175565, "equals": 1 },
+    { "action": "assert", "label": "the new egg stands on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 9004821, "spawn_type": "gameobject", "min": -0.3, "max": 0.5 }
+  ]
+}

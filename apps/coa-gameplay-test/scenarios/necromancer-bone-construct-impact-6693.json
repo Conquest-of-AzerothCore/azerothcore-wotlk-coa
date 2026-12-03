@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Necromancer: Bone Construct moves slowly and its hits deal Bone Deconstruct (#6693)",
-  "contract": "Animate: Bone Construct 531130 reads 'moves at a slow speed, but upon reaching an enemy, deals ${$531132m1+$SP*2+$AP*.5} Shadow damage' for 20 seconds. The construct 503200 carries Bone Construct Hidden 531133: a 50% slow plus a 100% proc trigger of Bone Deconstruct 531132. Once it reaches its target, every melee hit must deal Bone Deconstruct (1500 base), and the construct stays out for its duration rather than being spent on the first hit. Bone Deconstruct pierces invulnerability (Spell.dbc) and cannot be resisted but keeps its hit roll; the construct inherits the Necromancer's spell hit, which the fixture maximizes.",
+  "name": "Necromancer: Bone Construct moves slowly, triggers Bone Deconstruct once, and keeps fighting (#6693, #14682)",
+  "contract": "Animate: Bone Construct 531130 reads 'Animate a Bone Construct to aid you in combat for 20 sec. It moves at a slow speed, but upon reaching an enemy, deals ${$531132m1+$531132ppl1+$SP*2+$AP*.5} Shadow damage, piercing all invulnerabilities, resistances, and immunities.' Live Ascension combat logs from 2026-08-15 (28 summons, 26 Bone Deconstruct hits, 306 melee swings, 0 repeats per construct) show the construct stays out for its 20 s duration and continues normal melee swings, while Bone Deconstruct 531132 triggers once per construct on its first landed melee hit. Option 2 keeps Bone Construct Hidden 531133 (50% slow) active on construct 503200 for its full 20 s lifetime while limiting Bone Deconstruct 531132 to a single trigger per construct via Aura script state. Bone Deconstruct pierces invulnerability (Spell.dbc) and cannot be resisted, and the construct inherits the Necromancer's hit rating.",
   "timeout_ms": 60000,
   "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
   "players": [
@@ -29,16 +29,33 @@
     { "action": "snapshot", "actor": "enemy", "metric": "health", "save_as": "enemy_health" },
     { "action": "cast", "label": "Grave March", "actor": "n", "spell": 500991, "target": "enemy" },
     {
-      "action": "assert", "label": "Repeated hits each cast Bone Deconstruct", "actor": "n",
-      "metric": "spell_go_count", "spell": 531132, "entry": 503200, "min": 3, "within_ms": 15000
+      "action": "assert", "label": "First landed melee hit triggers Bone Deconstruct", "actor": "n",
+      "metric": "spell_damage_count", "spell": 531132, "caster_entry": 503200, "equals": 1, "within_ms": 10000
     },
     {
-      "action": "assert", "label": "Three Bone Deconstructs deal 1500+ each", "actor": "enemy",
-      "metric": "health", "relative_to": "enemy_health", "max": -4500
+      "action": "assert", "label": "Bone Deconstruct deals 1500+ Shadow damage", "actor": "enemy",
+      "metric": "health", "relative_to": "enemy_health", "max": -1500
     },
     {
-      "action": "assert", "label": "The construct is still fighting, not spent", "actor": "n",
-      "metric": "owned_creature_count", "entry": 503200, "equals": 1
+      "action": "snapshot", "actor": "n",
+      "metric": "owned_creature_damage_count", "entry": 503200, "save_as": "hits_after_deconstruct"
+    },
+    {
+      "action": "assert", "label": "Construct keeps landing regular melee hits after Bone Deconstruct", "actor": "n",
+      "metric": "owned_creature_damage_count", "entry": 503200, "relative_to": "hits_after_deconstruct",
+      "min": 2, "within_ms": 10000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: subsequent melee hits do not re-trigger Bone Deconstruct (casts)", "actor": "n",
+      "metric": "spell_go_count", "spell": 531132, "entry": 503200, "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: subsequent melee hits do not re-trigger Bone Deconstruct (damage)", "actor": "n",
+      "metric": "spell_damage_count", "spell": 531132, "caster_entry": 503200, "equals": 1
+    },
+    {
+      "action": "assert", "label": "Construct retains Bone Construct Hidden slow and stays fighting", "actor": "n",
+      "metric": "owned_creature_count", "entry": 503200, "spell": 531133, "equals": 1
     }
   ]
 }

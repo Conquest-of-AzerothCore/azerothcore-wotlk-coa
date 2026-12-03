@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "name": "Anjali always spawns as a female troll (#13813)",
+  "contract": "#13813: Anjali (161734), whom her quest text calls a woman, lists only the female troll display 15841, but the creature_model_info rows linked 15840 (male) and 15841 as each other's other gender, so each spawn picked the male troll with 50% chance. Expected: every one of 16 independent spawns keeps display 15841 (a pass with the link still in place has probability 2^-16).",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -186,
+    "y": -4182,
+    "z": 56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 10
+    }
+  ],
+  "creatures": [
+    {
+      "id": "anjali1",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 3,
+      "dy": -6,
+      "stationary": true
+    },
+    {
+      "id": "anjali2",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 7,
+      "dy": -6,
+      "stationary": true
+    },
+    {
+      "id": "anjali3",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 11,
+      "dy": -6,
+      "stationary": true
+    },
+    {
+      "id": "anjali4",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 15,
+      "dy": -6,
+      "stationary": true
+    },
+    {
+      "id": "anjali5",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 3,
+      "dy": -2,
+      "stationary": true
+    },
+    {
+      "id": "anjali6",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 7,
+      "dy": -2,
+      "stationary": true
+    },
+    {
+      "id": "anjali7",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 11,
+      "dy": -2,
+      "stationary": true
+    },
+    {
+      "id": "anjali8",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 15,
+      "dy": -2,
+      "stationary": true
+    },
+    {
+      "id": "anjali9",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 3,
+      "dy": 2,
+      "stationary": true
+    },
+    {
+      "id": "anjali10",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 7,
+      "dy": 2,
+      "stationary": true
+    },
+    {
+      "id": "anjali11",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 11,
+      "dy": 2,
+      "stationary": true
+    },
+    {
+      "id": "anjali12",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 15,
+      "dy": 2,
+      "stationary": true
+    },
+    {
+      "id": "anjali13",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 3,
+      "dy": 6,
+      "stationary": true
+    },
+    {
+      "id": "anjali14",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 7,
+      "dy": 6,
+      "stationary": true
+    },
+    {
+      "id": "anjali15",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 11,
+      "dy": 6,
+      "stationary": true
+    },
+    {
+      "id": "anjali16",
+      "owner": "p",
+      "entry": 161734,
+      "dx": 15,
+      "dy": 6,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "ms": 2000,
+      "action": "wait"
+    },
+    {
+      "action": "assert",
+      "actor": "anjali1",
+      "label": "DISCRIMINATING: Anjali 1 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali2",
+      "label": "DISCRIMINATING: Anjali 2 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali3",
+      "label": "DISCRIMINATING: Anjali 3 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali4",
+      "label": "DISCRIMINATING: Anjali 4 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali5",
+      "label": "DISCRIMINATING: Anjali 5 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali6",
+      "label": "DISCRIMINATING: Anjali 6 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali7",
+      "label": "DISCRIMINATING: Anjali 7 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali8",
+      "label": "DISCRIMINATING: Anjali 8 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali9",
+      "label": "DISCRIMINATING: Anjali 9 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali10",
+      "label": "DISCRIMINATING: Anjali 10 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali11",
+      "label": "DISCRIMINATING: Anjali 11 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali12",
+      "label": "DISCRIMINATING: Anjali 12 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali13",
+      "label": "DISCRIMINATING: Anjali 13 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali14",
+      "label": "DISCRIMINATING: Anjali 14 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali15",
+      "label": "DISCRIMINATING: Anjali 15 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    },
+    {
+      "action": "assert",
+      "actor": "anjali16",
+      "label": "DISCRIMINATING: Anjali 16 wears the female troll display 15841",
+      "metric": "display_id",
+      "equals": 15841
+    }
+  ]
+}
