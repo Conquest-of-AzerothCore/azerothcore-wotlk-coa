@@ -14834,7 +14834,7 @@
       "variant": "unleash_crit_damage",
       "label_suffix": "unleash_crit_damage",
       "quote": "Increases the critical damage of your",
-      "expected": 1.3939,
+      "expected": 1.3333,
       "observe_spell": 801055,
       "cast_spell": 520005,
       "learn": [
@@ -14882,7 +14882,7 @@
           704981
         ]
       },
-      "expected_source": "704981 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 99 + 1 = +100% ($s1) with class mask 512 in flags[2], which Unleash Death 801055 (SpellFamilyFlags[2] 512, DmgClass 1 magic) carries; Pestilence of Death 801054 Effect[1] aura 163 MOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = +10% (misc 127, Fire and Shadow) stays at its DBC amount in both arms. Unit::SpellCriticalDamageBonus (Unit.cpp:10749-10789): critical = d + d / 2, then +10% from 801054 = 1.65 d; the 704981 modifier doubles the bonus above d (0.65 d -> 1.30 d) = 2.30 d. Critical hits of Unleash Death after a real Brimstone Bludgeon 520005 with Pestilence of Death set and a forced spell critical rating, without and with 704981 learned: mean ratio 2.30 / 1.65 = 1.3939 (lane F4 diagnosis, probe d2 read 1.3328 / 1.3329 against 1.3333 with 801054 Effect[1] at 0)."
+      "expected_source": "704981 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 99 + 1 = +100% ($s1) with class mask 512 in flags[2], which Unleash Death 801055 (SpellFamilyFlags[2] 512, DmgClass 1 magic) carries. Pestilence of Death 801054 Effect[1] aura 163 (+10%) has MiscValueB 4 (1 << SPELL_DAMAGE_CLASS_MELEE), so Unit::GetTotalCritDamageBonusAuraModifier (ADR 1441, DmgClass filter) leaves it off the magic Unleash Death in both arms. Unit::SpellCriticalDamageBonus: the spell crit bonus is d / 2 (1.50 d); the 704981 modifier, applied after the aura terms, doubles that bonus (0.50 d -> 1.00 d) = 2.00 d. Critical hits of Unleash Death after a real Brimstone Bludgeon 520005 with Pestilence of Death set and a forced spell critical rating, without and with 704981 learned: mean ratio 2.00 / 1.50 = 1.3333 (lane F4 probe d2 read 1.3328 / 1.3329 with 801054 Effect[1] at 0)."
     },
     {
       "kind": "hit_ratio",
@@ -21590,7 +21590,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your critical damage dealt with Physical attacks by $s1%",
-      "expected": 1.1,
+      "expected": 1.05,
       "observe_spell": 501505,
       "cast_power": 1000,
       "control": {},
@@ -21602,8 +21602,10 @@
       "critical": true,
       "force_crit": "melee",
       "void_on_cast_failure": true,
-      "expected_source": "680723 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = 10 ($s1), the class contract fixes it at 10 on the Physical mask (AscensionXorothContracts.cpp:407-413). Unit::CalculateMeleeDamage / SpellCriticalDamageBonus (Unit.cpp:10752-10779): a melee critical doubles the hit (crit bonus = damage) and AddPct adds the mod to that doubled amount, so 2.0 x 1.10 = 2.2 of the plain hit against 2.0: expected mean ratio 2.2 / 2.0 = 1.10 of critical hits of Sever 501505 with the passive learned over the same hits without it (forced melee crits).",
-      "parts": 3
+      "expected_source": "680723 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = 10 ($s1), the class contract fixes it at 10 on the Physical mask (AscensionXorothContracts.cpp:407-413), MiscValueB 0 (every damage class). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling: the +10% applies to the 100% melee crit bonus only (Unit::GetTotalCritDamageBonusAuraModifier, Unit::CalculateSpellDamageTaken's melee branch), so a critical Sever 501505 does 2.10x instead of 2.00x of the plain hit: expected mean ratio 2.10 / 2.00 = 1.05 of critical hits with the passive learned over the same hits without it (forced melee crits).",
+      "parts": 3,
+      "trials": 166,
+      "min_trials": 166
     },
     {
       "spell": 704987,
@@ -24583,7 +24585,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "increasing your critical damage by $s2%",
-      "expected": 1.1,
+      "expected": 1.05,
       "observe_spell": 501505,
       "cast_power": 1000,
       "control": {},
@@ -24599,7 +24601,9 @@
       "force_crit": "melee",
       "void_on_cast_failure": true,
       "parts": 3,
-      "expected_source": "801054 Effect[1] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), misc 127 (every school), BasePoints 9 + 1 = 10 ($s2): the caster's critical damage dealt rises by 10%, the same aura and amount as Brute Strength 680723 (crit_damage, 1.1 proven). The Sever strike 501505 is cast at the dummy with every hit forced to a melee critical, in a control arm without 801054 and a treatment arm with the aura 801054 set before each trial; the ratio of the mean critical hits is 1.1."
+      "expected_source": "801054 Effect[1] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), misc 127 (every school), MiscValueB 4 (1 << SPELL_DAMAGE_CLASS_MELEE), BasePoints 9 + 1 = 10 ($s2): the caster's critical damage dealt rises by 10%. Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical Sever strike 501505 (DmgClass melee, inside the MiscValueB mask) does 2.10x instead of 2.00x. The strike is cast at the dummy with every hit forced to a melee critical, in a control arm without 801054 and a treatment arm with the aura 801054 set before each trial; the ratio of the mean critical hits is 2.10 / 2.00 = 1.05.",
+      "trials": 166,
+      "min_trials": 166
     },
     {
       "kind": "hit_ratio",
