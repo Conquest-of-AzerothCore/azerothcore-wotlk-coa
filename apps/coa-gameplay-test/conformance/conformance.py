@@ -27,6 +27,7 @@ from hits import (CLOSED, REFERENCE_TARGET, UNMODELLED, Unmodelled, aura_modifie
                   gate_stacks, MELEE_LABEL, hit_parts, melee_parts, rank_hit, records_of, reference_caster, reference_hit_model,
                   reference_melee_model)
 from ledger import ledger, parse_text_bases, write_ledger
+from metric_delta_options import same_arm_ratio
 from procs import (DELTA_CHECK, delta_proc_plan, delta_proc_scenario, modifier_key, proc_entries, proc_plan,
                    proc_scenario, proc_status_expectation, proc_unmodelled_expectation, shares_aura, shares_proc_spell,
                    trigger_key)
@@ -288,6 +289,12 @@ def add_behaviour(writer: ManifestWriter, entry: dict):
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
                         entry.get('variant', ''))
     parts = int(entry.get('parts', 1))
+    pooled = [expectation.model[same_arm_ratio.NAME]['pooled_parts'] for expectation in expectations
+              if same_arm_ratio.pooled(expectation.model)]
+    if pooled:
+        if 'parts' in entry:
+            raise ValueError(f'{entry["spell"]} states its parts in {same_arm_ratio.NAME}, not at the entry')
+        parts = max(pooled)
     if parts > 1:
         expectations = [replace(expectation, model={**(expectation.model or {}), 'parts': parts})
                         for expectation in expectations]

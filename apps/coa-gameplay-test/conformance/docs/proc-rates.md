@@ -60,7 +60,10 @@ A `procs` entry of the class file describes one proc aura:
 | | q^V < 0.001 with q = (1-p)^k + k p (1-p)^(k-1) and (1-p)^(kV) < 0.001; `inside_ms` adds a second volley that |
 | | many ms after each one, still inside the cooldown, which must give 0 events after an event; the label gains |
 | | `volley`; refused with `baseline`, a chance reduction or modifiers, per-stack chance, `applied_by`, stack or |
-| | charge events, several event terms, streams, a per-trigger limit or a target state |
+| | charge events, several event terms, streams, a per-trigger limit or a target state; `"logged_trials": true` |
+| | (ADR 1503, provisional) judges each volley on the trials it logged instead of requiring k: a count outside 0..k |
+| | is `unmeasured`, and both odds are recomputed as prod_v [(1-p)^n_v + n_v p (1-p)^(n_v-1)] and |
+| | prod_v (1-p)^n_v over every volley, each under 0.001 or `unmeasured` with both figures |
 | `base_mana_per_attempt` | `true` sets the caster's mana to the class file's `base_mana` before every attempt of a `cast` trigger that costs a percentage of base mana (`hits.base_mana_steps`), the baseline casts included; refused for a trigger without such a cost (ADR 0700) |
 | `trial` | `"effective_heal"` for a `cast` trigger at the ally whose handler rolls on an effective heal: the trials are the trigger's heals on the ally (`spell_heal_count`, target ally), the ally set to 1 health of a 2000000000 maximum before every cast and the caster left at full health; an overheal on the ally or an effective heal of the caster by the trigger, read at the end of each part, makes the rate unmeasured; a chain heal trigger is accepted only with it (ADR 1192) |
 | `control_weapon` | the name of a class-file weapon set with a one-handed main hand, for an `attack` trigger whose own |
