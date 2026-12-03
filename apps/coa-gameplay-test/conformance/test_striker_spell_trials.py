@@ -3,8 +3,8 @@ import unittest
 
 from compare import compare
 from proc_avoided import striker_ids
-from procs import (PROC_CHECK, STRIKER_SPELL_TRIALS, baseline_labels, proc_measurements, proc_plan, proc_scenario,
-                   striker_spell_log_label)
+from procs import (PROC_CHECK, STRIKER_SPELL_TRIALS, UNBLOCKED_DAMAGE, baseline_labels, proc_measurements, proc_plan,
+                   proc_scenario, striker_spell_log_label)
 from profile import DBC_DIR, load_class_file
 from test_compare import Workspace, assert_step, constant_reader
 from tooltip import Displayed
@@ -13,6 +13,7 @@ KNIGHT_CLASS_ID = 17
 BULWARK = 801065
 FIERCE_BLOW = 975011
 STRIKER_ENTRY = 36
+POWER_WORD_SHIELD = 17
 ADDED = {'spell': FIERCE_BLOW, 'source': 'Fierce Blow replaces a striker swing and rolls the block handler'}
 KEY = 'conformance-knight-of-xoroth-proc-801065-avoided-blocked-part-1'
 SWINGS = 20000
@@ -48,17 +49,20 @@ class StrikerSpellTrialsPlanTest(unittest.TestCase):
         self.assertEqual(model['readings'][0]['labels'][1:], added['logs'])
         self.assertEqual(model['baseline']['added_trials'][added['logs'][0]],
                          striker_spell_log_label(bulwark_entry(), 'striker', baseline=True))
-        self.assertEqual(sorted(added['guard']), ['spell_damage_count', 'spell_damage_max'])
-        guards = [step for step in scenario['steps'] if step.get('label') in added['guard'].values()]
-        self.assertTrue(all(step['caster_entry'] == STRIKER_ENTRY for step in guards))
-        self.assertIn('fully blocked damage event', expectation.rule)
+        self.assertEqual(list(added['guard']), [UNBLOCKED_DAMAGE])
+        [guard] = [step for step in scenario['steps'] if step.get('label') in added['guard'].values()]
+        self.assertEqual((guard['metric'], guard['caster_entry'], guard['blocked']),
+                         ('spell_damage_count', STRIKER_ENTRY, False))
+        self.assertFalse([step for step in scenario['steps']
+                          if step.get('metric') == 'spell_damage_max' and step.get('spell') == FIERCE_BLOW])
+        self.assertIn('unblocked damage', expectation.rule)
 
     def test_an_attacked_entry_adds_every_log_without_a_block_guard(self):
         _, [expectation] = proc_scenario(self.knight, bulwark_entry(blocked=False))
         added = expectation.model[STRIKER_SPELL_TRIALS]
         self.assertEqual(added['guard'], {})
         self.assertEqual(expectation.model['readings'][0]['labels'][2:], added['logs'])
-        self.assertNotIn('fully blocked damage event', expectation.rule)
+        self.assertNotIn('unblocked damage', expectation.rule)
 
     def test_without_the_key_the_scenario_reads_no_striker_spell(self):
         entry = {key: value for key, value in bulwark_entry().items() if key != STRIKER_SPELL_TRIALS}
@@ -74,6 +78,12 @@ class StrikerSpellTrialsPlanTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 proc_plan(self.knight, entry)
 
+    def test_a_blocked_entry_with_an_absorb_on_the_caster_is_refused(self):
+        shield = {'spell': POWER_WORD_SHIELD, 'stacks': 1, 'source': 'absorb fixture'}
+        with self.assertRaisesRegex(ValueError, 'absorb'):
+            proc_plan(self.knight, bulwark_entry(attempt_auras=[shield]))
+        proc_plan(self.knight, bulwark_entry(blocked=False, attempt_auras=[shield]))
+
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class StrikerSpellTrialsJudgeTest(unittest.TestCase):
@@ -83,7 +93,7 @@ class StrikerSpellTrialsJudgeTest(unittest.TestCase):
     def tearDown(self):
         self.workspace.close()
 
-    def judged(self, events: int, keyed: bool = True, damage_events: int | None = None, highest: int = 0):
+    def judged(self, events: int, keyed: bool = True, unblocked: int | None = 0):
         entry = bulwark_entry()
         if not keyed:
             entry = {key: value for key, value in entry.items() if key != STRIKER_SPELL_TRIALS}
@@ -101,9 +111,8 @@ class StrikerSpellTrialsJudgeTest(unittest.TestCase):
                                       str(BASELINE_LOGS_PER_STRIKER)),
                           assert_step(striker_spell_log_label(entry, striker), str(LOGS_PER_STRIKER))]
             guard = expectation.model[STRIKER_SPELL_TRIALS]['guard']
-            logs = LOGS_PER_STRIKER * len(striker_ids(entry))
-            steps += [assert_step(guard['spell_damage_count'], str(logs if damage_events is None else damage_events)),
-                      assert_step(guard['spell_damage_max'], str(highest))]
+            if unblocked is not None:
+                steps.append(assert_step(guard[UNBLOCKED_DAMAGE], str(unblocked)))
         self.workspace.scenario(KEY, 'proc', [expectation], steps=steps, spell=BULWARK, rank=BULWARK)
         manifest, results = self.workspace.manifest()
         verdicts = [verdict for verdict in compare(manifest, results, tooltips=constant_reader(
@@ -124,13 +133,18 @@ class StrikerSpellTrialsJudgeTest(unittest.TestCase):
     def test_mutant_server_that_procs_more_often_alerts(self):
         self.assertEqual(self.judged(7260).status, 'alert')
 
-    def test_a_fierce_blow_that_was_not_a_damage_event_leaves_the_rate_unmeasured(self):
-        verdict = self.judged(6600, damage_events=2010)
-        self.assertEqual(verdict.status, 'unmeasured')
-        self.assertIn('fully blocked', verdict.explanation)
+    def test_full_and_partial_blocks_both_count_as_trials(self):
+        verdict = self.judged(6600, unblocked=0)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.measured, 6600 / 22000)
 
-    def test_a_fierce_blow_that_dealt_damage_leaves_the_rate_unmeasured(self):
-        self.assertEqual(self.judged(6600, highest=150).status, 'unmeasured')
+    def test_one_unblocked_damaging_fierce_blow_leaves_the_rate_unmeasured(self):
+        verdict = self.judged(6600, unblocked=1)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('not all blocked hits', verdict.explanation)
+
+    def test_a_missing_guard_read_leaves_the_rate_unmeasured(self):
+        self.assertEqual(self.judged(6600, unblocked=None).status, 'unmeasured')
 
 
 if __name__ == '__main__':

@@ -82,6 +82,8 @@ SIZED_ATTEMPTS = 'sized_attempts'
 EVENTS_BASELINE = 'events_baseline_per_attempt'
 CHANCE_REDUCTION = 'chance_reduction'
 STRIKER_SPELL_TRIALS = 'striker_spell_trials'
+UNBLOCKED_DAMAGE = 'unblocked_damage_count'
+ABSORB_AURAS = (69, 97)
 PRESENCE_READ = 'presence_read'
 TRIAL_FIELD = 'trial'
 EFFECTIVE_HEAL = 'effective_heal'
@@ -750,7 +752,8 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
     trigger_spells(entry)
     trigger_lands_no_hit(entry)
     counts_effective_heals(entry)
-    striker_spell_trials(entry)
+    if striker_spell_trials(entry) and striker_spell_guard_labels(entry):
+        refuse_absorb_fixtures(class_file, entry, STRIKER_SPELL_TRIALS)
     chance = proc_chance(class_file, entry)
     needed = band_trials_needed(chance / 100) if entry.get('band') else trials_needed(chance / 100)
     from proc_avoided import is_avoided
@@ -1191,6 +1194,25 @@ def striker_spell_trials(entry: dict) -> dict | None:
     return added
 
 
+def caster_fixture_spells(entry: dict) -> list[int]:
+    return ([entry['aura']] + [aura['spell'] for aura in entry.get('attempt_auras', [])]
+            + list(entry['trigger'].get('learn', [])) + [spell for spell, _ in chance_modifiers(entry)])
+
+
+def refuse_absorb_fixtures(class_file: dict, entry: dict, key: str) -> None:
+    records = records_of(class_file)
+    spells = caster_fixture_spells(entry)
+    unread = [spell for spell in spells if not records.has_spell(spell)]
+    if unread:
+        raise ValueError(f'Proc {entry["aura"]} {key} needs every caster fixture spell in Spell.dbc to rule out an '
+                         f'absorb, and {unread} is not there')
+    absorbing = [spell for spell in spells for effect in EFFECTS
+                 if records.field('Spell', spell, f'EffectApplyAuraName[{effect}]') in ABSORB_AURAS]
+    if absorbing:
+        raise ValueError(f'Proc {entry["aura"]} {key} reads unblocked hits as damage events, but the caster holds the '
+                         f'absorb {sorted(set(absorbing))}: a fully absorbed unblocked hit would log no damage')
+
+
 def striker_spell_log_label(entry: dict, striker: str, baseline: bool = False) -> str:
     trials = baseline_labels(entry['aura'])['trials'] if baseline else proc_measurements(entry['aura'])['trials']
     return f'{trials} {striker_spell_trials(entry)["spell"]} logs {striker}'
@@ -1201,7 +1223,7 @@ def striker_spell_guard_labels(entry: dict) -> dict[str, str]:
     if not blocks(entry):
         return {}
     spell = striker_spell_trials(entry)['spell']
-    return {metric: f'{entry["aura"]} proc {spell} {metric}' for metric in ('spell_damage_count', 'spell_damage_max')}
+    return {UNBLOCKED_DAMAGE: f'{entry["aura"]} proc {spell} unblocked spell_damage_count'}
 
 
 def striker_spell_steps(entry: dict, baseline: bool = False) -> list[dict]:
@@ -1213,8 +1235,9 @@ def striker_spell_steps(entry: dict, baseline: bool = False) -> list[dict]:
                          caster=striker, target=CASTER) for striker in striker_ids(entry)]
     if baseline:
         return steps
-    return steps + [measurement(label, CASTER, metric, spell=spell, caster_entry=entry['trigger']['striker_entry'],
-                                target=CASTER) for metric, label in striker_spell_guard_labels(entry).items()]
+    return steps + [measurement(label, CASTER, 'spell_damage_count', spell=spell,
+                                caster_entry=entry['trigger']['striker_entry'], target=CASTER, blocked=False)
+                    for label in striker_spell_guard_labels(entry).values()]
 
 
 def striker_spell_model(entry: dict) -> dict:
@@ -1232,9 +1255,10 @@ def striker_spell_rule(entry: dict) -> str:
             f'reading, its held baseline subtracted like the swings')
     from proc_avoided import blocks
     if blocks(entry):
-        rule += (f'; every {added["spell"]} hit must be a fully blocked damage event (spell_damage_count of '
-                 f'{added["spell"]} from strikers {trigger["striker_entry"]} equal to the logs and spell_damage_max '
-                 f'0), otherwise the part is unmeasured')
+        rule += (f'; no {added["spell"]} hit may deal unblocked damage (spell_damage_count of {added["spell"]} '
+                 f'from strikers {trigger["striker_entry"]} with blocked false is 0: a full block logs no damage '
+                 f'event and a partial block a blocked one, both successful blocks), otherwise the part is '
+                 f'unmeasured')
     return rule
 
 
