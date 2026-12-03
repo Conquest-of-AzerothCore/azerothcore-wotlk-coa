@@ -4130,9 +4130,10 @@
       "metric": "spell_damage_count",
       "cast_spell": 578119,
       "cast_target": "caster",
-      "repeats": 1,
+      "repeats": 5,
       "cast_power": 1000,
-      "observe_source": "Meatsaw 578119 MaxAffectedTargets 5 with six enemies inside the 6 yd radius: five are struck, the primary and four more."
+      "observe_source": "Meatsaw 578119 MaxAffectedTargets 5 with six enemies inside the 6 yd radius: five are struck, the primary and four more.",
+      "settle_ms": 1600
     },
     {
       "spell": 520294,
@@ -18606,7 +18607,7 @@
       "cast_spell": 802342,
       "target_rank": 801004,
       "cast_target": "caster",
-      "repeats": 3,
+      "repeats": 5,
       "cast_power": 1000,
       "auras": [
         [
@@ -18615,7 +18616,8 @@
         ]
       ],
       "weapon_set": "Hellfire",
-      "observe_source": "Hellstorm 802342 (CasterAuraSpell 500906: one Demonfire stack is set before the cast, a precondition) with nine enemies inside the 15 yd radius: eight are struck by 801004, the primary and seven more."
+      "observe_source": "Hellstorm 802342 (CasterAuraSpell 500906: one Demonfire stack is set before the cast, a precondition) with nine enemies inside the 15 yd radius: eight are struck by 801004, the primary and seven more.",
+      "settle_ms": 1600
     },
     {
       "kind": "metric_delta",
