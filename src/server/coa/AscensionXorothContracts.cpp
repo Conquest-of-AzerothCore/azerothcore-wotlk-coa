@@ -206,7 +206,10 @@ void ApplyContracts(SpellInfo* info)
     if (id == 800702)
         dummy(0);
     if (id == 801064)
+    {
         info->DurationEntry = sSpellDurationStore.LookupEntry(1);
+        info->Effects[1].BasePoints = -11;
+    }
     if (id == 802342)
         info->Effects[1].Effect = 0;
     if (id == 803334)

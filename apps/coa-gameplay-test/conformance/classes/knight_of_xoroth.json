@@ -28553,6 +28553,70 @@
         ]
       },
       "expected_source": "Owner ruling Q-kx-13 a (2026-12-03): Firebolt 800444 deals Strength only. 800444 Effect[0] SCHOOL_DAMAGE BasePoints 57 + 1 = 58 with $800444ppl1 = 0, so the tooltip's ${$800444m1*$800444ppl1+$STR*.4} is 0.4 x Strength; AscensionXorothContracts.cpp ModifySpellEffectBaseValue drops the 58 and adds 0.4 x the owner's Strength (AscensionXorothData.h coefficient row, class ADR 0020). Real Firebolt 800444 hits of the Hellfire Imp 50301 (the Hellfire Reprimand 706565 proc, learned in both arms) at the dummy, non-critical, 823764 on the imp: control at the reference Strength 128 (0.4 x 128 = 51.2, a 51 hit; no Fire factor in this fixture: no 804879, no 807669, target health above 80% without Hellfire Embers), treatment with QA Test +100 Strength 339000 set to +128 on the caster (Strength 256: 0.4 x 256 = 102.4, a 102 hit). Every Fire factor of the hit multiplies both arms alike, so the mean hit ratio is 102 / 51 = 2.0; the former 58 + 0.4 x Strength gives (58 + 102.4) / 109.2 = 1.47."
+    },
+    {
+      "spell": 801063,
+      "kind": "metric_delta",
+      "quote": "While active, damage taken is reduced by $706566s1%.",
+      "trigger_spell": 801063,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Suffuse (damage taken -10%: 801064 effect 1 reads -10)",
+      "variant": "reduction_amount",
+      "label_suffix": "reduction_amount",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 801064,
+        "effect": 1
+      },
+      "expected": -10,
+      "tolerance": 0,
+      "observe_source": "Owner value Q-kx-8 c (2026-12-03): no source, to be adjusted later. Suffuse 801064 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127, BasePoints -1 + DieSides 1 = 0 in Spell.dbc; AscensionXorothContracts.cpp sets BasePoints -11 so CalcValue gives -10 (class ADR 0019). Read as the aura amount of effect 1 after a real Suffuse 801063 cast with 3 Demonfire; 0 before the cast."
+    },
+    {
+      "spell": 801063,
+      "name": "Suffuse (damage taken reduced by 10% while 801064 is active)",
+      "kind": "taken_hit",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "quote": "While active, damage taken is reduced by $706566s1%.",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": []
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              801064,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Owner value Q-kx-8 c (2026-12-03): no source, to be adjusted later (the tooltip token $706566s1 names 706566's +2000 ms duration, not a percent). Suffuse 801064 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 (all schools), made -10 by AscensionXorothContracts.cpp (class ADR 0019). Light of the Naaru 41394 (1100 Holy, a creature spell) at the caster without and with 801064 on the caster: non-critical strike ratio 0.90 (control arm 1.0 by construction)."
     }
   ],
   "value_links": [
