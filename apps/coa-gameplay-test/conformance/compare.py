@@ -63,8 +63,8 @@ from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, cap
                          part_offset as stack_part_offset)
 from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK, DELTA_SANITY_FACTOR,
                    PER_STACK_CHANCE, PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, STRIKER_SPELL_TRIALS,
-                   TAKEN_HIT_BLOCK_GUARDS, UNBLOCKED_DAMAGE, VOLLEY_ICD, chance_of, event_chance, rate_band,
-                   residual_note, wilson_interval)
+                   TAKEN_HIT_BLOCK_GUARDS, UNBLOCKED_DAMAGE, VOLLEY_ICD, VOLLEY_RESIDUAL, chance_of, event_chance,
+                   logged_volley_odds, rate_band, residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1725,11 +1725,28 @@ def judge_proc_volley(manifest: dict, parts: list[ProcPart], tooltips: TooltipSo
                    else []) + ([f'aura {expectation.spell_id} absent in {", ".join(without_aura)}'] if without_aura
                                else [])
         return replace(base, status='unmeasured', explanation='; '.join(reasons))
-    short = [index for index, (_, trials, _) in enumerate(deltas, start=1) if trials != strikes]
-    if short:
-        return replace(base, status='unmeasured',
-                       explanation=f'{len(short)} of {len(deltas)} volleys did not log {strikes} trials (first: volley '
-                                   f'read {short[0]}), so not every strike rolled inside its volley')
+    odds = {'all_at_most_one': volley['all_at_most_one'], 'silent': volley['silent']}
+    if volley.get('logged_trials'):
+        foreign = [index for index, (_, trials, _) in enumerate(deltas, start=1)
+                   if not 0 <= trials <= strikes or not float(trials).is_integer()]
+        if foreign:
+            return replace(base, status='unmeasured',
+                           explanation=f'{len(foreign)} of {len(deltas)} volleys logged a trial count outside 0 to '
+                                       f'{strikes} whole strikes (first: volley read {foreign[0]})')
+        odds = logged_volley_odds(expectation.model['chance_pct'], [trials for _, trials, _ in deltas])
+        logged = sum(trials for _, trials, _ in deltas)
+        if odds['all_at_most_one'] >= VOLLEY_RESIDUAL or odds['silent'] >= VOLLEY_RESIDUAL:
+            return replace(base, status='unmeasured',
+                           explanation=f'the {len(deltas)} volleys logged {logged:g} of {strikes * len(deltas)} '
+                                       f'trials, which leaves P(every volley <= 1 | no cooldown) = '
+                                       f'{odds["all_at_most_one"]:.3g} and P(no event) = {odds["silent"]:.3g}; both '
+                                       f'must be under {VOLLEY_RESIDUAL:g}')
+    else:
+        short = [index for index, (_, trials, _) in enumerate(deltas, start=1) if trials != strikes]
+        if short:
+            return replace(base, status='unmeasured',
+                           explanation=f'{len(short)} of {len(deltas)} volleys did not log {strikes} trials (first: '
+                                       f'volley read {short[0]}), so not every strike rolled inside its volley')
     events = [count for count, _, _ in deltas]
     measured = max(events)
     counts = Counter(events)
@@ -1737,8 +1754,10 @@ def judge_proc_volley(manifest: dict, parts: list[ProcPart], tooltips: TooltipSo
     refused = [index for index, ((first, _, _), (second, _, inside)) in enumerate(zip(deltas, deltas[1:]), start=1)
                if inside and first >= 1 and second > 0]
     with_one = counts.get(1.0, 0)
-    notes = (f'events per volley {histogram} over {len(deltas)} volleys of {strikes} strikes; P(every volley <= 1 | no '
-             f'cooldown) = {volley["all_at_most_one"]:.3g}, P(no event) = {volley["silent"]:.3g}')
+    trials_text = (f'{sum(trials for _, trials, _ in deltas):g} logged trials of {strikes} strikes each'
+                   if volley.get('logged_trials') else f'{strikes} strikes')
+    notes = (f'events per volley {histogram} over {len(deltas)} volleys of {trials_text}; P(every volley <= 1 | no '
+             f'cooldown) = {odds["all_at_most_one"]:.3g}, P(no event) = {odds["silent"]:.3g}')
     chance = stated_chance(manifest, first_run, expectation, tooltips, base, measured)
     if isinstance(chance, Verdict):
         return chance

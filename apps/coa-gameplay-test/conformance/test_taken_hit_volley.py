@@ -2,8 +2,8 @@ from dataclasses import replace
 import unittest
 
 from compare import compare
-from procs import (PROC_CHECK, TAKEN_HIT_BLOCK_GUARDS, VOLLEY_ICD, entry_proc_label, proc_measurements, proc_plan,
-                   proc_scenario, volley_odds)
+from procs import (PROC_CHECK, TAKEN_HIT_BLOCK_GUARDS, VOLLEY_ICD, entry_proc_label, logged_volley_odds,
+                   proc_measurements, proc_plan, proc_scenario, volley_odds)
 from profile import DBC_DIR, load_class_file
 from test_compare import Workspace, assert_step, constant_reader
 from tooltip import Displayed
@@ -109,7 +109,8 @@ class TakenHitVolleyPlanTest(unittest.TestCase):
                    volley_entry(extra=1), defiance_entry({'strikes': 10, 'volleys': 5}, internal_cooldown_ms=0),
                    defiance_entry({'strikes': 10, 'volleys': 5}, baseline=True),
                    defiance_entry({'strikes': 10, 'volleys': 5}, trigger={'action': 'cast', 'spell': STRIKE}),
-                   volley_entry(inside_ms=2900), volley_entry(volleys=2), volley_entry(strikes=200))
+                   volley_entry(inside_ms=2900), volley_entry(volleys=2), volley_entry(strikes=200),
+                   volley_entry(logged_trials=False), volley_entry(logged_trials=1))
         for entry in refused:
             with self.subTest(volley=entry.get(VOLLEY_ICD), trigger=entry['trigger']['action']), \
                     self.assertRaises(ValueError):
@@ -118,8 +119,9 @@ class TakenHitVolleyPlanTest(unittest.TestCase):
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class TakenHitVolleyJudgeTest(unittest.TestCase):
-    def judged(self, events: list[int], trials: list[int] | None = None, guard: float = 0, inside: bool = False):
-        entry = volley_entry(**({'inside_ms': 1500} if inside else {}))
+    def judged(self, events: list[int], trials: list[int] | None = None, guard: float = 0, inside: bool = False,
+               logged: bool = False):
+        entry = volley_entry(**({'inside_ms': 1500} if inside else {}), **({'logged_trials': True} if logged else {}))
         _, [expectation] = proc_scenario(load_class_file(KNIGHT_CLASS_ID), entry)
         expectation = replace(expectation, model={**expectation.model, 'parts': 1})
         marks = expectation.model[VOLLEY_ICD]['marks']
@@ -161,6 +163,48 @@ class TakenHitVolleyJudgeTest(unittest.TestCase):
     def test_a_short_volley_or_an_unblocked_hit_is_unmeasured(self):
         self.assertEqual(self.judged([1, 0, 1, 1, 0], trials=[10, 9, 10, 10, 10]).status, 'unmeasured')
         self.assertEqual(self.judged([1, 0, 1, 1, 0], guard=1).status, 'unmeasured')
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class TakenHitVolleyLoggedTrialsTest(unittest.TestCase):
+    SHORT = [10, 8, 9, 10, 8]
+    judged = TakenHitVolleyJudgeTest.judged
+
+    def test_the_key_changes_only_the_judge_rule_and_its_model_flag(self):
+        knight = load_class_file(KNIGHT_CLASS_ID)
+        plain, [plain_expectation] = proc_scenario(knight, volley_entry())
+        logged, [logged_expectation] = proc_scenario(knight, volley_entry(logged_trials=True))
+        self.assertEqual(plain['steps'], logged['steps'])
+        self.assertNotIn('logged_trials', plain_expectation.model[VOLLEY_ICD])
+        self.assertIs(logged_expectation.model[VOLLEY_ICD]['logged_trials'], True)
+        self.assertIn('judged on the trials it logged', logged_expectation.rule)
+        self.assertNotIn('judged on the trials it logged', plain_expectation.rule)
+
+    def test_logged_odds_follow_the_per_volley_formula(self):
+        odds = logged_volley_odds(30, [10, 8, 0])
+        self.assertAlmostEqual(odds['all_at_most_one'], (0.7 ** 10 + 10 * 0.3 * 0.7 ** 9)
+                               * (0.7 ** 8 + 8 * 0.3 * 0.7 ** 7))
+        self.assertAlmostEqual(odds['silent'], 0.7 ** 18)
+        self.assertEqual(logged_volley_odds(30, [10] * VOLLEYS)['all_at_most_one'],
+                         volley_odds(30, STRIKES, VOLLEYS)['all_at_most_one'])
+
+    def test_seeded_short_volleys_are_judged_on_their_logged_trials(self):
+        verdict = self.judged([1, 0, 1, 1, 0], trials=self.SHORT, logged=True)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertIn('45 logged trials', verdict.explanation)
+        self.assertEqual(self.judged([1, 0, 1, 1, 0], trials=[10, 0, 10, 10, 10], logged=True).status, 'ok')
+
+    def test_mutant_without_the_cooldown_alerts_on_short_volleys(self):
+        verdict = self.judged([1, 2, 1, 0, 1], trials=self.SHORT, logged=True)
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('more than 1 event', verdict.explanation)
+        self.assertEqual(self.judged([0, 0, 0, 0, 0], trials=self.SHORT, logged=True).status, 'alert')
+
+    def test_too_few_logged_trials_or_a_foreign_count_is_unmeasured(self):
+        verdict = self.judged([1, 0, 1, 1, 0], trials=[10, 2, 2, 2, 2], logged=True)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('both must be under', verdict.explanation)
+        self.assertEqual(self.judged([1, 0, 1, 1, 0], trials=[10, 11, 10, 10, 10], logged=True).status, 'unmeasured')
 
 
 if __name__ == '__main__':

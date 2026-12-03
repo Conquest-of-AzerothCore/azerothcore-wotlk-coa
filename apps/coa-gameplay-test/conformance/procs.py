@@ -98,7 +98,7 @@ TARGET_UNIT_TARGET_CHAINHEAL_ALLY = 45
 CAST_SELF_BUFF = 'cast_self_buff'
 CAST_SELF_BUFF_POWER = 'cast_self_buff_power'
 VOLLEY_ICD = 'volley_icd'
-VOLLEY_KEYS = frozenset({'strikes', 'volleys', 'inside_ms'})
+VOLLEY_KEYS = frozenset({'strikes', 'volleys', 'inside_ms', 'logged_trials'})
 VOLLEY_RESIDUAL = 1e-3
 VOLLEY_LABEL = 'volley'
 
@@ -1193,10 +1193,10 @@ def volley_icd(entry: dict) -> dict | None:
         return None
     where = f'Proc {entry["aura"]} {VOLLEY_ICD}'
     if not isinstance(raw, dict) or not {'strikes', 'volleys'} <= set(raw) <= VOLLEY_KEYS \
-            or any(type(raw[key]) is not int for key in raw) or raw['strikes'] < 2 or raw['volleys'] < 1 \
-            or raw.get('inside_ms', 1) < 1:
+            or any(type(raw[key]) is not int for key in raw if key != 'logged_trials') or raw['strikes'] < 2 \
+            or raw['volleys'] < 1 or raw.get('inside_ms', 1) < 1 or raw.get('logged_trials', True) is not True:
         raise ValueError(f'{where} is {{"strikes": at least 2, "volleys": at least 1, optional "inside_ms": a positive '
-                         f'whole number of ms}}, not {raw!r}')
+                         f'whole number of ms, optional "logged_trials": true}}, not {raw!r}')
     cooldown = entry.get('internal_cooldown_ms')
     if entry['trigger']['action'] != TAKEN_HIT or type(cooldown) is not int or cooldown <= 0:
         raise ValueError(f'{where} needs a taken_hit trigger and a positive internal_cooldown_ms')
@@ -1215,6 +1215,12 @@ def volley_odds(chance_pct: float, strikes: int, volleys: int) -> dict[str, floa
     at_most_one = (1 - p) ** strikes + strikes * p * (1 - p) ** (strikes - 1)
     return {'per_volley_at_most_one': at_most_one, 'all_at_most_one': at_most_one ** volleys,
             'silent': (1 - p) ** (strikes * volleys)}
+
+
+def logged_volley_odds(chance_pct: float, trials: Sequence[float]) -> dict[str, float]:
+    p = chance_pct / 100
+    return {'all_at_most_one': math.prod((1 - p) ** n + n * p * (1 - p) ** (n - 1) for n in trials if n > 0),
+            'silent': math.prod((1 - p) ** n for n in trials)}
 
 
 def volley_labels(aura: int, volley: int, inside: bool = False) -> dict[str, str]:
@@ -1284,8 +1290,15 @@ def volley_rule(entry: dict, plan: ProcPlan, window_ms: int, gap_ms: int) -> str
             f'volley inside the {cooldown} ms cooldown (the first to the last strike planned at {window_ms} ms), the '
             f'last strike of a volley followed by {gap_ms} ms, beyond it, before the next; the events and trials are '
             f'read after every volley; '
-            f'every volley must log {k} trials (else unmeasured), give at most 1 event, and at least one volley must '
-            f'give 1; without a cooldown a {plan.chance_pct:g}% roll gives at most 1 event in a volley with '
+            + (f'every volley is judged on the trials it logged (n_v of {k}, more than {k} or a part of a trial is '
+               f'unmeasured, a volley with none adds nothing to the odds), gives at most 1 event, and at least one '
+               f'volley must give 1; P(every volley <= 1 | no cooldown) = prod_v [(1-p)^n_v + n_v p (1-p)^(n_v-1)] '
+               f'and P(no event) = prod_v (1-p)^n_v are recomputed from the logged trials and must both stay under '
+               f'{VOLLEY_RESIDUAL:g} (else unmeasured with both figures); as planned, without'
+               if volley.get('logged_trials') else
+               f'every volley must log {k} trials (else unmeasured), give at most 1 event, and at least one volley '
+               f'must give 1; without')
+            + f' a cooldown a {plan.chance_pct:g}% roll gives at most 1 event in a volley with '
             f'q = (1-p)^k + k p (1-p)^(k-1) = {odds["per_volley_at_most_one"]:.4f}, so every one of the '
             f'{plan.scheduled} volleys with q^V = {odds["all_at_most_one"]:.3g}, and no event at all with '
             f'(1-p)^(kV) = {odds["silent"]:.3g}, both under {VOLLEY_RESIDUAL:g}')
@@ -1327,7 +1340,8 @@ def volley_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple[dict,
              VOLLEY_ICD: {'strikes': volley['strikes'], 'volleys': plan.scheduled, 'part_volleys': plan.per_part,
                           'inside_ms': volley.get('inside_ms'), 'internal_cooldown_ms': entry['internal_cooldown_ms'],
                           'window_ms': window, 'gap_ms': gap, 'marks': marks,
-                          **volley_odds(plan.chance_pct, volley['strikes'], plan.scheduled)}}
+                          **volley_odds(plan.chance_pct, volley['strikes'], plan.scheduled),
+                          **({'logged_trials': True} if volley.get('logged_trials') else {})}}
     if taken_hit_blocks(entry):
         model[TAKEN_HIT_BLOCK_GUARDS] = list(taken_hit_block_guards(entry))
     expectation = Expectation(entry_proc_label(class_file, entry), PROC_CHECK, aura, aura, None, entry['chance_token'],
