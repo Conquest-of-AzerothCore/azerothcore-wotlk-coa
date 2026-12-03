@@ -22669,6 +22669,56 @@
       "wait_ms": 500,
       "expire_ms": 9000,
       "observe_source": "Warbringer 802581 Effect[2] triggers 803240 on the struck enemies (MaxAffectedTargets 8, radius 14 yd around the caster). 803240 Effect[0] aura 118 MOD_HEALING_PCT BasePoints -51 + 1 = -50 ($803240s1 shown as 50), DurationIndex 1 ($803240d). The heal read follows the Dismemberment 705018 heal_received entry (E5b prove e5b-03): an enemy player (race 2, PvP flagged) puts Rejuvenation 9840 on itself (78 every 3000 ms for 15000 ms, a HoT that does not crit) and its own heal events are read. Only the after phase casts Warbringer 802581 (one Demonfire 500906) and then the enemy's Rejuvenation; its two ticks inside the read, 3000 and 6000 ms after the cast, are floor(78 x 0.5) = 39 each = 78 (the uncut ticks are 78 each = 156, E5b prove e5b-03 control). A missing cut reads 156."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 520005,
+      "name": "Brimstone Bludgeon (250% weapon damage at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Bludgeon an enemy and all nearby enemies, dealing $s2% Weapon Damage.",
+      "trigger_spell": 520005,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520005,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 394.3,
+      "tolerance": 34.7,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). The spell has no normalized weapon effect (Effect[0] is a dummy), so the attack power bonus uses the weapon speed 3.6 s, not 3.3: 416/14*3.6 = 106.971 and W_base = [197.831, 234.271]. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. 520005 Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 249+1 = 250%, no flat part: 2.5 x W_base x 0.72993 = [361.0, 427.5] (a first prove with the normalized 3.3 s bonus read 425 and 414, above [344.7, 411.2]). 800710 learned (it transforms Sever 501505).",
+      "gate_spell": 800710,
+      "learn": [
+        501505
+      ]
     }
   ],
   "value_links": [
