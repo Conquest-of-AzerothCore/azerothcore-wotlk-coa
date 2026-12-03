@@ -21868,6 +21868,46 @@
         ]
       ],
       "crit_field_refresh": true
+    },
+    {
+      "spell": 800702,
+      "name": "Hellknight (Physical damage +1% per stack, five stacks)",
+      "kind": "hit_ratio",
+      "variant": "phys_stacks_5",
+      "label_suffix": "phys_stacks_5",
+      "weapon_set": "War",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "observe_spell": 800340,
+      "cast_power": 1000,
+      "learn": [
+        800340
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800703,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 4,
+      "expected": 1.05,
+      "expected_source": "800703 (the aura the Hellknight 800702 casts, StackAmount 5, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN BasePoints -6 + 1 = -5 ($s1), Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE Physical, Effect[2] aura 290 MOD_CRIT_PCT BasePoints 0 + 1 = 1 ($s3), server DBC set), cast by AscensionXorothEvents.cpp:192-193. Five stacks set on the caster in the treatment arm: aura 79 misc 1 = Physical +1% per stack = +5% on a Physical hit of 800340, the class tuning aura 887005 in both arms."
     }
   ],
   "value_links": [
