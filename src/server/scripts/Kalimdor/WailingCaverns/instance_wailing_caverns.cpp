@@ -89,7 +89,7 @@ public:
                 case TYPE_LORD_SERPENTIS:
                     return _encounters[type];
                 case TYPE_NARALEX_EVENT_BLOCKED:
-                    return IsInWingWithoutNaralexEvent() ? 1 : 0;
+                    return !AllFanglordsDone() && IsInWingWithoutNaralexEvent() ? 1 : 0;
             }
             return 0;
         }
@@ -113,6 +113,12 @@ public:
         }
 
     private:
+        bool AllFanglordsDone() const
+        {
+            return _encounters[TYPE_LORD_COBRAHN] == DONE && _encounters[TYPE_LORD_PYTHAS] == DONE &&
+                _encounters[TYPE_LADY_ANACONDRA] == DONE && _encounters[TYPE_LORD_SERPENTIS] == DONE;
+        }
+
         bool IsInWingWithoutNaralexEvent() const
         {
             for (MapReference const& ref : instance->GetPlayers())
