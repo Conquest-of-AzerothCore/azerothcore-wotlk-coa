@@ -10905,7 +10905,7 @@
       "target": "dummy",
       "critical": false,
       "trials": 80,
-      "parts": 2,
+      "parts": 3,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
