@@ -1,0 +1,1 @@
+- **Client**: Added pure-Lua login and character-select controller overlay with on-screen keyboard (`client/Interface/GlueXML/CoAGluePadOSK.lua`) and offline unit tests (`client/test_login_osk.py`).
