@@ -1320,9 +1320,10 @@ def volley_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple[dict,
                 f'volleys beyond it, the events counted per volley.')
     scenario = scenario_shell(class_file, name, contract, steps)
     scenario['creatures'] = [taken_hit_striker(class_file, entry)]
-    model = {'part': part, 'parts': plan.parts, 'chance_pct': plan.chance_pct, 'trigger': dict(entry['trigger']),
-             'proc_spell': entry['proc_spell'], 'event_metric': entry['event_metric'], 'events_per_proc': 1,
-             'measurements': labels,
+    model = {'part': part, 'parts': plan.parts, 'chance_pct': plan.chance_pct, 'minimum_trials': plan.needed,
+             'scheduled_attempts': plan.scheduled, 'part_attempts': plan.per_part, 'attempt_ms': plan.attempt_ms,
+             'trigger': dict(entry['trigger']), 'proc_spell': entry['proc_spell'],
+             'event_metric': entry['event_metric'], 'events_per_proc': 1, 'measurements': labels,
              VOLLEY_ICD: {'strikes': volley['strikes'], 'volleys': plan.scheduled, 'part_volleys': plan.per_part,
                           'inside_ms': volley.get('inside_ms'), 'internal_cooldown_ms': entry['internal_cooldown_ms'],
                           'window_ms': window, 'gap_ms': gap, 'marks': marks,

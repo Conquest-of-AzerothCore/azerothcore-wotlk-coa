@@ -74,6 +74,7 @@ class TakenHitVolleyPlanTest(unittest.TestCase):
             self.assertEqual((trials['label'], trials['metric'], trials['caster']),
                              (marks[volley + 1]['trials'], 'spell_log_count', 'striker'))
         self.assertTrue(expectation.model[TAKEN_HIT_BLOCK_GUARDS])
+        self.assertEqual((expectation.model['part_attempts'], expectation.model['parts']), (VOLLEYS, 1))
         self.assertIn('q^V', expectation.rule)
 
     def test_inside_volleys_follow_each_volley_within_the_cooldown(self):
