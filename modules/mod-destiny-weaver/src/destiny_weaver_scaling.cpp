@@ -962,12 +962,11 @@ public:
     // Every hook this script overrides has to be listed here: the core dispatches a hook only to the
     // scripts that registered it (`CALL_ENABLED_HOOKS` walks `EnabledHooks[hook]`), so an override
     // that is not listed is dead code and the fight silently keeps the authored numbers.
-    // `DealDamage` is the one exception - it is dispatched to every registered unit script.
     destiny_weaver_view_script()
         : UnitScript("destiny_weaver_view_script", true,
                      {UNITHOOK_SHOULD_TRACK_VALUES_UPDATE_POS_BY_INDEX, UNITHOOK_ON_PATCH_VALUES_UPDATE,
                       UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
-                      UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK}) { }
+                      UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_DEAL_DAMAGE}) { }
 
     // The fields the view rewrites, so their offsets inside the values block are known when the
     // block is patched for each recipient. Tracked for every update type, not just UPDATETYPE_VALUES:

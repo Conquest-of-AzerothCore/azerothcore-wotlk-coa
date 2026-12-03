@@ -147,9 +147,9 @@ namespace CoAChallenges
     // back to the level-0/union entry (if any).
     std::vector<RewardDef> GetChallengeRewards(uint32 challengeID, uint32 level)
     {
-        std::lock_guard<std::mutex> lock(DefMutex);
-        auto it = DefCache.find(challengeID);
-        if (it == DefCache.end())
+        std::shared_ptr<DefMap const> const defs = GetDefSnapshot();
+        auto it = defs->find(challengeID);
+        if (it == defs->end())
             return {};
         auto const& rw = it->second.rewards;
         if (level > 0)

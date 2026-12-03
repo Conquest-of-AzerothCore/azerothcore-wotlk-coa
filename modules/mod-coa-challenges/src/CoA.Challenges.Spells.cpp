@@ -101,25 +101,23 @@ namespace CoAChallenges
     std::vector<uint32> GetChallengeSpells(uint32 challengeID, uint32 level)
     {
         std::string raw;
+        std::shared_ptr<DefMap const> const defs = GetDefSnapshot();
+        auto it = defs->find(challengeID);
+        if (it != defs->end())
         {
-            std::lock_guard<std::mutex> lock(DefMutex);
-            auto it = DefCache.find(challengeID);
-            if (it != DefCache.end())
+            auto const& sp = it->second.spells;
+            auto unionSp = sp.find(0);
+            if (level > 0)
             {
-                auto const& sp = it->second.spells;
-                auto unionSp = sp.find(0);
-                if (level > 0)
-                {
-                    auto lv = sp.find(level);
-                    if (lv != sp.end())
-                        raw = lv->second;                 // per-level (may be empty)
-                    else if (unionSp != sp.end())
-                        raw = unionSp->second;            // no that level -> union
-                }
+                auto lv = sp.find(level);
+                if (lv != sp.end())
+                    raw = lv->second;                 // per-level (may be empty)
                 else if (unionSp != sp.end())
-                {
-                    raw = unionSp->second;
-                }
+                    raw = unionSp->second;            // no that level -> union
+            }
+            else if (unionSp != sp.end())
+            {
+                raw = unionSp->second;
             }
         }
 
@@ -204,23 +202,29 @@ namespace CoAChallenges
 
     void ApplyActiveChallengeSpellsToCreature(Player* player, Creature* creature)
     {
-        if (!player || !creature)
+        if (!player || !creature || !ChallengesEnabled())
             return;
 
         uint32 const guid = player->GetGUID().GetCounter();
-        for (ActiveChallengeRow const& row : LoadActiveChallengeRows(guid))
+        if (!PlayerHasAnyChallengeOrRuleMode(guid))
+            return;
+        for (auto const& [challengeId, level] : CachedCharChallenges(guid))
         {
-            for (uint32 spell : GetChallengeSpells(row.challengeId, row.level))
+            for (uint32 spell : GetChallengeSpells(challengeId, level))
                 ApplyChallengeSpellToCreature(creature, spell);
         }
 
         uint32 modeMask = CachedGameModeMask(guid);
-        for (auto const& [bit, base] : GameModeBaseSnapshot())
+        if (modeMask)
         {
-            if (!(modeMask & bit))
-                continue;
-            for (uint32 spell : GetChallengeSpells(base, 0))
-                ApplyChallengeSpellToCreature(creature, spell);
+            auto const bases = GameModeBaseSnapshot();
+            for (auto const& [bit, base] : *bases)
+            {
+                if (!(modeMask & bit))
+                    continue;
+                for (uint32 spell : GetChallengeSpells(base, 0))
+                    ApplyChallengeSpellToCreature(creature, spell);
+            }
         }
     }
 
@@ -290,13 +294,17 @@ namespace CoAChallenges
             keep.insert(otherSpells.begin(), otherSpells.end());
         }
         uint32 modeMask = CachedGameModeMask(guid);
-        for (auto const& [bit, base] : GameModeBaseSnapshot())
+        if (modeMask)
         {
-            if (!(modeMask & bit))
-                continue;
-            std::vector<uint32> baseSpells;
-            collect(base, baseSpells);
-            keep.insert(baseSpells.begin(), baseSpells.end());
+            auto const bases = GameModeBaseSnapshot();
+            for (auto const& [bit, base] : *bases)
+            {
+                if (!(modeMask & bit))
+                    continue;
+                std::vector<uint32> baseSpells;
+                collect(base, baseSpells);
+                keep.insert(baseSpells.begin(), baseSpells.end());
+            }
         }
 
         std::sort(spells.begin(), spells.end());
@@ -318,7 +326,10 @@ namespace CoAChallenges
     // Death strips auras; resurrect must restore active challenge auras.
     void ReapplyActiveSpells(Player* player)
     {
-        ReapplyActiveSpells(player, LoadActiveChallengeRows(player->GetGUID().GetCounter()));
+        if (!player || !ChallengesEnabled())
+            return;
+        for (auto const& [challengeId, level] : CachedCharChallenges(player->GetGUID().GetCounter()))
+            ApplyChallengeSpell(player, challengeId, level);
     }
 
     void ReapplyActiveSpells(Player* player, std::vector<ActiveChallengeRow> const& rows)
@@ -382,12 +393,12 @@ namespace CoAChallenges
     // that an omitted key falls back to the code default).
     uint32 HungerFoodSpell()
     {
-        return sConfigMgr->GetOption<uint32>("CoAChallenges.HungerFoodSpell", 93175);
+        return HungerFoodSpellSetting.load(std::memory_order_relaxed);
     }
 
     uint32 HungerDrinkSpell()
     {
-        return sConfigMgr->GetOption<uint32>("CoAChallenges.HungerDrinkSpell", 93176);
+        return HungerDrinkSpellSetting.load(std::memory_order_relaxed);
     }
 
     // Meter auras must go away with the challenge (stop/fail) and must
@@ -436,8 +447,7 @@ namespace CoAChallenges
     // client Spell.dbc edit).
     uint32 LivesTotal(uint32 challengeID)
     {
-        return DefField<uint32>(challengeID, &ChallengeDef::lives,
-            "CoAChallenges.Lives." + std::to_string(challengeID), 0);
+        return DefField<uint32>(challengeID, &ChallengeDef::lives, 0);
     }
 
     // Per-mode deaths (mode on without its base challenge). Kept in its own
