@@ -18065,6 +18065,166 @@
       "settle_ms": 1500,
       "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, Templar 1161 run 20261112-053731), the object size term of the area test; the judge reads each reach again and refuses a layout that does not bracket the edge",
       "observe_source": "$a2 = 8 yd (Spell.dbc 805074 Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE TargetA 16 TARGET_DEST_TARGET_ENEMY area, EffectRadiusIndex 14 = 8 yd, SpellRadius 14 RadiusMin 8). Rage 1000 is set before the cast. Dummies stand 0.5 yd inside and 0.5 yd beyond the edge (radius plus the dummy combat reach) from the primary target: the damage hit 805074 lands on the primary and the inside dummy only."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804169,
+      "quote": "${($d*1000/$T1)*($m1+0+$AP*0.2)} Shadowflame Damage over $d.",
+      "observe_spell": 804169,
+      "cast_power": 1000,
+      "learn": [
+        804169
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Curse of Xoroth (attack power term of each tick)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.2,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.2,
+        "source": "tooltip ${($d*1000/$T1)*($m1+0+$AP*0.2)} of Curse of Xoroth 804169",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 5
+      },
+      "expected_source": "804169 Curse of Xoroth Effect[0] SPELL_AURA_PERIODIC_DAMAGE (amplitude 3000, 15 s, DmgClass 1, school 36 Shadowflame): the server adds 0.2 x the attack power to the effect value of each tick (AscensionXorothData.h XorothCoefficients row 804169 effect 0: ap 0.2; AscensionXorothContracts.cpp ModifySpellEffectBaseValue), tooltip ${($d*1000/$T1)*($m1+0+$AP*0.2)}. Two attack powers at one spell power: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment). Spell penetration 823764 in both arms, non-critical ticks only. The damage-done factor is read before every cast (spell_damage_done, a 1000 probe of the observed spell at the dummy: the class tuning aura 887005 gives 800, ADR 0009), so the per-tick difference judged is the coefficient x the read stat difference x that factor. Each cast is followed by 3500 ms, so the first tick (3000 ms) is the hit read; the next cast replaces the aura.",
+      "cast_wait_ms": 3500
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300388,
+      "name": "Bulwark of Xoroth (Shieldgore applies Torn Flesh to its target)",
+      "variant": "torn_flesh",
+      "label_suffix": "torn_flesh",
+      "quote": "Damage dealt by Shieldgore and Meatsaw will now apply Torn Flesh,",
+      "trigger_spell": 804353,
+      "gate_spell": 300388,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 800341,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "expire_ms": 8500,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "300388 Effect[0] aura 42 PROC_TRIGGER_SPELL trigger 800341; Shieldgore 804353 casts Torn Flesh 800341 at its target while 300388 is held (AscensionXorothAbilities.cpp:449). 800341 Effect[0] SPELL_AURA_PERIODIC_DAMAGE BasePoints 19 + 1 plus RealPointsPerLevel 1.0, amplitude 3000, 8 s duration, DmgClass 2 school Physical; the server adds 0.075 x the attack power to each tick (AscensionXorothData.h row 800341 effect 0: ap 0.075, AscensionXorothContracts.cpp ModifySpellEffectBaseValue), the $AP*0.075 of the 300388 tooltip (the spell's own tooltip says $AP*0.09). Shieldgore is cast at the dummy before and after learning 300388; the aura 800341 cast by the caster on the dummy reads 0 without and 1 with it (the Rage cost 350 is paid by the harness)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300388,
+      "quote": "causing the target to bleed for ${($800341d*1000/$800341T1)*($800341m1+$AP*0.075)} over $800341d.",
+      "observe_spell": 800341,
+      "cast_power": 1000,
+      "learn": [
+        804353,
+        300388
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Torn Flesh (attack power term of each bleed tick)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.075,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.075,
+        "source": "tooltip ${($800341d*1000/$800341T1)*($800341m1+$AP*0.075)} of Bulwark of Xoroth 300388",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 1
+      },
+      "expected_source": "300388 Effect[0] aura 42 PROC_TRIGGER_SPELL trigger 800341; Shieldgore 804353 casts Torn Flesh 800341 at its target while 300388 is held (AscensionXorothAbilities.cpp:449). 800341 Effect[0] SPELL_AURA_PERIODIC_DAMAGE BasePoints 19 + 1 plus RealPointsPerLevel 1.0, amplitude 3000, 8 s duration, DmgClass 2 school Physical; the server adds 0.075 x the attack power to each tick (AscensionXorothData.h row 800341 effect 0: ap 0.075, AscensionXorothContracts.cpp ModifySpellEffectBaseValue), the $AP*0.075 of the 300388 tooltip (the spell's own tooltip says $AP*0.09). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 set to 1000 (control) and 3000 (treatment); Shieldgore is cast at the dummy each trial and the first Torn Flesh tick (3000 ms later) is read. Spell penetration 823764 in both arms, non-critical ticks only. The damage-done factor is read before every cast.",
+      "cast_spell": 804353,
+      "cast_wait_ms": 3500
     }
   ],
   "player_observations": [],
