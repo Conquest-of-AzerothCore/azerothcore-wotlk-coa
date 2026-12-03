@@ -2078,6 +2078,245 @@
       "void_on_cast_failure": true,
       "expected_source": "504883 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 29 + 1 = 30 ($s1), EffectSpellClassMask word 1 1074790400 includes 1073741824 = SpellFamilyFlags[1] of Reprisal 800316 (CasterAuraSpell 504885 Reprisal Ready, set on the caster by harness set_aura in both arms before every trial: a precondition fixture, not the claim's subject). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 30% scales the 100% bonus, 1.150x: expected mean ratio 1.15 of forced-critical Reprisal 800316 hits at the dummy, without and with 504883 learned; 823764 removes resists in both arms.",
       "restore_charges": true
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (sword: 3 additional auto attacks)",
+      "kind": "metric_delta",
+      "variant": "sword_attacks",
+      "label_suffix": "sword_attacks",
+      "quote": "Sword: Triggers $807967s1 additional auto attacks.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "melee_damage_count",
+      "fields": {
+        "hand": 0
+      },
+      "cast_in_before": false,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "weapon_set": "Vanguard",
+      "observe_source": "807967 Effect[0] SPELL_EFFECT_ADD_EXTRA_ATTACKS, BasePoints 2 + 1 = 3 ($807967s1); AscensionClassMechanics.cpp casts it when Centurion Strike 802738 hits its original target with a sword (subclass 7 Scimitar 2027 of the default set) in the main hand. Hits of the main-hand melee swings (melee_damage_count hand 0, positive damage) read 0 before the cast and 3 after one real cast at the dummy (hit and expertise ratings remove misses): gain 3."
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (axe: guaranteed critical strike)",
+      "kind": "crit_rate",
+      "variant": "axe_guaranteed_crit",
+      "label_suffix": "axe_guaranteed_crit",
+      "quote": "Axe: Guaranteed to critically strike for $542238s2% increased damage.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Axe",
+      "control": {
+        "observe_spell": 504182
+      },
+      "treatment": {},
+      "trials": 160,
+      "expected_source": "542238 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 99 + 1 = +100 on SpellFamilyFlags[2] 2048 (Centurion Strike), EquippedItemClass 2 subclass mask 3 (axes); AscensionClassMechanics.cpp casts it on the caster before each Centurion Strike cast with an axe. Treatment arm: Centurion Strike at the dummy with the Gladiator Axe set worn, every landed hit critical (share 100). Control arm: the natural critical share of Broad Sweep 504182 with the same weapon (no Centurion Strike guarantee)."
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (reference: sword, forced critical hits)",
+      "kind": "hit_ratio",
+      "variant": "sword_forced_crit",
+      "label_suffix": "sword_forced_crit",
+      "quote": "Stab an enemy, dealing $s3% Weapon Damage plus an additional effect based on your weapon.",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504182
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "weapon_set": "Vanguard",
+      "expected_source": "Reference arm of the axe crit-damage comparison: Centurion Strike 802738 with the Vanguard sword (Scimitar 2027), every hit forced critical (2.00x), the same fixtures as the axe entry; both arms identical, so the ratio is 1.0.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (axe: critical hits +25% critical damage)",
+      "kind": "hit_ratio",
+      "variant": "axe_crit_damage",
+      "label_suffix": "axe_crit_damage",
+      "quote": "Axe: Guaranteed to critically strike for $542238s2% increased damage.",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504182
+        ]
+      },
+      "critical": true,
+      "weapon_set": "Gladiator Axe",
+      "mean_ratio": {
+        "of": "802738 behaviour_hit_ratio sword_forced_crit",
+        "arm": "treatment",
+        "expected": 1.125
+      },
+      "expected_source": "542238 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 24 + 1 = 25 ($542238s2) on SpellFamilyFlags[2] 2048; bonus-only scaling (ADR 1441): an axe critical hit of Centurion Strike does (2 + 0.25)/2 = 1.125 of the plain-crit 2.00x of a sword critical hit. Normalized weapon damage is the weapon roll plus attack power / 14 x 2.4 for both weapons, and the attack power fixture 20000 (3429 added) makes the weapon rolls 23.1 (Cleaver 2029) and 23.0 (Scimitar 2027) a 0.003% difference. The label's own ratio between its two identical arms is 1.0; the mean_ratio against the sword entry is 1.125. The guarantee makes every axe hit critical.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (reference: sword, plain hits against armor)",
+      "kind": "hit_ratio",
+      "variant": "sword_plain_armor",
+      "label_suffix": "sword_plain_armor",
+      "quote": "Stab an enemy, dealing $s3% Weapon Damage plus an additional effect based on your weapon.",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          504182
+        ]
+      },
+      "critical": false,
+      "weapon_set": "Vanguard",
+      "expected_source": "Reference arm of the mace armor comparison: Centurion Strike 802738 with the Vanguard sword, non-critical hits at the dummy with Lesser Armor 673 effect 0 at 5000 (armor 528 + 5000 = 5528), attack power fixture 20000; both arms identical, so the ratio is 1.0.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (mace: ignores 50% of target armor)",
+      "kind": "hit_ratio",
+      "variant": "mace_ignore_armor",
+      "label_suffix": "mace_ignore_armor",
+      "quote": "Mace: Ignores $542265s1% of your target's Armor.",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          504182
+        ]
+      },
+      "critical": false,
+      "weapon_set": "Gladiator Mace",
+      "mean_ratio": {
+        "of": "802738 behaviour_hit_ratio sword_plain_armor",
+        "arm": "treatment",
+        "expected": 1.3344
+      },
+      "expected_source": "542265 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 13 (SPELLMOD_IGNORE_ARMOR), BasePoints -51 + 1 = -50 ($542265s1 = 50) on SpellFamilyFlags[2] 2048, EquippedItemClass 2 subclass mask 48 (maces); AscensionClassMechanics.cpp casts it before each Centurion Strike cast with a mace. Unit::CalcArmorReducedDamage applies SPELLMOD_IGNORE_ARMOR to the armor first: 5528 x 0.5 = 2764. Kept fraction K / (armor + K), K = 85 x 60 + 400 = 5500: the mace hit over the sword hit is (5528 + 5500) / (2764 + 5500) = 1.3344. The weapon rolls (Hammer 2028 average 26.64, Scimitar 23.0) differ by 0.1% of the normalized damage once the attack power fixture 20000 adds 3429. The label's own ratio between its two identical arms is 1.0; the mean_ratio against the sword entry is 1.3344.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
