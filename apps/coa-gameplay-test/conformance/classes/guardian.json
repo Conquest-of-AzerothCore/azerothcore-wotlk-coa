@@ -2366,6 +2366,28 @@
       "cast_target": "dummy",
       "read_after_ms": 499,
       "observe_source": "707713 Hammer of the Law Effect[1] aura 27 SPELL_AURA_MOD_SILENCE (mechanic 9) on the enemy target, DurationIndex 551 = SpellDuration.dbc 3500 ms (the tooltip's $d). The spell is a missile (Speed 10): the aura is read 499 ms after the real cast at the dummy, after the hit lands (Mentor M-2 alert note), and the expiry pair times the silence from the cast: present just before 3500 ms, absent just after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803738,
+      "name": "Shieldlord's Strength 803738 (Stamina +15%)",
+      "variant": "stamina",
+      "label_suffix": "stamina",
+      "quote": "and your Stamina is increased by $s3%.",
+      "trigger_spell": 60235,
+      "gate_spell": 803738,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 118,
+      "expected": 135.7,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "803738 Effect[2] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE, MiscValue 2 (Stamina), BasePoints 14 + 1 = 15% ($s3) (Spell.dbc). The Stamina of the caster (Vanguard set, 118 in the class file reference_stats) read before and after a real learn: 118 x 1.15 = 135.7, read exactly as stat_exact.",
+      "expected_ratio": 1.15
     }
   ],
   "player_observations": [],
