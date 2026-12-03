@@ -286,9 +286,11 @@ class spell_ascension_mercenary_loyalty : public SpellScript
     SpellCastResult CheckCast()
     {
         Player* player = GetCaster()->ToPlayer();
-        if (!player || !player->HasPlayerFlag(PLAYER_FLAGS_RESTING))
+        if (!player)
             return SPELL_FAILED_NOT_HERE;
-        return player->HasAura(SPELL_CRIMINAL) ? SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW : SPELL_CAST_OK;
+        if (player->HasAura(SPELL_CRIMINAL))
+            return SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+        return player->HasPlayerFlag(PLAYER_FLAGS_RESTING) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
     }
 
     void RemoveMercenary(SpellEffIndex)

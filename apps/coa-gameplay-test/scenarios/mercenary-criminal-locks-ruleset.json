@@ -8,9 +8,12 @@
     "refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) and it keeps High-Risk. A second High-Risk Human without",
     "Criminal switches to PvE Mode 9931032, and the first can once Criminal ends. Nor can the Criminal, a Mercenary",
     "9930874, give up Mercenary for Hire! with For The Alliance! 101101 (For the Horde! 101100 shares the script): it",
-    "is refused with 173 and stays a Mercenary, while after Criminal ends the same spell removes Mercenary for Hire!."
+    "is refused with 173 and stays a Mercenary, while after Criminal ends the same spell removes Mercenary for Hire!.",
+    "A Criminal's attempt to start Adventure Mode 211, a CHALLENGE_RULES_TYPE_PVE_ONLY challenge, is refused with",
+    "RULE_BROKEN (12) and leaves it High-Risk. Outside a resting area every locked spell still names Criminal (173)",
+    "rather than the location (60)."
   ],
-  "timeout_ms": 60000,
+  "timeout_ms": 90000,
   "location": {
     "map": 0,
     "x": -8809.6,
@@ -190,6 +193,107 @@
       "metric": "aura",
       "spell": 9930874,
       "equals": 1
+    },
+    {
+      "action": "start_challenge",
+      "label": "The Criminal tries to start Adventure Mode, a PvE-only challenge",
+      "actor": "criminal",
+      "challenge": 211,
+      "level": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the challenge answer",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE-only challenge is refused (RULE_BROKEN 12)",
+      "actor": "criminal",
+      "metric": "challenge_start_code",
+      "equals": 12
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Criminal is still not in PvE Mode",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and still High-Risk",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "The Criminal leaves the city for open Elwynn Forest",
+      "actor": "criminal",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside the city it is not resting",
+      "actor": "criminal",
+      "metric": "resting",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "Outside, the Criminal tries PvE Mode",
+      "actor": "criminal",
+      "spell": 84422
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Criminal is the reason given outside too (173, not NOT_HERE 60)",
+      "actor": "criminal",
+      "metric": "cast_failure",
+      "spell": 84422,
+      "equals": 173,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Outside, the Criminal tries For The Alliance!",
+      "actor": "criminal",
+      "spell": 101101
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: refused with 173 as well",
+      "actor": "criminal",
+      "metric": "cast_failure",
+      "spell": 101101,
+      "equals": 173,
+      "within_ms": 1000
+    },
+    {
+      "action": "teleport",
+      "label": "The Criminal returns to Stormwind",
+      "actor": "criminal",
+      "map": 0,
+      "x": -8809.6,
+      "y": 625.0,
+      "z": 94.979,
+      "o": 2.1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: back in the city it rests again",
+      "actor": "criminal",
+      "metric": "resting",
+      "equals": 1,
+      "within_ms": 3000
     },
     {
       "action": "cast",
