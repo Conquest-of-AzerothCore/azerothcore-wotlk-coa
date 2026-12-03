@@ -28500,6 +28500,214 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Claim 52 effect half (F8, class ADR 0016): Partners in Flames 500605 Effect[0] is APPLY_AURA 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 4 + 1 = +5% ($500605s1), DurationIndex 1 = 10000 ms ($500605d) (coa-dbc-viewer, server DBC set). The proc casts exactly this spell from the player at the player (AscensionXorothEvents.cpp:194-196), so a real cast of 500605 at the caster reads the aura the proc applies, deterministically (the proc itself is the partners_applied entry). Control: the cast is skipped in the before phase (no aura). The remaining duration 300 ms after the cast reads about 9700 ms of the 10000: the band is 600 ms."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (usable while gouged)",
+      "kind": "metric_delta",
+      "variant": "usable_gouged",
+      "label_suffix": "usable_gouged",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 1,
+      "before_expected": 0,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "after_auras": [
+        [
+          1776,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 1776,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520752
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected_source": "Owner ruling Q-kx-6 b (2026-12-03): \"usable while incapacitated\" includes Gouge-type effects (mechanic 14). Spell::CheckCasterAuras adds MECHANIC_KNOCKOUT to the stun masks for Burning Rage 520295 (class ADR 0025). Gouge 1776 Effect[2] aura 12 MOD_STUN, EffectMechanic 14, is set on the caster and read present before the cast; the cast is accepted and applies 520752 (Burning Rage Rage aura) = 1; the uncast before phase reads 0."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage (Gouge broken by the cast)",
+      "kind": "metric_delta",
+      "variant": "gouge_broken",
+      "label_suffix": "gouge_broken",
+      "quote": "and making you immune to incapacitate, banish, and polymorph effects for $d.",
+      "expected": 0,
+      "before_expected": 1,
+      "trigger_spell": 520295,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "before_trigger_reads": [
+        {
+          "spell": 1776,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 1776
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          1776,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected_source": "Owner ruling Q-kx-6 b (2026-12-03): \"usable while incapacitated\" includes Gouge-type effects (mechanic 14). Gouge 1776 is set on the caster in both phases; the before phase (no cast) reads it present (1); after a real Burning Rage cast under Gouge it reads 0: 520752 Effect[1] aura 77 MECHANIC_IMMUNITY MiscValue 14 with SPELL_ATTR1_IMMUNITY_PURGES_EFFECT removes the mechanic-14 aura (DBC, server set)."
+    },
+    {
+      "spell": 520295,
+      "name": "Burning Rage exception control (Barkskin refused under Gouge)",
+      "kind": "metric_delta",
+      "variant": "gouged_control",
+      "label_suffix": "gouged_control",
+      "quote": "Usable while incapacitated, banished, or polymorphed.",
+      "expected": 108,
+      "before_expected": 0,
+      "trigger_spell": 22812,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "after_auras": [
+        [
+          1776,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_trigger_reads": [
+        {
+          "spell": 1776,
+          "expected": 1,
+          "actor": "caster"
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 22812
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "expected_source": "Owner ruling Q-kx-6 b (2026-12-03): \"usable while incapacitated\" includes Gouge-type effects (mechanic 14). Control for the 520295-only exception: Barkskin 22812 (AttributesEx5 ALLOW_WHILE_STUNNED, its own exception covers sap, horror and sleep only) is refused under Gouge 1776 (mechanic 14) with SPELL_FAILED_STUNNED: cast_failure reads the reason 108 (SharedDefines.h) after the cast, 0 in the uncast before phase."
+    },
+    {
+      "spell": 805697,
+      "kind": "hit_ratio",
+      "name": "Inferno Blast (critical damage +20% against Burning targets)",
+      "variant": "burning_crit",
+      "label_suffix": "burning_crit",
+      "quote": "Increases your critical damage against Burning targets by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 501505,
+      "cast_power": 1000,
+      "learn": [
+        805697
+      ],
+      "force_crit": "melee",
+      "critical": true,
+      "void_on_cast_failure": true,
+      "parts": 3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 589,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 8050,
+            "target": "dummy"
+          }
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): a Burning target holds any harmful Fire periodic damage or leech aura, from any caster (class ADR 0017). 805697 Effect[0] aura 112, BasePoints 19 + 1 = 20 ($s1), MiscValue set to ASCENSION_STATE_GLOBAL_CRIT_DAMAGE by the class contract, MiscValueB 30; Unit::GetAscensionConditionalCombatModifier reads condition 30 for class 17 as Burning (class ADR 0024). A melee critical adds crit_bonus = damage raised by crit_mod (Unit.cpp CalculateSpellDamageTaken), so the critical Sever 501505 ratio is (2 + (M + 20)/100) / (2 + M/100), M the critical damage modifier of the fixture (M = 0, read in the lane F9c diagnostic): 1.1. Both arms learn 805697; the control casts the Shadow periodic Shadow Word: Pain 589 at the dummy before every Sever, the treatment the Fire periodic Flame Shock 8050, a Fire DoT not of the Knight."
+    },
+    {
+      "spell": 807899,
+      "kind": "hit_ratio",
+      "name": "Inferno Blast (critical damage +40% against Burning targets)",
+      "variant": "burning_crit",
+      "label_suffix": "burning_crit",
+      "quote": "Increases your critical damage against Burning targets by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 501505,
+      "cast_power": 1000,
+      "learn": [
+        807899
+      ],
+      "force_crit": "melee",
+      "critical": true,
+      "void_on_cast_failure": true,
+      "parts": 5,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 589,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 8050,
+            "target": "dummy"
+          }
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): a Burning target holds any harmful Fire periodic damage or leech aura, from any caster (class ADR 0017). 807899 Effect[0] aura 112, BasePoints 39 + 1 = 40 ($s1), MiscValue set to ASCENSION_STATE_GLOBAL_CRIT_DAMAGE by the class contract, MiscValueB 30; Unit::GetAscensionConditionalCombatModifier reads condition 30 for class 17 as Burning (class ADR 0024). A melee critical adds crit_bonus = damage raised by crit_mod (Unit.cpp CalculateSpellDamageTaken), so the critical Sever 501505 ratio is (2 + (M + 40)/100) / (2 + M/100), M the critical damage modifier of the fixture (M = 0, read in the lane F9c diagnostic): 1.2. Both arms learn 807899; the control casts the Shadow periodic Shadow Word: Pain 589 at the dummy before every Sever, the treatment the Fire periodic Flame Shock 8050, a Fire DoT not of the Knight.",
+      "trials": 60
     }
   ],
   "value_links": [
