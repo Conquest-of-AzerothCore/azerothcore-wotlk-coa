@@ -96,12 +96,6 @@ class TakenHitBlockPlanTest(unittest.TestCase):
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class TakenHitBlockJudgeTest(unittest.TestCase):
-    def setUp(self):
-        self.workspace = Workspace()
-
-    def tearDown(self):
-        self.workspace.close()
-
     def judged(self, events: int, guards: dict[int, float | None] | None = None):
         _, [expectation] = proc_scenario(load_class_file(KNIGHT_CLASS_ID), defiance_entry())
         expectation = replace(expectation, model={**expectation.model, 'parts': 1})
@@ -112,8 +106,10 @@ class TakenHitBlockJudgeTest(unittest.TestCase):
             value = (guards or {}).get(index, 0)
             if value is not None:
                 steps.append(assert_step(label, str(value)))
-        self.workspace.scenario(KEY, 'proc', [expectation], steps=steps, spell=DEFIANCE, rank=DEFIANCE)
-        manifest, results = self.workspace.manifest()
+        workspace = Workspace()
+        self.addCleanup(workspace.close)
+        workspace.scenario(KEY, 'proc', [expectation], steps=steps, spell=DEFIANCE, rank=DEFIANCE)
+        manifest, results = workspace.manifest()
         verdicts = [verdict for verdict in compare(manifest, results, tooltips=constant_reader(
             Displayed('$h', 30.0, None, 'chance_pct'))) if verdict.check == PROC_CHECK]
         self.assertEqual(len(verdicts), 1)
