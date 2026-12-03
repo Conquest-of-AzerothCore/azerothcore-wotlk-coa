@@ -1231,8 +1231,8 @@
     "spell": 570727,
     "clause": "Slam the ground, dealing $s2% Weapon Damage plus ${$m1+0} to nearby enemies,",
     "labels": [
-      "570727 effect_value 802581e1 #0",
-      "570727 effect_value 802581e0 #1",
+      "570727 effect_value 802586e1 #0",
+      "570727 effect_value 802586e0 #1",
       "802581 behaviour_metric_delta damage_base"
     ],
     "kind": "claim",
