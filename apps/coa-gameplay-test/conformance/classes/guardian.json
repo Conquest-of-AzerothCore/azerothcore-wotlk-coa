@@ -2438,6 +2438,156 @@
         "source": "706807 Effect[0] aura 354 (scripted to a dummy): the tooltip total ($706808d x 1000 / $706808t1) x $m1 = (2000 / 500) x 10 = 40% of the damage dealt; AscensionGuardianEvents.cpp CarryBleed casts 706808 with damage x 10 x 4 / 100 over its four 500 ms ticks"
       },
       "observe_source": "706807 Deadly Blow Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, BasePoints 9 + 1 = 10 ($m1), trigger 706808 (SPELL_AURA_PERIODIC_DAMAGE every 500 ms, DurationIndex 39 = the $706808d of the tooltip). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Broad Sweep by the player and casts 706808 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C item 2), so the expectation is the share of the parent hit's final damage. Every Broad Sweep hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 706807 in the before phase: 0) against the damage of 504182 at the dummy: 40% within 2 points."
+    },
+    {
+      "spell": 92106,
+      "name": "Glory (Ram grants a stack of Glory)",
+      "kind": "metric_delta",
+      "variant": "glory_stack",
+      "label_suffix": "glory_stack",
+      "quote": "Your Ram now grants you a stack of Glory for $802302d.",
+      "trigger_spell": 573211,
+      "gate_spell": 92106,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          802302,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802303,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802302
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "92106 Glory Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 802302 Glory (the stack aura, DurationIndex 9 = $802302d). The stacks of 802302 on the caster are read before and after a Ram 573211 cast at the dummy in the phase that has learned 92106 (before: 92106 unknown; Glory and Glorious Executioner cleared by harness set_aura 0 at the start of each phase): the cast adds exactly 1."
+    },
+    {
+      "spell": 92106,
+      "name": "Glory (at 3 stacks Glorious Executioner)",
+      "kind": "metric_delta",
+      "variant": "glory_threshold",
+      "label_suffix": "glory_threshold",
+      "quote": "At 3 stacks,",
+      "trigger_spell": 573211,
+      "gate_spell": 92106,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          802302,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          802303,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802303
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "92106 Glory Effect[0] aura 42 adds one stack of 802302 per Ram; the tooltip states the empowered Ram at 3 stacks (the resource of M-2: 3 stacks of 802302 lead to Glorious Executioner 802303). Glory stacks are set to 2 by harness set_aura at the start of each phase (a precondition fixture, the cap below the third stack); the third stack comes from a real Ram 573211 cast at the dummy. The stacks of Glorious Executioner 802303 read 0 before (92106 unknown, the Ram adds nothing) and 1 after the learn."
+    },
+    {
+      "spell": 92106,
+      "name": "Glory (Glorious Executioner Ram +150%)",
+      "kind": "hit_ratio",
+      "variant": "glory_executioner",
+      "label_suffix": "glory_executioner",
+      "quote": "your next Ram within $802303d deals $802303s1% increased damage.",
+      "expected": 2.5,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            802303,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "802303 Glorious Executioner Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 149 + 1 = 150% ($802303s1), class mask word 1 268435456 (a bit of Ram 573211's SpellFamilyFlags[1] 268435584). Non-critical hits of Ram at the dummy without and with 802303 set on the caster (the state Glory leaves at 3 stacks, set by harness set_aura before each trial): ratio 2.5; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 301057,
+      "name": "Heroic Effort (Centurion Strike grants a stack of Glory)",
+      "kind": "metric_delta",
+      "variant": "glory_stack",
+      "label_suffix": "glory_stack",
+      "quote": "Casting Centurion Strike now grants 1 stack of Glory.",
+      "trigger_spell": 802738,
+      "gate_spell": 301057,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          802302,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          802303,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802302
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "observe_source": "301057 Heroic Effort Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 802302 Glory. The stacks of 802302 on the caster are read before and after a Centurion Strike 802738 cast at the dummy in the phase that has learned 301057 (Glory cleared by harness set_aura 0 at the start of each phase): the cast adds exactly 1."
     }
   ],
   "player_observations": [],
