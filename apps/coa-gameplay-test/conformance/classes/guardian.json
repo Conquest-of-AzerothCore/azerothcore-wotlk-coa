@@ -1885,6 +1885,210 @@
       "expire_ms": 1600,
       "void_on_cast_failure": true,
       "observe_source": "705330 Warstopper Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 14 (SPELLMOD_COST) BasePoints -21 + 1 = -20 ($s1), mask {0, 32, 0} = Standard of Valiance 803936 (ManaCost 50, Spell.dbc). The caster's Energy after a real cast of Standard of Valiance, before and after a real learn of 705330."
+    },
+    {
+      "spell": 300860,
+      "name": "Strength In Unison (3 allies within 20 yd: melee haste +3%)",
+      "kind": "metric_delta",
+      "variant": "per_ally",
+      "label_suffix": "per_ally",
+      "quote": "Increases your melee haste by 1% for each ally within $a1 yds,",
+      "trigger_spell": 60235,
+      "gate_spell": 300860,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2233.0097,
+      "expected_gain": -66.99029999999993,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 3
+      },
+      "observe_source": "300860 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, EffectRadiusIndex 9 = 20 yd (SpellRadius.dbc); the amount is set by aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp DynamicAmount 300860: min(20, friendly player-controlled units within the radius, the caster excluded)), recalculated every 1000 ms. Inspiration main hand 2027 speed 2300 ms moves to 2300 / (1 + n/100). Three grouped allies stand at the shared spawn with the caster: 1% each, 3% in all."
+    },
+    {
+      "spell": 300860,
+      "name": "Strength In Unison (2 of 4 allies within 20 yd: melee haste +2%)",
+      "kind": "metric_delta",
+      "variant": "outside_radius",
+      "label_suffix": "outside_radius",
+      "quote": "Increases your melee haste by 1% for each ally within $a1 yds,",
+      "trigger_spell": 60235,
+      "gate_spell": 300860,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2254.902,
+      "expected_gain": -45.097999999999956,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 4,
+        "arms": [
+          {
+            "actors": [
+              "ally3"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 25,
+            "expected": 25,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally3 25 yd along x from the shared spawn, dz 0; the caster stays (20 yd radius, beyond it)"
+          },
+          {
+            "actors": [
+              "ally4"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 30,
+            "expected": 30,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally4 30 yd along x from the shared spawn, dz 0; the caster stays (beyond the 20 yd radius)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally3": 25,
+        "ally4": 30
+      },
+      "observe_source": "300860 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, EffectRadiusIndex 9 = 20 yd (SpellRadius.dbc); the amount is set by aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp DynamicAmount 300860: min(20, friendly player-controlled units within the radius, the caster excluded)), recalculated every 1000 ms. Inspiration main hand 2027 speed 2300 ms moves to 2300 / (1 + n/100). Four grouped allies, two at the spawn and two beyond 20 yd: only the two near ones count, 2% in all."
+    },
+    {
+      "spell": 504159,
+      "name": "Spirit of Battle (+1% melee hit chance)",
+      "kind": "metric_delta",
+      "variant": "melee_self",
+      "label_suffix": "melee_self",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 504159,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "504159 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + 1 = 1% ($s1; Spell.dbc); the aura adds to m_modMeleeHitChance and m_modSpellHitChance (StatSystem.cpp UpdateMeleeHitChances / UpdateSpellHitChances). Hit chance read before and after a real learn."
+    },
+    {
+      "spell": 504159,
+      "name": "Spirit of Battle (+1% spell hit chance)",
+      "kind": "metric_delta",
+      "variant": "spell_self",
+      "label_suffix": "spell_self",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 504159,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "504159 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + 1 = 1% ($s1; Spell.dbc); the aura adds to m_modMeleeHitChance and m_modSpellHitChance (StatSystem.cpp UpdateMeleeHitChances / UpdateSpellHitChances). Hit chance read before and after a real learn."
+    },
+    {
+      "spell": 504159,
+      "name": "Spirit of Battle (+1% party member hit chance)",
+      "kind": "metric_delta",
+      "variant": "melee_party",
+      "label_suffix": "melee_party",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 504159,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "504159 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + 1 = 1% ($s1; Spell.dbc); the aura adds to m_modMeleeHitChance and m_modSpellHitChance (StatSystem.cpp UpdateMeleeHitChances / UpdateSpellHitChances). Hit chance read before and after a real learn.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 705361,
+      "name": "A Hero's Tale r1 (Energy regeneration +10%)",
+      "kind": "metric_delta",
+      "variant": "energy_regen",
+      "label_suffix": "energy_regen",
+      "quote": "Increases your Energy regeneration by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705361,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 50,
+      "expected": 55.0,
+      "expected_gain": 5.0,
+      "tolerance": 0.6,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705361 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT MiscValue 3 (Energy), BasePoints 9 + 1 = 10% ($s1; Spell.dbc); Player::UpdateEnergyRegen multiplies the 10 Energy/s base by the aura total. Both phases set Energy to 0 (phase_power) after the cast of the harmless instant 60235 and wait 5000 ms: 50 Energy gained without the talent, 55.0 with it after a real learn."
+    },
+    {
+      "spell": 707825,
+      "name": "A Hero's Tale r2 (Energy regeneration +20%)",
+      "kind": "metric_delta",
+      "variant": "energy_regen",
+      "label_suffix": "energy_regen",
+      "quote": "Increases your Energy regeneration by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707825,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 50,
+      "expected": 60.0,
+      "expected_gain": 10.0,
+      "tolerance": 0.6,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707825 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT MiscValue 3 (Energy), BasePoints 19 + 1 = 20% ($s1; Spell.dbc); Player::UpdateEnergyRegen multiplies the 10 Energy/s base by the aura total. Both phases set Energy to 0 (phase_power) after the cast of the harmless instant 60235 and wait 5000 ms: 50 Energy gained without the talent, 60.0 with it after a real learn."
     }
   ],
   "player_observations": [],
