@@ -61,8 +61,9 @@ from proc_critical import control_verdict as critical_control_verdict
 from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
-from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, DELTA_CHECK, DELTA_SANITY_FACTOR, PER_TRIGGER, PERCENT_KIND,
-                   PROC_CHECK, PROC_ENERGIZE_CHECK, chance_of, rate_band, residual_note, wilson_interval)
+from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK, DELTA_SANITY_FACTOR,
+                   PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, chance_of, event_chance, rate_band,
+                   residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1526,6 +1527,8 @@ def stated_chance(manifest: dict, run: Run, expectation: Expectation, tooltips: 
     if chance is None:
         return replace(base, measured=measured, explanation=f'the tooltip of {shown} no longer shows '
                                                             f'the chance token {expectation.displayed}')
+    if expectation.model.get(CHANCE_REDUCTION):
+        chance = event_chance(chance)
     for spell, token in expectation.model.get('chance_modifiers', ()):
         tooltip = expectation.model.get('chance_modifier_tooltips', {}).get(str(spell), spell)
         points = chance_of(tooltips.read(tooltip, caster).values, token, PERCENT_KIND)
@@ -1643,6 +1646,19 @@ def own_summons_judgement(base: Verdict, model: dict, own_summons: int, baseline
         return replace(base, measured=min(short), expected=0.0,
                        explanation=f'fewer than {own_summons} events per completed cast with the passive learned in '
                                    f'{len(short)} parts ({min(short):g} below the subtracted count)')
+    return None
+
+
+def reduction_baseline_judgement(base: Verdict, baseline_trials: float | None,
+                                 baseline_events: float | None) -> Verdict | None:
+    if baseline_trials is None or baseline_trials <= 0:
+        return replace(base, status='unmeasured', expected=1.0,
+                       explanation='the baseline arm was not counted or held no trial, so the one event per trial '
+                                   'that the reduced chance applies to was not measured')
+    if baseline_events != baseline_trials:
+        return replace(base, measured=baseline_events / baseline_trials, expected=1.0,
+                       explanation=f'{baseline_events:g} events in {baseline_trials:g} baseline trials without the '
+                                   f'passive, not the one event per trial that the reduced chance applies to')
     return None
 
 
@@ -1816,6 +1832,12 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
         if unexplained:
             return unexplained
         baseline_events = 0.0
+    reduction = model.get(CHANCE_REDUCTION, False)
+    if reduction:
+        unexplained = reduction_baseline_judgement(base, baseline_trials, baseline_events)
+        if unexplained:
+            return unexplained
+        baseline_events = 0.0
     if no_hit and baseline_trials is not None and not baseline_events and baseline_trials <= 0:
         return replace(base, status='insufficient_trials', measured=0.0, expected=0.0,
                        explanation='no landed hit of the added spells in the baseline arm, so its no-event control '
@@ -1886,6 +1908,9 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     elif own_summons:
         readings_text += (f'; exactly {own_summons} events per completed cast in the {baseline_trials:g} baseline '
                           f'casts without the passive, {own_summons} per completed cast subtracted from the events')
+    elif reduction:
+        readings_text += (f'; exactly one event per trial in the {baseline_trials:g} baseline trials without the '
+                          f'passive')
     elif baseline_trials is not None:
         readings_text += f'; no event in {baseline_trials:g} baseline trials without the passive'
     lead = 'the readings of the trials disagree; ' if len(statuses) > 1 else ''

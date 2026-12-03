@@ -80,6 +80,7 @@ RESIDUAL_TARGET = 'residual_target'
 MIN_DETECTABLE = 'min_detectable'
 SIZED_ATTEMPTS = 'sized_attempts'
 EVENTS_BASELINE = 'events_baseline_per_attempt'
+CHANCE_REDUCTION = 'chance_reduction'
 TRIAL_FIELD = 'trial'
 EFFECTIVE_HEAL = 'effective_heal'
 HEAL_POOL = 2000000000
@@ -388,7 +389,22 @@ def applied_by(entry: dict) -> int | None:
     return applied['spell']
 
 
+def reduces_chance(entry: dict) -> bool:
+    if CHANCE_REDUCTION not in entry:
+        return False
+    if entry[CHANCE_REDUCTION] is not True:
+        raise ValueError(f'Proc {entry["aura"]} {CHANCE_REDUCTION} is true or absent, not {entry[CHANCE_REDUCTION]!r}')
+    if entry['trigger']['action'] != TAKEN_HIT or not entry.get('baseline') or applied_by(entry) is not None \
+            or chance_modifiers(entry) or entry['event_metric'] not in EVENT_METRICS or counts_stacks(entry) \
+            or entry.get('events_per_proc', 1) != 1:
+        raise ValueError(f'Proc {entry["aura"]} sets {CHANCE_REDUCTION}, which needs a taken_hit trigger, a measured '
+                         f'baseline arm, one counted event per proc and no applied_by or chance_modifiers')
+    return True
+
+
 def chance_source(entry: dict) -> tuple[int, str]:
+    if reduces_chance(entry):
+        return entry['aura'], PERCENT_KIND
     granted = applied_by(entry)
     if granted is None:
         return entry['aura'], CHANCE_KIND
@@ -403,10 +419,18 @@ def proc_chance(class_file: dict, entry: dict) -> float:
     chance = chance_of(readout.values, entry['chance_token'], kind)
     if chance is None:
         raise ValueError(f'The tooltip of {shown} shows no chance token {entry["chance_token"]}')
+    if reduces_chance(entry):
+        return event_chance(chance)
     return chance + modifier_points(class_file, entry) if chance_modifiers(entry) else chance
 
 
+def event_chance(reduction: float) -> float:
+    return 100 - abs(reduction)
+
+
 def chance_model(entry: dict) -> dict:
+    if reduces_chance(entry):
+        return {'chance_kind': PERCENT_KIND, CHANCE_REDUCTION: True}
     if applied_by(entry) is None:
         return {}
     shown, kind = chance_source(entry)
@@ -1084,6 +1108,16 @@ def events_baseline_rule(entry: dict, plan: 'ProcPlan') -> str:
             f'part')
 
 
+def chance_reduction_rule(entry: dict, plan: 'ProcPlan') -> str:
+    strikes = baseline_attempts(plan.chance_pct)
+    return (f'; {entry["chance_token"]} reduces by its absolute value the chance of an event that every trial gives '
+            f'without the aura: the expected event rate is 100 - |{entry["chance_token"]}| = {plan.chance_pct:g}%; '
+            f'the baseline arm of {strikes} strikes before the passive is learned must read exactly one event per '
+            f'trial (a missing or empty arm leaves the rate unmeasured, another count alerts; a server that already '
+            f'reduces the chance there passes with probability {(plan.chance_pct / 100) ** strikes:.2g}), and its '
+            f'events and trials are subtracted from the part')
+
+
 def event_steps(entry: dict) -> list[dict]:
     if counts_charges(entry) or counts_stacks(entry):
         return []
@@ -1384,6 +1418,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         rule += stack_rule(entry, baseline_attempts(plan.chance_pct))
     if events_baseline(entry):
         rule += events_baseline_rule(entry, plan)
+    elif reduces_chance(entry):
+        rule += chance_reduction_rule(entry, plan)
     elif entry.get('baseline') and (entry['trigger']['action'] in (MINION, CAST)
                                     or (entry['trigger']['action'] == ATTACK and casts_self_buff(entry))):
         beyond = ' beyond their own completed casts' if excludes_trigger_casts(entry) else ''

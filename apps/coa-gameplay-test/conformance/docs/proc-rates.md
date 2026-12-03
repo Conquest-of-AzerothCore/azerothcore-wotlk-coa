@@ -72,6 +72,12 @@ A `procs` entry of the class file describes one proc aura:
 | `applied_by` | `{"spell", "source"}`: the aura is not learned but granted by a cast of `spell` (an Oath), so the |
 | | scenario sets it (`set_aura`, 1 stack) instead of learning it, and the chance is the aura's own `$<aura>s1` |
 | | percent token in the tooltip of `spell`, which `tooltip` then copies (ADR 0151) |
+| `chance_reduction` | `true` for a `taken_hit` entry whose `chance_token` is the aura's own percent token that |
+| | reduces the chance of an event every trial gives without the aura (Bloodrider 704964 `$s1` = -25: Losing |
+| | Momentum 805746 on every strike): the expected event rate is 100 - \|value\| (75%), sized and judged like any |
+| | rate; `baseline: true` is required and its arm must read exactly one event per trial (an empty arm is |
+| | `unmeasured`, another count alerts); refused with `applied_by`, `chance_modifiers`, stack events or more |
+| | than one event per proc (ADR 1489, provisional) |
 | `question` | the log query of an `ambiguous_tooltip` entry ([questions](generate-and-compare.md#open-conformance-checks)) |
 
 The trigger comes from the tooltip text only. When the text does not say what triggers the proc, the entry is
