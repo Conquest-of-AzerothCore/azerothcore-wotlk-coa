@@ -675,6 +675,92 @@
       "handler": "xoroth_scaling::OnDamage (UnitScript, AscensionXorothContracts.cpp:659-670): for the damaged player with Warsteed 804703, Path of Hellfire 804787, no Stirrups 804785 and no Losing Momentum 805746, casts 805746 unless roll_chance_i(abs(Amount(704964))) = 25 passes (ADR 0012). No spell_proc row. Trigger: a stationary striker 36 casts Light of the Naaru 41394 at the caster (procs taken_hit trigger, ADR 0710); each damage event on the caster is one trial.",
       "spell_proc": {},
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 805703,
+      "name": "Brimstone Splinters (Seeking Flame, 0 Demonfire held)",
+      "tooltip": "Grants |cffffffffSeeking Flame|r a $h% chance to generate 1 additional |cffff9933Demonfire|r when it deals damage.\r\n\r\nChance to trigger is increased by $707630s2% for each |cffff9933Demonfire|r you have active.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 560668
+      },
+      "trigger_text": "when it deals damage",
+      "event_metric": "aura_stacks",
+      "stack_aura": 500906,
+      "stack_set": 0,
+      "stack_per_cast": 2,
+      "events_per_proc": 1,
+      "proc_spell": 500906,
+      "proc_spell_source": "A proc calls Gain(player, 1) (AscensionXorothAbilities.cpp:482-483), which adds one stack of Demonfire 500906; no spell is cast. Seeking Flame itself generates 2 Demonfire per cast (Effect[1] TRIGGER_SPELL 524955, Spell.dbc, whose Effect[0] adds 2 stacks of 500906), so the stack read after a cast is 2 more than the stacks held, and 1 more again with a proc.",
+      "attempt_auras": [
+        {
+          "spell": 500906,
+          "stacks": 0,
+          "source": "Demonfire 500906 set to 0 before every cast: the stack read after the cast is 0 + the 2 of Seeking Flame plus the Gain(player, 1) events (aura_stacks events, ADR 1254), at most 3 (below the cap of 6)."
+        }
+      ],
+      "handler": "AscensionXorothAbilities.cpp:480-483 (OnSpellHitResult): after a Seeking Flame hit (Named(info, 805671)) Chance(player, 805703, 0, Count(player, 500906) * 5) (AscensionXoroth.cpp:155-164) rolls the DBC ProcChance 30 plus 5 per Demonfire the caster has at the roll, no timer; on success Gain(player, 1). No spell_proc or spell_script_names row.",
+      "dbc": {
+        "805703": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "per_stack_chance": {
+        "token": "$707630s2",
+        "aura": 500906,
+        "added": 2,
+        "source": "Seeking Flame 805671 (560668 twin) Effect[1] is SPELL_EFFECT_TRIGGER_SPELL 524955 (Spell.dbc), whose Effect[0] is SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS (175) on 500906 with 2; Spell::EffectTriggerSpell runs at SPELL_EFFECT_HANDLE_LAUNCH, so the 2 stacks land when the spell leaves the caster, before the missile (Speed 30) hits and OnSpellHitResult rolls Chance(player, 805703, 0, Count(player, 500906) * 5) (AscensionXorothAbilities.cpp:480-483); H4 pilot h4f read 0.398 and 0.400 at 0 held, the 40% of 30 + 5 x 2"
+      }
+    },
+    {
+      "aura": 805703,
+      "name": "Brimstone Splinters (Seeking Flame, 2 Demonfire held)",
+      "tooltip": "Grants |cffffffffSeeking Flame|r a $h% chance to generate 1 additional |cffff9933Demonfire|r when it deals damage.\r\n\r\nChance to trigger is increased by $707630s2% for each |cffff9933Demonfire|r you have active.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 560668
+      },
+      "trigger_text": "when it deals damage",
+      "event_metric": "aura_stacks",
+      "stack_aura": 500906,
+      "stack_set": 2,
+      "stack_per_cast": 2,
+      "events_per_proc": 1,
+      "proc_spell": 500906,
+      "proc_spell_source": "A proc calls Gain(player, 1) (AscensionXorothAbilities.cpp:482-483), which adds one stack of Demonfire 500906; no spell is cast. Seeking Flame itself generates 2 Demonfire per cast (Effect[1] TRIGGER_SPELL 524955, Spell.dbc, whose Effect[0] adds 2 stacks of 500906), so the stack read after a cast is 2 more than the stacks held, and 1 more again with a proc.",
+      "attempt_auras": [
+        {
+          "spell": 500906,
+          "stacks": 2,
+          "source": "Demonfire 500906 set to 2 before every cast: the stack read after the cast is 2 + the 2 of Seeking Flame plus the Gain(player, 1) events (aura_stacks events, ADR 1254), at most 5 (below the cap of 6)."
+        }
+      ],
+      "handler": "AscensionXorothAbilities.cpp:480-483 (OnSpellHitResult): after a Seeking Flame hit (Named(info, 805671)) Chance(player, 805703, 0, Count(player, 500906) * 5) (AscensionXoroth.cpp:155-164) rolls the DBC ProcChance 30 plus 5 per Demonfire the caster has at the roll, no timer; on success Gain(player, 1). No spell_proc or spell_script_names row.",
+      "dbc": {
+        "805703": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "per_stack_chance": {
+        "token": "$707630s2",
+        "aura": 500906,
+        "added": 2,
+        "source": "Seeking Flame 805671 (560668 twin) Effect[1] is SPELL_EFFECT_TRIGGER_SPELL 524955 (Spell.dbc), whose Effect[0] is SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS (175) on 500906 with 2; Spell::EffectTriggerSpell runs at SPELL_EFFECT_HANDLE_LAUNCH, so the 2 stacks land when the spell leaves the caster, before the missile (Speed 30) hits and OnSpellHitResult rolls Chance(player, 805703, 0, Count(player, 500906) * 5) (AscensionXorothAbilities.cpp:480-483); H4 pilot h4f read 0.398 and 0.400 at 0 held, the 40% of 30 + 5 x 2"
+      }
     }
   ],
   "triggers": [],
