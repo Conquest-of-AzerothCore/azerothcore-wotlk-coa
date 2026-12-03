@@ -1495,8 +1495,9 @@ class SpearsOfGloryScenarioTest(unittest.TestCase):
                          {added: f'{SPEARS_OF_GLORY} proc baseline trials {RADIANT_FLAME_TICK}'})
         self.assertIs(expectation.model['trigger_lands_no_hit'], True)
 
-from test_proc_avoided import (AvoidedProcJudgeTest, AvoidedProcLabelTest, AvoidedProcMissesTest,  # noqa: E402,F401
-                               AvoidedProcPreconditionTest, AvoidedProcScenarioTest, AvoidedProcStackEventsTest)
+from test_proc_avoided import (AvoidedProcBlocksTest, AvoidedProcJudgeTest, AvoidedProcLabelTest,  # noqa: E402,F401
+                               AvoidedProcMissesTest, AvoidedProcPreconditionTest, AvoidedProcScenarioTest,
+                               AvoidedProcStackEventsTest)
 from test_proc_target_state import ProcTargetStateJudgeTests, ProcTargetStateScenarioTests  # noqa: E402,F401
 
 

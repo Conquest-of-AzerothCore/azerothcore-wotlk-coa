@@ -492,3 +492,94 @@ class AvoidedProcPauseBeforeReadsTest(unittest.TestCase):
             proc_plan(self.class_file, entry)
         with self.assertRaisesRegex(ValueError, 'pause_before_reads.*aura_stacks'):
             proc_scenario(self.class_file, entry)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AvoidedProcBlocksTest(unittest.TestCase):
+    ENGAGE_BLOCKED, ENGAGE_MISSED = 60, 4
+
+    def setUp(self):
+        from profile import for_entry
+        self.workspace = Workspace()
+        self.class_file = copy.deepcopy(for_entry(class_file(), VENGEFUL_INTENT))
+        self.entry = next(entry for entry in self.class_file['procs']
+                          if entry['aura'] == VENGEFUL_INTENT and entry['trigger']['action'] == 'avoided')
+        for sizing in AvoidedProcJudgeTest.FIXTURE_SIZING:
+            self.entry.pop(sizing, None)
+        self.entry['trigger'].update({'dodge': 0, 'parry': 0, 'block': True})
+
+    def tearDown(self):
+        self.workspace.close()
+
+    def test_blocked_swings_are_the_trials_and_dodges_and_parries_are_guarded(self):
+        scenario, [expectation] = proc_scenario(self.class_file, self.entry, 0)
+        run.validate(scenario)
+        steps, model, trials = scenario['steps'], expectation.model, f'{VENGEFUL_INTENT} proc trials'
+        avoidance = [step for step in steps if step['action'] == 'set_combat_avoidance']
+        self.assertTrue(avoidance)
+        self.assertTrue(all(step == {'action': 'set_combat_avoidance', 'actor': 'caster', 'dodge': 0, 'parry': 0,
+                                     'block': 100} for step in avoidance))
+        reads = [step for step in steps if step.get('label') == trials]
+        self.assertEqual([(step['metric'], step['block_kind']) for step in reads],
+                         [('melee_blocks_taken_count', 'all')])
+        guards = [step for step in steps if 'relative_to' in step]
+        self.assertEqual(sorted(step.get('victim_state', -1) for step in guards), [-1, 2, 3])
+        self.assertEqual(model['readings'], [{'name': 'blocked swings (full and partial blocks)', 'labels': [trials],
+                                              'minus_events': False}])
+        self.assertEqual(model['baseline']['added_trials'], {})
+        self.assertEqual(model['attack_balance']['parts'], [trials, f'{trials} missed'])
+        self.assertEqual(expectation.label, f'{VENGEFUL_INTENT} proc_rate avoided blocked')
+        self.assertIn('blocked, fully', expectation.rule)
+
+    def test_the_dodge_and_parry_entry_keeps_its_label_beside_the_block_entry(self):
+        plain = avoided_entry(class_file(), VENGEFUL_INTENT)
+        self.class_file['procs'].insert(0, plain)
+        self.assertEqual(entry_proc_label(self.class_file, plain), f'{VENGEFUL_INTENT} proc_rate avoided')
+        self.assertEqual(entry_proc_label(self.class_file, self.entry), f'{VENGEFUL_INTENT} proc_rate avoided blocked')
+
+    def test_a_faulty_block_trigger_is_refused(self):
+        trigger = self.entry['trigger']
+        for change in ({'dodge': 50, 'parry': 50}, {'parry': 10}, {'block': 1}, {'count_misses': True},
+                       {'count_misses': False}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                proc_plan(self.class_file, {**self.entry, 'trigger': {**trigger, **change}})
+
+    def verdict(self, blocked: int, missed: int, procs: int, extra_attacks: int = 0):
+        from compare import compare
+        _, [expectation] = proc_scenario(self.class_file, self.entry, 0)
+        labels, baseline = expectation.model['measurements'], expectation.model['baseline']
+        steps = [assert_step(baseline['trials'], str(self.ENGAGE_BLOCKED)),
+                 assert_step(f'{baseline["trials"]} missed', str(self.ENGAGE_MISSED)),
+                 assert_step(baseline['events'], '0'), assert_step(labels['aura'], '1'),
+                 assert_step(labels['trials'], str(self.ENGAGE_BLOCKED + blocked)),
+                 assert_step(f'{labels["trials"]} missed', str(self.ENGAGE_MISSED + missed)),
+                 assert_step(labels['attempts'], str(self.ENGAGE_BLOCKED + self.ENGAGE_MISSED + blocked + missed
+                                                     + extra_attacks)),
+                 assert_step(labels['events'], str(procs))]
+        self.workspace.scenario(f'conformance-witch-hunter-proc-{VENGEFUL_INTENT}-avoided-blocked-part-1', 'proc',
+                                [expectation], steps=steps, spell=VENGEFUL_INTENT, rank=VENGEFUL_INTENT)
+        manifest, results = self.workspace.manifest()
+        [verdict] = [verdict for verdict in compare(manifest, results, tooltips=chance_reader(10.0, '$h'))
+                     if verdict.check == PROC_CHECK]
+        return verdict
+
+    def test_procs_on_blocks_at_the_stated_chance_pass_and_misses_are_not_trials(self):
+        self.assertEqual(proc_plan(self.class_file, self.entry).parts, 1)
+        verdict = self.verdict(8000, 400, 800)
+        self.assertEqual(verdict.status, 'ok')
+        self.assertAlmostEqual(verdict.measured, 0.10)
+        self.assertIn('8000 trials', verdict.explanation)
+
+    def test_a_mutant_that_procs_on_full_blocks_only_alerts(self):
+        from random import Random
+        rng = Random(92104)
+        full, partial = 4000, 4000
+        procs = sum(rng.random() < 0.10 for _ in range(full))
+        verdict = self.verdict(full + partial, 400, procs)
+        self.assertEqual(verdict.status, 'alert')
+        self.assertLess(verdict.measured, 0.06)
+
+    def test_a_swing_neither_blocked_nor_missed_voids_the_part(self):
+        verdict = self.verdict(8000, 400, 800, extra_attacks=1)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('8465 attacks taken against 8464 blocked (full or partial) and missed', verdict.explanation)

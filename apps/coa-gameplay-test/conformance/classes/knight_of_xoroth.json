@@ -277,7 +277,37 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 801065,
+      "name": "Forgefiend's Bulwark (blocked swings)",
+      "tooltip": "Successful blocks, parries and dodges now have a $h% chance to Enrage you, increasing your damage dealt by $801019s1% for $801019d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "avoided",
+        "striker_entry": 36,
+        "swing_ms": 500,
+        "dodge": 0,
+        "parry": 0,
+        "block": true,
+        "strikers": 10,
+        "striker_auras": [
+          42716,
+          62531,
+          2116852
+        ]
+      },
+      "trigger_text": "Successful blocks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 801019,
+      "proc_spell_source": "The handler casts Enrage 801019 on the caster (Cast(player, player, 801019), AscensionXorothEvents.cpp case 801065).",
+      "events_per_proc": 1,
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 801065 (AscensionXorothEvents.cpp) passes an incoming block, parry or dodge and rolls Chance(player, 801065): the DBC ProcChance 30, no timer. spell_proc 801065 HitMask 9331 admits blocks (rev_20260909_08_class_block_proc_admission.sql). Trigger: the avoided trigger with block true (ADR 1481): ten stationary strikers 36 rooted by 42716 and hastened by Molten 62531 and Enrage 2116852 (Templar ADR 0161 fixtures) swing every 500 ms at the caster, whose dodge and parry are 0% and block chance 100% before every swing interval, so every swing that does not miss is blocked (Defiance weapon set with its shield 2451). The dodge and parry half of the clause is a separate entry.",
+      "internal_cooldown_ms": 0
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
