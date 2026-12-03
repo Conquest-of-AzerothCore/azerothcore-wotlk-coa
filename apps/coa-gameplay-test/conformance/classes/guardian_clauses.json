@@ -117,9 +117,12 @@
     "spell": 300538,
     "clause": "Increases your attack power by $s1%.",
     "labels": [
-      "300538 effect_value e0 #0"
+      "300538 behaviour_metric_delta attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 300540,
@@ -165,9 +168,13 @@
     "spell": 300545,
     "clause": "Increases your Strength and Stamina by $s1%.",
     "labels": [
-      "300545 effect_value e0 #0"
+      "300545 behaviour_metric_delta strength",
+      "300545 behaviour_metric_delta stamina"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 301232,
@@ -318,9 +325,12 @@
     "spell": 301355,
     "clause": "Increases your attack power by $s1%.",
     "labels": [
-      "301355 effect_value e0 #0"
+      "301355 behaviour_metric_delta attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500168,
@@ -1086,9 +1096,13 @@
     "spell": 504530,
     "clause": "Increases the damage of Ram and Broad Sweep by $s1%.",
     "labels": [
-      "504530 effect_value e0 #0"
+      "504530 behaviour_hit_ratio broad_sweep",
+      "504530 behaviour_hit_ratio ram"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 504531,
@@ -1365,19 +1379,13 @@
     "spell": 572821,
     "clause": "$?a803130[][]Requires Line Formation",
     "labels": [
-      "572821 effect_value #6"
+      "572821 behaviour_cast_gate caster_aura_blocked",
+      "572821 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
-    "text_source": {
-      "table": "coa_client_spell_description",
-      "file": "rev_20261007_10_guardian_formation_tooltips.sql",
-      "commit": "6262fe16b2",
-      "pr": "#6839",
-      "basis": "align_to_server",
-      "ruling": null,
-      "spell": 572821,
-      "dbc_differs": "no field differs from Spell.dbc"
-    }
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 572821,
@@ -1540,9 +1548,13 @@
     "spell": 582933,
     "clause": "Increases your maximum Energy by $s1",
     "labels": [
-      "582933 effect_value e0 #0"
+      "582933 effect_value e0 #0",
+      "582933 behaviour_metric_delta max_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 582933,
@@ -1752,17 +1764,25 @@
     "spell": 704413,
     "clause": "Increases your block value by $s1%",
     "labels": [
-      "704413 effect_value e0 #0"
+      "704413 effect_value e0 #0",
+      "704413 behaviour_metric_delta block_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 704413,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "704413 effect_value e1 #1"
+      "704413 effect_value e1 #1",
+      "704413 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707713,
@@ -1798,9 +1818,13 @@
     "spell": 704423,
     "clause": "Increases your attack power and total Armor by $s1%.",
     "labels": [
-      "704423 effect_value e0 #0"
+      "704423 behaviour_metric_delta attack_power",
+      "704423 behaviour_metric_delta armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 704513,
@@ -2089,9 +2113,13 @@
     "spell": 705329,
     "clause": "Increases the damage of your Centurion Strike and Reprisal by $s1%.",
     "labels": [
-      "705329 effect_value e0 #0"
+      "705329 behaviour_hit_ratio centurion",
+      "705329 behaviour_hit_ratio reprisal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 705330,
@@ -2152,9 +2180,12 @@
     "spell": 705338,
     "clause": "Increases your maximum Energy by $s1.",
     "labels": [
-      "705338 effect_value e0 #0"
+      "705338 behaviour_metric_delta max_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 705341,
@@ -2249,17 +2280,23 @@
     "spell": 705359,
     "clause": "Increases your haste by $s1%",
     "labels": [
-      "705359 effect_value e0 #0"
+      "705359 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 705359,
     "clause": "and the movement speed granted by Line Formation by $s2%.",
     "labels": [
-      "705359 effect_value e1 #1"
+      "705359 behaviour_metric_delta line_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 705361,
@@ -2273,17 +2310,25 @@
     "spell": 705364,
     "clause": "Increases your Stamina by $s1%",
     "labels": [
-      "705364 effect_value e0 #0"
+      "705364 effect_value e0 #0",
+      "705364 behaviour_metric_delta stamina"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 705364,
     "clause": "and critical strike chance by $s2%.",
     "labels": [
-      "705364 effect_value e1 #1"
+      "705364 effect_value e1 #1",
+      "705364 behaviour_metric_delta crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 705368,
@@ -2313,9 +2358,13 @@
     "spell": 705369,
     "clause": "and your block chance by $s2%.",
     "labels": [
-      "705369 effect_value e1 #1"
+      "705369 effect_value e1 #1",
+      "705369 behaviour_metric_delta block"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 705370,
@@ -2372,9 +2421,12 @@
     "spell": 706333,
     "clause": "Increases your Agility by $s1%.",
     "labels": [
-      "706333 effect_value e0 #0"
+      "706333 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 706336,
@@ -2702,9 +2754,12 @@
     "spell": 707633,
     "clause": "Increases your attack power by $s1% of your Strength.",
     "labels": [
-      "707633 effect_value e0 #0"
+      "707633 behaviour_metric_delta attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707716,
@@ -2751,41 +2806,61 @@
     "spell": 707815,
     "clause": "and your block chance by $s2%.",
     "labels": [
-      "707815 effect_value e1 #1"
+      "707815 effect_value e1 #1",
+      "707815 behaviour_metric_delta block"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 707816,
     "clause": "Increases your Stamina by $s1%",
     "labels": [
-      "707816 effect_value e0 #0"
+      "707816 effect_value e0 #0",
+      "707816 behaviour_metric_delta stamina"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707816,
     "clause": "and critical strike chance by $s2%.",
     "labels": [
-      "707816 effect_value e1 #1"
+      "707816 effect_value e1 #1",
+      "707816 behaviour_metric_delta crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707817,
     "clause": "Increases your block value by $s1%",
     "labels": [
-      "707817 effect_value e0 #0"
+      "707817 effect_value e0 #0",
+      "707817 behaviour_metric_delta block_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707817,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "707817 effect_value e1 #1"
+      "707817 effect_value e1 #1",
+      "707817 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707818,
@@ -2831,25 +2906,35 @@
     "spell": 707826,
     "clause": "Increases your attack power and total Armor by $s1%.",
     "labels": [
-      "707826 effect_value e0 #0"
+      "707826 behaviour_metric_delta attack_power",
+      "707826 behaviour_metric_delta armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707827,
     "clause": "Increases your haste by $s1%",
     "labels": [
-      "707827 effect_value e0 #0"
+      "707827 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 707827,
     "clause": "and the movement speed granted by Line Formation by $s2%.",
     "labels": [
-      "707827 effect_value e1 #1"
+      "707827 behaviour_metric_delta line_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 712367,
@@ -2869,25 +2954,36 @@
     "spell": 712367,
     "clause": "In addition, increases your Agility by $s2%.",
     "labels": [
-      "712367 effect_value e1 #1"
+      "712367 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 712473,
     "clause": "Increases your Stamina by $s1%",
     "labels": [
-      "712473 effect_value e0 #0"
+      "712473 effect_value e0 #0",
+      "712473 behaviour_metric_delta stamina"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 712473,
     "clause": "and critical strike chance by $s2%.",
     "labels": [
-      "712473 effect_value e1 #1"
+      "712473 effect_value e1 #1",
+      "712473 behaviour_metric_delta crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 712474,
@@ -3415,7 +3511,8 @@
     "spell": 802283,
     "clause": "$?a800317[][]Requires Tower Formation",
     "labels": [
-      "802283 effect_value #3"
+      "802283 behaviour_cast_gate caster_aura_blocked",
+      "802283 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -3427,7 +3524,14 @@
       "ruling": null,
       "spell": 802283,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "802283 effect_value #3"
+    ],
+    "reason": "$?a800317[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim 'Requires Tower Formation' states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 802283,
@@ -3608,9 +3712,12 @@
     "spell": 802297,
     "clause": "While a sword is equipped, your melee haste is increased by $s1%.",
     "labels": [
-      "802297 effect_value e0 #0"
+      "802297 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 802299,
@@ -3730,9 +3837,14 @@
     "spell": 803128,
     "clause": "Increases your chance to parry and dodge by $s2%",
     "labels": [
-      "803128 effect_value e1 #0"
+      "803128 effect_value e1 #0",
+      "803128 behaviour_metric_delta parry",
+      "803128 behaviour_metric_delta dodge"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 803128,
@@ -3850,7 +3962,8 @@
     "spell": 803830,
     "clause": "$?a803130[][]Requires Line Formation",
     "labels": [
-      "803830 effect_value #1"
+      "803830 behaviour_cast_gate caster_aura_blocked",
+      "803830 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -3862,7 +3975,14 @@
       "ruling": null,
       "spell": 803830,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "803830 effect_value #1"
+    ],
+    "reason": "$?a803130[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim 'Requires Line Formation' states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 803830,
@@ -3886,9 +4006,12 @@
     "spell": 803831,
     "clause": "While a sword is equipped, your melee haste is increased by $s1%.",
     "labels": [
-      "803831 effect_value e0 #0"
+      "803831 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 803832,
@@ -4031,9 +4154,13 @@
     "spell": 804046,
     "clause": "Increases your block value by $s1%",
     "labels": [
-      "804046 effect_value e0 #0"
+      "804046 effect_value e0 #0",
+      "804046 behaviour_metric_delta block_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 804046,
@@ -4215,9 +4342,12 @@
     "spell": 806140,
     "clause": "Increases the damage of your Ballads by $s1%.",
     "labels": [
-      "806140 effect_value e0 #0"
+      "806140 behaviour_hit_ratio ballad_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 806142,
@@ -4292,9 +4422,12 @@
     "spell": 807891,
     "clause": "While a sword is equipped, your melee haste is increased by $s1%.",
     "labels": [
-      "807891 effect_value e0 #0"
+      "807891 behaviour_metric_delta melee_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 807892,
