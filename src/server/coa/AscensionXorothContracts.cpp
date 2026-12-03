@@ -136,6 +136,11 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].Effect = 0;
     if (id == 805679)
         info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+    if (id == 803254 || id == 500605)
+    {
+        info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+        info->Effects[0].TargetB = SpellImplicitTargetInfo();
+    }
     if (id == 302555)
     {
         info->Effects[0].Effect = SPELL_EFFECT_APPLY_AURA;
