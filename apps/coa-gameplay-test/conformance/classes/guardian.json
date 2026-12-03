@@ -329,6 +329,27 @@
     },
     {
       "spell": 705359,
+      "name": "Banner Boy (Line Formation movement speed +8%)",
+      "kind": "metric_delta",
+      "variant": "line_speed",
+      "label_suffix": "line_speed",
+      "quote": "and the movement speed granted by Line Formation by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705359,
+      "target": "caster",
+      "setup_actor_aura": 803130,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.15,
+      "expected": 1.23,
+      "expected_gain": 0.08000000000000007,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705359 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3), BasePoints 7 + 1 = 8 ($s2; Spell.dbc) on Line Formation 803130 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 14 + 1 = 15. The caster run speed rate with the Line Formation aura (harness set_aura) reads 1.15 before and 1.23 after a real learn of 705359."
+    },
+    {
+      "spell": 705359,
       "name": "Banner Boy (melee haste +5%)",
       "kind": "metric_delta",
       "variant": "melee_haste",
@@ -413,6 +434,27 @@
     },
     {
       "spell": 707827,
+      "name": "Banner Boy (Line Formation movement speed +15%)",
+      "kind": "metric_delta",
+      "variant": "line_speed",
+      "label_suffix": "line_speed",
+      "quote": "and the movement speed granted by Line Formation by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707827,
+      "target": "caster",
+      "setup_actor_aura": 803130,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.15,
+      "expected": 1.3,
+      "expected_gain": 0.15000000000000013,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707827 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3), BasePoints 14 + 1 = 15 ($s2; Spell.dbc) on Line Formation 803130 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 14 + 1 = 15. The caster run speed rate with the Line Formation aura (harness set_aura) reads 1.15 before and 1.3 after a real learn of 707827."
+    },
+    {
+      "spell": 707827,
       "name": "Banner Boy (melee haste +10%)",
       "kind": "metric_delta",
       "variant": "melee_haste",
@@ -432,6 +474,46 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "707827 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 9 + 1 = 10% ($s1; Spell.dbc). Inspiration main hand 2027 speed 2300 ms moves to 2300 / 1.1 after a real learn."
+    },
+    {
+      "spell": 806140,
+      "name": "Battle Bard (Ballad of the Conqueror damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "ballad_damage",
+      "label_suffix": "ballad_damage",
+      "quote": "Increases the damage of your Ballads by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          806140
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "806140 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 0 (damage), BasePoints 14 + 1 = 15% ($s1; Spell.dbc). The damage of Ballad of the Conqueror 574340 (rank 9, Inspiration Ballads set with 505344, M-1-A1) per non-critical hit, control arm without 806140 against treatment arm after a real learn; spell penetration 823764 on the caster."
     }
   ],
   "player_observations": [],
