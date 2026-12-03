@@ -28132,6 +28132,69 @@
         "spell": 804169
       },
       "observe_source": "302548 ProcChance 15 ($h) plus $707630s3 = 2 per Demonfire stack (Spell.dbc 707630 Effect[2] BasePoints 1 + 1; AscensionXorothEvents.cpp:84 adds Count(500906) x 2.0). With 2 Demonfire stacks held before every cast the expected chance is 15 + 2 x 2 = 19%. Trials are the periodic damage ticks of Curse of Xoroth 804169 at the dummy, events the SMSG_MODIFY_COOLDOWN packets for 804169 (the cooldown is reset before every cast so the packet counts the proc), as the cooldown_cut_rate entry."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "measure_actor": "caster",
+      "trigger_spell": 60235,
+      "spell": 704994,
+      "name": "Xorothian Empowerment (30802 cast by a grouped ally, b: allylearn_b_ap)",
+      "variant": "allylearn_b_ap",
+      "label_suffix": "allylearn_b_ap",
+      "quote": "Does not stack with similar effects.",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 432.64,
+      "expected": 436.8,
+      "tolerance": 0.01,
+      "wait_ms": 3000,
+      "expire_ms": 3000,
+      "observe_source": "Claim 156 (mentor M-11-B2): the clause \"Does not stack with similar effects.\" promises that Xorothian Empowerment 704994 and a similar raid attack power aura do not add up; it does not say which one stays. In play the Knight meets Unleashed Rage 30802 as a party member's buff cast by another unit: here a grouped ally of the caster's class learns 30802 (its raid area aura +4% reaches the caster with the ally as the aura's caster) and the caster learns 704994 afterwards (order B, the real-ally form). 704994 Effect[0]/[1] area aura 166/167 +5% (BasePoints 4 + 1) and 30802 Effect[1]/[2] area aura 166/167 +4% (BasePoints 3 + 1), both in spell_group 2000180 (stack_rule 3, pending_db_world/rev_20260908_05_guardian_completion.sql). The caster's attack power is 416 at the reference character: 416 x 1.04 = 432.64 with 30802 alone (the control reading before the learn), 416 x 1.05 = 436.8 after 704994 is learned; both stacked would read 416 x 1.09 = 453.44, so the reading proves the two do not add. Reads the caster's attack power.",
+      "gate_spell": 704994,
+      "ally_setup_casts": {
+        "learn": [
+          30802
+        ],
+        "spells": [
+          60235
+        ],
+        "settle_ms": 500
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "measure_actor": "caster",
+      "trigger_spell": 60235,
+      "spell": 704994,
+      "name": "Xorothian Empowerment (30802 cast by a grouped ally, b: allylearn_b_aura_704994)",
+      "variant": "allylearn_b_aura_704994",
+      "label_suffix": "allylearn_b_aura_704994",
+      "quote": "Does not stack with similar effects.",
+      "metric": "aura",
+      "fields": {
+        "spell": 704994,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0.01,
+      "wait_ms": 3000,
+      "expire_ms": 3000,
+      "observe_source": "Claim 156 (mentor M-11-B2): the clause \"Does not stack with similar effects.\" promises that Xorothian Empowerment 704994 and a similar raid attack power aura do not add up; it does not say which one stays. In play the Knight meets Unleashed Rage 30802 as a party member's buff cast by another unit: here a grouped ally of the caster's class learns 30802 (its raid area aura +4% reaches the caster with the ally as the aura's caster) and the caster learns 704994 afterwards (order B, the real-ally form). 704994 Effect[0]/[1] area aura 166/167 +5% (BasePoints 4 + 1) and 30802 Effect[1]/[2] area aura 166/167 +4% (BasePoints 3 + 1), both in spell_group 2000180 (stack_rule 3, pending_db_world/rev_20260908_05_guardian_completion.sql). The caster's attack power is 416 at the reference character: 416 x 1.04 = 432.64 with 30802 alone (the control reading before the learn), 416 x 1.05 = 436.8 after 704994 is learned; both stacked would read 416 x 1.09 = 453.44, so the reading proves the two do not add. Reads that 704994 is on the caster after the learn (0 before).",
+      "gate_spell": 704994,
+      "ally_setup_casts": {
+        "learn": [
+          30802
+        ],
+        "spells": [
+          60235
+        ],
+        "settle_ms": 500
+      }
     }
   ],
   "value_links": [
