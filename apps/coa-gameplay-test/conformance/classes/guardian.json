@@ -4141,6 +4141,125 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 802188,
+      "name": "Counter Stance (parry chance +100%)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "You automatically parry the next attack against you.",
+      "observe_source": "802188 Counter Stance Effect[0] aura 47 SPELL_AURA_MOD_PARRY_PERCENT BasePoints 99 + 1 = 100 (Spell.dbc), Assault Formation 803417 set by harness set_aura (the gate fixture). parry_chance read after one real cast.",
+      "fields": {},
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 802188,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 803417,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "metric": "parry_chance",
+      "before_expected": 5,
+      "expected": 105,
+      "expected_gain": 100
+    },
+    {
+      "spell": 503350,
+      "name": "Advance (stomp count 0 at 3000 ms, not recast)",
+      "kind": "metric_delta",
+      "variant": "stomp_early",
+      "label_suffix": "stomp_early",
+      "quote": "If not recast, you will stomp at the end of the duration.",
+      "observe_source": "503350 Advance Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 801160, DurationIndex 28 = 5000 ms; the stomp is 500673 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY radius index 14 (Spell.dbc). Line Formation 803130 set by harness set_aura; the dummy stands 3 yd from the caster; spell_damage_count of 500673 caster -> dummy. 3000 ms after the cast: 0.",
+      "fields": {
+        "spell": 500673,
+        "target": "dummy"
+      },
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 503350,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803130,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "expected": 0
+    },
+    {
+      "spell": 503350,
+      "name": "Advance (stomp count 1 at 5800 ms, not recast)",
+      "kind": "metric_delta",
+      "variant": "stomp_at_end",
+      "label_suffix": "stomp_at_end",
+      "quote": "If not recast, you will stomp at the end of the duration.",
+      "observe_source": "503350 Advance Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 801160, DurationIndex 28 = 5000 ms; the stomp is 500673 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY radius index 14 (Spell.dbc). Line Formation 803130 set by harness set_aura; the dummy stands 3 yd from the caster; spell_damage_count of 500673 caster -> dummy. 5800 ms after the cast: 1.",
+      "fields": {
+        "spell": 500673,
+        "target": "dummy"
+      },
+      "tolerance": 0,
+      "wait_ms": 5800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 503350,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803130,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "expected": 1
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (can be cast while mounted)",
+      "kind": "metric_delta",
+      "variant": "cast_mounted",
+      "label_suffix": "cast_mounted",
+      "quote": "Can be used while Mounted.",
+      "observe_source": "804691 Cavalry Charge has no mount restriction in Spell.dbc (Attributes without NOT_MOUNTED); the caster has the generic ground mount aura 458 (Brown Horse, SPELL_AURA_MOUNTED) set by harness set_aura and casts it; cast_failure 0.",
+      "fields": {
+        "spell": 804691
+      },
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "trigger_spell": 804691,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "before_expected": 0,
+      "expected": 0
     }
   ],
   "player_observations": [],
