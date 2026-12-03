@@ -24752,6 +24752,27 @@
       "cast_in_before": false,
       "observe_source": "Drag Through Hell 804773 (CastingTimeIndex 6 = 5000 ms) Effect[0] SPELL_EFFECT_SUMMON_PLAYER on a friendly party or raid member: the pending summon of the grouped ally reads 0 before the cast and 1 once the cast has ended.",
       "select_ally": "ally"
+    },
+    {
+      "spell": 704987,
+      "name": "Spiked Chains (the additional Chainwhip hit is doubled on a Humanoid)",
+      "kind": "script_hit",
+      "quote": "increased by $s2% on Humanoids.",
+      "hit_spell": 806219,
+      "casts": [
+        [
+          503365,
+          "dummy"
+        ]
+      ],
+      "settle_ms": 500,
+      "trials": 40,
+      "minimum_hits": 20,
+      "observe_source": "AscensionXorothContracts.cpp: a Chainwhip hit of 806219 on a target whose creature type is Humanoid takes factor 1 + Amount(704987, 1) / 100 (Effect[1] 100%, factor 2.0); the dummy is Kobold Vermin 6 (creature_template.type 7 Humanoid, read in acore_world; the Templar and Knight Chainwhip entries use it as their Humanoid). Control: the same Chainwhip casts without 704987 (the hit spell hits on the receiver must count 0).",
+      "variant": "humanoid",
+      "label_suffix": "humanoid",
+      "target_entry": 6,
+      "multiplier": 2.0
     }
   ],
   "player_observations": [],
