@@ -28087,6 +28087,51 @@
       ],
       "bearing": 0.0,
       "observe_source": "AscensionXorothSummons.cpp:162 casts the area aura 302580 on the Hellfire Abyssal 50375 (summoned by 704247 from 805074). 302580 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID, RadiusIndex 23 = 40 yd (SpellRadius.dbc, $302580a1). UnitAura::FillTargetMap tests WorldObject::IsWithinDistInMap with both object sizes added (Object.cpp _IsWithinDist). summon_edge places two grouped allies 0.5 yd inside and 0.5 yd beyond the edge (40 yd plus the Abyssal combat reach plus the ally combat reach, both read) and verifies aura 302580 inside and none beyond."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "dummy_distance": 3,
+      "cast_power": 1000,
+      "cycles": 47,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 2,
+      "parts": 22,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "Curse of Xoroth 804169 is single target; the 8 streams stand 14.3 yd apart, each stream a caster of its own at its own dummy; the event is that caster's SMSG_MODIFY_COOLDOWN packet count for 804169."
+      },
+      "weapon_set": "War",
+      "spell": 302548,
+      "name": "A Curse from Hell (19% at 2 Demonfire: the chance rises 2% per stack)",
+      "variant": "cooldown_cut_held2",
+      "label_suffix": "cooldown_cut_held2",
+      "quote": "Chance to trigger is increased by $707630s3% for each stack of Demonfire active.",
+      "chance_pct": 19,
+      "talents": [
+        302548
+      ],
+      "trigger_spell": 804169,
+      "trigger_target": "dummy",
+      "cast_wait_ms": 6500,
+      "attempt_auras": [
+        {
+          "spell": 500906,
+          "stacks": 2,
+          "source": "Demonfire 500906 set to 2 before every cast: 302548 adds Count(500906) x 2.0 to its 15% (AscensionXorothEvents.cpp:84 Chance(player, id, 0, Count(player, 500906) * 2.0f)), and $707630s3 is 2 (Spell.dbc 707630 Effect[2] BasePoints 1 + 1), so the chance is 15 + 2 x 2 = 19%."
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 804169,
+        "target": "dummy",
+        "periodic": true
+      },
+      "event": {
+        "metric": "spell_cooldown_modify_count",
+        "spell": 804169
+      },
+      "observe_source": "302548 ProcChance 15 ($h) plus $707630s3 = 2 per Demonfire stack (Spell.dbc 707630 Effect[2] BasePoints 1 + 1; AscensionXorothEvents.cpp:84 adds Count(500906) x 2.0). With 2 Demonfire stacks held before every cast the expected chance is 15 + 2 x 2 = 19%. Trials are the periodic damage ticks of Curse of Xoroth 804169 at the dummy, events the SMSG_MODIFY_COOLDOWN packets for 804169 (the cooldown is reset before every cast so the packet counts the proc), as the cooldown_cut_rate entry."
     }
   ],
   "value_links": [
