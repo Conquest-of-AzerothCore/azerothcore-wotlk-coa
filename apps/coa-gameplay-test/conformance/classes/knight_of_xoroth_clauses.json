@@ -10,9 +10,12 @@
     "spell": 92100,
     "clause": "Doubles the base Weapon Damage dealt by Infernal Strike and increases all critical damage dealt by $s2%.",
     "labels": [
-      "92100 effect_value e1 #0"
+      "92100 behaviour_hit_ratio infernal_double"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f02"
   },
   {
     "spell": 92101,
@@ -644,9 +647,15 @@
     "spell": 520290,
     "clause": "Increases the base damage of abilities that spend Demonfire by $s1%.",
     "labels": [
+      "520290 behaviour_hit_ratio damage_skulltaker",
+      "520290 behaviour_hit_ratio damage_flames",
       "520290 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f02",
+    "reason": "Kept data labels 520290 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 520294,
@@ -738,37 +747,48 @@
     "spell": 520296,
     "clause": "Unleash Pestilence now triggers no cooldown on it's first use.",
     "labels": [
-      "520296 behaviour_metric_delta first_use"
+      "520296 behaviour_metric_delta first_use_cast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "f01"
   },
   {
     "spell": 520296,
     "clause": "Unleash Pestilence can only be reset this way once every 30 sec.",
     "labels": [
-      "520296 behaviour_metric_delta once_per_30"
+      "520296 behaviour_metric_delta within_30",
+      "520296 behaviour_metric_delta after_30"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "f01"
   },
   {
     "spell": 520372,
     "clause": "Increases the critical strike chance of all party and raid members by $s1%.",
     "labels": [
+      "520372 behaviour_party_stat_ratio party_crit",
       "520372 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f05",
+    "reason": "Kept data labels 520372 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Measured as the party critical strike chance of an ally in the group (party_stat_ratio, +3)."
   },
   {
     "spell": 520372,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520372 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f05"
   },
   {
     "spell": 520372,
@@ -834,15 +854,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q10"
+    "source_prove": "f06"
   },
   {
     "spell": 524913,
     "clause": "Lasts $d.",
     "labels": [
-      "524913 aura_duration_ms #0"
+      "524913 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f06"
   },
   {
     "spell": 524920,
@@ -861,7 +884,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18",
+    "source_prove": "f01",
+    "reason": "Re-proved by the same prove as the Burning Blade rows.",
     "dropped_labels": [
       "524920 effect_value e1 #1",
       "524920 aura_amount e1 #1"
@@ -871,12 +895,12 @@
     "spell": 524920,
     "clause": "Lasts for $n attacks.",
     "labels": [
-      "524920 behaviour_metric_delta charges_df1"
+      "524920 behaviour_metric_delta hits_df1"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18",
+    "source_prove": "f01",
     "dropped_labels": [
       "524920 effect_value #2"
     ]
@@ -885,13 +909,13 @@
     "spell": 524920,
     "clause": "Lasts for 1 additional attack per Demonfire consumed.",
     "labels": [
-      "524920 behaviour_metric_delta charges_df1",
-      "524920 behaviour_metric_delta charges_df3"
+      "524920 behaviour_metric_delta hits_df1",
+      "524920 behaviour_metric_delta hits_df3"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18"
+    "source_prove": "f01"
   },
   {
     "spell": 524922,
@@ -1036,9 +1060,14 @@
     "spell": 572370,
     "clause": "Your Skulltaker now ignores $s1% of the target's Armor.",
     "labels": [
+      "572370 behaviour_hit_ratio skulltaker_armor",
       "572370 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f04",
+    "reason": "Kept data labels 572370 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 573034,
@@ -1073,9 +1102,14 @@
     "spell": 573036,
     "clause": "Increases your critical strike and hit chance by $s1%.",
     "labels": [
+      "573036 behaviour_metric_delta crit_chance",
       "573036 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f05",
+    "reason": "Kept data labels 573036 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Only the critical strike part is measured (melee_crit_chance +3); the hit chance part of the clause has no evidence metric here."
   },
   {
     "spell": 573066,
@@ -1119,7 +1153,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q06"
+    "source_prove": "f06"
   },
   {
     "spell": 680199,
@@ -1144,22 +1178,22 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q06"
+    "source_prove": "f06"
   },
   {
     "spell": 680199,
     "clause": "your next $?s800710[Brimstone Bludgeon][Sever] will consume the stacks to leech an additional 200% of the damage dealt by it from up to $680204i enemies within $680204a1 yds.",
     "labels": [
+      "680199 behaviour_metric_delta leech_cap_5",
       "680199 behaviour_metric_delta leech_3",
       "680199 behaviour_metric_delta leech_2",
-      "680199 effect_value #1",
       "680199 effect_radius 680204e0 #2"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q06",
-    "reason": "Kept data labels 680199 effect_value #1, 680199 effect_radius 680204e0 #2 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
+    "source_prove": "f06",
+    "reason": "Kept data labels 680199 effect_radius 680204e0 #2 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 680199,
@@ -1171,7 +1205,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q06"
+    "source_prove": "f06"
   },
   {
     "spell": 680216,
@@ -1262,9 +1296,15 @@
     "spell": 680991,
     "clause": "Reduces the cooldown of Flesh Hook and Chainwhip by $/1000;s1 sec.",
     "labels": [
-      "680991 effect_value e0 #0"
+      "680991 cost_gate 800081 chainwhip_gate without",
+      "680991 cost_gate 800081 chainwhip_gate with",
+      "680991 cost_gate 800081 chainwhip_gate beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f05",
+    "reason": "Only Chainwhip is measured as a cost_gate cooldown (without/with/beyond); the Flesh Hook half is parked: the first Flesh Hook pulls the dummy so the second cast is refused TOO_CLOSE (128)."
   },
   {
     "spell": 681449,
@@ -1307,9 +1347,18 @@
     "spell": 704182,
     "clause": "Increases the effectiveness of your Pestilences by $s1%.",
     "labels": [
-      "704182 effect_value e0 #0"
+      "704182 effect_value e0 #0",
+      "704182 behaviour_metric_delta harbinger_cast_speed",
+      "704182 behaviour_metric_delta harbinger_slow",
+      "704182 behaviour_metric_delta harbinger_attack_speed",
+      "802345 behaviour_metric_delta demonfire_heal_704182"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q03"
+    ]
   },
   {
     "spell": 704185,
@@ -1410,18 +1459,26 @@
     "spell": 704952,
     "clause": "and reduces its global cooldown by $553279s2% for $553279d,",
     "labels": [
-      "704952 effect_value 553279e1 #1",
-      "704952 spell_duration 553279 #2"
+      "704952 behaviour_metric_delta duration",
+      "704952 effect_value 553279e1 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f04",
+    "reason": "Kept data labels 704952 effect_value 553279e1 #1 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. The duration is measured in game time; the global cooldown reduction of 553279 effect 1 stays a kept data label (no evidence metric for the global cooldown reduction)."
   },
   {
     "spell": 704952,
     "clause": "stacking $553279u times.",
     "labels": [
-      "704952 max_stacks 553279 #3"
+      "704952 behaviour_metric_delta stacks_cap",
+      "704952 behaviour_hit_ratio butcher_6_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f04"
   },
   {
     "spell": 704953,
@@ -1462,12 +1519,14 @@
     "spell": 704957,
     "clause": "Damaging abilities that spend Demonfire now increase the damage and cost of your next 2 Gores by $681184s1% for $681184d.",
     "labels": [
-      "704957 behaviour_metric_delta charges"
+      "704957 behaviour_hit_ratio gore_1",
+      "704957 behaviour_hit_ratio gore_3"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14",
+    "source_prove": "f03",
+    "reason": "The damage part is measured for the first Gore after the spender (+25%) and, pooled over a trial of three Gores, for the first two boosted and the third not; the \"cost\" part of the clause has no entry.",
     "dropped_labels": [
       "704957 effect_value 681184e0 #0",
       "704957 spell_duration 681184 #1"
@@ -1482,7 +1541,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14"
+    "source_prove": "f03"
   },
   {
     "spell": 704958,
@@ -1571,9 +1630,16 @@
     "spell": 704964,
     "clause": "and increases the duration of Losing Momentum by $s2%.",
     "labels": [
-      "704964 effect_value e1 #1"
+      "704964 effect_value e1 #1",
+      "704964 behaviour_metric_delta bloodrider_duration",
+      "804787 behaviour_metric_delta momentum_window"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q05"
+    ]
   },
   {
     "spell": 704966,
@@ -1669,22 +1735,29 @@
     "spell": 704979,
     "clause": "Melee critical strikes now reduce the cooldown of Burning Blade by $/1000;707379s1 sec.",
     "labels": [
+      "704979 behaviour_metric_delta cooldown_cut_event",
       "704979 effect_value 707379e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f05",
+    "reason": "Kept data labels 704979 effect_value 707379e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 704980,
     "clause": "Increases the duration of your Mark spells by $s2%",
     "labels": [
       "704980 behaviour_metric_delta mark_duration",
-      "704980 behaviour_metric_delta greater_mark_duration"
+      "704980 behaviour_metric_delta greater_mark_duration",
+      "704980 behaviour_metric_delta mark_present",
+      "704980 behaviour_metric_delta greater_mark_present"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p16"
+      "q02"
     ],
     "dropped_labels": [
       "704980 effect_value e1 #0"
@@ -1695,9 +1768,18 @@
     "spell": 704980,
     "clause": "and increases your spell penetration by ${-($m3)}, scaling with level.",
     "labels": [
+      "704980 behaviour_metric_delta spell_pen"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q02"
+    ],
+    "dropped_labels": [
       "704980 effect_value e2 #1"
     ],
-    "kind": "claim"
+    "reason": "the tooltip shows -($m3) = 60 while the aura reads -60 (ambiguous sign); the penetration is read by the spell_pen entry as the engine applies it to the resist chance"
   },
   {
     "spell": 704981,
@@ -1901,43 +1983,69 @@
     "spell": 705008,
     "clause": "Casting $?s800710[Brimstone Bludgeon][Sever] now increases your attack speed by $680992s1% for $680992d.",
     "labels": [
-      "705008 effect_value 680992e0 #0",
-      "705008 spell_duration 680992 #1"
+      "705008 behaviour_metric_delta attack_speed",
+      "705008 behaviour_metric_delta duration",
+      "705008 effect_value 680992e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f06",
+    "reason": "Kept data labels 705008 effect_value 680992e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. The attack speed (attack_time_ms 3600 -> 3000) and the 10 sec duration are measured; the kept effect_value label is the data label of the same attack speed value."
   },
   {
     "spell": 705008,
     "clause": "Casting Gore extends the duration of this effect by $/1000;681313s1 sec.",
     "labels": [
+      "705008 behaviour_metric_delta gore_extends",
       "705008 effect_value 681313e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f06",
+    "reason": "Kept data labels 705008 effect_value 681313e0 #2 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit."
   },
   {
     "spell": 705015,
     "clause": "Damage dealt by Gore and Meatsaw now increases your target's damage taken from Skulltaker and Warbringer by $680979s1% for $680979d,",
     "labels": [
-      "705015 effect_value 680979e0 #0",
-      "705015 spell_duration 680979 #1"
+      "705015 behaviour_hit_ratio gored_1",
+      "705015 behaviour_hit_ratio gored_2",
+      "705015 behaviour_metric_delta duration",
+      "705015 effect_value 680979e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f03",
+    "reason": "Kept data labels 705015 effect_value 680979e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Gored damage taken after one Gore (+15%), after two Meatsaws (+30%, two stacks) and the 10 sec duration are measured."
   },
   {
     "spell": 705015,
     "clause": "stacking $680979u times.",
     "labels": [
-      "705015 max_stacks 680979 #2"
+      "705015 behaviour_metric_delta stacks_cap",
+      "705015 behaviour_hit_ratio gored_3_capped"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f03",
+    "reason": "Two stacks are measured with real Gores (aura_stacks 2 after three casts) and the 30% cap with three Meatsaws."
   },
   {
     "spell": 705016,
     "clause": "Increases the critical strike chance and damage of Burning Blade by $s1%.",
     "labels": [
+      "705016 behaviour_hit_ratio line_damage",
       "705016 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f04",
+    "reason": "Kept data labels 705016 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Only the damage part is measured (+30% on the Burning Blade line); the critical strike chance part of the clause has no entry."
   },
   {
     "spell": 705018,
@@ -1952,9 +2060,15 @@
     "spell": 705020,
     "clause": "Increases your Physical damage dealt by $s1%.",
     "labels": [
-      "705020 effect_value e0 #0"
+      "705020 effect_value e0 #0",
+      "705020 behaviour_metric_delta physical_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q07"
+    ]
   },
   {
     "spell": 706295,
@@ -1990,12 +2104,12 @@
     "spell": 706331,
     "clause": "Damaging abilities that spend Demonfire now refresh a charge of Gore.",
     "labels": [
-      "706331 behaviour_metric_delta gore_charge"
+      "706331 behaviour_metric_delta gore_casts"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "f01"
   },
   {
     "spell": 706501,
@@ -2401,14 +2515,12 @@
     "spell": 707631,
     "clause": "Generating a stack of Demon's Blood now has a $h% chance to unleash your active Pestilence at half of their effectiveness.",
     "labels": [
-      "707631 behaviour_metric_delta unleash_rate",
-      "707631 effect_value #0"
+      "707631 behaviour_metric_delta unleash_rate"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q14",
-    "reason": "Kept data labels 707631 effect_value #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Behaviour read is coarse by design (p14): auto attacks with Bloodied Blade 800997 learned give 23 and 20 casts of Unleash Death 801055 against 0 before the learn (about 400 landed hits, 5% expected, accepted 3 to 50); the 5 of the $h token is the data label."
+    "source_prove": "f07"
   },
   {
     "spell": 707632,
@@ -2490,9 +2602,20 @@
     "spell": 707835,
     "clause": "Reduces the cooldown of all Mounted Combat abilities by $s1%.",
     "labels": [
-      "707835 effect_value e0 #0"
+      "707835 effect_value e0 #0",
+      "707835 cost_gate 804785 cooldown_stirrups without",
+      "707835 cost_gate 804785 cooldown_stirrups with",
+      "707835 cost_gate 804785 cooldown_stirrups beyond",
+      "707835 cost_gate 804704 cooldown_trample without",
+      "707835 cost_gate 804704 cooldown_trample with",
+      "707835 cost_gate 804704 cooldown_trample beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q06"
+    ]
   },
   {
     "spell": 707836,
@@ -2577,14 +2700,12 @@
     "spell": 707840,
     "clause": "Generating a stack of Demon's Blood now has a $h% chance to unleash your active Pestilence at half of their effectiveness.",
     "labels": [
-      "707840 behaviour_metric_delta unleash_rate",
-      "707840 effect_value #0"
+      "707840 behaviour_metric_delta unleash_rate"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q14",
-    "reason": "Kept data labels 707840 effect_value #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Behaviour read is coarse by design (p14): 42 and 42 casts of Unleash Death 801055 against 0 before the learn (about 400 landed hits, 10% expected, accepted 3 to 50); the 10 of the $h token is the data label."
+    "source_prove": "f07"
   },
   {
     "spell": 712460,
@@ -2712,7 +2833,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p06"
+    "source_prove": "f06"
   },
   {
     "spell": 800702,
@@ -2734,17 +2855,23 @@
     "spell": 800702,
     "clause": "stacking $u times.",
     "labels": [
-      "800702 max_stacks 800703 #2"
+      "800702 behaviour_metric_delta stacks_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f06"
   },
   {
     "spell": 800702,
     "clause": "Lasts $d.",
     "labels": [
-      "800702 spell_duration 800703 #3"
+      "800702 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f06"
   },
   {
     "spell": 800710,
@@ -2913,9 +3040,15 @@
     "clause": "Emanate a pestilence, slowing the casting speed of all enemies within $801071a1 yds by $801071s1%.",
     "labels": [
       "801053 effect_radius 801071e0 #0",
-      "801053 effect_value 801071e0 #1"
+      "801053 effect_value 801071e0 #1",
+      "801053 behaviour_metric_delta cast_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q03"
+    ]
   },
   {
     "spell": 801053,
@@ -3126,17 +3259,29 @@
     "spell": 802344,
     "clause": "Emanate a pestilence reducing the movement speed by $802347s2%",
     "labels": [
-      "802344 effect_value 802347e1 #0"
+      "802344 effect_value 802347e1 #0",
+      "802344 behaviour_metric_delta slow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q03"
+    ]
   },
   {
     "spell": 802344,
     "clause": "and attack speed of nearby enemies by $802347s1%.",
     "labels": [
-      "802344 effect_value 802347e0 #1"
+      "802344 effect_value 802347e0 #1",
+      "802344 behaviour_metric_delta attack_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q03"
+    ]
   },
   {
     "spell": 802344,
@@ -3399,13 +3544,16 @@
     "clause": "Empower an ally with the mark of Zeliek, reducing their resource costs by $s2%",
     "labels": [
       "803671 aura_amount e1 #0",
-      "803671 behaviour_metric_delta cost"
+      "803671 behaviour_metric_delta cost",
+      "803671 cost_gate 501518 cost_gate without",
+      "803671 cost_gate 501518 cost_gate with",
+      "803671 cost_gate 501518 cost_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p03"
+      "q01"
     ],
     "dropped_labels": [
       "803671 effect_value e1 #0"
@@ -3436,9 +3584,16 @@
     "spell": 803671,
     "clause": "Lasts $d.",
     "labels": [
-      "803671 aura_duration_ms #2"
+      "803671 aura_duration_ms #2",
+      "803671 behaviour_cast_applies_aura duration",
+      "803671 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q01"
+    ]
   },
   {
     "spell": 803730,
@@ -3484,13 +3639,16 @@
     "clause": "Empowers nearby party and raid members with the mark of Zeliek, reducing their resource costs by $s2%",
     "labels": [
       "803731 aura_amount e1 #0",
-      "803731 behaviour_metric_delta cost"
+      "803731 behaviour_metric_delta cost",
+      "803731 cost_gate 501518 cost_gate without",
+      "803731 cost_gate 501518 cost_gate with",
+      "803731 cost_gate 501518 cost_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p04"
+      "q01"
     ],
     "dropped_labels": [
       "803731 effect_value e1 #0"
@@ -3521,9 +3679,16 @@
     "spell": 803731,
     "clause": "Lasts $d.",
     "labels": [
-      "803731 aura_duration_ms #2"
+      "803731 aura_duration_ms #2",
+      "803731 behaviour_cast_applies_aura duration",
+      "803731 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q01"
+    ]
   },
   {
     "spell": 803889,
@@ -3552,13 +3717,14 @@
     "labels": [
       "803889 behaviour_metric_delta duration_per_demonfire",
       "803889 behaviour_metric_delta amount_per_demonfire",
-      "803889 behaviour_metric_delta speed_per_demonfire"
+      "803889 behaviour_metric_delta speed_per_demonfire",
+      "803889 behaviour_metric_delta window_5_demonfire"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p23"
+      "q06"
     ]
   },
   {
@@ -3844,17 +4010,30 @@
     "spell": 804702,
     "clause": "Command your steed to stomp, dealing ${$m1+$AP*.55} Flamestrike Damage to nearby enemies.",
     "labels": [
-      "804702 effect_value e0 #0"
+      "804702 effect_value e0 #0",
+      "804702 behaviour_metric_delta stomp_0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q04"
+    ]
   },
   {
     "spell": 804702,
     "clause": "Damage increased by $804787s2% for each stack of Path of Hellfire you have.",
     "labels": [
-      "804702 effect_value 804787e1 #1"
+      "804702 effect_value 804787e1 #1",
+      "804702 behaviour_metric_delta stomp_2",
+      "804702 behaviour_metric_delta stomp_5"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q04"
+    ]
   },
   {
     "spell": 804703,
@@ -3869,9 +4048,20 @@
     "spell": 804703,
     "clause": "Generate Path of Hellfire if you haven't dealt or taken damage for $t3 sec,",
     "labels": [
+      "804703 behaviour_metric_delta path_damage_gate",
+      "804703 behaviour_metric_delta path_idle_gen",
+      "804703 behaviour_metric_delta path_cap_60"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q05"
+    ],
+    "dropped_labels": [
       "804703 aura_amplitude_ms #1"
     ],
-    "kind": "claim"
+    "reason": "aura_amplitude_ms of the periodic effect is READBACK and unmodelled (the audit leaves the claim unproven while it stands); the 3 s idle gate is proved by path_idle_gen, path_damage_gate and path_cap_60 (aura_stacks, EVENT)"
   },
   {
     "spell": 804703,
@@ -3940,33 +4130,60 @@
     "spell": 804703,
     "clause": "When you take damage, you begin Losing Momentum, removing all stacks after a $805746d delay.",
     "labels": [
-      "804703 spell_duration 805746 #3"
+      "804703 spell_duration 805746 #3",
+      "804787 behaviour_metric_delta momentum_aura",
+      "804787 behaviour_metric_delta momentum_delay",
+      "804787 behaviour_metric_delta momentum_removes",
+      "804787 behaviour_metric_delta momentum_window"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q05"
+    ]
   },
   {
     "spell": 804704,
     "clause": "Your Warsteed surges forward $a1 yds",
     "labels": [
-      "804704 effect_radius e0 #0"
+      "804704 effect_radius e0 #0",
+      "804704 behaviour_metric_delta trample_distance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q04"
+    ]
   },
   {
     "spell": 804704,
     "clause": "and deals ${$m2+0+$AP*1+$SP*0.255} Fire damage to enemies in your path.",
     "labels": [
-      "804704 effect_value e1 #1"
+      "804704 effect_value e1 #1",
+      "804704 behaviour_metric_delta trample_0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q04"
+    ]
   },
   {
     "spell": 804704,
     "clause": "Gains $804787s2% increased damage for every stack of Path of Hellfire you have.",
     "labels": [
-      "804704 effect_value 804787e1 #2"
+      "804704 effect_value 804787e1 #2",
+      "804704 behaviour_metric_delta trample_3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q04"
+    ]
   },
   {
     "spell": 804773,
@@ -4011,8 +4228,16 @@
   {
     "spell": 804785,
     "clause": "While active, you cannot lose your Path of Hellfire stacks.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804785 behaviour_metric_delta stirrups_keeps_path",
+      "804787 behaviour_metric_delta momentum_removes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q05"
+    ]
   },
   {
     "spell": 804785,
@@ -4031,9 +4256,15 @@
     "spell": 804786,
     "clause": "Emanate the Pestilence of Apocalypse, causing nearby enemies to take $804801s3% increased Fire damage from you.",
     "labels": [
-      "804786 effect_value 804801e2 #0"
+      "804786 effect_value 804801e2 #0",
+      "804786 behaviour_hit_ratio fire_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q03"
+    ]
   },
   {
     "spell": 804786,
@@ -4059,8 +4290,17 @@
   {
     "spell": 804788,
     "clause": "Distance scales with Path of Hellfire stacks.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804788 behaviour_metric_delta advance_speed_0",
+      "804788 behaviour_metric_delta advance_speed_2",
+      "804788 behaviour_metric_delta advance_speed_5"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q05"
+    ]
   },
   {
     "spell": 804788,
@@ -4160,9 +4400,14 @@
     "spell": 804947,
     "clause": "Reduces the cooldown of Unleash Pestilence by $/1000;s1 sec.",
     "labels": [
-      "804947 effect_value e0 #0"
+      "804947 cost_gate 801002 cooldown_gate without",
+      "804947 cost_gate 801002 cooldown_gate with",
+      "804947 cost_gate 801002 cooldown_gate beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f05"
   },
   {
     "spell": 805074,
@@ -4425,9 +4670,16 @@
     "spell": 805695,
     "clause": "Increases the damage of Gore, Infernal Strike, and $?s800710[Brimstone Bludgeon][Sever] by $s1%.",
     "labels": [
+      "805695 behaviour_hit_ratio damage_gore",
+      "805695 behaviour_hit_ratio damage_infernal",
+      "805695 behaviour_hit_ratio damage_sever",
       "805695 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f02",
+    "reason": "Kept data labels 805695 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Gore, Infernal Strike and Sever are all measured for rank 1."
   },
   {
     "spell": 805696,
@@ -4500,9 +4752,15 @@
     "spell": 805793,
     "clause": "While Unleash Pestilence is active it now protects your movement speed from being reduced below $805792s1% of normal speed.",
     "labels": [
-      "805793 effect_value 805792e0 #0"
+      "805793 effect_value 805792e0 #0",
+      "805793 behaviour_metric_delta min_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "q06"
+    ]
   },
   {
     "spell": 573336,
@@ -4573,13 +4831,14 @@
     "clause": "Briefly jump atop your Xorothian Warsteed, increasing your movement speed by $807248s2% for $807248d.",
     "labels": [
       "807247 spell_duration 807248 #1",
-      "807247 behaviour_metric_delta speed_amount"
+      "807247 behaviour_metric_delta speed_amount",
+      "807247 behaviour_metric_delta speed_window"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": [
-      "p29"
+      "q06"
     ],
     "dropped_labels": [
       "807247 effect_value 807248e1 #0"
@@ -4746,16 +5005,28 @@
     "spell": 807900,
     "clause": "Increases the damage of Gore, Infernal Strike, and $?s800710[Brimstone Bludgeon][Sever] by $s1%.",
     "labels": [
+      "807900 behaviour_hit_ratio damage_infernal",
+      "807900 behaviour_hit_ratio damage_sever",
       "807900 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f02",
+    "reason": "Kept data labels 807900 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Infernal Strike and Sever are measured for this rank; the Gore variant is measured for rank 1 only (a Gore ratio needs one cast per 8.1 sec for its charge, about 30 pooled parts)."
   },
   {
     "spell": 807913,
     "clause": "Increases the damage of Gore, Infernal Strike, and $?s800710[Brimstone Bludgeon][Sever] by $s1%.",
     "labels": [
+      "807913 behaviour_hit_ratio damage_infernal",
+      "807913 behaviour_hit_ratio damage_sever",
       "807913 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f02",
+    "reason": "Kept data labels 807913 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Infernal Strike and Sever are measured for this rank; the Gore variant is measured for rank 1 only (a Gore ratio needs one cast per 8.1 sec for its charge, about 30 pooled parts)."
   }
 ]
