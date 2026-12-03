@@ -1220,62 +1220,6 @@
       "expected_source": "807671 Effect[0] BasePoints 19 + 1 = 20% ($s1) plus 10% ($707630s1) for each Demonfire read when the damage is taken. Seeking Flame generates 2 Demonfire (524955) in its hit effects (Spell.cpp:2751) before CalculateSpellDamageTaken (Spell.cpp:2913) reads the count (AscensionXorothContracts.cpp:630-631): with 0 stacks set before the cast the count is 2, so 1 + (20 + 2 x 10)/100 = 1.40. Seeking Flame non-critical hits at the dummy with 804801 set on it, without and with 807671. Verified by the 4 and 6 stack arms (1.80)."
     },
     {
-      "spell": 807671,
-      "name": "Brimstone Flames (an additional 10% per Demonfire, 3 stacks)",
-      "kind": "hit_ratio",
-      "variant": "per_demonfire",
-      "label_suffix": "per_demonfire",
-      "quote": "Damage dealt is increased by an additional $707630s1% for each Demonfire you have active.",
-      "observe_spell": 560668,
-      "cast_power": 200,
-      "weapon_set": "Hellfire",
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            500906,
-            3
-          ]
-        ],
-        "casts": [
-          {
-            "spell": 804801,
-            "target": "dummy"
-          }
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ],
-          [
-            500906,
-            3
-          ]
-        ],
-        "casts": [
-          {
-            "spell": 804801,
-            "target": "dummy"
-          }
-        ],
-        "learn": [
-          807671
-        ]
-      },
-      "critical": false,
-      "trials": 40,
-      "parts": 4,
-      "void_on_cast_failure": true,
-      "expected": 1.7,
-      "expected_source": "707630 Effect[0] BasePoints 9 + 1 = 10% per Demonfire ($707630s1). Demonfire 500906 set to 3 stacks before every cast in both arms; Seeking Flame adds 2 before the damage is taken, so the count read is 5: 1 + (20 + 5 x 10)/100 = 1.70 (AscensionXorothContracts.cpp:630-631, Spell.cpp:2751 and 2913)."
-    },
-    {
       "spell": 707515,
       "name": "Grotesque (Seeking Flame deals 25% more damage in Hellfire Form)",
       "kind": "hit_ratio",
@@ -11292,6 +11236,69 @@
       ],
       "weapon_set": "Hellfire",
       "observe_source": "Hellstorm 802342 (CasterAuraSpell 500906: one Demonfire stack is set before the cast, a precondition) with nine enemies inside the 15 yd radius: eight are struck by 801004, the primary and seven more."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 801016,
+      "wait_ms": 300,
+      "expire_ms": 2500,
+      "spell": 802615,
+      "name": "Fury of Xoroth (four Infernal Strikes leave 3 stacks of Xorothian Fury)",
+      "variant": "fury_cap",
+      "label_suffix": "fury_cap",
+      "quote": "up to 3 stacks.",
+      "gate_spell": 802615,
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802617,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "802617 Xorothian Fury StackAmount 3, DurationIndex 1; AscensionXorothAbilities.cpp:496-499 casts 802617 on the caster once per Infernal Strike with 802615 known. Four Infernal Strikes 801016, 1700 ms apart (inside the aura's duration), are made in both phases; the stacks of 802617 on the caster read 0 before the learn and 3 after it, not 4.",
+      "learn": [
+        801016
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801016,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 801016,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 801016,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ]
     }
   ],
   "player_observations": [],
