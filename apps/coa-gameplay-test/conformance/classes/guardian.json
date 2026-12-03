@@ -5917,6 +5917,132 @@
       "wait_ms": 1500,
       "expire_ms": 31000,
       "observe_source": "500258 Final Verdict: RecoveryTime 30000, TargetAuraState 13 (below 35% health), Effect[0] SCHOOL_DAMAGE (Spell.dbc). On a hit on a dead non-friendly target the class script calls RemoveSpellCooldown(500258, true) (AscensionGuardianAbilities.cpp:194-195), which sends SMSG_CLEAR_COOLDOWN; client_cooldown_clears counts a clear of 500258 that arrives while the client cooldown still runs. Control: dummy at 30% (phase_target_health_pct), Final Verdict lands and cannot kill the 50000000 dummy: 0 clears. Treatment: after_target_health 1 (ADR 1537), the cast kills the dummy: exactly 1 clear. expire_ms 31000 lets the control cast's 30 s cooldown end before the treatment's reset_cooldown fixture, so that fixture's clear is not counted."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707713,
+      "quote": "dealing ${$m1+0+$AP*1} High Threat Physical damage",
+      "observe_spell": 707713,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Hammer of the Law (attack power term 1.0)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 1.0,
+        "source": "tooltip ${$m1+0+$AP*1} of Hammer of the Law 707713",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Hammer of the Law (attack power term 1.0): tooltip ${$m1+0+$AP*1} of Hammer of the Law 707713. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the shield's block value is the same in both arms, so the per-hit difference is the attack-power term alone: 1.0 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764 in both arms, non-critical hits only (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). The dummy's armor (528 at level 60, read before every cast) mitigates a Physical hit: stat_slope armor (ADR 1539) scales the stated difference by 1 - armor reduction at the caster's level 60 (528 / (528 + 5500) = 0.0876), so the judged coefficient stays the tooltip's."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 503125,
+      "quote": "dealing ${$m1+0+$AP*0.37} High Threat Physical damage",
+      "observe_spell": 503125,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Heavy Blow (attack power term 0.37)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.37,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.37,
+        "source": "tooltip ${$m1+0+$AP*0.37} of Heavy Blow 503125",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Heavy Blow (attack power term 0.37): tooltip ${$m1+0+$AP*0.37} of Heavy Blow 503125. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the shield's block value is the same in both arms, so the per-hit difference is the attack-power term alone: 0.37 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764 in both arms, non-critical hits only (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). The dummy's armor (528 at level 60, read before every cast) mitigates a Physical hit: stat_slope armor (ADR 1539) scales the stated difference by 1 - armor reduction at the caster's level 60 (528 / (528 + 5500) = 0.0876), so the judged coefficient stays the tooltip's."
     }
   ],
   "player_observations": [],

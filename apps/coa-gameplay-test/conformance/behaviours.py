@@ -8037,7 +8037,8 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                     metric, read_fields = hit_ratio_stat_slope.read_step(
                         spec.stat_slope, read, spec.observe_spell, spec.target,
                         int(records.field('Spell', spec.observe_spell, 'DmgClass')))
-                    steps.append(measurement(hit_ratio_stat_slope.label(versus_prefix, name, read, trial), CASTER,
+                    steps.append(measurement(hit_ratio_stat_slope.label(versus_prefix, name, read, trial),
+                                             hit_ratio_stat_slope.read_actor(read, CASTER, spec.target),
                                              metric, **read_fields))
             steps += healed + hit_ratio_cast(records, spec.cast_spell or spec.observe_spell, spec.caster, spec.target,
                                              spec.cast_power, after_required=arm, preceding=steps,
@@ -8135,9 +8136,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
             'mean_ratio': spec.mean_ratio is not None, 'second_hit_expected': spec.second_hit_expected is not None,
             'control_residual': spec.control_residual is not None, 'band_points': spec.band_points is not None,
             'caster': spec.caster != CASTER})
+        slope_records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
         hit_ratio_stat_slope.check_damage_class(spec.spell, spec.stat_slope, spec.observe_spell,
-                                                int(Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
-                                                    .field('Spell', spec.observe_spell, 'DmgClass')))
+                                                int(slope_records.field('Spell', spec.observe_spell, 'DmgClass')))
+        hit_ratio_stat_slope.check_armor(spec.spell, spec.stat_slope, spec.observe_spell,
+                                         int(slope_records.field('Spell', spec.observe_spell, 'SchoolMask')))
     if spec.mean_ratio is not None and (spec.swing_hand is not None or spec.rate or spec.versus is not None
                                         or spec.expected_token or spec.stated is not None):
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_mean_ratio.NAME} compares plain per-hit means: no swings, '
@@ -8339,7 +8342,8 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         observed_class = int(records.field('Spell', spec.observe_spell, 'DmgClass'))
         model[hit_ratio_stat_slope.NAME] = hit_ratio_stat_slope.model(spec.stat_slope,
                                                                       hit_ratio_label(spec.spell, spec.label_suffix),
-                                                                      spec.trials, observed_class)
+                                                                      spec.trials, observed_class,
+                                                                      int(class_file['level']))
         scenario['contract'] += hit_ratio_stat_slope.contract(spec.stat_slope, CASTER, observed_class)
     if spec.avoided_grant is not None:
         model[hit_ratio_avoided.NAME] = hit_ratio_avoided.model(spec.avoided_grant,
