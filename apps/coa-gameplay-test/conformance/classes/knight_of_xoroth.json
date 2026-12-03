@@ -340,6 +340,43 @@
       "events_per_proc": 1,
       "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 801065 (AscensionXorothEvents.cpp:69) passes an incoming block, parry or dodge and rolls Chance(player, 801065): the DBC ProcChance 30, no timer. spell_proc 801065 HitMask 9331 admits dodges and parries (rev_20260909_08_class_block_proc_admission.sql). Trigger: the avoided trigger (ADR 0900) with dodge 50 and parry 50: ten stationary strikers 36 rooted by 42716 and hastened by Molten 62531 and Enrage 2116852 (Templar ADR 0161 fixtures) swing every 500 ms at the caster, whose dodge and parry are set to 50% and 50% before every swing interval, so no swing lands (Defiance weapon set with its shield 2451, block 0%). Fierce Blow 975011 (CoA.FierceBlow, CoAFierceBlow.cpp) cannot be dodged or parried and rolls nothing here; its hits are not block events with block 0 (fix note fb-block-trials.md). The block half of the clause is the other entry.",
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 706565,
+      "name": "Hellfire Reprimand",
+      "tooltip": "Your |cffffffffHellfire Imps|r now have a $h% chance on hit to launch a firebolt dealing ${$800444m1*$800444ppl1+$STR*.4} Fire damage and reducing enemy attack power by ${-($578318m1+$578318ppl1)} for $578318d.",
+      "chance_token": "$h",
+      "aura_on_minion": true,
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "minion",
+        "spell": 804883,
+        "entry": 50301,
+        "swing_ms": 2000,
+        "swing_source": "creature_template 50301 BaseAttackTime 2000 (rev_20260909_07_knight_of_xoroth_completion.sql); Scale() in AscensionXorothSummons.cpp sets weapon damage only, no attack time change"
+      },
+      "trigger_text": "on hit",
+      "minion_auras": [
+        {
+          "spell": 800443,
+          "grant_cast": 804883,
+          "source": "Call: Hellfire Imp 804883 raises a new Hellfire Imp 50301 that its owner gives 800443 at summon (AscensionXorothSummons.cpp:156); the imp lasts 12000 ms (the entry of the Impcaller/Implosion duration reads), so the summon is cast again every window"
+        }
+      ],
+      "minion_aura_refresh_ms": 13000,
+      "trial_metric": "owned_creature_damage_count",
+      "trial_excluded_spells": [
+        800444
+      ],
+      "trial_excluded_reason": "Firebolt 800444 is cast inside the handler (Derived spells are refused by the Check, AscensionXorothEvents.cpp:41), so its own hit can never roll the proc",
+      "event_metric": "spell_go_count",
+      "event_actor": "minion",
+      "proc_spell": 800444,
+      "proc_spell_source": "the handler casts Firebolt 800444 and Hellfire Reprimand Fire 578318 from the imp at its target (Cast(GetTarget(), target, 800444), AscensionXorothEvents.cpp:198-201)",
+      "events_per_proc": 1,
+      "handler": "Call: Hellfire Imp 804883 raises a Hellfire Imp 50301, which receives the aura 800443 from its owner at summon (AscensionXorothSummons.cpp:156, Cast(player, me, 800443)). aura_ascension_xoroth_event Check case 800443 (AscensionXorothEvents.cpp:47-49) passes an outgoing damaging hit of the imp that is not a Derived spell when the owner knows 706565 and roll_chance_i(ProcChance of 706565 = 20) succeeds; spell_proc 800443 has Chance 100 (rev_20261003_10_coa_script_rolled_proc_chance.sql) so the script roll is the only one, and no cooldown.",
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
