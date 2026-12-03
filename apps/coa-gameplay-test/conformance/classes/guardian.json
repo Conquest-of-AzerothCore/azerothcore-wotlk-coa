@@ -2799,6 +2799,121 @@
       "after_at_least": 0,
       "after_at_most": 1,
       "observe_source": "704322 Favor; 712476 Favor Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% (Spell.dbc); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) removes 707821 and casts 712476 on the target of a main-hand auto attack made at 20 stacks. 20 stacks of 707821 are a harness set_aura precondition. Stacks of 707821 read 20 before the learn (the auto attack consumes nothing) and 0 after (1 at most: a natural critical hit of the same swing re-grants one stack after the consumption)."
+    },
+    {
+      "spell": 705323,
+      "kind": "metric_delta",
+      "gate_spell": 705323,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707822
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "quote": "Whenever you reach 3 stacks of Glory or 20 stacks of Favor,",
+      "name": "Heroism (the third Glory stack grants the free casts)",
+      "variant": "glory_trigger",
+      "label_suffix": "glory_trigger",
+      "trigger_spell": 573211,
+      "learn": [
+        92106
+      ],
+      "phase_auras": [
+        [
+          802302,
+          2,
+          "caster",
+          "caster"
+        ],
+        [
+          802303,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          707822,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "705323 Heroism Effect[0] aura 4 SPELL_AURA_DUMMY; AscensionGuardianResources.cpp AddGuardianGlory and aura_ascension_guardian_favor_gain cast 707822 Heroism (SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COST -101%, ProcCharges 2) when 705323 is known at the third Glory stack or the twentieth Favor stack. Glory 92106 learned in both phases, 2 stacks of 802302 set by harness set_aura, the third from a real Ram 573211: 707822 reads 0 before and 1 after the learn of 705323."
+    },
+    {
+      "spell": 705323,
+      "kind": "metric_delta",
+      "gate_spell": 705323,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707822
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "quote": "Whenever you reach 3 stacks of Glory or 20 stacks of Favor,",
+      "name": "Heroism (the twentieth Favor stack grants the free casts)",
+      "variant": "favor_trigger",
+      "label_suffix": "favor_trigger",
+      "trigger_spell": 504182,
+      "learn": [
+        704322
+      ],
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          707821,
+          19,
+          "caster",
+          "caster"
+        ],
+        [
+          707822,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "705323 Heroism Effect[0] aura 4 SPELL_AURA_DUMMY; AscensionGuardianResources.cpp AddGuardianGlory and aura_ascension_guardian_favor_gain cast 707822 Heroism (SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_COST -101%, ProcCharges 2) when 705323 is known at the third Glory stack or the twentieth Favor stack. Favor 704322 learned in both phases, 19 stacks of 707821 set by harness set_aura, the twentieth from a forced-critical Broad Sweep 504182: 707822 reads 0 before and 1 after the learn of 705323."
+    },
+    {
+      "spell": 705323,
+      "name": "Heroism (Broad Sweep is free of cost)",
+      "kind": "cost_gate",
+      "variant": "broad_sweep",
+      "quote": "your next 2 Pulverizes or Broad Sweeps within $707822d are free of cost.",
+      "gated_spell": 504182,
+      "resource": "power",
+      "reduction": 50,
+      "target": "dummy",
+      "talent_aura": 707822,
+      "talent_aura_each_arm": true
+    },
+    {
+      "spell": 705323,
+      "name": "Heroism (Pulverize is free of cost)",
+      "kind": "cost_gate",
+      "variant": "pulverize",
+      "quote": "your next 2 Pulverizes or Broad Sweeps within $707822d are free of cost.",
+      "gated_spell": 800311,
+      "resource": "power",
+      "reduction": 45,
+      "target": "dummy",
+      "talent_aura": 707822,
+      "talent_aura_each_arm": true
     }
   ],
   "player_observations": [],
