@@ -26494,6 +26494,59 @@
         "pet_attack_in_before": false
       },
       "observe_source": "Imp Rush 630931 Effect[2] triggers 520664 (Effect[1] aura 12 MOD_STUN, DurationIndex 27 = 3000 ms; $520664d). The pet is set aggressive and sent at the dummy for 1200 ms, then passive: its first autocast is Imp Rush (recovery 30 s), the aura 520664 on the dummy is read 500 ms later (inside the 3 s stun); before the command the dummy holds none."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence (the Greater Imp's Burning Slap deals 10% more Fire damage)",
+      "variant": "lesser_fire",
+      "label_suffix": "lesser_fire",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "trigger_spell": 804786,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "gate_spell": 300398,
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 630930,
+        "pet": true,
+        "critical": false,
+        "resisted": false
+      },
+      "before_expected": 100,
+      "expected": 110.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.01,
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            true
+          ]
+        ],
+        "pet_attack_ms": 20000
+      },
+      "observe_source": "AscensionXorothAbilities.cpp:602-608: Pestilence of Apocalypse 804786 cast with 300398 known and the Greater Imp 510100 as pet casts Lesser Pestilence 806962 on the imp (Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 4 Fire, BasePoints 9 + 1 = +10%, $s1). The Greater Imp is raised once by a real cast of 520661 and set to Burning Slap 630930 autocast; both phases cast 804786 and send the pet at the dummy for 20 s, 300398 is learned between them. Control: the pet has no 806962. Treatment: it has. The reading is the largest non-critical, unresisted hit of Burning Slap (spell_damage_max, a cumulative maximum), so the after/before ratio is the 806962 factor: 1.10."
     }
   ],
   "value_links": [
