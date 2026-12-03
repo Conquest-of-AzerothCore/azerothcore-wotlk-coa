@@ -13152,6 +13152,167 @@
       },
       "void_on_cast_failure": true,
       "observe_source": "804879 Legion's Presence: Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 136 with SpellRadius index 20 = 25 yd ($a1), SpellDuration index 8 = 15000 ms ($d). The aura 804879 on the caster reads 1 at 14.2 s and 0 at 15.9 s after the cast, 0 before the spell is learned."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 803671,
+      "name": "Mark of Zeliek (Infernal Strike Rage cost -5%)",
+      "variant": "cost_gate",
+      "label_suffix": "cost_gate",
+      "quote": "reducing their resource costs by $s2%",
+      "gated_spell": 501518,
+      "resource": "power",
+      "reduction": 20,
+      "target": "dummy",
+      "talent_aura": 803671,
+      "talent_cast": true,
+      "observe_source": "803671 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT misc 127 (all schools), BasePoints -6 + DieSides 1 = -5 ($s2, Spell.dbc); SpellInfo::CalcPowerCost applies the caster's modifier. Infernal Strike 501518 ManaCost 400 tenths of Rage: 380 allowed with the mark, 379 beyond. Arms: 380 Rage tenths before any cast of the mark (refused, SPELL_FAILED_NO_POWER 85, the control), after a real cast of the mark at the caster (through), and 379 with it (refused). The mark is cast at the caster itself (TargetA 21 allows the caster as the ally)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 803731,
+      "name": "Greater Mark of Zeliek (Infernal Strike Rage cost -5%)",
+      "variant": "cost_gate",
+      "label_suffix": "cost_gate",
+      "quote": "reducing their resource costs by $s2%",
+      "gated_spell": 501518,
+      "resource": "power",
+      "reduction": 20,
+      "target": "dummy",
+      "talent_aura": 803731,
+      "talent_cast": true,
+      "observe_source": "803731 Effect[1] aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT misc 127 (all schools), BasePoints -6 + DieSides 1 = -5 ($s2, Spell.dbc); SpellInfo::CalcPowerCost applies the caster's modifier. Infernal Strike 501518 ManaCost 400 tenths of Rage: 380 allowed with the mark, 379 beyond. Arms: 380 Rage tenths before any cast of the mark (refused, SPELL_FAILED_NO_POWER 85, the control), after a real cast of the mark at the caster (through), and 379 with it (refused). The mark reaches the caster as a party member (TargetA 56 caster area party, 10 yd)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704980,
+      "name": "Mark of Korth'azz (lasts 45 min with Darkrider)",
+      "variant": "mark_present",
+      "label_suffix": "mark_present",
+      "quote": "Increases the duration of your Mark spells by $s2%",
+      "trigger_spell": 707345,
+      "gate_spell": 704980,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 707345
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 2500000,
+      "expiry_wait_ms": 360000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2450000,
+          2550000
+        ],
+        "expired": [
+          2850000,
+          2950000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Darkrider 704980 Effect[1] aura 108 SPELLMOD_DURATION (misc 1) BasePoints 49 + 1 = +50% ($s2) on the Mark class mask; Mark of Korth'azz 707345 DurationIndex 30 = 1800000 ms, so 2700000 ms with Darkrider. The aura 707345 on the grouped ally reads 0 before the cast, 1 at game time 2450000..2550000 ms (above 1980000 ms, 10% over the unextended 1800000 ms, and below 2700000 ms) and 0 at 2850000..2950000 ms (above 2700000 ms, below 3000000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704980,
+      "name": "Greater Mark of Korth'azz (lasts 45 min with Darkrider)",
+      "variant": "greater_mark_present",
+      "label_suffix": "greater_mark_present",
+      "quote": "Increases the duration of your Mark spells by $s2%",
+      "trigger_spell": 680300,
+      "gate_spell": 704980,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 680300
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 2500000,
+      "expiry_wait_ms": 360000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2450000,
+          2550000
+        ],
+        "expired": [
+          2850000,
+          2950000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Darkrider 704980 Effect[1] aura 108 SPELLMOD_DURATION (misc 1) BasePoints 49 + 1 = +50% ($s2) on the Mark class mask; Greater Mark of Korth'azz 680300 DurationIndex 30 = 1800000 ms, so 2700000 ms with Darkrider. The aura 680300 on the grouped ally reads 0 before the cast, 1 at game time 2450000..2550000 ms (above 1980000 ms, 10% over the unextended 1800000 ms, and below 2700000 ms) and 0 at 2850000..2950000 ms (above 2700000 ms, below 3000000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704980,
+      "name": "Darkrider (spell penetration, level 60)",
+      "variant": "spell_pen",
+      "label_suffix": "spell_pen",
+      "quote": "and increases your spell penetration by ${-($m3)}, scaling with level.",
+      "trigger_spell": 803671,
+      "gate_spell": 704980,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 150,
+      "expected": 150,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          976,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          976,
+          0,
+          150
+        ]
+      ],
+      "evidence_metric": "spell_resist_chance",
+      "shifted_control": {
+        "aura": [
+          976,
+          0
+        ],
+        "amount": 150,
+        "shift": 60,
+        "shift_spell": [
+          704980,
+          2
+        ],
+        "school": 5,
+        "tolerance_share": 0.05,
+        "discrimination_share": 0.5,
+        "source": "the shift is -(704980 Effect[2]) at the caster level; equality within 5% of the control span separates a penetration 10% off the shift (54 or 66 at level 60) under a resist chance linear in resistance, and at least half the span below the control excludes no penetration and any penetration of half the shift or less"
+      },
+      "observe_source": "Darkrider 704980 Effect[2] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 124 (Fire, Nature, Frost, Shadow, Arcane), EffectBasePoints -1, EffectDieSides 1, EffectRealPointsPerLevel -1.0 (server DBC): -1 + L x -1 + 1 = -L at level 60. Unit::GetEffectiveResistChance adds the caster's MOD_TARGET_RESISTANCE total to the victim's resistance before the floor at 0, so a learned 704980 must read the resist chance of a resistance lowered by L. Fixture: Shadow Protection 976 on the dummy at 150 by set_aura amount, read in every arm (150, 150 - L, 150); Mark of Zeliek 803671 is the harmless self cast in both phases. Shape of Felsworn Unphased 803645 spell_pen (D-110)."
     }
   ],
   "player_observations": [],
