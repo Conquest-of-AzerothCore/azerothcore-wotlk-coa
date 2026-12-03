@@ -24309,6 +24309,59 @@
       "void_on_cast_failure": true,
       "parts": 3,
       "expected_source": "801054 Effect[1] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), misc 127 (every school), BasePoints 9 + 1 = 10 ($s2): the caster's critical damage dealt rises by 10%, the same aura and amount as Brute Strength 680723 (crit_damage, 1.1 proven). The Sever strike 501505 is cast at the dummy with every hit forced to a melee critical, in a control arm without 801054 and a treatment arm with the aura 801054 set before each trial; the ratio of the mean critical hits is 1.1."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504581,
+      "name": "Dread (Annihilation scales with the Infernal Strike modifiers)",
+      "variant": "scales_infernal_strike",
+      "label_suffix": "scales_infernal_strike",
+      "quote": "Scales with modifiers to Infernal Strike.",
+      "expected": 1.1,
+      "observe_spell": 504581,
+      "cast_power": 1000,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 166,
+      "parts": 6,
+      "void_on_cast_failure": true,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706502,
+            1
+          ],
+          [
+            712294,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            706502,
+            1
+          ],
+          [
+            712294,
+            1
+          ]
+        ],
+        "learn": [
+          805695
+        ]
+      },
+      "expected_source": "805695 Mutilation Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% on the Infernal Strike class mask (entry 805695 damage_infernal proves it on Infernal Strike 801016); Annihilation 504581 shares that mask (claim 180). Non-critical Annihilation hits at the dummy with the aura 712294 set before every trial, without and with 805695 learned: mean ratio 1.1."
     }
   ],
   "player_observations": [],
