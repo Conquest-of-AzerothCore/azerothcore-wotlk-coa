@@ -825,6 +825,50 @@
         }
       },
       "internal_cooldown_ms": 5000
+    },
+    {
+      "aura": 573034,
+      "name": "Demonfire Retaliation (attacked: Demonfire stack)",
+      "tooltip": "Grants you a $h% chance to generate a stack of |cffff9933Demonfire|r when attacked.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "trigger_text": "when attacked",
+      "event_metric": "aura_stacks",
+      "stack_aura": 500906,
+      "stack_set": 0,
+      "stack_per_cast": 0,
+      "stack_cap": 6,
+      "events_per_proc": 1,
+      "proc_spell": 500906,
+      "proc_spell_source": "Proc of 573034 calls Gain(player, 1) (AscensionXorothEvents.cpp:149-150), which adds one stack of Demonfire 500906 up to the cap of 6 (AscensionXoroth.cpp:144-153); the stack read after a strike counts the procs.",
+      "attempt_auras": [
+        {
+          "spell": 500906,
+          "stacks": 0,
+          "source": "Demonfire 500906 set to 0 before every strike: the stack read after the strike counts the grants of one stack each (aura_stacks events, ADR 1279); a read at the 6-stack cap would void the part."
+        }
+      ],
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql:97-98): Check case 573034 (AscensionXorothEvents.cpp:63-64) passes (damage || block || parry || dodge) on an incoming hit and rolls Chance(player, 573034): the DBC ProcChance 30 (spell_proc.Chance 100, rev_20261003_10, so the script roll is the only one); Proc (AscensionXorothEvents.cpp:149-150) casts nothing and gains one Demonfire stack. spell_proc ProcFlags 1048575 (rev_20260909_07:11) includes PROC_FLAG_TAKEN_SPELL_MAGIC_DMG_CLASS_NEG, which Light of the Naaru 41394 (DmgClass magic, Holy) carries; HitMask 63 became 9331 (rev_20260909_08). Trigger: a stationary striker (creature 36) casts Light of the Naaru 41394 at the caster, full health before every strike; each landed damage event is one trial (a fully resisted hit is neither a trial nor a roll). Guards in the verdict: melee swings taken from the striker 0 and spell_log_count 975011 from the striker 0.",
+      "dbc": {
+        "573034": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "573034": {
+          "ProcFlags": 1048575,
+          "Cooldown": 0
+        }
+      },
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
