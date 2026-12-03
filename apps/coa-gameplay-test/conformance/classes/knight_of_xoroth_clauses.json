@@ -85,8 +85,14 @@
   {
     "spell": 92104,
     "clause": "Can only occur once every 3 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92104 proc_rate blocked volley"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p8",
+    "dropped_labels": []
   },
   {
     "spell": 92104,
@@ -407,15 +413,18 @@
     "clause": "Damage dealt by the Imp has a $h% chance to reduce the enemy's melee",
     "labels": [
       "300398 effect_value #3",
-      "300398 behaviour_metric_delta famine_chance_a",
-      "300398 behaviour_metric_delta famine_chance_b",
-      "300398 behaviour_metric_delta famine_chance_c"
+      "300398 behaviour_metric_delta famine_chance"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p7",
-    "dropped_labels": []
+    "source_prove": "pool20",
+    "dropped_labels": [
+      "300398 behaviour_metric_delta famine_chance_a",
+      "300398 behaviour_metric_delta famine_chance_b",
+      "300398 behaviour_metric_delta famine_chance_c"
+    ],
+    "reason": "The three famine_chance samples a, b and c judged each point estimate within a widened +-0.05 band (M-11-A3: the 99% interval of each run left the 18-22% band). They are replaced by famine_chance, 20 pooled parts whose 99% interval must lie inside the band."
   },
   {
     "spell": 300398,
@@ -439,25 +448,42 @@
       "300398 effect_value #6",
       "300398 effect_value 803255e0 #7",
       "300398 spell_duration 803255 #8",
-      "300398 behaviour_metric_delta conquest_chance_a",
-      "300398 behaviour_metric_delta conquest_chance_b",
-      "300398 behaviour_metric_delta conquest_chance_c",
-      "300398 behaviour_metric_delta conquest_applied"
+      "300398 behaviour_metric_delta conquest_applied",
+      "300398 behaviour_metric_delta conquest_chance"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p7",
-    "dropped_labels": []
+    "source_prove": [
+      "p7",
+      "pool20"
+    ],
+    "dropped_labels": [
+      "300398 behaviour_metric_delta conquest_chance_a",
+      "300398 behaviour_metric_delta conquest_chance_b",
+      "300398 behaviour_metric_delta conquest_chance_c"
+    ],
+    "reason": "The three conquest_chance samples a, b and c judged each point estimate within a widened +-0.05 band (M-11-A3: the 99% interval of each run left the 18-22% band). They are replaced by conquest_chance, 20 pooled parts whose 99% interval must lie inside the band."
   },
   {
     "spell": 300398,
     "clause": "Damage dealt by the Imp has a $h% chance to heal you for ${$803254m1+$803254ppl1+$AP*.1} health.",
     "labels": [
       "300398 effect_value #9",
-      "300398 effect_value 803254e0 #10"
+      "300398 effect_value 803254e0 #10",
+      "300398 behaviour_metric_delta war_chance",
+      "300398 behaviour_metric_delta war_heal_lands",
+      "300398 behaviour_metric_delta war_heal_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "e31",
+      "war20"
+    ],
+    "dropped_labels": [],
+    "reason": "Effect half proven after F8 (prove e31, ok in both runs); the chance label (300398 effect_value #9, the $h token of the proc) is unmodelled and waits for E8b's pooled chance entry and its value_links row (M-11-A3), so the claim stays unproven until then."
   },
   {
     "spell": 300963,
@@ -732,9 +758,21 @@
     "labels": [
       "500578 effect_value #0",
       "500578 effect_value 500605e0 #1",
-      "500578 spell_duration 500605 #2"
+      "500578 spell_duration 500605 #2",
+      "500578 behaviour_metric_delta partners_chance",
+      "500578 behaviour_metric_delta partners_applied",
+      "500578 behaviour_metric_delta partners_amount",
+      "500578 behaviour_metric_delta partners_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "e52",
+      "part36"
+    ],
+    "dropped_labels": [],
+    "reason": "Effect half proven after F8 (prove e52, ok in both runs); the chance label (500578 effect_value #0, the $h token of the proc) is unmodelled and waits for E8b's pooled chance entry and its value_links row (M-11-A3), so the claim stays unproven until then."
   },
   {
     "spell": 501505,
@@ -1905,8 +1943,14 @@
   {
     "spell": 704971,
     "clause": "Can only occur once every 5 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704971 proc_rate blocked volley"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p8",
+    "dropped_labels": []
   },
   {
     "spell": 704972,
@@ -2172,8 +2216,15 @@
   {
     "spell": 704994,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704994 behaviour_metric_delta allylearn_b_ap",
+      "704994 behaviour_metric_delta allylearn_b_aura_704994"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e156",
+    "dropped_labels": []
   },
   {
     "spell": 704997,
@@ -2768,13 +2819,18 @@
     "spell": 707388,
     "clause": "Increases the critical strike chance of Gore by $s1%",
     "labels": [
-      "707388 behaviour_metric_delta crit_gore"
+      "707388 behaviour_metric_delta crit_gore",
+      "707388 behaviour_crit_rate gore_crit_rate"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q01",
-    "reason": "Integration I-10 aligns the row with the audit: 707388 behaviour_metric_delta crit_gore is ok (q01, i1) but reads the scripted crit chance of the spell (spell_done_crit_chance_scripted, 0 before and 30 after), a data read, so the audit classes the claim as data; a rate read over real hits is the pilot of E7a (Q-e7a-2, Q-kx-11)."
+    "source_prove": [
+      "q01",
+      "g203"
+    ],
+    "reason": "Integration I-10 aligns the row with the audit: 707388 behaviour_metric_delta crit_gore is ok (q01, i1) but reads the scripted crit chance of the spell (spell_done_crit_chance_scripted, 0 before and 30 after), a data read, so the audit classes the claim as data; a rate read over real hits is the pilot of E7a (Q-e7a-2, Q-kx-11).",
+    "dropped_labels": []
   },
   {
     "spell": 707388,
@@ -3015,9 +3071,14 @@
     "spell": 707839,
     "clause": "Increases the critical strike chance of Gore by $s1%",
     "labels": [
-      "707839 effect_value e0 #0"
+      "707839 effect_value e0 #0",
+      "707839 behaviour_crit_rate gore_crit_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g220",
+    "dropped_labels": []
   },
   {
     "spell": 707839,
@@ -3527,13 +3588,17 @@
     "clause": "@ifknown:704997:Infernal Strike blasts nearby enemies affected by this for bonus Fire damage.:ifknown@",
     "labels": [
       "704997 script_hit 801037",
-      "573448 effect_value #2"
+      "573448 blast_count behaviour_fixed_count",
+      "573448 behaviour_metric_delta blast_unmarked"
     ],
     "kind": "claim",
-    "evidence": "unproven",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "e5b-15",
-    "reason": "The effect_value label #2 of the blast amount (801037, $801037m1*$<scalingbp>+$spfi*0.1+$AP*0.05) is unreadable in C0 (272 measured, no model); the blast is judged by the script_hit of 704997: 40 and 38 usable hits of 801037 on the marked dummy, mean 65.5 and 67.8 against the model 66.25 (99% interval), 0 hits in the control arm without 704997 (prove e5b-15) Integration I-8 (M-9-E8): held unproven. The clause also promises \"nearby enemies\" (the chain beyond the marked target), which no label proves (E5b gaps.md); the label 573448 effect_value #2 stays on the row, unreadable in C0, so the row does not count until E6a adds the count half. Integration I-10 aligns the row with the audit: E7a read the chain count (blast_count ok x2) but blast_unmarked alerts x2 (an unmarked enemy behind the caster is blasted, fix note unbound-inferno-unmarked-targets.md), no label was added and 573448 effect_value #2 stays unreadable, so the claim stays unproven."
+    "source_prove": "e258d",
+    "reason": "The clause \"Infernal Strike blasts nearby enemies affected by this for bonus Fire damage.\" states no amount; effect_value #2 is the amount of the blast 801037 ($801037m1*$<scalingbp>+$spfi*0.1+$AP*0.05), a value that claim 157 (704997, same sentence with the amount) states and proves by blast_cast, and 704997 script_hit 801037 still reads the hits (mentor M-11-B1, label drop by the claim text, guide 11.1).",
+    "dropped_labels": [
+      "573448 effect_value #2"
+    ]
   },
   {
     "spell": 801061,
