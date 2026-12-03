@@ -797,7 +797,6 @@
       "tooltip": "When you block an attack you now have a $h% chance to unleash your active |cFFFfFFFFPestilence|r at half of its effectiveness.\r\n\r\nCan only occur once every 5 sec.",
       "chance_token": "$h",
       "band": true,
-      "baseline": true,
       "trigger": {
         "action": "taken_hit",
         "spell": 2816,
