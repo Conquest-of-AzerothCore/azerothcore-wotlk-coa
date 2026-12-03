@@ -26738,11 +26738,607 @@
         ]
       },
       "observe_source": "Doom 802602 Effect[0] aura 56 TRANSFORM and Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 49 + 1 = +50% ($s2), DurationIndex 18 = 20000 ms, ManaCost 500 (50 Rage), RecoveryTime 60000. Ignite 802608 StackAmount 6: each Doomguard auto attack adds a stack and refreshes its 6 s duration, so after 5 swing intervals of melee the dummy carries 6 stacks. Control: 0 stacks."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Famine (damage dealt by the Imp has a 20% chance to slow the enemy, sample a)",
+      "variant": "famine_chance_a",
+      "label_suffix": "famine_chance_a",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802344,
+      "attack_swings": 480,
+      "gate_spell": 802344,
+      "gate_cast": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 520418,
+        "entry": 510100
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 0.2,
+        "tolerance": 0.05,
+        "least": 600,
+        "source": "ProcChance 20 of the Lesser aura (DBC), tooltip $h"
+      },
+      "observe_source": "AscensionXorothAbilities.cpp:602-608, AscensionXorothEvents.cpp:25-45, 202-211: with Impish Pestilence 300398 known, a cast of Pestilence of Famine 802344 puts Lesser Pestilence of Famine on the Greater Imp 510100; each damaging hit of the imp then rolls the DBC ProcChance 20 of the Lesser aura ($h) and Withered 520418 is cast (reduce the enemy melee and ranged attack speed). The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (pet_melee_hits). Control phase: Pestilence of Famine not yet cast, no Lesser aura, 0 casts of 520418. Treatment phase: a real cast of 802344; the casts of 520418 per melee hit of the imp are the proc rate, 20%."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Famine (damage dealt by the Imp has a 20% chance to slow the enemy, sample b)",
+      "variant": "famine_chance_b",
+      "label_suffix": "famine_chance_b",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802344,
+      "attack_swings": 480,
+      "gate_spell": 802344,
+      "gate_cast": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 520418,
+        "entry": 510100
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 0.2,
+        "tolerance": 0.05,
+        "least": 600,
+        "source": "ProcChance 20 of the Lesser aura (DBC), tooltip $h"
+      },
+      "observe_source": "AscensionXorothAbilities.cpp:602-608, AscensionXorothEvents.cpp:25-45, 202-211: with Impish Pestilence 300398 known, a cast of Pestilence of Famine 802344 puts Lesser Pestilence of Famine on the Greater Imp 510100; each damaging hit of the imp then rolls the DBC ProcChance 20 of the Lesser aura ($h) and Withered 520418 is cast (reduce the enemy melee and ranged attack speed). The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (pet_melee_hits). Control phase: Pestilence of Famine not yet cast, no Lesser aura, 0 casts of 520418. Treatment phase: a real cast of 802344; the casts of 520418 per melee hit of the imp are the proc rate, 20%."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Famine (damage dealt by the Imp has a 20% chance to slow the enemy, sample c)",
+      "variant": "famine_chance_c",
+      "label_suffix": "famine_chance_c",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802344,
+      "attack_swings": 480,
+      "gate_spell": 802344,
+      "gate_cast": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 520418,
+        "entry": 510100
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 0.2,
+        "tolerance": 0.05,
+        "least": 600,
+        "source": "ProcChance 20 of the Lesser aura (DBC), tooltip $h"
+      },
+      "observe_source": "AscensionXorothAbilities.cpp:602-608, AscensionXorothEvents.cpp:25-45, 202-211: with Impish Pestilence 300398 known, a cast of Pestilence of Famine 802344 puts Lesser Pestilence of Famine on the Greater Imp 510100; each damaging hit of the imp then rolls the DBC ProcChance 20 of the Lesser aura ($h) and Withered 520418 is cast (reduce the enemy melee and ranged attack speed). The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (pet_melee_hits). Control phase: Pestilence of Famine not yet cast, no Lesser aura, 0 casts of 520418. Treatment phase: a real cast of 802344; the casts of 520418 per melee hit of the imp are the proc rate, 20%."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Conquest (damage dealt by the Imp has a 20% chance to weaken the enemy magic damage, sample a)",
+      "variant": "conquest_chance_a",
+      "label_suffix": "conquest_chance_a",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 801053,
+      "attack_swings": 480,
+      "gate_spell": 801053,
+      "gate_cast": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 803255,
+        "entry": 510100
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 0.2,
+        "tolerance": 0.05,
+        "least": 600,
+        "source": "ProcChance 20 of the Lesser aura (DBC), tooltip $h"
+      },
+      "observe_source": "AscensionXorothAbilities.cpp:602-608, AscensionXorothEvents.cpp:25-45, 202-211: with Impish Pestilence 300398 known, a cast of Pestilence of Conquest 801053 puts Lesser Pestilence of Conquest on the Greater Imp 510100; each damaging hit of the imp then rolls the DBC ProcChance 20 of the Lesser aura ($h) and Lesser Pestilence of Conquest 803255 803255 is cast (reduce the enemy Magic Damage dealt). The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (pet_melee_hits). Control phase: Pestilence of Conquest not yet cast, no Lesser aura, 0 casts of 803255. Treatment phase: a real cast of 801053; the casts of 803255 per melee hit of the imp are the proc rate, 20%."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Conquest (damage dealt by the Imp has a 20% chance to weaken the enemy magic damage, sample b)",
+      "variant": "conquest_chance_b",
+      "label_suffix": "conquest_chance_b",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 801053,
+      "attack_swings": 480,
+      "gate_spell": 801053,
+      "gate_cast": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 803255,
+        "entry": 510100
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 0.2,
+        "tolerance": 0.05,
+        "least": 600,
+        "source": "ProcChance 20 of the Lesser aura (DBC), tooltip $h"
+      },
+      "observe_source": "AscensionXorothAbilities.cpp:602-608, AscensionXorothEvents.cpp:25-45, 202-211: with Impish Pestilence 300398 known, a cast of Pestilence of Conquest 801053 puts Lesser Pestilence of Conquest on the Greater Imp 510100; each damaging hit of the imp then rolls the DBC ProcChance 20 of the Lesser aura ($h) and Lesser Pestilence of Conquest 803255 803255 is cast (reduce the enemy Magic Damage dealt). The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (pet_melee_hits). Control phase: Pestilence of Conquest not yet cast, no Lesser aura, 0 casts of 803255. Treatment phase: a real cast of 801053; the casts of 803255 per melee hit of the imp are the proc rate, 20%."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Conquest (damage dealt by the Imp has a 20% chance to weaken the enemy magic damage, sample c)",
+      "variant": "conquest_chance_c",
+      "label_suffix": "conquest_chance_c",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 801053,
+      "attack_swings": 480,
+      "gate_spell": 801053,
+      "gate_cast": true,
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 803255,
+        "entry": 510100
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "pet_melee_hits",
+        "fields": {},
+        "ratio": 0.2,
+        "tolerance": 0.05,
+        "least": 600,
+        "source": "ProcChance 20 of the Lesser aura (DBC), tooltip $h"
+      },
+      "observe_source": "AscensionXorothAbilities.cpp:602-608, AscensionXorothEvents.cpp:25-45, 202-211: with Impish Pestilence 300398 known, a cast of Pestilence of Conquest 801053 puts Lesser Pestilence of Conquest on the Greater Imp 510100; each damaging hit of the imp then rolls the DBC ProcChance 20 of the Lesser aura ($h) and Lesser Pestilence of Conquest 803255 803255 is cast (reduce the enemy Magic Damage dealt). The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (pet_melee_hits). Control phase: Pestilence of Conquest not yet cast, no Lesser aura, 0 casts of 803255. Treatment phase: a real cast of 801053; the casts of 803255 per melee hit of the imp are the proc rate, 20%."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Famine (Withered slows the enemy melee and ranged attack speed by 20%)",
+      "variant": "withered_attack_time",
+      "label_suffix": "withered_attack_time",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "tolerance": 0.005,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 520418,
+      "cast_in_before": false,
+      "gate_spell": 300398,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2400.0,
+      "expected_ratio": 1.2,
+      "learn": [
+        520418
+      ],
+      "observe_source": "Withered 520418 Effect[0] aura 192 MOD_MELEE_RANGED_HASTE, BasePoints -21 + 1 = -20% ($520418s1): the attack time of the dummy (2000 ms) is raised by 20% under it (attack time x 1.20, the percent-modifier semantics of ApplyAttackTimePercentMod), 2400 ms. The aura is cast at the dummy by the caster (a real cast) in the treatment phase only; the proc that casts it from the imp is the famine_chance entry."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Famine (the imp applies Withered to the enemy)",
+      "variant": "famine_applied",
+      "label_suffix": "famine_applied",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802344,
+      "attack_swings": 60,
+      "gate_spell": 802344,
+      "gate_cast": true,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 520418
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Lesser Pestilence on the Greater Imp (cast of 802344 with Impish Pestilence 300398 known) makes the imp's damaging hits cast Withered 520418 at the enemy (AscensionXorothEvents.cpp:202-211, ProcChance 20). The imp is raised once by a real cast of 520661 with its spells off and melees the dummy for 60 swing intervals in both phases (about 100 hits): without the Pestilence cast, 0 applications of 520418 on the dummy; after it, at least one."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of Conquest (the imp applies the magic damage reduction to the enemy)",
+      "variant": "conquest_applied",
+      "label_suffix": "conquest_applied",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 801053,
+      "attack_swings": 60,
+      "gate_spell": 801053,
+      "gate_cast": true,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 803255
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Lesser Pestilence on the Greater Imp (cast of 801053 with Impish Pestilence 300398 known) makes the imp's damaging hits cast Lesser Pestilence of Conquest 803255 at the enemy (AscensionXorothEvents.cpp:202-211, ProcChance 20). The imp is raised once by a real cast of 520661 with its spells off and melees the dummy for 60 swing intervals in both phases (about 100 hits): without the Pestilence cast, 0 applications of 803255 on the dummy; after it, at least one."
     }
   ],
   "value_links": [
     {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"},
-    {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"}
+    {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"},
+    {"label": "300398 effect_value #3", "checked_by": ["300398 behaviour_metric_delta famine_chance_a", "300398 behaviour_metric_delta famine_chance_b", "300398 behaviour_metric_delta famine_chance_c"], "arithmetic": "$h of Pestilence of Famine's Lesser aura 802603 = its DBC ProcChance 20 (the roll in the class event handler, AscensionXorothEvents.cpp:52, roll_chance_i(ProcChance)). The three famine_chance entries measure it as the casts of Withered 520418 by the Greater Imp per melee hit of the imp with 802603 on it: 0.182/0.210/0.192 in run 1 and 0.189/0.198/0.207 in run 2, each over about 775 hits and judged within +-0.05 of 0.20 (pooled 913 casts in 4654 hits, 0.196)."},
+    {"label": "300398 effect_value #6", "checked_by": ["300398 behaviour_metric_delta conquest_chance_a", "300398 behaviour_metric_delta conquest_chance_b", "300398 behaviour_metric_delta conquest_chance_c"], "arithmetic": "$h of Pestilence of Conquest's Lesser aura 802605 = its DBC ProcChance 20 (AscensionXorothEvents.cpp:52). The three conquest_chance entries measure it as the casts of 803255 by the Greater Imp per melee hit of the imp with 802605 on it: 0.227/0.231/0.171 in run 1 and 0.211/0.169/0.200 in run 2, each over about 775 hits and judged within +-0.05 of 0.20 (pooled 941 casts in 4650 hits, 0.202)."}
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
