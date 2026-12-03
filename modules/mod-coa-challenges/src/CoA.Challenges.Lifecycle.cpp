@@ -488,14 +488,6 @@ namespace CoAChallenges
                 "{} requires you to be in High Risk.", ChallengeName(challengeID));
             return 12; // RULE_BROKEN
         }
-        if (CoAParse::ListContains(ChallengeRules(challengeID), "CHALLENGE_RULES_TYPE_PVE_ONLY")
-            && !AscensionRulesets::Has(player, AscensionRulesets::Ruleset::PvE)
-            && !AscensionRulesets::CanApply(player, AscensionRulesets::Ruleset::PvE))
-        {
-            ChatHandler(player->GetSession()).PSendSysMessage(
-                "{} requires PvE Mode, and your ruleset can't change right now.", ChallengeName(challengeID));
-            return 12; // RULE_BROKEN
-        }
         // Multi-level challenges are difficulty picks, not a ladder: any level can be
         // entered straight away (Adventure Mode at level 30 without ever completing
         // level 1, as on Ascension). Levels are not shortcuts either - rewards are paid
