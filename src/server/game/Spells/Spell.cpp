@@ -7186,6 +7186,9 @@ SpellCastResult Spell::CheckCasterAuras(bool preventionOnly) const
                 // Hand of Freedom, can be used while sapped and while under fear-mechanic stuns (e.g. Intimidating Shout primary target)
                 if (sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 1044)
                     mask |= (1ULL << MECHANIC_SAPPED) | (1ULL << MECHANIC_FEAR);
+                // Burning Rage (Knight of Xoroth), usable under Gouge-type knockout stuns
+                if (sSpellMgr->GetFirstSpellInChain(m_spellInfo->Id) == 520295)
+                    mask |= 1ULL << MECHANIC_KNOCKOUT;
                 Unit::AuraEffectList const& stunAuras = m_caster->GetAuraEffectsByType(SPELL_AURA_MOD_STUN);
                 for (Unit::AuraEffectList::const_iterator i = stunAuras.begin(); i != stunAuras.end(); ++i)
                 {
@@ -7251,6 +7254,9 @@ SpellCastResult Spell::CheckCasterAuras(bool preventionOnly) const
                                     // Hand of Freedom, can be used while sapped and while under fear-mechanic stuns (e.g. Intimidating Shout primary target)
                                     if (sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 1044)
                                         mask |= (1ULL << MECHANIC_SAPPED) | (1ULL << MECHANIC_FEAR);
+                                    // Burning Rage (Knight of Xoroth), usable under Gouge-type knockout stuns
+                                    if (sSpellMgr->GetFirstSpellInChain(m_spellInfo->Id) == 520295)
+                                        mask |= 1ULL << MECHANIC_KNOCKOUT;
 
                                     if (!usableInStun || !(auraInfo->GetAllEffectsMechanicMask() & mask))
                                         return SPELL_FAILED_STUNNED;
