@@ -2687,6 +2687,118 @@
       "expected": 20,
       "expected_gain": 0,
       "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20 = $707821u, DurationIndex 3 = $707821d); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) casts 707821 on a critical hit or a kill by the player. At 20 stacks (harness set_aura) a forced-critical Broad Sweep 504182 adds nothing after the learn: the stack count stays 20, so the stacking stops at $707821u."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 704322,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          707821,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "quote": "your next auto attack deals an additional 500% Weapon Damage, consuming the stacks.",
+      "name": "Favor (the auto attack at 20 stacks adds a 500% weapon damage hit)",
+      "variant": "auto_hit",
+      "label_suffix": "auto_hit",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 712476,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "observe_source": "704322 Favor; 712476 Favor Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% (Spell.dbc); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) removes 707821 and casts 712476 on the target of a main-hand auto attack made at 20 stacks. 20 stacks of 707821 are a harness set_aura precondition. One auto-attack swing at the dummy with 20 stacks: 712476 damage events 0 before the learn, 1 after."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 704322,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          707821,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "quote": "your next auto attack deals an additional 500% Weapon Damage, consuming the stacks.",
+      "name": "Favor (the extra hit is 500% weapon damage, 5 times the auto attack)",
+      "variant": "auto_ratio",
+      "label_suffix": "auto_ratio",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712476,
+        "target": "dummy"
+      },
+      "force_crit": "melee",
+      "player_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "same_arm_ratio": {
+        "metric": "melee_damage_total",
+        "fields": {
+          "hand": 0,
+          "critical": true
+        },
+        "ratio": 5,
+        "tolerance": 0.5,
+        "least": 1,
+        "source": "712476 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% Weapon Damage, against the main-hand auto attack at 100% weapon damage, both forced critical, same armour and the same attack power fixture"
+      },
+      "observe_source": "704322 Favor; 712476 Favor Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% (Spell.dbc); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) removes 707821 and casts 712476 on the target of a main-hand auto attack made at 20 stacks. 20 stacks of 707821 are a harness set_aura precondition. The 712476 damage total over the same swing's main-hand auto attack total is 5 (500% of weapon damage against 100%)."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 704322,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          707821,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "quote": "your next auto attack deals an additional 500% Weapon Damage, consuming the stacks.",
+      "name": "Favor (the auto attack consumes the 20 stacks)",
+      "variant": "auto_consume",
+      "label_suffix": "auto_consume",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "before_expected": 20,
+      "expected": 0,
+      "after_at_least": 0,
+      "after_at_most": 1,
+      "observe_source": "704322 Favor; 712476 Favor Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 499 + 1 = 500% (Spell.dbc); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) removes 707821 and casts 712476 on the target of a main-hand auto attack made at 20 stacks. 20 stacks of 707821 are a harness set_aura precondition. Stacks of 707821 read 20 before the learn (the auto attack consumes nothing) and 0 after (1 at most: a natural critical hit of the same swing re-grants one stack after the consumption)."
     }
   ],
   "player_observations": [],
