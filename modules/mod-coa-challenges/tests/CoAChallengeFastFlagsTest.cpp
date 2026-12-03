@@ -175,7 +175,7 @@ TEST(CoAFastFlags, ConcurrentDisjointDomainUpdates)
     {
         for (int i = 0; i < iterations; ++i)
         {
-            uint8_t const val = (i & 1) ? FLAG_CURSES_TRACKED : 0u;
+            uint8_t const val = (i & 1) ? FLAG_CURSES_TRACKED : uint8_t(0);
             for (uint32_t const g : guids)
                 table.UpdateBits(g, FLAG_CURSES_TRACKED, val);
         }
