@@ -24558,7 +24558,1163 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706565,
+      "name": "Hellfire Reprimand (the Firebolt debuff lowers the enemy's attack power by 190)",
+      "variant": "reprimand_ap",
+      "label_suffix": "reprimand_ap",
+      "quote": "and reducing enemy attack power by ${-($578318m1+$578318ppl1)} for $578318d.",
+      "trigger_spell": 60235,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          578318,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 801,
+      "expected": 611,
+      "expected_gain": -190,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "578318 Effect[0] APPLY_AURA 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT (SpellAuraDefines.h:395), BasePoints -16 + int((60 - BaseLevel 10) x RealPointsPerLevel -3.5) = -191, plus DieSides 1 = -190 (SpellInfo.cpp CalcValue; server DBC set /srv/coa/server-data/dbc), cast on the target by the imp's proc (AscensionXorothEvents.cpp:201). The tooltip's ${-($578318m1+$578318ppl1)} shows -(-16 - 3.5 x 1) with a display negation of a negative amount: the stated 190-point reduction. The dummy's attack power is read before and after the aura is set on it (AP Test 56412 on the dummy holds a floor of 801, the Bone Ward 681529 read shape): the gain must be -190. The proc rate is measured by 706565 proc_rate (e5a-185)."
+    },
+    {
+      "spell": 801065,
+      "name": "Forgefiend's Bulwark (Enrage 801019 raises damage dealt by 10%)",
+      "kind": "hit_ratio",
+      "variant": "enrage_damage",
+      "label_suffix": "enrage_damage",
+      "quote": "increasing your damage dealt by $801019s1% for $801019d.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801019,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.1,
+      "expected_source": "801019 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (all schools), BasePoints 9 + DieSides 1 = +10% ($801019s1; server DBC set /srv/coa/server-data/dbc), the aura the Bulwark proc casts on the player (AscensionXorothEvents.cpp:186). Seeking Flame 560668 damage at the dummy over 40 casts in the control arm and 40 in the treatment arm with Enrage 801019 set before every trial; the class tuning aura 887005 (-20%) is in both arms and cancels in the ratio. Penetration 823764 keeps resists out of both arms. The proc rate and the block, parry and dodge trials are measured by the 801065 proc entries."
+    },
+    {
+      "spell": 300963,
+      "name": "Hellbringer (a real Seeking Flame hit with Runic Power also learned stays +3%, not +6%)",
+      "kind": "hit_ratio",
+      "variant": "stack_cap_hit",
+      "label_suffix": "stack_cap_hit",
+      "quote": "Does not stack with similar effects.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "cast_wait_ms": 2000,
+      "weapon_set": "Hellfire",
+      "control": {
+        "learn": [
+          300963
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          300963,
+          300944
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.0,
+      "expected_source": "300963 Effect[0] 65 APPLY_AREA_AURA_RAID, aura 79 MOD_DAMAGE_PERCENT_DONE misc 127, BasePoints 2 + 1 = +3%; 300944 Runic Power Effect[0] the same aura, +3%; both in spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, pending_db_world/rev_20260922_27_raid_damage_percent_group.sql). Real Seeking Flame 560668 hits at the dummy: control arm with 300963 alone, treatment arm with 300944 learned as well; the damage events (an event metric) must keep the same per-hit mean, ratio 1.0; a server that stacked the two would read 1.0609 / 1.03 = 1.03 against the control. The stack_cap entry of this spell reads the in-process spell_damage_done and stays a readback."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 573036,
+      "name": "Hellfire Striker (melee hit chance +3%)",
+      "variant": "hit_chance",
+      "label_suffix": "hit_chance",
+      "quote": "Increases your critical strike and hit chance by $s1%.",
+      "gate_spell": 573036,
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.05,
+      "observe_source": "573036 Effect[1] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT BasePoints 2 + 1 = +3% ($s1; server DBC set /srv/coa/server-data/dbc); StatSystem.cpp:1040 adds it to m_modMeleeHitChance, which the metric reads on the caster before and after the learn: +3 points (the same read as the crit_chance entry)."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 704951,
+      "name": "Render (melee haste rating 30% of Strength)",
+      "variant": "haste_rating",
+      "label_suffix": "haste_rating",
+      "quote": "Increases your melee haste rating by $s1% of your Strength.",
+      "gate_spell": 704951,
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 17
+      },
+      "before_expected": 0,
+      "expected": 38,
+      "expected_gain": 38,
+      "tolerance": 1,
+      "observe_source": "704951 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT MiscValue 131072 (1 << 17 = CR_HASTE_MELEE), BasePoints 29 + 1 = 30% ($s1) of Strength; the reference character's Strength is 128 (class file reference_stats stat 0): 30% x 128 = 38.4, an integer rating 38. The melee haste rating field (PLAYER_FIELD_COMBAT_RATING_1 + 17) is read on the caster before and after the learn."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 707388,
+      "name": "Consuming Blade (expertise +5)",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and your expertise by $s2.",
+      "gate_spell": 707388,
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "observe_source": "707388 Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE BasePoints 4 + 1 = +5 ($s2; server DBC set). PLAYER_EXPERTISE of the caster is read before and after the learn: +5."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 707839,
+      "name": "Consuming Blade (rank 2, expertise +10)",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and your expertise by $s2.",
+      "gate_spell": 707839,
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0,
+      "observe_source": "707839 Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE BasePoints 9 + 1 = +10 ($s2; server DBC set). PLAYER_EXPERTISE of the caster is read before and after the learn: +10."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 800702,
+      "name": "Hellknight (movement speed with one stack)",
+      "variant": "run_speed_1",
+      "label_suffix": "run_speed_1",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800702,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1.05,
+      "expected_gain": 0.050000000000000044,
+      "tolerance": 0.001,
+      "observe_source": "800703 (the aura the Hellknight 800702 casts, StackAmount 5, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN BasePoints -6 + 1 = -5 ($s1), Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE Physical, Effect[2] aura 290 MOD_CRIT_PCT BasePoints 0 + 1 = 1 ($s3), server DBC set), cast by AscensionXorothEvents.cpp:192-193. One stack set on the caster after the learn; the caster's run speed rate is read before and after: 1 and 1.05 expected by the tooltip's movement speed words ($s1 = 5%).",
+      "after_auras": [
+        [
+          800703,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "spell": 800702,
+      "name": "Hellknight (critical strike chance +1% per stack, three stacks)",
+      "variant": "crit_stacks_3",
+      "label_suffix": "crit_stacks_3",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800702,
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.05,
+      "observe_source": "800703 (the aura the Hellknight 800702 casts, StackAmount 5, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN BasePoints -6 + 1 = -5 ($s1), Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE Physical, Effect[2] aura 290 MOD_CRIT_PCT BasePoints 0 + 1 = 1 ($s3), server DBC set), cast by AscensionXorothEvents.cpp:192-193. Three stacks set on the caster after the learn; the melee critical strike chance is read before and after: +3 points ($s3 = 1% x 3 stacks).",
+      "after_auras": [
+        [
+          800703,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 800702,
+      "name": "Hellknight (Physical damage +1% per stack, five stacks)",
+      "kind": "hit_ratio",
+      "variant": "phys_stacks_5",
+      "label_suffix": "phys_stacks_5",
+      "weapon_set": "War",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "observe_spell": 800340,
+      "cast_power": 1000,
+      "learn": [
+        800340
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800703,
+            5
+          ]
+        ]
+      },
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 4,
+      "expected": 1.05,
+      "expected_source": "800703 (the aura the Hellknight 800702 casts, StackAmount 5, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN BasePoints -6 + 1 = -5 ($s1), Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE Physical, Effect[2] aura 290 MOD_CRIT_PCT BasePoints 0 + 1 = 1 ($s3), server DBC set), cast by AscensionXorothEvents.cpp:192-193. Five stacks set on the caster in the treatment arm: aura 79 misc 1 = Physical +1% per stack = +5% on a Physical hit of 800340, the class tuning aura 887005 in both arms."
+    },
+    {
+      "spell": 524920,
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "name": "Burning Blade (each critical strike sends a line of fire: 7 lines at attack power 416)",
+      "variant": "line_damage",
+      "label_suffix": "line_damage",
+      "quote": "Lasts for",
+      "trigger_spell": 524920,
+      "gate_spell": 524920,
+      "gate_cast": true,
+      "target": "dummy",
+      "attack_swings": 14,
+      "force_crit": "melee",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 524919,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2269.1,
+      "expected_gain": 2269.1,
+      "tolerance": 68.1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Burning Blade 524920 as the hits_df1 entry: auto attacks at the dummy with a forced melee critical rating, before the cast (no line) and after a real cast of 524920 with 1 Demonfire set (6 uses + 1 = 7 lines); each critical melee hit casts 524919 (AscensionXorothEvents.cpp:135-141), Effect[1] SCHOOL_DAMAGE (BasePoints 109 + int(60 - BaseLevel 28 x RealPointsPerLevel 5.0) = 269, DieSides 1: 270) plus the spell_bonus_data row {524919, 1, AP 0.325} (AscensionXorothData.h:28): 270 + 0.325 x 416 = 405.2 per line at the reference attack power, x 0.8 for the class tuning aura 887005 = 324.16; seven lines = 2269.1, the band 3%. Spell penetration 823764 on the caster keeps resists out of the lines."
+    },
+    {
+      "spell": 520372,
+      "name": "Conqueror's Will (a Physical critical strike makes the target take 4% more Physical damage)",
+      "kind": "hit_ratio",
+      "variant": "physical_taken",
+      "label_suffix": "physical_taken",
+      "weapon_set": "War",
+      "quote": "Physical critical strikes",
+      "observe_spell": 800340,
+      "cast_power": 1000,
+      "learn": [
+        800340
+      ],
+      "force_crit": "weapon",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          520372
+        ]
+      },
+      "critical": true,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "parts": 4,
+      "expected": 1.04,
+      "expected_source": "520372 Effect[1] aura 42 proc dummy triggers 520542 on a Physical critical strike (AscensionXorothEvents.cpp:90-91, 133): 520542 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints 3 + 1 = +4%, DurationIndex 18 (8 sec; server DBC set). Forced weapon crits in both arms; the observed Meatsaw hit 800340 every GCD keeps the 8 sec debuff up, so each critical hit after the first lands on a target taking 4% more Physical damage in the treatment arm only (520372 learned there): the per-hit mean ratio of the critical hits is 1.04."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 706502,
+      "quote": "your next",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "measure_actor": "caster",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1000,
+      "name": "Dread (the tenth stack grants Annihilation)",
+      "variant": "grant_at_10",
+      "label_suffix": "grant_at_10",
+      "trigger_spell": 501505,
+      "cast_in_before": true,
+      "expire_ms": 1700,
+      "wait_ms": 500,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 712294,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_trigger_casts": [
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "after_auras": [
+        [
+          707131,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        501505
+      ],
+      "observe_source": "Dread 706502 (proc 15% per damage event, AscensionXorothEvents.cpp:100-101, 169-175): each proc casts Dread 707131 on the caster and at 10 stacks removes it and casts Annihilation 712294 (8 s), AscensionXoroth.cpp:230 replaces Meatsaw 800340 by Annihilation 504581 while 706502 and 712294 are held. The Xoroth Chance() rolls the plain proc chance, so the roll is not forced: Dread starts at nine stacks (after_auras 707131 x9) and 30 casts of Sever 501505 (one damage event each, 1600 ms apart) give each run 0.85^30 = 0.76% to see no proc. Spell penetration 823764 on the caster. Tenth stack: Annihilation 712294 applied at least once."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 706502,
+      "quote": "your next",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "measure_actor": "caster",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Dread (Annihilation held: Meatsaw reads Annihilation)",
+      "variant": "replace_meatsaw",
+      "label_suffix": "replace_meatsaw",
+      "trigger_spell": 60235,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 800340,
+      "expected": 504581,
+      "observe_source": "Dread 706502 (proc 15% per damage event, AscensionXorothEvents.cpp:100-101, 169-175): each proc casts Dread 707131 on the caster and at 10 stacks removes it and casts Annihilation 712294 (8 s), AscensionXoroth.cpp:230 replaces Meatsaw 800340 by Annihilation 504581 while 706502 and 712294 are held. The Xoroth Chance() rolls the plain proc chance, so the roll is not forced: Dread starts at nine stacks (after_auras 707131 x9) and 30 casts of Sever 501505 (one damage event each, 1600 ms apart) give each run 0.85^30 = 0.76% to see no proc. Spell penetration 823764 on the caster. 712294 applied after Dread is learned (Refresh removes 712294 while 706502 is not held, AscensionXoroth.cpp:223-228): Meatsaw 800340 reads 504581 with Dread, 800340 without.",
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        800340
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 706502,
+      "quote": "your next",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "measure_actor": "caster",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Dread (no Annihilation: Meatsaw stays Meatsaw)",
+      "variant": "plain_meatsaw",
+      "label_suffix": "plain_meatsaw",
+      "trigger_spell": 60235,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 800340,
+      "expected": 800340,
+      "observe_source": "Dread 706502 (proc 15% per damage event, AscensionXorothEvents.cpp:100-101, 169-175): each proc casts Dread 707131 on the caster and at 10 stacks removes it and casts Annihilation 712294 (8 s), AscensionXoroth.cpp:230 replaces Meatsaw 800340 by Annihilation 504581 while 706502 and 712294 are held. The Xoroth Chance() rolls the plain proc chance, so the roll is not forced: Dread starts at nine stacks (after_auras 707131 x9) and 30 casts of Sever 501505 (one damage event each, 1600 ms apart) give each run 0.85^30 = 0.76% to see no proc. Spell penetration 823764 on the caster. 712294 not held: Meatsaw 800340 reads itself with Dread.",
+      "learn": [
+        800340
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 680944,
+      "name": "Gore (100% weapon damage plus 105 at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Quickly gore an enemy, dealing $s2% Weapon Damage plus ${$m1+0}.",
+      "trigger_spell": 680944,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 680944,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 227.8,
+      "tolerance": 13.8,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. 680944 Effect[0]=121 NORMALIZED_WEAPON_DMG bp 104+1 = 105 flat, Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 99+1 = 100%: (1.0 x W_base + 105) x 0.72993 = [214.5, 241.1]. One cast, one damage event of 680944 on the dummy."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 504581,
+      "name": "Annihilation (150% weapon damage plus 353 to 428 at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "dealing $s3% Weapon Damage plus ${$m1} as Shadowflame Damage",
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "trigger_spell": 504581,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 504581,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 717.2,
+      "tolerance": 67.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. 504581 Effect[0]=121 NORMALIZED_WEAPON_DMG BasePoints 352, DieSides 76: flat 352 + k (k 1 to 76) = [353, 428]; Effect[2]=31 WEAPON_PERCENT_DAMAGE bp 149+1 = 150%. The flat effect comes before the percent effect and AscensionFlatAfterWeaponPercent is set for Meatsaw only (AscensionXorothContracts.cpp:88-89), so SpellEffects.cpp:4743-4776 gives (W + flat) x 1.5. SchoolMask 36 (Fire and Shadow): the dummy's armor does not apply; the class tuning aura 887005 multiplies by 0.8. (W + flat) x 1.5 x 0.8 = [650.3, 784.0]; 1.5 W + flat (percent on the weapon only) would give [(188.917 x 1.5 + 353) x 0.8, (225.357 x 1.5 + 428) x 0.8] = [509.1, 612.8]. Dread learned (706502) and Annihilation 712294 applied after the learn, one cast at the dummy; the caster is held at 50% health so that the health bonus of the tooltip (above 75% or below 35%) is out of the picture. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 578119,
+      "name": "Meatsaw (55% weapon damage plus 142 to 177 at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "dealing $s2% Weapon Damage plus $s1",
+      "trigger_spell": 578119,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "learn": [
+        578119
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 578119,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 199.6,
+      "tolerance": 20.6,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. 578119 Meatsaw (rank 5, BaseLevel 58) Effect[0]=121 NORMALIZED_WEAPON_DMG BasePoints 141, DieSides 36: flat 141 + k (k 1 to 36) = [142, 177]; Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 54+1 = 55%. AscensionFlatAfterWeaponPercent is set for Meatsaw (AscensionXorothContracts.cpp:88-89), so the percent applies to the weapon damage and the flat part is added after (SpellEffects.cpp:4743-4746): 0.55 W + flat. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993: (0.55 W + flat) x 0.72993 = [179.5, 219.7]; percent on the sum (W + flat) x 0.55 would give [132.8, 161.5]. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. One cast at the dummy."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 802581,
+      "name": "Warbringer (65% weapon damage plus 2 with one Demonfire at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Slam the ground, dealing $s2% Weapon Damage plus ${$m1+0} to nearby enemies",
+      "trigger_spell": 802581,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "learn": [
+        802581
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802581,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 117.1,
+      "tolerance": 11.7,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. 802581 Warbringer (rank 1, BaseLevel 8) Effect[0]=121 NORMALIZED_WEAPON_DMG BasePoints 1, DieSides 1: flat 2; Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 64+1 = 65%. The flat effect comes before the percent effect and AscensionFlatAfterWeaponPercent is set for Meatsaw only (AscensionXorothContracts.cpp:88-89), so (W + flat) x 0.65 (SpellEffects.cpp:4743-4776). The script multiplies the damage by 1 + 0.18 per Demonfire consumed (AscensionXorothAbilities.cpp:385-386, scripted_hit_factors 802581): one Demonfire 500906 is held, so x 1.18. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993: (W + 2) x 0.65 x 1.18 x 0.72993 = [106.9, 127.3]. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. One cast; the dummy is the only enemy near the caster. The band is the range plus 1.5: the integer steps (weapon damage, armor, tuning) truncate, and a first run read 106 against 106.9."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802581,
+      "variant": "heal_received",
+      "label_suffix": "heal_received",
+      "name": "Warbringer (a heal the enemy player receives after the slam is 50% smaller)",
+      "quote": "reducing the effectiveness of any healing by $803240s1% for $803240d",
+      "trigger_spell": 802581,
+      "learn": [
+        802581
+      ],
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        9840
+      ],
+      "enemy_cast_wait_ms": 7500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 9840,
+        "target": "enemy"
+      },
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "weapon_set": "War",
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 78,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "observe_source": "Warbringer 802581 Effect[2] triggers 803240 on the struck enemies (MaxAffectedTargets 8, radius 14 yd around the caster). 803240 Effect[0] aura 118 MOD_HEALING_PCT BasePoints -51 + 1 = -50 ($803240s1 shown as 50), DurationIndex 1 ($803240d). The heal read follows the Dismemberment 705018 heal_received entry (E5b prove e5b-03): an enemy player (race 2, PvP flagged) puts Rejuvenation 9840 on itself (78 every 3000 ms for 15000 ms, a HoT that does not crit) and its own heal events are read. Only the after phase casts Warbringer 802581 (one Demonfire 500906) and then the enemy's Rejuvenation; its two ticks inside the read, 3000 and 6000 ms after the cast, are floor(78 x 0.5) = 39 each = 78 (the uncut ticks are 78 each = 156, E5b prove e5b-03 control). A missing cut reads 156."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 520005,
+      "name": "Brimstone Bludgeon (250% weapon damage at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Bludgeon an enemy and all nearby enemies, dealing $s2% Weapon Damage.",
+      "trigger_spell": 520005,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520005,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 394.3,
+      "tolerance": 34.7,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). The spell has no normalized weapon effect (Effect[0] is a dummy), so the attack power bonus uses the weapon speed 3.6 s, not 3.3: 416/14*3.6 = 106.971 and W_base = [197.831, 234.271]. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. 520005 Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 249+1 = 250%, no flat part: 2.5 x W_base x 0.72993 = [361.0, 427.5] (a first prove with the normalized 3.3 s bonus read 425 and 414, above [344.7, 411.2]). 800710 learned (it transforms Sever 501505).",
+      "gate_spell": 800710,
+      "learn": [
+        501505
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "target": "caster",
+      "trigger_spell": 60235,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "spell": 707839,
+      "name": "Consuming Blade (Gore critical strike chance +60%)",
+      "variant": "crit_gore",
+      "label_suffix": "crit_gore",
+      "quote": "Increases the critical strike chance of",
+      "gate_spell": 707839,
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 680944,
+        "target": "dummy"
+      },
+      "select_dummy": true,
+      "learn": [
+        680944
+      ],
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "tolerance": 0.05,
+      "observe_source": "707839 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7), BasePoints 59 + 1 = +60% ($s1; Spell.dbc). Scripted spell-done crit chance of Gore 680944 against the dummy before and after the learn: +60 expected. No contract rewrites 707839 (grep of src/server/coa)."
     }
+  ],
+  "value_links": [
+    {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"},
+    {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"}
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
