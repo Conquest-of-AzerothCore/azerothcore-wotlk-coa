@@ -6,7 +6,9 @@
     "9930873 stays in the ruleset they had when they gained it. In Stormwind, where a player may rest and so choose a",
     "ruleset, a High-Risk 1004019 Human with Criminal cannot select PvE Mode (84422) or War Mode (84420): both are",
     "refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) and it keeps High-Risk. A second High-Risk Human without",
-    "Criminal switches to PvE Mode 9931032, and the first can once Criminal ends."
+    "Criminal switches to PvE Mode 9931032, and the first can once Criminal ends. Nor can the Criminal, a Mercenary",
+    "9930874, give up Mercenary for Hire! with For The Alliance! 101101 (For the Horde! 101100 shares the script): it",
+    "is refused with 173 and stays a Mercenary, while after Criminal ends the same spell removes Mercenary for Hire!."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -155,6 +157,41 @@
       "equals": 1
     },
     {
+      "action": "set_aura",
+      "label": "The Criminal is a Mercenary",
+      "actor": "criminal",
+      "spell": 9930874,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "criminal",
+      "spell": 101101
+    },
+    {
+      "action": "cast",
+      "label": "The Criminal tries For The Alliance! to give up Mercenary for Hire!",
+      "actor": "criminal",
+      "spell": 101101
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: leaving Mercenary is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173)",
+      "actor": "criminal",
+      "metric": "cast_failure",
+      "spell": 101101,
+      "equals": 173,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Criminal is still a Mercenary",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1
+    },
+    {
       "action": "cast",
       "label": "The Human without Criminal switches to PvE Mode",
       "actor": "control",
@@ -175,6 +212,26 @@
       "actor": "criminal",
       "spell": 9930873,
       "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "Without Criminal the Human gives up Mercenary for Hire!",
+      "actor": "criminal",
+      "spell": 101101
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: once Criminal ends For The Alliance! removes Mercenary for Hire!",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 2000
     },
     {
       "action": "cast",

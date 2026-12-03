@@ -22,6 +22,7 @@ enum MercenarySpells : uint32
     SPELL_WAR_MODE = 1004119,
     SPELL_PVE = 9931032,
     SPELL_MERCENARY = 9930874,
+    SPELL_CRIMINAL = 9930873,
     SPELL_FOR_THE_HORDE = 101100,
     SPELL_FOR_THE_ALLIANCE = 101101
 };
@@ -285,7 +286,9 @@ class spell_ascension_mercenary_loyalty : public SpellScript
     SpellCastResult CheckCast()
     {
         Player* player = GetCaster()->ToPlayer();
-        return player && player->HasPlayerFlag(PLAYER_FLAGS_RESTING) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
+        if (!player || !player->HasPlayerFlag(PLAYER_FLAGS_RESTING))
+            return SPELL_FAILED_NOT_HERE;
+        return player->HasAura(SPELL_CRIMINAL) ? SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW : SPELL_CAST_OK;
     }
 
     void RemoveMercenary(SpellEffIndex)
