@@ -28277,6 +28277,138 @@
       "void_on_cast_failure": true,
       "observe_source": "Claim 258 (mentor M-11-B1): the 704997 tooltip states the rule: Infernal Strikes against an enemy affected by Flames of Xoroth blast nearby enemies, with no mark condition on the nearby enemies; 573448's short form \"affected by this\" qualifies the struck target. The script matches: AscensionXorothAbilities.cpp:460-470 tests the mark on the struck target and :329-340 adds the valid enemies within 8 yd of it (Nearby(primary, 8)). Flames of Xoroth 573448 (cone, 12 yd, EffectRadiusIndex 32) is cast at the primary dummy 3 yd in front (setup cast, Demonfire 500906 set), marking the cone; Infernal Strike 801016 then strikes the marked primary, in both phases, and Unbound Inferno 704997 is learned between them (the control reads 0 hits of 801037 everywhere). area1 stands 3 yd behind the caster, outside the cone so never marked, 6 yd from the primary (inside the 8 yd of Nearby(primary, 8)): it must be blasted (1 hit of 801037). area2 stands 17 yd behind the caster, 20 yd from the primary and 14 yd from area1, beyond the 8 yd of Nearby(primary, 8) and beyond every chain jump of the engine chain of 801037 (EffectChainTarget 5, DmgClass magic, jump radius 10 yd, plus the two combat reaches of the dummy, 1.275 yd each: 12.55 yd, Spell.cpp:2213-2231): it must stay at 0. Two earlier placements of area2 read it struck (probes e258b at 13 yd from the primary and e258c at 17 yd): each lay within a chain jump of area1, so they tested the engine chain, not the radius.",
       "setup_wait_ms": 1500
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of War (the heal of War Heal Pet lands on the Knight)",
+      "variant": "war_heal_lands",
+      "label_suffix": "war_heal_lands",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802345,
+      "attack_swings": 60,
+      "gate_spell": 802345,
+      "gate_cast": true,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 803254
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Claim 31 effect half (F8: 803254 now targets the caster, class ADR 0016): AscensionXorothEvents.cpp:202-211: with Impish Pestilence 300398 known, a cast of Pestilence of War 802345 puts Lesser Pestilence of War 802604 on the Greater Imp 510100; each damaging hit of the imp rolls the DBC ProcChance 20 and casts War Heal Pet 803254 from the player at the player. The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (about 99 in 60 swing intervals); the chance that none of them procs is 0.8^99, about 2e-10. The caster is held at 5000 of 10000 health in both phases (no overheal; the heal total of 840 at most stays below the 5000 missing). Control phase: Pestilence of War not cast, no Lesser aura, no heal. Treatment phase: a real cast of 802345. The count of heal events of 803254 on the caster is read: at least one in the treatment phase, 0 in the control.",
+      "caster_health": [
+        5000,
+        10000
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 300398,
+      "name": "Lesser Pestilence of War (each heal is 1 + 10% of the Knight attack power)",
+      "variant": "war_heal_amount",
+      "label_suffix": "war_heal_amount",
+      "quote": "applies a Lesser Pestilence to your pet",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 1.0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802345,
+      "attack_swings": 60,
+      "gate_spell": 802345,
+      "gate_cast": true,
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 803254,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 42.6,
+      "learn": [
+        92101,
+        520661,
+        300398
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Claim 31 effect half (F8: 803254 now targets the caster, class ADR 0016): AscensionXorothEvents.cpp:202-211: with Impish Pestilence 300398 known, a cast of Pestilence of War 802345 puts Lesser Pestilence of War 802604 on the Greater Imp 510100; each damaging hit of the imp rolls the DBC ProcChance 20 and casts War Heal Pet 803254 from the player at the player. The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (about 99 in 60 swing intervals); the chance that none of them procs is 0.8^99, about 2e-10. The caster is held at 5000 of 10000 health in both phases (no overheal; the heal total of 840 at most stays below the 5000 missing). Control phase: Pestilence of War not cast, no Lesser aura, no heal. Treatment phase: a real cast of 802345. Tooltip: heal for ${$803254m1+$803254ppl1+$AP*.1}: $803254m1 = BasePoints 0 + 1 = 1, $803254ppl1 = 0, AP coefficient 0.10 (AscensionXorothData.h:57). The reference Knight with the Hellfire weapons has attack power 416 (read in the 704994 entries and in the F8 diagnostic): 1 + 0.1 x 416 = 42.6, the largest non-critical heal of 803254 in the window; the engine truncates to 42 (F8 diagnostic: heal 42 at AP 416), so the band is 1.",
+      "caster_health": [
+        5000,
+        10000
+      ]
     }
   ],
   "value_links": [
