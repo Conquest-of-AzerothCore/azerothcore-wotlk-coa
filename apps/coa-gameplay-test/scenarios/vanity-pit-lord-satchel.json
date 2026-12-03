@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "name": "Pit Lord satchel: warchest account entitlement and delivery only",
+  "contract": "Owning Fel Enchanted Warchest unlocks bound satchel delivery on the account. Owning a bag alone does not grant entitlement; purchase requests do not grant bags or charge currency.",
+  "timeout_ms": 30000,
+  "vanity_ownership": {
+    "unlock_all": false
+  },
+  "players": [
+    {
+      "id": "owner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "alt",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "account_of": "owner"
+    },
+    {
+      "id": "outsider",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "client_packet",
+      "actor": "outsider",
+      "opcode": 1315,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u32": 348450
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "outsider",
+      "metric": "item_count",
+      "item": 348450,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "outsider",
+      "item": 348450
+    },
+    {
+      "action": "client_packet",
+      "actor": "outsider",
+      "opcode": 1315,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u32": 348450
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "outsider",
+      "metric": "item_count",
+      "item": 348450,
+      "equals": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "owner",
+      "item": 657112
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "actor": "owner",
+      "opcode": 1315,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u32": 348450
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "owner",
+      "metric": "item_count",
+      "item": 348450,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "owner",
+      "metric": "item_soulbound",
+      "item": 348450,
+      "equals": 1
+    },
+    {
+      "action": "relog",
+      "actor": "alt"
+    },
+    {
+      "action": "client_packet",
+      "actor": "alt",
+      "opcode": 1315,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u32": 348450
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "alt",
+      "metric": "item_count",
+      "item": 348450,
+      "equals": 1
+    },
+    {
+      "action": "client_packet",
+      "actor": "alt",
+      "opcode": 1315,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u32": 348450
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "alt",
+      "metric": "item_count",
+      "item": 348450,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "actor": "alt",
+      "metric": "item_count",
+      "item": 657112,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "outsider",
+      "item": 975001,
+      "count": 100
+    },
+    {
+      "action": "client_packet",
+      "actor": "outsider",
+      "opcode": 1315,
+      "fields": [
+        {
+          "u8": 3
+        },
+        {
+          "u32": 348450
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "outsider",
+      "metric": "item_count",
+      "item": 348450,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "outsider",
+      "metric": "item_count",
+      "item": 975001,
+      "equals": 100
+    }
+  ]
+}

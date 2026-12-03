@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 method = runpy.run_path(str(HERE.parent / "client_compat/run.py"))["method"]
 CONSTANTS = ("POINT_SPEND_REQUEST_SIZE", "VANITY_CURRENCY_DONATION_POINTS", "VANITY_CURRENCY_BAZAAR_TOKENS",
-             "VANITY_BAZAAR_TOKEN_ITEM", "VANITY_FLAG_NOT_OFFERED", "REALM_TYPE_COUNT", "VANITY_CATEGORY_CONSUMABLE")
+             "VANITY_BAZAAR_TOKEN_ITEM", "VANITY_FLAG_NOT_OFFERED", "REALM_TYPE_COUNT", "VANITY_CATEGORY_CONSUMABLE", "FEL_ENCHANTED_WARCHEST_ITEM", "PIT_LORD_SATCHEL_ITEM")
 
 
 def constant(source, name):
@@ -96,6 +96,77 @@ int main()
     compile_and_run(code, "coa-vanity-patch-wire-")
 
 
+def check_satchel_catalog(source):
+    code = r"""
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <limits>
+#include <map>
+#include <optional>
+#include <string>
+#include <unordered_set>
+#include <vector>
+using uint32 = std::uint32_t;
+template <typename... T> void Ignore(T const&...) {}
+#define LOG_ERROR(...) Ignore(__VA_ARGS__)
+struct ClientDBC
+{
+    struct Record
+    {
+        std::array<uint32,77> values{};
+        uint32 GetUInt32(uint32 i) const { return values.at(i); }
+        char const* GetString(uint32) const { return "original"; }
+    };
+    static inline std::vector<Record> records;
+    bool Load(std::string const&, uint32) { return true; }
+    uint32 GetRecordCount() const { return records.size(); }
+    Record GetRecord(uint32 i) const { return records.at(i); }
+};
+std::string GetClientDBCPath(char const* s) { return s; }
+"""
+    for name in ("FEL_ENCHANTED_WARCHEST_ITEM", "PIT_LORD_SATCHEL_ITEM", "VANITY_CATEGORY_CONSUMABLE", "VANITY_FLAG_NOT_OFFERED"):
+        code += constant(source, name)
+    for name in ("VANITY_COLLECTION_DBC_FIELD_COUNT", "VANITY_COLLECTION_DESCRIPTION_FIELD",
+                 "VANITY_COLLECTION_ADDITIONAL_TEXT_FIELD", "VANITY_COLLECTION_LEARNED_SPELL_FIELD"):
+        code += re.search(rf"static constexpr uint32 {name} = \d+;", source)[0] + "\n"
+    code += method(source, "struct VanityPrice") + ";\n"
+    code += "std::map<uint32, VanityPrice> prices; auto LoadVanityPrices() { return prices; }\n"
+    code += method(source, "struct VanityCollectionPatchRow {") + ";\n"
+    code += method(source, "static std::vector<VanityCollectionPatchRow> LoadVanityCollectionPatchRows()")
+    code += r"""
+int main()
+{
+    ClientDBC::Record chest;
+    chest.values[0]=90; chest.values[1]=FEL_ENCHANTED_WARCHEST_ITEM;
+    chest.values[2]=33554432; chest.values[6]=3000; chest.values[7]=1;
+    chest.values[76]=123;
+    ClientDBC::Record unrelated; unrelated.values[0]=100; unrelated.values[1]=999;
+    ClientDBC::records={chest, unrelated};
+    auto rows=LoadVanityCollectionPatchRows();
+    assert(rows.size()==1);
+    auto const& row=rows.front();
+    assert(row.Values[0]==101 && row.Values[1]==PIT_LORD_SATCHEL_ITEM);
+    assert(row.Values[2]==chest.values[2] && row.Values[7]==1);
+    assert(row.Values[4]==0 && row.Values[5]==0 && row.Values[6]==0);
+    assert(row.Values[12]&VANITY_FLAG_NOT_OFFERED);
+    assert(row.Values[76]==0 && !row.Description.empty());
+    ClientDBC::Record existing; existing.values[0]=80; existing.values[1]=PIT_LORD_SATCHEL_ITEM;
+    ClientDBC::records.push_back(existing);
+    prices[PIT_LORD_SATCHEL_ITEM]={500,500,500};
+    rows=LoadVanityCollectionPatchRows();
+    assert(rows.size()==1 && rows.front().Values[0]==80 && rows.front().Values[6]==0);
+    prices[FEL_ENCHANTED_WARCHEST_ITEM]={0,0,3000};
+    rows=LoadVanityCollectionPatchRows();
+    assert(rows.size()==2 && rows.front().Values[6]==3000 && rows.back().Values[6]==0);
+    ClientDBC::records={unrelated};
+    assert(LoadVanityCollectionPatchRows().empty());
+}
+"""
+    compile_and_run(code, "coa-satchel-catalog-")
+
+
 def main():
     parser = argparse.ArgumentParser(description=CLI_DESCRIPTION)
     parser.parse_args()
@@ -115,6 +186,7 @@ def main():
     for field, column in (("DonationPoints", 4), ("SeasonalPoints", 5), ("BazaarTokens", 6)):
         assert f"row.Values[{column}] = price->second.{field};" in stream
     check_patch_wire(source)
+    check_satchel_catalog(source)
 
     code = r"""
 #include <algorithm>
@@ -176,7 +248,8 @@ struct ChatHandler
 enum InventoryResult { EQUIP_ERR_OK, EQUIP_ERR_INVENTORY_FULL };
 using ItemPosCountVec=std::vector<int>;
 constexpr uint8 NULL_BAG=0, NULL_SLOT=255;
-struct Item { uint32 entry; bool bound=false; void SetBinding(bool value) { bound=value; } };
+struct Guid { uint32 GetCounter() const { return 1; } };
+struct Item { Guid GetGUID() const { return {}; } uint32 entry; bool bound=false; void SetBinding(bool value) { bound=value; } };
 struct Player
 {
     Session session; uint8 cls=10, race=1; bool full=false;
@@ -193,12 +266,17 @@ struct Player
     void SendNewItem(Item*, uint32 count, bool, bool) { assert(count==1); ++announced; }
     void SendEquipError(InventoryResult result, void*, void*, uint32) { assert(result!=EQUIP_ERR_OK); ++equipErrors; }
 };
+namespace AscensionRealmLevelPurchase { bool Refuse(Player*, uint32) { return false; } }
+enum class CoAEconomyEvent { VanityStoreBuy };
+struct CoAEconomyRow { CoAEconomyEvent event; uint32 itemEntry=0, itemGuid=0, itemCount=0; int32 tokens=0; };
+namespace CoAEconomyLog { void Queue(Player*, CoAEconomyRow const&) {} }
 struct Templates { std::unordered_set<uint32> known; Item const* GetItemTemplate(uint32 id) const { static Item row{}; return known.contains(id) ? &row : nullptr; } } templates;
 auto sObjectMgr=&templates;
 struct PlayerCollectionState { std::unordered_set<uint32> OwnedVanityItems; };
 """
     for name in CONSTANTS:
         code += constant(source, name)
+    code += method(source, "bool OwnsVanityReward(") + "\n"
     code += method(source, "struct VanityInfo {") + ";\n"
     code += method(source, "uint8 GetRealmTypeMask()") + "\n"
     code += r"""
@@ -212,7 +290,7 @@ struct Cosmetics
     static bool IsBankVanityItem(uint32 itemId) { return itemId==800; }
     void RejectClientPacket(uint32 account, WorldPacket const&, std::string_view) { assert(account==9); ++rejected; }
     void DeliverVanityItem(Player*, uint32 itemId) { delivered.push_back(itemId); }
-    void CollectItem(Player*, PlayerCollectionState& owner, uint32 itemId, bool notify, bool bound)
+    void CollectItem(Player*, PlayerCollectionState& owner, uint32 itemId, bool notify, bool bound, bool = false)
     { assert(&owner==state.get() && notify); collected.emplace_back(itemId, bound); }
 """
     for signature in ("void HandlePointSpendRequest(Player* player, WorldPacket& packet)",
@@ -251,6 +329,26 @@ int main()
     { Case c; c.Buy(MOUNT); assert(c.Tokens()==65 && c.cosmetics.collected==(std::vector<std::pair<uint32, bool>>{{MOUNT, true}})); assert(c.Said().empty()); }
     { Case c; c.cosmetics.state->OwnedVanityItems.insert(MOUNT); c.Buy(MOUNT); assert(c.Tokens()==100 && c.cosmetics.collected.empty() && c.Said()=="You already own this item."); }
     { Case c; c.player.bags[TOKEN]=34; c.Buy(MOUNT); assert(c.Tokens()==34 && c.cosmetics.collected.empty() && c.Said()=="You do not have enough Bazaar Tokens."); }
+    {
+        std::unordered_set<uint32> owned;
+        assert(!OwnsVanityReward(owned, PIT_LORD_SATCHEL_ITEM));
+        owned.insert(PIT_LORD_SATCHEL_ITEM);
+        assert(!OwnsVanityReward(owned, PIT_LORD_SATCHEL_ITEM));
+        owned.insert(FEL_ENCHANTED_WARCHEST_ITEM);
+        assert(OwnsVanityReward(owned, PIT_LORD_SATCHEL_ITEM));
+        owned.erase(FEL_ENCHANTED_WARCHEST_ITEM);
+        assert(!OwnsVanityReward(owned, PIT_LORD_SATCHEL_ITEM));
+    }
+    for (bool owner : {false, true})
+    {
+        Case c;
+        auto& bag = c.cosmetics._vanityItems[PIT_LORD_SATCHEL_ITEM];
+        bag = Row(0); bag.Flags = VANITY_FLAG_NOT_OFFERED;
+        if (owner) c.cosmetics.state->OwnedVanityItems.insert(FEL_ENCHANTED_WARCHEST_ITEM);
+        c.Buy(PIT_LORD_SATCHEL_ITEM);
+        assert(c.Tokens()==100 && c.cosmetics.collected.empty() && c.player.created.empty());
+        assert(c.Said()=="That item is not sold on this realm.");
+    }
     { Case c; c.Buy(FREE); assert(c.Tokens()==100 && c.Said()=="That item cannot be bought with Bazaar Tokens."); }
     for (uint32 item : {SEASONAL, ONLY_CLASS_9, 700u, 999u})
     { Case c; c.Buy(item); assert(c.Tokens()==100 && c.cosmetics.collected.empty() && c.Said()=="That item is not sold on this realm."); }

@@ -999,6 +999,8 @@ struct VanitySetup
     bool LearnedSpellDelivery = true;
     bool BagsFull = false;
     bool MysticAltars = false;
+    bool OwnsWarchest = false;
+    bool OwnsSatchel = false;
 };
 
 Delivery Deliver(VanitySetup const& setup, std::vector<WorldPacket> const& requests, uint32 directItem = 0)
@@ -1010,6 +1012,10 @@ Delivery Deliver(VanitySetup const& setup, std::vector<WorldPacket> const& reque
     scriptMgr.Progress.clear();
     service.State = std::make_shared<PlayerCollectionState>();
     service.State->OwnedVanityItems = {1001, 1003, 1004, 56925, 134985};
+    if (setup.OwnsWarchest)
+        service.State->OwnedVanityItems.insert(657112);
+    if (setup.OwnsSatchel)
+        service.State->OwnedVanityItems.insert(348450);
     WorldSession session;
     Player player;
     player.Session = &session;
@@ -1070,6 +1076,28 @@ void TestVanityDelivery()
         spell.Reported == std::vector<uint32>{1003},
         "each delivered vanity item or spell is reported once as progress");
     Check(owned.Unbound == 0 && bank.Unbound == 0, "delivered vanity items arrive soulbound");
+
+    constexpr uint32 satchel = 348450;
+    objectMgr.Items[satchel].ItemId = satchel;
+    service._vanityItems[satchel] = {};
+    for (bool unlockAll : {false, true})
+    {
+        Delivery const nonowner = Deliver({unlockAll, true, false, false, false, false},
+            {DonationPointsRequest(satchel)});
+        Delivery const bagOnly = Deliver({unlockAll, true, false, false, false, true},
+            {DonationPointsRequest(satchel)});
+        Delivery const owner = Deliver({unlockAll, true, false, false, true, false},
+            {DonationPointsRequest(satchel), DonationPointsRequest(satchel)});
+        Delivery const fullOwner = Deliver({unlockAll, true, true, false, true, false},
+            {DonationPointsRequest(satchel)});
+        Check(nonowner.Stored.empty() && bagOnly.Stored.empty(),
+            "satchels require warchest ownership even with unlock-all or a standalone satchel unlock");
+        Check(owner.Stored == std::vector<uint32>{satchel, satchel} && owner.Unbound == 0 &&
+            owner.NewItemNotices == 2 && owner.Reported == std::vector<uint32>{satchel, satchel},
+            "warchest owners receive one bound satchel per delivery request");
+        Check(fullOwner.Stored.empty() && fullOwner.EquipErrors == 1 && fullOwner.Reported.empty(),
+            "full bags prevent satchel delivery without reporting success");
+    }
 
     constexpr uint32 altar = 2903513;
     objectMgr.Items[altar].ItemId = altar;

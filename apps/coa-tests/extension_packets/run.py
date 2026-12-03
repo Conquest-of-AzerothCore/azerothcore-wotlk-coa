@@ -92,7 +92,8 @@ def main():
         ('POINT_SPEND', method_or(compat, 'void HandlePointSpendRequest(Player* player', '')),
         ('TOKEN_PURCHASE', 'void PurchaseVanityItemWithBazaarTokens(Player*, uint32) { }'
                            if 'void PurchaseVanityItemWithBazaarTokens(' in compat else ''),
-        ('DELIVER_VANITY', method(compat, 'void DeliverVanityItem(Player *player, uint32 itemId)')),
+        ('DELIVER_VANITY', 'static ' + constant(compat, 'FEL_ENCHANTED_WARCHEST_ITEM') + '\n' +
+            'static ' + constant(compat, 'PIT_LORD_SATCHEL_ITEM') + '\n' + method(compat, 'bool OwnsVanityReward(') + '\n' + method(compat, 'void DeliverVanityItem(Player *player, uint32 itemId)')),
         ('WITHHELD_VANITY', '\n'.join([
             (re.search(r'static constexpr std::array<uint32, \d+> MysticAltarVanityItems = [^;]+;', compat) or [''])[0],
             'bool IsBrokenCosmeticPetToken(uint32) const { return false; }',

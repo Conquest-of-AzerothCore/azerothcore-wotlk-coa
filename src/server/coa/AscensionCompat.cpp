@@ -595,6 +595,14 @@ uint8 GetRealmTypeMask()
   return mask ? mask : 1;
 }
 
+constexpr uint32 FEL_ENCHANTED_WARCHEST_ITEM = 657112;
+constexpr uint32 PIT_LORD_SATCHEL_ITEM = 348450;
+
+bool OwnsVanityReward(std::unordered_set<uint32> const& owned, uint32 itemId)
+{
+    return owned.contains(itemId == PIT_LORD_SATCHEL_ITEM ? FEL_ENCHANTED_WARCHEST_ITEM : itemId);
+}
+
 struct VanityPrice
 {
   uint32 DonationPoints = 0;
@@ -5238,8 +5246,6 @@ private:
   static std::vector<VanityCollectionPatchRow> LoadVanityCollectionPatchRows() {
     std::vector<VanityCollectionPatchRow> rows;
     std::map<uint32, VanityPrice> prices = LoadVanityPrices();
-    if (prices.empty())
-      return rows;
 
     ClientDBC vanity;
     if (!vanity.Load(GetClientDBCPath("VanityCollection.dbc"), VANITY_COLLECTION_DBC_FIELD_COUNT))
@@ -5248,9 +5254,24 @@ private:
       return rows;
     }
 
+    uint32 lastRowId = 0;
+    uint32 satchelRowId = 0;
+    std::optional<VanityCollectionPatchRow> satchel;
     for (uint32 index = 0; index < vanity.GetRecordCount(); ++index)
     {
       ClientDBC::Record const record = vanity.GetRecord(index);
+      lastRowId = std::max(lastRowId, record.GetUInt32(0));
+      if (record.GetUInt32(1) == PIT_LORD_SATCHEL_ITEM)
+      {
+        satchelRowId = record.GetUInt32(0);
+        continue;
+      }
+      if (record.GetUInt32(1) == FEL_ENCHANTED_WARCHEST_ITEM)
+      {
+        satchel.emplace();
+        for (uint32 field = 0; field < VANITY_COLLECTION_DBC_FIELD_COUNT; ++field)
+          satchel->Values[field] = record.GetUInt32(field);
+      }
       auto const price = prices.find(record.GetUInt32(1));
       if (price == prices.end())
         continue;
@@ -5265,6 +5286,19 @@ private:
       row.Description = std::string(record.GetString(VANITY_COLLECTION_DESCRIPTION_FIELD));
       row.AdditionalText = std::string(record.GetString(VANITY_COLLECTION_ADDITIONAL_TEXT_FIELD));
       prices.erase(price);
+    }
+
+    prices.erase(PIT_LORD_SATCHEL_ITEM);
+    if (satchel && (satchelRowId || lastRowId < std::numeric_limits<uint32>::max()))
+    {
+      satchel->Values[0] = satchelRowId ? satchelRowId : lastRowId + 1;
+      satchel->Values[1] = PIT_LORD_SATCHEL_ITEM;
+      satchel->Values[2] &= ~VANITY_CATEGORY_CONSUMABLE;
+      satchel->Values[4] = satchel->Values[5] = satchel->Values[6] = 0;
+      satchel->Values[12] |= VANITY_FLAG_NOT_OFFERED;
+      satchel->Values[VANITY_COLLECTION_LEARNED_SPELL_FIELD] = 0;
+      satchel->Description = "Retrieve one Pit Lord's Satchel. Requires account ownership of Fel Enchanted Warchest.";
+      rows.push_back(std::move(*satchel));
     }
 
     for (auto const &[itemId, price] : prices)
@@ -6247,7 +6281,7 @@ public:
 
   bool OwnsVanityItem(Player const* player, uint32 itemId) {
     std::shared_ptr<PlayerCollectionState> state = GetState(player);
-    if (!state || !state->OwnedVanityItems.contains(itemId))
+    if (!state || !OwnsVanityReward(state->OwnedVanityItems, itemId))
       return false;
 
     auto vanity = _vanityItems.find(itemId);
@@ -6413,6 +6447,17 @@ public:
 
       _vanityItems[itemId] = info;
       _allVanityItemIds.push_back(itemId);
+    }
+
+    if (auto const chest = _vanityItems.find(FEL_ENCHANTED_WARCHEST_ITEM); chest != _vanityItems.end())
+    {
+      VanityInfo satchel = chest->second;
+      satchel.LearnedSpell = 0;
+      satchel.BazaarTokenCost = 0;
+      satchel.CategoryMask &= ~VANITY_CATEGORY_CONSUMABLE;
+      satchel.Flags |= VANITY_FLAG_NOT_OFFERED;
+      _vanityItems[PIT_LORD_SATCHEL_ITEM] = satchel;
+      _allVanityItemIds.push_back(PIT_LORD_SATCHEL_ITEM);
     }
 
     std::sort(_allAppearanceIds.begin(), _allAppearanceIds.end());
@@ -7331,7 +7376,7 @@ public:
     bool const entitled =
         IsBankVanityItem(itemId)
             ? OwnsBankVanityItem(player, *state, itemId)
-            : (unlockAll || state->OwnedVanityItems.contains(itemId));
+            : ((unlockAll && itemId != PIT_LORD_SATCHEL_ITEM) || OwnsVanityReward(state->OwnedVanityItems, itemId));
     if (!entitled)
     {
       ChatHandler(player->GetSession())
@@ -8167,6 +8212,9 @@ private:
     ChatHandler::BuildChatPacket(learned, CHAT_MSG_WHISPER, LANG_ADDON, player, player,
         Acore::StringFormat("{}	{}", VANITY_ITEM_LEARNED_EVENT, itemId));
     player->SendDirectMessage(&learned);
+    if (itemId == FEL_ENCHANTED_WARCHEST_ITEM && _vanityItems.contains(PIT_LORD_SATCHEL_ITEM))
+      SendVanityCollectionAdded(player, PIT_LORD_SATCHEL_ITEM);
+
   }
 
   static void LogVanityCollect(Player *player, uint32 itemId) {
@@ -8178,6 +8226,9 @@ private:
 
   void CollectItem(Player *player, PlayerCollectionState &state, uint32 itemId,
                    bool notifyClient, bool bound, bool storePurchase = false) {
+    if (itemId == PIT_LORD_SATCHEL_ITEM)
+      return;
+
     CollectItemAppearance(player, state, itemId, notifyClient);
 
     if (bound && _vanityItems.contains(itemId))
@@ -8959,6 +9010,10 @@ private:
     else
       vanityItems.assign(state.OwnedVanityItems.begin(),
                          state.OwnedVanityItems.end());
+
+    std::erase(vanityItems, PIT_LORD_SATCHEL_ITEM);
+    if (_vanityItems.contains(PIT_LORD_SATCHEL_ITEM) && OwnsVanityReward(state.OwnedVanityItems, PIT_LORD_SATCHEL_ITEM))
+      vanityItems.push_back(PIT_LORD_SATCHEL_ITEM);
 
     vanityItems.erase(std::remove_if(vanityItems.begin(), vanityItems.end(), [this](uint32 itemId)
         {
