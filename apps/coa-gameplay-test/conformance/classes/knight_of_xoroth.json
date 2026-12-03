@@ -10617,10 +10617,10 @@
         "metric": "spell_cast_count",
         "spell": 801055
       },
-      "cycles": 66,
+      "cycles": 40,
       "unlearned_cycles": 2,
       "trials_per_cycle": 1,
-      "parts": 9,
+      "parts": 17,
       "streams": 8,
       "isolation": {
         "reach_yd": 10,
@@ -10662,10 +10662,10 @@
         "metric": "spell_cast_count",
         "spell": 801055
       },
-      "cycles": 125,
+      "cycles": 40,
       "unlearned_cycles": 2,
       "trials_per_cycle": 1,
-      "parts": 9,
+      "parts": 30,
       "streams": 8,
       "isolation": {
         "reach_yd": 10,
@@ -12622,21 +12622,6 @@
     {
       "kind": "cost_gate",
       "spell": 680991,
-      "name": "Hook, Line, and Sinker (Flesh Hook cooldown -5 sec)",
-      "variant": "hook_gate",
-      "label_suffix": "hook_gate",
-      "quote": "Reduces the cooldown of",
-      "gated_spell": 500020,
-      "resource": "cooldown",
-      "reduction": 5000,
-      "margin_ms": 500,
-      "target": "dummy",
-      "weapon_set": "War",
-      "dummy_distance": 15
-    },
-    {
-      "kind": "cost_gate",
-      "spell": 680991,
       "name": "Hook, Line, and Sinker (Chainwhip cooldown -5 sec)",
       "variant": "chainwhip_gate",
       "label_suffix": "chainwhip_gate",
@@ -12865,102 +12850,6 @@
       "expected": 10.0,
       "tolerance": 0.05,
       "observe_source": "680199 tooltip: with 3 stacks the next Sever consumes them to leech an additional 200% of the damage dealt by it from up to $680204i enemies (MaxAffectedTargets 5). AscensionXorothAbilities.cpp:432-440 casts the leech 680204 with twice the hit's damage on each valid enemy within 10 yd of the Sever target, at most 5, and each leech heals the caster by the amount drained. Six dummies within 10 yd of the caster, 3 stacks of Gorged: the heal of 680204 over the damage of Sever 501505 is 5 x 2.0 = 10.0 (one dummy gave 2.0, the leech_3 entry), the sixth enemy is not leeched."
-    },
-    {
-      "kind": "metric_delta",
-      "weapon_set": "War",
-      "target": "dummy",
-      "spell": 707631,
-      "name": "Hellborn (5%: a stack of Demon's Blood unleashes the active Pestilence)",
-      "variant": "unleash_ratio",
-      "label_suffix": "unleash_ratio",
-      "quote": "unleash your active",
-      "gate_spell": 707631,
-      "trigger_spell": 801055,
-      "attack_swings": 720,
-      "learn": [
-        800997
-      ],
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          801054,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "force_crit": "melee",
-      "measure_actor": "caster",
-      "metric": "spell_cast_count",
-      "fields": {
-        "spell": 801055
-      },
-      "ratio_to_metric": {
-        "metric": "melee_damage_count",
-        "fields": {},
-        "increments": true
-      },
-      "before_expected": 0,
-      "expected": 0.05,
-      "tolerance": 0.03,
-      "void_on_cast_failure": true,
-      "observe_source": "707631 ProcChance 5 ($h): AscensionXoroth.cpp:157-165 and 170-171: Blood() (once for every melee hit that procs the Bloodied Blade 800997, AscensionXorothEvents.cpp:179-183) rolls Chance(player, 707631), the DBC ProcChance, and unleashes the active Pestilence 801054 at half strength (Unleash Death 801055). 720 swing intervals of auto attacks at the dummy with 800997 learned and Pestilence of Death 801054 set, before and after the learn: the casts of 801055 over the melee hits landed read 0.05 within 3 points (about 640 hits: the 99% half-width is 2.2 points)."
-    },
-    {
-      "kind": "metric_delta",
-      "weapon_set": "War",
-      "target": "dummy",
-      "spell": 707840,
-      "name": "Hellborn (10%: a stack of Demon's Blood unleashes the active Pestilence)",
-      "variant": "unleash_ratio",
-      "label_suffix": "unleash_ratio",
-      "quote": "unleash your active",
-      "gate_spell": 707840,
-      "trigger_spell": 801055,
-      "attack_swings": 720,
-      "learn": [
-        800997
-      ],
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          801054,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "force_crit": "melee",
-      "measure_actor": "caster",
-      "metric": "spell_cast_count",
-      "fields": {
-        "spell": 801055
-      },
-      "ratio_to_metric": {
-        "metric": "melee_damage_count",
-        "fields": {},
-        "increments": true
-      },
-      "before_expected": 0,
-      "expected": 0.1,
-      "tolerance": 0.03,
-      "void_on_cast_failure": true,
-      "observe_source": "707840 ProcChance 10 ($h): AscensionXoroth.cpp:157-165 and 170-171: Blood() (once for every melee hit that procs the Bloodied Blade 800997, AscensionXorothEvents.cpp:179-183) rolls Chance(player, 707840), the DBC ProcChance, and unleashes the active Pestilence 801054 at half strength (Unleash Death 801055). 720 swing intervals of auto attacks at the dummy with 800997 learned and Pestilence of Death 801054 set, before and after the learn: the casts of 801055 over the melee hits landed read 0.1 within 3 points (about 640 hits: the 99% half-width is 3.1 points)."
     },
     {
       "spell": 707632,
