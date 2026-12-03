@@ -10,7 +10,7 @@
 | `summon_wait_ms` | `5000` | Poll timeout (`within_ms`, 1000..60000) of the `pet_entry` assert after the summon |
 | `settle_ms` | `1000` | Wait after the summon (0..10000) |
 | `pet_autocast` | `[]` | `[spell, enabled]` pairs set once after the summon (`pet_autocast`) |
-| `pet_attack_ms` | `null` | After a trigger cast: how long the pet attacks before it is set passive; required there, refused under `attack_swings` |
+| `pet_attack_ms` | `null` | After a trigger cast (required there, refused under `attack_swings`): the attack time |
 | `pet_attack_in_before` | `true` | After a trigger cast: also send the pet in the control phase |
 
 The summon steps go after the learns that follow the base steps, so the passives an entry learns are known when the pet
