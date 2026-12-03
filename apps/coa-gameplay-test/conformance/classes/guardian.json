@@ -2588,6 +2588,105 @@
       "wait_ms": 500,
       "expire_ms": 2000,
       "observe_source": "301057 Heroic Effort Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 802302 Glory. The stacks of 802302 on the caster are read before and after a Centurion Strike 802738 cast at the dummy in the phase that has learned 301057 (Glory cleared by harness set_aura 0 at the start of each phase): the cast adds exactly 1."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "name": "Favor (a critical strike grants a stack)",
+      "variant": "crit_stack",
+      "label_suffix": "crit_stack",
+      "quote": "Critical strikes and killing blows now grant you Favor for $707821d,",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          707821,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20 = $707821u, DurationIndex 3 = $707821d); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) casts 707821 on a critical hit or a kill by the player. Broad Sweep 504182 cast at the dummy with every hit forced to a melee critical; the stacks of 707821 read 0 before (704322 unknown, the critical adds nothing) and 1 after the learn."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "name": "Favor (stacks up to 20)",
+      "variant": "stack_to_cap",
+      "label_suffix": "stack_to_cap",
+      "quote": "stacking $707821u times.",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          707821,
+          19,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 19,
+      "expected": 20,
+      "expected_gain": 1,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20 = $707821u, DurationIndex 3 = $707821d); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) casts 707821 on a critical hit or a kill by the player. Broad Sweep 504182 with every hit forced critical at 19 stacks of 707821 (harness set_aura, a precondition): 19 before the learn (no gain), 20 after, the StackAmount $707821u."
+    },
+    {
+      "spell": 704322,
+      "kind": "metric_delta",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "cast_power": 100,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "name": "Favor (no stack above the 20 cap)",
+      "variant": "cap_held",
+      "label_suffix": "cap_held",
+      "quote": "stacking $707821u times.",
+      "force_crit": "melee",
+      "phase_auras": [
+        [
+          707821,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 20,
+      "expected": 20,
+      "expected_gain": 0,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20 = $707821u, DurationIndex 3 = $707821d); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp) casts 707821 on a critical hit or a kill by the player. At 20 stacks (harness set_aura) a forced-critical Broad Sweep 504182 adds nothing after the learn: the stack count stays 20, so the stacking stops at $707821u."
     }
   ],
   "player_observations": [],
