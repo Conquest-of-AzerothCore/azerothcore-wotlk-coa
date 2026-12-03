@@ -2317,6 +2317,39 @@
       "trials": 100,
       "parts": 3,
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 500258,
+      "name": "Final Verdict (only usable below 35% health)",
+      "kind": "cast_gate",
+      "quote": "Only usable on enemies below 35% health.",
+      "observe_source": "500258 Final Verdict TargetAuraState 13 (AURA_STATE_HEALTHLESS_35_PERCENT, Spell.dbc). cast_gate attempts it at the dummy at full health (refused SPELL_FAILED_TARGET_AURASTATE 111) and with the dummy lowered by required_target_health_steps to the health state 13 needs (goes through)."
+    },
+    {
+      "spell": 500258,
+      "name": "Final Verdict (heals 15% of maximum health)",
+      "kind": "metric_delta",
+      "variant": "heal",
+      "label_suffix": "heal",
+      "quote": "and healing you for 15% of your maximum health.",
+      "trigger_spell": 500258,
+      "gate_spell": 500258,
+      "target": "dummy",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500645
+      },
+      "cast_in_before": false,
+      "caster_health_pct": 50,
+      "target_health_pct": 30,
+      "cast_power": 100,
+      "before_expected": 0,
+      "expected": 1500,
+      "expected_gain": 1500,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "500258 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 500645 Final Verdict, whose Effect[0] is SPELL_EFFECT_HEAL_PCT BasePoints 14 + 1 = 15% of the caster's maximum health on TARGET_UNIT_CASTER. The caster is held at 50% of the 10000 health fixture before the cast (a hit of 15% never overheals) and the heal done by 500645 is read before the cast (0) and after one real Final Verdict at the dummy lowered to 30% health (state 13): 15% of the 10000 maximum = 1500."
     }
   ],
   "player_observations": [],
