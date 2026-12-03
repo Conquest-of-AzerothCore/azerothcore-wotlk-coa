@@ -82,6 +82,11 @@
       "within_ms": 2000
     },
     {
+      "action": "wait",
+      "label": "Let the ruleset spells' 1.5 s cooldown pass",
+      "ms": 2000
+    },
+    {
       "action": "set_aura",
       "label": "The first Human earns Criminal: Blood On Your Hands",
       "actor": "criminal",
