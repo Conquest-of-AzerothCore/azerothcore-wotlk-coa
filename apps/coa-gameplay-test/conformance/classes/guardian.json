@@ -2089,6 +2089,322 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "707825 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT MiscValue 3 (Energy), BasePoints 19 + 1 = 20% ($s1; Spell.dbc); Player::UpdateEnergyRegen multiplies the 10 Energy/s base by the aura total. Both phases set Energy to 0 (phase_power) after the cast of the harmless instant 60235 and wait 5000 ms: 50 Energy gained without the talent, 60.0 with it after a real learn."
+    },
+    {
+      "spell": 504782,
+      "name": "Frontliner (movement speed +40% after a Sound of War)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Triggering a Sound of War now increases your movement speed by $505198s1%",
+      "trigger_spell": 574340,
+      "gate_spell": 504782,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.4,
+      "expected_gain": 0.3999999999999999,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "504782 Frontliner: HandleAscensionGuardianResourceCast casts 505198 on a 572612 cast; 505198 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 39 + 1 = 40% ($505198s1), DurationIndex 39 = 2000 ms. Caster run speed rate read 500 ms after the Ballad. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 504782,
+      "name": "Frontliner (allies within 20 yd gain +20% movement speed)",
+      "kind": "metric_delta",
+      "variant": "ally_speed",
+      "label_suffix": "ally_speed",
+      "quote": "and allies' within $505198a2 yds movement speed by $505198s2% for $505198d.",
+      "trigger_spell": 574340,
+      "gate_spell": 504782,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "expected_gain": 0.19999999999999996,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "505198 Effect[1] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 31, BasePoints 19 + 1 = 20% ($505198s2), EffectRadiusIndex 9 = 20 yd. A grouped ally at the spawn reads its run speed rate. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. ",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 705350,
+      "name": "Pied Piper (Ram damage aura after a Sound of War)",
+      "kind": "metric_delta",
+      "variant": "aura",
+      "label_suffix": "aura",
+      "quote": "Triggering a Sound of War now increases damage of your next Ram by $552780s1% for $552780d",
+      "trigger_spell": 574340,
+      "gate_spell": 705350,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 552780
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705350 Pied Piper: a 572612 cast casts 552780 on the caster (AscensionGuardianResources.cpp:111-112); 552780 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 19 + 1 = 20%, mask word 0 256 (Ram), DurationIndex 8 (Spell.dbc). The caster holds 552780 after the Ballad (0 before). Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 704539,
+      "name": "Echoes of War (a Sound of War grants an ally Echoes of War)",
+      "kind": "metric_delta",
+      "variant": "ally_echoes",
+      "label_suffix": "ally_echoes",
+      "quote": "Triggering a Sound of War now grants Echoes of War to nearby allies for $801778d.",
+      "trigger_spell": 574340,
+      "gate_spell": 704539,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801778
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704539 Echoes of War: a 572612 cast casts 574338 (AscensionGuardianResources.cpp:113-114), Effect[0] trigger of 801778 on TARGET_UNIT_CASTER_AREA_RAID (radius index 9 = 20 yd, MaxAffectedTargets 25). A grouped ally at the spawn holds 801778 after the Ballad (0 before). Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. ",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 704525,
+      "name": "Into The Fray (a Sound of War casts the extra attack grant)",
+      "kind": "metric_delta",
+      "variant": "extra_attack",
+      "label_suffix": "extra_attack",
+      "quote": "Triggering a Sound of War now grants you an additional auto attack on your next swing.",
+      "trigger_spell": 574340,
+      "gate_spell": 704525,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707904
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704525 Into The Fray: a 572612 cast made without Hero's March / Song of Battle / Battle Drums casts 707904 on the caster (AscensionGuardianResources.cpp:108-110); 707904 Effect[0] SPELL_EFFECT_ADD_EXTRA_ATTACKS. Cast count of 707904 (ProcCounter) read on the caster. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 92107,
+      "name": "Tempo (a Ballad grants one stack of Tempo)",
+      "kind": "metric_delta",
+      "variant": "tempo_stack",
+      "label_suffix": "tempo_stack",
+      "quote": "Casting Ballads now grants Tempo, stacking $560514u times.",
+      "trigger_spell": 574340,
+      "gate_spell": 92107,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560514
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "92107 Tempo: HandleAscensionGuardianResourceCast casts 560514 on a Ballad cast; 560514 StackAmount 3 (Spell.dbc). One Ballad with no stack set before: 1 stack after, 0 before the learn. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 92107,
+      "name": "Tempo (the third stack is consumed and performs a Sound of War)",
+      "kind": "metric_delta",
+      "variant": "sow_cast",
+      "label_suffix": "sow_cast",
+      "quote": "Upon reaching 3 stacks of Tempo,",
+      "trigger_spell": 574340,
+      "gate_spell": 92107,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "92107 Tempo: at 3 stacks of 560514 the aura is removed and 572611 is cast, which triggers 572612 (AscensionGuardianResources.cpp:136-142). SPELL_GO count of 572612 on the caster, 0 without Tempo, 1 with it. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 92107,
+      "name": "Tempo (the third stack consumes the stacks)",
+      "kind": "metric_delta",
+      "variant": "sow_consume",
+      "label_suffix": "sow_consume",
+      "quote": "you consume them to perform a Sound of War,",
+      "trigger_spell": 574340,
+      "gate_spell": 92107,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560514
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "expected_gain": -2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "92107 Tempo: at 3 stacks 560514 is removed (RemoveAurasDueToSpell). Two stacks set before the Ballad: 2 without the talent (nothing consumes them), 0 with it. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 92107,
+      "name": "Tempo (Sound of War strikes the enemy)",
+      "kind": "metric_delta",
+      "variant": "sow_strike",
+      "label_suffix": "sow_strike",
+      "quote": "you consume them to perform a Sound of War, striking all enemies within $572612a1 yds",
+      "trigger_spell": 574340,
+      "gate_spell": 92107,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572612,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "572612 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE with TARGET_UNIT_SRC_AREA_ENEMY around the caster (radius index 14). Hits of 572612 on the dummy 3 yd away: 0 without Tempo, 1 with it. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
     }
   ],
   "player_observations": [],
