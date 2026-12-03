@@ -270,6 +270,15 @@ A `cost_gate` entry's `after_cast_gap_ms` (ADR 0361) waits after each of its `af
 casts 1600 ms apart); the gaps count toward the attempt's wait.
 A `hit_ratio` arm's `target_health_pct` (ADR 0362) sets the dummy to that health percent before every trial's cast, so
 the arms differ by target health (Harvest Plague 583256: the tick at 50% against about 100%).
+A `hit_ratio` arm's `caster_health_pct` (ADR 1529, provisional) sets the casting player to that percent of the
+fixture maximum at the start of every trial, before the arm's auras, so the arms differ by caster health (Annihilation
+504581 with 712294: 80% or 30% against 50%). Both arms set it; it is refused with swings, another casting unit, a
+target health on the caster, or an entry-level `caster_health` or `caster_health_pct` key.
+A `hit_ratio` or `crit_rate` entry's `restore_charges: true` (ADR 1533, provisional) restores the player's native
+charges of the trial's cast spell (the harness `restore_charges` action) right before its `reset_cooldown`, for every
+trial cast of both arms, so a spell with charges casts at the global cooldown instead of its recharge (Gore 680944 under
+Consuming Blade 707388). It is refused unless `true` or `false`, with swings, or with a casting unit other than the
+player; the harness refuses a spell without native charges.
 A `metric_delta` entry's `player_ratings` (ADR 0363) sets class file ratings to other values for its scenario
 (Necromancy 804360: melee hit rating 0, so the Ghouls' swings are dodged and parried).
 `after_at_most` (with `after_at_least`) and [`player_spell_power`](metric_delta_options/player_spell_power.md)
@@ -1368,6 +1377,33 @@ The verdict detail gives the landed hits per trial of both sides. Reaper claim 3
 strikes per cast) over Murder 504622 (1 hit) at the 35785 attack power arm, stated 1.0759
 (`.agents/plans/reaper-conformance/flow/lot-a/design-349-part4.md`).
 
+`stat_slope: {"stat": "attack_power"|"block_value", "coefficient": c, "source": text, "held"?: [stat, ...],
+"done_factor"?: bool}` (ADR 1504, provisional; `hit_ratio_stat_slope.py`) judges a stat term of a damage formula instead
+of a ratio. Before every observed cast of both arms the caster's `stat` and each `held` stat are read (`<label> <arm>
+stat_slope <stat> <trial>`); the arms set two values of the stat with an arm aura and its `aura_amounts`. Each stat must
+read one value per arm over all trials and parts, the `held` stats the same value in both arms, and the two arms
+different values; otherwise, or with a read missing, the verdict is `unmeasured`. The judged value is the per-hit
+difference of the treatment arm over the control arm against `c` times the read stat difference (the flat-difference
+judge of `expected_token`: the band is the larger of 5% and 2 points), and the explanation gives the measured slope per
+point with its 99% interval. With `done_factor` (a melee or ranged spell only) `melee_spell_damage_done_scripted` of a
+1000 probe of the observed spell at its target is read before every observed cast, must read the same in both arms, and
+scales the stated difference by its value over 1000 (a done modifier on the whole hit is read, not assumed). The entry
+`expected` is `c`; the ratio of the arms is not judged. Refused with swings, a rate, versus, `expected_token`, stated
+parts, `mean_ratio`, `second_hit_expected`, `control_excluded`, `band_points` or a caster other than the player. Absent,
+the scenario and model are unchanged. Knight of Xoroth Shieldgore 301302 (rank 7 806874): `ap_slope`, QA Test +1000
+Melee and Ranged AP 10031 effect 0 at 1000 and 3000 with block value held, coefficient 0.35 from the tooltip, done
+factor read (800 of 1000 on this server); `block_slope`, QA Test +100 Block Value 10037 effect 0 at 1000 in the
+treatment arm only with attack power held, coefficient 1 from the server (owner question Q-kx-1; not counted before the
+ruling).
+
+`spell_power` (ADR 1512, provisional) is a third stat: the entry names `"school": 1 to 6`, exactly when `stat` or `held`
+holds `spell_power`, and the read is `spell_power` of that school (`Unit::SpellBaseDamageBonusDone`). `done_factor` on a
+magic spell (DmgClass 0 or 1) reads `spell_damage_done` of a 1000 probe of the observed spell at its target
+(`Unit::SpellDamageBonusDone`) instead of the melee probe, and the model records `"done_metric": "spell_damage_done"`;
+a probe that moves with the spell power reads differently in the two arms, so the verdict is `unmeasured`. Knight of
+Xoroth Seeking Flame 560668 `sp_slope`: QA Test +1000 SP 10030 effect 0 (aura 345, all schools) at 1000 and 3000, fire
+(school 2) spell power read, attack power held, coefficient 0.336188 from the tooltip `$spfi*0.336188`.
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%
@@ -1820,6 +1856,10 @@ casts, for a cast that moves the caster (Fel Torpedo 500610 dashes it 10 yd thro
 caster's `position_x` and `position_y` are then asserted within 0.5 yd (`within_ms` 2000, labels `SETUP position`),
 so a trial whose caster is not back fails the run, and the dummy's position is read. It needs casts and the dummy
 `receiver`; the judged expectation is unchanged.
+`target_entry` (a positive `creature_template` entry; ADR 1528, provisional) replaces the creature entry of the dummy
+receiver, as `crit_guarantee` and `metric_delta` do, for a hit whose script reads the receiver's creature type (Spiked
+Chains 704987: "increased by $s2% on Humanoids"); the entry author cites the entry's `creature_template.type`, and
+`multiplier` carries the stated factor. It needs the dummy `receiver`; the hit model is unchanged.
 `multiplier` judges the mean hit against that share of the tooltip figure, for a script that splits the figure over
 several hits (0.5 for two hits per leap); `contract_note` adds the reason to the scenario contract (Houndmaster
 705450 `one_leap`: one cast, one hound, one leap, a window under the 20 s auto-leap).
@@ -2458,7 +2498,9 @@ others, for a spell centred on the caster that picks its targets at random.
 ### Items before a metric-delta cast (ADR 0405)
 
 Create Bone Reliquary 803771's reagent 37201 reaches the caster's bags right before every trigger cast through the
-cast's own reagents (`reagent_steps`, ADR 0361); the merged branch has no separate `items` field. `item_count` is a
+cast's own reagents (`reagent_steps`, ADR 0361); the merged branch has no separate `items` field. `reagent_steps` also
+grants one of each `Totem[0..1]` item the spell names (Drag Through Hell 804773: `Totem[0]` 5565, without which
+`Spell::CheckCast` returns `SPELL_FAILED_TOTEMS`, ADR 1515). `item_count` is a
 state read promised by a clause that names a creation.
 `caster_health` (`[value, maximum]`) sets the caster's health at the start of each phase (Bone Reliquary 803767 restores
 30% of the missing health).
@@ -2719,6 +2761,11 @@ Options with a module:
   reading and at or above its floor, for a decay without a stated rate (ADR 0738)
 - [`refill_power_after_setup_casts`](metric_delta_options/refill_power_after_setup_casts.md): the caster's power set to
   `cast_power` after every setup cast, refused for a claim about a resource (ADR 1207)
+- [`summoned_pet_power`](metric_delta_options/summoned_pet_power.md): the current pet's power set after the last setup
+  cast of each phase, before the trigger and the read (ADR 1511, provisional)
+- [`summoned_pet`](metric_delta_options/summoned_pet.md): a pet summoned once by a real cast before both phases,
+  then sent at the dummy with its stance in each phase and set passive after; a missing pet is unmeasured (ADR 1530,
+  provisional)
 - [`second_strike`](metric_delta_options/second_strike.md): a second strike no table avoids after the treatment
   cast, the state it meets read first, a missing state or strike is unmeasured (ADR 1222, provisional)
 - [`without_item`](metric_delta_options/without_item.md): destroys the equipped item (and resets the trigger's
@@ -2739,6 +2786,10 @@ Options with a module:
   attack-power fixture, for a `$RAP` term (ADR 0863)
 - [`rage_per_damage`](metric_delta_options/rage_per_damage.md): one hit per phase at two damage levels, the Rage per
   point of damage judged equal in both phases, by its own verdict (ADR 1004)
+- [`rage_per_swing`](metric_delta_options/rage_per_swing.md): auto-attack Rage judged over the stock
+  `Unit::RewardRage` formula from the phase's melee damage and landed hits, 1 without the passive (ADR 1523)
+- [`select_ally`](metric_delta_options/select_ally.md): the caster selects an ally player right before every trigger
+  cast, for a spell that reads the caster's selection (ADR 1526, provisional)
 - [`stop_shooting_after_ms`](metric_delta_options/stop_shooting_after_ms.md): the caster moved out of range a set
   time after an auto-repeat shot, its hits read so no shot fires after the move (ADR 1005)
 - [`ally_arm`](metric_delta_options/ally_arm.md): grouped ally players to read or target, their health and casts at

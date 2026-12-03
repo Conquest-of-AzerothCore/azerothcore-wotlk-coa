@@ -18,6 +18,7 @@ from values import (EFFECT_KINDS, EFFECTS, TARGET, Expectation, armed_for, datas
 UNMODELLED = 'unmodelled: '
 CLOSED = 'closed: '
 ALIASED_REASON_MARKER = ' reused from effect '
+REMOVED_EFFECT = 'effect a class contract removes (removed_own_effects)'
 UNKNOWN = 'unknown'
 SCRIPTED = 'P6'
 EFFECT_DUMMY = 3
@@ -658,6 +659,11 @@ def effect_note(class_file: dict, spell_ids: set[int], effect: int) -> str | Non
     return entry['reason'] if entry else None
 
 
+def effect_removed(class_file: dict, spell_ids: set[int], effect: int) -> bool:
+    return any(entry['spell'] in spell_ids and entry['effect'] == effect
+               for entry in class_file.get('removed_own_effects', []))
+
+
 def effect_unmodelled(class_file: dict, spell_ids: set[int], effect: int) -> str | None:
     entry = next((entry for entry in class_file.get('unmodelled_effects', [])
                  if entry['spell'] in spell_ids and entry['effect'] == effect), None)
@@ -786,6 +792,8 @@ def classify(class_file: dict, records: Records, spell_id: int, rank_id: int, ef
         plans, reason = (), CLOSED + str(closed)
     except NotModelled as error:
         plans, reason = (), UNMODELLED + str(error)
+    if plans and effect_removed(class_file, {spell_id, rank_id}, effect):
+        plans, reason = (), UNMODELLED + REMOVED_EFFECT
     if not reason:
         reason = alias_reason
     if reason.startswith(UNMODELLED):

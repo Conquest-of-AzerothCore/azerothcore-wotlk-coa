@@ -97,16 +97,8 @@ void ScriptMgr::ModifyHealReceived(Unit* first, Unit* second, uint32& heal, Spel
 uint32 ScriptMgr::DealDamage(Unit* AttackerUnit, Unit* pVictim, uint32 damage, DamageEffectType damagetype,
     std::optional<uint32>* scriptHealthLeechDamage)
 {
-    if (ScriptRegistry<UnitScript>::ScriptPointerList.empty())
-    {
-        return damage;
-    }
-
-    for (auto const& [scriptID, script] : ScriptRegistry<UnitScript>::ScriptPointerList)
-    {
-        damage = script->DealDamage(AttackerUnit, pVictim, damage, damagetype,
-                                    scriptHealthLeechDamage);
-    }
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_DEAL_DAMAGE,
+        damage = script->DealDamage(AttackerUnit, pVictim, damage, damagetype, scriptHealthLeechDamage));
 
     return damage;
 }

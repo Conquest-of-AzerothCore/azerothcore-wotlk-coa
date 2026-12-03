@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "name": "An Alliance character levelling on the Horde side of a battleground gets Hero's Call orders (#14061)",
+  "contract": "Battlegrounds match players regardless of faction, so a second Alliance player in Warsong Gulch fights for the Horde and counts as Horde (team 1) while inside. The level-up pop-ups (SMSG 0x927) and the giver-less accept of zone orders picked the Hero's Call or Warchief's Command board from that battleground team, so an Alliance character who levelled inside was offered, and could accept, Warchief's Command orders. Zone orders follow the character's own faction: reaching 20 inside offers Hero's Call: Redridge Mountains! 14209 and Duskwood! 14208, never Warchief's Command: Hillsbrad Foothills! 14243, and 14243 cannot be accepted from a pop-up.",
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "first",
+      "race": 1,
+      "class": 1,
+      "level": 19
+    },
+    {
+      "id": "second",
+      "race": 1,
+      "class": 1,
+      "level": 19
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8809.6,
+    "y": 625.0,
+    "z": 94.979,
+    "o": 2.1
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the characters settle",
+      "ms": 3000
+    },
+    {
+      "action": "console",
+      "label": "Battleground test mode starts a match without the minimum player count",
+      "command": "debug bg"
+    },
+    {
+      "action": "client_packet",
+      "label": "The first player queues for Warsong Gulch",
+      "actor": "first",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "The second player queues for Warsong Gulch",
+      "actor": "second",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "label": "Let the queue invite both players",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "label": "The first player enters the battleground",
+      "actor": "first",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "first"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "The second player enters the battleground",
+      "actor": "second",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "second"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The first player is in Warsong Gulch",
+      "actor": "first",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The second player is in Warsong Gulch",
+      "actor": "second",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The first player fights for the Alliance",
+      "actor": "first",
+      "metric": "battleground_team",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The second player fights for the Horde",
+      "actor": "second",
+      "metric": "battleground_team",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The first player stays Alliance",
+      "actor": "first",
+      "metric": "team",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The second player counts as Horde inside the battleground",
+      "actor": "second",
+      "metric": "team",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The second player stays Human on the Horde side",
+      "actor": "second",
+      "metric": "race",
+      "equals": 1
+    },
+    {
+      "action": "set_level",
+      "label": "the second player reaches level 20 inside the battleground",
+      "actor": "second",
+      "value": 20
+    },
+    {
+      "action": "assert",
+      "label": "Hero's Call: Redridge Mountains! is offered to the Alliance character",
+      "actor": "second",
+      "metric": "server_packets",
+      "opcode": 2343,
+      "row": 14209,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Hero's Call: Duskwood! is offered",
+      "actor": "second",
+      "metric": "server_packets",
+      "opcode": 2343,
+      "row": 14208,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Horde level 20 order Warchief's Command: Hillsbrad Foothills! is not offered",
+      "actor": "second",
+      "metric": "server_packets",
+      "opcode": 2343,
+      "row": 14243,
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "try to accept the Horde order from a pop-up: the zone-order hook leaves it to the core, which finds no quest giver",
+      "actor": "second",
+      "opcode": 393,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 14243
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Horde order cannot be accepted without a quest giver",
+      "actor": "second",
+      "metric": "quest_status",
+      "quest": 14243,
+      "equals": 0
+    }
+  ]
+}

@@ -39,6 +39,12 @@ OUTMANEUVER_STACK_AMOUNT = 20
 OUTMANEUVER_BASE_POINTS_3 = 29
 DECOY_STRIKE_BASE_POINTS = 850
 VEILED_IN_DARKNESS = 524854
+WARBRINGER_TALENT = 570727
+WARBRINGER_RANK_1 = 802581
+WARBRINGER_RANK_6 = 802586
+SHIELDGORE_TALENT = 301302
+SHIELDGORE_RANK_1 = 804353
+SHIELDGORE_RANK_7 = 806874
 HOLY_CONSTITUTION = 706323
 HOLY_CONSTITUTION_BASE_POINTS_2 = 29
 VEILED_IN_DARKNESS_RADIUS_YARDS = 100.0
@@ -985,6 +991,29 @@ class WitchHunterExtraTooltipTest(unittest.TestCase):
             readout = read_tooltip(DataSet(Path(directory)), 10, FIXTURE_CASTER)
             self.assertEqual(readout.values, [])
             self.assertEqual(readout.unreadable, ['$d'])
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class ReplacementRankTooltipTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dbc = DataSet(DBC_DIR)
+
+    def read(self, spell_id, replacement_ranks=()):
+        caster = replace(LEVEL_60_TEMPLAR, ap=0.0, replacement_ranks=replacement_ranks)
+        values = read_tooltip(self.dbc, spell_id, caster).values
+        return [(value.text, value.value, value.spell_id) for value in values]
+
+    def test_an_embedded_replacement_reads_the_rank_reached_at_the_caster_level(self):
+        self.assertEqual(self.read(WARBRINGER_TALENT, ((WARBRINGER_RANK_1, WARBRINGER_RANK_6),))[:2],
+                         [('$s2', 65.0, WARBRINGER_RANK_6), ('${$m1+0}', 83.0, WARBRINGER_RANK_6)])
+        self.assertEqual(self.read(SHIELDGORE_TALENT, ((SHIELDGORE_RANK_1, SHIELDGORE_RANK_7),)),
+                         [('${$m2+0+$AP*.35}', 171.0, SHIELDGORE_RANK_7)])
+
+    def test_without_a_replacement_chain_the_embedded_rank_one_is_read(self):
+        self.assertEqual(self.read(WARBRINGER_TALENT)[:2],
+                         [('$s2', 65.0, WARBRINGER_RANK_1), ('${$m1+0}', 2.0, WARBRINGER_RANK_1)])
+        self.assertEqual(self.read(SHIELDGORE_TALENT), [('${$m2+0+$AP*.35}', 23.0, SHIELDGORE_RANK_1)])
 
 
 if __name__ == '__main__':

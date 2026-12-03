@@ -1,0 +1,179 @@
+from dataclasses import dataclass, replace
+
+NAME = 'summoned_pet'
+ORDER = 47
+DEFAULT_SUMMON_WAIT_MS = 5000
+DEFAULT_SETTLE_MS = 1000
+MIN_SUMMON_WAIT_MS = 1000
+MAX_SUMMON_WAIT_MS = 60000
+MAX_SETTLE_MS = 10000
+MIN_ATTACK_MS = 100
+MAX_ATTACK_MS = 30000
+PASSIVE = 0
+KEYS = frozenset({'spell', 'entry', 'summon_wait_ms', 'settle_ms', 'pet_stance', 'pet_autocast', 'pet_attack_ms',
+                  'pet_attack_in_before'})
+PHASES = ('before', 'after')
+
+
+@dataclass(frozen=True)
+class SummonedPet:
+    spell: int
+    entry: int
+    pet_stance: int
+    summon_wait_ms: int = DEFAULT_SUMMON_WAIT_MS
+    settle_ms: int = DEFAULT_SETTLE_MS
+    pet_autocast: tuple[tuple[int, bool], ...] = ()
+    pet_attack_ms: int | None = None
+    pet_attack_in_before: bool = True
+
+
+def int_in(value, low: int, high: int, field_name: str) -> int:
+    if type(value) is not int or not low <= value <= high:
+        raise ValueError(f'{NAME} {field_name} must be an int in {low}..{high}, not {value!r}')
+    return value
+
+
+def parse_autocast(raw) -> tuple[tuple[int, bool], ...]:
+    if raw is None:
+        return ()
+    if not isinstance(raw, list) or not raw or not all(
+            isinstance(item, list) and len(item) == 2 and type(item[0]) is int and item[0] > 0
+            and type(item[1]) is bool for item in raw) or len({item[0] for item in raw}) != len(raw):
+        raise ValueError(f'{NAME} pet_autocast must be a non-empty list of [spell > 0, bool] with distinct spells, '
+                         f'not {raw!r}')
+    return tuple((item[0], item[1]) for item in raw)
+
+
+def parse(raw) -> SummonedPet:
+    if not isinstance(raw, dict) or not {'spell', 'entry', 'pet_stance'} <= set(raw) <= KEYS:
+        raise ValueError(f'{NAME} must be an object with spell, entry and pet_stance and keys in {sorted(KEYS)}, not '
+                         f'{raw!r}')
+    attack_ms = raw.get('pet_attack_ms')
+    if attack_ms is not None:
+        attack_ms = int_in(attack_ms, MIN_ATTACK_MS, MAX_ATTACK_MS, 'pet_attack_ms')
+    in_before = raw.get('pet_attack_in_before', True)
+    if type(in_before) is not bool:
+        raise ValueError(f'{NAME} pet_attack_in_before must be boolean, not {in_before!r}')
+    return SummonedPet(int_in(raw['spell'], 1, 2**31 - 1, 'spell'), int_in(raw['entry'], 1, 2**31 - 1, 'entry'),
+                       int_in(raw['pet_stance'], 0, 2, 'pet_stance'),
+                       int_in(raw.get('summon_wait_ms', DEFAULT_SUMMON_WAIT_MS), MIN_SUMMON_WAIT_MS,
+                              MAX_SUMMON_WAIT_MS, 'summon_wait_ms'),
+                       int_in(raw.get('settle_ms', DEFAULT_SETTLE_MS), 0, MAX_SETTLE_MS, 'settle_ms'),
+                       parse_autocast(raw.get('pet_autocast')), attack_ms, in_before)
+
+
+def check(spec, pet: SummonedPet | None):
+    if pet is None:
+        return
+    from metric_delta_options.tamed_pet import before_casts_trigger, has_dummy
+    if dict(spec.options).get('tamed_pet') is not None:
+        raise ValueError(f'{spec.spell} {NAME} cannot combine with tamed_pet: a player holds one pet')
+    if pet.spell in spec.setup_casts or (spec.gate_cast and (spec.gate_spell or spec.spell) == pet.spell):
+        raise ValueError(f'{spec.spell} {NAME} summons {pet.spell} once before the phases, so no setup or gate cast '
+                         f'repeats it')
+    if not has_dummy(spec):
+        raise ValueError(f'{spec.spell} {NAME} sends the pet at the dummy, which needs the dummy in its scenario')
+    if spec.attack_swings and pet.pet_attack_ms is not None:
+        raise ValueError(f'{spec.spell} {NAME} attacks for the swing window under attack_swings, without '
+                         f'pet_attack_ms')
+    if not spec.attack_swings and pet.pet_attack_ms is None:
+        raise ValueError(f'{spec.spell} {NAME} needs pet_attack_ms after a trigger cast')
+    if not spec.attack_swings and pet.pet_attack_in_before and not before_casts_trigger(spec):
+        raise ValueError(f'{spec.spell} {NAME} pet_attack_in_before is true but the before phase does not cast the '
+                         f'trigger; set pet_attack_in_before to false')
+
+
+def ready_label(spec) -> str:
+    return f'{spec.spell} {NAME} ready'
+
+
+def engaged_label(spec, after: bool) -> str:
+    return f'{spec.spell} {NAME} engaged {PHASES[after]}'
+
+
+def engage_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
+    from behaviours import TARGET
+    from profile import CASTER, measurement
+    return [{'action': 'pet_stance', 'actor': CASTER, 'stance': pet.pet_stance},
+            {'action': 'attack', 'actor': CASTER, 'target': TARGET, 'pet': True},
+            measurement(engaged_label(spec, after), CASTER, 'pet_entry')]
+
+
+def engages(spec, pet: SummonedPet, after: bool) -> bool:
+    return after or spec.attack_swings or pet.pet_attack_in_before
+
+
+def after_trigger_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
+    from profile import CASTER
+    if spec.attack_swings or not engages(spec, pet, after):
+        return []
+    return engage_steps(spec, pet, after) + [
+        {'action': 'wait', 'label': 'summoned pet attacks target', 'ms': pet.pet_attack_ms},
+        {'action': 'pet_stance', 'actor': CASTER, 'stance': PASSIVE}]
+
+
+def attack_phase_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
+    return engage_steps(spec, pet, after)
+
+
+def summon_steps(class_file: dict, spec, pet: SummonedPet) -> list[dict]:
+    from pathlib import Path
+    from behaviours import gate_cast_steps
+    from values import dataset
+    from profile import CASTER, DBC_DIR
+    from tooltip import Records
+    records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+    steps = [{'action': 'learn', 'actor': CASTER, 'spell': pet.spell}] + gate_cast_steps(records, pet.spell)
+    steps.append({'action': 'assert', 'label': ready_label(spec), 'actor': CASTER, 'metric': 'pet_entry',
+                  'equals': pet.entry, 'within_ms': pet.summon_wait_ms})
+    if pet.settle_ms:
+        steps.append({'action': 'wait', 'label': 'let the summoned pet settle', 'ms': pet.settle_ms})
+    steps.append({'action': 'pet_stance', 'actor': CASTER, 'stance': PASSIVE})
+    return steps + [{'action': 'pet_autocast', 'actor': CASTER, 'spell': spell, 'enabled': enabled}
+                    for spell, enabled in pet.pet_autocast]
+
+
+def fixtures(class_file: dict, spec, pet: SummonedPet, scenario: dict):
+    from behaviours import METRIC_DELTA_UNTIMED_WAIT_MS
+    from hits import MAX_ACCELERATED_SCENARIO_MS, timed
+    from profile import CASTER, base_steps
+    steps = list(scenario['steps'])
+    at = len(base_steps(class_file))
+    while at < len(steps) and steps[at]['action'] == 'learn':
+        at += 1
+    steps[at:at] = summon_steps(class_file, spec, pet)
+    if spec.attack_swings:
+        stopped = []
+        for step in steps:
+            stopped.append(step)
+            if step.get('action') == 'stop_attack' and step.get('actor') == CASTER:
+                stopped.append({'action': 'pet_stance', 'actor': CASTER, 'stance': PASSIVE})
+        steps = stopped
+    scenario['steps'] = steps
+    total_wait = sum(step.get('ms', 0) for step in steps if step['action'] == 'wait') + sum(
+        step.get('within_ms', 0) for step in steps if step['action'] == 'assert')
+    if 'timeout_ms' in scenario or total_wait > METRIC_DELTA_UNTIMED_WAIT_MS:
+        timed(scenario, total_wait, MAX_ACCELERATED_SCENARIO_MS)
+    window = 'for the swing window' if spec.attack_swings else f'for {pet.pet_attack_ms} ms after the trigger'
+    phases = 'both phases' if spec.attack_swings or pet.pet_attack_in_before else 'the treatment phase'
+    autocast = (f', its autocast set to {[list(item) for item in pet.pet_autocast]}' if pet.pet_autocast else '')
+    scenario['contract'] += (f' The pet {pet.entry} is summoned once by a real cast of {pet.spell} after the learns '
+                             f'and verified (pet_entry == {pet.entry}) before the phases, then set passive'
+                             f'{autocast}; in {phases} the same pet takes stance {pet.pet_stance} and is sent at the '
+                             f'dummy (pet attack) {window}, its presence read there, and set passive again after.')
+
+
+def model(spec, pet: SummonedPet) -> dict:
+    return {NAME: {'entry': pet.entry, 'ready_label': ready_label(spec),
+                   'engaged_labels': [engaged_label(spec, after) for after in (False, True)
+                                      if engages(spec, pet, after)]}}
+
+
+def verdict(verdict, run, pet: dict):
+    reads = {label: run.values.get(label) for label in (pet['ready_label'], *pet['engaged_labels'])}
+    missing = [f'{label} read {value}' for label, value in reads.items() if value != pet['entry']]
+    if missing:
+        return replace(verdict, status='unmeasured',
+                       explanation=f'{verdict.explanation}; {NAME} precondition failed: {"; ".join(missing)} '
+                                   f'(expected {pet["entry"]})')
+    return verdict

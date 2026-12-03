@@ -7,21 +7,21 @@ namespace CoAChallenges
 
     std::mutex FatigueMutex;
     std::unordered_map<uint32, FatigueState> FatigueStates;
+    std::atomic<uint32> FatigueCount{0};
 
     bool IsFatigueChallenge(uint32 challengeID)
     {
-        std::string rules = ChallengeRules(challengeID);
-        return CoAParse::ListContains(rules, "CHALLENGE_RULES_TYPE_FATIGUED_UNLESS_RESTED");
+        return ChallengeHasRule(challengeID, "CHALLENGE_RULES_TYPE_FATIGUED_UNLESS_RESTED");
     }
 
     uint32 FatigueMax()
     {
-        return std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoAChallenges.FatigueMax", 100));
+        return FatigueMaxSetting.load(std::memory_order_relaxed);
     }
 
     uint32 FatigueFillSeconds()
     {
-        return std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoAChallenges.FatigueSecondsToFill", 420));
+        return FatigueFillSecondsSetting.load(std::memory_order_relaxed);
     }
 
     void PersistFatigue(uint32 guid, uint32 challengeId, int32 fatigue)
@@ -80,6 +80,7 @@ namespace CoAChallenges
         {
             std::lock_guard<std::mutex> lock(FatigueMutex);
             FatigueStates[guid] = FatigueState{ challengeID, fatigue, 0, resting };
+            FatigueCount.store(uint32(FatigueStates.size()), std::memory_order_relaxed);
         }
         if (resting)
             StopFatigueBar(player);
@@ -92,10 +93,12 @@ namespace CoAChallenges
     {
         if (!player)
             return;
-        uint32 guid = player->GetGUID().GetCounter();
+        if (FatigueCount.load(std::memory_order_relaxed) != 0)
         {
+            uint32 guid = player->GetGUID().GetCounter();
             std::lock_guard<std::mutex> lock(FatigueMutex);
             FatigueStates.erase(guid);
+            FatigueCount.store(uint32(FatigueStates.size()), std::memory_order_relaxed);
         }
         StopFatigueBar(player);
     }
@@ -110,6 +113,7 @@ namespace CoAChallenges
         {
             std::lock_guard<std::mutex> lock(FatigueMutex);
             FatigueStates.erase(guid);
+            FatigueCount.store(uint32(FatigueStates.size()), std::memory_order_relaxed);
         }
         CharacterDatabase.Execute("DELETE FROM coa_character_fatigue WHERE guid = {}", guid);
         StopFatigueBar(player);
@@ -156,6 +160,7 @@ namespace CoAChallenges
         {
             std::lock_guard<std::mutex> lock(FatigueMutex);
             FatigueStates[guid] = FatigueState{ found, fatigue, 0, resting };
+            FatigueCount.store(uint32(FatigueStates.size()), std::memory_order_relaxed);
         }
         if (resting)
             StopFatigueBar(player);
@@ -187,7 +192,11 @@ namespace CoAChallenges
 
     void FatigueUpdate(Player* player, uint32 diff)
     {
+        if (!player || FatigueCount.load(std::memory_order_relaxed) == 0)
+            return;
         uint32 guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return;
         uint32 cid;
         {
             std::lock_guard<std::mutex> lock(FatigueMutex);
@@ -207,8 +216,7 @@ namespace CoAChallenges
         // the inn/rest boundary does not flicker it. Entering a safe area applies
         // immediately (delaying the reset could kill the player at the doorstep).
         // ponytail: per-state timer, no timestamp needed.
-        uint32 const graceMs =
-            sConfigMgr->GetOption<uint32>("CoAChallenges.Fatigue.SafeGraceSeconds", 1) * 1000;
+        uint32 const graceMs = FatigueSafeGraceMs();
 
         int32 fatigue = 0;
         bool rested = safeNow;

@@ -454,7 +454,8 @@ METRIC_EVIDENCE = {
                     EVENT),
     **dict.fromkeys(('spell_modifier', 'spell_power_cost', 'spell_effect_value', 'spell_max_stacks',
                      'spell_cast_time_ms', 'spell_duration_ms', 'spell_effect_radius', 'spell_max_range',
-                     'aura_amount', 'aura_duration_ms', 'aura_amplitude_ms', 'aura_charges', 'cooldown_ms',
+                     'aura_amount', 'aura_duration_ms', 'aura_amplitude_ms', 'pet_aura_amplitude_ms', 'aura_charges',
+                     'cooldown_ms',
                      'spell_charges',
                      'spell_cooldown_packet_ms',
                      'spell_damage_done', 'spell_healing_done', 'spell_healing_taken', 'spell_critical_damage',
@@ -491,7 +492,7 @@ METRIC_EVIDENCE = {
     'map_id': READBACK,
     **dict.fromkeys(('healing_power', 'swim_speed_rate', 'skill_bonus', 'mana_regen_interrupted',
                      'position_y', 'position_z', 'viewpoint_entry', 'stealth_detection', 'reputation_gain',
-                     'pet_entry', 'pet_health', 'reaction_to'), STATE),
+                     'pet_entry', 'pet_health', 'reaction_to', 'creature_type'), STATE),
     'combat_rating_bonus': STATE,
 }
 CRIT_WORDS = r'critical strike chance|chance to critically'
@@ -503,9 +504,11 @@ STATE_PROMISES = {
     'spell_hit_chance': r'hit chance|chance to hit', 'expertise': r'expertise',
     'spell_power': r'spell power|spell damage',
     'attack_power': r'attack power', 'ranged_attack_power': r'ranged attack power',
-    'max_health': r'maximum health', 'owned_creature_max_health': r'(?:maximum )?health', 'max_power': POWER_WORDS,
+    'max_health': r'(?:maximum|total) health', 'owned_creature_max_health': r'(?:maximum )?health',
+    'max_power': POWER_WORDS,
     'power': rf'{POWER_WORDS}|\bcosts?', 'unit_flag_set': r'disarm\w*',
-    'run_speed_rate': r'movement speed|run speed|slow\w*|(?:increas\w*|reduc\w*) (?:your|their|its) speed',
+    'run_speed_rate': r'movement speed|run speed|mount(?:ed)? speed|slow\w*'
+                      r'|(?:increas\w*|reduc\w*) (?:your|their|its) speed',
     'attack_time_ms': r'haste|attack speed', 'parry_chance': r'parry', 'dodge_chance': r'dodge',
     'block_chance': r'block', 'block_value': r'block value',
     'melee_crit_chance': CRIT_WORDS, 'melee_crit_chance_refreshed': rf'{CRIT_WORDS}|critically strike',
@@ -538,7 +541,8 @@ STATE_PROMISES = {
     'owned_creature_react_state': r'aggres+ive|defensive|passive',
     'casting': r'\bcast\w*|haste|all actions|interrupt\w*',
     'item_count': r'creat\w*|brew\w*|conjur\w*',
-    'distance_2d': r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*',
+    'distance_2d': (r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*'
+                    r'|drag(?:s|ged|ging)?'),
     'point_distance_2d': r'leap\w*|range|yds?',
     'can_detect': r'seen|detect\w*|stealth\w*',
     'temporary_spell_replacement': r'transform\w*|replac\w*|last \w+ consumed',
@@ -566,6 +570,7 @@ STATE_PROMISES = {
     'pet_entry': r'hound|pet|summon\w*|dismiss\w*|bring\w* back|tame\w*',
     'pet_health': r'dead|resurrect\w*|reviv\w*|bring\w* back|health',
     'reaction_to': r'neutral|hostile|friendly|aggressive|reaction',
+    'creature_type': r'demons?|creature type',
 }
 EVENT_PROMISES = {'spell_go_count': r'unleash\w*|cast\w*'}
 CONTRAST_CHECKS = frozenset({PASSIVE_DELTA, BEHAVIOUR_METRIC_DELTA, BEHAVIOUR_PARTY_STAT_RATIO})

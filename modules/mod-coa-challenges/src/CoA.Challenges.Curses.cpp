@@ -128,8 +128,9 @@ namespace CoAChallenges
         {
             if (!player->HasAura(CURSED_TRIAL_AURA))
                 return false;
-            std::set<uint32> const active = ActiveChallenges(player->GetGUID().GetCounter());
-            return active.count(CURSED_CHALLENGE) || active.count(CURSED_PRESTIGE_CHALLENGE);
+            uint32 const guid = player->GetGUID().GetCounter();
+            return HasActiveChallenge(guid, CURSED_CHALLENGE)
+                || HasActiveChallenge(guid, CURSED_PRESTIGE_CHALLENGE);
         }
 
         bool HasOwnedFamilyAura(Player* player, CoACurses::Curse const& curse)
@@ -427,7 +428,13 @@ namespace CoAChallenges
         {
             if (!target || target != attacker || !spellInfo || !target->IsPlayer())
                 return false;
-            if (CursesStateCount.load(std::memory_order_relaxed) == 0 || !IsCurseFamilySpell(spellInfo->Id))
+            if (CursesStateCount.load(std::memory_order_relaxed) == 0)
+                return false;
+            uint32 const guid = target->GetGUID().GetCounter();
+            if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+                && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+                return false;
+            if (!IsCurseFamilySpell(spellInfo->Id))
                 return false;
             return CursesPlayerAbsent(target->ToPlayer());
         }
@@ -489,13 +496,20 @@ namespace CoAChallenges
         if (!ChallengesEnabled())
             return;
         uint32 const guid = player->GetGUID().GetCounter();
+        uint8 const bits = FastFlagsLoad(guid);
+        if (CoAFastFlags::HasNoChallenge(bits) && !CoAFastFlags::HasCursesTracked(bits))
+            return;
         if (!IsCursedRun(player))
         {
             if (CursesStateCount.load(std::memory_order_relaxed) == 0)
                 return;
+            if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+                && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+                return;
             std::lock_guard<std::mutex> lock(CursesMutex);
             CursesStates.erase(guid);
             CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+            FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, 0);
             return;
         }
 
@@ -506,6 +520,7 @@ namespace CoAChallenges
             std::lock_guard<std::mutex> lock(CursesMutex);
             CursedState& state = CursesStates[guid];
             CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+            FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, CoAFastFlags::FLAG_CURSES_TRACKED);
             if (!state.initialised)
             {
                 displaced = InitialiseLanes(player, state);
@@ -572,20 +587,57 @@ namespace CoAChallenges
 
     void CursesOnLogin(Player* player)
     {
+        if (!player)
+            return;
+        uint32 const guid = player->GetGUID().GetCounter();
+        bool const cursed = ChallengesEnabled() && (HasActiveChallenge(guid, CURSED_CHALLENGE)
+            || HasActiveChallenge(guid, CURSED_PRESTIGE_CHALLENGE));
+        if (!cursed)
+        {
+            if (CursesStateCount.load(std::memory_order_relaxed) != 0
+                && (guid >= CoAFastFlags::GuidFlagTable::MAX_GUID
+                    || CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid))))
+            {
+                std::lock_guard<std::mutex> lock(CursesMutex);
+                CursesStates.erase(guid);
+                CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+                FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, 0);
+            }
+            return;
+        }
         std::lock_guard<std::mutex> lock(CursesMutex);
-        CursedState& state = CursesStates[player->GetGUID().GetCounter()];
+        CursedState& state = CursesStates[guid];
         CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+        FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, CoAFastFlags::FLAG_CURSES_TRACKED);
         state.loginReady = false;
         state.wasPresent = false;
         state.session = player->GetSession();
         state.probes.OnRequestSent(0, NowMs());
     }
 
+    void CursesOnDelete(uint32 guid)
+    {
+        if (CursesStateCount.load(std::memory_order_relaxed) == 0)
+            return;
+        if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+            && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+            return;
+        std::lock_guard<std::mutex> lock(CursesMutex);
+        CursesStates.erase(guid);
+        CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+        FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, 0);
+    }
+
     void CursesOnPacketSent(WorldSession* session, WorldPacket const& packet)
     {
+        if (CursesStateCount.load(std::memory_order_relaxed) == 0)
+            return;
         if (packet.GetOpcode() != SMSG_TIME_SYNC_REQ || packet.size() < 4 || !session || !session->GetPlayer())
             return;
         uint32 const guid = session->GetPlayer()->GetGUID().GetCounter();
+        if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+            && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+            return;
         uint32 const counter = packet.read<uint32>(0);
         std::lock_guard<std::mutex> lock(CursesMutex);
         auto it = CursesStates.find(guid);
@@ -603,13 +655,19 @@ namespace CoAChallenges
 
     void CursesOnPacketReceived(WorldSession* session, WorldPacket const& packet)
     {
+        if (CursesStateCount.load(std::memory_order_relaxed) == 0)
+            return;
         uint16 const opcode = packet.GetOpcode();
         if (opcode != CMSG_TIME_SYNC_RESP && opcode != CMSG_SET_ACTIVE_MOVER)
             return;
         if (!session || !session->GetPlayer())
             return;
+        uint32 const guid = session->GetPlayer()->GetGUID().GetCounter();
+        if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+            && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+            return;
         std::lock_guard<std::mutex> lock(CursesMutex);
-        auto it = CursesStates.find(session->GetPlayer()->GetGUID().GetCounter());
+        auto it = CursesStates.find(guid);
         if (it == CursesStates.end())
             return;
         NoteSession(it->second, session);
@@ -665,9 +723,14 @@ namespace CoAChallenges
             && CursesStateCount.load(std::memory_order_relaxed) != 0)
         {
             Player* player = attacker->ToPlayer();
-            for (auto const& [spell, pct] : REFLECTION_SHARES)
-                if (player->GetAura(spell, player->GetGUID()))
-                    share = std::max(share, pct);
+            uint32 const guid = player->GetGUID().GetCounter();
+            if (guid >= CoAFastFlags::GuidFlagTable::MAX_GUID
+                || CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+            {
+                for (auto const& [spell, pct] : REFLECTION_SHARES)
+                    if (player->GetAura(spell, player->GetGUID()))
+                        share = std::max(share, pct);
+            }
         }
         t_hitNotes.Push({ attacker, victim, share, damage });
     }
@@ -778,8 +841,10 @@ namespace CoAChallenges
         }
         {
             std::lock_guard<std::mutex> lock(CursesMutex);
-            CursesStates[player->GetGUID().GetCounter()].presence = wanted;
+            uint32 const guid = player->GetGUID().GetCounter();
+            CursesStates[guid].presence = wanted;
             CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+            FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, CoAFastFlags::FLAG_CURSES_TRACKED);
         }
         handler->PSendSysMessage("Cursed: presence for {} is {}.", target.GetName(), mode);
         return true;

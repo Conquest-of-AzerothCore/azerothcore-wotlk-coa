@@ -95,6 +95,17 @@ bool Sever(SpellInfo const* info)
 {
     return Named(info, 500904) || Named(info, 520005);
 }
+bool Burning(Unit const* unit)
+{
+    if (!unit)
+        return false;
+    for (auto const& pair : unit->GetAppliedAuras())
+        if (SpellInfo const* info = pair.second->GetBase()->GetSpellInfo();
+            !pair.second->IsPositive() && (info->GetSchoolMask() & SPELL_SCHOOL_MASK_FIRE) &&
+            (info->HasAura(SPELL_AURA_PERIODIC_DAMAGE) || info->HasAura(SPELL_AURA_PERIODIC_LEECH)))
+            return true;
+    return false;
+}
 bool Infernal(SpellInfo const* info)
 {
     return Named(info, 801016) || Named(info, 804353);
@@ -216,7 +227,7 @@ void Refresh(Player* player)
     if (AuraEffect* effect = player->GetAuraEffect(704186, EFFECT_0))
         effect->ChangeAmount(Amount(704186) + 10 * Count(player, 500906));
     if (AuraEffect* effect = player->GetAuraEffect(704953, EFFECT_0))
-        effect->ChangeAmount(Count(player, 500906));
+        effect->ChangeAmount(Count(player, 800999));
 
     scale(573075, player->HasAura(573035) ? player->GetUInt32Value(PLAYER_FIELD_COMBAT_RATING_1 + CR_BLOCK) / 2 : 0);
     if (player->HasAura(706502) && !player->HasSpell(504581))

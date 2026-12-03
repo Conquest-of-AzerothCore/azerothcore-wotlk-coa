@@ -312,6 +312,9 @@ class xoroth_casts : public AllSpellScript
             duration = int32(duration * State(player).unleash);
         if (player->HasAura(704980) && Mark(aura->GetSpellInfo()))
             duration = int32(duration * (1 + Amount(704980, 1) / 100.0f));
+        if (id == 801067 || id == 804168)
+            if (Unit* target = aura->GetOwner()->ToUnit(); target && target->IsControlledByPlayer())
+                duration = (id == 801067 ? 6 : 8) * IN_MILLISECONDS;
     }
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
     {
@@ -644,7 +647,14 @@ class xoroth_casts : public AllSpellScript
                     Reduce(player, 802602, std::abs(Amount(802611)));
             }
             if (id == 804703 && player->HasAura(706295))
+            {
                 Cast(player, player, 706384);
+                uint32 const cooldown = uint32(std::max(0, Amount(706295, EFFECT_1)));
+                player->AddSpellCooldown(id, 0, cooldown, true);
+                WorldPacket packet;
+                player->BuildCooldownPacket(packet, SPELL_COOLDOWN_FLAG_NONE, id, cooldown);
+                player->SendDirectMessage(&packet);
+            }
             if ((Named(info, 500020) || Named(info, 800081)) && player->HasAura(807336))
             {
                 Cast(player, target, 807522);
@@ -733,6 +743,11 @@ class spell_ascension_xoroth_hellfire_advance : public SpellScript
         return Owner(GetCaster()) != nullptr;
     }
 
+    SpellCastResult CheckCombat()
+    {
+        return GetCaster()->IsInCombat() ? SPELL_FAILED_AFFECTING_COMBAT : SPELL_CAST_OK;
+    }
+
     void Launch(SpellEffIndex index)
     {
         Player* player = Owner(GetCaster());
@@ -750,6 +765,7 @@ class spell_ascension_xoroth_hellfire_advance : public SpellScript
 
     void Register() override
     {
+        OnCheckCast += SpellCheckCastFn(spell_ascension_xoroth_hellfire_advance::CheckCombat);
         OnEffectLaunchTarget += SpellEffectFn(spell_ascension_xoroth_hellfire_advance::Launch,
             EFFECT_0, SPELL_EFFECT_LEAP_BACK);
     }

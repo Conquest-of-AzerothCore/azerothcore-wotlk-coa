@@ -98,7 +98,10 @@ branch, empty, is read instead; see
 ([ADR 0013](../../../docs/adr/0013-conformance-expands-spell-markup.md)). The header line the client draws before it
 (icon and spell name) holds no number. The expanded tokens join `values` at the markup's place, with their own
 `text`, `effect_index` `None` and `spell_id` the spell they read: the referenced spell for its own tokens and for
-`$d $h $u $i $aN` without an id, the named spell otherwise. Zealotry 92108 thus shows `$s2` 80 of 801450. Their
+`$d $h $u $i $aN` without an id, the named spell otherwise. Zealotry 92108 thus shows `$s2` 80 of 801450. The mark of
+a multi-rank talent replacement's first rank reads the rank reached at the caster level instead
+(`CasterStats.replacement_ranks`, [ADR 1500](../../../docs/adr/1500-talent-replacement-ranks-are-chains-in-the-conformance-tool.md)):
+Warbringer 570727 shows `${$m1+0}` 83 of 802586 at level 60. Their
 unreadable parts join `unreadable`. A markup stays unreadable, with its reason, when its flags are negative (the
 shift-reveal and partial renderings), when the spell is missing from the DBC set, when it closes a cycle, and when
 the nesting is deeper than `MAX_EXPANSION_DEPTH` (3) expansions. A referenced tooltip without a token adds nothing:

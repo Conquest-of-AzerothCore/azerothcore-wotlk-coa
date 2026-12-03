@@ -15,6 +15,10 @@ RANK_SLOTS = 5
 TRIGGER_FIELDS = tuple(f'EffectTriggerSpell[{index}]' for index in range(3))
 PROGRESSION_HEADER = Path(__file__).resolve().parents[3] / 'src/server/coa/AscensionSpellProgressionData.h'
 PROGRESSION_ROW = re.compile(r'^\s*\{\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\s*\},?\s*$', re.MULTILINE)
+TALENT_REPLACEMENT_HEADER_NAME = 'AscensionTalentReplacementData.h'
+TALENT_REPLACEMENT_ROW = re.compile(r'\{\s*(\d+),\s*\d+,\s*\d+,\s*\d+,\s*\{\{'
+                                    r'(?P<ranks>[^}]*\}(?:\s*,\s*\{[^}]*\})*)\s*\}\}')
+REPLACEMENT_RANK = re.compile(r'\{\s*(\d+),\s*(\d+)\s*\}')
 
 
 @lru_cache(maxsize=None)
@@ -54,6 +58,31 @@ def header_chains(header: Path, class_id: int | None = None) -> dict[int, list[t
     return chains
 
 
+def talent_replacement_chains(header: Path, class_id: int | None = None) -> dict[int, list[tuple[int, int]]]:
+    chains: dict[int, list[tuple[int, int]]] = {}
+    if not header.is_file():
+        return chains
+    for row in TALENT_REPLACEMENT_ROW.finditer(header.read_text(encoding='utf-8')):
+        ranks = [(int(spell), int(level)) for spell, level in REPLACEMENT_RANK.findall(row.group('ranks'))]
+        if len(ranks) > 1 and (class_id is None or int(row.group(1)) == class_id):
+            chains.setdefault(ranks[0][0], ranks[1:])
+    return chains
+
+
+def replacement_header_for(progression_header: Path) -> Path:
+    return Path(progression_header).with_name(TALENT_REPLACEMENT_HEADER_NAME)
+
+
+@lru_cache(maxsize=None)
+def reached_replacement_ranks(progression_header: Path, class_id: int | None,
+                              level: int) -> tuple[tuple[int, int], ...]:
+    if class_id is None:
+        return ()
+    chains = talent_replacement_chains(replacement_header_for(progression_header), class_id)
+    return tuple((first, ([first] + [rank for rank, required in chain if required <= level])[-1])
+                 for first, chain in sorted(chains.items()))
+
+
 def triggered_chains(dbc: DataSet, chains: dict[int, list[tuple[int, int]]]) -> dict[int, list[tuple[int, int]]]:
     casts = set(chains) | {rank for chain in chains.values() for rank, _ in chain}
     triggers = rows_by_identity(dbc, 'Spell', casts, list(TRIGGER_FIELDS))
@@ -68,7 +97,7 @@ def triggered_chains(dbc: DataSet, chains: dict[int, list[tuple[int, int]]]) -> 
 
 
 def progression_chains(dbc: DataSet, header: Path, class_id: int | None = None) -> dict[int, list[tuple[int, int]]]:
-    chains = header_chains(header, class_id)
+    chains = {**talent_replacement_chains(replacement_header_for(header), class_id), **header_chains(header, class_id)}
     return {**triggered_chains(dbc, chains), **chains}
 
 

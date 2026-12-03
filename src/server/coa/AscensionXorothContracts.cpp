@@ -136,6 +136,11 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].Effect = 0;
     if (id == 805679)
         info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+    if (id == 803254 || id == 500605)
+    {
+        info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+        info->Effects[0].TargetB = SpellImplicitTargetInfo();
+    }
     if (id == 302555)
     {
         info->Effects[0].Effect = SPELL_EFFECT_APPLY_AURA;
@@ -201,7 +206,10 @@ void ApplyContracts(SpellInfo* info)
     if (id == 800702)
         dummy(0);
     if (id == 801064)
+    {
         info->DurationEntry = sSpellDurationStore.LookupEntry(1);
+        info->Effects[1].BasePoints = -11;
+    }
     if (id == 802342)
         info->Effects[1].Effect = 0;
     if (id == 803334)
@@ -269,6 +277,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 804703)
     {
+        info->Attributes |= SPELL_ATTR0_ONLY_OUTDOORS;
         info->Effects[2].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
         info->Effects[2].TriggerSpell = 0;
     }
@@ -292,10 +301,9 @@ void ApplyContracts(SpellInfo* info)
     if (id == 680204)
         info->Effects[1].Effect = 0;
     if (id == 712294)
-    {
         info->Effects[1].Effect = 0;
-        info->Effects[2].Effect = 0;
-    }
+    if (id == 712402)
+        info->CasterAuraState = info->TargetAuraState = 0;
     if (id == 704953)
     {
         SpellEffectInfo& e = info->Effects[EFFECT_0];
@@ -323,7 +331,7 @@ void ApplyContracts(SpellInfo* info)
         SpellEffectInfo& cost = info->Effects[EFFECT_1];
         cost.Effect = SPELL_EFFECT_APPLY_AURA;
         cost.ApplyAuraName = SPELL_AURA_ADD_FLAT_MODIFIER;
-        cost.BasePoints = -5;
+        cost.BasePoints = -50;
         cost.DieSides = 0;
         cost.MiscValue = SPELLMOD_COST;
         cost.SpellClassMask = flag96(0, 768, 0);
@@ -349,7 +357,7 @@ void ApplyContracts(SpellInfo* info)
         SpellEffectInfo& crit = info->Effects[EFFECT_0];
         crit.Effect = SPELL_EFFECT_APPLY_AURA;
         crit.ApplyAuraName = SPELL_AURA_ADD_FLAT_MODIFIER;
-        crit.BasePoints = 25;
+        crit.BasePoints = 30;
         crit.DieSides = 0;
         crit.MiscValue = SPELLMOD_CRITICAL_CHANCE;
         crit.SpellClassMask = flag96(0, 64, 0);
@@ -546,7 +554,7 @@ class xoroth_scaling : public UnitScript
         : UnitScript("xoroth_scaling", true,
                      {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_PERIODIC_DAMAGE_RESULT,
-                      UNITHOOK_ON_DAMAGE, UNITHOOK_MODIFY_MELEE_DAMAGE})
+                      UNITHOOK_ON_DAMAGE, UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_ON_UPDATE_RUN_SPEED})
     {
     }
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
@@ -561,6 +569,8 @@ class xoroth_scaling : public UnitScript
             double level = caster->GetLevel();
             value *= float(0.0267291844060354 + 0.0048541098014737 * level + 0.0001859597762293 * level * level);
         }
+        if (info->Id == 800444 && index == EFFECT_0)
+            value = 0;
         for (auto const& row : XorothCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {
@@ -587,8 +597,6 @@ class xoroth_scaling : public UnitScript
             value = player->GetUInt32Value(PLAYER_FIELD_COMBAT_RATING_1 + CR_BLOCK) * .5f;
         if (info->Id == 573066 && index == 0)
             value += State(player).imps.size() * Amount(805916, 2);
-        if (info->Id == 800999 && index == 1)
-            value = player->HasAura(302581) ? float(Amount(302581)) : 0;
         if (info->Id == 803334 && index == 1)
             value = player->HasAura(680900) ? float(Amount(680900)) : 0;
         if (info->Id == 801055 || info->Id == 560817 || info->Id == 802855)
@@ -604,23 +612,30 @@ class xoroth_scaling : public UnitScript
         float defense = 1;
         if (target && (target->GetEntry() == 50301 || target->GetEntry() == 50375))
             if (Player* master = Owner(target->GetOwner()))
-                if (Aura* grit = master->GetAuraOfRankedSpell(805678))
-                    if (!target->HasAura(grit->GetId(), master->GetGUID()))
-                        defense *= 1 - Amount(grit->GetId(), 1) / 100.0f;
+                for (uint32 grit : {807898u, 805678u})
+                    if (master->GetOwnedAura(grit, master->GetGUID()))
+                    {
+                        if (!target->HasAura(grit, master->GetGUID()))
+                            defense *= 1 - std::abs(Amount(grit, 1)) / 100.0f;
+                        break;
+                    }
         if (!player || !target || !info || Derived(info))
             return defense;
         float factor = defense;
-        if (pet && caster->GetEntry() == 50301 && player->HasAura(804879) &&
-            !caster->HasAura(804879, player->GetGUID()))
-            factor *= 2.5f;
+        if (pet && caster->GetEntry() == 50301 && player->HasAura(804879))
+        {
+            AuraApplication const* presence = caster->GetAuraApplication(804879, player->GetGUID());
+            if (!presence || !presence->HasEffect(EFFECT_1))
+                factor *= 2.5f;
+        }
         if ((info->SchoolMask & SPELL_SCHOOL_MASK_FIRE) && target->GetHealthPct() > 80)
         {
             if (!pet)
             {
-                if (Aura* a = player->GetAuraOfRankedSpell(300374))
-                    factor *= 1 + Amount(a->GetId()) / 100.0f;
+                if (uint32 invasion = player->HasAura(301357) ? 301357u : player->HasAura(300374) ? 300374u : 0u)
+                    factor *= 1 + Amount(invasion) / 100.0f;
             }
-            else if (caster->GetEntry() == 50301 && player->HasAura(807669))
+            else if (caster->GetEntry() == 50301 && player->GetOwnedAura(807669, player->GetGUID()))
                 factor *= 1 + Amount(807669) / 100.0f;
         }
         if (!pet && Named(info, 805671))
@@ -630,7 +645,7 @@ class xoroth_scaling : public UnitScript
             if (player->HasAura(807671) && target->HasAura(804801, player->GetGUID()))
                 factor *= 1 + (Amount(807671) + 10 * Count(player, 500906)) / 100.0f;
         }
-        if (!pet && Sever(info) && player->HasAura(300375) && target->HasAuraState(AuraStateType(30), info, player))
+        if (!pet && Sever(info) && player->HasAura(300375) && Burning(target))
             factor *= 1 + Amount(300375) / 100.0f;
         if (!pet && Spender(info) && player->HasAura(520290))
             factor *= 1 + Amount(520290) / 100.0f;
@@ -666,9 +681,34 @@ class xoroth_scaling : public UnitScript
             {
                 State(player).timers.RescheduleEvent(804703, 3s);
                 if (player == target && player->HasAura(804703) && Count(player, 804787) && !player->HasAura(804785) &&
-                    !player->HasAura(805746) && !roll_chance_i(player->HasAura(704964) ? Amount(704964) : 0))
+                    !player->HasAura(805746) && !roll_chance_i(player->HasAura(704964) ? std::abs(Amount(704964)) : 0))
                     Cast(player, player, 805746);
             }
+    }
+    void OnUnitUpdateRunSpeed(Unit* unit, int32& mainSpeedMod, float& stackBonus, float& nonStackBonus) override
+    {
+        Player* player = Owner(unit);
+        if (!player || !player->IsMounted() || !player->HasAura(804703))
+            return;
+
+        int32 baseMod = 0;
+        for (uint32 sid : {804703u, 804785u, 803889u})
+            for (AuraEffect const* eff : player->GetAuraEffectsByType(SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED))
+                if (eff->GetId() == sid)
+                    baseMod = std::max(baseMod, eff->GetAmount());
+
+        int32 pathPct = 0;
+        if (AuraEffect const* path = player->GetAuraEffect(804787, EFFECT_0))
+            pathPct = std::max(0, path->GetAmount());
+
+        constexpr float MaxWarsteedRate = 2.40f;
+        float targetRate = player->HasAura(804785) && pathPct > 0
+            ? 1.0f + (baseMod + pathPct) / 100.0f
+            : (1.0f + baseMod / 100.0f) * (1.0f + pathPct / 100.0f);
+
+        mainSpeedMod = 0;
+        stackBonus = 1.0f;
+        nonStackBonus = std::min(targetRate, MaxWarsteedRate);
     }
 };
 }

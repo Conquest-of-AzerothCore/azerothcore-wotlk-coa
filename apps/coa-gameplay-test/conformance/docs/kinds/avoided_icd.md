@@ -22,4 +22,10 @@ uniform swing phases (an assumption, not measured), a wrong verdict needs every 
 more than 50 ms, probability at most 2^-20 per run. The generator refuses windows too short for 20 intervals of a
 timer 10% longer.
 
+`block: true` (ADR 1510, provisional) loads the timer with blocked swings instead: before every window the caster's
+dodge and parry are set to 0% and its block chance to 100%, so every swing is blocked (fully or partially) or missed.
+The avoided swings are `melee_blocks_taken_count` with `block_kind` `all`; the guards hold the dodged and parried
+swings at 0; the missed swings are read for the attack balance only (attacks taken other than the blocked and missed
+swings void the run), and the density rule counts blocked swings per hit. Absent, nothing changes.
+
 Sun Cleric: Protector of the Flame 560492 (Fire damage 560493 to the attacker, `Chance(player, 560492, 1000)`).

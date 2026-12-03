@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "name": "Worldforged Stolen Ilgalar Neckpiece stands at Lake Everstill in Redridge instead of in Duskwood (#14302)",
+  "contract": [
+    "#14302 found no Stolen Ilgalar Neckpiece pickup (gameobject entry 90258, guid 6941149, loot item 450570) at",
+    "Redridge 49.3 / 73.0. #4964 placed it in game at Lake Everstill (-9589.347656, -2609.628906, 57.942394), but",
+    "rev_20261016_90 moved it 1203 yd into Duskwood onto a mislabelled Deadwind Pass pin. Expected: the pickup is in",
+    "the area again and stands within 0.3 yd of the #4964 spot."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9589.3,
+    "y": -2609.6,
+    "z": 58.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup is at Lake Everstill instead of 1203 yd away in Duskwood",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90258,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup stands at its #4964 in-game placement",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -9589.347656,
+      "y": -2609.628906,
+      "z": 57.942394,
+      "max": 0.3,
+      "guid": 6941149,
+      "spawn_type": "gameobject"
+    }
+  ]
+}
