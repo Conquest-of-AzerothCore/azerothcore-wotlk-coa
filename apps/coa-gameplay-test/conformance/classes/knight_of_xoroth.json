@@ -19190,6 +19190,380 @@
           "reset_cooldown": true
         }
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 12800,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (periodic total over 8 casts, attack power 416, spell power 0)",
+      "variant": "dot_base",
+      "label_suffix": "dot_base",
+      "quote": "plus an additional ${($d*1000/$t1)*($m1+0+$AP*0.14+$SP*0.143)} over $d.",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "before_expected": 9069.8,
+      "expected": 18139.5,
+      "tolerance": 997.7,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 8 real casts 12600 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the periodic damage events of 573336 on the dummy, 9069.8 after the first phase and 18139.5 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected 4 x (237 + 0.14 x 416 + 0.143 x 0) x 0.8 x 1.2 = 1133.72 per cast, 8 casts per phase = 9069.8, 16 casts = 18139.5; the 99% half-width of the die rolls is about 4.1% of the sum, the band 5% holds it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 12800,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (periodic total over 6 casts, attack power 416, spell power 3000)",
+      "variant": "dot_sp",
+      "label_suffix": "dot_sp",
+      "quote": "plus an additional ${($d*1000/$t1)*($m1+0+$AP*0.14+$SP*0.143)} over $d.",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "before_expected": 16686.5,
+      "expected": 33373.0,
+      "tolerance": 2002.4,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 6 real casts 12600 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the periodic damage events of 573336 on the dummy, 16686.5 after the first phase and 33373.0 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected 4 x (237 + 0.14 x 416 + 0.143 x 3000) x 0.8 x 1.2 = 2781.08 per cast, 6 casts per phase = 16686.5, 12 casts = 33373.0; the 99% half-width of the die rolls is about 1.9% of the sum, the band 6% holds it."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "trigger_spell": 573336,
+      "wait_ms": 12800,
+      "expire_ms": 2500,
+      "spell": 573336,
+      "name": "Hellmaw (periodic total over 6 casts, attack power 3416, spell power 0)",
+      "variant": "dot_ap",
+      "label_suffix": "dot_ap",
+      "quote": "plus an additional ${($d*1000/$t1)*($m1+0+$AP*0.14+$SP*0.143)} over $d.",
+      "gate_spell": 573336,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573336,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "before_expected": 16479.1,
+      "expected": 32958.3,
+      "tolerance": 1977.5,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10031,
+          0,
+          3000
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 573336,
+          "target": "dummy",
+          "delay_ms": 12600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "573336 Hellmaw (rank 60 of 806965, SpellLevel 60, ManaCost 200, CasterAuraSpell 500906): Effect[2] SCHOOL_DAMAGE BasePoints 204, DieSides 65 (a roll of 1 to 65 is added: 205 to 269, mean 237) and Effect[0] APPLY_AURA PERIODIC_DAMAGE (BasePoints 204, DieSides 65, amplitude 3000 ms, DurationIndex 29 = 12000 ms: 4 ticks, one roll per aura); AscensionXorothData.h:36-37 rows {573336, effect 0, SP 0.143, AP 0.14} and {573336, effect 2, SP 0.18, AP 0.10}; AscensionXorothAbilities.cpp:387-388 multiplies the hit by 1 + .2 x Demonfire consumed and :418-423 the periodic amount by the same factor. Demonfire 500906 is the cast precondition (set to 1 stack before every cast, so 1 consumed: factor 1.2). The caster's native damage-done factor 0.8 (class tuning aura 887005 Effect[0] aura 341 -20% at level 60, ADR 0009). Attack power 416 (reference), spell power 0 (reference); QA Test auras 10031 (attack power, Effect[0] raised to 3000) and 10030 (spell power, Effect[0] raised to 3000) give the stat arms. Spell penetration 823764 (no resist) and a -100% critical modifier (16255) on the caster; non-critical events only. 6 real casts 12600 ms apart (the aura of the previous one has ended), in both phases (the learn of 573336 is the only difference between them and changes nothing here: the read is an event sum, the metric is cumulative over the scenario): sum of the periodic damage events of 573336 on the dummy, 16479.1 after the first phase and 32958.3 after the second (measured in probe h4c: 7918 then 15905 over 30 + 30 casts). Expected 4 x (237 + 0.14 x 3416 + 0.143 x 0) x 0.8 x 1.2 = 2746.52 per cast, 6 casts per phase = 16479.1, 12 casts = 32958.3; the 99% half-width of the die rolls is about 2.0% of the sum, the band 6% holds it."
     }
 ],
   "player_observations": [],
