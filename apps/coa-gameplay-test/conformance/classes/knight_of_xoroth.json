@@ -26547,6 +26547,197 @@
         "pet_attack_ms": 20000
       },
       "observe_source": "AscensionXorothAbilities.cpp:602-608: Pestilence of Apocalypse 804786 cast with 300398 known and the Greater Imp 510100 as pet casts Lesser Pestilence 806962 on the imp (Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 4 Fire, BasePoints 9 + 1 = +10%, $s1). The Greater Imp is raised once by a real cast of 520661 and set to Burning Slap 630930 autocast; both phases cast 804786 and send the pet at the dummy for 20 s, 300398 is learned between them. Control: the pet has no 806962. Treatment: it has. The reading is the largest non-critical, unresisted hit of Burning Slap (spell_damage_max, a cumulative maximum), so the after/before ratio is the 806962 factor: 1.10."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 802602,
+      "name": "Doom (the Doomguard deals 50% more damage: the largest non-critical Burning Slap hit rises by half)",
+      "variant": "doom_slap",
+      "label_suffix": "doom_slap",
+      "quote": "While transformed, your Doomguard deals $s2% more damage",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0.01,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802602,
+      "attack_swings": 5,
+      "gate_spell": 802602,
+      "gate_cast": true,
+      "cast_power": 500,
+      "learn": [
+        92101,
+        520661,
+        802602
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 630930,
+        "pet": true,
+        "critical": false,
+        "resisted": false
+      },
+      "before_expected": 100,
+      "expected": 150.0,
+      "expected_ratio": 1.5,
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            true
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Doom 802602 Effect[0] aura 56 TRANSFORM and Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 49 + 1 = +50% ($s2), DurationIndex 18 = 20000 ms, ManaCost 500 (50 Rage), RecoveryTime 60000. The Greater Imp is raised once by a real cast of 520661 with Burning Slap autocast on. Control phase: 5 swing intervals of the caster and the pet at the dummy, the largest non-critical unresisted Burning Slap hit is read. A real cast of Doom lands on the pet, the same pet attacks 5 swing intervals again (inside the 20 s): the cumulative maximum is the Doom hit, so the ratio is 1.5."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 802602,
+      "name": "Doom (the Doomguard auto attacks ignite the target)",
+      "variant": "doom_ignite",
+      "label_suffix": "doom_ignite",
+      "quote": "its auto attacks ignite the target",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802602,
+      "attack_swings": 5,
+      "gate_spell": 802602,
+      "gate_cast": true,
+      "cast_power": 500,
+      "learn": [
+        92101,
+        520661,
+        802602
+      ],
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 802608
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Doom 802602 Effect[0] aura 56 TRANSFORM and Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 49 + 1 = +50% ($s2), DurationIndex 18 = 20000 ms, ManaCost 500 (50 Rage), RecoveryTime 60000. Ignite 802608 is applied by the Doomguard auto attacks (AscensionXorothEvents.cpp:36-37, 213-226). Control: no Doom, the pet melees the dummy for 5 swing intervals: 0 applications. Treatment: Doom cast, 5 more: at least one."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 802602,
+      "name": "Doom (the ignite stacks 6 times)",
+      "variant": "doom_stacks",
+      "label_suffix": "doom_stacks",
+      "quote": "stacking",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "dummy",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 802602,
+      "attack_swings": 5,
+      "gate_spell": 802602,
+      "gate_cast": true,
+      "cast_power": 500,
+      "learn": [
+        92101,
+        520661,
+        802602
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 802608
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            false
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "observe_source": "Doom 802602 Effect[0] aura 56 TRANSFORM and Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 49 + 1 = +50% ($s2), DurationIndex 18 = 20000 ms, ManaCost 500 (50 Rage), RecoveryTime 60000. Ignite 802608 StackAmount 6: each Doomguard auto attack adds a stack and refreshes its 6 s duration, so after 5 swing intervals of melee the dummy carries 6 stacks. Control: 0 stacks."
     }
   ],
   "value_links": [
