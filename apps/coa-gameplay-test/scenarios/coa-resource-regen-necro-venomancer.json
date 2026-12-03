@@ -553,7 +553,7 @@
     },
     {
       "action": "set_aura",
-      "label": "necro uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "necro",
       "spell": 9931032,
       "stacks": 0
@@ -578,7 +578,7 @@
     },
     {
       "action": "set_aura",
-      "label": "rm uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "rm",
       "spell": 9931032,
       "stacks": 0

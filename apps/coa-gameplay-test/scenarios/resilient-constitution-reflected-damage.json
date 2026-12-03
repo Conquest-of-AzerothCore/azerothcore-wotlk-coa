@@ -50,7 +50,7 @@
     },
     {
       "action": "set_aura",
-      "label": "hero uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "hero",
       "spell": 9931032,
       "stacks": 0
@@ -74,7 +74,7 @@
     },
     {
       "action": "set_aura",
-      "label": "plain uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "plain",
       "spell": 9931032,
       "stacks": 0
@@ -98,7 +98,7 @@
     },
     {
       "action": "set_aura",
-      "label": "foe uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "foe",
       "spell": 9931032,
       "stacks": 0

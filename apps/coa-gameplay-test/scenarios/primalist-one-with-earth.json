@@ -40,7 +40,7 @@
   "steps": [
     {
       "action": "set_aura",
-      "label": "first uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "first",
       "spell": 9931032,
       "stacks": 0
@@ -64,7 +64,7 @@
     },
     {
       "action": "set_aura",
-      "label": "first_enemy uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "first_enemy",
       "spell": 9931032,
       "stacks": 0
@@ -630,7 +630,7 @@
     },
     {
       "action": "set_aura",
-      "label": "highest uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "highest",
       "spell": 9931032,
       "stacks": 0
@@ -654,7 +654,7 @@
     },
     {
       "action": "set_aura",
-      "label": "highest_enemy uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "highest_enemy",
       "spell": 9931032,
       "stacks": 0

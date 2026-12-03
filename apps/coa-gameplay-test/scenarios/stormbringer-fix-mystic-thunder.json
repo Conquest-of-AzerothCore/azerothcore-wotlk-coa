@@ -10,11 +10,11 @@
   "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
   "steps": [
     { "action": "wait", "label": "Let login and level scaling settle", "ms": 5000 },
-    { "action": "set_aura", "label": "storm uses War Mode, the ruleset players fight in", "actor": "storm", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "label": "War Mode", "actor": "storm", "spell": 9931032, "stacks": 0 },
     { "action": "set_aura", "actor": "storm", "spell": 1004019, "stacks": 0 },
     { "action": "set_aura", "actor": "storm", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "storm", "enabled": true },
-    { "action": "set_aura", "label": "victim uses War Mode, the ruleset players fight in", "actor": "victim", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "label": "War Mode", "actor": "victim", "spell": 9931032, "stacks": 0 },
     { "action": "set_aura", "actor": "victim", "spell": 1004019, "stacks": 0 },
     { "action": "set_aura", "actor": "victim", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "victim", "enabled": true },

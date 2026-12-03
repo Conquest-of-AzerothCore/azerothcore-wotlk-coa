@@ -51,7 +51,7 @@
     },
     {
       "action": "set_aura",
-      "label": "cultist uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "cultist",
       "spell": 9931032,
       "stacks": 0
@@ -87,7 +87,7 @@
     },
     {
       "action": "set_aura",
-      "label": "mage uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "mage",
       "spell": 9931032,
       "stacks": 0

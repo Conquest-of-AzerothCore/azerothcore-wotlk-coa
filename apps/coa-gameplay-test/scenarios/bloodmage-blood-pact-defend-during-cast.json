@@ -18,15 +18,15 @@
     {
       "action": "teleport", "actor": "attacker2", "map": 0, "x": -9617.06, "y": -291.949, "z": 57.3053, "o": 1.5708
     },
-    { "action": "set_aura", "label": "bloodmage uses War Mode, the ruleset players fight in", "actor": "bloodmage", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "label": "War Mode", "actor": "bloodmage", "spell": 9931032, "stacks": 0 },
     { "action": "set_aura", "actor": "bloodmage", "spell": 1004019, "stacks": 0 },
     { "action": "set_aura", "actor": "bloodmage", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "bloodmage", "enabled": true },
-    { "action": "set_aura", "label": "attacker uses War Mode, the ruleset players fight in", "actor": "attacker", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "label": "War Mode", "actor": "attacker", "spell": 9931032, "stacks": 0 },
     { "action": "set_aura", "actor": "attacker", "spell": 1004019, "stacks": 0 },
     { "action": "set_aura", "actor": "attacker", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "attacker", "enabled": true },
-    { "action": "set_aura", "label": "attacker2 uses War Mode, the ruleset players fight in", "actor": "attacker2", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "label": "War Mode", "actor": "attacker2", "spell": 9931032, "stacks": 0 },
     { "action": "set_aura", "actor": "attacker2", "spell": 1004019, "stacks": 0 },
     { "action": "set_aura", "actor": "attacker2", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "attacker2", "enabled": true },

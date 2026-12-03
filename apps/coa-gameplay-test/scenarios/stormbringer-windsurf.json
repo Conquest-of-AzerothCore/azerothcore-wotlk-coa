@@ -224,7 +224,7 @@
     },
     {
       "action": "set_aura",
-      "label": "wind uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "wind",
       "spell": 9931032,
       "stacks": 0
@@ -248,7 +248,7 @@
     },
     {
       "action": "set_aura",
-      "label": "striker uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "striker",
       "spell": 9931032,
       "stacks": 0

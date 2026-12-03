@@ -103,7 +103,7 @@
     },
     {
       "action": "set_aura",
-      "label": "attacker uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "attacker",
       "spell": 9931032,
       "stacks": 0
@@ -127,7 +127,7 @@
     },
     {
       "action": "set_aura",
-      "label": "control uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "control",
       "spell": 9931032,
       "stacks": 0
@@ -151,7 +151,7 @@
     },
     {
       "action": "set_aura",
-      "label": "talented uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "talented",
       "spell": 9931032,
       "stacks": 0

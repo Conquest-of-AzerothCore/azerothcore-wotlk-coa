@@ -44,7 +44,7 @@
     },
     {
       "action": "set_aura",
-      "label": "templar uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "templar",
       "spell": 9931032,
       "stacks": 0
@@ -68,7 +68,7 @@
     },
     {
       "action": "set_aura",
-      "label": "attacker uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "attacker",
       "spell": 9931032,
       "stacks": 0

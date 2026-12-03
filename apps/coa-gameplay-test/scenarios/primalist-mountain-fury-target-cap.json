@@ -131,7 +131,7 @@
   "steps": [
     {
       "action": "set_aura",
-      "label": "primalist uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "primalist",
       "spell": 9931032,
       "stacks": 0
@@ -155,7 +155,7 @@
     },
     {
       "action": "set_aura",
-      "label": "behind uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "behind",
       "spell": 9931032,
       "stacks": 0
@@ -179,7 +179,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy0 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy0",
       "spell": 9931032,
       "stacks": 0
@@ -203,7 +203,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy1 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy1",
       "spell": 9931032,
       "stacks": 0
@@ -227,7 +227,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy2 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy2",
       "spell": 9931032,
       "stacks": 0
@@ -251,7 +251,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy3 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy3",
       "spell": 9931032,
       "stacks": 0
@@ -275,7 +275,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy4 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy4",
       "spell": 9931032,
       "stacks": 0
@@ -299,7 +299,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy5 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy5",
       "spell": 9931032,
       "stacks": 0

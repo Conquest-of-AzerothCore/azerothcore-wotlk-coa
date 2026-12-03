@@ -52,7 +52,7 @@
     },
     {
       "action": "set_aura",
-      "label": "reaper uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "reaper",
       "spell": 9931032,
       "stacks": 0
@@ -76,7 +76,7 @@
     },
     {
       "action": "set_aura",
-      "label": "victim uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "victim",
       "spell": 9931032,
       "stacks": 0

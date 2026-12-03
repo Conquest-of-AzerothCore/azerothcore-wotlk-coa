@@ -195,7 +195,7 @@
     },
     {
       "action": "set_aura",
-      "label": "base uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "base",
       "spell": 9931032,
       "stacks": 0
@@ -219,7 +219,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy0 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy0",
       "spell": 9931032,
       "stacks": 0
@@ -368,7 +368,7 @@
     },
     {
       "action": "set_aura",
-      "label": "rank1 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "rank1",
       "spell": 9931032,
       "stacks": 0
@@ -392,7 +392,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy1 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy1",
       "spell": 9931032,
       "stacks": 0
@@ -559,7 +559,7 @@
     },
     {
       "action": "set_aura",
-      "label": "rank2 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "rank2",
       "spell": 9931032,
       "stacks": 0
@@ -583,7 +583,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy2 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy2",
       "spell": 9931032,
       "stacks": 0
@@ -750,7 +750,7 @@
     },
     {
       "action": "set_aura",
-      "label": "removed uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "removed",
       "spell": 9931032,
       "stacks": 0
@@ -774,7 +774,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy3 uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy3",
       "spell": 9931032,
       "stacks": 0

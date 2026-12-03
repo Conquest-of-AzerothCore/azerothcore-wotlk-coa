@@ -56,7 +56,7 @@
     },
     {
       "action": "set_aura",
-      "label": "guardian uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "guardian",
       "spell": 9931032,
       "stacks": 0
@@ -98,7 +98,7 @@
     },
     {
       "action": "set_aura",
-      "label": "horde uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "horde",
       "spell": 9931032,
       "stacks": 0
@@ -131,7 +131,7 @@
     },
     {
       "action": "set_aura",
-      "label": "alliance uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "alliance",
       "spell": 9931032,
       "stacks": 0
@@ -187,7 +187,7 @@
     },
     {
       "action": "set_aura",
-      "label": "wh uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "wh",
       "spell": 9931032,
       "stacks": 0

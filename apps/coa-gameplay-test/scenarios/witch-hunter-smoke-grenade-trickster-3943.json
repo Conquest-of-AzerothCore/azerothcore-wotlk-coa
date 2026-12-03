@@ -106,7 +106,7 @@
     },
     {
       "action": "set_aura",
-      "label": "hunter uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "hunter",
       "spell": 9931032,
       "stacks": 0
@@ -130,7 +130,7 @@
     },
     {
       "action": "set_aura",
-      "label": "ally uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "ally",
       "spell": 9931032,
       "stacks": 0
@@ -154,7 +154,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy",
       "spell": 9931032,
       "stacks": 0
@@ -178,7 +178,7 @@
     },
     {
       "action": "set_aura",
-      "label": "inside uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "inside",
       "spell": 9931032,
       "stacks": 0
@@ -202,7 +202,7 @@
     },
     {
       "action": "set_aura",
-      "label": "outside uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "outside",
       "spell": 9931032,
       "stacks": 0

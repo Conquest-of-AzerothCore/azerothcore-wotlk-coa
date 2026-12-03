@@ -57,7 +57,7 @@
     },
     {
       "action": "set_aura",
-      "label": "starcaller uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "starcaller",
       "spell": 9931032,
       "stacks": 0
@@ -81,7 +81,7 @@
     },
     {
       "action": "set_aura",
-      "label": "bare uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "bare",
       "spell": 9931032,
       "stacks": 0
@@ -105,7 +105,7 @@
     },
     {
       "action": "set_aura",
-      "label": "shielded uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "shielded",
       "spell": 9931032,
       "stacks": 0

@@ -82,7 +82,7 @@
   },
   {
    "action": "set_aura",
-   "label": "blessed uses War Mode, the ruleset players fight in",
+   "label": "War Mode",
    "actor": "blessed",
    "spell": 9931032,
    "stacks": 0
@@ -106,7 +106,7 @@
   },
   {
    "action": "set_aura",
-   "label": "plain uses War Mode, the ruleset players fight in",
+   "label": "War Mode",
    "actor": "plain",
    "spell": 9931032,
    "stacks": 0
@@ -130,7 +130,7 @@
   },
   {
    "action": "set_aura",
-   "label": "blessed_foe uses War Mode, the ruleset players fight in",
+   "label": "War Mode",
    "actor": "blessed_foe",
    "spell": 9931032,
    "stacks": 0
@@ -154,7 +154,7 @@
   },
   {
    "action": "set_aura",
-   "label": "plain_foe uses War Mode, the ruleset players fight in",
+   "label": "War Mode",
    "actor": "plain_foe",
    "spell": 9931032,
    "stacks": 0

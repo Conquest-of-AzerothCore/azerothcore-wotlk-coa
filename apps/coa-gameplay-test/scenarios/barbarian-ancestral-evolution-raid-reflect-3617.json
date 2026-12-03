@@ -73,7 +73,7 @@
     },
     {
       "action": "set_aura",
-      "label": "barbarian uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "barbarian",
       "spell": 9931032,
       "stacks": 0
@@ -97,7 +97,7 @@
     },
     {
       "action": "set_aura",
-      "label": "ally uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "ally",
       "spell": 9931032,
       "stacks": 0
@@ -121,7 +121,7 @@
     },
     {
       "action": "set_aura",
-      "label": "enemy uses War Mode, the ruleset players fight in",
+      "label": "War Mode",
       "actor": "enemy",
       "spell": 9931032,
       "stacks": 0

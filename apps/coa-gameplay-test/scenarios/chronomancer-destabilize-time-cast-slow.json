@@ -18,11 +18,14 @@
     { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
     { "action": "learn", "actor": "chronomancer", "spell": 680971 },
     { "action": "learn", "actor": "enemy", "spell": 168 },
-    { "action": "set_aura", "label": "chronomancer uses War Mode, the ruleset players fight in", "actor": "chronomancer", "spell": 9931032, "stacks": 0 },
+    {
+      "action": "set_aura", "label": "War Mode",
+      "actor": "chronomancer", "spell": 9931032, "stacks": 0
+    },
     { "action": "set_aura", "actor": "chronomancer", "spell": 1004019, "stacks": 0 },
     { "action": "set_aura", "actor": "chronomancer", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "chronomancer", "enabled": true },
-    { "action": "set_aura", "label": "enemy uses War Mode, the ruleset players fight in", "actor": "enemy", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "label": "War Mode", "actor": "enemy", "spell": 9931032, "stacks": 0 },
     { "action": "set_aura", "actor": "enemy", "spell": 1004019, "stacks": 0 },
     { "action": "set_aura", "actor": "enemy", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "enemy", "enabled": true },
