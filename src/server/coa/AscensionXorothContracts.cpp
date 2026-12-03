@@ -640,7 +640,7 @@ class xoroth_scaling : public UnitScript
             if (player->HasAura(807671) && target->HasAura(804801, player->GetGUID()))
                 factor *= 1 + (Amount(807671) + 10 * Count(player, 500906)) / 100.0f;
         }
-        if (!pet && Sever(info) && player->HasAura(300375) && target->HasAuraState(AuraStateType(30), info, player))
+        if (!pet && Sever(info) && player->HasAura(300375) && Burning(target))
             factor *= 1 + Amount(300375) / 100.0f;
         if (!pet && Spender(info) && player->HasAura(520290))
             factor *= 1 + Amount(520290) / 100.0f;

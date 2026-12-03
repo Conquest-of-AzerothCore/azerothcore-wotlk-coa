@@ -42,6 +42,7 @@ XorothState& State(Player* player);
 bool Named(SpellInfo const* info, uint32 root);
 bool Spender(SpellInfo const* info);
 bool Sever(SpellInfo const* info);
+bool Burning(Unit const* unit);
 bool Infernal(SpellInfo const* info);
 bool Derived(SpellInfo const* info);
 bool Pestilence(uint32 id);

@@ -28617,6 +28617,125 @@
         }
       ],
       "observe_source": "Owner value Q-kx-8 c (2026-12-03): no source, to be adjusted later (the tooltip token $706566s1 names 706566's +2000 ms duration, not a percent). Suffuse 801064 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 (all schools), made -10 by AscensionXorothContracts.cpp (class ADR 0019). Light of the Naaru 41394 (1100 Holy, a creature spell) at the caster without and with 801064 on the caster: non-critical strike ratio 0.90 (control arm 1.0 by construction)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300375,
+      "observe_spell": 501505,
+      "learn": [
+        501505,
+        300375
+      ],
+      "cast_power": 1000,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected": 1.3,
+      "quote": "Increases the damage of $?s800710[Brimstone Bludgeon][Sever] by $s1% against Burning targets",
+      "name": "Seething Strikes (Sever +30% against a target Burning from the Knight's own Fire DoT)",
+      "variant": "burning_own",
+      "label_suffix": "burning_own",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            589,
+            0,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            589,
+            0,
+            1
+          ],
+          [
+            805701,
+            0,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): a target is Burning when it holds any harmful Fire aura with SPELL_AURA_PERIODIC_DAMAGE or PERIODIC_LEECH, from any caster (class ADR 0017). 300375 Effect[0] BasePoints 29 + 1 = 30% ($s1), dummied by the contract; the Xoroth Factor multiplies Sever by 1 + 30/100 when Burning(target). Seething Strikes learned in both arms; non-critical Sever 501505 hits at the dummy at +20000 attack power; both arms hold Shadow Word: Pain 589 (a non-Fire periodic damage aura) on the dummy, the treatment adds the Knight's own Smolder 805701 (Fire, aura 3), both set by the caster before every trial: ratio 1.30."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 300375,
+      "observe_spell": 501505,
+      "learn": [
+        501505,
+        300375
+      ],
+      "cast_power": 1000,
+      "weapon_set": "War",
+      "target": "dummy",
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected": 1.3,
+      "quote": "Increases the damage of $?s800710[Brimstone Bludgeon][Sever] by $s1% against Burning targets",
+      "name": "Seething Strikes (Sever +30% against a target Burning from a Fire DoT the Knight did not cast)",
+      "variant": "burning_foreign",
+      "label_suffix": "burning_foreign",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            589,
+            0,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            589,
+            0,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 53496,
+            "target": "dummy"
+          }
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): Burning means any harmful Fire periodic aura from any caster (class ADR 0017). Seething Strikes 300375 learned in both arms; non-critical Sever 501505 hits at the dummy at +20000 attack power; both arms hold Shadow Word: Pain 589 (non-Fire periodic) on the dummy; in the treatment arm the caster casts Darting Flames 53496 (no cost, Fire area on enemies within 45 yd of the caster) before every trial, whose Effect[1] SPELL_EFFECT_FORCE_CAST makes the struck dummy cast Flickering Flames 53504 (Fire, aura 3, TARGET_UNIT_CASTER, 24 s) on itself (Spell::EffectForceCast): a Fire periodic aura whose caster is the dummy, not the Knight. Expected ratio 1.30 (300375 $s1 = 30)."
     }
   ],
   "value_links": [
