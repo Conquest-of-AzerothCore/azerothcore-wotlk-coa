@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "name": "Necromancer: the Abomination's Command: Hook does not pull a Boss Simulator (#14268)",
+  "contract": [
+    "Command: Hook 504316 makes the Abomination (50068) jump its target to itself and cast Abomination Hook 800043, whose",
+    "effect 1 is PULL_TOWARDS with the grip mechanic. The Boss Simulator 9780200 is immune to pull and knockback effects",
+    "at runtime (ApplyTrainingDummyMovementImmunity), which blocks Death Grip and the player Flesh Hooks, but the",
+    "Abomination's jump checked only the template knockback flag, so the dummy was pulled. After the order the dummy",
+    "must stay within half a yard of its position. The same order on a golem 15 yd away must still pull it at least",
+    "5 yd closer to the Necromancer, whose Abomination stands beside it."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "n", "race": 5, "class": 23, "level": 80, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "boss", "owner": "n", "entry": 9780200, "distance": 15 },
+    { "id": "golem", "owner": "n", "entry": 36, "level": 80, "health": 1000000, "dx": -15, "dy": 0 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and the Life Force aura settle", "ms": 3000 },
+    { "action": "learn", "actor": "n", "spell": 92123 },
+    { "action": "learn", "actor": "n", "spell": 680283 },
+    { "action": "learn", "actor": "n", "spell": 500335 },
+    { "action": "learn", "actor": "n", "spell": 504316 },
+    {
+      "action": "assert", "label": "SETUP: two Life Force passives raise the capacity to 4", "actor": "n",
+      "metric": "aura_stacks", "spell": 805011, "equals": 4, "within_ms": 3000
+    },
+    { "action": "set_power", "actor": "n", "power": 0, "value": 3000 },
+    { "action": "cast", "label": "Raise the Abomination", "actor": "n", "spell": 500335 },
+    {
+      "action": "assert", "label": "SETUP: one Abomination", "actor": "n",
+      "metric": "owned_creature_count", "entry": 50068, "equals": 1, "within_ms": 5000
+    },
+    { "action": "wait", "label": "Let the Abomination take its formation place", "ms": 2000 },
+    { "action": "snapshot", "actor": "boss", "metric": "position_x", "save_as": "boss_x" },
+    { "action": "snapshot", "actor": "boss", "metric": "position_y", "save_as": "boss_y" },
+    { "action": "set_power", "actor": "n", "power": 6, "value": 1000 },
+    { "action": "cast", "label": "Command: Hook on the Boss Simulator", "actor": "n", "spell": 504316, "target": "boss" },
+    {
+      "action": "assert", "label": "CONTROL: the order casts cleanly", "actor": "n",
+      "metric": "cast_failure", "spell": 504316, "equals": 0, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Give a jump time to land", "ms": 3000 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Boss Simulator keeps its x position", "actor": "boss",
+      "metric": "position_x", "relative_to": "boss_x", "min": -0.5, "max": 0.5
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Boss Simulator keeps its y position", "actor": "boss",
+      "metric": "position_y", "relative_to": "boss_y", "min": -0.5, "max": 0.5
+    },
+    { "action": "reset_cooldown", "actor": "n", "spell": 504316 },
+    { "action": "snapshot", "actor": "golem", "metric": "distance", "target": "n", "save_as": "golem_distance" },
+    { "action": "set_power", "actor": "n", "power": 6, "value": 1000 },
+    { "action": "cast", "label": "Command: Hook on the golem", "actor": "n", "spell": 504316, "target": "golem" },
+    {
+      "action": "assert", "label": "CONTROL: the hook still pulls an ordinary target", "actor": "golem",
+      "metric": "distance", "target": "n", "relative_to": "golem_distance", "max": -5, "within_ms": 4000
+    }
+  ]
+}
