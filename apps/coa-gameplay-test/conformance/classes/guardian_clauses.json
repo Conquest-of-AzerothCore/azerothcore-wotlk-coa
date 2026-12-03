@@ -173,17 +173,23 @@
     "spell": 300542,
     "clause": "but its cost is increased by $s2 Energy.",
     "labels": [
-      "300542 effect_value e1 #1"
+      "300542 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 300543,
     "clause": "Increases the duration of Standard of Valiance and $?s92107[Ballad of the Dragonslayer][Broad Sweep] by $s1%.",
     "labels": [
-      "300543 effect_value e0 #0"
+      "300543 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 300545,
@@ -325,23 +331,36 @@
     "spell": 300983,
     "clause": "Each stack can be consumed by $?s505344[Ballad of the Conqueror][Pulverize] to deal an additional ${$AP*0.1} Physical Damage",
     "labels": [
-      "300983 effect_value #3"
+      "300983 behaviour_metric_delta damage_three"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 300983,
     "clause": "and reduce the cooldown of Glorious Arena by $524608s3%.",
     "labels": [
-      "300983 effect_value 524608e2 #4"
+      "300983 behaviour_metric_delta cooldown_cut"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 300983,
     "clause": "Upon reaching 5 stacks,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300983 behaviour_metric_delta stun_3500",
+      "300983 behaviour_metric_delta stun_4500",
+      "300983 behaviour_metric_delta stacks_consumed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 300983,
@@ -650,8 +669,16 @@
   {
     "spell": 500258,
     "clause": "Killing blows reset the cooldown of this ability.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500258 behaviour_metric_delta kill_reset"
+    ],
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [],
+    "reason": "T2-5, ADR 1537: client_cooldown_clears of 500258 0 at 30% (control) and 1 after the kill at 1 health, ok x2; mutant without the kill (not kept) alert x2."
   },
   {
     "spell": 500259,
@@ -675,7 +702,7 @@
     "spell": 500260,
     "clause": "Throw down a Standard of Recovery for $d,",
     "labels": [
-      "500260 aura_duration_ms #0"
+      "500260 behaviour_metric_delta duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -687,7 +714,10 @@
       "ruling": null,
       "spell": 500260,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500260,
@@ -713,7 +743,7 @@
     "spell": 500260,
     "clause": "scaling with your Strength, and increasing all healing they receive by $500266s2%.",
     "labels": [
-      "500260 effect_value 500266e1 #3"
+      "500260 behaviour_metric_delta field_aura"
     ],
     "kind": "claim",
     "text_source": {
@@ -725,12 +755,17 @@
       "ruling": null,
       "spell": 500260,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500260,
     "clause": "Only 1 Standard can be active at a time.",
-    "labels": [],
+    "labels": [
+      "500260 behaviour_metric_delta only_one"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -741,7 +776,10 @@
       "ruling": null,
       "spell": 500260,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500261,
@@ -765,7 +803,7 @@
     "spell": 500263,
     "clause": "Throw down a Standard of Rallying for $d,",
     "labels": [
-      "500263 aura_duration_ms #0"
+      "500263 behaviour_metric_delta duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -777,13 +815,16 @@
       "ruling": null,
       "spell": 500263,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500263,
     "clause": "reducing damage taken by $500265s1%",
     "labels": [
-      "500263 effect_value 500265e0 #1"
+      "500263 behaviour_metric_delta damage_aura"
     ],
     "kind": "claim",
     "text_source": {
@@ -795,14 +836,16 @@
       "ruling": null,
       "spell": 500263,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500263,
     "clause": "and the duration of stun effects on them by $500265s3% on all allies within $500265a1 yds.",
     "labels": [
-      "500263 effect_value 500265e2 #2",
-      "500263 effect_radius 500265e0 #3"
+      "500263 behaviour_metric_delta stun_aura"
     ],
     "kind": "claim",
     "text_source": {
@@ -814,12 +857,17 @@
       "ruling": null,
       "spell": 500263,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500263,
     "clause": "Only 1 Standard can be active at a time.",
-    "labels": [],
+    "labels": [
+      "500263 behaviour_metric_delta only_one"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -830,7 +878,10 @@
       "ruling": null,
       "spell": 500263,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500269,
@@ -931,7 +982,7 @@
     "spell": 500547,
     "clause": "Throw down a Standard of Spellwarding for $d,",
     "labels": [
-      "500547 aura_duration_ms #0"
+      "500547 behaviour_metric_delta duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -943,14 +994,16 @@
       "ruling": null,
       "spell": 500547,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 500547,
     "clause": "reducing the spell haste of enemies within $500548a1 yds by $500548s1%.",
     "labels": [
-      "500547 effect_radius 500548e0 #1",
-      "500547 effect_value 500548e0 #2"
+      "500547 behaviour_metric_delta enemy_haste"
     ],
     "kind": "claim",
     "text_source": {
@@ -962,12 +1015,17 @@
       "ruling": null,
       "spell": 500547,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 500547,
     "clause": "Only 1 Standard can be active at a time.",
-    "labels": [],
+    "labels": [
+      "500547 behaviour_metric_delta only_one"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -978,15 +1036,21 @@
       "ruling": null,
       "spell": 500547,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 503532,
     "clause": "Removes the Energy cost of Glorious Arena and increases its damage dealt by $s2%.",
     "labels": [
-      "503532 effect_value e1 #0"
+      "503532 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 503631,
@@ -1055,9 +1119,12 @@
     "spell": 504148,
     "clause": "Your attack power is increased by 1 for every $s1 Armor you have.",
     "labels": [
-      "504148 effect_value e0 #0"
+      "504148 behaviour_metric_delta armor_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 504149,
@@ -1699,8 +1766,13 @@
   {
     "spell": 574339,
     "clause": "Removes your placed Standard.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "574339 behaviour_metric_delta reclaim"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 574340,
@@ -2042,9 +2114,16 @@
     "spell": 707713,
     "clause": "Smash an enemy and enemies behind them in a line, dealing ${$m1+0+$AP*1} High Threat Physical damage",
     "labels": [
-      "707713 effect_value e0 #0"
+      "707713 effect_value e0 #0",
+      "707713 behaviour_hit_ratio ap_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05",
+    "dropped_labels": [],
+    "reason": "T2-1, ADR 1539: stat_slope armor, measured coefficient 1.0001 against 1, ok x2. The existing \"707713 effect_value e0 #0\" data label is kept."
   },
   {
     "spell": 707713,
@@ -2304,10 +2383,12 @@
     "spell": 705316,
     "clause": "Restores $s1 of your Energy every $t1 sec.",
     "labels": [
-      "705316 effect_value e0 #0",
-      "705316 aura_amplitude_ms #1"
+      "705316 behaviour_metric_delta tick"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 705318,
@@ -2421,14 +2502,23 @@
       "705323 cost_gate 504182 without",
       "705323 cost_gate 504182 with aura",
       "705323 cost_gate 504182 with",
+      "705323 cost_gate 504182 cast_2",
+      "705323 cost_gate 504182 cast_2 aura",
+      "705323 cost_gate 504182 cast_3",
       "705323 cost_gate 800311 without",
       "705323 cost_gate 800311 with aura",
-      "705323 cost_gate 800311 with"
+      "705323 cost_gate 800311 with",
+      "705323 cost_gate 800311 cast_2",
+      "705323 cost_gate 800311 cast_2 aura",
+      "705323 cost_gate 800311 cast_3"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "p04",
+    "text_source": null,
+    "dropped_labels": [],
+    "reason": "T2-3, ADR 1538: cost_gate charges 2 on both power gates: cast 2 through, 707822 absent after cast 2, cast 3 refused 85, ok x2; charges 3 mutants (not kept) alert x2 on cast_3. The six existing cost_gate labels are kept."
   },
   {
     "spell": 705324,
@@ -2743,26 +2833,39 @@
     "spell": 705376,
     "clause": "Damage dealt by Pulverize is increased by ${$707662m1}, plus an additional amount scaling with your block value.",
     "labels": [
-      "705376 effect_value 707662e0 #0"
+      "705376 effect_value 707662e0 #0",
+      "705376 behaviour_metric_delta block_value_direction"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06",
+    "dropped_labels": [],
+    "reason": "T2-2, ADR 1540: power_term_direction block_value, control growth -0.15 / +0.20 (not significant), interaction 273 (z > 700), ok x2; mutant learning 60235 instead of the talent (not kept) alert x2. Proves the block value direction only; the flat ${$707662m1} intercept stays on the existing \"705376 effect_value 707662e0 #0\" label.",
+    "coverage": "partial"
   },
   {
     "spell": 705377,
     "clause": "Whenever you block an attack your Strength and Stamina are increased by $524931s1% for $524931d,",
     "labels": [
-      "705377 effect_value 524931e0 #0",
-      "705377 spell_duration 524931 #1"
+      "705377 behaviour_metric_delta block_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 705377,
     "clause": "stacking $524931u times.",
     "labels": [
-      "705377 max_stacks 524931 #2"
+      "705377 behaviour_metric_delta block_stacks_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 705378,
@@ -2932,9 +3035,12 @@
     "spell": 706637,
     "clause": "Your auto attacks now have a $h% chance to allow the use of Reprisal as if you had recently blocked an attack.",
     "labels": [
-      "706637 effect_value #0"
+      "706637 behaviour_metric_delta ready_aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 706639,
@@ -2952,7 +3058,7 @@
     "spell": 706805,
     "clause": "Throw down a Standard of Might for $d,",
     "labels": [
-      "706805 aura_duration_ms #0"
+      "706805 behaviour_metric_delta duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -2964,14 +3070,17 @@
       "ruling": null,
       "spell": 706805,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 706805,
     "clause": "increasing the base health of allies within $500602a1 yds by $500602s1%",
     "labels": [
-      "706805 effect_radius 500602e0 #1",
-      "706805 effect_value 500602e0 #2"
+      "706805 behaviour_metric_delta base_health",
+      "706805 behaviour_metric_delta field_aura"
     ],
     "kind": "claim",
     "text_source": {
@@ -2983,7 +3092,10 @@
       "ruling": null,
       "spell": 706805,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 706805,
@@ -3006,7 +3118,9 @@
   {
     "spell": 706805,
     "clause": "Only 1 Standard can be active at a time.",
-    "labels": [],
+    "labels": [
+      "706805 behaviour_metric_delta only_one"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3017,7 +3131,10 @@
       "ruling": null,
       "spell": 706805,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 706806,
@@ -3123,9 +3240,12 @@
     "spell": 707372,
     "clause": "Killing an enemy that yields experience or honor now restores $707373s1 Energy to you.",
     "labels": [
-      "707372 effect_value 707373e0 #0"
+      "707372 behaviour_metric_delta kill_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 707372,
@@ -3612,7 +3732,7 @@
     "spell": 803936,
     "clause": "Throw down a Standard of Valiance for $d,",
     "labels": [
-      "803936 aura_duration_ms #0"
+      "803936 behaviour_metric_delta duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -3624,14 +3744,16 @@
       "ruling": null,
       "spell": 803936,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 803936,
     "clause": "nearby enemies within the area take ${$501543m3+$501543ppl3+$AP*0.04} Physical damage every $501543T3 sec",
     "labels": [
-      "803936 effect_value 501543e2 #1",
-      "803936 aura_amplitude_ms #2"
+      "803936 behaviour_metric_delta ticks"
     ],
     "kind": "claim",
     "text_source": {
@@ -3643,13 +3765,16 @@
       "ruling": null,
       "spell": 803936,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 803936,
     "clause": "and their movement speed is slowed by $800629s1%.",
     "labels": [
-      "803936 effect_value 800629e0 #3"
+      "803936 behaviour_metric_delta slow"
     ],
     "kind": "claim",
     "text_source": {
@@ -3661,12 +3786,17 @@
       "ruling": null,
       "spell": 803936,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 803936,
     "clause": "Only 1 Standard can be active at a time.",
-    "labels": [],
+    "labels": [
+      "803936 behaviour_metric_delta only_one"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3677,13 +3807,16 @@
       "ruling": null,
       "spell": 803936,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 800346,
     "clause": "Throw down a Standard of Supremacy for $d,",
     "labels": [
-      "800346 aura_duration_ms #0"
+      "800346 behaviour_metric_delta duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -3695,14 +3828,16 @@
       "ruling": null,
       "spell": 800346,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 800346,
     "clause": "increasing the critical damage of Physical attacks by party members within $500299a1 yds by $500299s1%.",
     "labels": [
-      "800346 effect_radius 500299e0 #1",
-      "800346 effect_value 500299e0 #2"
+      "800346 behaviour_metric_delta field_aura"
     ],
     "kind": "claim",
     "text_source": {
@@ -3714,12 +3849,17 @@
       "ruling": null,
       "spell": 800346,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 800346,
     "clause": "Only 1 Standard can be active at a time.",
-    "labels": [],
+    "labels": [
+      "800346 behaviour_metric_delta only_one"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3730,15 +3870,22 @@
       "ruling": null,
       "spell": 800346,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 801121,
     "clause": "Taking Physical damage or blocking a physical attack now restores $803135s1 Energy.",
     "labels": [
-      "801121 effect_value 803135e0 #0"
+      "801121 behaviour_metric_delta block_energy",
+      "801121 behaviour_metric_delta hit_energy"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 801219,
@@ -4232,9 +4379,12 @@
     "spell": 802296,
     "clause": "Increases the movement speed slow of your Standard of Valiance by $s2%.",
     "labels": [
-      "802296 effect_value e1 #0"
+      "802296 behaviour_metric_delta slow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 802297,
@@ -4340,8 +4490,24 @@
   {
     "spell": 802870,
     "clause": "Leap into the air, becoming immune to crowd control effects, and then crash back down with incredible speed at your enemy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802870 immunity root 802870 cast",
+      "802870 immunity root 802870 applied",
+      "802870 immunity root 47021 without",
+      "802870 immunity root 47021 with",
+      "802870 immunity root 47021 control",
+      "802870 immunity root 802870 expired",
+      "802870 immunity stun 802870 cast",
+      "802870 immunity stun 802870 applied",
+      "802870 immunity stun 56 without",
+      "802870 immunity stun 56 with",
+      "802870 immunity stun 56 control",
+      "802870 immunity stun 802870 expired"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 802870,
@@ -4408,9 +4574,16 @@
     "spell": 503125,
     "clause": "Smash an enemy and enemies behind them in a line, dealing ${$m1+0+$AP*0.37} High Threat Physical damage, scaling with your defense rating.",
     "labels": [
-      "503125 effect_value e0 #0"
+      "503125 effect_value e0 #0",
+      "503125 behaviour_hit_ratio ap_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05",
+    "dropped_labels": [],
+    "reason": "T2-1, ADR 1539: stat_slope armor, measured coefficient 0.368 / 0.370 against 0.37 (armor factor 0.912409), ok x2; coefficient 0.30 mutant (not kept) alert x2. The existing \"503125 effect_value e0 #0\" data label is kept; \"scaling with your defense rating\" is not covered by this label."
   },
   {
     "spell": 803130,
@@ -4863,10 +5036,16 @@
     "spell": 804891,
     "clause": "Each time you take damage, you gain $s1% of the damage taken as attack power for $572158d.",
     "labels": [
-      "804891 effect_value e0 #0",
-      "804891 spell_duration 572158 #1"
+      "804891 behaviour_metric_delta ap_from_damage",
+      "804891 behaviour_metric_delta aura_from_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [],
+    "reason": "T2-4, ADR 1536: untriggered Light of the Naaru 41394 strike; AP 408 -> 463 and 572158 present, ok x2. Control (same entry, triggered strike, not kept) read 408 x2. The row's current label \"804383 behaviour_metric_delta block_stack\" is a lot V2 mis-map (I-5a), not added by T2."
   },
   {
     "spell": 804892,
@@ -4932,9 +5111,12 @@
     "spell": 806134,
     "clause": "and increases the effectiveness of your Honor by $s2%.",
     "labels": [
-      "806134 effect_value e1 #1"
+      "806134 behaviour_metric_delta honor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 806140,
