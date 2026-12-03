@@ -10,7 +10,8 @@
     "and the Orc cannot attack the Human. The Human then attacks the Orc and is flagged again; teleporting without",
     "leaving combat into the Dwarven District (area 10226, same Stormwind zone 1519) is not a new arrival, so",
     "Entering Town does not start until the Human's PvP combat ends. Area IDs were read from the client maps and",
-    "AreaTable at the scenario's positions."
+    "AreaTable at the scenario's positions. Before that the Human is in Goldshire with about 1.5 s of Entering Town",
+    "left; arriving flagged in Stormwind restarts the full five seconds."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -100,6 +101,30 @@
     },
     {
       "action": "teleport",
+      "label": "The Human first enters Goldshire, a starter town",
+      "actor": "human",
+      "map": 0,
+      "x": -9448.55,
+      "y": 68.236,
+      "z": 56.3225,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Goldshire starts Entering Town",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let most of the five seconds run out",
+      "ms": 3500
+    },
+    {
+      "action": "teleport",
       "label": "The Human enters Stormwind's Trade District",
       "actor": "human",
       "map": 0,
@@ -107,6 +132,15 @@
       "y": 620.485,
       "z": 93.2388,
       "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: arriving flagged in Stormwind restarts the five seconds instead of keeping Goldshire's last second",
+      "actor": "human",
+      "metric": "aura_duration_ms",
+      "spell": 999119,
+      "min": 3500,
+      "within_ms": 1000
     },
     {
       "action": "assert",

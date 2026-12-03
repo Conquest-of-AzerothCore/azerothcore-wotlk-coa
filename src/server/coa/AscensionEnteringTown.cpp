@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionAuraController.h"
 #include "AscensionInvalidAttacks.h"
 #include "AscensionMercenary.h"
 #include "AscensionRulesets.h"
@@ -11,6 +12,7 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuras.h"
+#include "SpellInfo.h"
 
 namespace
 {
@@ -96,7 +98,10 @@ void Reflag(Player* player)
 
 void StartEnteringTown(Player* player)
 {
-    if (Aura* aura = player->AddAura(SPELL_ENTERING_TOWN, player))
+    Aura* aura = player->GetAura(SPELL_ENTERING_TOWN);
+    if (!aura)
+        aura = player->AddAura(SPELL_ENTERING_TOWN, player);
+    if (aura)
     {
         aura->SetMaxDuration(EnteringTownDurationMs);
         aura->SetDuration(EnteringTownDurationMs);
@@ -159,8 +164,7 @@ void SyncEnteringTown(Player* player)
         return;
     }
 
-    if (!player->HasAura(SPELL_ENTERING_TOWN)
-        && (arrived || !player->GetCombatManager().HasPvPCombat()))
+    if (arrived || (!player->HasAura(SPELL_ENTERING_TOWN) && !player->GetCombatManager().HasPvPCombat()))
         StartEnteringTown(player);
 }
 
@@ -180,11 +184,22 @@ void LeaveTownFlag(Player* player)
         MakeSafe(player);
 }
 
+bool DamagedByAbsentPlayer(Player* victim, uint32 spellId)
+{
+    auto const range = victim->GetOwnedAuras().equal_range(spellId);
+    for (auto itr = range.first; itr != range.second; ++itr)
+        if (auto controller = AscensionAuraController::Recorded(itr->second); controller
+            && controller->Guid != victim->GetGUID())
+            return true;
+    return false;
+}
+
 class AscensionEnteringTownUnit final : public UnitScript
 {
 public:
     AscensionEnteringTownUnit() : UnitScript("AscensionEnteringTownUnit", true,
-        {UNITHOOK_ON_DAMAGE, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
+        {UNITHOOK_ON_DAMAGE, UNITHOOK_ON_PERIODIC_DAMAGE_RESULT, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE,
+            UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
 
     void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
     {
@@ -194,6 +209,16 @@ public:
             return;
         if (Aura* aura = victimPlayer->GetAura(SPELL_ENTERING_TOWN))
             aura->RefreshDuration();
+    }
+
+    void OnPeriodicDamageResult(Unit* target, Unit* attacker, uint32 damage, SpellInfo const* spellInfo) override
+    {
+        Player* victim = target->ToPlayer();
+        if (attacker || !damage || !victim || !spellInfo)
+            return;
+        Aura* enteringTown = victim->GetAura(SPELL_ENTERING_TOWN);
+        if (enteringTown && DamagedByAbsentPlayer(victim, spellInfo->Id))
+            enteringTown->RefreshDuration();
     }
 
     void OnAuraApply(Unit* unit, Aura* aura) override
