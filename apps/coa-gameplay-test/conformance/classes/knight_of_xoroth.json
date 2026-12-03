@@ -27948,6 +27948,31 @@
       "restore_charges": true,
       "weapon_set": "War",
       "expected_source": "707388 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 29 + 1 = +30% on Gore 680944 (Spell.dbc, description \"Increases the critical strike chance of Gore by $s1%\"). crit_rate: 80 identical parts of 200 Gore casts per arm at the dummy, the harness restoring Gore's two charges before every cast (restore_charges, ADR 1504) so a trial runs at the global cooldown; 707388 is learned in the treatment only; the judge pools the landed and critical hits of the parts per arm and compares the critical shares against +30 points."
+    },
+    {
+      "spell": 707839,
+      "name": "Consuming Blade (Gore critical strike chance +60 points, crit-rate contrast, 50 pooled parts)",
+      "kind": "crit_rate",
+      "variant": "gore_crit_rate",
+      "label_suffix": "gore_crit_rate",
+      "quote": "Increases the critical strike chance of",
+      "expected": 60,
+      "observe_spell": 680944,
+      "learn": [
+        680944
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          707839
+        ]
+      },
+      "cast_power": 1000,
+      "trials": 200,
+      "parts": 50,
+      "restore_charges": true,
+      "weapon_set": "War",
+      "expected_source": "707839 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 59 + 1 = +60% on Gore 680944 (Spell.dbc, description \"Increases the critical strike chance of Gore by $s1%\"). crit_rate: 50 identical parts of 200 Gore casts per arm at the dummy, the harness restoring Gore's two charges before every cast (restore_charges, ADR 1504) so a trial runs at the global cooldown; 707839 is learned in the treatment only; the judge pools the landed and critical hits of the parts per arm and compares the critical shares against +60 points."
     }
   ],
   "value_links": [
