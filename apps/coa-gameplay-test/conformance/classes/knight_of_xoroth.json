@@ -28619,6 +28619,106 @@
       "observe_source": "Owner value Q-kx-8 c (2026-12-03): no source, to be adjusted later (the tooltip token $706566s1 names 706566's +2000 ms duration, not a percent). Suffuse 801064 Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 (all schools), made -10 by AscensionXorothContracts.cpp (class ADR 0019). Light of the Naaru 41394 (1100 Holy, a creature spell) at the caster without and with 801064 on the caster: non-critical strike ratio 0.90 (control arm 1.0 by construction)."
     },
     {
+      "kind": "metric_delta",
+      "spell": 805678,
+      "name": "Demonic Grit (control: the imp's damage taken without Grit)",
+      "variant": "grit_taken_control",
+      "label_suffix": "grit_taken_control",
+      "quote": "and reducing their damage taken by by $s2%.",
+      "trigger_spell": 804883,
+      "target": "dummy",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1500,
+        "owned_entry": 50301,
+        "reaction": 0
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target_entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 1100,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "Each phase casts Call: Hellfire Imp 804883 at the dummy; in the after phase only (owned-creature strike, ADR 0530), 1500 ms after the call, a passive striker casts Light of the Naaru 41394 (1100 Holy, a creature spell) once at the caster's Hellfire Imp 50301, and the strike's damage on the imp (spell_damage_total of 41394 by the striker at entry 50301) is read 300 ms later; 0 in the unstruck before phase. Control of grit_taken: the gate learned between the phases is 804883, already known (a no-op), so the imp takes the strike without Demonic Grit. This is the reading grit_taken (x0.90) and the rank 2 grit_taken (x0.80) are judged against. The strike lands for 1100 on the imp without Grit (pilot f9a-pilot1), the base of Light of the Naaru with no other modifier on the imp.",
+      "gate_spell": 804883
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805678,
+      "name": "Demonic Grit (summons take 10% less damage)",
+      "variant": "grit_taken",
+      "label_suffix": "grit_taken",
+      "quote": "and reducing their damage taken by by $s2%.",
+      "trigger_spell": 804883,
+      "target": "dummy",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1500,
+        "owned_entry": 50301,
+        "reaction": 0
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target_entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 990,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "Each phase casts Call: Hellfire Imp 804883 at the dummy; in the after phase only (owned-creature strike, ADR 0530), 1500 ms after the call, a passive striker casts Light of the Naaru 41394 (1100 Holy, a creature spell) once at the caster's Hellfire Imp 50301, and the strike's damage on the imp (spell_damage_total of 41394 by the striker at entry 50301) is read 300 ms later; 0 in the unstruck before phase. Owner ruling Q-kx-3 b (2026-12-03) follows the tooltip: summons' damage taken reduced by $s2% = 10% (805678 Effect[1] BasePoints 9 + 1; the DBC aura 79 is damage done, which the owner rejected). The Xoroth Factor finds Grit with GetOwnedAura on the owner (807898 then 805678) and multiplies the imp's damage taken by 1 - 10/100 (AscensionXorothContracts.cpp, class ADR 0018). 805678 learned between the phases: the strike reads 0.90 x the control's 1100 = 990."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807898,
+      "name": "Demonic Grit rank 2 (summons take 20% less damage)",
+      "variant": "grit_taken",
+      "label_suffix": "grit_taken",
+      "quote": "and reducing their damage taken by by $s2%.",
+      "trigger_spell": 804883,
+      "target": "dummy",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 1500,
+        "owned_entry": 50301,
+        "reaction": 0
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target_entry": 50301
+      },
+      "before_expected": 0,
+      "expected": 880,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 13000,
+      "void_on_cast_failure": true,
+      "observe_source": "Each phase casts Call: Hellfire Imp 804883 at the dummy; in the after phase only (owned-creature strike, ADR 0530), 1500 ms after the call, a passive striker casts Light of the Naaru 41394 (1100 Holy, a creature spell) once at the caster's Hellfire Imp 50301, and the strike's damage on the imp (spell_damage_total of 41394 by the striker at entry 50301) is read 300 ms later; 0 in the unstruck before phase. Owner ruling Q-kx-3 b (2026-12-03) follows the tooltip: summons' damage taken reduced by $s2% = 20% (807898 Effect[1] BasePoints 19 + 1). The Xoroth Factor finds Grit with GetOwnedAura on the owner (807898 first) and multiplies the imp's damage taken by 1 - 20/100 (AscensionXorothContracts.cpp, class ADR 0018). 807898 learned between the phases: the strike reads 0.80 x the control's 1100 = 880."
+    },
+    {
       "kind": "hit_ratio",
       "spell": 300375,
       "observe_spell": 501505,

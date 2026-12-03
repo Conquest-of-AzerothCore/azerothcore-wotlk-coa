@@ -611,9 +611,13 @@ class xoroth_scaling : public UnitScript
         float defense = 1;
         if (target && (target->GetEntry() == 50301 || target->GetEntry() == 50375))
             if (Player* master = Owner(target->GetOwner()))
-                if (Aura* grit = master->GetAuraOfRankedSpell(805678))
-                    if (!target->HasAura(grit->GetId(), master->GetGUID()))
-                        defense *= 1 - Amount(grit->GetId(), 1) / 100.0f;
+                for (uint32 grit : {807898u, 805678u})
+                    if (master->GetOwnedAura(grit, master->GetGUID()))
+                    {
+                        if (!target->HasAura(grit, master->GetGUID()))
+                            defense *= 1 - std::abs(Amount(grit, 1)) / 100.0f;
+                        break;
+                    }
         if (!player || !target || !info || Derived(info))
             return defense;
         float factor = defense;
