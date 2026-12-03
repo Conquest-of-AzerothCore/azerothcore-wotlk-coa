@@ -21399,6 +21399,89 @@
       "expected": 19400,
       "tolerance": 1000,
       "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1). Control: the same Chainwhip at the same Humanoid that casts nothing leaves the full 20000 ms less the elapsed 600 ms, within 1000 of 19400."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300388,
+      "name": "Torn Flesh (periodic damage of 2 Shieldgore casts at attack power 416: 5 ticks each)",
+      "variant": "tick_total",
+      "label_suffix": "tick_total",
+      "quote": "causing the target to bleed for ${($800341d*1000/$800341T1)*($800341m1+$AP*0.075)} over $800341d.",
+      "trigger_spell": 804353,
+      "gate_spell": 300388,
+      "target": "dummy",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800341,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 750,
+      "tolerance": 15.0,
+      "wait_ms": 15800,
+      "expire_ms": 16000,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 804353,
+          "target": "dummy",
+          "delay_ms": 15600,
+          "in_before": true,
+          "reset_cooldown": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "observe_source": "300388 Effect[0] aura 42 PROC_TRIGGER_SPELL trigger 800341; Shieldgore 804353 casts Torn Flesh 800341 at its target while 300388 is held (AscensionXorothAbilities.cpp:449). 800341 (DBC /srv/coa/server-data/dbc): Effect[0] SPELL_AURA_PERIODIC_DAMAGE BasePoints 19, DieSides 1 (+1), RealPointsPerLevel 1.0, BaseLevel 17, SpellLevel 17, amplitude 3000 ms, DurationIndex 8 = 15000 ms (5 ticks), Mechanic 15 bleed, school Physical. SpellEffectInfo::CalcValue (SpellInfo.cpp:480-499): 19 + int((60 - 17) x 1.0) + 1 = 63 at level 60; the server adds 0.075 x the attack power (AscensionXorothData.h row 800341 effect 0: ap 0.075; ModifySpellEffectBaseValue, AscensionXorothContracts.cpp:564-575), the $AP*0.075 of the 300388 tooltip. Bleed ticks are not reduced by armor (Unit.cpp:2496-2503). Damage-done factor 0.8 on the caster's damage (class tuning aura 887005 Effect[0] -20% at level 60, ADR 0009). Attack power 416 (reference: 3 x 60 + 2 x STR 128 - 20; the Defiance read of the companion entry ap_ref is judged in the same run)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 300388,
+      "name": "Torn Flesh (the attack power of the caster in the Defiance weapon set: 416)",
+      "variant": "ap_ref",
+      "label_suffix": "ap_ref",
+      "quote": "causing the target to bleed for ${($800341d*1000/$800341T1)*($800341m1+$AP*0.075)} over $800341d.",
+      "trigger_spell": 804353,
+      "gate_spell": 300388,
+      "target": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 416,
+      "expected": 416,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1000,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "weapon_set": "Defiance",
+      "observe_source": "The caster's attack power in the Defiance weapon set (one-hand sword 2027 and shield 2451) read in both phases: 3 x level 60 + 2 x STR 128 - 20 = 416, the reference attack power of the class file (reference_stats); the tick_total entry derives its expectation from it."
     }
   ],
   "player_observations": [],
