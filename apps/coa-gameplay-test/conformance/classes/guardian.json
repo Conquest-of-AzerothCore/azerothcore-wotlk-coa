@@ -2578,6 +2578,250 @@
       "observe_source": "706514 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc), ProcFlags 40, ProcChance 100, internal cooldown 500 ms; 706516 Paragon StackAmount 10, DurationIndex 1; AscensionGuardianCompletion.cpp AddParagon casts 706516 per block and at 10 stacks removes it and casts 707138. A real cast of Heavy Blow 503125 at the dummy (AscensionGuardianAbilities.cpp AddParagon(player, 3), non triggered cast) leaves 3 stacks.",
       "cast_power": 100,
       "disable_regeneration": true
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 582901,
+      "name": "Cunning Shield 582901 (block deals damage to the attacker)",
+      "variant": "block_dmg",
+      "label_suffix": "block_dmg",
+      "quote": "Successful blocks now deal ${$573212m1*$<scalingbp>+$AP*0.05} Physical damage to the attacker, scaling with defense rating.",
+      "trigger_spell": 60235,
+      "gate_spell": 582901,
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573212,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "582901 Effect[0] aura 42 trigger 573212 (Spell.dbc); AscensionGuardianEvents.cpp case 582901 takes a block and casts 573212 at the attacker. One blocked strike of 2118233 (block 100) leaves one landed hit of 573212.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 582901,
+      "name": "582901 (once per sec: three blocks 300 ms apart deal one hit)",
+      "variant": "icd_burst",
+      "label_suffix": "icd_burst",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 582901,
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573212,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "582901 Effect[0] aura 42 trigger 573212 (Spell.dbc); AscensionGuardianEvents.cpp case 582901 takes a block and casts 573212 at the attacker. Three blocked strikes 300 ms apart inside the 1000 ms cooldown: one hit.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 3,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 582901,
+      "name": "582901 (three blocks 1200 ms apart deal three hits)",
+      "variant": "icd_spaced",
+      "label_suffix": "icd_spaced",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 582901,
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573212,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "582901 Effect[0] aura 42 trigger 573212 (Spell.dbc); AscensionGuardianEvents.cpp case 582901 takes a block and casts 573212 at the attacker. Three blocked strikes 1200 ms apart outside the cooldown: three hits.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 3,
+        "wait_ms": 1200,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804383,
+      "name": "Vanguard 804383 (a block grants a stack of Vanguard)",
+      "variant": "block_stack",
+      "label_suffix": "block_stack",
+      "quote": "Blocking an attack or landing an auto attack now grants a stack of Vanguard for $804384d,",
+      "trigger_spell": 60235,
+      "gate_spell": 804383,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804384,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804383 aura 42 proc, AscensionGuardianEvents.cpp case 804383 takes a block or a direct landed auto attack and adds a stack of 804384 (StackAmount 10). One blocked strike: one stack.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804383,
+      "name": "Vanguard 804383 (three blocks grant three stacks)",
+      "variant": "block_stacks3",
+      "label_suffix": "block_stacks3",
+      "quote": "stacking $804384u times.",
+      "trigger_spell": 60235,
+      "gate_spell": 804383,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804384,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804383 aura 42 proc, AscensionGuardianEvents.cpp case 804383 takes a block or a direct landed auto attack and adds a stack of 804384 (StackAmount 10). Three blocked strikes 300 ms apart: three stacks (no cooldown).",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 3,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707137,
+      "name": "Resilient 707137 (block with Raise Shield active grants Resilient Constitution)",
+      "variant": "block_raised",
+      "label_suffix": "block_raised",
+      "quote": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
+      "trigger_spell": 60235,
+      "gate_spell": 707137,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707140,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with aura 800317 (Tower Formation) present and casts 707140. Raise Shield 500168 requires Tower Formation (caster_aura_gate entry). Tower Formation 800317 then Raise Shield 500168 cast for real, one blocked strike: 707140 present.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "setup_casts": [
+        800317,
+        500168
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707137,
+      "name": "Resilient 707137 (block with Tower Formation only, Raise Shield not cast)",
+      "variant": "block_no_raise",
+      "label_suffix": "block_no_raise",
+      "quote": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
+      "trigger_spell": 60235,
+      "gate_spell": 707137,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707140,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with aura 800317 (Tower Formation) present and casts 707140. Raise Shield 500168 requires Tower Formation (caster_aura_gate entry). Tower Formation only (Raise Shield not cast), one blocked strike: the tooltip says 0 (Raise Shield not active); the code checks only 800317.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
     }
   ],
   "player_observations": [],
