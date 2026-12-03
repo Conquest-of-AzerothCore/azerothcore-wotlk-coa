@@ -17,7 +17,8 @@
     "unavailable). A Rend the PvE Orc put on the War Mode Human in Sentinel Hill takes none of the Human's shield",
     "once the Orc is protected in Durotar, on another map. On the arena floor a PvE Undead mage's Frostbolt 116 slows",
     "the PvE Human, but one launched just before the Human leaves the free-for-all floor for the arena stands (area",
-    "1741, no arena flag) does not slow it on arrival."
+    "1741, no arena flag) does not slow it on arrival.",
+    "The mage has 2000 spell hit rating, so its Frostbolts cannot miss."
   ],
   "timeout_ms": 210000,
   "location": {
@@ -50,7 +51,8 @@
       "id": "mage",
       "race": 5,
       "class": 8,
-      "level": 60
+      "level": 60,
+      "spell_hit_rating": 2000
     }
   ],
   "steps": [
