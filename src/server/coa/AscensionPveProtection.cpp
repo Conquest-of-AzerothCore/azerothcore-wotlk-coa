@@ -5,6 +5,7 @@
 #include "AscensionInvalidAttacks.h"
 #include "AscensionRulesets.h"
 #include "AscensionTerritory.h"
+#include "Battlefield.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -31,6 +32,8 @@ bool IsStateAura(uint32 spellId)
     return spellId == SPELL_HIGH_RISK || spellId == SPELL_WAR_MODE || spellId == SPELL_MERCENARY
         || spellId == SPELL_PVE;
 }
+
+constexpr Milliseconds TeamBattleSettleDelay = 1s;
 
 constexpr char const* PveAssistRefusedMessage =
     "You can't heal or buff War Mode or High-Risk players in the open world while in PvE Mode.";
@@ -143,14 +146,14 @@ void SyncTerritoryPvP(Player* player)
         AscensionInvalidAttacks::Stop(player);
 }
 
-void SyncTerritoryPvPAfterUpdate(Player* player)
+void SyncTerritoryPvPAfterUpdate(Player* player, Milliseconds delay = 0ms)
 {
     ObjectGuid const guid = player->GetGUID();
     player->m_Events.AddEventAtOffset([guid]()
     {
         if (Player* player = ObjectAccessor::FindPlayer(guid); player && player->IsInWorld())
             SyncTerritoryPvP(player);
-    }, 0ms);
+    }, delay);
 }
 
 class AscensionPveProtectionUnit final : public UnitScript
@@ -211,6 +214,31 @@ public:
     }
 };
 
+class AscensionPveProtectionBattlefield final : public BattlefieldScript
+{
+public:
+    AscensionPveProtectionBattlefield() : BattlefieldScript("AscensionPveProtectionBattlefield",
+        {BATTLEFIELDHOOK_ON_PLAYER_JOIN_WAR, BATTLEFIELDHOOK_ON_PLAYER_LEAVE_WAR, BATTLEFIELDHOOK_ON_WAR_END}) { }
+
+    void OnBattlefieldPlayerJoinWar(Battlefield*, Player* player) override
+    {
+        SyncTerritoryPvPAfterUpdate(player, TeamBattleSettleDelay);
+    }
+
+    void OnBattlefieldPlayerLeaveWar(Battlefield*, Player* player) override
+    {
+        SyncTerritoryPvPAfterUpdate(player, TeamBattleSettleDelay);
+    }
+
+    void OnBattlefieldWarEnd(Battlefield* battlefield, bool) override
+    {
+        for (TeamId team : {TEAM_ALLIANCE, TEAM_HORDE})
+            for (ObjectGuid const& guid : battlefield->GetPlayersInWarSet(team))
+                if (Player* player = ObjectAccessor::FindPlayer(guid))
+                    SyncTerritoryPvPAfterUpdate(player, TeamBattleSettleDelay);
+    }
+};
+
 class AscensionPveProtectionPlayer final : public PlayerScript
 {
 public:
@@ -234,4 +262,5 @@ void AddSC_AscensionPveProtection()
     new AscensionPveProtectionUnit();
     new AscensionPveProtectionSpells();
     new AscensionPveProtectionPlayer();
+    new AscensionPveProtectionBattlefield();
 }
