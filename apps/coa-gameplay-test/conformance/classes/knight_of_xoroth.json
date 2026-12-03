@@ -28681,6 +28681,58 @@
       "cast_in_before": false
     },
     {
+      "kind": "metric_delta",
+      "spell": 706295,
+      "name": "Mounted Champion (a second Xorothian Warsteed cast inside the 10 sec cooldown is refused with not ready)",
+      "variant": "recast_refused",
+      "label_suffix": "recast_refused",
+      "quote": "but now has a $/1000;s2 sec cooldown.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "setup_casts": [
+        804703
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804703
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Spell::CheckCast refuses a Warsteed cast whose cooldown is running with SPELL_FAILED_NOT_READY (67, SharedDefines.h:1117; Spell.cpp:5851-5856), before the mounted check that refuses it with SPELL_FAILED_NOT_MOUNTED (64, SharedDefines.h:1114; Spell.cpp:6248-6256). The caster casts the Warsteed 804703 for real (instant with Mounted Champion 706295, which adds the 10000 ms cooldown after the cast, AscensionXorothAbilities.cpp:649-655; owner Q-kx-10 b, 2026-12-03), waits 1600 ms (past the 1500 ms global cooldown) and casts it again, still mounted: cast_failure of 804703 reads 67. The control phase reads before the passive is learned and casts nothing (0). Control entry recast_control: the same two casts without 706295 read 64.",
+      "gate_spell": 706295,
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706295,
+      "name": "Mounted Champion (control: without the passive the second Xorothian Warsteed cast is refused as mounted, not as on cooldown)",
+      "variant": "recast_control",
+      "label_suffix": "recast_control",
+      "quote": "but now has a $/1000;s2 sec cooldown.",
+      "trigger_spell": 804703,
+      "target": "caster",
+      "setup_casts": [
+        804703
+      ],
+      "setup_wait_ms": 1600,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804703
+      },
+      "before_expected": 0,
+      "expected": 64,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Control arm of recast_refused: the same two real Warsteed casts (the first has a cast time of 1500 ms, finished within the 1600 ms wait) with 706295 not learned. No cooldown runs, so the second cast passes the cooldown check (Spell.cpp:5851-5856) and is refused by the mounted check with SPELL_FAILED_NOT_MOUNTED (64, Spell.cpp:6248-6256), not with SPELL_FAILED_NOT_READY (67).",
+      "gate_spell": 804703,
+      "cast_in_before": false
+    },
+    {
       "spell": 804788,
       "name": "Hellfire Advance (refused in combat)",
       "kind": "metric_delta",

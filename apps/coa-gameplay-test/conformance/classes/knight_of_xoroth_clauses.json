@@ -2416,14 +2416,16 @@
     "labels": [
       "706295 effect_value e1 #0",
       "706295 behaviour_metric_delta cooldown_read",
-      "706295 behaviour_metric_delta cooldown_control"
+      "706295 behaviour_metric_delta cooldown_control",
+      "706295 behaviour_metric_delta recast_refused",
+      "706295 behaviour_metric_delta recast_control"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n4",
+    "source_prove": "c170-p1",
     "dropped_labels": [],
-    "reason": " Ruling: owner Q-kx-10 b (2026-12-03), ADR 0023."
+    "reason": " Ruling: owner Q-kx-10 b (2026-12-03), ADR 0023. Lot C170: the readback entries cooldown_read and cooldown_control stay; the event entries recast_refused (a second Warsteed cast 1600 ms after the first is refused with SPELL_FAILED_NOT_READY 67 while the 10 s cooldown runs, Spell.cpp:5851-5856) and recast_control (without 706295 the same cast reads SPELL_FAILED_NOT_MOUNTED 64, Spell.cpp:6248-6256) read ok in both runs of prove c170-p1."
   },
   {
     "spell": 706331,
