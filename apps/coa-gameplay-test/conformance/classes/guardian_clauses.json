@@ -1730,15 +1730,24 @@
     "spell": 582901,
     "clause": "Successful blocks now deal ${$573212m1*$<scalingbp>+$AP*0.05} Physical damage to the attacker, scaling with defense rating.",
     "labels": [
-      "582901 effect_value 573212e0 #0"
+      "582901 behaviour_metric_delta block_dmg"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 582901,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "582901 behaviour_metric_delta icd_burst",
+      "582901 behaviour_metric_delta icd_spaced"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 582933,
@@ -1776,24 +1785,17 @@
     "spell": 582937,
     "clause": "and deal $583027s2% increased damage.",
     "labels": [
-      "582901 behaviour_metric_delta block_dmg"
+      "582937 effect_value 583027e1 #1"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18"
+    "kind": "claim"
   },
   {
     "spell": 653131,
     "clause": "Reinforce your shield with spikes, causing your blocks to deal ${$803131m1+$803131ppl1+$AP*0.06+$STA*0.0375} High Threat Physical damage to the attacker.",
     "labels": [
-      "582901 behaviour_metric_delta icd_burst",
-      "582901 behaviour_metric_delta icd_spaced"
+      "653131 effect_value 803131e0 #0"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18"
+    "kind": "claim"
   },
   {
     "spell": 653131,
@@ -2523,10 +2525,12 @@
     "spell": 705345,
     "clause": "Your Heavy Blow now causes you to emanate an aura for $802894d that reduces all damage taken by $802894s1% for party members.",
     "labels": [
-      "705345 spell_duration 802894 #0",
-      "705345 effect_value 802894e0 #1"
+      "705345 behaviour_metric_delta heavy_blow_aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 705346,
@@ -2584,12 +2588,9 @@
     "spell": 705352,
     "clause": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
     "labels": [
-      "705345 behaviour_metric_delta heavy_blow_aura"
+      "705352 spell_duration 573255 #2"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p20"
+    "kind": "claim"
   },
   {
     "spell": 705356,
@@ -2787,31 +2788,46 @@
     "spell": 706514,
     "clause": "Blocking an attack grants you a stack of Paragon for $706516d.",
     "labels": [
-      "706514 spell_duration 706516 #0"
+      "706514 behaviour_metric_delta one_block"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 706514,
     "clause": "Can only occur once every 0.5 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706514 behaviour_metric_delta spaced_three",
+      "706514 behaviour_metric_delta icd_burst"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 706514,
     "clause": "At $706516u stacks,",
     "labels": [
-      "706514 max_stacks 706516 #1"
+      "706514 behaviour_metric_delta nine_blocks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 706514,
     "clause": "your Heavy Blow transforms into Paragon Smash for $707138d.",
     "labels": [
-      "706514 spell_duration 707138 #2"
+      "706514 behaviour_metric_delta ten_blocks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 706514,
@@ -2841,32 +2857,21 @@
     "spell": 706514,
     "clause": "Lasts for 5 blocks or $803432d.",
     "labels": [
-      "706514 behaviour_metric_delta one_block",
-      "706514 behaviour_metric_delta spaced_three"
+      "706514 spell_duration 803432 #6"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p16"
+    "kind": "claim"
   },
   {
     "spell": 706514,
     "clause": "Scales with modifiers to Heavy Blow.",
-    "labels": [
-      "706514 behaviour_metric_delta icd_burst",
-      "706514 behaviour_metric_delta spaced_three"
-    ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p16"
+    "labels": [],
+    "kind": "claim"
   },
   {
     "spell": 706514,
     "clause": "Casting Heavy Blow instantly grants 3 stacks of this effect.",
     "labels": [
-      "706514 behaviour_metric_delta nine_blocks",
-      "706514 behaviour_metric_delta ten_blocks"
+      "706514 behaviour_metric_delta heavy_blow_three"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -2954,7 +2959,7 @@
     "spell": 706805,
     "clause": "and reducing the duration of disarm effects against them by $500602s2%.",
     "labels": [
-      "706514 behaviour_metric_delta heavy_blow_three"
+      "706805 effect_value 500602e1 #3"
     ],
     "kind": "claim",
     "text_source": {
@@ -2966,10 +2971,7 @@
       "ruling": null,
       "spell": 706805,
       "dbc_differs": "no field differs from Spell.dbc"
-    },
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p16"
+    }
   },
   {
     "spell": 706805,
@@ -3011,10 +3013,13 @@
     "spell": 707137,
     "clause": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
     "labels": [
-      "707137 effect_value 707140e0 #0",
-      "707137 spell_duration 707140 #1"
+      "707137 behaviour_metric_delta block_raised",
+      "707137 behaviour_metric_delta block_no_raise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19"
   },
   {
     "spell": 707170,
@@ -3109,13 +3114,12 @@
     "spell": 707621,
     "clause": "After using Raise Shield, Advance or Battle Rush, you are granted High Guard.",
     "labels": [
-      "707137 behaviour_metric_delta block_raised",
-      "707137 behaviour_metric_delta block_no_raise"
+      "707621 behaviour_metric_delta raise_shield"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19"
+    "source_prove": "p20"
   },
   {
     "spell": 707621,
@@ -3147,10 +3151,13 @@
     "spell": 707716,
     "clause": "Damage dealt by Hammer of the Law now reduces the damage dealt by affected enemies by $704417s2% for $704417d.",
     "labels": [
-      "707716 effect_value 704417e1 #0",
-      "707716 spell_duration 704417 #1"
+      "707716 behaviour_cast_applies_aura dmg_reduction",
+      "707716 behaviour_expiry dmg_reduction"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 707813,
@@ -3196,12 +3203,13 @@
     "spell": 707815,
     "clause": "and your block chance by $s2%.",
     "labels": [
-      "707621 behaviour_metric_delta raise_shield"
+      "707815 effect_value e1 #1",
+      "707815 behaviour_metric_delta block"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p20"
+    "source_prove": "p08"
   },
   {
     "spell": 707816,
@@ -3243,13 +3251,13 @@
     "spell": 707817,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "707716 behaviour_cast_applies_aura dmg_reduction",
-      "707716 behaviour_expiry dmg_reduction"
+      "707817 effect_value e1 #1",
+      "707817 behaviour_metric_delta expertise"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p20"
+    "source_prove": "p03"
   },
   {
     "spell": 707818,
@@ -4701,17 +4709,23 @@
     "spell": 804383,
     "clause": "Blocking an attack or landing an auto attack now grants a stack of Vanguard for $804384d,",
     "labels": [
-      "804383 spell_duration 804384 #0"
+      "804383 behaviour_metric_delta block_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19"
   },
   {
     "spell": 804383,
     "clause": "stacking $804384u times.",
     "labels": [
-      "804383 max_stacks 804384 #1"
+      "804383 behaviour_metric_delta block_stacks3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19"
   },
   {
     "spell": 804383,
@@ -4777,23 +4791,16 @@
     "spell": 804891,
     "clause": "Each time you take damage, you gain $s1% of the damage taken as attack power for $572158d.",
     "labels": [
-      "804383 behaviour_metric_delta block_stack"
+      "804891 effect_value e0 #0",
+      "804891 spell_duration 572158 #1"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19"
+    "kind": "claim"
   },
   {
     "spell": 804892,
     "clause": "Casting Advance now resets the cooldown of Raise Shield.",
-    "labels": [
-      "804383 behaviour_metric_delta block_stacks3"
-    ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19"
+    "labels": [],
+    "kind": "claim"
   },
   {
     "spell": 504182,
