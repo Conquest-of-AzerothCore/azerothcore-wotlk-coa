@@ -21991,6 +21991,428 @@
       "parts": 4,
       "expected": 1.04,
       "expected_source": "520372 Effect[1] aura 42 proc dummy triggers 520542 on a Physical critical strike (AscensionXorothEvents.cpp:90-91, 133): 520542 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints 3 + 1 = +4%, DurationIndex 18 (8 sec; server DBC set). Forced weapon crits in both arms; the observed Meatsaw hit 800340 every GCD keeps the 8 sec debuff up, so each critical hit after the first lands on a target taking 4% more Physical damage in the treatment arm only (520372 learned there): the per-hit mean ratio of the critical hits is 1.04."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 706502,
+      "quote": "your next",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "measure_actor": "caster",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1000,
+      "name": "Dread (the tenth stack grants Annihilation)",
+      "variant": "grant_at_10",
+      "label_suffix": "grant_at_10",
+      "trigger_spell": 501505,
+      "cast_in_before": true,
+      "expire_ms": 1700,
+      "wait_ms": 500,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 712294,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "after_trigger_casts": [
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        },
+        {
+          "spell": 501505,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 1,
+            "value": 1000
+          }
+        }
+      ],
+      "after_auras": [
+        [
+          707131,
+          9,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        501505
+      ],
+      "observe_source": "Dread 706502 (proc 15% per damage event, AscensionXorothEvents.cpp:100-101, 169-175): each proc casts Dread 707131 on the caster and at 10 stacks removes it and casts Annihilation 712294 (8 s), AscensionXoroth.cpp:230 replaces Meatsaw 800340 by Annihilation 504581 while 706502 and 712294 are held. The Xoroth Chance() rolls the plain proc chance, so the roll is not forced: Dread starts at nine stacks (after_auras 707131 x9) and 30 casts of Sever 501505 (one damage event each, 1600 ms apart) give each run 0.85^30 = 0.76% to see no proc. Spell penetration 823764 on the caster. Tenth stack: Annihilation 712294 applied at least once."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 706502,
+      "quote": "your next",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "measure_actor": "caster",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Dread (Annihilation held: Meatsaw reads Annihilation)",
+      "variant": "replace_meatsaw",
+      "label_suffix": "replace_meatsaw",
+      "trigger_spell": 60235,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 800340,
+      "expected": 504581,
+      "observe_source": "Dread 706502 (proc 15% per damage event, AscensionXorothEvents.cpp:100-101, 169-175): each proc casts Dread 707131 on the caster and at 10 stacks removes it and casts Annihilation 712294 (8 s), AscensionXoroth.cpp:230 replaces Meatsaw 800340 by Annihilation 504581 while 706502 and 712294 are held. The Xoroth Chance() rolls the plain proc chance, so the roll is not forced: Dread starts at nine stacks (after_auras 707131 x9) and 30 casts of Sever 501505 (one damage event each, 1600 ms apart) give each run 0.85^30 = 0.76% to see no proc. Spell penetration 823764 on the caster. 712294 applied after Dread is learned (Refresh removes 712294 while 706502 is not held, AscensionXoroth.cpp:223-228): Meatsaw 800340 reads 504581 with Dread, 800340 without.",
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        800340
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 706502,
+      "quote": "your next",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "measure_actor": "caster",
+      "target": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Dread (no Annihilation: Meatsaw stays Meatsaw)",
+      "variant": "plain_meatsaw",
+      "label_suffix": "plain_meatsaw",
+      "trigger_spell": 60235,
+      "cast_in_before": false,
+      "expire_ms": 500,
+      "wait_ms": 500,
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 800340,
+      "expected": 800340,
+      "observe_source": "Dread 706502 (proc 15% per damage event, AscensionXorothEvents.cpp:100-101, 169-175): each proc casts Dread 707131 on the caster and at 10 stacks removes it and casts Annihilation 712294 (8 s), AscensionXoroth.cpp:230 replaces Meatsaw 800340 by Annihilation 504581 while 706502 and 712294 are held. The Xoroth Chance() rolls the plain proc chance, so the roll is not forced: Dread starts at nine stacks (after_auras 707131 x9) and 30 casts of Sever 501505 (one damage event each, 1600 ms apart) give each run 0.85^30 = 0.76% to see no proc. Spell penetration 823764 on the caster. 712294 not held: Meatsaw 800340 reads itself with Dread.",
+      "learn": [
+        800340
+      ]
     }
   ],
   "value_links": [
