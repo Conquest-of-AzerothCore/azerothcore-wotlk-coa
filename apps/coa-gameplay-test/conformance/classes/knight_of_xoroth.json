@@ -311,7 +311,11 @@
       "proc_spell_source": "The handler casts Enrage 801019 on the caster (Cast(player, player, 801019), AscensionXorothEvents.cpp case 801065).",
       "events_per_proc": 1,
       "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 801065 (AscensionXorothEvents.cpp) passes an incoming block, parry or dodge and rolls Chance(player, 801065): the DBC ProcChance 30, no timer. spell_proc 801065 HitMask 9331 admits blocks (rev_20260909_08_class_block_proc_admission.sql). Trigger: the avoided trigger with block true (ADR 1481): ten stationary strikers 36 rooted by 42716 and hastened by Molten 62531 and Enrage 2116852 (Templar ADR 0161 fixtures) swing every 500 ms at the caster, whose dodge and parry are 0% and block chance 100% before every swing interval, so every swing that does not miss is blocked (Defiance weapon set with its shield 2451). The dodge and parry half of the clause is a separate entry.",
-      "internal_cooldown_ms": 0
+      "internal_cooldown_ms": 0,
+      "striker_spell_trials": {
+        "spell": 975011,
+        "source": "Fierce Blow 975011 (CoA.FierceBlow.Enable, CoAFierceBlow.cpp) replaces a striker swing every 6-9.5 s; with block 100% it is fully blocked and its taken event rolls the block handler of 801065 without sending a swing packet (fix note D4-1, mentor M-8-D2)"
+      }
     },
     {
       "aura": 801065,
