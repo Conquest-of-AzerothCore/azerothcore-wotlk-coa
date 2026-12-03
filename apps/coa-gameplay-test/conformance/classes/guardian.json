@@ -468,6 +468,94 @@
       "expected": 2000,
       "expected_gain": -300,
       "observe_source": "504149 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($s3) (Spell.dbc). The main-hand swing time read before and after a real cast of 504149; 2300 / 1.15 = 2000 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 582535,
+      "trigger_spell": 582535,
+      "cast_in_before": false,
+      "target": "caster",
+      "name": "Fire Protection 582535 (Fire resistance +60)",
+      "variant": "fire_resist",
+      "label_suffix": "fire_resist",
+      "quote": "Increases the target's resistance to Fire spells by $s1 for $d.",
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "582535 Effect[0] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE misc 4 (Fire) BasePoints 59 + 1 = 60 ($s1) (Spell.dbc). The Fire resistance of the caster read before and after a real cast of 582535 on itself."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 582536,
+      "trigger_spell": 582536,
+      "cast_in_before": false,
+      "target": "caster",
+      "name": "Greater Fire Protection 582536 (Fire resistance +60)",
+      "variant": "fire_resist",
+      "label_suffix": "fire_resist",
+      "quote": "Increases the target's party and raid members resistance to Fire spells by $s1 for $d.",
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "582536 Effect[0] aura 143 SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE misc 4 (Fire) BasePoints 59 + 1 = 60 ($s1), area party target (Spell.dbc). The Fire resistance of the caster read before and after a real cast of 582536."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 301232,
+      "trigger_spell": 301232,
+      "cast_in_before": false,
+      "target": "caster",
+      "name": "Honor 301232 (Strength +77)",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Declare an ally honorable, increasing their Strength by $s2 for $d.",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 124,
+      "expected": 201,
+      "expected_gain": 77,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "301232 Effect[1] aura 29 SPELL_AURA_MOD_STAT misc 0 (Strength) BasePoints 76 + 1 = 77 ($s2) (Spell.dbc). The Strength of the caster read before and after a real cast of 301232 on itself."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 680280,
+      "trigger_spell": 680280,
+      "cast_in_before": false,
+      "target": "caster",
+      "name": "Greater Honor 680280 (Strength +77)",
+      "variant": "strength",
+      "label_suffix": "strength",
+      "quote": "Declare all nearby allies honorable, increasing their Strength by $s2 for $d.",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 124,
+      "expected": 201,
+      "expected_gain": 77,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "680280 Effect[1] aura 29 SPELL_AURA_MOD_STAT misc 0 (Strength) BasePoints 76 + 1 = 77 ($s2), area party target (Spell.dbc). The Strength of the caster read before and after a real cast of 680280."
     }
   ],
   "player_observations": [],
