@@ -62,8 +62,8 @@ from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
 from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK, DELTA_SANITY_FACTOR,
-                   PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, STRIKER_SPELL_TRIALS, UNBLOCKED_DAMAGE,
-                   chance_of, event_chance, rate_band, residual_note, wilson_interval)
+                   PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, STRIKER_SPELL_TRIALS, TAKEN_HIT_BLOCK_GUARDS,
+                   UNBLOCKED_DAMAGE, chance_of, event_chance, rate_band, residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1675,6 +1675,15 @@ def striker_spell_unblocked(model: dict, values: dict[str, float]) -> str | None
     return None
 
 
+def taken_hit_block_fault(model: dict, values: dict[str, float]) -> str | None:
+    guards = model.get(TAKEN_HIT_BLOCK_GUARDS, [])
+    missing = [label for label in guards if values.get(label) is None]
+    if missing:
+        return f'no {", ".join(missing)} read'
+    nonzero = [f'{label} {values[label]:g}' for label in guards if values[label] != 0]
+    return f'{", ".join(nonzero)}, not 0: a trial was not a blocked hit of the strike' if nonzero else None
+
+
 def heal_spoiled(guards: dict[str, str], run: Run) -> str:
     overheal = run.values[guards['ally total']] - run.values[guards['ally effective']]
     caster = run.values[guards['caster effective']]
@@ -1770,6 +1779,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
             spoiled.append(f'{run.key} ({heal_spoiled(heal_guards, run)})')
         elif striker_spell_unblocked(part.model, run.values):
             unblocked.append(f'{run.key} ({striker_spell_unblocked(part.model, run.values)})')
+        elif taken_hit_block_fault(part.model, run.values):
+            unblocked.append(f'{run.key} ({taken_hit_block_fault(part.model, run.values)})')
         elif target_state_missing(part.model, run.values):
             stateless.append(f'{run.key} ({target_state_missing(part.model, run.values)})')
         elif balance and attack_imbalance(balance, run.values):
@@ -1814,7 +1825,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
                                    f'rate is not judged')
     if unblocked:
         return replace(base, status='unmeasured', expected=0.0,
-                       explanation=f'the added striker spell trials were not all blocked hits in '
+                       explanation=f'the striker trials were not all blocked hits in '
                                    f'{", ".join(unblocked)}, so the proc rate is not judged')
     if stateless:
         return replace(base, status='unmeasured', expected=0.0,

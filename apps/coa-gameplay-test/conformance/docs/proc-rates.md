@@ -12,7 +12,13 @@ A `procs` entry of the class file describes one proc aura:
 | | target; the spell must name no enemy or ally target, and the trials are its completed casts `trial_casts` or the |
 | | landed hits of `trigger_lands_no_hit`, ADR 1425), or `{"action": "taken_hit", "spell": <id>, |
 | | "striker_entry": <entry>}`: a stationary striker casts `spell` at the caster (full health before every strike) and |
-| | each damage event of it on the caster is a trial; `baseline` runs the strikes before the learn (ADR 0710) |
+| | each damage event of it on the caster is a trial; `baseline` runs the strikes before the learn (ADR 0710); |
+| | with `"block": true` (ADR 1496, provisional) the caster's dodge and parry are set to 0 and its block chance to |
+| | 100 before every strike, the trials are the striker's logs of `spell` at the caster (`spell_log_count`: a full |
+| | block logs no damage event), and the part is `unmeasured` unless the striker's unblocked damage events of `spell` |
+| | (`spell_damage_count`, `blocked: false`), its melee swings at the caster and its Fierce Blow 975011 logs all |
+| | read 0; the label gains `blocked`; refused with `false`, off `taken_hit` and `avoided`, with stack events or an |
+| | absorb among the caster fixtures |
 | | or `{"action": "avoided", "striker_entry", "swing_ms", "dodge", "parry", "strikers", "striker_auras"}`: dodged and |
 | | parried melee swings of aggressive strikers are the trials (see "Avoided-swing trials" below, ADR 0900) |
 | `trigger_text` | the words of the tooltip that name the trigger |

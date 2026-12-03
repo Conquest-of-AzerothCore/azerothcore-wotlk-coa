@@ -36,6 +36,8 @@ MINION = 'minion'
 TAKEN_HIT = 'taken_hit'
 TAKEN_HIT_STRIKER = 'striker'
 TAKEN_HIT_MIN_INTERVAL_MS = 500
+TAKEN_HIT_BLOCK_GUARDS = 'taken_hit_block_guards'
+FIERCE_BLOW = 975011
 MINION_PROC_TRIALS = frozenset({'pet_melee_crits', 'owned_creature_damage_count'})
 MINION_BASELINE_ATTEMPTS = 20
 BASELINE_MISS_RISK = 0.01
@@ -302,7 +304,8 @@ def same_roll(entry: dict, other: dict) -> bool:
     from proc_avoided import blocks, is_avoided, learned
     return other['aura'] == entry['aura'] and chance_modifiers(other) == chance_modifiers(entry) \
         and is_avoided(other) == is_avoided(entry) \
-        and (not is_avoided(entry) or learned(other) == learned(entry) and blocks(other) == blocks(entry))
+        and (not is_avoided(entry) or learned(other) == learned(entry) and blocks(other) == blocks(entry)) \
+        and taken_hit_blocks(other) == taken_hit_blocks(entry)
 
 
 def shares_aura(class_file: dict, entry: dict) -> bool:
@@ -329,7 +332,7 @@ def modifier_key(entry: dict) -> tuple:
     from proc_avoided import AVOIDED, BLOCKED, blocks, is_avoided, learned
     return tuple(part for spell, _ in chance_modifiers(entry) for part in ('with', spell)) \
         + ((AVOIDED,) if is_avoided(entry) else ()) \
-        + ((BLOCKED,) if is_avoided(entry) and blocks(entry) else ()) \
+        + ((BLOCKED,) if is_avoided(entry) and blocks(entry) or taken_hit_blocks(entry) else ()) \
         + (tuple(part for spell in learned(entry) for part in ('learn', spell)) if is_avoided(entry) else ())
 
 
@@ -754,6 +757,8 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
     counts_effective_heals(entry)
     if striker_spell_trials(entry) and striker_spell_guard_labels(entry):
         refuse_absorb_fixtures(class_file, entry, STRIKER_SPELL_TRIALS)
+    if taken_hit_blocks(entry):
+        refuse_absorb_fixtures(class_file, entry, 'taken_hit block')
     chance = proc_chance(class_file, entry)
     needed = band_trials_needed(chance / 100) if entry.get('band') else trials_needed(chance / 100)
     from proc_avoided import is_avoided
@@ -856,6 +861,8 @@ def trial_rule(entry: dict) -> str:
     from proc_avoided import is_avoided, trial_rule as avoided_trial_rule
     if is_avoided(entry):
         return avoided_trial_rule(entry)
+    if taken_hit_blocks(entry):
+        return taken_hit_block_rule(entry)
     if entry['trigger']['action'] == TAKEN_HIT:
         return (f'trials: damage events of {trigger["spell"]} cast by the striker {trigger["striker_entry"]} at the '
                 f'caster (spell_damage_count, caster striker, target caster)')
@@ -1027,15 +1034,62 @@ def taken_hit_attempts(entry: dict, plan: ProcPlan, attempts: int, baseline: boo
     from values import fixture_health_step
     stacks = counts_stacks(entry)
     return [step for attempt in range(1, attempts + 1) for step in (
-        [fixture_health_step(CASTER, 100)] + attempt_auras(entry)
+        [fixture_health_step(CASTER, 100)] + attempt_auras(entry) + taken_hit_block_avoidance(entry)
         + [{'action': 'cast', 'actor': TAKEN_HIT_STRIKER, 'spell': entry['trigger']['spell'], 'target': CASTER},
            {'action': 'wait', 'ms': plan.attempt_ms}]
         + ([read_step(entry, read_label(entry['aura'], attempt, baseline))] if stacks else []))]
 
 
 def taken_hit_trials(entry: dict, label: str) -> dict:
-    return measurement(label, CASTER, 'spell_damage_count', spell=entry['trigger']['spell'], target=CASTER,
+    metric = 'spell_log_count' if taken_hit_blocks(entry) else 'spell_damage_count'
+    return measurement(label, CASTER, metric, spell=entry['trigger']['spell'], target=CASTER,
                        caster=TAKEN_HIT_STRIKER)
+
+
+def taken_hit_blocks(entry: dict) -> bool:
+    from proc_avoided import AVOIDED
+    trigger = entry['trigger']
+    if 'block' not in trigger or trigger['action'] == AVOIDED:
+        return False
+    if trigger['action'] != TAKEN_HIT or trigger['block'] is not True or counts_stacks(entry):
+        raise ValueError(f'Proc {entry["aura"]} trigger block takes only true, on an avoided trigger or on a taken_hit '
+                         f'trigger without stack events')
+    return True
+
+
+def taken_hit_block_avoidance(entry: dict) -> list[dict]:
+    if not taken_hit_blocks(entry):
+        return []
+    from proc_avoided import BLOCK_PCT
+    return [{'action': 'set_combat_avoidance', 'actor': CASTER, 'dodge': 0, 'parry': 0, 'block': BLOCK_PCT}]
+
+
+def taken_hit_block_guards(entry: dict) -> dict[str, dict]:
+    if not taken_hit_blocks(entry):
+        return {}
+    aura, spell = entry['aura'], entry['trigger']['spell']
+    striker = {'caster': TAKEN_HIT_STRIKER, 'target': CASTER}
+    return {
+        f'{aura} taken_hit block {spell} unblocked spell_damage_count': {
+            'metric': 'spell_damage_count', 'spell': spell, **striker, 'blocked': False},
+        f'{aura} taken_hit block melee swings taken': {'metric': 'melee_attacks_taken', 'target': TAKEN_HIT_STRIKER},
+        f'{aura} taken_hit block {FIERCE_BLOW} logs': {'metric': 'spell_log_count', 'spell': FIERCE_BLOW, **striker}}
+
+
+def taken_hit_block_guard_steps(entry: dict) -> list[dict]:
+    return [measurement(label, CASTER, read.pop('metric'), **read)
+            for label, read in ((label, dict(read)) for label, read in taken_hit_block_guards(entry).items())]
+
+
+def taken_hit_block_rule(entry: dict) -> str:
+    from proc_avoided import BLOCK_PCT
+    spell = entry['trigger']['spell']
+    return (f'trials: logs of {spell} cast by the striker {entry["trigger"]["striker_entry"]} at the caster '
+            f'(spell_log_count, caster striker, target caster), since a fully blocked hit logs no damage event; '
+            f'before every strike the caster\'s dodge and parry are set to 0% and its block chance to {BLOCK_PCT}% '
+            f'(set_combat_avoidance), so every hit that lands is blocked, fully or partially; the part is unmeasured '
+            f'unless the striker\'s unblocked damage events of {spell} (spell_damage_count, blocked false), its melee '
+            f'swings at the caster (melee_attacks_taken) and its logs of {FIERCE_BLOW} at the caster all read 0')
 
 
 def taken_hit_baseline_steps(entry: dict, plan: ProcPlan) -> list[dict]:
@@ -1393,7 +1447,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     steps += attempt_steps(class_file, entry, plan, labels)
     if limit is None:
         steps += added_trial_steps(entry) + event_steps(entry) + energize_steps(entry) + excluded_trial_steps(entry)
-        steps += striker_spell_steps(entry)
+        steps += striker_spell_steps(entry) + taken_hit_block_guard_steps(entry)
         steps += heal_guard_steps(entry)
     steps += proc_target_state.end_steps(aura, target_state) if target_state else []
     if presence_read(entry):
@@ -1444,6 +1498,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                           for reading in trial_readings(entry)]}
     if presence_read(entry):
         model[PRESENCE_READ] = dict(presence_read(entry))
+    if taken_hit_blocks(entry):
+        model[TAKEN_HIT_BLOCK_GUARDS] = list(taken_hit_block_guards(entry))
     if counts_charges(entry):
         model['charge_pool'] = charge_pool_label(aura)
     if counts_stacks(entry):
