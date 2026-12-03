@@ -26350,6 +26350,145 @@
       "layout": "caster",
       "weapon_set": "War",
       "observe_source": "Mentor ruling M-10-A4 (live over DBC over tooltip text, the server follows the DBC): the raw combat logs of Ascension live (coa-log-history ids 178, 179, 20, 21, 87) show per-cast distinct targets struck of 5, 7, 8, 9, 10, 11, 12 and 19, so live struck more than 6 enemies; 573448 has MaxAffectedTargets 0. Ten enemies stand in the cone (the primary and nine more, all inside 12 yd), Flames of Xoroth 573448 is cast once at the primary with Demonfire 500906 set before the cast, and every one of the ten must be struck; one dummy 5 yd beyond the radius and one 3 yd behind the caster must stay unhit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800702,
+      "name": "Hellknight (five stacks: a second Meatsaw 900 ms after the first runs, 1125 ms global cooldown with 225 ms left, 2 casts)",
+      "variant": "gcd_accept",
+      "label_suffix": "gcd_accept",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800340,
+      "trigger_spell": 800340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "War",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 800340,
+          "target": "dummy",
+          "delay_ms": 900,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            800340,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Hellknight 800703 (aura of the Hellknight 800702, StackAmount 5): Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN (misc 21) BasePoints -6 + 1 = -5 per stack ($s1), SpellClassMask of Effect[0] all ones, so the family-23 Meatsaw 800340 (SpellFamilyFlags[1] 0x800000, StartRecoveryTime 1500, StartRecoveryCategory 133, DmgClass 2 melee so no haste, no cooldown; server DBC set) is affected (a probe of the spell_modifier read for op 21, base 1500, gave 1500, 1425 and 1125 with 0, 1 and 5 stacks). Spell::TriggerGlobalCooldown (Spell.cpp:9255-9302) applies the mod to a start recovery between MIN_GCD 1000 and MAX_GCD 1500 and clamps to [1000, 1500]: the global cooldown is 1500 ms with no stack and 1500 x (1 - 5 x 0.05) = 1125 ms with five stacks. A real Meatsaw 800340 at the dummy, then a second Meatsaw attempt delay_ms after the first one with no cooldown reset. The spell queue (SpellQueue.Enabled, Window 400 ms, WorldConfig.cpp:801-802; Player::CanRequestSpellCast, PlayerUpdates.cpp:2485-2508) holds an attempt made while at most 400 ms of the global cooldown remain and casts it when the cooldown ends, and refuses one made with more than 400 ms left (SPELL_FAILED_NOT_READY 67, which the entry allows): the second cast therefore runs exactly when the global cooldown minus delay_ms is at most 400 ms, and the event read is the count of Meatsaw casts that ran (spell_cast_count 800340). The attempt delay_ms with no stack and with five stacks brackets the global cooldown. Hellknight 800702 is not learned, so the first hit grants no stack of its own (the stacks are the fixture's).",
+      "after_auras": [
+        [
+          800703,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800702,
+      "name": "Hellknight (no stack: a second Meatsaw 900 ms after the first is refused, 1500 ms global cooldown with 600 ms left, 1 cast)",
+      "variant": "gcd_control",
+      "label_suffix": "gcd_control",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800340,
+      "trigger_spell": 800340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "War",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 800340,
+          "target": "dummy",
+          "delay_ms": 900,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            800340,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Hellknight 800703 (aura of the Hellknight 800702, StackAmount 5): Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN (misc 21) BasePoints -6 + 1 = -5 per stack ($s1), SpellClassMask of Effect[0] all ones, so the family-23 Meatsaw 800340 (SpellFamilyFlags[1] 0x800000, StartRecoveryTime 1500, StartRecoveryCategory 133, DmgClass 2 melee so no haste, no cooldown; server DBC set) is affected (a probe of the spell_modifier read for op 21, base 1500, gave 1500, 1425 and 1125 with 0, 1 and 5 stacks). Spell::TriggerGlobalCooldown (Spell.cpp:9255-9302) applies the mod to a start recovery between MIN_GCD 1000 and MAX_GCD 1500 and clamps to [1000, 1500]: the global cooldown is 1500 ms with no stack and 1500 x (1 - 5 x 0.05) = 1125 ms with five stacks. A real Meatsaw 800340 at the dummy, then a second Meatsaw attempt delay_ms after the first one with no cooldown reset. The spell queue (SpellQueue.Enabled, Window 400 ms, WorldConfig.cpp:801-802; Player::CanRequestSpellCast, PlayerUpdates.cpp:2485-2508) holds an attempt made while at most 400 ms of the global cooldown remain and casts it when the cooldown ends, and refuses one made with more than 400 ms left (SPELL_FAILED_NOT_READY 67, which the entry allows): the second cast therefore runs exactly when the global cooldown minus delay_ms is at most 400 ms, and the event read is the count of Meatsaw casts that ran (spell_cast_count 800340). The attempt delay_ms with no stack and with five stacks brackets the global cooldown. Hellknight 800702 is not learned, so the first hit grants no stack of its own (the stacks are the fixture's)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 800702,
+      "name": "Hellknight (five stacks: a second Meatsaw 500 ms after the first is refused, 1125 ms global cooldown with 625 ms left, 1 cast)",
+      "variant": "gcd_early",
+      "label_suffix": "gcd_early",
+      "quote": "all direct Physical damage dealt will grant a stack of",
+      "gate_spell": 800340,
+      "trigger_spell": 800340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "War",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 800340
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 800340,
+          "target": "dummy",
+          "delay_ms": 500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            800340,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Hellknight 800703 (aura of the Hellknight 800702, StackAmount 5): Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_GLOBAL_COOLDOWN (misc 21) BasePoints -6 + 1 = -5 per stack ($s1), SpellClassMask of Effect[0] all ones, so the family-23 Meatsaw 800340 (SpellFamilyFlags[1] 0x800000, StartRecoveryTime 1500, StartRecoveryCategory 133, DmgClass 2 melee so no haste, no cooldown; server DBC set) is affected (a probe of the spell_modifier read for op 21, base 1500, gave 1500, 1425 and 1125 with 0, 1 and 5 stacks). Spell::TriggerGlobalCooldown (Spell.cpp:9255-9302) applies the mod to a start recovery between MIN_GCD 1000 and MAX_GCD 1500 and clamps to [1000, 1500]: the global cooldown is 1500 ms with no stack and 1500 x (1 - 5 x 0.05) = 1125 ms with five stacks. A real Meatsaw 800340 at the dummy, then a second Meatsaw attempt delay_ms after the first one with no cooldown reset. The spell queue (SpellQueue.Enabled, Window 400 ms, WorldConfig.cpp:801-802; Player::CanRequestSpellCast, PlayerUpdates.cpp:2485-2508) holds an attempt made while at most 400 ms of the global cooldown remain and casts it when the cooldown ends, and refuses one made with more than 400 ms left (SPELL_FAILED_NOT_READY 67, which the entry allows): the second cast therefore runs exactly when the global cooldown minus delay_ms is at most 400 ms, and the event read is the count of Meatsaw casts that ran (spell_cast_count 800340). The attempt delay_ms with no stack and with five stacks brackets the global cooldown. Hellknight 800702 is not learned, so the first hit grants no stack of its own (the stacks are the fixture's).",
+      "after_auras": [
+        [
+          800703,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "value_links": [
