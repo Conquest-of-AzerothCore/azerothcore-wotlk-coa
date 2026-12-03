@@ -1,0 +1,14 @@
+## Interface: 30300
+## Title: CoA Modern UI
+## Notes: Modular flat dark RPG HUD with Edit Mode, unit frames, action/stance/pet bars, and bundled Inter & JetBrains Mono fonts. Stands down automatically when ElvUI is enabled.
+## Version: 1.0.0
+## SavedVariables: CoAModernUIDB
+Store.lua
+Layouts.lua
+Core.lua
+Style.lua
+Units.lua
+Cooldowns.lua
+Frames.lua
+Regions.lua
+EditMode.lua

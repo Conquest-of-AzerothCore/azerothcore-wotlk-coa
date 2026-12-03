@@ -1,0 +1,62 @@
+CoA Modern UI — Third-Party Licenses & Notices
+==============================================
+
+CoA Modern UI is released under the MIT License (and compatible with the repository's GPL v2 license).
+Parts of EditMode.lua are adapted from DragonUI (grid, click watcher, closing on combat, mover box),
+which carries portions adapted from RetailUI and DragonflightUI. Their MIT notices are preserved below.
+The round portrait mask and ring textures (Media/PortraitMask.tga, Media/PortraitRing.tga) and flat
+pixel texture (Media/Flat.tga) are original assets.
+
+Bundled Fonts (SIL Open Font License 1.1):
+- Media/Fonts/Inter-Regular.ttf and Media/Fonts/Inter-SemiBold.ttf: Inter v4.1 (static TTF), SIL OFL 1.1.
+  Full license text: Media/Fonts/OFL-Inter.txt.
+- Media/Fonts/JetBrainsMono-Regular.ttf: JetBrains Mono Regular, SIL OFL 1.1.
+  Full license text: Media/Fonts/OFL-JetBrainsMono.txt.
+
+--------------------------------------------------------------------------------
+DragonUI (https://github.com/NeticSoul/DragonUI), commit 407dd00 — MIT License
+--------------------------------------------------------------------------------
+Copyright (c) 2026 NeticSoul and DragonUI contributors
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+--------------------------------------------------------------------------------
+RetailUI (https://github.com/a3st/RetailUI), commit 18346fa — MIT License
+--------------------------------------------------------------------------------
+Copyright (c) 2024 Dmitriy
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+--------------------------------------------------------------------------------
+DragonflightUI (https://github.com/Karl-HeinzSchneider/WoW-DragonflightUI) — MIT License
+--------------------------------------------------------------------------------
+Copyright (c) 2022 Karl-HeinzSchneider
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.

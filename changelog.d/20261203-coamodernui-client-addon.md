@@ -1,0 +1,1 @@
+- **Client**: Added optional `CoAModernUI` standalone client add-on (`client-addons/CoAModernUI/`) providing a flat dark RPG HUD, modular Edit Mode (`/coaui edit`), unit frames, action/stance/pet/XP bars, bundled SIL OFL Inter & JetBrains Mono fonts, and automatic ElvUI stand-down with no MPQ edits required.
