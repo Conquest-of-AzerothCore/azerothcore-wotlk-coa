@@ -16,7 +16,9 @@
     "refused assist fails with SPELL_FAILED_DONT_REPORT (27) and tells the caster why in a centre-screen notice (the",
     "PR author's request, 2026-12-03): \"You can only heal or buff players of the other faction if you are both in PvE",
     "Mode, or both Mercenaries in the same group.\" A Renew 139 the Mercenary Human put on the grouped Mercenary",
-    "Undead heals while they are grouped, and its ticks stop healing once the Undead leaves the group."
+    "Undead heals while they are grouped, and its ticks stop healing once the Undead leaves the group. When the",
+    "Human, grouped again, gives up Mercenary for Hire! and goes to Kalimdor, a 5000 a tick Renew it put on the",
+    "Undead while still a Mercenary heals nothing: the caster's current state, not its state at cast time, decides."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -701,6 +703,85 @@
       "target": "undead",
       "relative_to": "renew_ticks",
       "max": 0
+    },
+    {
+      "action": "group",
+      "label": "The Undead rejoins the Human's group",
+      "actor": "human",
+      "target": "undead"
+    },
+    {
+      "action": "set_aura",
+      "actor": "undead",
+      "spell": 139,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "The Mercenary Human's fresh Renew, raised to 5000 a tick, is on the grouped Mercenary Undead",
+      "actor": "undead",
+      "spell": 139,
+      "caster": "human",
+      "stacks": 1,
+      "amount": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Human gives up Mercenary for Hire!",
+      "actor": "human",
+      "spell": 9930874,
+      "stacks": 0
+    },
+    {
+      "action": "teleport",
+      "label": "and goes to Kalimdor, still grouped",
+      "actor": "human",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is on Kalimdor",
+      "actor": "human",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "undead",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "snapshot",
+      "actor": "undead",
+      "metric": "health",
+      "save_as": "undead_health"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Renew another tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew is still on the Undead",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a former Mercenary's Renew heals nothing with its caster on another map",
+      "actor": "undead",
+      "metric": "health",
+      "relative_to": "undead_health",
+      "max": 1500
     }
   ]
 }

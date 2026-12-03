@@ -18,7 +18,9 @@
     "assist fails with SPELL_FAILED_DONT_REPORT (27) and tells the caster why in a centre-screen notice (the PR",
     "author's request, 2026-12-03): \"You can't heal or buff War Mode or High-Risk players in the open world while in",
     "PvE Mode.\" With the cleric on Kalimdor, so the aura's caster can't be resolved, a fresh Renew it put on the War",
-    "Mode player in open Swamp of Sorrows, raised to 5000 a tick, still heals nothing."
+    "Mode player in open Swamp of Sorrows, raised to 5000 a tick, still heals nothing. After the War Mode player",
+    "relogs with that Renew still running, the restored aura still heals nothing: its caster GUID names the cleric,",
+    "whose current protection is known across maps."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -649,6 +651,39 @@
       "actor": "war",
       "metric": "health",
       "relative_to": "war_health",
+      "max": 1500
+    },
+    {
+      "action": "relog",
+      "label": "The War Mode player relogs with the Renew still running",
+      "actor": "war"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew survives the relog",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "health",
+      "save_as": "war_health_relogged"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Renew another tick",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after the relog the Renew still heals nothing",
+      "actor": "war",
+      "metric": "health",
+      "relative_to": "war_health_relogged",
       "max": 1500
     },
     {

@@ -8,18 +8,22 @@
 #include <optional>
 
 class Aura;
+class Player;
+class Unit;
 
 namespace AscensionAuraController
 {
-struct Controller
+struct PlayerState
 {
-    ObjectGuid Guid;
     TeamId Team = TEAM_NEUTRAL;
     bool Pve = false;
     bool Mercenary = false;
+    bool PveProtected = false;
 };
 
-std::optional<Controller> Recorded(Aura const* aura);
+ObjectGuid Source(Aura const* aura, Unit const* caster);
+std::optional<PlayerState> Current(ObjectGuid const& player);
+void Publish(Player const* player, bool pveProtected);
 }
 
 #endif

@@ -49,7 +49,8 @@ bool CrossFactionAssistBlocked(Unit const* assister, Unit const* target)
 bool AbsentCasterTickBlocked(AuraApplication const* aurApp)
 {
     Player* targetPlayer = aurApp->GetTarget()->GetCharmerOrOwnerPlayerOrPlayerItself();
-    auto const controller = AscensionAuraController::Recorded(aurApp->GetBase());
+    ObjectGuid const source = AscensionAuraController::Source(aurApp->GetBase(), nullptr);
+    auto const controller = source.IsEmpty() ? std::nullopt : AscensionAuraController::Current(source);
     if (!targetPlayer || !controller || controller->Team == targetPlayer->GetTeamId(true))
         return false;
 
@@ -57,8 +58,7 @@ bool AbsentCasterTickBlocked(AuraApplication const* aurApp)
     Group const* group = targetPlayer->GetGroup();
     return map && !map->Instanceable() && !AscensionRulesets::InTeamBattle(targetPlayer)
         && !(controller->Pve && targetPlayer->HasAura(SPELL_PVE))
-        && !(controller->Mercenary && targetPlayer->HasAura(SPELL_MERCENARY) && group
-            && group->IsMember(controller->Guid));
+        && !(controller->Mercenary && targetPlayer->HasAura(SPELL_MERCENARY) && group && group->IsMember(source));
 }
 
 bool HelpfulTickBlocked(AuraApplication const* aurApp, Unit const* caster)

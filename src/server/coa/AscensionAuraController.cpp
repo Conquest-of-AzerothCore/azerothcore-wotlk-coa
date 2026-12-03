@@ -4,6 +4,9 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuras.h"
+#include <mutex>
+#include <shared_mutex>
+#include <unordered_map>
 
 namespace
 {
@@ -13,36 +16,15 @@ enum AuraControllerSpells : uint32
     SPELL_PVE = 9931032
 };
 
-enum AuraControllerKeys : uint32
-{
-    ControllerGuidKey = 0xC0A0F001,
-    ControllerStateKey = 0xC0A0F002
-};
+constexpr uint32 ControllerGuidKey = 0xC0A0F001;
 
-enum ControllerState : uint64
-{
-    STATE_RECORDED = 0x1,
-    STATE_PVE = 0x2,
-    STATE_MERCENARY = 0x4,
-    STATE_HORDE = 0x8
-};
+std::shared_mutex StatesLock;
+std::unordered_map<ObjectGuid, AscensionAuraController::PlayerState> States;
 
-void Record(Aura* aura)
+ObjectGuid ControllerOf(Unit const* unit)
 {
-    Unit* caster = aura->GetCaster();
-    Player* player = caster ? caster->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
-    if (!player)
-        return;
-
-    uint64 state = STATE_RECORDED;
-    if (player->HasAura(SPELL_PVE))
-        state |= STATE_PVE;
-    if (player->HasAura(SPELL_MERCENARY))
-        state |= STATE_MERCENARY;
-    if (player->GetTeamId(true) == TEAM_HORDE)
-        state |= STATE_HORDE;
-    aura->SetScriptValue(ControllerGuidKey, player->GetGUID().GetRawValue());
-    aura->SetScriptValue(ControllerStateKey, state);
+    Player const* player = unit ? unit->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
+    return player ? player->GetGUID() : ObjectGuid::Empty;
 }
 
 class AscensionAuraControllerUnit final : public UnitScript
@@ -52,23 +34,40 @@ public:
 
     void OnAuraApply(Unit*, Aura* aura) override
     {
-        Record(aura);
+        if (ObjectGuid const controller = ControllerOf(aura->GetCaster()); !controller.IsEmpty())
+            aura->SetScriptValue(ControllerGuidKey, controller.GetRawValue());
     }
 };
 }
 
-std::optional<AscensionAuraController::Controller> AscensionAuraController::Recorded(Aura const* aura)
+ObjectGuid AscensionAuraController::Source(Aura const* aura, Unit const* caster)
 {
-    uint64 const state = aura->GetScriptValue(ControllerStateKey);
-    if (!(state & STATE_RECORDED))
-        return std::nullopt;
+    if (caster)
+        return ControllerOf(caster);
+    if (uint64 const recorded = aura->GetScriptValue(ControllerGuidKey))
+        return ObjectGuid(recorded);
+    ObjectGuid const casterGuid = aura->GetCasterGUID();
+    return casterGuid.IsPlayer() ? casterGuid : ObjectGuid::Empty;
+}
 
-    Controller controller;
-    controller.Guid = ObjectGuid(aura->GetScriptValue(ControllerGuidKey));
-    controller.Team = state & STATE_HORDE ? TEAM_HORDE : TEAM_ALLIANCE;
-    controller.Pve = state & STATE_PVE;
-    controller.Mercenary = state & STATE_MERCENARY;
-    return controller;
+std::optional<AscensionAuraController::PlayerState> AscensionAuraController::Current(ObjectGuid const& player)
+{
+    std::shared_lock lock(StatesLock);
+    auto const state = States.find(player);
+    if (state == States.end())
+        return std::nullopt;
+    return state->second;
+}
+
+void AscensionAuraController::Publish(Player const* player, bool pveProtected)
+{
+    PlayerState state;
+    state.Team = player->GetTeamId(true);
+    state.Pve = player->HasAura(SPELL_PVE);
+    state.Mercenary = player->HasAura(SPELL_MERCENARY);
+    state.PveProtected = pveProtected;
+    std::unique_lock lock(StatesLock);
+    States[player->GetGUID()] = state;
 }
 
 void AddSC_AscensionAuraController()

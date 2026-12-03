@@ -22,8 +22,15 @@ enum PveProtectionSpells : uint32
 {
     SPELL_HIGH_RISK = 1004019,
     SPELL_WAR_MODE = 1004119,
+    SPELL_MERCENARY = 9930874,
     SPELL_PVE = 9931032
 };
+
+bool IsStateAura(uint32 spellId)
+{
+    return spellId == SPELL_HIGH_RISK || spellId == SPELL_WAR_MODE || spellId == SPELL_MERCENARY
+        || spellId == SPELL_PVE;
+}
 
 constexpr char const* PveAssistRefusedMessage =
     "You can't heal or buff War Mode or High-Risk players in the open world while in PvE Mode.";
@@ -69,12 +76,10 @@ bool PvPBlocked(Unit const* attacker, Unit const* target)
     return IsPveProtected(attackerPlayer) || IsPveProtected(targetPlayer);
 }
 
-ObjectGuid TickSource(AuraApplication const* aurApp)
+bool SourceProtected(ObjectGuid const& source)
 {
-    if (auto controller = AscensionAuraController::Recorded(aurApp->GetBase()))
-        return controller->Guid;
-    ObjectGuid const casterGuid = aurApp->GetBase()->GetCasterGUID();
-    return casterGuid.IsPlayer() ? casterGuid : ObjectGuid::Empty;
+    auto const state = AscensionAuraController::Current(source);
+    return state && state->PveProtected;
 }
 
 bool HostileTickBlocked(AuraApplication const* aurApp, Unit const* caster)
@@ -84,8 +89,10 @@ bool HostileTickBlocked(AuraApplication const* aurApp, Unit const* caster)
         return PvPBlocked(caster, target);
 
     Player const* targetPlayer = OwnerPlayer(target);
-    ObjectGuid const source = TickSource(aurApp);
-    return targetPlayer && !source.IsEmpty() && source != targetPlayer->GetGUID() && IsPveProtected(targetPlayer);
+    ObjectGuid const source = AscensionAuraController::Source(aurApp->GetBase(), caster);
+    if (!targetPlayer || source.IsEmpty() || source == targetPlayer->GetGUID())
+        return false;
+    return IsPveProtected(targetPlayer) || SourceProtected(source);
 }
 
 bool HelpfulTickBlocked(AuraApplication const* aurApp, Unit const* caster)
@@ -95,11 +102,11 @@ bool HelpfulTickBlocked(AuraApplication const* aurApp, Unit const* caster)
         return AssistBlocked(caster, target);
 
     Player const* targetPlayer = OwnerPlayer(target);
-    auto const controller = AscensionAuraController::Recorded(aurApp->GetBase());
-    if (!targetPlayer || !controller || controller->Guid == targetPlayer->GetGUID())
+    ObjectGuid const source = AscensionAuraController::Source(aurApp->GetBase(), caster);
+    if (!targetPlayer || source.IsEmpty() || source == targetPlayer->GetGUID())
         return false;
     Map const* map = target->FindMap();
-    return map && !map->Instanceable() && controller->Pve && InPvPRuleset(targetPlayer);
+    return map && !map->Instanceable() && SourceProtected(source) && InPvPRuleset(targetPlayer);
 }
 
 bool PeriodicTickBlocked(AuraApplication const* aurApp, Unit const* caster)
@@ -117,6 +124,7 @@ bool HostileSpellBlocked(Spell const* spell)
 
 void SyncTerritoryPvP(Player* player)
 {
+    AscensionAuraController::Publish(player, IsPveProtected(player));
     if (!player->HasAura(SPELL_PVE) || AscensionRulesets::InTeamBattle(player))
         return;
 
@@ -149,7 +157,20 @@ class AscensionPveProtectionUnit final : public UnitScript
 {
 public:
     AscensionPveProtectionUnit() : UnitScript("AscensionPveProtectionUnit", true,
-        {UNITHOOK_CAN_UNIT_ATTACK, UNITHOOK_CAN_UNIT_ASSIST, UNITHOOK_CAN_AURA_EFFECT_PERIODIC_TICK}) { }
+        {UNITHOOK_CAN_UNIT_ATTACK, UNITHOOK_CAN_UNIT_ASSIST, UNITHOOK_CAN_AURA_EFFECT_PERIODIC_TICK,
+            UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (Player* player = unit->ToPlayer(); player && IsStateAura(aura->GetId()))
+            SyncTerritoryPvPAfterUpdate(player);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode) override
+    {
+        if (Player* player = unit->ToPlayer(); player && IsStateAura(aurApp->GetBase()->GetId()))
+            SyncTerritoryPvPAfterUpdate(player);
+    }
 
     bool CanUnitAssist(Unit const* assister, Unit const* target, SpellInfo const*) override
     {
