@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionAssistTarget.h"
+#include "AscensionAuraController.h"
 #include "AscensionInvalidAttacks.h"
 #include "AscensionRulesets.h"
 #include "AscensionTerritory.h"
@@ -68,9 +69,12 @@ bool PvPBlocked(Unit const* attacker, Unit const* target)
     return IsPveProtected(attackerPlayer) || IsPveProtected(targetPlayer);
 }
 
-bool PlayerControlledGuid(ObjectGuid const& guid)
+ObjectGuid TickSource(AuraApplication const* aurApp)
 {
-    return guid.IsPlayer() || guid.IsPet();
+    if (auto controller = AscensionAuraController::Recorded(aurApp->GetBase()))
+        return controller->Guid;
+    ObjectGuid const casterGuid = aurApp->GetBase()->GetCasterGUID();
+    return casterGuid.IsPlayer() ? casterGuid : ObjectGuid::Empty;
 }
 
 bool HostileTickBlocked(AuraApplication const* aurApp, Unit const* caster)
@@ -79,17 +83,28 @@ bool HostileTickBlocked(AuraApplication const* aurApp, Unit const* caster)
     if (caster)
         return PvPBlocked(caster, target);
 
-    ObjectGuid const casterGuid = aurApp->GetBase()->GetCasterGUID();
     Player const* targetPlayer = OwnerPlayer(target);
-    return targetPlayer && PlayerControlledGuid(casterGuid) && casterGuid != targetPlayer->GetGUID()
-        && casterGuid != target->GetGUID() && IsPveProtected(targetPlayer);
+    ObjectGuid const source = TickSource(aurApp);
+    return targetPlayer && !source.IsEmpty() && source != targetPlayer->GetGUID() && IsPveProtected(targetPlayer);
+}
+
+bool HelpfulTickBlocked(AuraApplication const* aurApp, Unit const* caster)
+{
+    Unit const* target = aurApp->GetTarget();
+    if (caster)
+        return AssistBlocked(caster, target);
+
+    Player const* targetPlayer = OwnerPlayer(target);
+    auto const controller = AscensionAuraController::Recorded(aurApp->GetBase());
+    if (!targetPlayer || !controller || controller->Guid == targetPlayer->GetGUID())
+        return false;
+    Map const* map = target->FindMap();
+    return map && !map->Instanceable() && controller->Pve && InPvPRuleset(targetPlayer);
 }
 
 bool PeriodicTickBlocked(AuraApplication const* aurApp, Unit const* caster)
 {
-    if (aurApp->IsPositive())
-        return caster && AssistBlocked(caster, aurApp->GetTarget());
-    return HostileTickBlocked(aurApp, caster);
+    return aurApp->IsPositive() ? HelpfulTickBlocked(aurApp, caster) : HostileTickBlocked(aurApp, caster);
 }
 
 bool HostileSpellBlocked(Spell const* spell)

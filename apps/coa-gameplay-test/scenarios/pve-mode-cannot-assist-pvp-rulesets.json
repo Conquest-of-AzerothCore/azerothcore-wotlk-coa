@@ -2,23 +2,23 @@
   "schema": 1,
   "name": "PvE Mode: no healing or buffing War Mode or High-Risk players in the open world",
   "contract": [
-    "The PvE Mode 9931032 description (\"You cannot heal or buff players in War Mode or High-Risk while in the",
-    "open world\") and the PR author's rulings (2026-12-02): outside instances a protected PvE player's helpful",
-    "spells cannot reach a War Mode 1004119 or High-Risk 1004019 player, resurrection included, while dungeons,",
-    "raids and battlegrounds stay open (a PvE player in a random dungeon can heal a War Mode one), and the rule",
-    "is one way. In Elwynn a PvE Sun Cleric's Power Word: Fortitude 1243 on a War Mode and on a High-Risk Human",
-    "is refused with SPELL_FAILED_DONT_REPORT (27) and leaves no aura, but lands on another PvE player, and its",
-    "Dispel Magic 527 on the War Mode player's Shadow Word: Pain 589 is refused the same way; the War Mode",
-    "player's own Fortitude lands on the PvE cleric. A grouped PvE warrior's Battle Shout 6673 reaches the PvE",
-    "member but neither the War Mode nor the High-Risk member. In the Deadmines the cleric's Fortitude lands on",
-    "the High-Risk player. By the PR author's ruling a PvE player who is PvP flagged in an enemy town may assist:",
-    "in Stonard (a Horde town) the flagged cleric's Fortitude lands on the War Mode player. Back in Elwynn,",
-    "Resurrection 2006 on the dead War Mode player is refused with 12.",
-    "A Renew 139 the flagged cleric put on the War Mode player in Stonard heals there, but its ticks stop healing",
-    "once both step out into open Swamp of Sorrows and the cleric is protected again.",
-    "Each refused assist fails with SPELL_FAILED_DONT_REPORT (27) and tells the caster why in a centre-screen notice",
-    "(the PR author's request, 2026-12-03): \"You can't heal or buff War Mode or High-Risk players in the open world",
-    "while in PvE Mode.\""
+    "The PvE Mode 9931032 description (\"You cannot heal or buff players in War Mode or High-Risk while in the open",
+    "world\") and the PR author's rulings (2026-12-02): outside instances a protected PvE player's helpful spells",
+    "cannot reach a War Mode 1004119 or High-Risk 1004019 player, resurrection included, while dungeons, raids and",
+    "battlegrounds stay open (a PvE player in a random dungeon can heal a War Mode one), and the rule is one way. In",
+    "Elwynn a PvE Sun Cleric's Power Word: Fortitude 1243 on a War Mode and on a High-Risk Human is refused with",
+    "SPELL_FAILED_DONT_REPORT (27) and leaves no aura, but lands on another PvE player, and its Dispel Magic 527 on",
+    "the War Mode player's Shadow Word: Pain 589 is refused the same way; the War Mode player's own Fortitude lands",
+    "on the PvE cleric. A grouped PvE warrior's Battle Shout 6673 reaches the PvE member but neither the War Mode nor",
+    "the High-Risk member. In the Deadmines the cleric's Fortitude lands on the High-Risk player. By the PR author's",
+    "ruling a PvE player who is PvP flagged in an enemy town may assist: in Stonard (a Horde town) the flagged",
+    "cleric's Fortitude lands on the War Mode player. Back in Elwynn, Resurrection 2006 on the dead War Mode player",
+    "is refused with 12. A Renew 139 the flagged cleric put on the War Mode player in Stonard heals there, but its",
+    "ticks stop healing once both step out into open Swamp of Sorrows and the cleric is protected again. Each refused",
+    "assist fails with SPELL_FAILED_DONT_REPORT (27) and tells the caster why in a centre-screen notice (the PR",
+    "author's request, 2026-12-03): \"You can't heal or buff War Mode or High-Risk players in the open world while in",
+    "PvE Mode.\" With the cleric on Kalimdor, so the aura's caster can't be resolved, a fresh Renew it put on the War",
+    "Mode player in open Swamp of Sorrows, raised to 5000 a tick, still heals nothing."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -585,6 +585,71 @@
       "target": "war",
       "relative_to": "renew_ticks",
       "max": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "A fresh Renew from the cleric, raised to 5000 a tick, goes on the War Mode player",
+      "actor": "war",
+      "spell": 139,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 139,
+      "caster": "cleric",
+      "stacks": 1,
+      "amount": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 1000
+    },
+    {
+      "action": "teleport",
+      "label": "The cleric goes to Kalimdor, so the Renew's caster is no longer on the War Mode player's map",
+      "actor": "cleric",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cleric is on Kalimdor",
+      "actor": "cleric",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "health",
+      "save_as": "war_health"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Renew another tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew is still on the War Mode player",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with the cleric on another map the 5000 a tick Renew still heals nothing (regeneration stays far below it)",
+      "actor": "war",
+      "metric": "health",
+      "relative_to": "war_health",
+      "max": 1500
     },
     {
       "action": "teleport",

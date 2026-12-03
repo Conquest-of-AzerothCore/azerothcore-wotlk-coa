@@ -1,11 +1,14 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionAssistTarget.h"
+#include "AscensionAuraController.h"
 #include "AscensionRulesets.h"
+#include "Group.h"
 #include "Map.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
+#include "SpellAuras.h"
 #include "SpellInfo.h"
 
 namespace
@@ -43,15 +46,43 @@ bool CrossFactionAssistBlocked(Unit const* assister, Unit const* target)
         && !(Both(assisterPlayer, targetPlayer, SPELL_MERCENARY) && assisterPlayer->IsInSameRaidWith(targetPlayer));
 }
 
+bool AbsentCasterTickBlocked(AuraApplication const* aurApp)
+{
+    Player* targetPlayer = aurApp->GetTarget()->GetCharmerOrOwnerPlayerOrPlayerItself();
+    auto const controller = AscensionAuraController::Recorded(aurApp->GetBase());
+    if (!targetPlayer || !controller || controller->Team == targetPlayer->GetTeamId(true))
+        return false;
+
+    Map const* map = targetPlayer->FindMap();
+    Group const* group = targetPlayer->GetGroup();
+    return map && !map->Instanceable() && !AscensionRulesets::InTeamBattle(targetPlayer)
+        && !(controller->Pve && targetPlayer->HasAura(SPELL_PVE))
+        && !(controller->Mercenary && targetPlayer->HasAura(SPELL_MERCENARY) && group
+            && group->IsMember(controller->Guid));
+}
+
+bool HelpfulTickBlocked(AuraApplication const* aurApp, Unit const* caster)
+{
+    if (!aurApp->IsPositive())
+        return false;
+    return caster ? CrossFactionAssistBlocked(caster, aurApp->GetTarget()) : AbsentCasterTickBlocked(aurApp);
+}
+
 class AscensionCrossFactionAssistUnit final : public UnitScript
 {
 public:
     AscensionCrossFactionAssistUnit()
-        : UnitScript("AscensionCrossFactionAssistUnit", true, {UNITHOOK_CAN_UNIT_ASSIST}) { }
+        : UnitScript("AscensionCrossFactionAssistUnit", true,
+            {UNITHOOK_CAN_UNIT_ASSIST, UNITHOOK_CAN_AURA_EFFECT_PERIODIC_TICK}) { }
 
     bool CanUnitAssist(Unit const* assister, Unit const* target, SpellInfo const*) override
     {
         return !CrossFactionAssistBlocked(assister, target);
+    }
+
+    bool CanAuraEffectPeriodicTick(AuraEffect const*, AuraApplication const* aurApp, Unit const* caster) override
+    {
+        return !HelpfulTickBlocked(aurApp, caster);
     }
 };
 
