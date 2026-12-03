@@ -13313,6 +13313,191 @@
         "source": "the shift is -(704980 Effect[2]) at the caster level; equality within 5% of the control span separates a penetration 10% off the shift (54 or 66 at level 60) under a resist chance linear in resistance, and at least half the span below the control excludes no penetration and any penetration of half the shift or less"
       },
       "observe_source": "Darkrider 704980 Effect[2] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 124 (Fire, Nature, Frost, Shadow, Arcane), EffectBasePoints -1, EffectDieSides 1, EffectRealPointsPerLevel -1.0 (server DBC): -1 + L x -1 + 1 = -L at level 60. Unit::GetEffectiveResistChance adds the caster's MOD_TARGET_RESISTANCE total to the victim's resistance before the floor at 0, so a learned 704980 must read the resist chance of a resistance lowered by L. Fixture: Shadow Protection 976 on the dummy at 150 by set_aura amount, read in every arm (150, 150 - L, 150); Mark of Zeliek 803671 is the harmless self cast in both phases. Shape of Felsworn Unphased 803645 spell_pen (D-110)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801053,
+      "name": "Pestilence of Conquest (casting speed of the dummy slowed by 10%)",
+      "variant": "cast_speed",
+      "label_suffix": "cast_speed",
+      "quote": "Emanate a pestilence, slowing the casting speed of all enemies within $801071a1 yds by $801071s1%.",
+      "trigger_spell": 801053,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "expected_ratio": 1.1,
+      "tolerance": 0.0005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801071 Effect[0] aura 65 SPELL_AURA_MOD_CASTING_SPEED_NOT_STACK BasePoints -11 + 1 = -10 ($801071s1); Unit::ApplyCastTimePercentMod(-10) multiplies the cast speed multiplier by 1.10 (tol 0.0005 excludes 1.0 and 1.2). Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms).",
+      "enemy_player_race": 2
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802344,
+      "name": "Pestilence of Famine (movement speed of the dummy slowed by 25%)",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "Emanate a pestilence reducing the movement speed by $802347s2%",
+      "trigger_spell": 802344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.142857,
+      "expected": 0.857143,
+      "expected_ratio": 0.75,
+      "tolerance": 0.001,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802347 Effect[1] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -26 + 1 = -25 ($802347s2): the dummy's run speed rate falls to 0.75 of its uncast value (tol 0.001). Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802344,
+      "name": "Pestilence of Famine (attack speed of the dummy slowed by 10%)",
+      "variant": "attack_speed",
+      "label_suffix": "attack_speed",
+      "quote": "and attack speed of nearby enemies by $802347s1%.",
+      "trigger_spell": 802344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2200.0,
+      "expected_ratio": 1.1,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802347 Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints -11 + 1 = -10 ($802347s1): Unit::ApplyAttackTimePercentMod multiplies the main-hand attack time by 1.10 (ratio tol 0.005 excludes 1.0 and 1.2). Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704182,
+      "name": "Harbinger of Pestilence (Conquest cast speed slow 15 percent)",
+      "variant": "harbinger_cast_speed",
+      "label_suffix": "harbinger_cast_speed",
+      "quote": "Increases the effectiveness of your Pestilences by $s1%.",
+      "trigger_spell": 801053,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.15,
+      "expected_ratio": 1.15,
+      "tolerance": 0.0005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704182 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS (misc 8) BasePoints 49 + 1 = +50% ($s1) on class mask word 2 128, which every Pestilence and its child aura carry (801071 SpellFamilyFlags[2] 128): the slow 10 percent reads 15. Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms).",
+      "enemy_player_race": 2,
+      "gate_spell": 704182
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704182,
+      "name": "Harbinger of Pestilence (Famine movement slow 37 percent, 25 x 1.5 truncated)",
+      "variant": "harbinger_slow",
+      "label_suffix": "harbinger_slow",
+      "quote": "Increases the effectiveness of your Pestilences by $s1%.",
+      "trigger_spell": 802344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.142857,
+      "expected": 0.72,
+      "expected_ratio": 0.63,
+      "tolerance": 0.001,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704182 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 49 + 1 = +50% on class mask word 2 128 (802347 SpellFamilyFlags[2] 128): the 25 percent slow is 37.5 and the aura amount is a whole number (engine rounding, G-26): 37, so the run speed rate reads 0.63 of the uncast value. Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms).",
+      "gate_spell": 704182
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704182,
+      "name": "Harbinger of Pestilence (Famine attack speed slow 15 percent)",
+      "variant": "harbinger_attack_speed",
+      "label_suffix": "harbinger_attack_speed",
+      "quote": "Increases the effectiveness of your Pestilences by $s1%.",
+      "trigger_spell": 802344,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2000,
+      "expected": 2300.0,
+      "expected_ratio": 1.15,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704182 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 49 + 1 = +50% on class mask word 2 128 (802347 SpellFamilyFlags[2] 128): the 10 percent attack speed slow reads 15, attack time ratio 1.15. Contracts.cpp:209-217 makes Effect[0] of the Pestilence a periodic dummy (1000 ms) on the caster; AscensionXorothAuras.cpp:109-115 applies the child aura to every attackable enemy within 10 yd for 1500 ms at each tick, so the dummy reads the child aura's effect 1500 ms after a real cast (tick at 1000 ms).",
+      "gate_spell": 704182
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 804786,
+      "name": "Pestilence of Apocalypse (the dummy takes 10% more Fire damage from you)",
+      "variant": "fire_taken",
+      "label_suffix": "fire_taken",
+      "quote": "Emanate the Pestilence of Apocalypse, causing nearby enemies to take $804801s3% increased Fire damage from you.",
+      "expected": 1.1,
+      "observe_spell": 573448,
+      "cast_power": 1000,
+      "control": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            500906,
+            1
+          ],
+          [
+            823764,
+            1
+          ],
+          [
+            804786,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 166,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "804801 Effect[2] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, MiscValue 4 (Fire), BasePoints 9 + 1 = 10 ($804801s3), applied to every enemy within 10 yd each second by the Pestilence of Apocalypse tick (AscensionXorothAuras.cpp:109-115). Non-critical Flames of Xoroth 573448 hits (Fire) at the dummy with 1 Demonfire and spell penetration 823764, without and with 804786 set on the caster: mean ratio 1.10."
     }
   ],
   "player_observations": [],
