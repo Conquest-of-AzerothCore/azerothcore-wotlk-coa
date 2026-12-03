@@ -184,22 +184,19 @@ void LeaveTownFlag(Player* player)
         MakeSafe(player);
 }
 
-bool DamagedByAbsentPlayer(Player* victim, uint32 spellId)
+constexpr char const* TickSourceKey = "ascension_entering_town_tick_source";
+
+struct TickSource final : DataMap::Base
 {
-    auto const range = victim->GetOwnedAuras().equal_range(spellId);
-    for (auto itr = range.first; itr != range.second; ++itr)
-        if (auto controller = AscensionAuraController::Recorded(itr->second); controller
-            && controller->Guid != victim->GetGUID())
-            return true;
-    return false;
-}
+    ObjectGuid Guid;
+};
 
 class AscensionEnteringTownUnit final : public UnitScript
 {
 public:
     AscensionEnteringTownUnit() : UnitScript("AscensionEnteringTownUnit", true,
-        {UNITHOOK_ON_DAMAGE, UNITHOOK_ON_PERIODIC_DAMAGE_RESULT, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE,
-            UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
+        {UNITHOOK_ON_DAMAGE, UNITHOOK_ON_PERIODIC_DAMAGE_RESULT, UNITHOOK_CAN_AURA_EFFECT_PERIODIC_TICK,
+            UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
 
     void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
     {
@@ -216,9 +213,18 @@ public:
         Player* victim = target->ToPlayer();
         if (attacker || !damage || !victim || !spellInfo)
             return;
+        TickSource const* source = victim->CustomData.Get<TickSource>(TickSourceKey);
         Aura* enteringTown = victim->GetAura(SPELL_ENTERING_TOWN);
-        if (enteringTown && DamagedByAbsentPlayer(victim, spellInfo->Id))
+        if (enteringTown && source && !source->Guid.IsEmpty() && source->Guid != victim->GetGUID())
             enteringTown->RefreshDuration();
+    }
+
+    bool CanAuraEffectPeriodicTick(AuraEffect const*, AuraApplication const* aurApp, Unit const* caster) override
+    {
+        if (Player* victim = aurApp->GetTarget()->ToPlayer())
+            victim->CustomData.GetDefault<TickSource>(TickSourceKey)->Guid =
+                aurApp->IsPositive() ? ObjectGuid::Empty : AscensionAuraController::Source(aurApp->GetBase(), caster);
+        return true;
     }
 
     void OnAuraApply(Unit* unit, Aura* aura) override
