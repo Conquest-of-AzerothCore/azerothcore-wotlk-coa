@@ -28043,6 +28043,77 @@
         "parts": 20
       },
       "observe_source": "AscensionXorothAbilities.cpp:602-608, AscensionXorothEvents.cpp:25-45, 202-211: with Impish Pestilence 300398 known, a cast of Pestilence of War 802345 puts Lesser Pestilence of War on the Greater Imp 510100; each damaging hit of the imp then rolls the DBC ProcChance 20 of the Lesser aura ($h) and War Heal Pet 803254 is cast (heal the owner). The imp is raised once by a real cast of 520661 with Burning Slap and Imp Rush autocast off, so its damage events are its melee hits (pet_melee_hits). Control phase: Pestilence of War not yet cast, no Lesser aura, 0 casts of 803254. Treatment phase: a real cast of 802345; the casts of 803254 per melee hit of the imp are the proc rate, 20%."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "dummy",
+      "spell": 500578,
+      "name": "Partners in Flames (Fire damage dealt by the Greater Imp has a 25% chance to empower you, 36 pooled parts)",
+      "variant": "partners_chance",
+      "label_suffix": "partners_chance",
+      "quote": "Fire damage dealt by your",
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "trigger_spell": 800168,
+      "attack_swings": 480,
+      "gate_spell": 500578,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 500605
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "learn": [
+        92101,
+        520661
+      ],
+      "summoned_pet": {
+        "spell": 520661,
+        "entry": 510100,
+        "pet_stance": 2,
+        "pet_autocast": [
+          [
+            630930,
+            true
+          ],
+          [
+            630931,
+            false
+          ]
+        ]
+      },
+      "same_arm_ratio": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 630930,
+          "pet": true
+        },
+        "ratio": 0.25,
+        "least": 150,
+        "source": "DBC ProcChance 25 of 500578, tooltip $500578h",
+        "parts": 36
+      },
+      "observe_source": "AscensionXorothEvents.cpp:25-45, 194-196: Partners in Flames 500578 is rolled on each Fire damage event of the Greater Imp (host aura 520662 on the imp: SchoolMask Fire, Chance(player, 500578), DBC ProcChance 25) and casts Partners in Flames 500605 at the owner. The imp is raised once by a real cast of 520661 with Burning Slap 630930 autocast on and Imp Rush off, so its Fire damage events are its Burning Slap hits (spell_damage_count). Control phase: 500578 not learned, 0 casts of 500605. Treatment phase: 500578 learned; the casts of 500605 per Burning Slap hit are the proc rate, 25%."
     }
   ],
   "value_links": [
@@ -28059,7 +28130,8 @@
     {"label": "300391 effect_value #0", "checked_by": ["300391 behaviour_metric_delta explosion_rate"], "arithmetic": "$h of 300391 = its ProcChance 15 (Spell.dbc, server DBC set), the chance that a Demon's Blood stack triggers the fiery explosion, a chance_pct token with no no-combat metric. The flat_chance_rate entry explosion_rate measures it: landed Sever hits of the Bloodied Blade as trials, casts of Hellish Rebuke 804011 as events, 0.1476 and 0.1489 against 15%, both runs ok (counted pair l19, ADR 0610)"},
     {"label": "302548 effect_value #0", "checked_by": ["302548 behaviour_metric_delta cooldown_cut_rate"], "arithmetic": "$h of 302548 = its ProcChance 15 (Spell.dbc, server DBC set), the chance that periodic damage cuts the cooldown of Curse of Xoroth, a chance_pct token with no no-combat metric. The flat_chance_rate entry cooldown_cut_rate measures it with Demonfire at 0 stacks: periodic ticks of Curse of Xoroth 804169 as trials, SMSG_MODIFY_COOLDOWN packets for 804169 as events, 0.1518 and 0.1501 against 15%, both runs ok (counted pair l41, ADR 0610); the cooldown_cut_held2 entry reads the per-stack rise (claim 42)"},
     {"label": "573034 effect_value #0", "checked_by": ["573034 proc_rate"], "arithmetic": "$h of 573034 = its ProcChance 30 (Spell.dbc, server DBC set), the chance of a Demonfire stack when attacked, a chance_pct token with no no-combat metric. The proc_rate entry measures it: the taken_hit proc entry (Demonfire 500906 stack grants as events) reads 0.2956 and 0.3014 against 30%, both runs ok (counted pair e6b-17, ADR 0610)"},
-    {"label": "300398 effect_value #9", "checked_by": ["300398 behaviour_metric_delta war_chance"], "arithmetic": "$h of Pestilence of War's Lesser aura 802604 = its DBC ProcChance 20 (coa-dbc-viewer on /srv/coa/server-data/dbc; the roll in the class event handler, AscensionXorothEvents.cpp:52, roll_chance_i(ProcChance)). war_chance pools 20 identical parts (same_arm_ratio parts, ADR 1505) and measures it as the casts of War Heal Pet 803254 by the Knight per melee hit of the Greater Imp with 802604 on it: 3093 in 15548 hits (0.1989, 99% interval 0.1908-0.2073) in run 1 and 3154 in 15588 (0.2023, 0.1942-0.2107) in run 2, each interval inside the band 0.18-0.22 (the larger of 5% of 20 and 2 points)."}
+    {"label": "300398 effect_value #9", "checked_by": ["300398 behaviour_metric_delta war_chance"], "arithmetic": "$h of Pestilence of War's Lesser aura 802604 = its DBC ProcChance 20 (coa-dbc-viewer on /srv/coa/server-data/dbc; the roll in the class event handler, AscensionXorothEvents.cpp:52, roll_chance_i(ProcChance)). war_chance pools 20 identical parts (same_arm_ratio parts, ADR 1505) and measures it as the casts of War Heal Pet 803254 by the Knight per melee hit of the Greater Imp with 802604 on it: 3093 in 15548 hits (0.1989, 99% interval 0.1908-0.2073) in run 1 and 3154 in 15588 (0.2023, 0.1942-0.2107) in run 2, each interval inside the band 0.18-0.22 (the larger of 5% of 20 and 2 points)."},
+    {"label": "500578 effect_value #0", "checked_by": ["500578 behaviour_metric_delta partners_chance"], "arithmetic": "$500578h of Partners in Flames 500578 = its DBC ProcChance 25 (coa-dbc-viewer on /srv/coa/server-data/dbc; the roll in the class event handler on each Fire damage event of the Greater Imp, AscensionXorothEvents.cpp:25-45, Chance(player, 500578)). partners_chance pools 36 identical parts (same_arm_ratio parts, ADR 1505) and measures it as the casts of Partners in Flames 500605 by the Knight per Burning Slap 630930 hit of the Greater Imp: 2337 in 9369 hits (0.2494, 99% interval 0.2381-0.2611) in run 1 and 2328 in 9353 (0.2489, 0.2376-0.2606) in run 2, each interval inside the band 0.23-0.27 (the larger of 5% of 25 and 2 points)."}
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
