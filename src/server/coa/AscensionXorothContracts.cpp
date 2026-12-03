@@ -565,6 +565,8 @@ class xoroth_scaling : public UnitScript
             double level = caster->GetLevel();
             value *= float(0.0267291844060354 + 0.0048541098014737 * level + 0.0001859597762293 * level * level);
         }
+        if (info->Id == 800444 && index == EFFECT_0)
+            value = 0;
         for (auto const& row : XorothCoefficients)
             if (row.spell == info->Id && row.effect == index)
             {

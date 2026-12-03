@@ -28500,6 +28500,59 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Claim 52 effect half (F8, class ADR 0016): Partners in Flames 500605 Effect[0] is APPLY_AURA 79 MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 4 + 1 = +5% ($500605s1), DurationIndex 1 = 10000 ms ($500605d) (coa-dbc-viewer, server DBC set). The proc casts exactly this spell from the player at the player (AscensionXorothEvents.cpp:194-196), so a real cast of 500605 at the caster reads the aura the proc applies, deterministically (the proc itself is the partners_applied entry). Control: the cast is skipped in the before phase (no aura). The remaining duration 300 ms after the cast reads about 9700 ms of the 10000: the band is 600 ms."
+    },
+    {
+      "kind": "hit_ratio",
+      "observe_spell": 800444,
+      "cast_spell": 501505,
+      "caster_entry": 50301,
+      "cast_wait_ms": 12500,
+      "weapon_set": "Hellfire",
+      "critical": false,
+      "trials": 16,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 706565,
+      "name": "Hellfire Reprimand (the imps' Firebolt deals 0.4 x Strength, no fixed base)",
+      "variant": "firebolt_strength",
+      "label_suffix": "firebolt_strength",
+      "quote": "launch a firebolt dealing ${$800444m1*$800444ppl1+$STR*.4} Fire damage",
+      "expected": 2.0,
+      "control": {
+        "learn": [
+          706565
+        ],
+        "casts": [
+          804883
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706565
+        ],
+        "auras": [
+          [
+            339000,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            339000,
+            0,
+            128
+          ]
+        ],
+        "casts": [
+          804883
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-13 a (2026-12-03): Firebolt 800444 deals Strength only. 800444 Effect[0] SCHOOL_DAMAGE BasePoints 57 + 1 = 58 with $800444ppl1 = 0, so the tooltip's ${$800444m1*$800444ppl1+$STR*.4} is 0.4 x Strength; AscensionXorothContracts.cpp ModifySpellEffectBaseValue drops the 58 and adds 0.4 x the owner's Strength (AscensionXorothData.h coefficient row, class ADR 0020). Real Firebolt 800444 hits of the Hellfire Imp 50301 (the Hellfire Reprimand 706565 proc, learned in both arms) at the dummy, non-critical, 823764 on the imp: control at the reference Strength 128 (0.4 x 128 = 51.2, a 51 hit; no Fire factor in this fixture: no 804879, no 807669, target health above 80% without Hellfire Embers), treatment with QA Test +100 Strength 339000 set to +128 on the caster (Strength 256: 0.4 x 256 = 102.4, a 102 hit). Every Fire factor of the hit multiplies both arms alike, so the mean hit ratio is 102 / 51 = 2.0; the former 58 + 0.4 x Strength gives (58 + 102.4) / 109.2 = 1.47."
     }
   ],
   "value_links": [
