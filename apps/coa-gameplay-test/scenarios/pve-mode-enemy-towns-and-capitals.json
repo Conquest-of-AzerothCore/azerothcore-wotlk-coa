@@ -3,21 +3,23 @@
   "name": "PvE Mode: enemy capitals, enemy towns and FFA areas are the only open-world PvP",
   "contract": [
     "The PR author's ruling (2026-12-02), made to stop PvE Mode players from killing quest NPCs in an enemy town",
-    "without risk: a PvE Mode 9931032 player is PvP flagged and attackable only in an enemy capital, in a town",
-    "that coa_entering_town gives only to the enemy faction, or in a free-for-all area, and the flag drops as",
-    "soon as they leave instead of after the usual five minutes. A PvE Orc in Sentinel Hill (area 108, Alliance)",
-    "is flagged within 3 s and stays flagged 8 s later. A War Mode Human, unflagged there by its own Entering",
-    "Town, can attack it, and once it does the Orc can fight back; in open Westfall the flag is gone within 3 s,",
-    "the Human's attack begun in the town lands no more swings, and the Human cannot attack. A PvE Human is",
-    "flagged in Stonard (area 75, Horde) but not in Gadgetzan (area 976, both factions); in Orgrimmar it is, and",
-    "it is unflagged within 3 s of stepping into Durotar. On the Gurubashi Arena floor (area 2177,",
-    "AREA_FLAG_ARENA) two PvE players can attack each other.",
+    "without risk: a PvE Mode 9931032 player is PvP flagged and attackable only in an enemy capital, in a town that",
+    "coa_entering_town gives only to the enemy faction, or in a free-for-all area, and the flag drops as soon as they",
+    "leave instead of after the usual five minutes. A PvE Orc in Sentinel Hill (area 108, Alliance) is flagged within",
+    "3 s and stays flagged 8 s later. A War Mode Human, unflagged there by its own Entering Town, can attack it, and",
+    "once it does the Orc can fight back; in open Westfall the flag is gone within 3 s, the Human's attack begun in",
+    "the town lands no more swings, and the Human cannot attack. A PvE Human is flagged in Stonard (area 75, Horde)",
+    "but not in Gadgetzan (area 976, both factions); in Orgrimmar it is, and it is unflagged within 3 s of stepping",
+    "into Durotar. On the Gurubashi Arena floor (area 2177, AREA_FLAG_ARENA) two PvE players can attack each other.",
     "Leaving the town without leaving combat (teleport keep_combat), the Human's and the Orc's swings stop at the",
     "boundary, and a Rend the Human put on the Orc in the town takes neither health nor Power Word: Shield 17",
     "absorption once the Orc is protected, with the Human nearby or on another map (the aura's caster is then",
-    "unavailable)."
+    "unavailable). A Rend the PvE Orc put on the War Mode Human in Sentinel Hill takes none of the Human's shield",
+    "once the Orc is protected in Durotar, on another map. On the arena floor a PvE Undead mage's Frostbolt 116 slows",
+    "the PvE Human, but one launched just before the Human leaves the free-for-all floor for the arena stands (area",
+    "1741, no arena flag) does not slow it on arrival."
   ],
-  "timeout_ms": 150000,
+  "timeout_ms": 210000,
   "location": {
     "map": 0,
     "x": -10235.2,
@@ -42,6 +44,12 @@
       "id": "war_ally",
       "race": 1,
       "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mage",
+      "race": 5,
+      "class": 8,
       "level": 60
     }
   ],
@@ -396,6 +404,121 @@
     },
     {
       "action": "teleport",
+      "label": "Both return to Sentinel Hill",
+      "actor": "war_ally",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE Orc is flagged in the enemy town again",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "The PvE Orc's Rend is on the War Mode Human",
+      "actor": "war_ally",
+      "spell": 772,
+      "caster": "pve_horde",
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "and the Human has a Power Word: Shield that absorbs any damage",
+      "actor": "war_ally",
+      "spell": 17,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Orc goes home to Durotar, another map, where it is protected",
+      "actor": "pve_horde",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Orc is on Kalimdor and unflagged",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war_ally",
+      "metric": "aura_amount",
+      "spell": 17,
+      "save_as": "human_shield"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Rend a tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Orc's Rend is still on the Human",
+      "actor": "war_ally",
+      "metric": "aura",
+      "spell": 772,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a protected PvE player's Rend takes none of the Human's shield with its caster on another map",
+      "actor": "war_ally",
+      "metric": "aura_amount",
+      "spell": 17,
+      "relative_to": "human_shield",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 772,
+      "stacks": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "war_ally",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "teleport",
       "actor": "pve_ally",
       "map": 0,
       "x": -10446.9,
@@ -504,6 +627,129 @@
       "metric": "can_attack",
       "target": "pve_ally",
       "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "mage",
+      "spell": 116
+    },
+    {
+      "action": "teleport",
+      "label": "A PvE Undead mage stands 40 yards across the arena floor from the PvE Human",
+      "actor": "mage",
+      "map": 0,
+      "x": -13170.4,
+      "y": 294.518,
+      "z": 21.8575,
+      "o": 3.14
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the arena floor makes the mage free-for-all",
+      "actor": "mage",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "The mage's Frostbolt hits the PvE Human on the arena floor",
+      "actor": "mage",
+      "spell": 116,
+      "target": "pve_ally"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: inside the arena the Frostbolt slows the PvE Human",
+      "actor": "pve_ally",
+      "metric": "aura",
+      "spell": 116,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 116,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "mage",
+      "metric": "spell_go_count",
+      "spell": 116,
+      "save_as": "frostbolts"
+    },
+    {
+      "action": "cast",
+      "label": "The mage casts another Frostbolt at the Human",
+      "actor": "mage",
+      "spell": 116,
+      "target": "pve_ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Frostbolt is launched",
+      "actor": "mage",
+      "metric": "spell_go_count",
+      "spell": 116,
+      "relative_to": "frostbolts",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "teleport",
+      "label": "While it flies the Human leaves the free-for-all floor for the arena stands",
+      "actor": "pve_ally",
+      "map": 0,
+      "x": -13277.4,
+      "y": 127.372,
+      "z": 26.1418,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside the floor the Human is no longer free-for-all",
+      "actor": "pve_ally",
+      "metric": "free_for_all_pvp",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Frostbolt arrive",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Frostbolt that arrives after protection returned does not slow the Human",
+      "actor": "pve_ally",
+      "metric": "aura",
+      "spell": 116,
+      "equals": 0
     }
   ]
 }
