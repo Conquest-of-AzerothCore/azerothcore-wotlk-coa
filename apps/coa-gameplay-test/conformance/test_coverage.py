@@ -530,6 +530,17 @@ class EvidenceStatusTest(unittest.TestCase):
             with self.subTest(words=words):
                 self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
 
+    def test_maximum_or_total_health_promises_the_maximum_health(self):
+        label = '92104 behaviour_metric_delta total_health'
+        verdicts = [judged(label, BEHAVIOUR_METRIC_DELTA, 'max_health', contrast=LEARNED_CONTRAST)]
+        for words in ("In addition, increases your total health by 1% for each stack of Demon's Blood.",
+                      'Increases your maximum health by 10%.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [BEHAVIOUR])
+        for words in ('Heals you for 10% of your health.', 'Increases your armor by 10%.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
+
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
         self.assertEqual(STATE_PROMISES['distance_2d'],
                          r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*'
