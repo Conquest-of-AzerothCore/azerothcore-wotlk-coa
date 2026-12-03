@@ -10849,7 +10849,7 @@
       "target": "dummy",
       "critical": false,
       "trials": 80,
-      "parts": 2,
+      "parts": 3,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -10878,8 +10878,8 @@
           704186
         ]
       },
-      "expected": 1.1,
-      "expected_source": "800710 tooltip: 'Increases the Weapon Damage dealt by Brimstone Bludgeon by 10%' for Hand of Doom 704186 (the tooltip of 704186 names Brimstone Bludgeon with 800710 known) and 'Scales with modifiers to Sever': a +10% of the Weapon Damage dealt, so the mean ratio is 1.10. Non-critical Brimstone Bludgeon 520005 hits at the dummy without and with 704186 learned, 0 Demonfire set before every trial."
+      "expected": 1.04,
+      "expected_source": "704186 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 (misc 12) BasePoints 9 + 1 = +10 points, class mask word 2 = 2, which Brimstone Bludgeon 520005 (SpellFamilyFlags[2] 4194306) carries, on its Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE of 250%: 260 / 250 = 1.04 (Sever, 100%, reads 110 / 100 = 1.10); the +10 per Demonfire is AscensionXoroth.cpp:216-217. Ruling M-6-A4 (the DBC points win over the ambiguous sentence). Non-critical Brimstone Bludgeon 520005 hits at the dummy without and with 704186 learned, 0 Demonfire set before every trial."
     },
     {
       "spell": 524913,
@@ -14504,7 +14504,7 @@
       "variant": "unleash_crit_damage",
       "label_suffix": "unleash_crit_damage",
       "quote": "Increases the critical damage of your",
-      "expected": 1.3333,
+      "expected": 1.3939,
       "observe_spell": 801055,
       "cast_spell": 520005,
       "learn": [
@@ -14552,7 +14552,7 @@
           704981
         ]
       },
-      "expected_source": "704981 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 99 + 1 = +100% ($s1) with class mask 512 in flags[2], which Unleash Death 801055 (SpellFamilyFlags[2] 512, DmgClass 1 magic) carries. Unit::SpellCriticalDamageBonus gives a magic critical 1.5 x the damage (crit_bonus = damage + damage / 2), applies the spell modifier to the bonus above the damage (0.5 x -> 1.0 x), so the critical is 2.0 x: critical hits of Unleash Death after a real Brimstone Bludgeon 520005 with Pestilence of Death 801054 set and a forced spell critical rating, without and with 704981 learned: mean ratio 2.0 / 1.5 = 1.3333."
+      "expected_source": "704981 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 99 + 1 = +100% ($s1) with class mask 512 in flags[2], which Unleash Death 801055 (SpellFamilyFlags[2] 512, DmgClass 1 magic) carries; Pestilence of Death 801054 Effect[1] aura 163 MOD_CRIT_DAMAGE_BONUS BasePoints 9 + 1 = +10% (misc 127, Fire and Shadow) stays at its DBC amount in both arms. Unit::SpellCriticalDamageBonus (Unit.cpp:10749-10789): critical = d + d / 2, then +10% from 801054 = 1.65 d; the 704981 modifier doubles the bonus above d (0.65 d -> 1.30 d) = 2.30 d. Critical hits of Unleash Death after a real Brimstone Bludgeon 520005 with Pestilence of Death set and a forced spell critical rating, without and with 704981 learned: mean ratio 2.30 / 1.65 = 1.3939 (lane F4 diagnosis, probe d2 read 1.3328 / 1.3329 against 1.3333 with 801054 Effect[1] at 0)."
     },
     {
       "kind": "hit_ratio",
@@ -14835,7 +14835,7 @@
       "variant": "butcher_1",
       "label_suffix": "butcher_1",
       "quote": "now increases the damage dealt by subsequent",
-      "expected": 1.1,
+      "expected": 1.05,
       "observe_spell": 800340,
       "cast_power": 1000,
       "weapon_set": "War",
@@ -14852,6 +14852,10 @@
           [
             823764,
             1
+          ],
+          [
+            553279,
+            0
           ]
         ],
         "casts": [
@@ -14866,6 +14870,10 @@
           [
             823764,
             1
+          ],
+          [
+            553279,
+            0
           ]
         ],
         "learn": [
@@ -14878,7 +14886,7 @@
           }
         ]
       },
-      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. Non-critical Meatsaw 800340 hits at the dummy after earlier Meatsaws of the same trial, without and with 704952 learned: one earlier Meatsaw: +10% (mean ratio 1.10)."
+      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. The stacks of 553279 are set to 0 before every trial in both arms (they last 10 s and would carry over between trials, lane F4 diagnosis, probe d1). A trial sums every Meatsaw hit it casts, so the expected ratio is the mean over the hits of the trial of (1 + 0.1 x stacks before the hit), without and with 704952 learned: two hits, stacks 0 and 1: (1.0 + 1.1) / 2 = 1.05."
     },
     {
       "kind": "hit_ratio",
@@ -14887,7 +14895,7 @@
       "variant": "butcher_3",
       "label_suffix": "butcher_3",
       "quote": "now increases the damage dealt by subsequent",
-      "expected": 1.3,
+      "expected": 1.15,
       "observe_spell": 800340,
       "cast_power": 1000,
       "weapon_set": "War",
@@ -14904,6 +14912,10 @@
           [
             823764,
             1
+          ],
+          [
+            553279,
+            0
           ]
         ],
         "casts": [
@@ -14926,6 +14938,10 @@
           [
             823764,
             1
+          ],
+          [
+            553279,
+            0
           ]
         ],
         "learn": [
@@ -14946,7 +14962,7 @@
           }
         ]
       },
-      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. Non-critical Meatsaw 800340 hits at the dummy after earlier Meatsaws of the same trial, without and with 704952 learned: three earlier Meatsaws: three stacks, +30% (mean ratio 1.30)."
+      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. The stacks of 553279 are set to 0 before every trial in both arms (they last 10 s and would carry over between trials, lane F4 diagnosis, probe d1). A trial sums every Meatsaw hit it casts, so the expected ratio is the mean over the hits of the trial of (1 + 0.1 x stacks before the hit), without and with 704952 learned: four hits, stacks 0 to 3: (1.0 + 1.1 + 1.2 + 1.3) / 4 = 1.15."
     },
     {
       "kind": "hit_ratio",
@@ -14955,7 +14971,7 @@
       "variant": "butcher_6_capped",
       "label_suffix": "butcher_6_capped",
       "quote": "now increases the damage dealt by subsequent",
-      "expected": 1.5,
+      "expected": 1.2857,
       "observe_spell": 800340,
       "cast_power": 1000,
       "weapon_set": "War",
@@ -14972,6 +14988,10 @@
           [
             823764,
             1
+          ],
+          [
+            553279,
+            0
           ]
         ],
         "casts": [
@@ -15006,6 +15026,10 @@
           [
             823764,
             1
+          ],
+          [
+            553279,
+            0
           ]
         ],
         "learn": [
@@ -15038,7 +15062,7 @@
           }
         ]
       },
-      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. Non-critical Meatsaw 800340 hits at the dummy after earlier Meatsaws of the same trial, without and with 704952 learned: six earlier Meatsaws: the stacks stop at 5, +50% (mean ratio 1.50)."
+      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. The stacks of 553279 are set to 0 before every trial in both arms (they last 10 s and would carry over between trials, lane F4 diagnosis, probe d1). A trial sums every Meatsaw hit it casts, so the expected ratio is the mean over the hits of the trial of (1 + 0.1 x stacks before the hit), without and with 704952 learned: seven hits, stacks 0 to 5 then 5: (1.0 + 1.1 + 1.2 + 1.3 + 1.4 + 1.5 + 1.5) / 7 = 1.2857."
     },
     {
       "spell": 572370,
@@ -16147,6 +16171,10 @@
           [
             823764,
             1
+          ],
+          [
+            553279,
+            0
           ]
         ],
         "casts": []
@@ -16156,6 +16184,10 @@
           [
             823764,
             1
+          ],
+          [
+            553279,
+            0
           ]
         ],
         "learn": [
@@ -16163,7 +16195,7 @@
         ],
         "casts": []
       },
-      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. Non-critical Meatsaw 800340 hits at the dummy after earlier Meatsaws of the same trial, without and with 704952 learned: no earlier Meatsaw: no stack, no bonus (mean ratio 1.0)."
+      "expected_source": "704952 Effect[0] aura 42 PROC_TRIGGER_SPELL 553279; AscensionXorothAbilities.cpp:450-451 casts The Butcher 553279 on the caster for each Meatsaw hit; 553279 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 9 + 1 = +10% ($553279s1) per stack, StackAmount 5 ($553279u), duration 10000 ms. The stacks of 553279 are set to 0 before every trial in both arms (they last 10 s and would carry over between trials, lane F4 diagnosis, probe d1). A trial sums every Meatsaw hit it casts, so the expected ratio is the mean over the hits of the trial of (1 + 0.1 x stacks before the hit), without and with 704952 learned: no earlier Meatsaw: one hit, no stack, no bonus (mean ratio 1.0)."
     },
     {
       "spell": 705008,
@@ -21401,6 +21433,39 @@
       "expected": 19400,
       "tolerance": 1000,
       "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1). Control: the same Chainwhip at the same Humanoid that casts nothing leaves the full 20000 ms less the elapsed 600 ms, within 1000 of 19400."
+    },
+    {
+      "spell": 804774,
+      "name": "Dreadsteed Portal (a grouped ally mounts a Dreadsteed at the portal)",
+      "kind": "metric_delta",
+      "variant": "ally_mount",
+      "label_suffix": "ally_mount",
+      "quote": "Allies can interact with the portal to mount a Dreadsteed.",
+      "trigger_spell": 804774,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 23161
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 50268,
+        "aura": 23161
+      },
+      "observe_source": "Dreadsteed Portal 804774 summons the portal creature 50268; its gossip hello casts Dreadsteed 23161 on an interacting player who is the summoner or in its group or raid, alive, out of combat and within 5 yd (AscensionXorothSummons.cpp:175-183). The grouped ally 3 yd from the portal: aura 23161 reads 0 after an interaction while ungrouped (the control, the before phase) and 1 after the same interaction once grouped with the caster.",
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
