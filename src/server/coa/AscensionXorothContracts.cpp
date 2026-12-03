@@ -292,10 +292,9 @@ void ApplyContracts(SpellInfo* info)
     if (id == 680204)
         info->Effects[1].Effect = 0;
     if (id == 712294)
-    {
         info->Effects[1].Effect = 0;
-        info->Effects[2].Effect = 0;
-    }
+    if (id == 712402)
+        info->CasterAuraState = info->TargetAuraState = 0;
     if (id == 704953)
     {
         SpellEffectInfo& e = info->Effects[EFFECT_0];
@@ -608,9 +607,12 @@ class xoroth_scaling : public UnitScript
         if (!player || !target || !info || Derived(info))
             return defense;
         float factor = defense;
-        if (pet && caster->GetEntry() == 50301 && player->HasAura(804879) &&
-            !caster->HasAura(804879, player->GetGUID()))
-            factor *= 2.5f;
+        if (pet && caster->GetEntry() == 50301 && player->HasAura(804879))
+        {
+            AuraApplication const* presence = caster->GetAuraApplication(804879, player->GetGUID());
+            if (!presence || !presence->HasEffect(EFFECT_1))
+                factor *= 2.5f;
+        }
         if ((info->SchoolMask & SPELL_SCHOOL_MASK_FIRE) && target->GetHealthPct() > 80)
         {
             if (!pet)
@@ -618,7 +620,7 @@ class xoroth_scaling : public UnitScript
                 if (uint32 invasion = player->HasAura(301357) ? 301357u : player->HasAura(300374) ? 300374u : 0u)
                     factor *= 1 + Amount(invasion) / 100.0f;
             }
-            else if (caster->GetEntry() == 50301 && player->HasAura(807669))
+            else if (caster->GetEntry() == 50301 && player->GetOwnedAura(807669, player->GetGUID()))
                 factor *= 1 + Amount(807669) / 100.0f;
         }
         if (!pet && Named(info, 805671))

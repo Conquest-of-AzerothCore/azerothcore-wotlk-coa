@@ -26324,6 +26324,392 @@
       "expected_gain": 60,
       "tolerance": 0.05,
       "observe_source": "707839 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7), BasePoints 59 + 1 = +60% ($s1; Spell.dbc). Scripted spell-done crit chance of Gore 680944 against the dummy before and after the learn: +60 expected. No contract rewrites 707839 (grep of src/server/coa)."
+    },
+    {
+      "kind": "hit_ratio",
+      "observe_spell": 800444,
+      "cast_spell": 501505,
+      "caster_entry": 50301,
+      "cast_wait_ms": 12500,
+      "weapon_set": "Hellfire",
+      "critical": false,
+      "trials": 16,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 807669,
+      "name": "Hellfire Embers (Hellfire Imp Fire damage +30% above 80% target health)",
+      "variant": "imp_fire_high",
+      "label_suffix": "imp_fire_high",
+      "quote": "by $s1% against enemies above 80% maximum health",
+      "expected": 1.3,
+      "control": {
+        "learn": [
+          706565,
+          807669
+        ],
+        "target_health_pct": 50,
+        "casts": [
+          804883
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706565,
+          807669
+        ],
+        "target_health_pct": 90,
+        "casts": [
+          804883
+        ]
+      },
+      "expected_source": "807669 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS, BasePoints 29 + 1 = +30% ($s1) (Spell.dbc). The learned passive is an aura owned by the player that UnitAura::FillTargetMap never applies to its owner, so the Xoroth Factor reads it with GetOwnedAura (class ADR 0013). Both arms learn 807669 and Hellfire Reprimand 706565; the imp's Firebolt 800444 hits the dummy held at 90% health (treatment) or 50% (control): ratio 1.30."
+    },
+    {
+      "kind": "hit_ratio",
+      "observe_spell": 800444,
+      "cast_spell": 501505,
+      "caster_entry": 50301,
+      "cast_wait_ms": 12500,
+      "weapon_set": "Hellfire",
+      "critical": false,
+      "trials": 16,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 804879,
+      "name": "Legion's Presence (Hellfire Imps deal 150% more Fire damage)",
+      "variant": "imp_fire",
+      "label_suffix": "imp_fire",
+      "quote": "is increased by $s2%",
+      "expected": 2.75,
+      "parts": 2,
+      "control": {
+        "learn": [
+          706565
+        ],
+        "casts": [
+          804883
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706565
+        ],
+        "casts": [
+          804879,
+          804883
+        ]
+      },
+      "expected_source": "804879 Effect[1] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS, BasePoints 149 + 1 = +150% ($s2): x2.5, applied by the Xoroth Factor because the map-summoned Hellfire Imp 50301 never receives Effect[1] (it is not in the player's m_Controlled). Effect[0] APPLY_AREA_AURA_RAID, made +10% damage done (all schools) by the class contract, reaches the imp as a raid member of its owner: x1.10. Expected 2.5 x 1.10 = 2.75 (class ADR 0014). Each trial: (treatment) Legion's Presence 804879 first, so every imp hit falls inside its 15 s, then a real Call: Hellfire Imp 804883 at the dummy, then Sever 501505 to engage (prove f7-02 cast it after the summon and caught imp hits of 109 landed before the cast); Firebolt 800444 is the imp's Hellfire Reprimand 706565 proc."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 504581,
+      "name": "Annihilation (damage modifier at 80% health)",
+      "variant": "modifier_health_80",
+      "label_suffix": "modifier_health_80",
+      "quote": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+      "void_on_cast_failure": true,
+      "tolerance": 0.5,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "caster_health_pct": 80,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 504581,
+        "op": 0,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 1200,
+      "observe_source": "Annihilation 712294 Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL ticks every 1000 ms and casts 712402 (SPELLMOD_DAMAGE +20%, class mask 131072, 2000 ms) while the caster is above 75% or below 35% health (class ADR 0015). The Spell damage modifier of the caster for 504581 (SPELLMOD_DAMAGE, base 1000, ApplySpellMod) is read 1500 ms after 712294 is set at the held health, past the first tick, at 80% health: expected 1200."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 504581,
+      "name": "Annihilation (no damage bonus at 50% health)",
+      "variant": "modifier_health_50",
+      "label_suffix": "modifier_health_50",
+      "quote": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+      "void_on_cast_failure": true,
+      "tolerance": 0.5,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "caster_health_pct": 50,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 504581,
+        "op": 0,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "observe_source": "Annihilation 712294 Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL ticks every 1000 ms and casts 712402 (SPELLMOD_DAMAGE +20%, class mask 131072, 2000 ms) while the caster is above 75% or below 35% health (class ADR 0015). The Spell damage modifier of the caster for 504581 (SPELLMOD_DAMAGE, base 1000, ApplySpellMod) is read 1500 ms after 712294 is set at the held health, past the first tick, at 50% health: expected 1000."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 504581,
+      "name": "Annihilation (damage modifier at 30% health)",
+      "variant": "modifier_health_30",
+      "label_suffix": "modifier_health_30",
+      "quote": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+      "void_on_cast_failure": true,
+      "tolerance": 0.5,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "caster_health_pct": 30,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_modifier",
+      "fields": {
+        "spell": 504581,
+        "op": 0,
+        "base": 1000
+      },
+      "before_expected": 1000,
+      "expected": 1200,
+      "observe_source": "Annihilation 712294 Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL ticks every 1000 ms and casts 712402 (SPELLMOD_DAMAGE +20%, class mask 131072, 2000 ms) while the caster is above 75% or below 35% health (class ADR 0015). The Spell damage modifier of the caster for 504581 (SPELLMOD_DAMAGE, base 1000, ApplySpellMod) is read 1500 ms after 712294 is set at the held health, past the first tick, at 30% health: expected 1200."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 504581,
+      "name": "Annihilation (the damage aura 712402 after a cast at 80% health)",
+      "variant": "cast_aura_health_80",
+      "label_suffix": "cast_aura_health_80",
+      "quote": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+      "void_on_cast_failure": true,
+      "tolerance": 0.5,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "trigger_spell": 504581,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "wait_ms": 150,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 712402,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Annihilation 712294 Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL ticks every 1000 ms and casts 712402 (SPELLMOD_DAMAGE +20%, class mask 131072, 2000 ms) while the caster is above 75% or below 35% health (class ADR 0015). 712294 is set, the caster's health is held at 80% (of 10000), Greatness 60235 is cast and 1200 ms pass (one tick), then one real Annihilation 504581 at the dummy consumes 712294; 712402 on the caster 150 ms later: expected 1.",
+      "cast_power": 1000,
+      "caster_health": [
+        8000,
+        10000
+      ],
+      "setup_casts": [
+        60235
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 504581,
+      "name": "Annihilation (the damage aura 712402 after a cast at 50% health)",
+      "variant": "cast_aura_health_50",
+      "label_suffix": "cast_aura_health_50",
+      "quote": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+      "void_on_cast_failure": true,
+      "tolerance": 0.5,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "trigger_spell": 504581,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "wait_ms": 150,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 712402,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "Annihilation 712294 Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL ticks every 1000 ms and casts 712402 (SPELLMOD_DAMAGE +20%, class mask 131072, 2000 ms) while the caster is above 75% or below 35% health (class ADR 0015). 712294 is set, the caster's health is held at 50% (of 10000), Greatness 60235 is cast and 1200 ms pass (one tick), then one real Annihilation 504581 at the dummy consumes 712294; 712402 on the caster 150 ms later: expected 0.",
+      "cast_power": 1000,
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "setup_casts": [
+        60235
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 504581,
+      "name": "Annihilation (the damage aura 712402 after a cast at 30% health)",
+      "variant": "cast_aura_health_30",
+      "label_suffix": "cast_aura_health_30",
+      "quote": "Deals $712402s1% increased damage if you are above 75% health or below 35% health.",
+      "void_on_cast_failure": true,
+      "tolerance": 0.5,
+      "gate_spell": 706502,
+      "gate_timing": "between",
+      "trigger_spell": 504581,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "wait_ms": 150,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          712294,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 712402,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "Annihilation 712294 Effect[2] SPELL_AURA_PERIODIC_TRIGGER_SPELL ticks every 1000 ms and casts 712402 (SPELLMOD_DAMAGE +20%, class mask 131072, 2000 ms) while the caster is above 75% or below 35% health (class ADR 0015). 712294 is set, the caster's health is held at 30% (of 10000), Greatness 60235 is cast and 1200 ms pass (one tick), then one real Annihilation 504581 at the dummy consumes 712294; 712402 on the caster 150 ms later: expected 1.",
+      "cast_power": 1000,
+      "caster_health": [
+        3000,
+        10000
+      ],
+      "setup_casts": [
+        60235
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1200
     }
   ],
   "value_links": [
