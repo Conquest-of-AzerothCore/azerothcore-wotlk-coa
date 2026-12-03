@@ -28613,6 +28613,101 @@
       "expire_ms": 500,
       "tolerance": 0,
       "expected_source": "Owner ruling Q-kx-6 b (2026-12-03): \"usable while incapacitated\" includes Gouge-type effects (mechanic 14). Control for the 520295-only exception: Barkskin 22812 (AttributesEx5 ALLOW_WHILE_STUNNED, its own exception covers sap, horror and sleep only) is refused under Gouge 1776 (mechanic 14) with SPELL_FAILED_STUNNED: cast_failure reads the reason 108 (SharedDefines.h) after the cast, 0 in the uncast before phase."
+    },
+    {
+      "spell": 805697,
+      "kind": "hit_ratio",
+      "name": "Inferno Blast (critical damage +20% against Burning targets)",
+      "variant": "burning_crit",
+      "label_suffix": "burning_crit",
+      "quote": "Increases your critical damage against Burning targets by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 501505,
+      "cast_power": 1000,
+      "learn": [
+        805697
+      ],
+      "force_crit": "melee",
+      "critical": true,
+      "void_on_cast_failure": true,
+      "parts": 3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 589,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 8050,
+            "target": "dummy"
+          }
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): a Burning target holds any harmful Fire periodic damage or leech aura, from any caster (class ADR 0017). 805697 Effect[0] aura 112, BasePoints 19 + 1 = 20 ($s1), MiscValue set to ASCENSION_STATE_GLOBAL_CRIT_DAMAGE by the class contract, MiscValueB 30; Unit::GetAscensionConditionalCombatModifier reads condition 30 for class 17 as Burning (class ADR 0024). A melee critical adds crit_bonus = damage raised by crit_mod (Unit.cpp CalculateSpellDamageTaken), so the critical Sever 501505 ratio is (2 + (M + 20)/100) / (2 + M/100), M the critical damage modifier of the fixture (M = 0, read in the lane F9c diagnostic): 1.1. Both arms learn 805697; the control casts the Shadow periodic Shadow Word: Pain 589 at the dummy before every Sever, the treatment the Fire periodic Flame Shock 8050, a Fire DoT not of the Knight."
+    },
+    {
+      "spell": 807899,
+      "kind": "hit_ratio",
+      "name": "Inferno Blast (critical damage +40% against Burning targets)",
+      "variant": "burning_crit",
+      "label_suffix": "burning_crit",
+      "quote": "Increases your critical damage against Burning targets by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 501505,
+      "cast_power": 1000,
+      "learn": [
+        807899
+      ],
+      "force_crit": "melee",
+      "critical": true,
+      "void_on_cast_failure": true,
+      "parts": 5,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 589,
+            "target": "dummy"
+          }
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 8050,
+            "target": "dummy"
+          }
+        ]
+      },
+      "expected_source": "Owner ruling Q-kx-2 a (2026-12-03): a Burning target holds any harmful Fire periodic damage or leech aura, from any caster (class ADR 0017). 807899 Effect[0] aura 112, BasePoints 39 + 1 = 40 ($s1), MiscValue set to ASCENSION_STATE_GLOBAL_CRIT_DAMAGE by the class contract, MiscValueB 30; Unit::GetAscensionConditionalCombatModifier reads condition 30 for class 17 as Burning (class ADR 0024). A melee critical adds crit_bonus = damage raised by crit_mod (Unit.cpp CalculateSpellDamageTaken), so the critical Sever 501505 ratio is (2 + (M + 40)/100) / (2 + M/100), M the critical damage modifier of the fixture (M = 0, read in the lane F9c diagnostic): 1.2. Both arms learn 807899; the control casts the Shadow periodic Shadow Word: Pain 589 at the dummy before every Sever, the treatment the Fire periodic Flame Shock 8050, a Fire DoT not of the Knight.",
+      "trials": 60
     }
   ],
   "value_links": [
