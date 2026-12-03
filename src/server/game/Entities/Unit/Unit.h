@@ -1562,6 +1562,7 @@ public:
     [[nodiscard]] int32 GetMaxNegativeAuraModifier(AuraType auraType, std::function<bool(AuraEffect const*)> const& predicate) const;
 
     [[nodiscard]] int32 GetTotalAuraModifierByMiscMask(AuraType auratype, uint32 misc_mask) const;
+    [[nodiscard]] int32 GetTotalCritDamageBonusAuraModifier(uint32 schoolMask, SpellDmgClass dmgClass) const;
     [[nodiscard]] float GetTotalAuraMultiplierByMiscMask(AuraType auratype, uint32 misc_mask) const;
     [[nodiscard]] float GetHealthBasedDamageTakenMultiplier() const;
     [[nodiscard]] float GetAscensionNormalTuningDamageMultiplier(Unit const* victim, uint32 schoolMask) const;

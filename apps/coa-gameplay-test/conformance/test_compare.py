@@ -20,7 +20,7 @@ from compare import (ALERT_COLUMNS, CONFORMANT, DATA_ONLY, EFFECT_VALUE_SCOPE, E
                      observation_lines, owner_fallback, question_detail, read_verdicts, resolve_linked_statuses,
                      apply_value_links, resolve_base_roll_links, SUPERSEDED_BY, judge_expectation, resolve_superseded,
                      write_outputs)
-from behaviours import BEHAVIOUR_METRIC_DELTA
+from behaviours import BEHAVIOUR_HIT_RATIO, BEHAVIOUR_METRIC_DELTA
 from bonus_data import BonusRow, BonusTable
 from hits import HitModel, Modifier
 from profile import DBC_DIR, FIXTURE_CLASSES_DIR, load_class_file, load_fixture_class_file
@@ -246,6 +246,21 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(verdict.status, 'ok')
         self.assertEqual((verdict.measured, verdict.expected), (568.0, 568.9))
         self.assertAlmostEqual(verdict.low, 568.9 - 0.005 * 568.9)
+
+    def test_results_holding_other_classes_cases_give_the_same_verdicts(self):
+        label = '1001 effect_value e0 #0'
+        reader = constant_reader(Displayed('$s1', 50.0, 0, 'flat'))
+        self.workspace.scenario(VALUE_KEY, 'value', [expectation(label, 'effect_value', '$s1', 'read flat', 0)],
+                                ['$s1'], [assert_step(label, '50')])
+        manifest, results = self.workspace.manifest()
+        alone = compare(manifest, results, tooltips=reader, hit_model=reference_hit)
+        stranger = results / 'gameplay' / 'exploratory' / 'conformance-necromancer-value-1001'
+        stranger.mkdir(parents=True)
+        (stranger / 'result.json').write_text(json.dumps({'status': 'failed', 'steps': []}), encoding='utf-8')
+        (stranger / 'summary.json').write_text(json.dumps({'scenario_sha256': '1' * 64, 'binary_sha256': 'f' * 64}),
+                                               encoding='utf-8')
+        self.assertIn(label, [verdict.label for verdict in alone])
+        self.assertEqual(compare(manifest, results, tooltips=reader, hit_model=reference_hit), alone)
 
     def test_deterministic_effect_outside_the_tolerance_is_an_alert(self):
         self.assertEqual(self.effect_verdict('600').status, 'alert')
@@ -2222,13 +2237,17 @@ class PassiveDeltaTest(unittest.TestCase):
             self.assertIn('passive aura 706431 absent after learn', verdicts[entry.label].explanation)
             self.assertIn('EquippedItemClass -1', verdicts[entry.label].explanation)
 
-    def test_crit_damage_direct_aura_gives_only_the_whole_reading(self):
+    def test_crit_damage_direct_aura_gives_only_the_bonus_reading(self):
         entry = passive_expectation(CHIVALRIC, 0, 'spell_critical_damage', 'crit_damage', '$s1', 15.0, RECKONING,
                                     fields={'target': 'dummy'}, aura=163)
-        verdict = self.single(entry, '2000', '2300', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
-        self.assertEqual((verdict.status, verdict.expected), ('ok', 300.0))
-        alert = self.single(entry, '2000', '2150', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        verdict = self.single(entry, '2000', '2150', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual((verdict.status, verdict.expected), ('ok', 150.0))
+        alert = self.single(entry, '2000', '2300', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
         self.assertEqual(alert.status, 'alert')
+        magic = self.single(entry, '1500', '1575', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual((magic.status, magic.expected), ('ok', 75.0))
+        magic_alert = self.single(entry, '1500', '1725', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual(magic_alert.status, 'alert')
 
     def test_crit_damage_spell_modifier_consumer_gives_only_the_bonus_reading(self):
         entry = passive_expectation(UPHEAVE, 0, 'spell_critical_damage', 'crit_damage', '$s1', 20.0, RECKONING,
@@ -3047,6 +3066,38 @@ class BetweenPartHitRatioTests(unittest.TestCase):
         verdict = behaviour_hit_ratio_verdict(base, spread, model)
         self.assertNotIn('between-part variance', verdict.explanation)
         self.assertIn('per-cast interval', verdict.explanation)
+
+    def short_verdict(self, parts_run: int) -> Verdict:
+        from short import SHORT_KEY
+        workspace = Workspace()
+        self.addCleanup(workspace.close)
+        model = {**self.model(), 'parts': 4}
+        label = 'x critical rate'
+        keys = [f'conformance-test-behaviour-x-part-{part}' for part in range(1, 5)]
+        values = self.part(model, {'control': 0.05, 'treatment': 0.25}).values
+        for index, key in enumerate(keys):
+            steps = [assert_step(name, f'{value:g}') for name, value in values.items()] if index < parts_run else None
+            workspace.scenario(key, 'behaviour', [expectation(label, BEHAVIOUR_HIT_RATIO, '', 'rule', model=model)],
+                               steps=steps)
+        manifest, results = workspace.manifest()
+        document = json.loads(manifest.read_text(encoding='utf-8'))
+        document['scenarios'] = document['scenarios'][:2]
+        document[SHORT_KEY] = {'budget': 40, 'families': {label: {'check': BEHAVIOUR_HIT_RATIO, 'parts': 4, 'kept': 2,
+                                                                  'part_trials': self.CASTS, 'keys': keys[:2]}},
+                               'unchanged': {}}
+        manifest.write_text(json.dumps(document), encoding='utf-8')
+        return next(verdict for verdict in compare(manifest, results, tooltips=constant_reader())
+                    if verdict.label == label)
+
+    def test_a_short_pooled_family_is_judged_on_its_kept_parts(self):
+        verdict = self.short_verdict(2)
+        self.assertNotEqual(verdict.status, 'unmeasured')
+        self.assertIn('2 parts pooled', verdict.explanation)
+
+    def test_a_short_pooled_family_missing_a_kept_part_stays_unmeasured(self):
+        verdict = self.short_verdict(1)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('1 of 2 pooled parts ran', verdict.explanation)
 
 
 class PerLevelTokenQuestionTests(unittest.TestCase):

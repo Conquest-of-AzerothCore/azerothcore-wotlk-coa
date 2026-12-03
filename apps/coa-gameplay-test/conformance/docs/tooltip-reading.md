@@ -24,7 +24,16 @@ token as written in the DBC, `value` the number before any player modifier.
 Inside `${...}`: `$mN`/`$MN` (signed), `$h $u $i`, `$d` in seconds, `$aN`, `$xN`, `$tN`/`$TN` the period in ms, each with
 an optional spell id; `$pplN`/`$<id>pplN` (below); `$AP`, `$RAP`, `$PL`; `$SP` is the lowest spell power of schools
 1 to 6, `$sph $spfi $spn $spfr $sps $spa` one school each; `$STR $AGI $STA $INT $SPI` the effective stats 0 to 4;
+`$POWER1` the caster's maximum mana (ADR 1442, provisional; uppercase only): a value scenario with such a token reads
+`max_power` (power 0) into the `max_power 0` label next to its base stats, and other scenarios leave it unreadable;
 `$<name>` a variable defined earlier.
+Two readers are opt-in per class file (ADR 1443, provisional), so a class that does not list them generates
+unchanged. `tooltip_readers` (`[{"token": "BH", "school": <1-6>, "reason": ...}, {"token": "f", "reason": ...}]`):
+`BH` resolves `$BH`/`$bh` to the healing power of that school (`Unit::SpellBaseHealingBonusDone`); a value scenario
+whose readable tokens use it reads the `healing_power` metric into the `healing_power <school>` label next to its
+base stats, and compare takes the caster's bonus healing from that label. `f` resolves `$fN`/`$<id>fN` (inside
+`${...}` only) to `EffectDamageMultiplier[N-1]`, a DBC constant with no `effect_index`. Only the Starcaller lists
+them (`BH` with school 6, Arcane, the school its server contract uses).
 One unmatched `)` as the last character before the closing `}` is dropped (ADR 0994): Shadow Rage 680275 states
 `${$m3+$AP*0.15)}` and the running client renders it as a number. Any other unbalanced parenthesis is unreadable.
 `$<name>` resolves against the `SpellDescriptionVariables` formula of the spell most recently named by a `$mN`/
@@ -97,13 +106,38 @@ Sacred Oath 712346 is then a tooltip without value.
 
 Everything else goes to `unreadable` verbatim and is never guessed: a `$?` conditional with an unhandled operator
 or a chained conditional (above), other `@...@` markup, other `|` escapes, other tokens (`$x`, `$l`, `$g`...),
-expression functions and variables such as `$BH`, durations that scale with level
-(`DurationPerLevel` not zero), points that scale with level when the skill rank cannot be read (see below), spread
+expression functions and variables such as `$BH` or `$fN` for a class without the opt-in, durations that scale
+with level (`DurationPerLevel` not zero), points that scale with level when the skill rank cannot be read (see below), spread
 values (`EffectDieSides` not 1 for `$sN`), missing records, non-positive durations, a `$<name>` whose spell (the
 one it is scoped to, above) has no `SpellDescriptionVariables` formula of that name, and a stat or school missing
 from `CasterStats`. A tooltip with no `$`/`@` token at all, or a `readout.unreadable` entry that is only a client
 `@ext:...:ext@` note, is `generic: ` instead (never a number either way, so never guessed; see "No-combat scenario
 of a rank" below).
+
+### Client token reads a class opts into (`token_reads`, ADR 1472)
+
+A class file's `token_reads` list switches on reads of tokens the client prints but the reader leaves unreadable by
+default, so finished classes keep their scenarios. `profile.character_of` copies the list into
+`CasterStats.token_reads`; an unknown name is an error.
+
+| Name | Token | Value | Kind |
+|---|---|---|---|
+| `misc_value` | `$qN`, `$<id>qN`, and `$qN` inside `${...}` | `EffectMiscValue[N-1]` (`QuestTextParser.cpp` case `Q`) | `misc_value`, no `effect_index` |
+| `first_effect` | `$a`, `$x`, `$q` (with or without an id) without a digit | effect 1, as the client when no digit follows | as the token with `1` |
+| `chain_targets` | standalone `$xN`, `$<id>xN` | `EffectChainTarget[N-1]` (ADR 1330 switch) | `count` |
+| `proc_charges` | `$n`, `$<id>n`, and `$n` inside `${...}` | `ProcCharges` | `count` |
+| `numberless_conditionals` | `$?...[A][B]` whose branches read no value and no unreadable entry | nothing | none |
+| `bonus_healing` | `$bh`, `$BH` | `healing_power` read for schools 1 to 6, used when all six are equal | as `$SP` |
+| `per_level_max_level` | `$pplN`, `$<id>pplN` | the level stops at the spell's `MaxLevel` when it is above 0 and below the caster level, as the server (ADR 1478) | as `$mN` |
+
+A `misc_value` token is never compared with `CalcValue` (a resurrection's `$q1` mana is not its health effect): the
+value scenario reports it `unmodelled`, and a behaviour label (`peaceful_resurrect`, `cast_combat` with
+`resurrect_amounts`) measures it. `bonus_healing` adds six `healing_power` reads to the class's value scenarios
+(`profile.healing_power_steps`); `caster_stats_from` sets `bonus_healing` from them, `structure_stats` sets the 1.0
+placeholder, so the generated and compared token lists agree. The client field is
+`SpellBaseHealingBonusDone(SPELL_SCHOOL_MASK_ALL)` (`StatSystem.cpp:288`); six equal one-school reads stand for it.
+Values stay before player modifiers. Still unreadable: `$oN` of a rolled effect (the client prints a spread), a
+hasted `$tN`, `$b`, and `$<name>` without a variable record.
 
 ### Level-scaled points
 
@@ -149,6 +183,8 @@ no `$AP`/`$sph` term, so their reported number is a direct check of `$pplN` alon
 Libram's reported 188 matches `EffectRealPointsPerLevel × (60 − BaseLevel)` exactly (`4.0 × (60 − 18) = 168`, `+20
 = 188`) and would not match a skill-rank reading (which gives 0). `player_tooltip_readings` (below) carries this
 citation.
+A class whose `token_reads` lists `per_level_max_level` stops that level at the spell's `MaxLevel` when it is above
+0, as `SpellEffectInfo::CalcValue` does (ADR 1478); the Libram and Eternal Blessing formula spells have `MaxLevel` 0.
 
 ### `$<name>` resolved against the spell it names
 

@@ -2,9 +2,11 @@ from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
+import re
 from typing import Mapping
 
-from tooltip import SKILL_PER_LEVEL, CasterStats
+from tooltip import (BONUS_HEALING, BONUS_HEALING_READER, DAMAGE_MULTIPLIER_READER, MAX_MANA_VARIABLE,
+                     SKILL_PER_LEVEL, TOKEN_READS, CasterStats)
 
 CLASSES_DIR = Path(__file__).resolve().parent / 'classes'
 FIXTURE_CLASSES_DIR = Path(__file__).resolve().parent / 'fixtures' / 'classes'
@@ -15,6 +17,11 @@ UNBOUNDED = 10**15
 SPELL_POWER_SCHOOLS = range(1, 7)
 STATS = range(5)
 CASTER = 'caster'
+POWER_MANA = 0
+MAX_MANA_LABEL = 'max_power 0'
+MAX_MANA_TOKEN = re.compile(r'\$' + MAX_MANA_VARIABLE + r'(?![0-9])')
+BONUS_HEALING_TOKEN = re.compile(r'\$(?:BH|bh)(?![0-9A-Za-z])')
+TOOLTIP_READERS = (BONUS_HEALING_READER, DAMAGE_MULTIPLIER_READER)
 DISPEL_TYPE_NAMES = {1: 'magic', 2: 'curse', 3: 'disease', 4: 'poison'}
 EQUIPMENT_SLOT_MAIN_HAND = 15
 EQUIPMENT_SLOT_OFF_HAND = 16
@@ -30,6 +37,8 @@ WEAPON_REQUIREMENT_FIELDS = EQUIP_FIELDS + ATTACK_FIELDS
 INVENTORY_TYPE_MASK_FIELD = 'EquippedItemInventoryTypeMask'
 SERVER_INVENTORY_MASKS = 'server_inventory_masks'
 WEAPON_SET_SPELLS = 'weapon_set_spells'
+FORM_BEFORE_POWER = 'form_before_power'
+FIXTURE_RUN_ACTIONS = frozenset({'set_power', 'reset_cooldown', 'add_item', 'set_aura'})
 EQUIPMENT_SLOT_RANGED = 17
 MAIN_HAND, OFF_HAND, RANGED = 'main_hand', 'off_hand', 'ranged'
 WEAPON_SET_HANDS = ((MAIN_HAND, EQUIPMENT_SLOT_MAIN_HAND), (OFF_HAND, EQUIPMENT_SLOT_OFF_HAND),
@@ -52,6 +61,10 @@ def measurement(label: str, actor: str, metric: str, **fields) -> dict:
 
 def spell_power_label(school: int) -> str:
     return f'spell_power {school}'
+
+
+def healing_power_label(school: int) -> str:
+    return f'healing_power {school}'
 
 
 def stat_label(stat: int) -> str:
@@ -169,6 +182,55 @@ def check_weapon_set_relearns(class_file: dict, key: str, scenario: dict) -> Non
             known.add(spell)
 
 
+def check_form_before_power(class_file: dict) -> None:
+    if FORM_BEFORE_POWER not in class_file:
+        return
+    forms = class_file[FORM_BEFORE_POWER]
+    if (not isinstance(forms, list) or not forms
+            or any(isinstance(form, bool) or not isinstance(form, int) or form <= 0 for form in forms)
+            or len(set(forms)) != len(forms)):
+        raise ValueError(f'{FORM_BEFORE_POWER} must be a non-empty list of distinct positive spell ids, not {forms!r}')
+
+
+def in_fixture_run(step: dict) -> bool:
+    return step.get('actor') == CASTER and step.get('action') in FIXTURE_RUN_ACTIONS
+
+
+def is_hoisted_form(step: dict, forms: frozenset[int]) -> bool:
+    return step.get('action') == 'set_aura' and 'target' not in step and step.get('spell') in forms
+
+
+def hoisted_run(run: list[dict], forms: frozenset[int]) -> list[dict]:
+    first_power = next((index for index, step in enumerate(run) if step['action'] == 'set_power'), None)
+    if first_power is None:
+        return run
+    tail = run[first_power:]
+    return (run[:first_power] + [step for step in tail if is_hoisted_form(step, forms)]
+            + [step for step in tail if not is_hoisted_form(step, forms)])
+
+
+def hoisted_forms(class_file: dict, scenario: dict) -> dict:
+    forms = frozenset(class_file.get(FORM_BEFORE_POWER, ()))
+    if not forms:
+        return scenario
+    steps = scenario['steps']
+    result: list[dict] = []
+    index = 0
+    while index < len(steps):
+        if not in_fixture_run(steps[index]):
+            result.append(steps[index])
+            index += 1
+            continue
+        end = index
+        while end < len(steps) and in_fixture_run(steps[end]):
+            end += 1
+        result += hoisted_run(steps[index:end], forms)
+        index = end
+    if result == steps:
+        return scenario
+    return {**scenario, 'steps': result}
+
+
 def check_server_inventory_masks(class_file: dict) -> None:
     for spell_id, entry in class_file.get(SERVER_INVENTORY_MASKS, {}).items():
         if set(entry) != {'mask', 'source'}:
@@ -199,6 +261,7 @@ def class_file_among(paths: list[Path], class_id: int) -> dict:
                 check_weapon_sets(class_file)
             check_weapon_set_spells(class_file)
             check_server_inventory_masks(class_file)
+            check_form_before_power(class_file)
             return class_file
     raise ValueError(f'No class file for class {class_id}')
 
@@ -390,9 +453,53 @@ def weapon_subclass(class_file: dict) -> int | None:
     return weapon['subclass'] if weapon else None
 
 
+TOKEN_READS_KEY = 'token_reads'
+
+
+def token_reads(class_file: dict) -> frozenset[str]:
+    names = frozenset(class_file.get(TOKEN_READS_KEY, ()))
+    unknown = names - TOKEN_READS
+    if unknown:
+        raise ValueError(f'{TOKEN_READS_KEY} names unknown reads {sorted(unknown)}; known: {sorted(TOKEN_READS)}')
+    return names
+
+
+def healing_power_steps(class_file: dict) -> list[dict]:
+    if BONUS_HEALING not in token_reads(class_file):
+        return []
+    return [measurement(healing_power_label(school), CASTER, 'healing_power', school=school)
+            for school in SPELL_POWER_SCHOOLS]
+
+
+def measured_bonus_healing(measured: Mapping[str, float], class_file: dict) -> float | None:
+    if BONUS_HEALING not in token_reads(class_file):
+        return measured.get(bonus_healing_label(class_file))
+    reads = {measured.get(healing_power_label(school)) for school in SPELL_POWER_SCHOOLS}
+    return None if None in reads or len(reads) != 1 else float(reads.pop())
+
+
+def tooltip_readers(class_file: dict) -> dict[str, dict]:
+    readers = {}
+    for entry in class_file.get('tooltip_readers', []):
+        token = entry.get('token')
+        if token not in TOOLTIP_READERS or token in readers:
+            raise ValueError(f'tooltip_readers: token {token!r} is not one of {TOOLTIP_READERS} or is listed twice')
+        if token == BONUS_HEALING_READER and entry.get('school') not in SPELL_POWER_SCHOOLS:
+            raise ValueError(f'tooltip_readers: {BONUS_HEALING_READER} needs a school from 1 to 6, '
+                             f'not {entry.get("school")!r}')
+        readers[token] = entry
+    return readers
+
+
+def bonus_healing_label(class_file: dict) -> str | None:
+    entry = tooltip_readers(class_file).get(BONUS_HEALING_READER)
+    return None if entry is None else f'healing_power {entry["school"]}'
+
+
 def character_of(class_file: dict, skills: dict[int, float]) -> dict:
     return {'level': class_file['level'], 'skills': skills, 'weapon_subclass': weapon_subclass(class_file),
-            'race': class_file.get('race'), 'class_id': class_file.get('class_id')}
+            'race': class_file.get('race'), 'class_id': class_file.get('class_id'),
+            'token_reads': token_reads(class_file), 'readers': frozenset(tooltip_readers(class_file))}
 
 
 def caster_stats_from(measured: Mapping[str, float], class_file: dict,
@@ -405,4 +512,20 @@ def caster_stats_from(measured: Mapping[str, float], class_file: dict,
         sp_by_school={school: measured[spell_power_label(school)] for school in SPELL_POWER_SCHOOLS},
         stats={stat: measured[stat_label(stat)] for stat in STATS},
         known_spells=known_spells,
+        max_mana=measured.get(MAX_MANA_LABEL),
+        bonus_healing=measured_bonus_healing(measured, class_file),
         **character_of(class_file, skills))
+
+
+def max_mana_steps(texts) -> list[dict]:
+    if not any(MAX_MANA_TOKEN.search(text) for text in texts):
+        return []
+    return [measurement(MAX_MANA_LABEL, CASTER, 'max_power', power=POWER_MANA)]
+
+
+def bonus_healing_steps(class_file: dict, texts) -> list[dict]:
+    label = bonus_healing_label(class_file)
+    if label is None or not any(BONUS_HEALING_TOKEN.search(text) for text in texts):
+        return []
+    school = tooltip_readers(class_file)[BONUS_HEALING_READER]['school']
+    return [measurement(label, CASTER, 'healing_power', school=school)]

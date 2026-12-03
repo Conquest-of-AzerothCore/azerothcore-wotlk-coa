@@ -109,8 +109,10 @@ vanilla dungeon kit adds nothing: no `smart_scripts` rows from id 9000, no `coa_
 corrections of its own. Jed's and Goraluk's rows run on every difficulty.
 
 Spell damage of dungeon creatures is scaled per map and difficulty in `coa_dungeon_spell_damage`, with
-fixed per-spell factors where in-game logs showed a different value. Trash spells are softened above
-460 (Heroic) and 600 (Mythic) damage: the excess deals one twentieth. Bosses listed in `coa_dungeon_bosses`,
+fixed per-spell factors where in-game logs showed a different value. Trash spells are softened above a configurable
+threshold (default 460 Heroic via `CoA.DungeonDifficulty.Heroic.TrashSpellCap`, 600 Mythic via
+`CoA.DungeonDifficulty.Mythic.TrashSpellCap`, hot-reloadable with `.reload config`, `0` disables the cap): the excess
+deals one twentieth. Bosses listed in `coa_dungeon_bosses`,
 their summons and individually tuned spells are exempt. Dungeon creatures pay no power cost on Heroic and
 Mythic, and creatures without health regeneration spawn at full health there.
 
@@ -121,28 +123,54 @@ another spell is in progress is retried. Ascension spell effect 174 deals a perc
 Instance doors on these maps open without a key or lockpicking. Scripted doors keep opening through their
 events. `CoA.BossProbe.Enable` (default off) logs boss spell damage before multipliers for tuning.
 
-## Heroic difficulty setting
+## Heroic and Mythic difficulty settings
 
-`CoA.DungeonDifficulty.Heroic.Health`, `.PhysicalDamage` and `.MagicDamage` in `coa.conf` scale the health,
-physical damage and magic damage of creatures in every Heroic 5-man dungeon, in percent of the values above
-(default 100, range 5-1100). Normal, Mythic, Mythic+, raids, the open world, pets, totems and creatures owned or
-summoned by players are not affected. A spell counts as physical when its school includes Physical. Damage follows
-a `.reload config` at once; health is applied when a creature spawns, so creatures already alive keep theirs until
-they respawn. The setting works whatever `CoA.DungeonTuning.Enable` says, and the per-instance `.mythic damage` and
-`.mythic health` test tuning multiplies on top of it. The defaults keep the values calibrated from Ascension live;
-raising them is a deliberate deviation for a realm that finds Heroic too easy. The `heroic-difficulty-*` gameplay
-scenarios check the default and a configured realm (`dungeon_difficulty` scenario key).
+`CoA.DungeonDifficulty.Heroic.Health`, `.PhysicalDamage` and `.MagicDamage` in `coa.conf`, and the matching
+`CoA.DungeonDifficulty.Mythic.Health`, `.PhysicalDamage` and `.MagicDamage` keys, scale the health, physical damage
+and magic damage of creatures in Heroic and Mythic 5-man dungeons in percent of the values above (default 100, range
+5-1100). Normal, raids, the open world, pets, totems and creatures owned or summoned by players are not affected. A
+spell counts as physical when its school includes Physical. Ascension percentage-of-max-health spells (effect 174 with
+`MiscValue != 1`, such as Vicious Bite and Life Steal) are excluded from damage scaling. Damage follows a
+`.reload config` at once; health is applied when a creature spawns, so creatures already alive keep theirs until they
+respawn. Both tiers work whatever `CoA.DungeonTuning.Enable` says, and the per-instance `.mythic damage` and
+`.mythic health` test tuning multiplies on top of them. The defaults keep the values calibrated from Ascension live;
+raising them is a deliberate deviation for a realm that finds Heroic or Mythic too easy.
 
-`CoA.DungeonDifficulty.Heroic.MapHealth`, `.MapPhysicalDamage` and `.MapMagicDamage` set a value per dungeon, as
+`CoA.DungeonDifficulty.Heroic.TrashSpellCap` (default 460) and `CoA.DungeonDifficulty.Mythic.TrashSpellCap` (default 600)
+configure the trash spell soft cap applied before the difficulty damage multipliers (`0` disables the cap, hot-reloadable
+on `.reload config`).
+
+Because Mythic and Mythic+ share dungeon difficulty 2 (`DUNGEON_DIFFICULTY_EPIC`),
+`CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus` controls whether Mythic+ keystone runs inherit the Mythic settings:
+`1` (default) lets Mythic+ multiply on top of the Mythic percentages (including the Mythic boss percentages below),
+while `0` restricts them to Mythic 0 and restores the pre-config spawn health of already-present creatures when a
+keystone run starts (`OnMythicPlusStart`).
+
+The `heroic-difficulty-*` and `mythic-difficulty-*` gameplay scenarios (including `*-difficulty-boss-overrides`) check
+defaults, configured realms, per-map overrides, boss multipliers, `TrashSpellCap`, `IsHealthShare` exclusion and both
+`apply_to_mythic_plus` modes (`dungeon_difficulty` scenario key).
+
+`CoA.DungeonDifficulty.Heroic.MapHealth`, `.MapPhysicalDamage`, `.MapMagicDamage` and
+`CoA.DungeonDifficulty.Mythic.MapHealth`, `.MapPhysicalDamage`, `.MapMagicDamage` set a value per dungeon, as
 `mapId:percent` entries in the notation of `CoA.CreatureScaling.MapHealth` (`"34:150 36:120"`, separated by
-spaces and/or `;`). An entry replaces the global value of that kind for that map, it does not multiply it; a kind without an entry
-keeps the global value. They default to empty and share the range 5-1100. Only plain numbers count: a malformed
-entry, or one that is not above 0, is logged as an error at load and ignored. A `.reload config` replaces the
-overrides like the global values: damage at once, health for creatures spawned afterwards. While no override is
-configured, a Heroic hit takes no lock and does no lookup.
+spaces and/or `;`). An entry replaces the global value of that kind for that tier and map, it does not multiply it; a
+kind without an entry keeps the tier's global value. They default to empty and share the range 5-1100. Only plain
+numbers count: a malformed entry, or one that is not above 0, is logged as an error at load and ignored. A
+`.reload config` replaces the overrides like the global values: damage at once, health for creatures spawned afterwards.
+While no override is configured for a tier, a hit takes no lock and does no lookup.
 
-These 55 non-raid instance maps of `Map.dbc` have a Heroic row in the server's `MapDifficulty.dbc` and a Heroic
-row in `LFGDungeons.dbc` (data set `/srv/coa/server-data/dbc`, read 2026-11-30):
+`CoA.DungeonDifficulty.Heroic.BossHealth`, `.BossPhysicalDamage`, `.BossMagicDamage` and
+`CoA.DungeonDifficulty.Mythic.BossHealth`, `.BossPhysicalDamage`, `.BossMagicDamage` (default 100, range 5-1100)
+add a boss-only multiplier on top of the tier's effective base percentages (and `.mythic` test tuning). Their matching
+`MapBossHealth`, `MapBossPhysicalDamage` and `MapBossMagicDamage` keys (default empty, same `mapId:percent` format)
+replace the global `Boss*` value for the listed maps and stack on top of the map's effective base value. A creature
+counts as a boss when it has `IsDungeonBoss()` (from `instance_encounters`), rank 3 (`CREATURE_ELITE_WORLDBOSS`), or an
+entry listed in `coa_dungeon_bosses`; non-boss trash and summoned adds keep the base settings. When no boss percentage or
+map boss override is set for a tier, the hit/spawn path keeps the lock-free fast path without checking boss identity.
+Damage boss settings take effect immediately on `.reload config`, and health boss settings apply on subsequent spawns.
+
+These 55 non-raid instance maps of `Map.dbc` have both Heroic and Mythic rows in the server's `MapDifficulty.dbc` and
+`LFGDungeons.dbc` (data set `/srv/coa/server-data/dbc`, read 2026-12-01; identical 55-map set for both tiers):
 
 | Map id | Dungeon |
 | --- | --- |
@@ -208,9 +236,10 @@ Notes on the table:
 - The Heroic rows of maps 553 and 554 list 0 players; their `Map.dbc` row says 5.
 - Names are the `Map.dbc` English names. Several maps hold more than one `LFGDungeons.dbc` entry (wings,
   such as Scarlet Monastery or Dire Maul), and all of them share the map id.
-- 115 non-raid instance maps in all have a Heroic `MapDifficulty.dbc` row. The 55 above are those with a Heroic
-  `LFGDungeons.dbc` entry, minus map 908 (The Frozen Reach, a 15-player row). The other 59 have no such entry and
-  are not listed: map 598 (Sunwell Fix, Unused), development and test maps, one-player maps and open-world zone
-  instances (666, 820, 821, 922, 933, 934, 938-941, 960, 961, 970-972 and the ids from 1760 to 1807 among them). The
-  setting and the overrides still apply to them if they are entered on Heroic, because the code tests only the map
-  type and the difficulty.
+- 115 non-raid instance maps in all have a Heroic `MapDifficulty.dbc` row and 114 have a Mythic row (differing
+  only by unused map 598, `Sunwell Fix (Unused)`, which lacks a Mythic row). The 55 above are those with a matching
+  Heroic/Mythic `LFGDungeons.dbc` entry, minus map 908 (The Frozen Reach, a 15-player row). The remaining maps have no
+  such entry and are not listed: map 598, development and test maps, one-player maps and open-world zone instances
+  (666, 820, 821, 922, 933, 934, 938-941, 960, 961, 970-972 and the ids from 1760 to 1807 among them). The settings and
+  the overrides still apply to them if they are entered on Heroic or Mythic, because the code tests only the map type
+  and the difficulty.

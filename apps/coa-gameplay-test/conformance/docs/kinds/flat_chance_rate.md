@@ -13,24 +13,91 @@ counts `trial` and `event` reads, before `talents` (default `spell`) are learned
 
 A cycle follows `layout`, a list of `{"do": ...}` steps: `trigger` (the `caster_health_pct` and `attempt_auras`
 fixtures, the power and cooldown fixtures, the cast at `trigger_target`, a wait of `wait_ms`, then with
-`stop_trigger_aura` the trigger aura removed from the dummy), `setup` (a real `setup` cast every `setup.every`
-cycles, then `wait_ms`), `start` and `end` (the reads of one cycle, for a counter that belongs to one creature), and
-`wait`. Without `layout` a cycle is `setup` (with `setup_wait_ms`, when there is a setup) then `trigger` (with
-`cast_wait_ms`). Without `start`/`end` the reads bracket each arm. `unlearned` may name another `setup` and creature
-`entry` for the control, when the treatment's creature exists only with the talent (Viper Ward 707329).
+`stop_trigger_aura` the trigger aura removed from the dummy), `setup` (optional `auras` set before the cast in the
+same format as `attempt_auras`, optional `restore_charges: true` to refill `setup.spell` charges before each setup
+cast, a real `setup` cast every `setup.every` cycles, then `wait_ms`, optional `verify_aura: true` to read
+`setup.spell`'s aura on `setup.target` after the setup wait and void the arm if not `1`, and optional `stop_aura: true`
+to remove `setup.spell` from `setup.target` at the end of each cycle after `end` reads; `stop_aura`, `restore_charges`
+and `verify_aura` require `every: 1`), `start` and `end` (the reads of one cycle, for a counter that belongs to one
+creature or a per-cycle point-in-time `aura` or `spell_charges` event), and `wait`. Without `layout` a cycle is `setup`
+(with `setup_wait_ms`, when there is a setup) then `trigger` (with `cast_wait_ms`). Without `start`/`end` the reads
+bracket each arm. `unlearned` may name another `setup` and creature `entry` for the control, when the treatment's
+creature exists only with the talent (Viper Ward 707329).
 
-Reads: `trial` is `spell_damage_count` (with `periodic` and `target`), `spell_heal_count` (with `target`),
+Reads: `trial` is `spell_damage_count` (with `periodic`, `critical` and `target`), `spell_heal_count` (with `target`),
 `spell_cast_count`, `owned_creature_spell_cast_count` (with `entry`), or a creature's melee count read by `entry`
 alone, no `spell` (ADR 1380): `pet_melee_hits` (its landed swings: crits, glancing and plain hits) or
 `pet_melee_swings` (every swing), both recorded from the attacker state updates the caster sees
 (`CoAGameplayTest.cpp` `meleeOutcomesByAttacker`), for a chance per hit of a summoned creature (Pecking 570737,
-War Falcon 50393); `event` is `spell_cast_count`,
-`owned_creature_summon_count` (with `entry`) or `owned_creature_spell_cast_count` (with `entry`). Every cast must be
+War Falcon 50393); `event` is `spell_cast_count`, `spell_energize_count`, `spell_cooldown_modify_count`,
+`owned_creature_summon_count` (with `entry`), `owned_creature_spell_cast_count` (with `entry`), `spell_charges` (with
+`spell` and no `target`, requires `start` and `end` in `layout`; reads the caster's restored charge pool once per
+stream up front, requires every segment to start strictly below the pool so a charge was spent, alerts if charges fall
+between `start` and `end`, and counts restored charges `end - start`), or `aura` (with `spell` and optional `target`,
+read on `target` cast by `caster` when `target` is `dummy`; requires `start` and `end` in `layout` and checks per
+segment that `start == 0` and `end >= start`, returning `unmeasured` otherwise). Every cast must be
 spaced by its cast time and global cooldown (`stack_chance_rate.minimum_wait_ms`), a costed cast names its power,
 and the talents are never learned up front.
 
+`also_spells` (a list of spell ids on a `spell_damage_count` trial, ADR 1450, provisional) sums the landed hits of
+those spells into the trials: each is read with the trial's target and periodic filter wherever the trial is read
+(`<trial label> <spell>`), and the judge adds their differences. It is for a chance that a triggered hit rolls again,
+a chain: Shadowsong's Mandate 805439 rolls on every damaging critical strike, the Warden's Blade 805508 hits it
+triggers included, so the trials are the Sentinel Glaive 800506 hits plus the Warden's Blade hits and the events the
+Warden's Blade casts. Refused on the event, another trial metric, an empty or repeated list, the trial spell itself,
+and with `charge_slots`. An entry without it is unchanged.
+
+`critical` (a boolean on a `spell_damage_count` or `spell_heal_count` trial, ADR
+[1467](../../../../../docs/adr/1467-a-flat-chance-can-be-certain-over-critical-trials.md), provisional) puts the
+harness `critical` filter on every trial read, the `also_spells` reads included: with `true` the trials are the
+critical hits only, for a chance that rolls on critical strikes without forcing every hit to crit. Refused on the event,
+another trial metric and a non-boolean. An entry without it is unchanged.
+
+`chance_pct: 100` with `bonus_pct` (ADR 1467, provisional) states a certain chance: a bonus that lifts a base chance to
+100% (Highest Order 680771, +60% on the 40% of Shadowsong's Mandate 805439). `bonus_pct` is the stated bonus and only
+sets the band: the G-19 band of the bonus (3 points for +60) bounds the treatment, judged on the pooled trials of every
+part (no between-part interval: a certain rate has no spread). One trial without its event alerts; with every event
+present, the Wilson 99% lower bound `n / (n + z^2)` must reach 1 minus the band, so the arm needs
+`ceil(z^2 (1 - band) / band)` trials (215 for +60) and generation refuses fewer. `bonus_pct` is refused without
+`chance_pct` 100 and required with it. The control arm is unchanged (no event before the talents). Natural crits
+with `critical: true` end a chain that the 100% chance would otherwise repeat on every forced crit.
+
+`charge_slots` (`{"spell", "spend", "power"}`, ADR 1447, provisional) counts restored charges of a spell with native
+charges as the events, for a chance to refresh a charge (Star-Guided Arrows 524642, Trueshot 520590). The `event` is
+then `spell_charges` of that spell and the layout holds one `charges` step before its `start` read: the harness
+`restore_charges`, then `spend` real casts of the spell at the dummy (each after a `set_power` to `power` when given,
+and a wait of its cast and global cooldown), then the step's `wait_ms`. The charge count and recovery come from
+`SpellCharges.dbc` and `SpellChargesCategory.dbc` (the server reads the same tables, `AscensionClassMechanics.cpp`
+`ClientSpellCharges`). Generation refuses a spell without a charge row, `spend` above the maximum or below
+`trials_per_cycle`, and a window from the spent charge to the `end` read that reaches the recovery time (a natural
+recovery would count as an event). The judge makes a part `unmeasured` when a cycle's `start` read is not the
+maximum minus `spend` or a cycle has more trials than open slots, and alerts when a cycle restores more charges than
+it had trials. An entry without `charge_slots` is unchanged.
+
+`charge_slots.target_auras` (`[[aura, stacks], ...]`, ADR 1455, provisional) has the caster set those auras on the dummy
+right before each spending cast, for a spell refused without a state on its target: Trueshot 520590 needs a Scattered
+Star 804378 on the dummy (`SPELL_FAILED_TARGET_AURASTATE` 111 otherwise), while the layout's one `setup` keeps the star
+for the trigger spell. Without the key the charge step is unchanged.
+
+`charge_slots.own_trials: true` (ADR 1463, provisional) is for a spending cast whose own hit is a trial of the same
+chance: a Trueshot with a Scattered Star on its target deals the star hit 804995, which may refresh the charge it just
+spent before a `start` read placed after the spends (lot S runs read 2 charges where 1 was expected). The layout then
+has no `trigger` and puts the `charges` step after the `start` read; the harness `restore_charges` moves to right
+before that read, so the window opens at the maximum and holds the `spend` casts, each with its own trial
+(`trials_per_cycle` up to `spend`). Each spend opens the slot its own hit may refill, so no trial meets a full bar.
+The restored charges of a cycle are its end read less its start read plus `spend`; the judge makes a part
+`unmeasured` when a start read is not the maximum, and the other checks are unchanged. `trigger_spell` names the
+charge spell (it is learned, not cast). Without the key the layout rules are unchanged.
+
+Any refused cast of the charge spell in a part (a native cast failure in the result, ADR
+[1466](../../../../../docs/adr/1466-a-refused-charge-spend-is-unmeasured.md), provisional) makes the verdict
+`unmeasured`: a refused spend keeps a charge that the end read would count as restored. Lot S run h08 read one restore
+per cycle without the talent because every second Trueshot was refused with `SPELL_FAILED_TARGET_AURASTATE` (111).
+
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
-sets those ratings on the caster for both arms of every part, for a chance that a rating raises. With it,
+sets those ratings on the caster for both arms of every part, for a chance that a rating raises; with `streams`,
+every stream's caster carries them, with the class file's `ratings` (ADR
+[1465](../../../../../docs/adr/1465-every-stream-caster-keeps-the-entry-ratings.md), provisional). With it,
 `rating_bonus` (`{"rating": CombatRating, "expected_pct": n, "tolerance": n}`) reads `combat_rating_bonus` of that
 rating once per part, after the learns; a part whose bonus is missing or off the stated percentage points by more
 than the tolerance makes the verdict `unmeasured` (the fixture is not the stated arm). The entry's `chance_pct` is

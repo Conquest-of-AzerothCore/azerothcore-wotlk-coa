@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "name": "Combat ends 3 s after a completed dungeon goes quiet",
+  "contract": [
+    "Reports #10924, #13286 and #11668: after the final boss a player stays in combat with nothing fighting them.",
+    "Once a 5-man dungeon is completed, a player in it who has neither dealt nor taken damage for 3 s leaves combat.",
+    "A golem engages the player and stops swinging: before completion the combat holds, after Edwin VanCleef's",
+    "credit it ends within 5 s. A golem that keeps hitting keeps the player in combat."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is in the Deadmines",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 36
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "as": "golem",
+      "entry": 36,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "label": "The golem engages the player",
+      "actor": "golem",
+      "target": "hero"
+    },
+    {
+      "action": "creature_attack",
+      "label": "... and stops swinging at once, so the player stays in combat without damage",
+      "actor": "golem",
+      "stop": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is in combat",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: before the dungeon is completed, 5 s without damage keep the combat",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "encounter_credit",
+      "label": "Edwin VanCleef completes the dungeon",
+      "actor": "hero",
+      "entry": 639
+    },
+    {
+      "action": "assert",
+      "label": "After completion, 3 s without damage dealt or taken end the combat",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "creature_attack",
+      "label": "The golem melees the player again",
+      "actor": "golem",
+      "target": "hero"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a real fight starts combat again",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: while the golem keeps hitting, the combat is not ended",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1
+    }
+  ]
+}

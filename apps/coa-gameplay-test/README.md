@@ -392,12 +392,13 @@ jumps ahead to it, and the real clock runs the case in single mode with a fixed 
 `realm_local_start`. Optional `creature_scaling: true` enables CoA creature scaling with its built-in multipliers
 for that case, whatever the module config says, and restores the configured state when the case ends; the batch
 runs such a case exclusively because the setting is process-global. Optional
-`dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` replaces the
-`CoA.DungeonDifficulty.Heroic.*` percentages for that case (an omitted field is 100, each 5-1100) and is likewise
-run exclusively. `"maps": {"34": {"health": 150, "physical_damage": 200, "magic_damage": 50}}` inside `heroic`
-replaces the `CoA.DungeonDifficulty.Heroic.Map*` overrides, one object per map id with each field optional (an omitted
-one falls back to the global value). A creature summoned by a player is never scaled, so summon a measured creature
-with `unowned`.
+`dungeon_difficulty: {"heroic": {"health": 150, "physical_damage": 200, "magic_damage": 50, "boss_health": 200, "boss_physical_damage": 150, "boss_magic_damage": 125, "trash_spell_cap": 460}, "mythic": {"health": 150, "apply_to_mythic_plus": true}}` replaces the
+`CoA.DungeonDifficulty.{Heroic,Mythic}.*` percentages (`Health`, `PhysicalDamage`, `MagicDamage`, `BossHealth`, `BossPhysicalDamage`, `BossMagicDamage`) and `TrashSpellCap` (`0` = off) for that case (omitted
+percentage fields default to `100`, each `5-1100`, `apply_to_mythic_plus` defaults to `true`) and is likewise run
+exclusively. `"maps": {"34": {"health": 150, "physical_damage": 200, "magic_damage": 50, "boss_health": 125, "boss_physical_damage": 300, "boss_magic_damage": 25}}` inside `heroic` or `mythic`
+replaces the corresponding `CoA.DungeonDifficulty.{Heroic,Mythic}.Map*` and `MapBoss*` overrides, one object per map id with each
+field optional (an omitted one falls back to that tier's global value; boss multipliers multiply on top of the effective base value for dungeon bosses only). A creature summoned by a player is never scaled,
+so summon a measured creature with `unowned`, or bind an existing database spawn with `bind_nearby`.
 Optional
 `vanity_ownership: {"unlock_all": false, "starter_items": [98457]}` replaces `CoA.UnlockAllVanity` and
 `CoA.StarterVanityItems` for that case in the same way, and is likewise run exclusively. Optional
@@ -505,8 +506,8 @@ world phase (mask 1) automatically runs exclusively, including in an exploratory
 separate creature text with
 area, zone or map range, which `system_messages` counts.
 
-The native fixture-cleanup companion cases also reserve the same phase to observe a deterministic case
-boundary. They use the accelerated clock and normal queue without slower or isolated retries.
+The native fixture-cleanup and lane leftover-summon companion cases also reserve the same phase to observe a
+deterministic case boundary. They use the accelerated clock and normal queue without slower or isolated retries.
 
 Creatures require `id`, player `owner` and template `entry`. Optional `distance` offsets X from their owner
 (default 3 yards); `faction`, `level`, `health` default to 14, 80, 100000. They retain template data and AI,
@@ -599,6 +600,7 @@ assert stable maximums and final levels when testing damage coefficients.
 | `use_gameobject` | `actor`, `entry`: native use request for the actor's single nearby owned gameobject. |
 | `voidportal` | Player `actor`, `op` `force` with `group` and `spawn`, or `op` `roll` with `success`: put the one realm-wide Void Portal on that configured point as a point rotation does, or replace the next proximity roll; the manager is process-global, so the case runs exclusively. |
 | `summon` | Player `actor`, `as`, `entry`, optional `distance` (yards along +x, default 5) and `ai_action` (an integer passed to the creature AI's `DoAction`, for a scripted step such as finishing a boss intro) and `unowned` (`true` summons through the map without a summoner, so the creature is not player-created and is treated like a world spawn): summon a creature into the actor's map and phase under the id `as`. |
+| `bind_nearby` | Player `actor`, `as`, `entry`, optional `radius` (yards, default 60): bind the nearest living creature of that entry in the actor's map and phase under the id `as` without despawning it on teardown. |
 | `summon_gameobject` | Player `actor`, `entry`, optional `distance` (yards in front, default 2) and `duration_s` (default 300; 0 keeps it until the actor logs out, and only an untimed summon counts as spawned for scripts that check it): summon a gameobject the actor owns; fails if the actor already owns one of that entry. |
 | `loot_gameobject` | Player `actor`, `entry`: open the loot of the actor's single owned chest as a successful open-lock cast does, so chest loot is generated for that player. Lock, key and skill checks are not exercised. |
 | `mapless_loot_hook` | Player `actor`, `store` (`mail`/`gameobject`): test registered loot hooks without a map. |

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Mythic dungeon difficulty: the default 100% leaves Mythic creatures and the 600 trash cap unchanged",
+  "contract": [
+    "With CoA.DungeonDifficulty.Mythic.* at their default 100 and CoA.DungeonDifficulty.Mythic.TrashSpellCap at 600",
+    "(no dungeon_difficulty key), a Mythic Stockade instance (map 34, Ascension difficulty request 2 =",
+    "DUNGEON_DIFFICULTY_EPIC) keeps its calibrated values. Bruegal Ironknuckle (1720, unowned map summon) spawns",
+    "with his coa_dungeon_health Mythic row 490200 and keeps 1000 from the module damage-taken hooks for melee,",
+    "Heroic Strike (78) and Fireball (133). A database-spawned Defias Prisoner (1706, trash, phase 1) keeps the",
+    "Mythic 600 trash spell soft cap on Fireball (133): 600 + (1000 - 600) / 20 = 620."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "mythic", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_phase", "actor": "mythic", "value": 1 },
+    { "action": "set_health", "actor": "mythic", "value": 5000000, "maximum": 5000000 },
+    { "action": "ascension_dungeon_difficulty_packet", "actor": "mythic", "value": 2 },
+    { "action": "wait", "ms": 250 },
+    { "action": "teleport", "actor": "mythic", "map": 34, "x": 54.23, "y": 0.28, "z": -18.34 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "CONTROL: the instance is Mythic", "actor": "mythic", "metric": "map_difficulty",
+      "equals": 2 },
+    { "action": "summon", "actor": "mythic", "entry": 1720, "as": "bruegal", "distance": 30, "unowned": true },
+    { "action": "bind_nearby", "actor": "mythic", "entry": 1706, "as": "prisoner", "radius": 60 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "Mythic Bruegal keeps his coa_dungeon_health value", "actor": "bruegal",
+      "metric": "max_health", "equals": 490200 },
+    { "action": "assert", "label": "Mythic melee damage is unchanged", "actor": "mythic",
+      "metric": "script_melee_damage_taken", "target": "bruegal", "equals": 1000 },
+    { "action": "assert", "label": "Mythic physical spell damage is unchanged", "actor": "mythic",
+      "metric": "script_spell_damage_taken", "spell": 78, "target": "bruegal", "equals": 1000 },
+    { "action": "assert", "label": "Mythic magic spell damage is unchanged", "actor": "mythic",
+      "metric": "script_spell_damage_taken", "spell": 133, "target": "bruegal", "equals": 1000 },
+    { "action": "assert", "label": "Mythic trash Fireball keeps the default 600 soft cap (620)", "actor": "mythic",
+      "metric": "script_spell_damage_taken", "spell": 133, "target": "prisoner", "equals": 620 }
+  ]
+}

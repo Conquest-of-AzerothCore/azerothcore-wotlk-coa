@@ -10,6 +10,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'coa-dbc'))
 from inspect_dbc import DataSet
 from streamed import streamed_field
 
+MAX_MANA_VARIABLE = 'POWER1'
+BONUS_HEALING_READER = 'BH'
+DAMAGE_MULTIPLIER_READER = 'f'
 SPELL_POWER_SCHOOLS = {'sph': 1, 'spfi': 2, 'spn': 3, 'spfr': 4, 'sps': 5, 'spa': 6}
 EFFECTIVE_STATS = {'STR': 0, 'AGI': 1, 'STA': 2, 'INT': 3, 'SPI': 4}
 EFFECT_DIGITS = '123'
@@ -36,6 +39,19 @@ CHARACTER_LEVEL_ATTRIBUTE_EX2 = 0x1000000
 SKILL_PER_LEVEL = 5
 AMPLITUDE_LETTERS = 'tT'
 CHAIN_TARGET_LETTERS = 'xX'
+MISC_VALUE_LETTERS = 'qQ'
+PROC_CHARGES_LETTERS = 'nN'
+FIRST_EFFECT_LETTERS = 'aA' + CHAIN_TARGET_LETTERS + MISC_VALUE_LETTERS
+FIRST_EFFECT_DIGIT = '1'
+MISC_VALUE = 'misc_value'
+FIRST_EFFECT = 'first_effect'
+CHAIN_TARGETS = 'chain_targets'
+PROC_CHARGES = 'proc_charges'
+NUMBERLESS_CONDITIONALS = 'numberless_conditionals'
+BONUS_HEALING = 'bonus_healing'
+PER_LEVEL_MAX_LEVEL = 'per_level_max_level'
+TOKEN_READS = frozenset({MISC_VALUE, FIRST_EFFECT, CHAIN_TARGETS, PROC_CHARGES, NUMBERLESS_CONDITIONALS,
+                         BONUS_HEALING, PER_LEVEL_MAX_LEVEL})
 FIRST_PROC_FLAG = 1
 FIRST_PROC_FLAG_PERIOD_MS = 5000
 HASTED_PERIOD_ATTRIBUTE_EX5 = 0x2000
@@ -89,6 +105,9 @@ class CasterStats:
     class_id: int | None = None
     known_spells: frozenset[int] = field(default_factory=frozenset)
     bonus_healing: float | None = None
+    token_reads: frozenset[str] = field(default_factory=frozenset)
+    max_mana: float | None = None
+    readers: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -258,6 +277,9 @@ class Records:
             raise Unreadable(f'EffectAmplitude[{effect}] {amplitude} of spell {spell_id}')
         return float(amplitude)
 
+    def damage_multiplier(self, spell_id: int, effect: int) -> float:
+        return float(self.field('Spell', spell_id, f'EffectDamageMultiplier[{effect}]'))
+
     def radius(self, spell_id: int, effect: int) -> float:
         index = self.field('Spell', spell_id, f'EffectRadiusIndex[{effect}]')
         return float(self.field('SpellRadius', index, 'RadiusMin'))
@@ -411,6 +433,9 @@ class Tooltip:
         self.variable_cache: dict[int, dict[str, Variable]] = {}
         self.variables = self.variables_for(spell_id)
 
+    def reads(self, name: str) -> bool:
+        return name in self.caster.token_reads
+
     def variables_for(self, spell_id: int) -> dict[str, Variable]:
         if spell_id not in self.variable_cache:
             self.variable_cache[spell_id] = {}
@@ -478,7 +503,13 @@ class Tooltip:
         per_level = self.records.per_level(spell_id, effect)
         if per_level == 0:
             return 0.0
-        return per_level * self.records.levels_above_base(spell_id, self.caster.level)
+        return per_level * self.records.levels_above_base(spell_id, self.per_level_points_level(spell_id))
+
+    def per_level_points_level(self, spell_id: int) -> int:
+        max_level = self.records.field('Spell', spell_id, 'MaxLevel')
+        if self.reads(PER_LEVEL_MAX_LEVEL) and 0 < max_level < self.caster.level:
+            return max_level
+        return self.caster.level
 
     def points_level(self, spell_id: int, named: bool) -> int:
         if named and self.records.field('Spell', spell_id, 'AttributesEx2') & CHARACTER_LEVEL_ATTRIBUTE_EX2:
@@ -503,6 +534,8 @@ class Tooltip:
             return self.school_spell_power(SPELL_POWER_SCHOOLS.values())
         if name in ('BH', 'bh') and self.caster.bonus_healing is not None:
             return self.caster.bonus_healing
+        if name == MAX_MANA_VARIABLE and self.caster.max_mana is not None:
+            return self.caster.max_mana
         if name.lower() in SPELL_POWER_SCHOOLS and name in (name.lower(), name.upper()):
             return self.school_spell_power([SPELL_POWER_SCHOOLS[name.lower()]])
         if name in ('PL', 'pl'):
@@ -521,9 +554,20 @@ class Tooltip:
                 return self.records.amplitude_ms(spell_id, effect), None, None
             return (self.effect_points(spell_id, effect, upper=name[0] == 'M'), self.own_effect(spell_id, effect),
                     spell_id)
+        if (len(name) == 2 and name[0] == DAMAGE_MULTIPLIER_READER and name[1] in EFFECT_DIGITS
+                and DAMAGE_MULTIPLIER_READER in self.caster.readers):
+            spell_id = self.spell_reference(digits)
+            return self.records.damage_multiplier(spell_id, int(name[1]) - 1), None, None
         if len(name) == 2 and name[0] in CHAIN_TARGET_LETTERS and name[1] in EFFECT_DIGITS:
             spell_id = self.spell_reference(digits)
             return float(self.records.field('Spell', spell_id, f'EffectChainTarget[{int(name[1]) - 1}]')), None, None
+        if (len(name) == 2 and name[0] in MISC_VALUE_LETTERS and name[1] in EFFECT_DIGITS
+                and self.reads(MISC_VALUE)):
+            spell_id = self.spell_reference(digits)
+            return float(self.records.field('Spell', spell_id, f'EffectMiscValue[{int(name[1]) - 1}]')), None, None
+        if name in PROC_CHARGES_LETTERS and self.reads(PROC_CHARGES):
+            spell_id = self.spell_reference(digits)
+            return float(self.records.field('Spell', spell_id, 'ProcCharges')), None, None
         if name[:-1].lower() == 'ppl' and name[-1:] in EFFECT_DIGITS:
             spell_id = self.spell_reference(digits)
             effect = int(name[-1]) - 1
@@ -630,6 +674,9 @@ class Tooltip:
         if chained:
             return end, Readout([], [unreadable_entry(
                 text[start:end], Unreadable(f'{text[start:end]} chains a nested $? conditional, not read'))])
+        if self.reads(NUMBERLESS_CONDITIONALS) and self.numberless(text[true_start + 1:true_end]) and (
+                false_end < 0 or self.numberless(text[false_start + 1:false_end])):
+            return end, Readout([], [])
         match = SINGLE_CONDITION.fullmatch(text[cond_start:true_start])
         if not match:
             return end, Readout([], [unreadable_entry(
@@ -640,6 +687,10 @@ class Tooltip:
         else:
             chosen = text[false_start + 1:false_end] if false_end >= 0 else ''
         return end, self.read(chosen)
+
+    def numberless(self, branch: str) -> bool:
+        readout = self.read(branch)
+        return '$' not in branch and not readout.values and not readout.unreadable
 
     def expression_token(self, text: str, start: int) -> tuple[int, Displayed | Unreadable | None]:
         close = text.find('}', start)
@@ -687,6 +738,8 @@ class Tooltip:
 
     def spell_token_value(self, match, scaled, text: str, end: int) -> tuple[float, int | None, str, int | None]:
         letter, digit = match.group('letter'), match.group('digit')
+        if not digit and letter in FIRST_EFFECT_LETTERS and self.reads(FIRST_EFFECT):
+            digit = FIRST_EFFECT_DIGIT
         spell_id = self.spell_reference(match.group('spell'))
         if letter in POINTS_LETTERS and digit and digit in EFFECT_DIGITS:
             effect = int(digit) - 1
@@ -724,7 +777,13 @@ class Tooltip:
             return self.records.duration_ms(spell_id), None, 'duration_ms', None
         if letter in 'uUiI':
             return self.spell_counter(spell_id, letter.lower()), None, 'count', None
-        if self.standalone_chain_targets and letter in CHAIN_TARGET_LETTERS and digit and digit in EFFECT_DIGITS:
+        if letter in MISC_VALUE_LETTERS and digit and digit in EFFECT_DIGITS and self.reads(MISC_VALUE):
+            misc_value = self.records.field('Spell', spell_id, f'EffectMiscValue[{int(digit) - 1}]')
+            return float(misc_value), None, MISC_VALUE, None
+        if letter in PROC_CHARGES_LETTERS and not digit and self.reads(PROC_CHARGES):
+            return float(self.records.field('Spell', spell_id, 'ProcCharges')), None, 'count', None
+        if ((self.standalone_chain_targets or self.reads(CHAIN_TARGETS)) and letter in CHAIN_TARGET_LETTERS
+                and digit and digit in EFFECT_DIGITS):
             effect = int(digit) - 1
             return float(self.records.field('Spell', spell_id, f'EffectChainTarget[{effect}]')), None, 'count', None
         raise Unreadable

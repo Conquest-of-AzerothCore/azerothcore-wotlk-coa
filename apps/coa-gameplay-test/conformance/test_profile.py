@@ -8,13 +8,14 @@ from unittest import mock
 from classes import RANK_SLOTS, class_spells, class_type_ids, dataset, table_rows
 from hits import Unmodelled, records_of, reference_hit_model, weapon_note
 import profile
-from profile import (ATTACK_FIELDS, EQUIP_FIELDS, MAIN_HAND, OFF_HAND, RANGED, WEAPON_REQUIREMENT_FIELDS, armed,
+from profile import (ATTACK_FIELDS, EQUIP_FIELDS, FORM_BEFORE_POWER, MAIN_HAND, OFF_HAND, RANGED,
+                     WEAPON_REQUIREMENT_FIELDS, armed, check_form_before_power, hoisted_forms,
                      SERVER_INVENTORY_MASKS, WEAPON_SET_SPELLS, attack_hand, base_steps, check_server_inventory_masks,
                      check_weapon_set_relearns, check_weapon_set_spells, check_weapon_sets, class_file_among,
                      for_entry, load_class_file, load_fixture_class_file, server_requirement, skill_label, unfit_reason,
                      weapon_set_unfit_reason)
 from tooltip import DataSet
-from values import armed_for, equip_requirement, weapon_requirement
+from values import armed_for, equip_requirement, sizing_stats, structure_stats, weapon_requirement
 
 DBC_DIR = Path('/srv/coa/server-data/dbc')
 HEADER = Path(__file__).resolve().parents[3] / 'src/server/coa/AscensionSpellProgressionData.h'
@@ -22,6 +23,7 @@ ITEM_RECORD = struct.Struct('<3i')
 
 TEMPLAR_CLASS_ID = 19
 WITCH_HUNTER_CLASS_ID = 15
+STARCALLER_CLASS_ID = 26
 BLACK_KNIGHT, INQUISITION, BOLTSLINGER, HOUNDMASTER = 'Black Knight', 'Inquisition', 'Boltslinger', 'Houndmaster'
 TAB_WEAPON_SETS = {39: BOLTSLINGER, 40: HOUNDMASTER, 41: INQUISITION, 94: BLACK_KNIGHT}
 SCIMITAR, ZWEIHANDER, HEAVY_CROSSBOW, GUN = 2027, 2529, 15809, 3025
@@ -71,6 +73,73 @@ def learned_before_first_equip(steps):
 
 def learned(steps):
     return [step['spell'] for step in steps if step['action'] == 'learn']
+
+
+class MaxManaTest(unittest.TestCase):
+    MEASURED = {'attack_power': 1.0, 'ranged_attack_power': 2.0,
+                **{profile.spell_power_label(school): 3.0 for school in profile.SPELL_POWER_SCHOOLS},
+                **{profile.stat_label(stat): 4.0 for stat in profile.STATS}}
+
+    def test_a_power1_token_adds_one_maximum_mana_read(self):
+        self.assertEqual(profile.max_mana_steps(['${$m1+$POWER1*0.03}', '$s2']), [
+            {'action': 'assert', 'label': 'max_power 0', 'actor': 'caster', 'metric': 'max_power', 'power': 0,
+             'min': -profile.UNBOUNDED, 'max': profile.UNBOUNDED}])
+
+    def test_other_tokens_add_no_read(self):
+        for texts in ([], ['$s1', '${$m1+$SP*0.3}'], ['${$POWER10*2}'], ['${$m1+$power1*0.1}']):
+            with self.subTest(texts=texts):
+                self.assertEqual(profile.max_mana_steps(texts), [])
+
+    def test_the_measured_maximum_mana_reaches_the_caster_stats(self):
+        class_file = {'level': 60}
+        self.assertIsNone(profile.caster_stats_from(self.MEASURED, class_file).max_mana)
+        caster = profile.caster_stats_from({**self.MEASURED, 'max_power 0': 2566.0}, class_file)
+        self.assertEqual(caster.max_mana, 2566.0)
+
+
+class TooltipReadersTest(unittest.TestCase):
+    MEASURED = MaxManaTest.MEASURED
+    OPTED = {'level': 60, 'tooltip_readers': [{'token': 'BH', 'school': 6, 'reason': 'server'},
+                                              {'token': 'f', 'reason': 'dbc'}]}
+    PLAIN = {'level': 60}
+
+    def test_an_opted_in_class_reads_bonus_healing_of_its_school(self):
+        self.assertEqual(profile.bonus_healing_steps(self.OPTED, ['${$m1+$BH*.87}', '$s2']), [
+            {'action': 'assert', 'label': 'healing_power 6', 'actor': 'caster', 'metric': 'healing_power',
+             'school': 6, 'min': -profile.UNBOUNDED, 'max': profile.UNBOUNDED}])
+        self.assertEqual(len(profile.bonus_healing_steps(self.OPTED, ['${($m1+0+$bh*0.27)*2}'])), 1)
+
+    def test_no_bonus_healing_read_without_the_token_or_the_opt_in(self):
+        for class_file, texts in ((self.OPTED, ['$s1', '${$m1+$SP*0.3}', '${$m1+$Bh*0.5}', '${$BHX}']),
+                                  (self.PLAIN, ['${$m1+$BH*.87}'])):
+            with self.subTest(class_file=class_file, texts=texts):
+                self.assertEqual(profile.bonus_healing_steps(class_file, texts), [])
+
+    def test_the_measured_bonus_healing_reaches_only_an_opted_in_caster(self):
+        measured = {**self.MEASURED, 'healing_power 6': 321.0}
+        opted = profile.caster_stats_from(measured, self.OPTED)
+        self.assertEqual(opted.bonus_healing, 321.0)
+        self.assertEqual(opted.readers, frozenset({'BH', 'f'}))
+        self.assertIsNone(profile.caster_stats_from(self.MEASURED, self.OPTED).bonus_healing)
+        plain = profile.caster_stats_from(measured, self.PLAIN)
+        self.assertIsNone(plain.bonus_healing)
+        self.assertEqual(plain.readers, frozenset())
+
+    def test_structure_and_sizing_stats_hold_bonus_healing_only_when_opted_in(self):
+        self.assertIsNotNone(structure_stats(self.OPTED).bonus_healing)
+        self.assertIsNone(structure_stats(self.PLAIN).bonus_healing)
+        self.assertIsNone(sizing_stats(structure_stats(self.PLAIN)).bonus_healing)
+
+    def test_a_malformed_entry_is_refused(self):
+        for entries in ([{'token': 'POWER1'}], [{'token': 'BH'}], [{'token': 'BH', 'school': 0}],
+                        [{'token': 'f'}, {'token': 'f'}]):
+            with self.subTest(entries=entries), self.assertRaises(ValueError):
+                profile.tooltip_readers({'level': 60, 'tooltip_readers': entries})
+
+    def test_the_starcaller_opts_in_with_the_arcane_school(self):
+        readers = profile.tooltip_readers(load_class_file(STARCALLER_CLASS_ID))
+        self.assertEqual(sorted(readers), ['BH', 'f'])
+        self.assertEqual(readers['BH']['school'], 6)
 
 
 class WeaponSetChoiceTest(unittest.TestCase):
@@ -535,6 +604,94 @@ class OffHandGrantTests(unittest.TestCase):
         for grants in (707072, [0], ['707072'], [True]):
             with self.subTest(grants=grants), self.assertRaisesRegex(ValueError, 'grants'):
                 profile.off_hand_weapon({'off_hand_weapons': [{**self.WEAPON, 'grants': grants}]}, 30754)
+
+
+class TokenReadsTest(unittest.TestCase):
+    CLASS_FILE = {'level': 60, 'race': 1, 'class_id': 29}
+
+    def measured(self, healing):
+        values = {'attack_power': 1.0, 'ranged_attack_power': 1.0}
+        values.update({f'spell_power {school}': 0.0 for school in range(1, 7)})
+        values.update({f'stat {stat}': 0.0 for stat in range(5)})
+        values.update({f'healing_power {school}': amount for school, amount in zip(range(1, 7), healing)})
+        return values
+
+    def test_a_class_without_token_reads_keeps_every_switch_off(self):
+        caster = profile.caster_stats_from(self.measured([30.0] * 6), self.CLASS_FILE)
+        self.assertEqual(caster.token_reads, frozenset())
+        self.assertIsNone(caster.bonus_healing)
+        self.assertEqual(profile.healing_power_steps(self.CLASS_FILE), [])
+
+    def test_an_unknown_token_read_is_refused(self):
+        with self.assertRaises(ValueError):
+            profile.token_reads({**self.CLASS_FILE, 'token_reads': ['misc_value', 'guess']})
+
+    def test_bonus_healing_reads_six_equal_school_reads_or_nothing(self):
+        class_file = {**self.CLASS_FILE, 'token_reads': ['bonus_healing']}
+        steps = profile.healing_power_steps(class_file)
+        self.assertEqual([(step['label'], step['metric'], step['school']) for step in steps],
+                         [(f'healing_power {school}', 'healing_power', school) for school in range(1, 7)])
+        self.assertEqual(profile.caster_stats_from(self.measured([30.0] * 6), class_file).bonus_healing, 30.0)
+        self.assertIsNone(profile.caster_stats_from(self.measured([30.0] * 5 + [40.0]), class_file).bonus_healing)
+        self.assertIsNone(profile.caster_stats_from(self.measured([30.0] * 5), class_file).bonus_healing)
+
+
+BEETLE_FORM, SPIDER_FORM = 803183, 800841
+FORM_CLASS = {'class_id': 29, FORM_BEFORE_POWER: [BEETLE_FORM, SPIDER_FORM]}
+POWER = {'action': 'set_power', 'actor': 'caster', 'power': 1, 'value': 500}
+RESET = {'action': 'reset_cooldown', 'actor': 'caster', 'spell': 803193}
+BEETLE = {'action': 'set_aura', 'actor': 'caster', 'spell': BEETLE_FORM, 'stacks': 1}
+OTHER_AURA = {'action': 'set_aura', 'actor': 'caster', 'spell': 823764, 'stacks': 1}
+CAST = {'action': 'cast', 'actor': 'caster', 'spell': 803193, 'target': 'dummy'}
+READ = {'action': 'assert', 'actor': 'caster', 'metric': 'power', 'label': 'rage'}
+
+
+class FormBeforePowerTest(unittest.TestCase):
+    def test_a_listed_form_moves_before_the_first_power_step_of_its_fixture_run(self):
+        scenario = {'name': 's', 'steps': [POWER, RESET, BEETLE, CAST, READ]}
+        self.assertEqual(hoisted_forms(FORM_CLASS, scenario)['steps'], [BEETLE, POWER, RESET, CAST, READ])
+        self.assertEqual(scenario['steps'], [POWER, RESET, BEETLE, CAST, READ])
+
+    def test_other_auras_keep_their_place_and_hoisted_forms_keep_their_order(self):
+        spider = {**BEETLE, 'spell': SPIDER_FORM}
+        steps = [OTHER_AURA, POWER, OTHER_AURA, spider, RESET, BEETLE, CAST]
+        self.assertEqual(hoisted_forms(FORM_CLASS, {'steps': steps})['steps'],
+                         [OTHER_AURA, spider, BEETLE, POWER, OTHER_AURA, RESET, CAST])
+
+    def test_a_form_never_crosses_a_cast_a_read_or_a_wait(self):
+        for barrier in (CAST, READ, {'action': 'wait', 'ms': 100}, {**POWER, 'actor': 'dummy'}):
+            with self.subTest(barrier=barrier):
+                steps = [POWER, barrier, BEETLE, CAST]
+                scenario = {'steps': steps}
+                self.assertIs(hoisted_forms(FORM_CLASS, scenario), scenario)
+        steps = [POWER, CAST, POWER, BEETLE, READ]
+        self.assertEqual(hoisted_forms(FORM_CLASS, {'steps': steps})['steps'], [POWER, CAST, BEETLE, POWER, READ])
+
+    def test_without_the_key_or_a_power_step_the_scenario_is_returned_untouched(self):
+        scenario = {'steps': [POWER, RESET, BEETLE, CAST]}
+        self.assertIs(hoisted_forms({'class_id': 29}, scenario), scenario)
+        unpowered = {'steps': [RESET, BEETLE, CAST]}
+        self.assertIs(hoisted_forms(FORM_CLASS, unpowered), unpowered)
+        targeted = {'steps': [POWER, {**BEETLE, 'target': 'dummy'}, CAST]}
+        self.assertIs(hoisted_forms(FORM_CLASS, targeted), targeted)
+
+    def test_the_key_must_be_a_non_empty_list_of_distinct_positive_ids(self):
+        check_form_before_power({'class_id': 29})
+        check_form_before_power(FORM_CLASS)
+        for forms in ([], [BEETLE_FORM, BEETLE_FORM], [0], [True], ['803183'], BEETLE_FORM):
+            with self.subTest(forms=forms), self.assertRaisesRegex(ValueError, FORM_BEFORE_POWER):
+                check_form_before_power({FORM_BEFORE_POWER: forms})
+
+    def test_the_manifest_writer_writes_the_hoisted_scenario(self):
+        from conformance import ManifestWriter
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch('conformance.run.validate', side_effect=lambda scenario, clock: scenario):
+            writer = ManifestWriter(FORM_CLASS, Path(folder))
+            (Path(folder) / 'scenarios').mkdir()
+            writer.add('form-seed', 'passive', None, BEETLE_FORM, [], {'steps': [POWER, RESET, BEETLE, CAST]})
+            written = json.loads((Path(folder) / 'scenarios' / 'form-seed.json').read_text(encoding='utf-8'))
+            self.assertEqual([step['action'] for step in written['steps']],
+                             ['set_aura', 'set_power', 'reset_cooldown', 'cast'])
 
 
 if __name__ == '__main__':

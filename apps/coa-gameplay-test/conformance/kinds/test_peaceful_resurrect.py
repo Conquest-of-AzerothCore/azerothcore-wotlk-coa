@@ -1,7 +1,7 @@
 import unittest
 
 from behaviours import behaviour_scenario
-from compare import judge_behaviour
+from compare import elapsed_bound, judge_behaviour
 from kinds.peaceful_resurrect import peaceful_resurrect_spec
 from profile import CASTER, DBC_DIR, load_class_file
 import run
@@ -160,6 +160,108 @@ class PeacefulResurrectTests(unittest.TestCase):
                                    FakeRun({**values, '803585 peaceful_resurrect peaceful health_peaceful': 3999.0}),
                                    by_claim['health'])
         self.assertEqual(short_hp.status, 'alert')
+
+
+
+CELESTIAL_AWAKENING = {
+    'spell': 803617, 'kind': 'peaceful_resurrect', 'variant': 'peaceful', 'name': 'Celestial Awakening',
+    'quote': 'The target gains $s2% increased Mana regeneration for $d.', 'label_suffix': 'peaceful',
+    'aura_effect': 1, 'claims': [{'claim': 'aura'}]}
+AWAKENED = {'alive_unoffered': 0, 'combat_peaceful': 0, 'cast_failure_peaceful': 0, 'alive_peaceful': 1,
+            'aura_peaceful': 1, 'aura_amount_peaceful': 200, 'aura_duration_peaceful': 10000}
+AWAKENING_DURATION_MS = 10000
+AWAKENING_CAST_MS = 8000
+MAX_STEP_MS = 50
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PeacefulResurrectAuraTests(unittest.TestCase):
+    def setUp(self):
+        self.scenario, (self.expectation,) = behaviour_scenario(load_class_file(26), CELESTIAL_AWAKENING)
+
+    def run_of(self, timed_steps: bool = True, **changes):
+        values = {f'803617 peaceful_resurrect peaceful {name}': float(value)
+                  for name, value in {**AWAKENED, **changes}.items()}
+        fake = FakeRun(values, MAX_STEP_MS if timed_steps else None)
+        fake.steps = [{**step, 'elapsed_ms': step['ms'] if step['action'] == 'wait' else 0}
+                      for step in self.scenario['steps']]
+        return fake
+
+    def judged(self, timed_steps: bool = True, **changes):
+        return judge_behaviour(base_verdict(self.expectation), self.run_of(timed_steps, **changes), self.expectation)
+
+    def window(self) -> float:
+        return (elapsed_bound(self.run_of(), '803617 peaceful_resurrect peaceful aura_duration_peaceful')
+                - AWAKENING_CAST_MS)
+
+    def test_the_aura_of_the_cast_is_read_on_the_revived_ally(self):
+        run.validate(self.scenario)
+        steps = self.scenario['steps']
+        alive = steps.index(next(step for step in steps
+                                 if step.get('label') == '803617 peaceful_resurrect peaceful alive_peaceful'))
+        self.assertEqual(steps[alive + 3:alive + 5], [
+            {**steps[alive + 3], 'label': '803617 peaceful_resurrect peaceful aura_peaceful', 'actor': ALLY,
+             'metric': 'aura', 'spell': 803617, 'caster': CASTER},
+            {**steps[alive + 4], 'label': '803617 peaceful_resurrect peaceful aura_amount_peaceful', 'actor': ALLY,
+             'metric': 'aura_amount', 'spell': 803617, 'effect': 1, 'caster': CASTER}])
+        self.assertEqual((self.expectation.label, self.expectation.displayed),
+                         ('803617 behaviour_cast_combat peaceful aura', '200'))
+
+    def test_the_remaining_duration_of_the_aura_is_read_after_its_amount(self):
+        steps = self.scenario['steps']
+        amount = steps.index(next(step for step in steps
+                                  if step.get('label') == '803617 peaceful_resurrect peaceful aura_amount_peaceful'))
+        self.assertEqual(steps[amount + 1], {
+            **steps[amount + 1], 'label': '803617 peaceful_resurrect peaceful aura_duration_peaceful', 'actor': ALLY,
+            'metric': 'aura_duration_ms', 'spell': 803617, 'caster': CASTER})
+        self.assertEqual(self.expectation.model['duration_check'],
+                         {'label': '803617 peaceful_resurrect peaceful aura_duration_peaceful',
+                          'duration_ms': AWAKENING_DURATION_MS, 'cast_time_ms': AWAKENING_CAST_MS})
+        self.assertIn(f'at most {AWAKENING_DURATION_MS} ms', self.scenario['contract'])
+
+    def test_the_remaining_duration_holds_from_the_stated_duration_down_by_the_time_since_the_cast(self):
+        window = self.window()
+        self.assertGreater(window, 0)
+        self.assertLess(window, AWAKENING_DURATION_MS / 4)
+        for remaining in (AWAKENING_DURATION_MS, AWAKENING_DURATION_MS - window):
+            with self.subTest(remaining=remaining):
+                verdict = self.judged(aura_duration_peaceful=remaining)
+                self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        for remaining in (AWAKENING_DURATION_MS + 1, AWAKENING_DURATION_MS - window - 1,
+                          AWAKENING_DURATION_MS // 2, 0, -1):
+            with self.subTest(remaining=remaining):
+                verdict = self.judged(aura_duration_peaceful=remaining)
+                self.assertEqual(verdict.status, 'alert', verdict.explanation)
+                self.assertIn("'aura_duration_peaceful'", verdict.explanation)
+
+    def test_a_run_without_step_timing_cannot_pass_the_duration(self):
+        verdict = self.judged(timed_steps=False)
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('no step timing bounds the time elapsed since the cast', verdict.explanation)
+
+    def test_the_entries_without_the_aura_claim_keep_their_models(self):
+        _, expectations = behaviour_scenario(load_class_file(13), ENTRY)
+        self.assertFalse([expectation for expectation in expectations if 'duration_check' in expectation.model])
+
+    def test_the_aura_claim_passes_on_the_stated_amount_and_alerts_otherwise(self):
+        self.assertEqual(self.judged().status, 'ok', self.judged().explanation)
+        self.assertEqual(self.judged(aura_amount_peaceful=0, aura_peaceful=0).status, 'alert')
+        self.assertEqual(self.judged(aura_amount_peaceful=199).status, 'alert')
+        self.assertEqual(self.judged(alive_peaceful=0).status, 'alert')
+
+    def test_an_entry_without_the_aura_claim_reads_no_aura(self):
+        scenario, _ = behaviour_scenario(load_class_file(13), ENTRY)
+        self.assertFalse([step for step in scenario['steps'] if str(step.get('metric', '')).startswith('aura')])
+
+    def test_a_malformed_aura_claim_is_refused(self):
+        without_claim = {**CELESTIAL_AWAKENING, 'claims': [{'claim': 'health'}]}
+        without_effect = {key: value for key, value in CELESTIAL_AWAKENING.items() if key != 'aura_effect'}
+        for entry in (without_claim, without_effect, {**CELESTIAL_AWAKENING, 'aura_effect': 3},
+                      {**CELESTIAL_AWAKENING, 'aura_effect': True}):
+            with self.subTest(entry=entry), self.assertRaisesRegex(ValueError, 'aura'):
+                peaceful_resurrect_spec(entry)
+        with self.assertRaisesRegex(ValueError, 'no SPELL_EFFECT_APPLY_AURA'):
+            behaviour_scenario(load_class_file(26), {**CELESTIAL_AWAKENING, 'aura_effect': 0})
 
 
 if __name__ == '__main__':

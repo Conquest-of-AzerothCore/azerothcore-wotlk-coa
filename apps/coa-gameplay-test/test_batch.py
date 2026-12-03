@@ -343,6 +343,7 @@ DEFAULT_DATABASES = {'LoginDatabase.WorkerThreads': '1', 'CharacterDatabase.Work
 SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns', 'who-custom-classes',
                      'who-hides-bots', 'who-lists-bots', 'wildcard-season-event',
                      'native-fixture-descendant-cleanup-producer', 'native-fixture-descendant-cleanup-consumer',
+                     'lane-leftover-summon-cleanup-producer', 'lane-leftover-summon-cleanup-consumer',
                      'vanilla-dungeons-normal', 'vanilla-dungeons-heroic', 'vanilla-dungeons-mythic',
                      'vanilla-dungeons-health', 'mythic-plus-keystone-run', 'mythic-plus-client-data-at-login',
                      'test-zone-bonus-command', 'test-zone-bonus-westfall', 'void-portal-capture',
@@ -361,6 +362,7 @@ SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns'
                      'battleground-wide-bracket-combat-level',
                      'battleground-wide-bracket-derived-scaling', 'battleground-wide-bracket-output-scaling',
                      'battleground-wide-bracket-gear-catch-up', 'battleground-templar-tuning',
+                     'pyromancer-dragon-leap-climb-limit',
                      'necromancer-life-for-power-battleground-catch-up',
                      'battleground-rank-catch-up-necromancer-off',
                      'battleground-rank-catch-up-necromancer-raise',
@@ -414,6 +416,21 @@ SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns'
                      'crows-cache-mercenary-wall-12720', 'crows-cache-carrier-cannot-hide-12720',
                      'crows-cache-carrier-drops-12720'}
 UTC_EVENING = datetime(2026, 9, 24, 22, 40, tzinfo=timezone.utc)
+HYPER_THREAD_GROUPS = ('0-7,16-23', '8-15,24-31')
+FIRST_CCD = [*range(0, 8), *range(16, 24)]
+SECOND_CCD = [*range(8, 16), *range(24, 32)]
+
+
+def fake_topology(root, groups):
+    for group in groups:
+        for cpu in batch.cpu_list(group):
+            for index, level in enumerate((1, 1, 2, 3)):
+                directory = root / f'cpu{cpu}' / 'cache' / f'index{index}'
+                directory.mkdir(parents=True, exist_ok=True)
+                (directory / 'level').write_text(f'{level}\n', encoding='ascii')
+                (directory / 'shared_cpu_list').write_text(f'{group if level == 3 else cpu}\n', encoding='ascii')
+    (root / 'cpufreq').mkdir(parents=True, exist_ok=True)
+    return root
 
 
 class FakeCache:
@@ -927,6 +944,78 @@ class BatchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'too large'):
                 batch.select_cases([str(probe)], self.definitions, **clock)
 
+    def probe_files(self, *contracts):
+        paths = [self.path / f'probe-{index}.json' for index in range(len(contracts))]
+        for path, contract in zip(paths, contracts):
+            self.write(path, {**SCENARIOS['alpha'], 'contract': contract})
+        return paths
+
+    def digest(self, path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def validated_names(self, values, receipt=None):
+        with patch.object(run, 'validate', wraps=run.validate) as validate:
+            cases = batch.select_cases(values, self.definitions, receipt=receipt)
+        return cases, sorted(call.args[0]['contract'] or call.args[0]['name'] for call in validate.call_args_list)
+
+    def test_a_receipt_entry_matching_the_current_bytes_skips_only_that_validation(self):
+        first, second = self.probe_files('first', 'second')
+        cases, names = self.validated_names([str(first), str(second), 'beta'],
+                                            {str(first.resolve()): self.digest(first)})
+        self.assertEqual(names, ['Beta', 'second'])
+        self.assertEqual([case.key for case in cases], ['beta', 'probe-0', 'probe-1'])
+        self.assertEqual(cases[1].scenario, run.read_json(first))
+        _, names = self.validated_names([str(first), str(second), 'beta'],
+                                        {str(first.resolve()): hashlib.sha256(b'other bytes').hexdigest()})
+        self.assertEqual(names, ['Beta', 'first', 'second'])
+        _, names = self.validated_names([str(first), str(second), 'beta'])
+        self.assertEqual(names, ['Beta', 'first', 'second'])
+
+    def test_an_invalid_file_is_rejected_when_its_receipt_entry_names_other_bytes(self):
+        (probe,) = self.probe_files('valid when receipted')
+        receipt = {str(probe.resolve()): self.digest(probe)}
+        self.write(probe, {**SCENARIOS['alpha'], 'steps': []})
+        with self.assertRaises(ValueError) as raised:
+            batch.select_cases([str(probe)], self.definitions, receipt=receipt)
+        self.assertEqual(str(raised.exception), f'{probe}: Expected 1..10000 steps')
+
+    def test_validated_option_reaches_the_selection_for_the_matching_clock_only(self):
+        (probe,) = self.probe_files('receipted')
+        files = {str(probe.resolve()): self.digest(probe)}
+        receipt = self.path / 'validated.json'
+        self.write(receipt, {'schema': 1, 'clock': batch.SIMULATED_CLOCK, 'files': files})
+        self.assertEqual(batch.validation_receipt(receipt, batch.SIMULATED_CLOCK), files)
+        self.assertEqual(batch.validation_receipt(receipt, batch.REAL_CLOCK), {})
+        self.assertEqual(batch.validation_receipt(None, batch.REAL_CLOCK), {})
+        selections = []
+
+        def select(values, directory, excluded, clock, receipt):
+            selections.append((values, clock, receipt))
+            raise ValueError('selection seen')
+        with patch.object(batch, 'select_cases', side_effect=select):
+            code, _ = self.batch('--clock', 'simulated', '--validated', str(receipt), '--scenario', str(probe))
+            self.assertEqual(code, 1)
+            self.batch('--scenario', str(probe))
+        self.assertEqual(selections, [([str(probe)], batch.SIMULATED_CLOCK, files),
+                                      ([str(probe)], batch.REAL_CLOCK, {})])
+        self.write(receipt, {'schema': 1, 'clock': batch.REAL_CLOCK, 'files': {str(probe): 1}})
+        with self.assertRaisesRegex(ValueError, 'Unsupported validation receipt'):
+            batch.validation_receipt(receipt, batch.REAL_CLOCK)
+
+    def test_exploratory_keys_and_duplicate_json_keys_behave_as_before(self):
+        directories = [self.path / name for name in ('a', 'b', 'c')]
+        paths = []
+        for directory in directories:
+            directory.mkdir()
+            paths.append(directory / 'alpha.json')
+            self.write(paths[-1], {**SCENARIOS['alpha'], 'contract': directory.name})
+        cases = batch.select_cases([*map(str, paths), str(paths[0])], self.definitions)
+        self.assertEqual([case.key for case in cases if case.exploratory], ['alpha-2', 'alpha-3', 'alpha-4'])
+        duplicate = self.path / 'duplicate.json'
+        duplicate.write_text('{"schema": 1, "schema": 1}', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'Duplicate JSON key: schema'):
+            batch.select_cases([str(duplicate)], self.definitions)
+
     def test_simulated_lanes_run_cases_concurrently_with_write_ahead(self):
         code, result = self.simulated('--lanes', '2', '--scenario', *SLOW, 'beta')
         self.assertEqual(code, 0, self.stderr.getvalue())
@@ -941,7 +1030,9 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(result['simulation'],
                          {'step_ms': 3, 'active_wait_cap_ms': 25, 'poll_cap_ms': 10, 'start_hour': 10,
                           'character_db_workers': batch.DEFAULT_CHARACTER_DB_WORKERS,
-                          'character_db_isolation': 'READ-COMMITTED', 'exclusive': []})
+                          'character_db_isolation': 'READ-COMMITTED', 'exclusive': [], 'cpu_spread': False,
+                          'cpu_groups': [], 'cpu_spread_skipped': None})
+        self.assertEqual([server['cpu_affinity'] for server in result['servers']], [None])
         self.assertEqual(self.events('databases.log'),
                          [{'mode': 'queue', **DEFAULT_DATABASES,
                            'CharacterDatabase.WorkerThreads': str(batch.DEFAULT_CHARACTER_DB_WORKERS),
@@ -1093,6 +1184,17 @@ class BatchTests(unittest.TestCase):
     def test_dungeon_difficulty_cases_run_exclusively_without_a_policy_entry(self):
         self.write(self.definitions / 'scenarios' / 'beta.json',
                    {**SCENARIOS['beta'], 'dungeon_difficulty': {'heroic': {'health': 150}}})
+        code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        admissions = self.events('lanes.log')
+        self.assertEqual((admissions[0]['name'], admissions[0]['exclusive'], admissions[0]['running']),
+                         ('Beta', True, []))
+        self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
+        self.assertEqual(result['simulation']['exclusive'], ['beta'])
+
+    def test_mythic_dungeon_difficulty_cases_run_exclusively_without_a_policy_entry(self):
+        self.write(self.definitions / 'scenarios' / 'beta.json',
+                   {**SCENARIOS['beta'], 'dungeon_difficulty': {'mythic': {'health': 150}}})
         code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
         self.assertEqual(code, 0, self.stderr.getvalue())
         admissions = self.events('lanes.log')
@@ -1742,6 +1844,99 @@ class BatchTests(unittest.TestCase):
         self.assertEqual((result['cases']['linger']['status'], result['cases']['linger']['mode']),
                          ('passed', 'simulated'))
 
+    def spread(self, *arguments, groups=HYPER_THREAD_GROUPS, linux=True, setter=None, root=None):
+        root = root or fake_topology(Path(tempfile.mkdtemp(dir=self.path)), groups)
+        with patch.object(batch, 'CPU_ROOT', root), patch.object(batch, 'LINUX', linux), \
+                patch.object(batch.os, 'sched_getaffinity', return_value=set(range(32)), create=True) as get, \
+                patch.object(batch.os, 'sched_setaffinity', side_effect=setter, create=True) as set_:
+            code, result = self.simulated(*arguments)
+        return code, result, get, set_
+
+    def test_cpu_spread_pins_each_queue_server_to_its_l3_group(self):
+        code, result, get, set_ = self.spread('--cpu-spread', '--jobs', '2', '--lanes', '2', '--scenario', *SLOW)
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        self.assertEqual({server['slot']: server['cpu_affinity'] for server in result['servers']},
+                         {0: FIRST_CCD, 1: SECOND_CCD})
+        self.assertEqual({key: result['simulation'][key] for key in ('cpu_spread', 'cpu_groups', 'cpu_spread_skipped')},
+                         {'cpu_spread': True, 'cpu_groups': [FIRST_CCD, SECOND_CCD], 'cpu_spread_skipped': None})
+        calls = [call.args for call in set_.call_args_list]
+        self.assertEqual({pid for pid, cpus in calls}, {0})
+        self.assertEqual(sorted(sorted(cpus) for pid, cpus in calls if len(cpus) < 32), [FIRST_CCD, SECOND_CCD])
+        self.assertEqual(sum(set(cpus) == set(range(32)) for pid, cpus in calls), 2)
+        self.assertIn('CPU SPREAD: 2 L3 cache groups 0-7,16-23 8-15,24-31', self.stdout.getvalue())
+        self.assertTrue(all(self.summary(key)['status'] == 'passed' for key in SLOW))
+
+    def test_cpu_spread_starts_each_server_under_its_group_and_restores_its_thread(self):
+        lock, masks, started = threading.Lock(), {}, []
+        start_server = run.start_server
+
+        def setter(pid, cpus):
+            with lock:
+                masks.setdefault(threading.get_ident(), []).append(sorted(cpus))
+
+        def recorded(*arguments, **options):
+            with lock:
+                started.append(masks.get(threading.get_ident(), [None])[-1])
+            return start_server(*arguments, **options)
+
+        with patch.object(run, 'start_server', recorded):
+            code, result, get, set_ = self.spread('--cpu-spread', '--jobs', '2', '--lanes', '2', '--scenario', *SLOW,
+                                                  setter=setter)
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        self.assertEqual({tuple(cpus) for cpus in started}, {tuple(FIRST_CCD), tuple(SECOND_CCD)})
+        self.assertTrue(all(calls[-1] == list(range(32)) for calls in masks.values()), masks)
+
+    def test_without_cpu_spread_no_affinity_call_is_made(self):
+        code, result, get, set_ = self.spread('--jobs', '2', '--lanes', '2', '--scenario', *SLOW)
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        get.assert_not_called()
+        set_.assert_not_called()
+        self.assertEqual([server['cpu_affinity'] for server in result['servers']], [None, None])
+        self.assertEqual((result['simulation']['cpu_spread'], result['simulation']['cpu_groups']), (False, []))
+        self.assertNotIn('CPU SPREAD', self.stdout.getvalue())
+
+    def test_cpu_spread_is_skipped_without_two_readable_groups_on_linux(self):
+        garbled = fake_topology(self.path / 'garbled', HYPER_THREAD_GROUPS)
+        (garbled / 'cpu0' / 'cache' / 'index3' / 'shared_cpu_list').write_text('zero\n', encoding='ascii')
+        for name, options, reason in [('one', {'groups': ('0-31',)}, '1 L3 cache group(s) among the allowed CPUs'),
+                                      ('none', {'root': self.path / 'missing'}, '0 L3 cache group(s)'),
+                                      ('garbled', {'root': garbled}, 'L3 cache topology unreadable'),
+                                      ('windows', {'linux': False}, 'CPU affinity is set on Linux only')]:
+            with self.subTest(name=name):
+                self.output = self.path / f'output-{name}'
+                code, result, get, set_ = self.spread('--cpu-spread', '--jobs', '2', '--lanes', '2', '--scenario',
+                                                      *SLOW, **options)
+                self.assertEqual(code, 0, self.stderr.getvalue())
+                set_.assert_not_called()
+                self.assertEqual([server['cpu_affinity'] for server in result['servers']], [None, None])
+                self.assertEqual((result['simulation']['cpu_spread'], result['simulation']['cpu_groups']), (True, []))
+                self.assertIn(reason, result['simulation']['cpu_spread_skipped'])
+                self.assertIn(f'CPU SPREAD SKIPPED: {reason}', self.stdout.getvalue())
+
+    def test_a_failed_affinity_call_starts_the_server_unpinned(self):
+        code, result, get, set_ = self.spread('--cpu-spread', '--jobs', '2', '--lanes', '2', '--scenario', *SLOW,
+                                              setter=OSError(22, 'Invalid argument'))
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        self.assertEqual((result['status'], result['failures']), ('passed', []))
+        self.assertEqual([server['cpu_affinity'] for server in result['servers']], [None, None])
+        self.assertTrue(all(server['cpu_affinity_error'] == 'started unpinned: [Errno 22] Invalid argument'
+                            for server in result['servers']))
+        self.assertIn('CPU AFFINITY FAILED, started unpinned', self.stdout.getvalue())
+        self.output = self.path / 'restore-output'
+        code, result, get, set_ = self.spread('--cpu-spread', '--lanes', '2', '--scenario', *SLOW,
+                                              setter=[None, OSError(1, 'Operation not permitted')])
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        [server] = result['servers']
+        self.assertEqual(server['cpu_affinity'], FIRST_CCD)
+        self.assertEqual(server['cpu_affinity_error'],
+                         'runner thread kept CPUs 0-7,16-23: [Errno 1] Operation not permitted')
+
+    def test_cpu_spread_requires_the_simulated_clock(self):
+        code, result = self.batch('--cpu-spread', '--scenario', 'beta')
+        self.assertEqual((code, result), (1, None))
+        self.assertIn('--cpu-spread requires --clock simulated', self.stderr.getvalue())
+        self.assertEqual(self.starts(), [])
+
     def test_invalid_clock_policy_fails_before_any_server_starts(self):
         for policy, message in (({'schema': 1, 'exclusive': {'missing': 'Global state'}}, 'unknown scenario missing'),
                                 ({'schema': 1, 'exclusive': {'alpha': ' '}}, 'alpha needs a reason'),
@@ -1760,6 +1955,52 @@ class BatchTests(unittest.TestCase):
         policy = batch.clock_policy()
         self.assertEqual(set(policy), SHIPPED_EXCLUSIVE)
         self.assertTrue(all(reason.strip() for reason in policy.values()))
+
+
+class CpuTopologyTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.path = Path(temporary.name)
+
+    def test_hyper_thread_lists_give_two_groups_ordered_by_lowest_cpu(self):
+        self.assertEqual(batch.cpu_list('0-7,16-23\n'), set(FIRST_CCD))
+        self.assertEqual(batch.cpu_ranges(SECOND_CCD), '8-15,24-31')
+        self.assertEqual(batch.cpu_ranges([3, 5, 6]), '3,5-6')
+        root = fake_topology(self.path, tuple(reversed(HYPER_THREAD_GROUPS)))
+        self.assertEqual(batch.l3_groups(root, range(32)), [FIRST_CCD, SECOND_CCD])
+
+    def test_one_shared_l3_gives_one_group(self):
+        self.assertEqual(batch.l3_groups(fake_topology(self.path, ('0-15',)), range(16)), [list(range(16))])
+
+    def test_unreadable_topology(self):
+        self.assertEqual(batch.l3_groups(self.path / 'missing', range(32)), [])
+        root = fake_topology(self.path / 'sys', HYPER_THREAD_GROUPS)
+        level = root / 'cpu8' / 'cache' / 'index3' / 'level'
+        level.unlink()
+        level.mkdir()
+        with self.assertRaises(OSError):
+            batch.l3_groups(root, range(32))
+        level.rmdir()
+        level.write_text('3\n', encoding='ascii')
+        (root / 'cpu0' / 'cache' / 'index3' / 'shared_cpu_list').write_text('0-x\n', encoding='ascii')
+        with self.assertRaises(ValueError):
+            batch.l3_groups(root, range(32))
+
+    def test_groups_keep_only_the_allowed_cpus(self):
+        root = fake_topology(self.path, HYPER_THREAD_GROUPS)
+        self.assertEqual(batch.l3_groups(root, {*range(8), 8, 9}), [list(range(8)), [8, 9]])
+        self.assertEqual(batch.l3_groups(root, range(8)), [list(range(8))])
+        self.assertEqual(batch.l3_groups(root, [17, 25, 3]), [[3, 17], [25]])
+
+    def test_servers_take_the_groups_in_turn(self):
+        groups = SimpleNamespace(cpu_groups=[FIRST_CCD, SECOND_CCD])
+        expected = [FIRST_CCD, SECOND_CCD, FIRST_CCD, SECOND_CCD, FIRST_CCD]
+        for servers in range(1, 6):
+            with self.subTest(servers=servers):
+                self.assertEqual([batch.Batch.cpu_group(groups, slot) for slot in range(servers)],
+                                 expected[:servers])
+        self.assertIsNone(batch.Batch.cpu_group(SimpleNamespace(cpu_groups=[]), 0))
 
 
 if __name__ == '__main__':

@@ -34451,13 +34451,13 @@
       },
       "phase_since": true,
       "before_expected": 1000,
-      "expected": 2000,
-      "expected_ratio": 2.0,
+      "expected": 1333,
+      "expected_ratio": 1.333333,
       "tolerance": 0.05,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$570025s1 = 100 (570025 Ravenous Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 126 magic schools, BasePoints 99 + DieSides 1 = +100%; Spell.dbc). Native aura 163 semantics (Unit::SpellCriticalDamageBonus, Unit.cpp:10673-10701; Templar 705272 / Sun Cleric 300943 / Cultist 563123 / Felsworn 704607 precedent, and coabuildhub 570023 'Spell critical damage increased by 100%'): multiplies whole spell critical damage by 2.00x. With 6 stacks of Thirst 706613, +20000 SP, 823764 spellpen, and forced spell crits, waits 1200 ms (> 2 ticks of 570023) before casting Bloodbolt 578305 (DmgClass 1 Magic Shadow) at dummy in both phases: ratio after/before reads 2.00 +- 0.05 (excludes 1.00 no-effect, 1.333 bonus-only, and 3.00 double-applied), with after_auras_present confirming Ravenous 570025 is active. Reference search 2026-11-26: see zero_stacks_none.",
+      "observe_source": "$570025s1 = 100 (570025 Ravenous Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 126 magic schools, MiscValueB 0, BasePoints 99 + DieSides 1 = +100%; Spell.dbc). Unit::SpellCriticalDamageBonus scales only the 50% spell crit bonus to +100% (1.50x -> 2.00x = 1.3333x; live Ascension CoA + coabuildhub 570023 'Spell critical damage increased by 100%'). With 6 stacks of Thirst 706613, +20000 SP, 823764 spellpen, and forced spell crits, waits 1200 ms (> 2 ticks of 570023) before casting Bloodbolt 578305 (DmgClass 1 Magic Shadow) at dummy in both phases: ratio after/before reads 1.3333 +- 0.05 (excludes 1.00 no-effect, 2.00 whole-hit, and 3.00 double-applied), with after_auras_present confirming Ravenous 570025 is active. Reference search 2026-11-26: see zero_stacks_none.",
       "phase_power": [
         1,
         500,
@@ -47784,13 +47784,13 @@
         "critical": true
       },
       "before_expected": 500,
-      "expected": 1050,
-      "expected_ratio": 2.1,
+      "expected": 1025,
+      "expected_ratio": 2.05,
       "tolerance": 0.02,
       "wait_ms": 500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "575335 Effect[1] aura 112 RAW_MASKED_CRIT_DAMAGE (rewritten to ASCENSION_STATE_MASKED_CRIT_DAMAGE at AscensionBloodmageTalents.cpp:342-345), MiscValueB 31 (caster-owned family 26 Disease), BasePoints 9 + DieSides 1 = +10% ($s1 = 10), EffectSpellClassMask [0, 0x800001, 0] (includes Ravenous Strike 501679 [0, 1, 0], DmgClass 2 melee). Unit::SpellCriticalDamageBonus (Unit.cpp:10673-10703) scales melee crit (200%) by AddPct(200%, +10%) = 220% -> 1.10x applied forced-crit damage. With Rotclaw 503484 Disease on dummy and +100000 AP (Eternal weapon 2534 spread 17 pts = 0.14%), cumulative forced-crit spell_damage_total ratio after / before = (D + 1.10*D) / D = 2.10 +- 0.02 (G-19 +-20% of +10%, excluding 0% = 2.00, 0.5x = 2.05, and 2x = 2.20). Reference search 2026-11-26: coa-history 575335: 0 events (passive); video t=10:50 verbatim."
+      "observe_source": "575335 Effect[1] aura 112 RAW_MASKED_CRIT_DAMAGE (rewritten to ASCENSION_STATE_MASKED_CRIT_DAMAGE at AscensionBloodmageTalents.cpp:342-345), MiscValueB 31 (caster-owned family 26 Disease), BasePoints 9 + DieSides 1 = +10% ($s1 = 10), EffectSpellClassMask [0, 0x800001, 0] (includes Ravenous Strike 501679 [0, 1, 0], DmgClass 2 melee). Unit::SpellCriticalDamageBonus scales only the 100% melee crit bonus by +10% (200% -> 210%) -> 1.05x applied forced-crit damage. With Rotclaw 503484 Disease on dummy and +100000 AP (Eternal weapon 2534 spread 17 pts = 0.14%), cumulative forced-crit spell_damage_total ratio after / before = (D + 1.05*D) / D = 2.05 +- 0.02 (G-19 +-20% of +5%, excluding 0% = 2.00 and whole-hit = 2.10). Reference search 2026-11-26: coa-history 575335: 0 events (passive); video t=10:50 verbatim."
     },
     {
       "spell": 575335,
@@ -47907,13 +47907,13 @@
         "critical": true
       },
       "before_expected": 500,
-      "expected": 1050,
-      "expected_ratio": 2.1,
+      "expected": 1025,
+      "expected_ratio": 2.05,
       "tolerance": 0.02,
       "wait_ms": 500,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "Blood Plague 575335 (EffectSpellClassMask (0, 1, 16384), Bloodmage ADR 0024) grants Claw Sweep 500444 +10% critical damage against Diseased targets."
+      "observe_source": "Blood Plague 575335 (EffectSpellClassMask (0, 1, 16384), Bloodmage ADR 0024) grants Claw Sweep 500444 (DmgClass 2 melee) +10% critical bonus damage (+5% total crit hit, cumulative ratio 2.05) against Diseased targets."
     },
     {
       "spell": 575335,
@@ -48655,7 +48655,7 @@
       "variant": "crit_damage_alert",
       "label_suffix": "crit_damage_alert",
       "quote": "Direct ability critical strikes now increase your spell and ability critical strike chance and critical damage by $504166s1% for ${$504166d-1} sec,",
-      "expected": 1.09,
+      "expected": 1.03,
       "observe_spell": 501614,
       "learn": [
         501614,
@@ -48735,7 +48735,7 @@
       },
       "trials": 4,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling Q-bm-8 (Bloodmage ADR 0011): Ultra Instinct grants +3% critical damage per stack (+9% at 3 stacks on 504166 Effect[1])."
+      "observe_source": "Owner ruling Q-bm-8 (Bloodmage ADR 0011): Ultra Instinct grants +3% critical damage per stack (+9% at 3 stacks on 504166 Effect[1], Aura 163 MiscValue 127, MiscValueB 0; observed spell Bloodmoon Blast 501614 is DmgClass 1 Magic: 50% bonus x 1.09 -> 1.545x / 1.50x = 1.03)."
     },
     {
       "spell": 704654,

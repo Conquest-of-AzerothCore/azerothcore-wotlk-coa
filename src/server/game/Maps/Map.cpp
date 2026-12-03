@@ -491,7 +491,8 @@ void Map::Update(const uint32 t_diff, const uint32 s_diff, bool  /*thread*/)
     }
 
     _updatableObjectListRecheckTimer.Update(t_diff);
-    resetMarkedCells();
+    if (!GameTime::IsSimulated() || _updatableObjectListRecheckTimer.Passed())
+        resetMarkedCells();
 
     // Update players
     for (m_mapRefIter = m_mapRefMgr.begin(); m_mapRefIter != m_mapRefMgr.end(); ++m_mapRefIter)

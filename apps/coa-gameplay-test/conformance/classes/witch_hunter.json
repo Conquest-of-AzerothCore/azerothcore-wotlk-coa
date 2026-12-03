@@ -2529,7 +2529,7 @@
       "variant": "crit",
       "label_suffix": "crit",
       "quote": "Your and your Shadow Hounds critical damage dealt with Shadow damage is increased by $s1%,",
-      "expected": 1.5,
+      "expected": 1.166667,
       "cast_spell": 681217,
       "observe_spell": 681094,
       "cast_wait_ms": 10500,
@@ -2563,7 +2563,7 @@
       "critical": true,
       "force_crit": "spell",
       "trials": 20,
-      "expected_source": "$s1 = 50 (680255 EffectBasePoints[0] 49 + 1): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 32 (Shadow). Tooltip reading: the damage of a critical Shadow hit is increased by 50%, expected mean ratio 1.5 of a critical hit with the talent over one without. The other reading (the crit bonus part grows by 50%, the owner's 2026-11-12 Legacy of the Silver Hand ruling for Scourgebane, a Templar spell-mod case) would give 1.1667 on a spell crit of 1.5 x base: noted as an open expectation. March of the Black King 681217 (Shadow, hits of 681094 on the dummy as the Black Guard entry), spell crits forced in both arms, only critical hits compared. The End Is Near 680486 (the +10% cost is free) and beeg spellpen 823764 are set on the caster in both arms (harness set_aura, precondition fixtures, not the claim's subject)."
+      "expected_source": "$s1 = 50 (680255 EffectBasePoints[0] 49 + 1): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 32 (Shadow). Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus of 681094 by +50% (1.75x / 1.50x = 1.166667): expected mean ratio 1.166667 of a critical hit with the talent over one without. March of the Black King 681217 (Shadow, hits of 681094 on the dummy as the Black Guard entry), spell crits forced in both arms, only critical hits compared. The End Is Near 680486 (the +10% cost is free) and beeg spellpen 823764 are set on the caster in both arms (harness set_aura, precondition fixtures, not the claim's subject)."
     },
     {
       "spell": 705453,
@@ -2931,7 +2931,7 @@
       "variant": "crit",
       "label_suffix": "crit",
       "quote": "and your critical damage by $s2% for $d.",
-      "expected": 1.56,
+      "expected": 1.43,
       "observe_spell": 803369,
       "cast_wait_ms": 1500,
       "control": {
@@ -2964,7 +2964,7 @@
       "critical": true,
       "force_crit": "melee",
       "trials": 40,
-      "expected_source": "$s2 = 20 (802277 EffectBasePoints[1] 19 + 1): Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[1] 127 (every school), beside Effect[0] aura 79 +30% Fire damage ($s1). Tooltip reading as Deal With The Devil 680255: the damage of a critical hit is increased by 20%. Forced-crit Fiery Judgement 803369 hits on the dummy without the tonic (control) and after a real Pyro Tonic cast (treatment): expected mean ratio 1.3 x 1.2 = 1.56. The other reading (the crit bonus part grows; Fiery Judgement is DmgClass 2 melee, a crit of 2.0 x base) would give 1.3 x 1.1 = 1.43: noted as an open expectation. The End Is Near 680486 and beeg spellpen 823764 are set in both arms (harness set_aura, precondition fixtures, not the claim's subject).",
+      "expected_source": "$s2 = 20 (802277 EffectBasePoints[1] 19 + 1): Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[1] 127 (every school), beside Effect[0] aura 79 +30% Fire damage ($s1). Aura 163 scales only the 100% melee critical bonus of Fiery Judgement 803369 (DmgClass 2 melee, a crit of 2.0 x base -> 2.20 / 2.00 = 1.10). Forced-crit Fiery Judgement 803369 hits on the dummy without the tonic (control) and after a real Pyro Tonic cast (treatment): expected mean ratio 1.30 x 1.10 = 1.43. The End Is Near 680486 and beeg spellpen 823764 are set in both arms (harness set_aura, precondition fixtures, not the claim's subject).",
       "parts": 6
     },
     {
@@ -8221,7 +8221,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your Physical ranged critical damage by $s1%.",
-      "expected": 1.25,
+      "expected": 1.125,
       "observe_spell": 804179,
       "cast_wait_ms": 2000,
       "control": {
@@ -8247,7 +8247,7 @@
       "force_crit": "ranged",
       "trials": 40,
       "parts": 3,
-      "expected_source": "$s1 = 25 (680326 EffectBasePoints[0] 24 + EffectDieSides[0] 1, Spell.dbc server set): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 1 (Physical school mask). A critical Darkslayer 804179 hit (DmgClass 3, SchoolMask 1) doubles the damage and the aura adds its percent to that doubled amount (Unit::CalculateSpellDamageTaken, Unit.cpp:1730-1749: crit_bonus = 2 x damage, AddPct(crit_bonus, crit_mod)), so a crit deals 2.5 x the base hit with the talent against 2 x without it: expected mean ratio of the critical hits 1.25. Critical Darkslayer hits on the dummy (the Boltslinger weapon set worn, the dummy at the midpoint of the 35 yd range) without the talent (control) and with it learned (treatment); every shot is forced to crit by the ranged_crit_rating fixture (force_crit ranged, CR_CRIT_RANGED, ADR 0692). The End Is Near 680486 (every cast free) is set in both arms (harness set_aura, a precondition fixture, not the claim's subject). Sizing copied from Heavy Crossbows 503681 darkslayer_damage (final07: 99% half-width 0.23 points at 120 trials per arm)."
+      "expected_source": "$s1 = 25 (680326 EffectBasePoints[0] 24 + EffectDieSides[0] 1, Spell.dbc server set): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 1 (Physical school mask), EffectMiscValueB[0] 8 (Ranged DmgClass). Unit::CalculateSpellDamageTaken scales only the 100% ranged critical bonus of Darkslayer 804179 (DmgClass 3, SchoolMask 1) via GetTotalCritDamageBonusAuraModifier(schoolMask, dmgClass), so a crit deals 2.25 x the base hit with the talent against 2.00 x without it: expected mean ratio of the critical hits 1.125. Critical Darkslayer hits on the dummy (the Boltslinger weapon set worn, the dummy at the midpoint of the 35 yd range) without the talent (control) and with it learned (treatment); every shot is forced to crit by the ranged_crit_rating fixture (force_crit ranged, CR_CRIT_RANGED, ADR 0692). The End Is Near 680486 (every cast free) is set in both arms (harness set_aura, a precondition fixture, not the claim's subject). Sizing copied from Heavy Crossbows 503681 darkslayer_damage (final07: 99% half-width 0.23 points at 120 trials per arm)."
     },
     {
       "spell": 680327,
@@ -8257,7 +8257,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your Physical ranged critical damage by $s1%.",
-      "expected": 1.5,
+      "expected": 1.25,
       "observe_spell": 804179,
       "cast_wait_ms": 2000,
       "control": {
@@ -8283,7 +8283,7 @@
       "force_crit": "ranged",
       "trials": 40,
       "parts": 3,
-      "expected_source": "$s1 = 50 (680327 EffectBasePoints[0] 49 + EffectDieSides[0] 1, Spell.dbc server set): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 1 (Physical school mask). A critical Darkslayer 804179 hit (DmgClass 3, SchoolMask 1) doubles the damage and the aura adds its percent to that doubled amount (Unit::CalculateSpellDamageTaken, Unit.cpp:1730-1749: crit_bonus = 2 x damage, AddPct(crit_bonus, crit_mod)), so a crit deals 3 x the base hit with the talent against 2 x without it: expected mean ratio of the critical hits 1.5. Critical Darkslayer hits on the dummy (the Boltslinger weapon set worn, the dummy at the midpoint of the 35 yd range) without the talent (control) and with it learned (treatment); every shot is forced to crit by the ranged_crit_rating fixture (force_crit ranged, CR_CRIT_RANGED, ADR 0692). The End Is Near 680486 (every cast free) is set in both arms (harness set_aura, a precondition fixture, not the claim's subject). Sizing copied from Heavy Crossbows 503681 darkslayer_damage (final07: 99% half-width 0.23 points at 120 trials per arm)."
+      "expected_source": "$s1 = 50 (680327 EffectBasePoints[0] 49 + EffectDieSides[0] 1, Spell.dbc server set): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 1 (Physical school mask), EffectMiscValueB[0] 8 (Ranged DmgClass). Unit::CalculateSpellDamageTaken scales only the 100% ranged critical bonus of Darkslayer 804179 (DmgClass 3, SchoolMask 1) via GetTotalCritDamageBonusAuraModifier(schoolMask, dmgClass), so a crit deals 2.50 x the base hit with the talent against 2.00 x without it: expected mean ratio of the critical hits 1.25. Critical Darkslayer hits on the dummy (the Boltslinger weapon set worn, the dummy at the midpoint of the 35 yd range) without the talent (control) and with it learned (treatment); every shot is forced to crit by the ranged_crit_rating fixture (force_crit ranged, CR_CRIT_RANGED, ADR 0692). The End Is Near 680486 (every cast free) is set in both arms (harness set_aura, a precondition fixture, not the claim's subject). Sizing copied from Heavy Crossbows 503681 darkslayer_damage (final07: 99% half-width 0.23 points at 120 trials per arm)."
     },
     {
       "spell": 520670,
@@ -26725,7 +26725,7 @@
       "variant": "hound_crit",
       "label_suffix": "hound_crit",
       "quote": "Your and your Shadow Hounds critical damage dealt with Shadow damage is increased by $s1%,",
-      "expected": 1.5,
+      "expected": 1.25,
       "observe_spell": 706332,
       "cast_spell": 802273,
       "caster_entry": 50124,
@@ -26760,7 +26760,7 @@
           50124
         ]
       ],
-      "expected_source": "Claim 123.1 'Your and your Shadow Hounds' of 680255 (the hounds' half of \"Your and your Shadow Hounds critical damage dealt with Shadow damage is increased by $s1%\"): $s1 = 50; Effect[2] 190 SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS with aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[2] 32 (Shadow), EffectBasePoints[2] 49 + 1 = 50 (Spell.dbc read with apps/coa-dbc/inspect_dbc.py); UnitAura::FillTargetMap gives it to the caster's summons (SpellAuras.cpp:2952-2969). A hound deals Shadow damage: Houndmaster's Call strike 706332 (Effect[1] SCHOOL_DAMAGE, SchoolMask 32, DmgClass 2 melee, EffectDieSides[1] 1) is cast by the hound itself, twice per leap (AscensionWitchHunterSummons.cpp:226-229), and a critical melee-class hit adds the hound's own aura 163 by school mask to the doubled hit (Unit.cpp:1727-1757): 2 x base without the talent, 3 x base with it, ratio 1.5. The Shadowhound pet 50124 is summoned by Houndmaster's Whistle 801343 (Effect[0] 56 SUMMON_PET) in each arm; Houndmaster's Call 802273 at the dummy (705450 not known, so no Lesser hound) calls the pet to leap (AscensionWitchHunterAbilities.cpp:638-642). Only critical 706332 hits of entry 50124 are read, control without 680255, treatment with it learned. Precondition fixtures on the pet (owned_auras, D-468): 984954 (aura 52, +101% crit chance) so every strike crits, 823764 (aura 123 -9999) so no partial resist; on the caster 823764. Pilot (D-463, Lesser hound 50224, no crit fixture, run 20261117-145041, build 0664b3e5e408): every critical 706332 hit read 336 in control and 504 with 680255, 1.5 exactly, but only 9 to 14 crits per 40 Calls, under the judge's half-of-trials floor, hence the fixture. The values are deterministic (EffectDieSides 1, no resist), so a server whose hounds lack the aura reads 1.0 and the other reading of the Legacy ruling 1.1667: both lie outside the 5% band, false pass probability about 0; a false alert needs a crit value other than the model's. Reference search (nf-i, 2026-11-17): coa-history spell 680255 reads 0 events in 186 logs (every source and event type; no positive control run for it); ~/CoaServer/reference snapshots (bindmysoul, sidekick, ascension-data) carry only the tooltip text of 680255, nothing found on the Shadow Hounds share of the critical damage beyond the tooltip words."
+      "expected_source": "Claim 123.1 'Your and your Shadow Hounds' of 680255 (the hounds' half of \"Your and your Shadow Hounds critical damage dealt with Shadow damage is increased by $s1%\"): $s1 = 50; Effect[2] 190 SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS with aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[2] 32 (Shadow), EffectBasePoints[2] 49 + 1 = 50 (Spell.dbc read with apps/coa-dbc/inspect_dbc.py); UnitAura::FillTargetMap gives it to the caster's summons (SpellAuras.cpp:2952-2969). A hound deals Shadow damage: Houndmaster's Call strike 706332 (Effect[1] SCHOOL_DAMAGE, SchoolMask 32, DmgClass 2 melee, EffectDieSides[1] 1) is cast by the hound itself, twice per leap (AscensionWitchHunterSummons.cpp:226-229), and a critical melee-class hit scales only the 100% critical bonus by +50%: 2.5 x base with the talent vs 2.0 x base without it, ratio 1.25. The Shadowhound pet 50124 is summoned by Houndmaster's Whistle 801343 (Effect[0] 56 SUMMON_PET) in each arm; Houndmaster's Call 802273 at the dummy (705450 not known, so no Lesser hound) calls the pet to leap (AscensionWitchHunterAbilities.cpp:638-642). Only critical 706332 hits of entry 50124 are read, control without 680255, treatment with it learned. Precondition fixtures on the pet (owned_auras, D-468): 984954 (aura 52, +101% crit chance) so every strike crits, 823764 (aura 123 -9999) so no partial resist; on the caster 823764. Pilot (D-463, Lesser hound 50224, no crit fixture, run 20261117-145041, build 0664b3e5e408): every critical 706332 hit read 336 in control, and with bonus-only +50% reads 420 (2.5 / 2.0 = 1.25). The values are deterministic (EffectDieSides 1, no resist), so a server whose hounds lack the aura reads 1.0 and 1.1667 lies outside the 5% band, false pass probability about 0; a false alert needs a crit value other than the model's. Reference search (nf-i, 2026-11-17): coa-history spell 680255 reads 0 events in 186 logs (every source and event type; no positive control run for it); ~/CoaServer/reference snapshots (bindmysoul, sidekick, ascension-data) carry only the tooltip text of 680255, nothing found on the Shadow Hounds share of the critical damage beyond the tooltip words."
     },
     {
       "spell": 804194,

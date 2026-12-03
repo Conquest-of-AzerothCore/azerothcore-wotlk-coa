@@ -31,6 +31,8 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
         uint32 id = GetId();
         Unit* target = GetTarget();
         GetAura()->SetScriptValue(Brood,++State(player).sequence);
+        if (id == 803724 && target->IsPlayer())
+            GetAura()->SetDuration(std::min(6000,GetAura()->GetDuration()));
         if (id == Weaver || id == 800912)
             target->ApplySpellImmune(id,IMMUNITY_MECHANIC,MECHANIC_POLYMORPH,true);
         if (id == 504737 || id == 505203 || id == 808083 || id == 504341)
@@ -52,7 +54,7 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
                     if (!base->GetAmount() || (mode & AURA_EFFECT_HANDLE_REAPPLY))
                         base->SetAmount(source->GetAmount());
             if (player->HasAura(805104) && player->HasAura(Spider))
-                player->CastSpell(target->GetPositionX(),target->GetPositionY(),target->GetPositionZ(),570208,true);
+                Cast(player,target,570208);
         }
         if (id == 800921)
         {
@@ -155,17 +157,12 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
     }
     void Remove(AuraEffect const* effect, AuraEffectHandleModes)
     {
-        if (!First(effect))
-            return;
         Player* player = Owner(GetCaster());
         if (!player)
             return;
         uint32 id = GetId();
         Unit* target = GetTarget();
-        bool expired = GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE;
-        if (id == Weaver || id == 800912)
-            target->ApplySpellImmune(id,IMMUNITY_MECHANIC,MECHANIC_POLYMORPH,false);
-        if (id == 681291 && expired && !GetAura()->GetScriptValue(681301))
+        if (id == 681291 && GetAura()->IsExpired() && !GetAura()->GetScriptValue(681301))
         {
             GetAura()->SetScriptValue(681301,1);
             DynamicObject* ring = GetAura()->GetDynobjOwner();
@@ -178,6 +175,11 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
                         break;
                 }
         }
+        if (!First(effect))
+            return;
+        bool expired = GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE;
+        if (id == Weaver || id == 800912)
+            target->ApplySpellImmune(id,IMMUNITY_MECHANIC,MECHANIC_POLYMORPH,false);
         if (Named(GetSpellInfo(),804983))
             target->RemoveAurasDueToSpell(807153,player->GetGUID());
         if (Named(GetSpellInfo(),706962) && expired && player->HasAura(807243))
@@ -383,8 +385,39 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
         OnEffectUpdatePeriodic += AuraEffectUpdatePeriodicFn(aura_ascension_venomancer_lifecycle::UpdateTick,EFFECT_ALL,SPELL_AURA_ANY);
     }
 };
+class aura_ascension_venomancer_target_cap : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_venomancer_target_cap);
+    bool Check(Unit* target)
+    {
+        return GetAura()->GetApplicationOfTarget(target->GetGUID()) || !GetSpellInfo()->MaxAffectedTargets ||
+            GetAura()->GetApplicationMap().size() < GetSpellInfo()->MaxAffectedTargets;
+    }
+    void Register() override
+    {
+        DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_venomancer_target_cap::Check);
+    }
+};
+uint32 constexpr Lethargic = 801013;
+class aura_ascension_venomancer_lethargy : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_venomancer_lethargy);
+    void Dispel(DispelInfo* dispel)
+    {
+        Player* player = Owner(GetCaster());
+        Unit* dispeller = dispel->GetDispeller();
+        if (player && dispeller && player->IsValidAttackTarget(dispeller))
+            Cast(player,dispeller,Lethargic);
+    }
+    void Register() override
+    {
+        AfterDispel += AuraDispelFn(aura_ascension_venomancer_lethargy::Dispel);
+    }
+};
 }
 void AddSC_AscensionVenomancerAuras()
 {
     RegisterSpellScript(aura_ascension_venomancer_lifecycle);
+    RegisterSpellScript(aura_ascension_venomancer_target_cap);
+    RegisterSpellScript(aura_ascension_venomancer_lethargy);
 }

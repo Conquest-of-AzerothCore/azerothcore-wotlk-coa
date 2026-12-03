@@ -6,11 +6,15 @@ from statistics import fmean, pstdev
 from typing import Mapping, Sequence
 
 from block_value import block_value_steps
+from bonus_data import POWER_TERM
 from classes import PASSIVE_ATTRIBUTE, ClassSpell, DataSet, dataset
-from profile import (CASTER, DBC_DIR, EQUIP_FIELDS, WEAPON_REQUIREMENT_FIELDS, armed, base_steps, character_of,
-                     known_aura_label, measurement, player_fixture, server_requirement, skill_target)
-from tooltip import (MIXED_PERIOD, OVER_TICKS, PERMANENT_DURATION_MS, TICKING_AURAS, CasterStats, Displayed,
-                     ForcedPoints, Records, Tooltip, Unreadable, mixed_period_reason, period_reading, read_tooltip)
+from profile import (BONUS_HEALING_TOKEN, CASTER, DBC_DIR, EQUIP_FIELDS, MAX_MANA_TOKEN, WEAPON_REQUIREMENT_FIELDS,
+                     armed, base_steps, bonus_healing_label, bonus_healing_steps, character_of, healing_power_steps,
+                     known_aura_label, max_mana_steps, measurement, player_fixture, server_requirement, skill_target,
+                     token_reads)
+from tooltip import (BONUS_HEALING, FIRST_EFFECT_DIGIT, MIXED_PERIOD, OVER_TICKS, PERMANENT_DURATION_MS, TICKING_AURAS,
+                     CasterStats, Displayed, ForcedPoints, Records, Tooltip, Unreadable, mixed_period_reason,
+                     period_reading, read_tooltip)
 
 CHECKS = ('effect_value', 'aura_amount', 'aura_duration_ms', 'max_stacks', 'spell_duration', 'power_cost',
           'cooldown_ms', 'known_aura', 'effect_radius', 'aura_amplitude_ms')
@@ -27,6 +31,7 @@ RESURRECT_EFFECTS = frozenset({18, 113})
 ALLY = 'ally'
 ALLY_CASTS_KEY = 'value_ally_casts'
 VALUE_REAGENTS_KEY = 'value_reagents'
+VALUE_READ_EFFECTS_KEY = 'value_read_effects'
 HONOUR_MIN_RANGE_KEY = 'honour_min_range'
 SKIP_RANKS_ABOVE_LEVEL_KEY = 'skip_ranks_above_level'
 MISSILE_WAIT_AT_MELEE_DISTANCE_KEY = 'missile_wait_at_melee_distance'
@@ -73,7 +78,7 @@ EXT_NOTE = re.compile(r'@ext:.*:ext@', re.DOTALL)
 OWN_DURATION = re.compile(r'\$(\d*)[dD]')
 EFFECT_KINDS = ('flat', 'percent', 'duration_ms')
 EFFECT_TOKEN = re.compile(r'\$(?:/\d+;)?(?P<spell>\d*)[sSmM](?P<digit>[1-3])')
-RADIUS_TOKEN = re.compile(r'\$(?:/\d+;)?(?P<spell>\d*)[aA](?P<digit>[1-3])')
+RADIUS_TOKEN = re.compile(r'\$(?:/\d+;)?(?P<spell>\d*)[aA](?P<digit>[1-3]?)')
 STACKS_TOKEN = re.compile(r'\$(?P<spell>\d*)[uU]')
 LEVEL_PLACEHOLDER_STAT = 1.0
 Z_99 = 2.576
@@ -230,13 +235,18 @@ def structure_stats(class_file: dict, known_spells: frozenset[int] = frozenset()
         sp_by_school={school: LEVEL_PLACEHOLDER_STAT for school in range(1, 7)},
         stats={stat: LEVEL_PLACEHOLDER_STAT for stat in range(5)},
         known_spells=known_spells,
+        max_mana=LEVEL_PLACEHOLDER_STAT,
+        bonus_healing=(LEVEL_PLACEHOLDER_STAT if BONUS_HEALING in token_reads(class_file)
+                       or bonus_healing_label(class_file) is not None else None),
         **character_of(class_file, skills))
 
 
 def sizing_stats(caster: CasterStats) -> CasterStats:
     return replace(caster, ap=LEVEL_PLACEHOLDER_STAT, rap=LEVEL_PLACEHOLDER_STAT,
                    sp_by_school={school: LEVEL_PLACEHOLDER_STAT for school in range(1, 7)},
-                   stats={stat: LEVEL_PLACEHOLDER_STAT for stat in range(5)})
+                   stats={stat: LEVEL_PLACEHOLDER_STAT for stat in range(5)},
+                   max_mana=None if caster.max_mana is None else LEVEL_PLACEHOLDER_STAT,
+                   bonus_healing=None if caster.bonus_healing is None else LEVEL_PLACEHOLDER_STAT)
 
 
 def is_hostile(facts: RankFacts) -> bool:
@@ -590,6 +600,34 @@ def foreign_effect(records: Records, rank_id: int, shown: Displayed,
     return {'effect_spell': shown.spell_id, 'effect': effect}, ''
 
 
+def value_read_effects(class_file: dict, records: Records, rank_id: int) -> dict[tuple[int, int], dict]:
+    reads: dict[tuple[int, int], dict] = {}
+    for entry in class_file.get(VALUE_READ_EFFECTS_KEY, ()):
+        if entry['spell'] != rank_id:
+            continue
+        token, read = tuple(entry['token']), tuple(entry['read'])
+        if token in reads or token == read:
+            raise ValueError(f'{VALUE_READ_EFFECTS_KEY}: {rank_id} token {list(token)} is listed twice or reads '
+                             'itself')
+        if not records.field('Spell', read[0], f'Effect[{read[1]}]'):
+            raise ValueError(f'{VALUE_READ_EFFECTS_KEY}: {rank_id} reads effect {read[1]} of spell {read[0]}, '
+                             'which Spell.dbc does not define')
+        reads[token] = {'effect_spell': read[0], 'effect': read[1], 'token_effect': list(token)}
+    return reads
+
+
+def carries_coefficient(text: str) -> bool:
+    return any(pattern.search(text) for pattern in (MAX_MANA_TOKEN, BONUS_HEALING_TOKEN, POWER_TERM))
+
+
+def shown_effect(records: Records, rank_id: int, shown: Displayed,
+                 disabled: frozenset[tuple[int, int]]) -> tuple[int, int] | None:
+    if shown.kind in EFFECT_KINDS and shown.effect_index is not None and shown.spell_id in (None, rank_id):
+        return rank_id, shown.effect_index
+    foreign, _ = foreign_effect(records, rank_id, shown, disabled)
+    return (foreign['effect_spell'], foreign['effect']) if foreign else None
+
+
 def static_conditional_known(class_file: dict, rank_id: int) -> frozenset[int]:
     entry = next((item for item in class_file.get('conditional_spells', ()) if item['spell'] == rank_id), None)
     return frozenset({entry['learn']}) if entry is not None else frozenset()
@@ -622,7 +660,7 @@ def foreign_radius(records: Records, rank_id: int, shown: Displayed,
                   if token_spell(match.group('spell'), rank_id, shown) == shown.spell_id), None)
     if token is None:
         return None, f'{shown.kind} token of spell {shown.spell_id} without a readable effect'
-    effect = int(token.group('digit')) - 1
+    effect = int(token.group('digit') or FIRST_EFFECT_DIGIT) - 1
     if (shown.spell_id, effect) in disabled:
         return None, f'effect {effect} of spell {shown.spell_id} is disabled by a server correction'
     if not records.field('Spell', shown.spell_id, f'Effect[{effect}]'):
@@ -830,6 +868,8 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     disabled_effects = disabled_foreign_effects(class_file)
     aura_grants = foreign_aura_grants(class_file)
     per_tick_totals = per_tick_foreign_totals(class_file)
+    read_effects = value_read_effects(class_file, records, rank_id)
+    read_tokens: set[tuple[int, int]] = set()
 
     def sample_rolled(label: str, ordinal: int, text: str, spell_id: int, effect: int):
         samples = rolled_samples(dbc, records, rank_id, caster, ordinal, text, spell_id, effect)
@@ -874,6 +914,18 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     def handle_shown(ordinal: int, shown: Displayed, note: str = ''):
         nonlocal cast_wanted, needs_ally_target
         effect = shown.effect_index
+        token = shown_effect(records, rank_id, shown, disabled_effects) if read_effects else None
+        if token in read_effects:
+            if not carries_coefficient(shown.text):
+                raise ValueError(f'{VALUE_READ_EFFECTS_KEY}: {rank_id} token #{ordinal} {shown.text} has no '
+                                 'coefficient term')
+            read = read_effects[token]
+            read_tokens.add(token)
+            label = f'{rank_id} effect_value {read["effect_spell"]}e{read["effect"]} #{ordinal}'
+            measured.extend(effect_measurements(label, read['effect_spell'], read['effect']))
+            expect(label, 'effect_value', None, shown.text, note_rule(f'read {shown.kind}', note), read)
+            sample_rolled(label, ordinal, shown.text, read['effect_spell'], read['effect'])
+            return
         periodic = (periodic_reason(records, rank_id, caster, shown)
                    if effect is not None and shown.kind in EFFECT_KINDS else '')
         if periodic:
@@ -1045,6 +1097,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
 
     for ordinal, shown in enumerate(readout.values):
         handle_shown(ordinal, shown, conditional_note if id(shown) in conditional_extra_ids else '')
+    unread = sorted(set(read_effects) - read_tokens)
+    if unread:
+        raise ValueError(f'{VALUE_READ_EFFECTS_KEY}: {rank_id} shows no readable token of {[list(t) for t in unread]}')
     for ordinal, entry in enumerate(readout.unreadable, start=len(readout.values)):
         label = f'{rank_id} effect_value #{ordinal}'
         if first_effect is not None:
@@ -1142,7 +1197,10 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     for aura in class_file.get('known_auras', []):
         expectations.append(Expectation(
             known_aura_label(aura), 'known_aura', aura, aura, None, str(aura), 'reference profile aura'))
-    learn = (base_steps(class_file) + block_value_steps(class_file, spell.spell_id)
+    learn = (base_steps(class_file) + healing_power_steps(class_file)
+             + max_mana_steps(shown.text for shown in readout.values)
+             + bonus_healing_steps(class_file, [shown.text for shown in readout.values])
+             + block_value_steps(class_file, spell.spell_id)
             + [{'action': 'learn', 'actor': CASTER, 'spell': rank_id}]
             + [{'action': 'learn', 'actor': CASTER, 'spell': gating} for gating in sorted(known_spells)]
             + [{'action': 'learn', 'actor': CASTER, 'spell': setup} for setup in ally_cast or ()])

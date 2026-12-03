@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Coordination grants owner crit chance and damage from normal Falcon hits (#6252)",
-  "contract": "Coordination 520621 routes normal Falcon damage to owner-attributed buff 520622: one percent crit chance and crit damage per stack, capped at ten. Two native 50393 Falcons attack and grant owner stacks. Modifier observations wait for the twelve-second Falcons to expire while their fifteen-second owner buff remains, preventing another hit between stack and modifier reads. A single summon need not reach ten stacks. Untalented and unlearned controls grant no buff. No owner crit rating is forced.",
+  "contract": "Coordination 520621 routes normal Falcon damage to owner-attributed buff 520622: one percent crit chance and crit damage (MiscValueB 8 = Ranged DmgClass only) per stack, capped at ten. Two native 50393 Falcons attack and grant owner stacks. Modifier observations wait for the twelve-second Falcons to expire while their fifteen-second owner buff remains, preventing another hit between stack and modifier reads. Ranged spell 572732 (Quick Shot, DmgClass 3) gains +10 critical bonus damage per stack on a 1000 base (bonus 1000 x 1% = 10), while Magic spell 116 (Frostbolt, DmgClass 1) is excluded by MiscValueB 8 and stays unchanged. A single summon need not reach ten stacks. Untalented and unlearned controls grant no buff. No owner crit rating is forced.",
   "timeout_ms": 120000,
   "location": {
     "map": 0,
@@ -48,6 +48,11 @@
       "spell": 116
     },
     {
+      "action": "learn",
+      "actor": "p",
+      "spell": 572732
+    },
+    {
       "action": "set_aura",
       "actor": "p",
       "spell": 520622,
@@ -69,9 +74,17 @@
       "action": "snapshot",
       "actor": "p",
       "metric": "spell_critical_damage",
-      "spell": 116,
+      "spell": 572732,
       "target": "enemy",
       "save_as": "crit_damage"
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "spell_critical_damage",
+      "spell": 116,
+      "target": "enemy",
+      "save_as": "magic_crit_damage"
     },
     {
       "action": "snapshot",
@@ -205,12 +218,21 @@
       "action": "assert",
       "actor": "p",
       "metric": "spell_critical_damage",
-      "spell": 116,
+      "spell": 572732,
       "target": "enemy",
       "relative_to": "crit_damage",
       "ratio_to": "coordination_stacks",
-      "min": 14.9,
-      "max": 15.1
+      "min": 9.9,
+      "max": 10.1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_critical_damage",
+      "spell": 116,
+      "target": "enemy",
+      "relative_to": "magic_crit_damage",
+      "equals": 0
     },
     {
       "action": "assert",

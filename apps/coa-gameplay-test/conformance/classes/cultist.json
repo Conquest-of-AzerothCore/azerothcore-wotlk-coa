@@ -4119,7 +4119,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your critical damage dealt by $s1%",
-      "expected": 1.5,
+      "expected": 1.166667,
       "observe_spell": 502182,
       "learn": [
         502182
@@ -4151,7 +4151,7 @@
       },
       "trials": 20,
       "void_on_cast_failure": true,
-      "observe_source": "563123 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 126 (all magic schools), BasePoints 49 + 1 = 50 ($s1; Spell.dbc). Native aura 163 semantics (Unit::SpellCriticalDamageBonus, Unit.cpp:10673, applied at Unit.cpp:10692-10701; Templar 705272 / Sun Cleric 300943 precedent): scales the whole critical hit by 1.50x. Forced spell crits of Horrorbolt 502182 with +20000 SP and 823764 in both arms; treatment learns 563123. Expected ratio 1.50. Reference search 2026-11-24: coa-history (186 indexed logs, positive control 502182 Horrorbolt: 27 casts): 0 events (passive); coabuildhub spells_master_index.json checked; installed server Spell.dbc governs. coabuildhub 563123 matches (+50% crit damage, +30% Intellect as SP)."
+      "observe_source": "563123 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 126 (all magic schools), MiscValueB 2 (Magic DmgClass), BasePoints 49 + 1 = 50 ($s1; Spell.dbc). Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus (500 on 1000 base): 1.75x / 1.50x = 1.1667. Forced spell crits of Horrorbolt 502182 (DmgClass 1 magic) with +20000 SP and 823764 in both arms; treatment learns 563123. Expected ratio 1.166667. Reference search 2026-11-24: coa-history (186 indexed logs, positive control 502182 Horrorbolt: 27 casts): 0 events (passive); coabuildhub spells_master_index.json checked; installed server Spell.dbc governs. coabuildhub 563123 matches (+50% crit damage, +30% Intellect as SP)."
     },
     {
       "spell": 563123,
@@ -6829,7 +6829,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Your Shadow of the Void now also increases your critical damage dealt by $s1%.",
-      "expected": 1.1,
+      "expected": 1.033333,
       "observe_spell": 502182,
       "learn": [
         502182,
@@ -6885,7 +6885,7 @@
       "critical": true,
       "trials": 20,
       "void_on_cast_failure": true,
-      "observe_source": "805117 Effect[0] aura 107 bp 9 + die 1 = +10% ($s1 = 10; Spell.dbc). AscensionCultistContracts.cpp:117 and AscensionCultistAuras.cpp:132 set 300277 Effect[2] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (all schools) to Amount(805117) = +10 when 805117 is held (0 otherwise). Unit::SpellCriticalDamageBonus (Unit.cpp:10686-10701) multiplies total critical damage (1.5x) by 1 + crit_mod/100 = 1.10 (1.65x / 1.50x = 1.10). Both arms trigger 300277 for real via Malevolence 502241 with 574318 and 500706=41 (precondition fixtures) and observe forced-crit Horrorbolt 502182 at +20000 SP with 823764; treatment learns 805117. Reference search 2026-11-24: coa-history spell 805117: 0 events; coabuildhub spells_master_index.json entry 805117 matches installed Spell.dbc verbatim."
+      "observe_source": "805117 Effect[0] aura 107 bp 9 + die 1 = +10% ($s1 = 10; Spell.dbc). AscensionCultistContracts.cpp:117 and AscensionCultistAuras.cpp:132 set 300277 Effect[2] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (all schools) to Amount(805117) = +10 when 805117 is held (0 otherwise). Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus (500 on 1000 base) by +10% -> 1.55x / 1.50x = 1.033333. Both arms trigger 300277 for real via Malevolence 502241 with 574318 and 500706=41 (precondition fixtures) and observe forced-crit Horrorbolt 502182 at +20000 SP with 823764; treatment learns 805117. Reference search 2026-11-24: coa-history spell 805117: 0 events; coabuildhub spells_master_index.json entry 805117 matches installed Spell.dbc verbatim."
     },
     {
       "spell": 681326,
@@ -31301,96 +31301,6 @@
     },
     {
       "spell": 572103,
-      "name": "Tentacle of N'Zoth (extended Presence tentacle with Eternal Grasp R2 delivers 4 or 5 ticks and clears Thoughtseize on despawn)",
-      "kind": "metric_delta",
-      "variant": "presence_eternal_grasp_expiry",
-      "label_suffix": "presence_eternal_grasp_expiry",
-      "quote": "Target an enemy and summon a Tentacle of N'Zoth on the ground near them that will silence them and deal ${$806596m2+$806596ppl2+$SP*.75} Shadow damage every $806596t2 sec for $806596d.",
-      "trigger_spell": 502122,
-      "gate_spell": 704879,
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "learn": [
-        803037
-      ],
-      "setup_casts": [
-        803037
-      ],
-      "setup_cast_targets": [
-        "caster"
-      ],
-      "setup_wait_ms": 1600,
-      "forced_roll": 803037,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_power": 2000,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "owned_creature_count",
-            "fields": {
-              "entry": 500464
-            },
-            "before_expected": 0,
-            "expected": 1,
-            "tolerance": 0,
-            "source": "Presence of N'Zoth 803037 -> 500707 (8000 ms) extended +50% by Eternal Grasp R2 704879 to 12000 ms is still alive at 11500 ms"
-          },
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_count",
-            "fields": {
-              "spell": 806596,
-              "target": "dummy",
-              "periodic": true
-            },
-            "before_expected": 0,
-            "expected": 4.5,
-            "tolerance": 0.5,
-            "source": "500464 applies 806596 (8000 ms, amplitude 2000 ms) at +100 ms (4 ticks at 2.1, 4.1, 6.1, 8.1 s) and pulses every 2000 ms (5th pulse at exact t = 8100 ms expiry tie, AscensionCultistSummons.cpp:167,218,381): dummy-first order re-applies at 8.1 s for a 5th tick at 10.1 s (5 ticks), whereas 500464-first order sees HasAura true at 8.1 s and re-applies at 10.1 s with despawn at 12.0 s before a 12.1 s tick (4 ticks); 4.5 +- 0.5 accepts {4, 5} only"
-          }
-        ]
-      },
-      "metric": "aura",
-      "fields": {
-        "spell": 806596
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 11500,
-      "expiry_wait_ms": 1200,
-      "after_expiry_expected": 0,
-      "expire_ms": 500,
-      "game_time": {
-        "after": [
-          11300,
-          11800
-        ],
-        "expired": [
-          12400,
-          13000
-        ]
-      },
-      "void_on_cast_failure": true,
-      "observe_source": "Regression for Cultist ADR 0016 (Important #1): Presence of N'Zoth 803037 (forced_roll 803037 via SPELLMOD_CHANCE_OF_SUCCESS on instant Blade of the Empire 502122; 803037 ignores Thoughtseize ticks so only 1 creature 500464 spawns) with Eternal Grasp R2 704879 (+50% SPELLMOD_DURATION on 500707 DurationIndex 31 = 8000 ms -> 12000 ms). Creature 500464 pulses every 2000 ms from +100 ms, delivering 4 ticks of the first Thoughtseize 806596 (2.1, 4.1, 6.1, 8.1 s), re-applying a fresh 8000 ms 806596 at 8.1 s or 10.1 s depending on exact t=8100 ms tick order between dummy expiry and 500464 pulse (5 ticks if dummy updates first, 4 ticks if 500464 updates first; expected 4.5 +- 0.5 accepts {4, 5} only), and despawning at 12000 ms when the re-applied 806596 still has ~4100 ms or ~6100 ms remaining (> ExpiryGrace() = 200 ms, 10% of 806596's 2000 ms amplitude). Uncast control reads 0; at 11500 ms ([11300..11800] ms) 500464 is alive (1), 806596 is active (1), and 4 or 5 ticks have landed (4.5 +- 0.5); at 12700 ms ([12400..13000] ms, 700 ms after despawn) 806596 is gone (0), whereas skipping ClearThoughtseize on natural expiry left 806596 active until 16100 ms. Precondition fixture 823764 prevents full resist."
-    },
-    {
-      "spell": 572103,
       "name": "Tentacle of N'Zoth (silences target, stopping dummy channel)",
       "kind": "metric_delta",
       "variant": "silence",
@@ -37088,7 +36998,7 @@
       "variant": "tentacle_crit_damage",
       "label_suffix": "tentacle_crit_damage",
       "quote": "Increases the critical strike chance and critical damage of your Tentacles by $s1%.",
-      "expected": 1.1,
+      "expected": 1.05,
       "observe_spell": 802046,
       "cast_spell": 500110,
       "caster_entry": 50096,
@@ -37136,7 +37046,7 @@
           1
         ]
       ],
-      "expected_source": "802728 Effect[1] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190, EffectApplyAreaAura) aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools including Physical), BasePoints 9 + DieSides 1 = +10% ($s1 = 10; Unit.cpp:10675-10715 multiplies total melee-class spell critical damage by 1.10; Spell.dbc). Uses synchronously commanded Tentacle of Y'shaarj (warmup 802044 -> entry 50096, slam 802046 Physical DmgClass 2 BasePoints 0 DieSides 1 + 1.0 * Stamina, zero roll variance; fires strictly once per Gaze of C'Thun 500110 via Command -> DoAction(1) with zero autonomous periodic ticks after its initial 100 ms summon slam, eliminating the 1-tick total/count read tearing observed against autonomous 50272's 1500 ms channel). Warmup 802044 waits 1600 ms before the baseline read so any initial summon slam completes before marks[0] and 802728's area aura (UPDATE_TARGET_MAP_INTERVAL 500 ms) applies to 50096 before trial 1. Precondition Eternal Grasp R2 704879 (learned in both arms; duration +50% only, 30000 ms -> 45000 ms, no damage or crit effect) keeps 50096 alive through the 20-trial pilot (20 * 1800 ms + 1600 ms + 2000 ms = 39600 ms < 45000 ms). Precondition target_auras Vulnerable 213 (aura 197 +10000% crit taken) forces every 802046 slam to crit in both arms; cast_unit_auras 823764 prevents 500110 full resist; Insanity 500706 is cleared to 0 each trial. Expected critical damage ratio 1.10 (excludes 1.0 and 1.20). Reference search 2026-11-25: coa-history 802728: 0 events; coabuildhub 802728 matches verbatim."
+      "expected_source": "802728 Effect[1] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190, EffectApplyAreaAura) aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools including Physical), BasePoints 9 + DieSides 1 = +10% ($s1 = 10; Unit::SpellCriticalDamageBonus scales only the 100% melee critical bonus of slam 802046, DmgClass 2, by +10% -> 2.10x / 2.00x = 1.05; Spell.dbc). Uses synchronously commanded Tentacle of Y'shaarj (warmup 802044 -> entry 50096, slam 802046 Physical DmgClass 2 BasePoints 0 DieSides 1 + 1.0 * Stamina, zero roll variance; fires strictly once per Gaze of C'Thun 500110 via Command -> DoAction(1) with zero autonomous periodic ticks after its initial 100 ms summon slam, eliminating the 1-tick total/count read tearing observed against autonomous 50272's 1500 ms channel). Warmup 802044 waits 1600 ms before the baseline read so any initial summon slam completes before marks[0] and 802728's area aura (UPDATE_TARGET_MAP_INTERVAL 500 ms) applies to 50096 before trial 1. Precondition Eternal Grasp R2 704879 (learned in both arms; duration +50% only, 30000 ms -> 45000 ms, no damage or crit effect) keeps 50096 alive through the 20-trial pilot (20 * 1800 ms + 1600 ms + 2000 ms = 39600 ms < 45000 ms). Precondition target_auras Vulnerable 213 (aura 197 +10000% crit taken) forces every 802046 slam to crit in both arms; cast_unit_auras 823764 prevents 500110 full resist; Insanity 500706 is cleared to 0 each trial. Expected critical damage ratio 1.05 (excludes 1.0 and 1.10). Reference search 2026-11-25: coa-history 802728: 0 events; coabuildhub 802728 matches verbatim."
     },
     {
       "spell": 807128,
@@ -53811,64 +53721,7 @@
     },
     {
       "spell": 803037,
-      "name": "Presence of N'Zoth (20% proc rate on damage dealt)",
-      "kind": "flat_chance_rate",
-      "variant": "proc_rate",
-      "label_suffix": "proc_rate",
-      "quote": "giving damage dealt a $h% chance to summon Tentacles on your back that attack a nearby enemy for $500707d.",
-      "chance_pct": 20,
-      "talents": [
-        803037
-      ],
-      "setup": {
-        "spell": 803037,
-        "target": "caster",
-        "every": 200,
-        "power": 2000
-      },
-      "setup_wait_ms": 1600,
-      "trigger_spell": 502220,
-      "trigger_target": "dummy",
-      "dummy_distance": 10,
-      "cast_power": 2000,
-      "attempt_auras": [
-        {
-          "spell": 823764,
-          "stacks": 1,
-          "source": "spellpen precondition fixture so Darkwither ticks never resist"
-        },
-        {
-          "spell": 500706,
-          "stacks": 0,
-          "source": "clears Insanity before each Darkwither cast so Insane 803060 never triggers"
-        }
-      ],
-      "stop_trigger_aura": true,
-      "cast_wait_ms": 15500,
-      "trial": {
-        "metric": "spell_damage_count",
-        "spell": 502220,
-        "target": "dummy",
-        "periodic": true
-      },
-      "event": {
-        "metric": "owned_creature_summon_count",
-        "entry": 500464
-      },
-      "cycles": 107,
-      "unlearned_cycles": 2,
-      "trials_per_cycle": 5,
-      "parts": 5,
-      "streams": 6,
-      "isolation": {
-        "reach_yd": 15,
-        "source": "Eldritch Tentacle 500464 applies Thoughtseize 806596 within 15 yd (RangeIndex 11); 6 streams spaced 20.0 yd apart (> 15 + 4 yd) keep each stream's tentacle isolated, and AscensionCultistEvents.cpp:106 excludes Thoughtseize 806596 from re-proccing 803037."
-      },
-      "observe_source": "Spell.dbc 803037 ProcChance 20 ($h = 20%); AscensionCultistEvents.cpp:105-106,261-267 rolls Chance(player, 803037) on player damage dealt (excluding Thoughtseize 806596), adds visual aura 500707, and summons Eldritch Tentacle 500464 (counted via owned_creature_summon_count). Drives 107 * 5 * 5 * 6 = 16050 Darkwither ticks (>= 15851 needed for G-20 +-2 pt band at 20%) vs unlearned control (0 summons). Reference search 2026-11-27: coa-history 803037 SPELL_CAST_SUCCESS 2026-08-23 20:44:44.727; sidekick Cultist Godblade kit; owner ruling Q-cu-ex-3 keep_live."
-    },
-    {
-      "spell": 803037,
-      "name": "Presence of N'Zoth (summons back tentacle 500464 attacking nearby enemy with Thoughtseize 806596; Q-cu-ex-3)",
+      "name": "Presence of N'Zoth (summons two back tentacles 500464 that melee a nearby enemy; #9435)",
       "kind": "metric_delta",
       "variant": "tentacle_attacks",
       "label_suffix": "tentacle_attacks",
@@ -53883,7 +53736,7 @@
       "forced_roll": 803037,
       "cast_in_before": false,
       "target": "dummy",
-      "dummy_distance": 5,
+      "dummy_distance": 3,
       "measure_actor": "caster",
       "phase_auras": [
         [
@@ -53905,9 +53758,9 @@
               "entry": 500464
             },
             "before_expected": 0,
-            "expected": 1,
+            "expected": 2,
             "tolerance": 0,
-            "source": "Presence of N'Zoth 803037 summons Eldritch Tentacle 500464 on caster's position (AscensionCultistEvents.cpp:265-266)."
+            "source": "Presence of N'Zoth 803037 summons two Eldritch Tentacles 500464 on the caster's position per proc (AscensionCultistEvents.cpp PresenceOfNzothTentacles; PR author's footage review 2026-12-01, #9435)."
           },
           {
             "actors": [
@@ -53925,20 +53778,18 @@
           }
         ]
       },
-      "metric": "spell_damage_count",
+      "metric": "owned_creature_attack_count",
       "fields": {
-        "spell": 806596,
-        "target": "dummy",
-        "periodic": true
+        "entry": 500464
       },
       "before_expected": 0,
-      "expected": 2,
-      "after_at_least": 1,
-      "after_at_most": 3,
+      "expected": 6,
+      "after_at_least": 5,
+      "after_at_most": 8,
       "wait_ms": 5500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling Q-cu-ex-3 (keep_live, Cultist ADR 0037): forced 803037 proc applies visual aura 500707, summons Eldritch Tentacle 500464 (owned_creature_count 0 -> 1), and 500464 applies Thoughtseize 806596 (AscensionCultistSummons.cpp:167,380-416) at 100 ms -> ticks every 2000 ms (1..3 ticks by 5500 ms) on dummy at 5 yd."
+      "observe_source": "Tooltip and the PR author's review on 2026-12-01 of original Ascension footage (#9435, supersedes owner ruling Q-cu-ex-3, Cultist ADR 0037 addendum): a forced 803037 proc applies visual aura 500707 and summons two Eldritch Tentacles 500464 (owned_creature_count 0 -> 2) that melee the dummy at 3 yd (inside melee range) every 2000 ms (BaseAttackTime 2000) from their first pulse at 100 ms and never apply Thoughtseize 806596: 3 swings each by 5500 ms, 6 in all; [5, 8] rejects one tentacle (3) and three (9)."
     },
     {
       "spell": 803037,

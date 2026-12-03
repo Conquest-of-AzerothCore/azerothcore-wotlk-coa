@@ -17,6 +17,8 @@ int main()
     using namespace DungeonTuning;
 
     assert(ClampPercent(4.0f) == 5.0f && ClampPercent(1101.0f) == 1100.0f && ClampPercent(150.0f) == 150.0f);
+    assert(ClampTrashSpellCap(-10) == 0 && ClampTrashSpellCap(-1) == 0 && ClampTrashSpellCap(0) == 0);
+    assert(ClampTrashSpellCap(460) == 460 && ClampTrashSpellCap(600) == 600);
 
     float const nan = std::numeric_limits<float>::quiet_NaN();
     float const infinity = std::numeric_limits<float>::infinity();

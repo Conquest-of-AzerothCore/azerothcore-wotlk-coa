@@ -31,6 +31,7 @@
 #include "ClientDBC.h"
 #include "CoAChatLog.h"
 #include "CoACreatureScaling.h"
+#include "CoADungeonSpellDamage.h"
 #include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "CoAPtrCharacterCopy.h"
@@ -1554,6 +1555,7 @@ struct Target
     uint32 map;
     uint32 instance;
     ObjectGuid guid;
+    bool bound = false;
 };
 
 uint32 ResolveLiveEntry(Player* player, ObjectGuid const& guid)
@@ -1855,6 +1857,8 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_ATTACKSTOP && packet.GetOpcode() != SMSG_GOSSIP_COMPLETE &&
         packet.GetOpcode() != SMSG_SPELLDAMAGESHIELD && packet.GetOpcode() != SMSG_PLAY_SPELL_VISUAL &&
         packet.GetOpcode() != SMSG_MOVE_FEATHER_FALL && packet.GetOpcode() != SMSG_MOVE_NORMAL_FALL &&
+        packet.GetOpcode() != SMSG_MOVE_SET_HOVER && packet.GetOpcode() != SMSG_MOVE_UNSET_HOVER &&
+        packet.GetOpcode() != SMSG_START_MIRROR_TIMER && packet.GetOpcode() != SMSG_FORCE_MOVE_ROOT &&
         packet.GetOpcode() != SMSG_INVENTORY_CHANGE_FAILURE && packet.GetOpcode() != SMSG_QUEST_POI_QUERY_RESPONSE &&
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
         packet.GetOpcode() != SMSG_GUILD_BANK_LIST)
@@ -2589,23 +2593,59 @@ public:
             _creatureScaling.emplace();
         if (auto difficulty = _scenario.get_child_optional("dungeon_difficulty"))
         {
-            DungeonTuning::HeroicPercentages heroic;
-            heroic.health = difficulty->get<float>("heroic.health", heroic.health);
-            heroic.physicalDamage = difficulty->get<float>("heroic.physical_damage", heroic.physicalDamage);
-            heroic.magicDamage = difficulty->get<float>("heroic.magic_damage", heroic.magicDamage);
-            std::map<uint32, DungeonTuning::HeroicMapPercentages> heroicMaps;
-            if (auto maps = difficulty->get_child_optional("heroic.maps"))
-                for (auto const& [mapKey, node] : *maps)
-                {
-                    DungeonTuning::HeroicMapPercentages& percentages = heroicMaps[uint32(std::stoul(mapKey))];
-                    if (auto value = node.get_optional<float>("health"))
-                        percentages.health = *value;
-                    if (auto value = node.get_optional<float>("physical_damage"))
-                        percentages.physicalDamage = *value;
-                    if (auto value = node.get_optional<float>("magic_damage"))
-                        percentages.magicDamage = *value;
-                }
-            _dungeonDifficulty.emplace(heroic, heroicMaps);
+            auto parseTier = [](Tree const& root, char const* name,
+                DungeonTuning::TierSettings& out, std::optional<int32>& trashCap)
+            {
+                auto child = root.get_child_optional(name);
+                if (!child)
+                    return;
+                out.global.health = child->get<float>("health", out.global.health);
+                out.global.physicalDamage = child->get<float>("physical_damage", out.global.physicalDamage);
+                out.global.magicDamage = child->get<float>("magic_damage", out.global.magicDamage);
+                out.boss.health = child->get<float>("boss_health", out.boss.health);
+                out.boss.physicalDamage = child->get<float>("boss_physical_damage", out.boss.physicalDamage);
+                out.boss.magicDamage = child->get<float>("boss_magic_damage", out.boss.magicDamage);
+                if (auto cap = child->get_optional<int32>("trash_spell_cap"))
+                    trashCap = *cap;
+                if (auto maps = child->get_child_optional("maps"))
+                    for (auto const& [mapKey, node] : *maps)
+                    {
+                        uint32 const mapId = uint32(std::stoul(mapKey));
+                        auto parseScopeMap = [&node, mapId](char const* healthKey, char const* physKey,
+                            char const* magicKey, std::map<uint32, DungeonTuning::TierMapPercentages>& target)
+                        {
+                            DungeonTuning::TierMapPercentages entry;
+                            bool any = false;
+                            if (auto value = node.get_optional<float>(healthKey))
+                            {
+                                entry.health = *value;
+                                any = true;
+                            }
+                            if (auto value = node.get_optional<float>(physKey))
+                            {
+                                entry.physicalDamage = *value;
+                                any = true;
+                            }
+                            if (auto value = node.get_optional<float>(magicKey))
+                            {
+                                entry.magicDamage = *value;
+                                any = true;
+                            }
+                            if (any)
+                                target[mapId] = entry;
+                        };
+                        parseScopeMap("health", "physical_damage", "magic_damage", out.maps);
+                        parseScopeMap("boss_health", "boss_physical_damage", "boss_magic_damage", out.bossMaps);
+                    }
+            };
+            DungeonTuning::DifficultyOverrides overrides;
+            DungeonSpellDamage::TrashCaps caps;
+            parseTier(*difficulty, "heroic", overrides.heroic, caps.heroic);
+            parseTier(*difficulty, "mythic", overrides.mythic, caps.mythic);
+            overrides.applyToMythicPlus = difficulty->get<bool>("mythic.apply_to_mythic_plus", true);
+            _dungeonDifficulty.emplace(overrides);
+            if (caps.heroic || caps.mythic)
+                _dungeonTrashCaps.emplace(caps);
         }
         if (_scenario.get<bool>("ptr_character_copy", false))
         {
@@ -2753,15 +2793,9 @@ public:
         request.activity = LaneActivity::Stepping;
         if (!_stepStarted || _nextStep == _steps.end())
             return request;
-        Tree const& step = _nextStep->second;
-        std::string const action = step.get<std::string>("action", "");
-        bool const waiting = action == "wait";
-        uint64 const window = waiting ? step.get<uint32>("ms", 0) : action == "cast_until_aura"
-            ? uint64(step.get<uint32>("every_ms", 0)) * step.get<uint32>("max_casts", 0)
-            : step.get<uint32>("within_ms", 0);
         uint64 const elapsed = GameElapsed(_stepTime);
-        request.activity = waiting ? LaneActivity::Waiting : LaneActivity::Polling;
-        request.remaining = Milliseconds(Milliseconds::rep(window > elapsed ? window - elapsed : 0));
+        request.activity = _stepWaiting ? LaneActivity::Waiting : LaneActivity::Polling;
+        request.remaining = Milliseconds(Milliseconds::rep(_stepWindow > elapsed ? _stepWindow - elapsed : 0));
         return request;
     }
 
@@ -3014,9 +3048,10 @@ public:
         RemoveFixtureDescendants(units);
         for (auto const& [id, target] : _targets)
         {
-            if (Map* map = sMapMgr->FindMap(target.map, target.instance))
-                if (Creature* creature = map->GetCreature(target.guid))
-                    creature->DespawnOrUnsummon();
+            if (!target.bound)
+                if (Map* map = sMapMgr->FindMap(target.map, target.instance))
+                    if (Creature* creature = map->GetCreature(target.guid))
+                        creature->DespawnOrUnsummon();
             units.insert(ProcCounter::OwnerOf(target.guid, target.map, target.instance));
         }
         bool ungrouped = true;
@@ -3112,6 +3147,14 @@ private:
             TypeContainerVisitor<FixtureSummonCollector, MapStoredObjectTypesContainer> visitor(collector);
             visitor.Visit(map->GetObjectsStore());
             std::vector<Creature*> descendants = std::move(unowned[map]);
+            if (_phase > PHASEMASK_NORMAL)
+                for (Creature* creature : collector.summons)
+                    if (creature->GetPhaseMask() == _phase && creature->GetSummonerGUID().IsEmpty()
+                        && parents.insert(creature->GetGUID()).second)
+                    {
+                        descendants.push_back(creature);
+                        units.insert(ProcCounter::OwnerOf(creature));
+                    }
             bool added;
             do
             {
@@ -7906,7 +7949,14 @@ private:
         {
             _stepStarted = true;
             _stepTime = GameTime::Now();
+            std::string const stepAction = step.get<std::string>("action", "");
+            _stepWaiting = stepAction == "wait";
+            _stepWindow = _stepWaiting ? step.get<uint32>("ms", 0) : stepAction == "cast_until_aura"
+                ? uint64(step.get<uint32>("every_ms", 0)) * step.get<uint32>("max_casts", 0)
+                : step.get<uint32>("within_ms", 0);
         }
+        if (_stepWaiting && GameElapsed(_stepTime) < _stepWindow)
+            return;
         std::string action = step.get<std::string>("action");
         Tree record;
         record.put("index", _completed);
@@ -9597,6 +9647,16 @@ private:
             }
             record.put("result", creature->GetCreatureTemplate()->Entry);
         }
+        else if (action == "bind_nearby")
+        {
+            std::string id = step.get<std::string>("as");
+            Require(!_actors.count(id) && !_targets.count(id), "Duplicate actor id");
+            Creature* creature = player->FindNearestCreature(step.get<uint32>("entry"),
+                step.get<float>("radius", 60.0f), true);
+            Require(creature != nullptr, "Could not find nearby creature: " + id);
+            _targets.emplace(id, Target{ creature->GetMapId(), creature->GetInstanceId(), creature->GetGUID(), true });
+            record.put("result", creature->GetCreatureTemplate()->Entry);
+        }
         else if (action == "pet_stance")
         {
             Pet* pet = player->GetPet();
@@ -10383,6 +10443,8 @@ private:
     std::optional<TransactionCallback> _relogSave;
     bool _targetsCreated = false;
     bool _stepStarted = false;
+    bool _stepWaiting = false;
+    uint64 _stepWindow = 0;
     uint32 _untilAuraAttempts = 0;
     bool _swingWaitStarted = false;
     uint32 _swingStartCount = 0;
@@ -10422,6 +10484,7 @@ private:
     QueryCallbackProcessor _queries;
     std::optional<CreatureScaling::TestOverride> _creatureScaling;
     std::optional<DungeonTuning::TestOverride> _dungeonDifficulty;
+    std::optional<DungeonSpellDamage::TestOverride> _dungeonTrashCaps;
     std::optional<PtrCharacterCopy::TestOverride> _ptrCharacterCopy;
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;

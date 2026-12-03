@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "d0cb394ed3c6bd7ff0497dcddc02627bd9663d289ba8a38a4297b02a6a253b99",
+        "manifest.json": "7db47656f143574094a115b3e7480d0951c6807901899d6da41fecac93c6e7cc",
         "scenarios/conformance-primalist-behaviour-300688-metric-delta-crash-rage.json": "bf3697974ec14d255caee12be30213386d2e3c36d450cab876b26353d772ee9c",
         "scenarios/conformance-primalist-behaviour-300688-metric-delta-spike-rage.json": "b336075853d6258530f47a2143dc55716fada0b24d590ec25aefad8bb013224b",
         "scenarios/conformance-primalist-behaviour-300690-metric-delta-charge-refresh.json": "d316d835a5f2d3baeac03edd48ace5dceb866dffc63165db49b207e8b0a275b9",
@@ -734,8 +734,8 @@
         "scenarios/conformance-primalist-behaviour-680424-effectiveness-delta-avatar-melee-haste.json": "5f6196fae4704e46b8d23a9466ef4be84f6e16cc25e231b3b8b45b07a73e0287",
         "scenarios/conformance-primalist-behaviour-680424-hit-ratio-avatar-damage-done.json": "1a0af87879a46c701af818561983cc812085f9dea2cc2cbb36fbac576dd5fd8e",
         "scenarios/conformance-primalist-behaviour-680424-taken-hit-avatar-damage-taken.json": "330ee78907bce471979fc27c5d129192b6af1f507bf08e8eb6a12ec591de798d",
-        "scenarios/conformance-primalist-behaviour-680439-hit-ratio-crit-dmg-1stack.json": "4446f10af62b90ddebab73c6a4b3ae395b123058315e50afb88e177c0dd9fa19",
-        "scenarios/conformance-primalist-behaviour-680439-hit-ratio-crit-dmg-4stacks.json": "80676b72963fe2f2dd795ddea3d2ecbd366c72ed23dd683725b16c1480315862",
+        "scenarios/conformance-primalist-behaviour-680439-hit-ratio-crit-dmg-1stack.json": "eb96722c53ab36d2669ec11713fb61afe2d20d198df83f3383591f0137607474",
+        "scenarios/conformance-primalist-behaviour-680439-hit-ratio-crit-dmg-4stacks.json": "7682e74b75f15027af6eb3de27913c699e11027ca2d0558d29a46f04d0554645",
         "scenarios/conformance-primalist-behaviour-680444-flat-chance-rate-earthshaping-reset-rate-part-1.json": "ddeb10b96521eabe52f213b8fc371b5fd4ec2c360938e1d374b866e1a45a0ac2",
         "scenarios/conformance-primalist-behaviour-680444-flat-chance-rate-earthshaping-reset-rate-part-2.json": "92b6d839a77d53016788d105d7fbff819f271e64509f16ac5b6f4401ca73188f",
         "scenarios/conformance-primalist-behaviour-680444-flat-chance-rate-earthshaping-reset-rate-part-3.json": "279c9de2244304a0736889c3ebf07a1e824235b5d081cd7c95317889525018e0",

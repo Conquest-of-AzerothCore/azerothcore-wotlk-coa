@@ -24,7 +24,8 @@ from expiry import BEHAVIOUR_EXPIRY
 from hits import NEVER_CAST, NO_HIT_EFFECT, UNMODELLED
 from kinds import kind_modules, kind_rows
 from metric_delta_options import option_rows
-from metric_delta_options.use_time_contrast import METRICS as USE_TIME_METRICS, NAME as USE_TIME_CONTRAST
+from metric_delta_options.use_time_contrast import (COST_METRIC as USE_TIME_COST, METRICS as USE_TIME_METRICS,
+                                                    NAME as USE_TIME_CONTRAST, PLAIN_COST as USE_TIME_PLAIN_COST)
 from passives import PASSIVE_DELTA, POWER_NAMES, RATING_NAMES
 from procs import DELTA_CHECK, PROC_CHECK, PROC_ENERGIZE_CHECK
 from profile import DbcSetMismatch, require_server_sha
@@ -448,7 +449,8 @@ METRIC_EVIDENCE = {
                      'pet_melee_blocked', 'health', 'owned_creature_avoided_count', 'owned_creature_attack_count',
                      'owned_creature_health', 'server_packets', 'server_packet_u32', 'server_packet_float',
                      'owned_creature_spell_cast_count', 'owned_creature_summon_count', 'summon_pending',
-                     'spell_cooldown_modify_count'),
+                     'spell_cooldown_modify_count', 'spell_damage_min', 'spell_damage_max', 'spell_heal_min',
+                     'spell_heal_max'),
                     EVENT),
     **dict.fromkeys(('spell_modifier', 'spell_power_cost', 'spell_effect_value', 'spell_max_stacks',
                      'spell_cast_time_ms', 'spell_duration_ms', 'spell_effect_radius', 'spell_max_range',
@@ -484,7 +486,7 @@ METRIC_EVIDENCE = {
                      'owned_creature_remaining_ms', 'block_value', 'school_prohibited', 'object_scale', 'rooted',
                      'distracted',
                      'carried_aura_count', 'unit_scale', 'melee_crit_taken_chance', 'display_of_creature',
-                     'loot_count', 'forced_forward'), STATE),
+                     'loot_count', 'forced_forward', 'stunned'), STATE),
     'enemy_player_aura_duration_ms': READBACK,
     'map_id': READBACK,
     **dict.fromkeys(('healing_power', 'swim_speed_rate', 'skill_bonus', 'mana_regen_interrupted',
@@ -506,7 +508,7 @@ STATE_PROMISES = {
     'run_speed_rate': r'movement speed|run speed|slow\w*|(?:increas\w*|reduc\w*) (?:your|their|its) speed',
     'attack_time_ms': r'haste|attack speed', 'parry_chance': r'parry', 'dodge_chance': r'dodge',
     'block_chance': r'block', 'block_value': r'block value',
-    'melee_crit_chance': CRIT_WORDS, 'melee_crit_chance_refreshed': CRIT_WORDS,
+    'melee_crit_chance': CRIT_WORDS, 'melee_crit_chance_refreshed': rf'{CRIT_WORDS}|critically strike',
     'ranged_taken_crit_chance': CRIT_WORDS, 'spell_crit_chance': CRIT_WORDS, 'weapon_damage_min': r'weapon damage', 'resistance': r'resistances?',
     'mana_regen': r'mana regenerat\w*', 'moving': r'flee\w*|moving', 'threat': r'threat',
     'owned_creature_attack_time_ms': r'haste|attack speed', 'owned_creature_crit_chance': CRIT_WORDS,
@@ -529,14 +531,14 @@ STATE_PROMISES = {
     'spell_done_crit_chance': CRIT_WORDS,
     'spell_done_crit_chance_scripted': CRIT_WORDS,
     'spell_taken_crit_chance': CRIT_WORDS,
-    'spell_hit_bonus_taken': r'hit chance|chance (?:for (?:allies|spells) )?to hit',
+    'spell_hit_bonus_taken': r'hit chance|chance (?:for (?:allies|spells) )?to hit|chance to be hit',
     'critical_block_chance': r'critical block',
     'owned_creature_spell_hit_chance': r'hit chance|chance to hit',
     'alive': r'\bdie\b|death|dead', 'can_attack': r'\battack',
     'owned_creature_react_state': r'aggres+ive|defensive|passive',
     'casting': r'\bcast\w*|haste|all actions|interrupt\w*',
     'item_count': r'creat\w*|brew\w*|conjur\w*',
-    'distance_2d': r'location|hook\w*|pull\w*',
+    'distance_2d': r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*',
     'point_distance_2d': r'leap\w*|range|yds?',
     'can_detect': r'seen|detect\w*|stealth\w*',
     'temporary_spell_replacement': r'transform\w*|replac\w*|last \w+ consumed',
@@ -544,16 +546,18 @@ STATE_PROMISES = {
     'school_prohibited': r'interrupt\w*|lock(?:s|ed|ing)? out|lockout|for \$\d*d',
     'object_scale': r'\bsize\b|\bscale\b',
     'healing_power': r'healing power|healing done', 'swim_speed_rate': r'swim\w*',
-    'skill_bonus': r'skill', 'mana_regen_interrupted': r'mana regenerat\w*',
+    'skill_bonus': r'skill', 'mana_regen_interrupted': r'mana regenerat\w*|mana to regenerate',
     'combat_rating_bonus': RATING_WORDS,
     'rooted': r'root\w*|unable to move',
+    'stunned': r'stun\w*|unable to move|cannot move',
     'distracted': r'distract\w*',
     'unit_scale': r'size|scale',
     'melee_crit_taken_chance': rf'{CRIT_WORDS}|critically strike',
     'display_of_creature': r'transform\w*|take on the form',
     'carried_aura_count': r'empower\w*|steal(?:s|ing)?|stolen',
     'loot_count': r'pocket\w*|loot\w*',
-    'forced_forward': r'roll forward|forc(?:e[ds]?|ing)\s+(?:you|the target|them|to move)\s+forward|moves? forward',
+    'forced_forward': r'roll forward|forc(?:e[ds]?|ing)\s+(?:you|the target|them|to move)\s+forward|moves? forward'
+                      r'|forc(?:e[ds]?|ing)\s+players\s+to\s+move',
     'position_y': r'teleport\w*',
     'position_z': r'teleport\w*',
     'viewpoint_entry': r'vision|sight|eye',
@@ -594,6 +598,7 @@ PLAIN_CRIT_SENTENCE = re.compile(rf'Increases (?:your critical strike chance|the
                                  rf'{PLAIN_CRIT_NAME}(?:(?:, | and ){PLAIN_CRIT_NAME})*) by \$\d*s\d+%\.?')
 PLAIN_USE_TIME_SENTENCE = re.compile(rf'Reduces the cast time of {PLAIN_CRIT_NAME}(?:(?:, | and ){PLAIN_CRIT_NAME})* by '
                                      rf'\$\d*s\d+%\.?')
+PLAIN_COST_SENTENCE = re.compile(r'Reduces the cost of all spells and abilities by \$\d*s\d+%\.?')
 KIND_ROW_TABLES = {'EVIDENCE': EVIDENCE, 'METRIC_EVIDENCE': METRIC_EVIDENCE, 'STATE_PROMISES': STATE_PROMISES,
                    'CONTRAST_PROOF': CONTRAST_PROOF}
 KIND_ROW_OVERRIDES = frozenset()
@@ -848,8 +853,15 @@ def use_time_partners_hold(verdict: Verdict, text: str, partners: tuple[Verdict,
     if not moved or any(abs(other.measured - other.expected) > (other.high - other.low) / 2
                         or (other.high - other.low) / 2 >= min(moved) / 2 for other in held.values()):
         return False
-    conditional = PLAIN_USE_TIME_SENTENCE.fullmatch(text.strip()) is None
-    return not conditional or any(gain == 0 for gain in gains)
+    return plain_use_time(verdict, text) or any(gain == 0 for gain in gains)
+
+
+def plain_use_time(verdict: Verdict, text: str) -> bool:
+    if PLAIN_USE_TIME_SENTENCE.fullmatch(text.strip()) is not None:
+        return True
+    return (verdict.detail[USE_TIME_CONTRAST].get(USE_TIME_PLAIN_COST) is True
+            and verdict.detail[PASSIVE_METRIC] == USE_TIME_COST
+            and PLAIN_COST_SENTENCE.fullmatch(text.strip()) is not None)
 
 
 def judged_sentence(clause: str, sentence: str) -> str:

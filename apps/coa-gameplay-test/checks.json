@@ -689,6 +689,14 @@
       "args": []
     },
     {
+      "script": "check_lane_leftover_cleanup.py",
+      "scenarios": [
+        "lane-leftover-summon-cleanup-producer",
+        "lane-leftover-summon-cleanup-consumer"
+      ],
+      "args": []
+    },
+    {
       "script": "check_wildcard_spell_payoffs.py",
       "scenarios": [
         "wildcard-elemental-blast-secondary-6782"

@@ -498,6 +498,16 @@ class EvidenceStatusTest(unittest.TestCase):
                                                         contrast=LEARNED_CONTRAST, status='alert')])[0],
                          [UNPROVEN])
 
+    def test_a_stun_read_is_a_state_that_unable_to_move_promises(self):
+        label = '1 behaviour_metric_delta stunned'
+        self.assertEqual(METRIC_EVIDENCE['stunned'], STATE)
+        promised = claim('but unable to move', label)
+        unpromised = claim('becoming immune to all physical attacks', label)
+        learned = [judged(label, BEHAVIOUR_METRIC_DELTA, 'stunned', contrast=LEARNED_CONTRAST)]
+        self.assertEqual(evidence_of([promised], learned)[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([unpromised], learned)[0], [DATA])
+        self.assertEqual(evidence_of([promised], [judged(label, BEHAVIOUR_METRIC_DELTA, 'stunned')])[0], [DATA])
+
     def test_a_spell_replacement_read_is_a_state_that_the_last_tonic_promises(self):
         label = '1 behaviour_metric_delta last_witchblood'
         metric = 'temporary_spell_replacement'
@@ -530,7 +540,8 @@ class EvidenceStatusTest(unittest.TestCase):
                 self.assertEqual(evidence_of([claim(words, label)], verdicts)[0], [DATA])
 
     def test_the_point_distance_rows_leave_the_unit_distance_rows_alone(self):
-        self.assertEqual(STATE_PROMISES['distance_2d'], r'location|hook\w*|pull\w*')
+        self.assertEqual(STATE_PROMISES['distance_2d'],
+                         r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*')
 
     def test_teleport_coordinates_and_viewpoint_entry_are_promised_states(self):
         for metric in ('position_y', 'position_z'):
@@ -899,6 +910,24 @@ class EvidenceStatusTest(unittest.TestCase):
         with mock.patch.dict(METRIC_EVIDENCE, {'distance_2d': READBACK}):
             self.assertEqual(evidence_of(clause, [learned])[0], [DATA])
 
+    def test_a_distance_is_a_state_read_where_the_clause_promises_a_knock_back(self):
+        label = '800501 behaviour_metric_delta knock_late'
+        learned = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast=LEARNED_CONTRAST)
+        for words in ('After $d, you knock back all nearby enemies a great distance.',
+                      'Knocks enemies back a great distance', 'dealing 10 Physical damage and knocking them back.',
+                      'Your next Bolt will knock your enemy back.', 'Your Bolt gains a knockback.'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [learned])[0], [BEHAVIOUR])
+        for words in ('Knock an enemy out, incapacitating them for $706762d',
+                      'Reduces the cooldown of Knockout by 5 sec.',
+                      'and knocking them off their mounts, making them unable to mount again for $d.',
+                      'that knocks all enemies to the side'):
+            with self.subTest(words=words):
+                self.assertEqual(evidence_of([claim(words, label)], [learned])[0], [DATA])
+        condition = judged(label, BEHAVIOUR_METRIC_DELTA, 'distance_2d', contrast='condition')
+        self.assertEqual(evidence_of([claim('After $d, you knock back all nearby enemies.', label)], [condition])[0],
+                         [DATA])
+
     def test_a_minion_maximum_health_is_a_state_read_where_the_clause_promises_it(self):
         label = '1 behaviour_metric_delta'
         read = judged(label, BEHAVIOUR_METRIC_DELTA, 'owned_creature_max_health', contrast=LEARNED_CONTRAST)
@@ -1146,7 +1175,7 @@ class EvidenceTablesTest(unittest.TestCase):
         words = STATE_PROMISES['forced_forward']
         for text in ('For 4 sec, you roll forward at 100% increased movement speed',
                      'forces you forward across the ground', 'forced to move forward',
-                     'forcing the target forward', 'target moves forward'):
+                     'forcing the target forward', 'target moves forward', 'and forcing players to move.'):
             with self.subTest(text=text):
                 self.assertRegex(text, rf'(?i)\b(?:{words})\b')
         for text in ('Increases movement speed by 50%.', 'Leaps to a target location.', 'Deals 200 Physical damage.',
@@ -1287,6 +1316,12 @@ class ContrastProofTest(unittest.TestCase):
         with mock.patch.dict(METRIC_EVIDENCE, unclassed, clear=True), self.assertRaises(EvidenceError):
             self.evidence(hit, 'spell_hit_bonus_taken', contrast=LEARNED_CONTRAST)
 
+    def test_a_taken_hit_bonus_read_proves_a_chance_to_be_hit_claim_only_with_the_learned_contrast(self):
+        hit = 'In addition, reduces your chance to be hit by spells by $s2%.'
+        self.assertEqual(self.evidence(hit, 'spell_hit_bonus_taken', contrast=LEARNED_CONTRAST), [BEHAVIOUR])
+        self.assertEqual(self.evidence(hit, 'spell_hit_bonus_taken', contrast=CONDITION_CONTRAST), [DATA])
+        self.assertEqual(self.evidence(hit, 'spell_hit_bonus_taken'), [DATA])
+
     def test_a_taken_hit_bonus_read_proves_a_reduced_chance_for_spells_to_hit_you(self):
         hit = 'and reduces the chance for spells to hit you by $s2%.'
         self.assertEqual(self.evidence(hit, 'spell_hit_bonus_taken', contrast=LEARNED_CONTRAST), [BEHAVIOUR])
@@ -1307,6 +1342,15 @@ class ContrastProofTest(unittest.TestCase):
         self.assertEqual(self.evidence(crit, 'ranged_taken_crit_chance', contrast=LEARNED_CONTRAST), [BEHAVIOUR])
         self.assertEqual(self.evidence(crit, 'ranged_taken_crit_chance', contrast=CONDITION_CONTRAST), [DATA])
         self.assertEqual(self.evidence(crit, 'ranged_taken_crit_chance'), [DATA])
+
+    def test_a_refreshed_melee_crit_read_proves_an_unable_to_critically_strike_claim(self):
+        refused = 'Unable to critically strike.'
+        self.assertEqual(self.evidence(refused, 'melee_crit_chance_refreshed', contrast=LEARNED_CONTRAST),
+                         [BEHAVIOUR])
+        self.assertEqual(self.evidence(refused, 'melee_crit_chance_refreshed', contrast=CONDITION_CONTRAST), [DATA])
+        self.assertEqual(self.evidence('Movement speed slowed by $s1%.', 'melee_crit_chance_refreshed',
+                                       contrast=LEARNED_CONTRAST), [DATA])
+        self.assertEqual(self.evidence(refused, 'melee_crit_chance', contrast=LEARNED_CONTRAST), [DATA])
 
     def test_a_ranged_crit_read_does_not_prove_a_claim_that_does_not_promise_crit(self):
         damage = 'Increases the damage of Auto Shot by 25%.'
@@ -2302,6 +2346,66 @@ class UseTimeContrastPartnerTest(unittest.TestCase):
     def test_mutant_without_the_opt_in_row_keeps_the_paired_arms_at_data(self):
         with mock.patch('coverage.USE_TIME_METRICS', frozenset()):
             self.assertEqual(self.evidence(self.NEXT, *self.pair()), [DATA])
+
+
+class PlainCostClassKeyTest(unittest.TestCase):
+    ALL = 'Reduces the cost of all spells and abilities by $s1%.'
+    MANA = '706027 behaviour_metric_delta cost_mana'
+    ENERGY = '706027 behaviour_metric_delta cost_energy'
+    RAGE = '706027 behaviour_metric_delta cost_rage'
+    ARMS = (MANA, ENERGY, RAGE)
+    GAINS = {MANA: -16, ENERGY: -2, RAGE: -8}
+
+    def arm(self, label, plain_cost=True, metric='spell_power_cost'):
+        contrast = {'arms': list(self.ARMS), 'gain': self.GAINS[label], **({'plain_cost': True} if plain_cost else {})}
+        stamped = judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=LEARNED_CONTRAST,
+                         use_time_contrast=contrast)
+        gain = self.GAINS[label]
+        return replace(stamped, measured=gain, expected=gain, low=gain, high=gain)
+
+    def evidence(self, text, *verdicts):
+        return evidence_of([claim(text, *(verdict.label for verdict in verdicts))], list(verdicts))[0]
+
+    def test_the_all_spells_cost_sentence_counts_with_the_class_key_and_no_zero_arm(self):
+        self.assertEqual(self.evidence(self.ALL, *(self.arm(label) for label in self.ARMS)), [BEHAVIOUR])
+
+    def test_the_all_spells_cost_sentence_without_the_class_key_needs_a_zero_arm(self):
+        self.assertEqual(self.evidence(self.ALL, *(self.arm(label, False) for label in self.ARMS)), [DATA])
+
+    def test_the_class_key_does_not_exempt_another_cost_sentence(self):
+        self.assertEqual(self.evidence('Reduces the mana cost of Serpent\'s Fang by $s1%.',
+                                       *(self.arm(label) for label in self.ARMS)), [DATA])
+        self.assertEqual(self.evidence('Your next spell costs $s1% less.',
+                                       *(self.arm(label) for label in self.ARMS)), [DATA])
+
+    def test_the_class_key_on_a_cast_time_read_exempts_nothing(self):
+        self.assertEqual(self.evidence(self.ALL, *(self.arm(label, metric='spell_cast_time_ms')
+                                                   for label in self.ARMS)), [DATA])
+
+    def test_a_named_arm_absent_still_stays_data(self):
+        self.assertEqual(self.evidence(self.ALL, self.arm(self.MANA), self.arm(self.ENERGY)), [DATA])
+
+    def test_mutant_without_the_cost_sentence_keeps_the_arms_at_data(self):
+        with mock.patch('coverage.PLAIN_COST_SENTENCE', re.compile(r'(?!)')):
+            self.assertEqual(self.evidence(self.ALL, *(self.arm(label) for label in self.ARMS)), [DATA])
+
+
+class ManaRegenPromiseTest(unittest.TestCase):
+    LABEL = '560188 behaviour_metric_delta regen_interrupted'
+
+    def evidence(self, text):
+        verdict = judged(self.LABEL, BEHAVIOUR_METRIC_DELTA, 'mana_regen_interrupted', contrast=LEARNED_CONTRAST)
+        return evidence_of([claim(text, self.LABEL)], [verdict])[0]
+
+    def test_mana_to_regenerate_promises_the_interrupted_regeneration_read(self):
+        self.assertEqual(self.evidence('Allows $s1% of your mana to regenerate while in combat.'), [BEHAVIOUR])
+
+    def test_mana_regeneration_still_promises_it(self):
+        self.assertEqual(self.evidence('Allows $s1% of your mana regeneration to continue while casting.'),
+                         [BEHAVIOUR])
+
+    def test_an_unpromised_clause_stays_data(self):
+        self.assertEqual(self.evidence('Increases your Spirit by $s1%.'), [DATA])
 
 
 class SummonPendingEvidenceTest(unittest.TestCase):

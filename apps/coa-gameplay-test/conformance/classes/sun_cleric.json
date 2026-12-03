@@ -3234,7 +3234,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your critical damage dealt by $s2% and your critical strikes grant allies Replenishment.",
-      "expected": 2.5,
+      "expected": 1.5,
       "observe_spell": 554406,
       "control": {
         "auras": [
@@ -3262,7 +3262,7 @@
         "spell_power": 10000
       },
       "cast_power": 1000,
-      "expected_source": "$s2 = 150 (300943 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectBasePoints 149, EffectMiscValue 127 all schools, MiscValueB 2). Tooltip: 'Increases your critical damage dealt by 150%'; the reference snapshots (coabuildhub spells_master_index) carry the same sentence 'by 150%' with no semantics, nothing found on whole-hit against bonus-only. The recorded choice (docs/coa/sun-cleric-completion.md:53) is 'native semantics for aura 163, no new total-critical-damage multiplier invented'. Native here is Unit::SpellCriticalDamageBonus (Unit.cpp:10654-10663): crit_bonus = damage + damage/2 for a spell crit, AddPct(crit_bonus, 150) on that whole figure, then minus damage, so a crit hit of 1.5x becomes 3.75x and the ratio to the same crit without the aura is 2.5 (the Templar Chivalric 705272 reading). Forced spell crits of Dawnsear 554406, critical hits only, spell power fixture 10000; control: passive not learned."
+      "expected_source": "$s2 = 150 (300943 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectBasePoints 149, EffectMiscValue 127 all schools, MiscValueB 2 Magic DmgClass). Tooltip: 'Increases your critical damage dealt by 150%'; live Ascension CoA logs show bonus-only scaling (Solar Flare, Rapture, Sunflare critting ~2.25x instead of 3.75x). Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus by +150% (1.00 + 0.50 * 2.50 = 2.25x total), so the ratio to the unmodified 1.50x magic crit is 2.25 / 1.50 = 1.50. Forced spell crits of Dawnsear 554406 (DmgClass 1 Magic), critical hits only, spell power fixture 10000; control: passive not learned."
     },
     {
       "spell": 300943,
