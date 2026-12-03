@@ -2561,6 +2561,72 @@
       "expected_source": "The tooltip says only \"scaling with your block value\" (no amount); the server adds the block value once (AscensionXorothContracts.cpp:578-579). Two block values at one attack power: QA Test +100 Block Value 10037 Effect[0] aura 158 SPELL_AURA_MOD_SHIELD_BLOCKVALUE set to 1000 in the treatment arm only. The slope measures the server's coefficient for owner question Q-kx-1; it is not counted before the ruling. The damage-done factor of Shieldgore at the dummy is read before every cast (melee_spell_damage_done_scripted: a 1000 probe gives 800 on this server, a diagnostic run of 2026-12-02), so the difference judged is coefficient x stat difference x factor."
     },
     {
+      "kind": "hit_ratio",
+      "spell": 560668,
+      "quote": "Sear an enemy, dealing",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "learn": [
+        560668
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Seeking Flame (fire spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.336188,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.336188,
+        "source": "tooltip ${$m1+0+$spfi*0.336188+$AP*0.33} of Seeking Flame 560668",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "Seeking Flame 560668 (DmgClass 1, SchoolMask 4 Fire, 20 rage) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Sear an enemy, dealing ${$m1+0+$spfi*0.336188+$AP*0.33} Fire damage\"; the server adds 0.336188 x the fire spell power and 0.33 x AP to the effect value (AscensionXorothData.h XorothCoefficients row 560668, school 4; AscensionXorothContracts.cpp ModifySpellEffectBaseValue). The reference character reads 0 spell power, so the hit mean cannot see the term. Two fire spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 before every cast; the per-hit difference is 0.336188 x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of 560668 at the dummy: the class tuning aura 887005 gives 800, ADR 0009). Spell penetration 823764 in both arms, non-critical hits only."
+    },
+    {
       "kind": "metric_delta",
       "spell": 301302,
       "name": "Shieldgore (+2 Demonfire)",

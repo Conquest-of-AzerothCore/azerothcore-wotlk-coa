@@ -1376,6 +1376,14 @@ factor read (800 of 1000 on this server); `block_slope`, QA Test +100 Block Valu
 treatment arm only with attack power held, coefficient 1 from the server (owner question Q-kx-1; not counted before the
 ruling).
 
+`spell_power` (ADR 1483, provisional) is a third stat: the entry names `"school": 1 to 6`, exactly when `stat` or `held`
+holds `spell_power`, and the read is `spell_power` of that school (`Unit::SpellBaseDamageBonusDone`). `done_factor` on a
+magic spell (DmgClass 0 or 1) reads `spell_damage_done` of a 1000 probe of the observed spell at its target
+(`Unit::SpellDamageBonusDone`) instead of the melee probe, and the model records `"done_metric": "spell_damage_done"`;
+a probe that moves with the spell power reads differently in the two arms, so the verdict is `unmeasured`. Knight of
+Xoroth Seeking Flame 560668 `sp_slope`: QA Test +1000 SP 10030 effect 0 (aura 345, all schools) at 1000 and 3000, fire
+(school 2) spell power read, attack power held, coefficient 0.336188 from the tooltip `$spfi*0.336188`.
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%

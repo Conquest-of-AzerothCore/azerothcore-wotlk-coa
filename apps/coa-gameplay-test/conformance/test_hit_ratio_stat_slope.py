@@ -7,7 +7,6 @@ from profile import DBC_DIR, load_class_file
 
 KNIGHT, SHIELDGORE_TALENT, SHIELDGORE = 17, 301302, 806874
 POWER_AURA, BLOCK_AURA = 10031, 10037
-MAGIC_SPELL = 805074
 TRIALS = 40
 
 
@@ -109,16 +108,15 @@ class StatSlopeScenarioTests(unittest.TestCase):
 
     def test_the_option_is_refused_outside_its_shape(self):
         option = AP_ENTRY[hit_ratio_stat_slope.NAME]
-        for raw in ({**option, 'stat': 'spell_power'}, {**option, 'coefficient': 0}, {**option, 'source': ' '},
+        for raw in ({**option, 'stat': 'spell_power'}, {**option, 'school': 2}, {**option, 'coefficient': 0},
+                    {**option, 'stat': 'spell_power', 'school': 0}, {**option, 'stat': 'spell_power', 'school': 7},
+                    {**option, 'stat': 'spell_power', 'school': True}, {**option, 'source': ' '},
                     {**option, 'held': ['attack_power']}, {**option, 'extra': 1}, 'yes', {**option, 'done_factor': 1},
                     {key: value for key, value in option.items() if key != 'source'}):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 behaviour_scenario(load_class_file(KNIGHT), {**AP_ENTRY, hit_ratio_stat_slope.NAME: raw})
         with self.assertRaisesRegex(ValueError, 'is the coefficient'):
             behaviour_scenario(load_class_file(KNIGHT), {**AP_ENTRY, 'expected': 1.35})
-        with self.assertRaisesRegex(ValueError, 'DmgClass 1'):
-            behaviour_scenario(load_class_file(KNIGHT), {**AP_ENTRY, 'observe_spell': MAGIC_SPELL,
-                                                         'learn': [MAGIC_SPELL]})
         with self.assertRaisesRegex(ValueError, 'rate'):
             behaviour_scenario(load_class_file(KNIGHT), {**AP_ENTRY, 'rate': 'critical', 'expected_points': 1,
                                                          'critical': None})
@@ -168,6 +166,82 @@ class StatSlopeJudgeTests(unittest.TestCase):
         verdict = behaviour_hit_ratio_verdict(base, runs, model)
         self.assertEqual(verdict.status, 'unmeasured')
         self.assertIn('reads nothing', verdict.explanation)
+
+
+SEEKING_FLAME = 560668
+SP_ENTRY = next(item for item in load_class_file(KNIGHT)['behaviours']
+                if item.get('kind') == 'hit_ratio' and hit_ratio_entry_label(item) ==
+                f'{SEEKING_FLAME} {BEHAVIOUR_HIT_RATIO} sp_slope')
+
+
+def spell_power_runs(slope: float, powers=(1000.0, 3000.0), factors=(800.0, 800.0)):
+    option = hit_ratio_stat_slope.model(SP_ENTRY[hit_ratio_stat_slope.NAME], 'label', TRIALS, 1)
+    reads = {arm: [(f'{arm} {mark} total', f'{arm} {mark} count') for mark in ('start', *range(1, TRIALS + 1))]
+             for arm in hit_ratio_stat_slope.ARMS}
+    values, total, count = {}, 0.0, 0.0
+    for arm, power, done in zip(hit_ratio_stat_slope.ARMS, powers, factors):
+        marks = reads[arm]
+        values[marks[0][0]], values[marks[0][1]] = total, count
+        for trial, ((total_label, count_label), roll) in enumerate(zip(marks[1:], rolls(TRIALS)), start=1):
+            total, count = total + (roll + 600 + slope * power + 0.33 * 400) * done / 1000, count + 1
+            values[total_label], values[count_label] = total, count
+            values[option['reads'][arm][hit_ratio_stat_slope.DONE_FACTOR][trial - 1]] = done
+            values[option['reads'][arm]['spell_power'][trial - 1]] = power
+            values[option['reads'][arm]['attack_power'][trial - 1]] = 400.0
+    model = {'kind': 'hit_ratio', 'reads': reads, 'expected': 0.336188, 'expected_bonus': -65.0, 'trials': TRIALS,
+             'trial_limit': 111, 'minimum_hits': 1, 'metric': 'spell_damage_total',
+             hit_ratio_stat_slope.NAME: option}
+    base = Verdict('label', 'alert', None, None, None, None, '', 'fake-key', SEEKING_FLAME, SEEKING_FLAME,
+                   BEHAVIOUR_HIT_RATIO)
+    return behaviour_hit_ratio_verdict(base, [FakeRun(values)], model)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SpellPowerSlopeScenarioTests(unittest.TestCase):
+    def test_the_school_spell_power_and_the_magic_done_factor_are_read_before_every_cast(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(KNIGHT), SP_ENTRY)
+        steps = scenario['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast'
+                 and step['spell'] == SEEKING_FLAME]
+        self.assertEqual(len(casts), 2 * TRIALS)
+        for metric in ('spell_power', 'attack_power', hit_ratio_stat_slope.MAGIC_DONE_METRIC):
+            reads = [index for index, step in enumerate(steps) if step['action'] == 'assert'
+                     and hit_ratio_stat_slope.NAME in step['label'] and step['metric'] == metric]
+            self.assertEqual(len(reads), 2 * TRIALS)
+            for read, cast in zip(reads, casts):
+                self.assertLess(read, cast)
+        self.assertEqual({step['school'] for step in steps if step.get('metric') == 'spell_power'
+                          and hit_ratio_stat_slope.NAME in step.get('label', '')}, {2})
+        self.assertFalse([step for step in steps if step.get('metric') == hit_ratio_stat_slope.DONE_METRIC])
+        option = expectation.model[hit_ratio_stat_slope.NAME]
+        self.assertEqual((option['stat'], option['school'], option['done_metric']),
+                         ('spell_power', 2, hit_ratio_stat_slope.MAGIC_DONE_METRIC))
+        self.assertIn('spell_damage_done of a 1000 probe', scenario['contract'])
+        self.assertIn('Unit::SpellDamageBonusDone', scenario['contract'])
+
+    def test_a_weapon_entry_keeps_its_melee_probe_and_model(self):
+        _, [expectation] = behaviour_scenario(load_class_file(KNIGHT), AP_ENTRY)
+        self.assertNotIn('done_metric', expectation.model[hit_ratio_stat_slope.NAME])
+        self.assertNotIn('school', expectation.model[hit_ratio_stat_slope.NAME])
+
+
+class SpellPowerSlopeJudgeTests(unittest.TestCase):
+    def test_the_stated_spell_power_coefficient_passes(self):
+        verdict = spell_power_runs(0.336188)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.expected, 0.336188 * 2000 * 0.8)
+        self.assertIn('spell_power 1000 control and 3000 treatment', verdict.explanation)
+        self.assertIn('(spell_damage_done 800 of 1000)', verdict.explanation)
+
+    def test_mutant_servers_that_ignore_or_misscale_spell_power_alert(self):
+        for slope in (0.0, 0.25, 0.42):
+            with self.subTest(slope=slope):
+                self.assertEqual(spell_power_runs(slope).status, 'alert')
+
+    def test_a_done_factor_that_moves_with_the_spell_power_is_not_judged(self):
+        verdict = spell_power_runs(0.336188, factors=(800.0, 1337.0))
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('the held done_factor differs', verdict.explanation)
 
 
 if __name__ == '__main__':
