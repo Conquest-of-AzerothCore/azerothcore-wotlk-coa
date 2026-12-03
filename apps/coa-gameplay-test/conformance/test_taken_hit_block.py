@@ -83,7 +83,8 @@ class TakenHitBlockPlanTest(unittest.TestCase):
 
     def test_block_is_refused_off_taken_hit_with_stack_events_with_false_or_with_an_absorb(self):
         stacks = {'event_metric': 'aura_stacks', 'stack_aura': 800999, 'stack_set': 0, 'stack_per_cast': 0,
-                  'stack_cap': 10, 'attempt_auras': [{'spell': 800999, 'stacks': 0, 'source': 'seeded'}]}
+                  'baseline': True, 'stack_cap': 10,
+                  'attempt_auras': [{'spell': 800999, 'stacks': 0, 'source': 'seeded'}]}
         shield = [{'spell': POWER_WORD_SHIELD, 'stacks': 1, 'source': 'absorb fixture'}]
         for entry, reason in ((defiance_entry(trigger={'action': 'cast', 'spell': STRIKE, 'block': True}), 'block'),
                               (defiance_entry(block=False), 'block'), (defiance_entry(**stacks), 'block'),
