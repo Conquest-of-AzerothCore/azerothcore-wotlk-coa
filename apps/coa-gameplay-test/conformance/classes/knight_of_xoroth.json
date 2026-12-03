@@ -49,8 +49,8 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [],
-  "probe_auras": [],
+  "known_auras": [887005],
+  "probe_auras": [887037, 887038, 887039],
   "extra_spells": [
     {
       "spell": 500020,
