@@ -2522,6 +2522,11 @@ health against Soul Harvest 573050 hits (`ratio_to_metric` increments).
 A `strike` may set `melee_hit_bonus: true` (ADR 1471): the striker fixture carries `melee_hit_bonus` 100, so its
 melee-class strikes skip the miss roll (`spell_hit_bonus` 100 does not reach a melee spell's miss chance). Agitation
 705969: three strikes at a caster with dodge 100 must all reach the dodge roll.
+A `strike` may set `triggered: false` (ADR 1536): the striker's casts are untriggered (`TRIGGERED_NONE`) instead of
+the harness default `TRIGGERED_FULL_MASK`. A triggered strike never reaches a taken-damage proc whose `spell_proc`
+row lacks `PROC_ATTR_TRIGGERED_CAN_PROC` and whose aura lacks `SPELL_ATTR3_CAN_PROC_FROM_PROCS`
+(`Aura::GetProcEffectMask`). Shield Unit 804891: Light of the Naaru 41394 untriggered gives 572158 and AP 408 -> 463;
+the same strike triggered reads 408. Absent, the cast steps are unchanged.
 A `script_hit` entry may name `strike_owned_entry`: the striker casts `strike_spell` at that owned creature in the
 treatment arm only, after the arm's casts and one `settle_ms`, while the control arm waits the same time unstruck, so
 `control_casts` may repeat the casts (Raise: Abomination 500335: the cloud fires when the Abomination is attacked).

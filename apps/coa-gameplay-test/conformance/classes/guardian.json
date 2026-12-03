@@ -5795,6 +5795,97 @@
       "ally_arm": {
         "allies": 1
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804891,
+      "name": "Shield Unit (5% of the damage taken as attack power)",
+      "variant": "ap_from_damage",
+      "label_suffix": "ap_from_damage",
+      "quote": "Each time you take damage, you gain $s1% of the damage taken as attack power for $572158d.",
+      "trigger_spell": 60235,
+      "gate_spell": 804891,
+      "cast_in_before": false,
+      "target": "caster",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "in_before": true,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 463,
+      "tolerance": 1.0,
+      "wait_ms": 200,
+      "expire_ms": 11000,
+      "observe_source": "804891 Shield Unit Effect[0] aura 354 (scripted to a dummy, M-1-C item 4) BasePoints 4 + 1 = 5 ($s1), trigger 572158 (aura 99 MOD_ATTACK_POWER, DurationIndex 3). aura_ascension_guardian_event fires on damage taken and casts 572158 with an amount of the damage taken x 5% (AscensionGuardianEvents.cpp:146-162; the code divides by 20 instead of reading the effect amount: an observation, equal to $s1 today). The 804891 spell_proc row has AttributesMask 0, so a triggered strike never reaches the check (Aura::GetProcEffectMask, M-3-1a): the striker casts Light of the Naaru 41394 untriggered (strike.triggered false, ADR 1536; 1100 exact Holy damage, non-crit via striker 16255 -100% crit) at the caster held at 100000 of 100000 health, far below the 20% maximum-health cap. Before learning 804891: AP = 408 (control, class file reference_stats). After learning: +55 flat AP from 572158 (floor(1100 x 5 / 100)) = 463, tolerance 1 excludes 0% (408) and 10% (518)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804891,
+      "name": "Shield Unit (572158 applied by the damage taken)",
+      "variant": "aura_from_damage",
+      "label_suffix": "aura_from_damage",
+      "quote": "Each time you take damage, you gain $s1% of the damage taken as attack power for $572158d.",
+      "trigger_spell": 60235,
+      "gate_spell": 804891,
+      "cast_in_before": false,
+      "target": "caster",
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "in_before": true,
+        "triggered": false
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572158,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 11000,
+      "observe_source": "804891 Shield Unit Effect[0] aura 354 (scripted to a dummy, M-1-C item 4) BasePoints 4 + 1 = 5 ($s1), trigger 572158 (aura 99 MOD_ATTACK_POWER, DurationIndex 3). aura_ascension_guardian_event fires on damage taken and casts 572158 with an amount of the damage taken x 5% (AscensionGuardianEvents.cpp:146-162; the code divides by 20 instead of reading the effect amount: an observation, equal to $s1 today). The 804891 spell_proc row has AttributesMask 0, so a triggered strike never reaches the check (Aura::GetProcEffectMask, M-3-1a): the striker casts Light of the Naaru 41394 untriggered (strike.triggered false, ADR 1536; 1100 exact Holy damage, non-crit via striker 16255 -100% crit) at the caster held at 100000 of 100000 health, far below the 20% maximum-health cap. Before learning 804891: no 572158 on the caster; after learning, one strike: 572158 present (1 stack)."
     }
   ],
   "player_observations": [],

@@ -1724,6 +1724,7 @@ class MetricDeltaStrike:
     striker_entry: int | None = None
     attack_after: bool = False
     melee_hit_bonus: bool = False
+    triggered: bool = True
 
 
 def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
@@ -1732,7 +1733,8 @@ def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
     target = ({'target': CASTER} if strike.owned_entry is None
               else {'target_owner': CASTER, 'target_owned_entry': strike.owned_entry})
     for _ in range(strike.count):
-        steps += [{'action': 'cast', 'actor': STRIKER, 'spell': strike.spell, **target},
+        steps += [{'action': 'cast', 'actor': STRIKER, 'spell': strike.spell, **target,
+                   **({} if strike.triggered else {'triggered': False})},
                   {'action': 'wait', 'label': 'strike', 'ms': strike.wait_ms}]
     if strike.attack_after:
         steps.append({'action': 'creature_attack', 'label': 'the striker melees the caster', 'actor': STRIKER,
@@ -1806,7 +1808,8 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
     if raw is None:
         return None
     unknown = set(raw) - {'spell', 'health', 'max_health', 'count', 'wait_ms', 'dx', 'after_trigger_ms', 'in_before',
-                          'owned_entry', 'reaction', 'striker_entry', 'attack_after', 'melee_hit_bonus'}
+                          'owned_entry', 'reaction', 'striker_entry', 'attack_after', 'melee_hit_bonus',
+                          'triggered'}
     if unknown:
         raise ValueError(f'metric_delta strike fields {sorted(unknown)} are unknown')
     strike = MetricDeltaStrike(int(raw['spell']), int(raw['health']), int(raw['max_health']),
@@ -1815,9 +1818,11 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
                                raw.get('in_before', False),
                                None if raw.get('owned_entry') is None else int(raw['owned_entry']),
                                raw.get('reaction'), raw.get('striker_entry'), raw.get('attack_after', False),
-                               raw.get('melee_hit_bonus', False))
+                               raw.get('melee_hit_bonus', False), raw.get('triggered', True))
     if type(strike.melee_hit_bonus) is not bool:
         raise ValueError('metric_delta strike melee_hit_bonus is a boolean')
+    if type(strike.triggered) is not bool:
+        raise ValueError('metric_delta strike triggered is a boolean')
     if strike.striker_entry is not None and (type(strike.striker_entry) is not int or strike.striker_entry < 1):
         raise ValueError('metric_delta strike striker_entry names a positive creature entry')
     if strike.reaction is not None and (type(strike.reaction) is not int or strike.reaction not in (0, 1, 2)):
@@ -2378,6 +2383,9 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         if spec.strike.melee_hit_bonus:
             scenario['contract'] += (' The striker\'s melee_hit_bonus is 100, so its melee strikes cannot miss the '
                                      'caster.')
+        if not spec.strike.triggered:
+            scenario['contract'] += (' The striker casts its strikes untriggered, so a taken-damage proc without '
+                                     'PROC_ATTR_TRIGGERED_CAN_PROC still reaches its check.')
         if spec.strike.reaction is not None:
             scenario['contract'] += (f' The striker\'s react state is {reaction}, so it fights only through its '
                                      f'scripted casts.' if reaction == 0 else
