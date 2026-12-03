@@ -22566,6 +22566,61 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. 578119 Meatsaw (rank 5, BaseLevel 58) Effect[0]=121 NORMALIZED_WEAPON_DMG BasePoints 141, DieSides 36: flat 141 + k (k 1 to 36) = [142, 177]; Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 54+1 = 55%. AscensionFlatAfterWeaponPercent is set for Meatsaw (AscensionXorothContracts.cpp:88-89), so the percent applies to the weapon damage and the flat part is added after (SpellEffects.cpp:4743-4746): 0.55 W + flat. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993: (0.55 W + flat) x 0.72993 = [179.5, 219.7]; percent on the sum (W + flat) x 0.55 would give [132.8, 161.5]. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. One cast at the dummy."
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "War",
+      "spell": 802581,
+      "name": "Warbringer (65% weapon damage plus 2 with one Demonfire at attack power 416)",
+      "variant": "damage_base",
+      "label_suffix": "damage_base",
+      "quote": "Slam the ground, dealing $s2% Weapon Damage plus ${$m1+0} to nearby enemies",
+      "trigger_spell": 802581,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "learn": [
+        802581
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802581,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 117.1,
+      "tolerance": 11.7,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. 802581 Warbringer (rank 1, BaseLevel 8) Effect[0]=121 NORMALIZED_WEAPON_DMG BasePoints 1, DieSides 1: flat 2; Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 64+1 = 65%. The flat effect comes before the percent effect and AscensionFlatAfterWeaponPercent is set for Meatsaw only (AscensionXorothContracts.cpp:88-89), so (W + flat) x 0.65 (SpellEffects.cpp:4743-4776). The script multiplies the damage by 1 + 0.18 per Demonfire consumed (AscensionXorothAbilities.cpp:385-386, scripted_hit_factors 802581): one Demonfire 500906 is held, so x 1.18. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993: (W + 2) x 0.65 x 1.18 x 0.72993 = [106.9, 127.3]. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. One cast; the dummy is the only enemy near the caster. The band is the range plus 1.5: the integer steps (weapon damage, armor, tuning) truncate, and a first run read 106 against 106.9."
     }
   ],
   "value_links": [
