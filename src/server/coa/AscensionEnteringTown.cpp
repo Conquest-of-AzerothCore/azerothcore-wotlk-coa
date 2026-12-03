@@ -221,7 +221,7 @@ public:
 
     bool CanAuraEffectPeriodicTick(AuraEffect const*, AuraApplication const* aurApp, Unit const* caster) override
     {
-        if (Player* victim = aurApp->GetTarget()->ToPlayer())
+        if (Player* victim = aurApp->GetTarget()->ToPlayer(); victim && victim->HasAura(SPELL_ENTERING_TOWN))
             victim->CustomData.GetDefault<TickSource>(TickSourceKey)->Guid =
                 aurApp->IsPositive() ? ObjectGuid::Empty : AscensionAuraController::Source(aurApp->GetBase(), caster);
         return true;

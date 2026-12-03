@@ -27,6 +27,12 @@ ObjectGuid ControllerOf(Unit const* unit)
     return player ? player->GetGUID() : ObjectGuid::Empty;
 }
 
+bool SameState(AscensionAuraController::PlayerState const& first, AscensionAuraController::PlayerState const& second)
+{
+    return first.Team == second.Team && first.Pve == second.Pve && first.Mercenary == second.Mercenary
+        && first.PveProtected == second.PveProtected;
+}
+
 class AscensionAuraControllerUnit final : public UnitScript
 {
 public:
@@ -34,6 +40,8 @@ public:
 
     void OnAuraApply(Unit*, Aura* aura) override
     {
+        if (aura->GetCasterGUID().IsPlayer())
+            return;
         if (ObjectGuid const controller = ControllerOf(aura->GetCaster()); !controller.IsEmpty())
             aura->SetScriptValue(ControllerGuidKey, controller.GetRawValue());
     }
@@ -66,6 +74,12 @@ void AscensionAuraController::Publish(Player const* player, bool pveProtected)
     state.Pve = player->HasAura(SPELL_PVE);
     state.Mercenary = player->HasAura(SPELL_MERCENARY);
     state.PveProtected = pveProtected;
+    {
+        std::shared_lock lock(StatesLock);
+        auto const known = States.find(player->GetGUID());
+        if (known != States.end() && SameState(known->second, state))
+            return;
+    }
     std::unique_lock lock(StatesLock);
     States[player->GetGUID()] = state;
 }
