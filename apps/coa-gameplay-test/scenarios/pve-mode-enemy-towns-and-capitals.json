@@ -653,10 +653,10 @@
     },
     {
       "action": "teleport",
-      "label": "A PvE Undead mage stands 40 yards across the arena floor from the PvE Human",
+      "label": "A PvE Undead mage stands 25 yards across the arena floor from the PvE Human, inside Frostbolt's 30 yard range",
       "actor": "mage",
       "map": 0,
-      "x": -13170.4,
+      "x": -13185.4,
       "y": 294.518,
       "z": 21.8575,
       "o": 3.14
