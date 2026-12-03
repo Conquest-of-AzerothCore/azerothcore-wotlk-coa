@@ -11,6 +11,8 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
+#include <array>
 
 namespace
 {
@@ -33,6 +35,8 @@ constexpr uint32 SPELL_SOULBENDER = 804004;
 constexpr uint32 SPELL_SOULBENDER_ENERGIZE = 355463;
 constexpr uint32 SPELL_DECIMATE = 500523;
 constexpr uint32 SPELL_WRAITHBLADE = 805258;
+constexpr uint32 SPELL_GHOST_FORM = 561083;
+constexpr std::array<uint32, 3> BattlegroundFlagAuras = {23333, 23335, 34976};
 
 class reaper_spell_contracts : public GlobalScript
 {
@@ -198,6 +202,27 @@ public:
     }
 };
 
+class reaper_ghost_form_flag_carrier : public UnitScript
+{
+public:
+    reaper_ghost_form_flag_carrier() : UnitScript("reaper_ghost_form_flag_carrier", true,
+        {UNITHOOK_ON_AURA_APPLY}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!unit || !aura || !unit->IsPlayer())
+            return;
+        if (aura->GetId() == SPELL_GHOST_FORM)
+        {
+            for (uint32 flag : BattlegroundFlagAuras)
+                unit->RemoveAurasDueToSpell(flag);
+        }
+        else if (std::find(BattlegroundFlagAuras.begin(), BattlegroundFlagAuras.end(), aura->GetId()) !=
+            BattlegroundFlagAuras.end())
+            unit->RemoveAurasDueToSpell(SPELL_GHOST_FORM);
+    }
+};
+
 }
 
 void AddSC_AscensionReaperSpellContracts()
@@ -206,4 +231,5 @@ void AddSC_AscensionReaperSpellContracts()
     RegisterSpellScript(aura_ascension_reaper_harvesting_grounds);
     new npc_ascension_reaper_harvesting_grounds();
     new npc_ascension_reaper_soulstone_lure();
+    new reaper_ghost_form_flag_carrier();
 }

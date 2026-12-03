@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "name": "Handing in a Green Hills of Stranglethorn chapter takes one of each page and keeps the spares (#13959)",
+  "contract": "Chapter IV 342 asks for one each of Green Hills of Stranglethorn Pages 25, 26 and 27 (2749-2751) and gives Chapter IV 2759. The pages are unbound quest-class items with readable page text (PageText 119-121) that stack to 10 and can be sold or traded. RewardQuest treated every unbound quest-class item that no other quest needs as surplus and destroyed all copies, so the hand-in took every spare page. A page keeps its spares: with 3, 1 and 2 copies the hand-in leaves 2, 0 and 1. Items without page text keep the COA-10637 contract (quest-turn-in-removes-surplus-quest-items-10637).",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9457.0,
+    "y": 64.0,
+    "z": 56.0,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 342
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 2749,
+      "count": 2
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 2751,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: p holds 3 copies of Page 25",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2749,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: p holds 1 copy of Page 26",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2750,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: p holds 2 copies of Page 27",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2751,
+      "equals": 2
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 342
+    },
+    {
+      "action": "assert",
+      "label": "Chapter IV is handed in",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2759,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the hand-in takes one Page 25 and leaves 2",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2749,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "the single Page 26 is taken",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2750,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the hand-in takes one Page 27 and leaves 1",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 2751,
+      "equals": 1
+    }
+  ]
+}

@@ -4591,6 +4591,16 @@ int32 Unit::GetAscensionConditionalCombatModifier(Unit const* victim, SpellInfo 
                     aura->GetSpellInfo()->SpellFamilyName == uint32(getClass()) + 6 &&
                     aura->GetSpellInfo()->Dispel == DISPEL_DISEASE)
                     return true;
+        // Knight of Xoroth "against Burning targets" (30): any harmful Fire periodic damage or leech aura, any caster.
+        if (!creature && condition == 30 && getClass() == CLASS_FLESHWARDEN)
+        {
+            for (auto const& [key, application] : victim->GetAppliedAuras())
+                if (SpellInfo const* info = application->GetBase()->GetSpellInfo(); !application->IsPositive() &&
+                    (info->GetSchoolMask() & SPELL_SCHOOL_MASK_FIRE) &&
+                    (info->HasAura(SPELL_AURA_PERIODIC_DAMAGE) || info->HasAura(SPELL_AURA_PERIODIC_LEECH)))
+                    return true;
+            return false;
+        }
         return creature ? condition > 0 && (victim->GetCreatureTypeMask() & uint32(condition)) :
             victim->HasAscensionConditionalCombatState(condition);
     });

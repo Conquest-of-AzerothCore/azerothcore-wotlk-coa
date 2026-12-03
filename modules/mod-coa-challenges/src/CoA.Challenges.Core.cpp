@@ -42,8 +42,7 @@ namespace CoAChallenges
     // export's names). Falls back to the numeric id.
     std::string ChallengeName(uint32 challengeID)
     {
-        std::string name = DefField<std::string>(challengeID, &ChallengeDef::name,
-            "CoAChallenges.Name." + std::to_string(challengeID), "");
+        std::string name = DefField<std::string>(challengeID, &ChallengeDef::name, "");
         if (name.empty())
             name = std::to_string(challengeID);
         return name;
@@ -51,14 +50,12 @@ namespace CoAChallenges
 
     std::string ChallengeIcon(uint32 challengeID)
     {
-        return DefField<std::string>(challengeID, &ChallengeDef::icon,
-            "CoAChallenges.Icon." + std::to_string(challengeID), "");
+        return DefField<std::string>(challengeID, &ChallengeDef::icon, "");
     }
 
     uint32 ChallengeLevelCount(uint32 challengeID)
     {
-        return DefField<uint32>(challengeID, &ChallengeDef::levelCount,
-            "CoAChallenges.LevelCount." + std::to_string(challengeID), 1);
+        return DefField<uint32>(challengeID, &ChallengeDef::levelCount, 1);
     }
 
     // "[Name]" or "[Name (Level N)]" when the challenge has multiple levels,
@@ -233,6 +230,7 @@ namespace CoAChallenges
 
     std::mutex PendingFailMutex;
     std::unordered_map<uint32, PendingFail> PendingFailBroadcast; // guid -> pending failure
+    std::atomic<uint32> PendingFailCount{0};
 
     std::mutex LastKillerMutex;
     std::unordered_map<uint32, PendingKiller> LastKiller; // guid -> killer of last death
@@ -356,6 +354,8 @@ namespace CoAChallenges
     // killer, if the player was killed by a creature/player, has been captured).
     void FlushFailureBroadcasts()
     {
+        if (PendingFailCount.load(std::memory_order_relaxed) == 0)
+            return;
         std::vector<std::pair<ObjectGuid, PendingFail>> sends;
         {
             std::lock_guard<std::mutex> lock(PendingFailMutex);
@@ -364,6 +364,7 @@ namespace CoAChallenges
                 sends.emplace_back(ObjectGuid::Create<HighGuid::Player>(it->first), it->second);
                 it = PendingFailBroadcast.erase(it);
             }
+            PendingFailCount.store(0, std::memory_order_relaxed);
         }
         for (auto& [guid, fail] : sends)
         {
@@ -387,6 +388,7 @@ namespace CoAChallenges
     {
         std::lock_guard<std::mutex> lock(PendingFailMutex);
         PendingFailBroadcast.clear();
+        PendingFailCount.store(0, std::memory_order_relaxed);
     }
 
     void AppendConfigString(WorldPacket& data, std::string const& key)

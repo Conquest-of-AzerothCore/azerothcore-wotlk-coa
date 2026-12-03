@@ -8,15 +8,13 @@ namespace CoAChallenges
     std::mutex HungerMutex;
     std::unordered_map<uint32, HungerClock> HungerAccum;
     std::unordered_set<uint32> HungerGuids;
+    std::atomic<uint32> HungerCount{0};
 
     bool IsHungerChallenge(uint32 challengeID)
     {
         if (challengeID == SURVIVALIST_HUNGER_ID)
             return true;
-        // Empty fallback key: DefField is DB-only, so building a
-        // "CoAChallenges.Survivalist.<id>" string here would just allocate on a
-        // per-tick, per-challenge hot path.
-        return DefField<bool>(challengeID, &ChallengeDef::survivalist, "", false);
+        return DefField<bool>(challengeID, &ChallengeDef::survivalist, false);
     }
 
     // Mark the player's counters clean and copy them out. HungerMutex held.
@@ -58,6 +56,7 @@ namespace CoAChallenges
         std::lock_guard<std::mutex> lock(HungerMutex);
         HungerGuids.insert(guid);
         HungerAccum[guid].state[challengeID] = HungerState{ 0, 0 };
+        HungerCount.store(uint32(HungerGuids.size()), std::memory_order_relaxed);
     }
 
     // Survivalist gamemode: start (or resume) global hunger for this player.
@@ -77,10 +76,13 @@ namespace CoAChallenges
         std::lock_guard<std::mutex> lock(HungerMutex);
         HungerGuids.insert(guid);
         HungerAccum[guid].state[SURVIVALIST_HUNGER_ID] = HungerState{ hunger, thirst };
+        HungerCount.store(uint32(HungerGuids.size()), std::memory_order_relaxed);
     }
 
     void UntrackHunger(Player* player)
     {
+        if (HungerCount.load(std::memory_order_relaxed) == 0)
+            return;
         uint32 guid = player->GetGUID().GetCounter();
         std::vector<HungerFlushRow> rows;
         {
@@ -88,6 +90,7 @@ namespace CoAChallenges
             TakeHungerFlushLocked(guid, rows);
             HungerGuids.erase(guid);
             HungerAccum.erase(guid);
+            HungerCount.store(uint32(HungerGuids.size()), std::memory_order_relaxed);
         }
         CommitHungerFlush(guid, rows);
     }
@@ -99,6 +102,7 @@ namespace CoAChallenges
         std::lock_guard<std::mutex> lock(HungerMutex);
         HungerGuids.erase(guid);
         HungerAccum.erase(guid);
+        HungerCount.store(uint32(HungerGuids.size()), std::memory_order_relaxed);
     }
 
     void WarnHunger(Player* player, char const* kind, int32 value)
@@ -134,10 +138,14 @@ namespace CoAChallenges
     // Tracked set is maintained on activate/stop/fail/login/logout.
     void HungerUpdate(Player* player, uint32 diff)
     {
+        if (!player || HungerCount.load(std::memory_order_relaxed) == 0)
+            return;
         uint32 guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallengeOrMode(FastFlagsLoad(guid)))
+            return;
 
-        // Runs for every player on every update: leave before the config reads below, which
-        // each look the key up in the process environment, for the many without a hunger challenge.
+        // Runs for every player on every update: leave before reading timers/auras
+        // for the many without a hunger challenge.
         {
             std::lock_guard<std::mutex> lock(HungerMutex);
             if (HungerGuids.find(guid) == HungerGuids.end())
@@ -146,9 +154,9 @@ namespace CoAChallenges
 
         uint32 foodSpell = HungerFoodSpell();
         uint32 drinkSpell = HungerDrinkSpell();
-        uint32 maxV = sConfigMgr->GetOption<uint32>("CoAChallenges.HungerMax", 100);
-        uint32 foodRestore = sConfigMgr->GetOption<uint32>("CoAChallenges.FoodRestore", 1);
-        uint32 drinkRestore = sConfigMgr->GetOption<uint32>("CoAChallenges.DrinkRestore", 1);
+        uint32 maxV = HungerMaxConfig();
+        uint32 foodRestore = FoodRestoreConfig();
+        uint32 drinkRestore = DrinkRestoreConfig();
         bool eating = HasConsumableAura(player, SPELL_SPECIFIC_FOOD);
         bool drinking = HasConsumableAura(player, SPELL_SPECIFIC_DRINK);
 
@@ -171,10 +179,10 @@ namespace CoAChallenges
             c.drinkMs += diff;
             c.flushMs += diff;
 
-            uint32 thirstMs = sConfigMgr->GetOption<uint32>("CoAChallenges.ThirstSecondsPerPoint", 10) * 1000;
-            uint32 hungerMs = sConfigMgr->GetOption<uint32>("CoAChallenges.HungerSecondsPerPoint", 16) * 1000;
-            uint32 foodTickMs = sConfigMgr->GetOption<uint32>("CoAChallenges.FoodTickMs", HUNGER_FOOD_TICK_MS);
-            uint32 drinkTickMs = sConfigMgr->GetOption<uint32>("CoAChallenges.DrinkTickMs", HUNGER_DRINK_TICK_MS);
+            uint32 thirstMs = ThirstMsConfig();
+            uint32 hungerMs = HungerMsConfig();
+            uint32 foodTickMs = FoodTickMsConfig();
+            uint32 drinkTickMs = DrinkTickMsConfig();
             bool foodTick = false, drinkTick = false;
             if (c.thirstMs >= thirstMs)
             {
@@ -313,6 +321,7 @@ namespace CoAChallenges
             HungerAccum[guid] = std::move(fresh);
             HungerGuids.insert(guid);
         }
+        HungerCount.store(uint32(HungerGuids.size()), std::memory_order_relaxed);
     }
 
     // Drop ONE challenge from the cache (stop/fail). Must not re-read the DB:
@@ -332,6 +341,7 @@ namespace CoAChallenges
         {
             HungerGuids.erase(guid);
             HungerAccum.erase(guid);
+            HungerCount.store(uint32(HungerGuids.size()), std::memory_order_relaxed);
         }
     }
 
@@ -340,6 +350,8 @@ namespace CoAChallenges
     // changes, so without this the stacks would lag until the first tick.
     void SyncMeterAuras(Player* player)
     {
+        if (!player || HungerCount.load(std::memory_order_relaxed) == 0)
+            return;
         uint32 guid = player->GetGUID().GetCounter();
         int32 hunger = 0, thirst = 0;
         {

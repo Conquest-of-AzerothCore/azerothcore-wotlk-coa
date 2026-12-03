@@ -108,6 +108,10 @@ class CasterStats:
     token_reads: frozenset[str] = field(default_factory=frozenset)
     max_mana: float | None = None
     readers: frozenset[str] = frozenset()
+    replacement_ranks: tuple[tuple[int, int], ...] = ()
+
+    def reached_rank(self, spell_id: int) -> int:
+        return dict(self.replacement_ranks).get(spell_id, spell_id)
 
 
 @dataclass(frozen=True)
@@ -641,6 +645,7 @@ class Tooltip:
         refusal = expansion_refusal(self.records, markup, self.expanding)
         if refusal is not None:
             return Readout([], [unreadable_entry(markup.group(0), refusal)])
+        spell_id = self.caster.reached_rank(spell_id)
         nested = Tooltip(self.records, spell_id, self.caster, self.expanding,
                          standalone_chain_targets=self.standalone_chain_targets)
         readout = nested.read(self.records.field('Spell', spell_id, 'Description[enUS]'))

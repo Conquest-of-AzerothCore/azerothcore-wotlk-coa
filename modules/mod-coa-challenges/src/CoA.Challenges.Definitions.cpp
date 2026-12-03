@@ -4,7 +4,7 @@
 // in the WORLD database:
 //   coa_challenge_definition  (one row per challenge)
 //   coa_challenge_spell       (one row per challenge/level; level 0 = union)
-// and is cached in memory (DefCache) at startup and on `.coa challenges reload`.
+// and is cached in memory (DefSnapshot) at startup and on `.coa challenges reload`.
 // The world DB is the single source of truth: there is no generated-.conf
 // fallback, so an empty table means an empty catalog (logged as an error).
 #include "CoA.Challenges.Review.h"
@@ -12,27 +12,72 @@
 
 namespace CoAChallenges
 {
-    std::mutex DefMutex;
-    std::unordered_map<uint32, ChallengeDef> DefCache;
+    namespace
+    {
+        std::mutex DefMutex;
+        std::shared_ptr<DefMap const> DefSnapshot = std::make_shared<DefMap const>();
+        std::atomic<uint64> DefSnapshotGen{0};
+
+        struct LocalDefSnapshot
+        {
+            uint64 gen = std::numeric_limits<uint64>::max();
+            std::shared_ptr<DefMap const> snap;
+        };
+
+        LocalDefSnapshot& ThreadLocalDefSnapshot()
+        {
+            thread_local LocalDefSnapshot local;
+            uint64 const gen = DefSnapshotGen.load(std::memory_order_acquire);
+            if (local.gen != gen || !local.snap)
+            {
+                std::lock_guard<std::mutex> lock(DefMutex);
+                local.snap = DefSnapshot;
+                local.gen = DefSnapshotGen.load(std::memory_order_relaxed);
+            }
+            return local;
+        }
+
+        DefMap const& DefSnapshotRef()
+        {
+            return *ThreadLocalDefSnapshot().snap;
+        }
+    }
+
+    std::shared_ptr<DefMap const> GetDefSnapshot()
+    {
+        return ThreadLocalDefSnapshot().snap;
+    }
+
+    bool ChallengeHasRule(DefMap const& defs, uint32 challengeID, std::string_view rule)
+    {
+        if (rule.empty())
+            return false;
+        auto it = defs.find(challengeID);
+        return it != defs.end() && it->second.ruleSet.contains(rule);
+    }
+
+    bool ChallengeHasRule(uint32 challengeID, std::string_view rule)
+    {
+        return ChallengeHasRule(DefSnapshotRef(), challengeID, rule);
+    }
 
     bool DefHas(uint32 challengeID)
     {
-        std::lock_guard<std::mutex> lock(DefMutex);
-        return DefCache.find(challengeID) != DefCache.end();
+        DefMap const& defs = DefSnapshotRef();
+        return defs.find(challengeID) != defs.end();
     }
 
     uint32 DefCount()
     {
-        std::lock_guard<std::mutex> lock(DefMutex);
-        return uint32(DefCache.size());
+        return uint32(DefSnapshotRef().size());
     }
 
     std::vector<uint32> DefIds()
     {
-        std::lock_guard<std::mutex> lock(DefMutex);
+        DefMap const& defs = DefSnapshotRef();
         std::vector<uint32> out;
-        out.reserve(DefCache.size());
-        for (auto const& [id, d] : DefCache)
+        out.reserve(defs.size());
+        for (auto const& [id, d] : defs)
             out.push_back(id);
         std::sort(out.begin(), out.end());
         return out;
@@ -91,7 +136,7 @@ namespace CoAChallenges
     {
         EnsureDefinitionTables();
 
-        std::unordered_map<uint32, ChallengeDef> fresh;
+        auto fresh = std::make_shared<DefMap>();
         if (QueryResult r = WorldDatabase.Query(
                 "SELECT id, name, icon, levelCount, isTrial, isPrestige, exclusiveGroup,"
                 " requiredGameMode, requiredGameEvent, noRewards, noResurrect, lives,"
@@ -117,9 +162,11 @@ namespace CoAChallenges
                 d.sharedFate = f[12].Get<uint8>() != 0;
                 d.survivalist = f[13].Get<uint8>() != 0;
                 d.rules = f[14].Get<std::string>();
+                for (std::string const& token : CoAParse::Split(d.rules, ';'))
+                    d.ruleSet.insert(token);
                 d.conditions = f[15].Get<std::string>();
                 d.objectives = f[16].Get<std::string>();
-                fresh.emplace(d.id, std::move(d));
+                fresh->emplace(d.id, std::move(d));
             } while (r->NextRow());
         }
 
@@ -129,8 +176,8 @@ namespace CoAChallenges
             do
             {
                 Field* f = r->Fetch();
-                auto it = fresh.find(f[0].Get<uint32>());
-                if (it == fresh.end())
+                auto it = fresh->find(f[0].Get<uint32>());
+                if (it == fresh->end())
                     continue;
                 it->second.spells[f[1].Get<uint32>()] = f[2].Get<std::string>();
             } while (r->NextRow());
@@ -143,8 +190,8 @@ namespace CoAChallenges
             do
             {
                 Field* f = r->Fetch();
-                auto it = fresh.find(f[0].Get<uint32>());
-                if (it == fresh.end())
+                auto it = fresh->find(f[0].Get<uint32>());
+                if (it == fresh->end())
                     continue;
                 RewardDef reward;
                 reward.itemId = f[2].Get<uint32>();
@@ -158,7 +205,8 @@ namespace CoAChallenges
 
         {
             std::lock_guard<std::mutex> lock(DefMutex);
-            DefCache.swap(fresh);
+            DefSnapshot = std::move(fresh);
+            DefSnapshotGen.fetch_add(1, std::memory_order_release);
         }
 
         // Derived caches must be rebuilt so the new data is picked up.
@@ -166,6 +214,7 @@ namespace CoAChallenges
             std::lock_guard<std::mutex> lock(ObjectiveCacheMutex);
             ObjectiveCache.clear();
         }
+        ClearAllPermaDeathFailureCache();
         BuildGameModeBaseMap();
 
         LOG_INFO("module.coa_challenges", "Challenge definitions loaded from world DB: {} row(s)",

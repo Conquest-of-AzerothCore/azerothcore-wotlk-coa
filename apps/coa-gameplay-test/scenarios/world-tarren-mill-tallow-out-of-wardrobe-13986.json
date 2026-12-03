@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "Tallow stands on the Tarren Mill inn's upper floor, clear of the wardrobe (#13986)",
+  "contract": [
+    "Issue #13986. Tallow (creature 2770, guid 15534) starts The Hammer May Fall (676) on the upper floor of the rebuilt Tarren Mill inn (floor z 63.29).",
+    "The wardrobe doodad of that floor stands at (16.36, -942.83, 63.29) and has no collision model, so neither the placement ray test nor spawn_clearance sees it; Tallow spawned 0.7 yd from it, inside the cabinet.",
+    "Expected: Tallow stands on the floor within 0.3 yd, at least 2 yd from the wardrobe and with 2 yd of clearance to the walls."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": 17.5, "y": -948.5, "z": 63.3, "o": 0 },
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: Tallow stands at least 2 yd from the wardrobe", "actor": "p", "metric": "spawn_distance", "guid": 15534, "spawn_type": "creature", "x": 16.36, "y": -942.83, "z": 63.29, "min": 2 },
+    { "action": "assert", "label": "CONTRACT: Tallow stands on the inn floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 15534, "spawn_type": "creature", "min": -0.3, "max": 0.3 },
+    { "action": "assert", "label": "CONTRACT: Tallow has room around him", "actor": "p", "metric": "spawn_clearance", "guid": 15534, "spawn_type": "creature", "min": 2 }
+  ]
+}

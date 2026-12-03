@@ -19,7 +19,23 @@ increase of the reading over the after phase divided by the increase of the base
 plain ratio. Witch Doctor: Voodoo Strings 705910 `strike_share`, Master of Concoctions 801690 `master_share`, Malefic
 Arrow 707854 `arrow_heal`.
 
+`before_trigger` (ADR 1505, provisional, default false): the base of a judged reading is read right before the last
+cast of the entry's `trigger_spell` in that reading's phase (after its setup casts, health and phase auras), still
+labelled `<reading> ratio base`; a phase without that cast keeps the base right after its reading. Use it when the
+unit the base reads does not outlive the trigger cast (an owned creature sacrificed by it). The model and judge are
+unchanged. Refused with `increments`, and when no judged reading follows a trigger cast. Knight of Xoroth: Sacrificial
+Circle 805677 `heal_imp` (the 706753 heal from the imp entry 50301 over the imp's `owned_creature_max_health`, 0.25)
+and Soul Furnace 706758 `shield_imp` (the 706759 effect 2 absorb amount over it, 0.15).
+
+`zero_base_before` (ADR 1522, provisional, default false): with `increments` and an event-total measured metric
+(`coverage.metric_evidence()` class `event`), a before reading whose base reads 0 is judged as the measured total
+itself instead of missing: no event without the spell is the control, and any event there alerts against
+`before_expected`. A missing base still leaves it missing; the after reading is unchanged. Refused without
+`increments` or on a state metric. Knight of Xoroth: Hellbound Leash 804168 `redirect_damage` (the 804168 split over
+the 28601 damage the demon keeps: 0 before, with no Leash and no self cast, and 20 / 80 = 0.25 after).
+
 `sum_fields` (ADR 1494, provisional): the fields of a second read of the base metric, read right after the base and
 added to it, so each judged reading is divided by the sum of the two reads (`<reading> ratio base part`). Refused with
-`increments`, or when it names the base read itself or the measured reading. Venomancer: Beetle Form 803183
-`max_health_stats` (maximum health over Intellect plus Agility gains `$803216q2` / 100 = 5 on a real cast).
+`increments` or `before_trigger`, or when it names the base read itself or the measured reading. Venomancer: Beetle
+Form 803183 `max_health_stats` (maximum health over Intellect plus Agility gains `$803216q2` / 100 = 5 on a real
+cast).

@@ -1,0 +1,149 @@
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from behaviours import behaviour_scenario
+from compare import judge_behaviour
+from metric_delta_options import summoned_pet
+from profile import CASTER, DBC_DIR, load_class_file
+import run
+from test_behaviours import FakeRun, base_verdict
+
+KNIGHT_CLASS_ID = 17
+GREATER_IMP = 92101
+SUMMON = 520661
+IMP_ENTRY = 510100
+BURNING_SLAP = 630930
+TRIGGER = 800168
+OPTION = {'spell': SUMMON, 'entry': IMP_ENTRY, 'pet_stance': 2, 'pet_autocast': [[BURNING_SLAP, True]]}
+
+
+def slap_entry(**changes) -> dict:
+    return {'kind': 'metric_delta', 'weapon_set': 'Hellfire', 'spell': GREATER_IMP, 'target': 'dummy',
+            'name': 'Greater Imp (Burning Slap)', 'label_suffix': 'slap', 'quote': 'Teaches you Summon: Greater Imp',
+            'trigger_spell': TRIGGER, 'attack_swings': 10, 'wait_ms': 500, 'expire_ms': 500,
+            'measure_actor': 'caster', 'metric': 'spell_damage_count', 'fields': {'spell': BURNING_SLAP, 'pet': True},
+            'before_expected': 0, 'expected': 1, 'after_at_least': 1, 'tolerance': 0, 'learn': [GREATER_IMP],
+            'phase_auras': [[823764, 1, 'caster', 'caster']], summoned_pet.NAME: OPTION, **changes}
+
+
+def cast_entry(**changes) -> dict:
+    return slap_entry(**{'attack_swings': 0, summoned_pet.NAME: {**OPTION, 'pet_attack_ms': 3000}, **changes})
+
+
+def knight() -> dict:
+    return load_class_file(KNIGHT_CLASS_ID)
+
+
+def indices(steps: list[dict], action: str, **fields) -> list[int]:
+    return [index for index, step in enumerate(steps)
+            if step['action'] == action and all(step.get(key) == value for key, value in fields.items())]
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SummonedPetGenerationTests(unittest.TestCase):
+    def test_the_pet_is_summoned_once_after_the_learns_and_set_passive_before_the_phases(self):
+        scenario, [expectation] = behaviour_scenario(knight(), slap_entry())
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        summons = indices(steps, 'cast', spell=SUMMON)
+        self.assertEqual(len(summons), 1)
+        ready = steps[summons[0] + 1]
+        self.assertEqual((ready['action'], ready['metric'], ready['equals'], ready['label']),
+                         ('assert', 'pet_entry', IMP_ENTRY, f'{GREATER_IMP} summoned_pet ready'))
+        self.assertLess(min(indices(steps, 'learn', spell=GREATER_IMP)), summons[0])
+        first_stance = indices(steps, 'pet_stance')[0]
+        self.assertGreater(first_stance, summons[0])
+        self.assertEqual(steps[first_stance]['stance'], 0)
+        self.assertEqual(steps[first_stance + 1], {'action': 'pet_autocast', 'actor': CASTER, 'spell': BURNING_SLAP,
+                                                   'enabled': True})
+        self.assertEqual(expectation.model[summoned_pet.NAME]['entry'], IMP_ENTRY)
+
+    def test_attack_swings_send_the_same_pet_in_both_phases_and_stop_it_after_each(self):
+        scenario, [expectation] = behaviour_scenario(knight(), slap_entry())
+        steps = scenario['steps']
+        attacks = indices(steps, 'attack', pet=True)
+        self.assertEqual(len(attacks), 2)
+        for attack in attacks:
+            self.assertEqual(steps[attack - 1], {'action': 'pet_stance', 'actor': CASTER, 'stance': 2})
+            self.assertEqual((steps[attack]['target'], steps[attack + 1]['metric']), ('dummy', 'pet_entry'))
+        stops = indices(steps, 'stop_attack', actor=CASTER)
+        self.assertEqual(len(stops), 2)
+        for stop in stops:
+            self.assertEqual(steps[stop + 1], {'action': 'pet_stance', 'actor': CASTER, 'stance': 0})
+        self.assertEqual(expectation.model[summoned_pet.NAME]['engaged_labels'],
+                         [f'{GREATER_IMP} summoned_pet engaged before', f'{GREATER_IMP} summoned_pet engaged after'])
+
+    def test_a_trigger_cast_sends_the_pet_for_its_window_then_sets_it_passive(self):
+        scenario, _ = behaviour_scenario(knight(), cast_entry())
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        triggers = indices(steps, 'cast', spell=TRIGGER)
+        attacks = indices(steps, 'attack', pet=True)
+        self.assertEqual(len(triggers), 2)
+        self.assertEqual(len(attacks), 2)
+        for trigger, attack in zip(triggers, attacks):
+            self.assertLess(trigger, attack)
+            self.assertEqual(steps[attack + 2]['ms'], 3000)
+            self.assertEqual(steps[attack + 3], {'action': 'pet_stance', 'actor': CASTER, 'stance': 0})
+
+    def test_without_the_option_the_scenario_is_unchanged(self):
+        entry = slap_entry()
+        del entry[summoned_pet.NAME]
+        scenario, [expectation] = behaviour_scenario(knight(), entry)
+        self.assertEqual(indices(scenario['steps'], 'cast', spell=SUMMON), [])
+        self.assertEqual(indices(scenario['steps'], 'attack', pet=True), [])
+        self.assertNotIn(summoned_pet.NAME, expectation.model)
+
+    def test_the_option_is_refused_outside_its_shape(self):
+        refused = (slap_entry(**{summoned_pet.NAME: {'spell': SUMMON, 'entry': IMP_ENTRY}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_stance': 3}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'extra': 1}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_autocast': [[BURNING_SLAP, 1]]}}),
+                   slap_entry(**{summoned_pet.NAME: {**OPTION, 'pet_attack_ms': 3000}}),
+                   cast_entry(**{summoned_pet.NAME: OPTION}),
+                   cast_entry(cast_in_before=False),
+                   slap_entry(gate_spell=SUMMON, gate_cast=True),
+                   slap_entry(tamed_pet={}),
+                   slap_entry(target='caster', attack_swings=0, **{summoned_pet.NAME: {**OPTION,
+                                                                                      'pet_attack_ms': 3000}}))
+        for entry in refused:
+            with self.subTest(option=entry[summoned_pet.NAME], target=entry['target']), \
+                    self.assertRaises(ValueError):
+                behaviour_scenario(knight(), entry)
+        behaviour_scenario(knight(), cast_entry(cast_in_before=False, **{summoned_pet.NAME: {
+            **OPTION, 'pet_attack_ms': 3000, 'pet_attack_in_before': False}}))
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SummonedPetJudgeTests(unittest.TestCase):
+    def judged(self, after: float, ready: float = IMP_ENTRY, engaged: tuple = (IMP_ENTRY, IMP_ENTRY)):
+        _, [expectation] = behaviour_scenario(knight(), slap_entry())
+        model = expectation.model
+        option = model[summoned_pet.NAME]
+        values = {model['before_label']: 0.0, model['after_label']: after, option['ready_label']: float(ready)}
+        values.update({label: float(read) for label, read in zip(option['engaged_labels'], engaged)
+                       if read is not None})
+        return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+
+    def test_seeded_pet_hits_in_the_treatment_phase_are_ok(self):
+        verdict = self.judged(4.0)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+
+    def test_mutant_server_where_the_pet_never_engages_alerts(self):
+        self.assertEqual(self.judged(0.0).status, 'alert')
+
+    def test_a_missing_or_other_pet_in_a_phase_is_unmeasured(self):
+        for ready, engaged in ((0, (IMP_ENTRY, IMP_ENTRY)), (IMP_ENTRY, (0, IMP_ENTRY)),
+                               (IMP_ENTRY, (IMP_ENTRY, None)), (IMP_ENTRY, (IMP_ENTRY, 50301))):
+            with self.subTest(ready=ready, engaged=engaged):
+                verdict = self.judged(4.0, ready, engaged)
+                self.assertEqual(verdict.status, 'unmeasured')
+                self.assertIn('summoned_pet precondition failed', verdict.explanation)
+
+
+if __name__ == '__main__':
+    unittest.main()

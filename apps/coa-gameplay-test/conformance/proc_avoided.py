@@ -8,10 +8,16 @@ PAUSE_AURA = 56
 DODGED, PARRIED, LANDED, FULL_BLOCKED = 2, 3, 1, 5
 TRIAL_STATES = {'dodged': DODGED, 'parried': PARRIED}
 GUARD_STATES = {'landed': LANDED, 'blocked': FULL_BLOCKED}
+BLOCK_GUARD_STATES = {'dodged': DODGED, 'parried': PARRIED}
+BLOCKED = 'blocked'
+BLOCKS_METRIC = 'melee_blocks_taken_count'
+BLOCK_KIND = 'all'
+BLOCK_PCT = 100
 TRIALS_PER_ATTEMPT = 'trials_per_attempt'
 TRIGGER_FIELDS = {'action', 'striker_entry', 'swing_ms', 'dodge', 'parry', 'strikers', 'striker_auras', 'count_misses',
-                  'miss_exclusion', 'learn', 'pause_before_reads'}
+                  'miss_exclusion', 'learn', 'pause_before_reads', 'block'}
 READING_NAME = 'avoided swings (dodged + parried)'
+BLOCKS_READING_NAME = 'blocked swings (full and partial blocks)'
 MISSES_READING_NAME = 'avoided swings (dodged + parried + missed)'
 MISSED = 'missed'
 MISSED_METRIC = 'melee_missed_taken'
@@ -32,7 +38,16 @@ def checked_trigger(entry: dict) -> dict:
     if not (isinstance(trigger['striker_entry'], int) and trigger['striker_entry'] > 0
             and isinstance(trigger['swing_ms'], int) and trigger['swing_ms'] > 0):
         raise ValueError(f'Proc {aura} avoided trigger needs a positive striker_entry and swing_ms')
-    if min(trigger['dodge'], trigger['parry']) < 0 or trigger['dodge'] + trigger['parry'] != 100:
+    if type(trigger.get('block', False)) is not bool:
+        raise ValueError(f'Proc {aura} avoided trigger block is a boolean')
+    if blocks(entry):
+        if trigger['dodge'] != 0 or trigger['parry'] != 0:
+            raise ValueError(f'Proc {aura} avoided trigger with block true needs dodge and parry 0, so every swing '
+                             f'that does not miss is blocked')
+        if 'count_misses' in trigger or 'miss_exclusion' in trigger:
+            raise ValueError(f'Proc {aura} avoided trigger with block true reads its misses for the attack balance '
+                             f'only: count_misses and miss_exclusion are refused')
+    elif min(trigger['dodge'], trigger['parry']) < 0 or trigger['dodge'] + trigger['parry'] != 100:
         raise ValueError(f'Proc {aura} avoided trigger dodge and parry must be non-negative and sum to 100, so no '
                          f'swing lands')
     count = strikers(entry)
@@ -65,6 +80,14 @@ def checked_trigger(entry: dict) -> dict:
     if entry.get('trial_readings') or entry.get(TRIALS_PER_ATTEMPT):
         raise ValueError(f'Proc {aura} avoided trigger sets its own trial reading and trials per attempt')
     return trigger
+
+
+def blocks(entry: dict) -> bool:
+    return entry['trigger'].get('block', False) is True
+
+
+def balances_attacks(entry: dict) -> bool:
+    return counts_misses(entry) or blocks(entry)
 
 
 def counts_misses(entry: dict) -> bool:
@@ -116,7 +139,9 @@ def striker_fixtures(class_file: dict, entry: dict) -> list[dict]:
             for striker in striker_ids(entry)]
 
 
-def trial_labels(trials_label: str, misses: bool = False) -> dict[str, str]:
+def trial_labels(trials_label: str, misses: bool = False, blocked: bool = False) -> dict[str, str]:
+    if blocked:
+        return {BLOCKED: trials_label, MISSED: f'{trials_label} {MISSED}'}
     labels = {outcome: trials_label if outcome == 'dodged' else f'{trials_label} {outcome}' for outcome in TRIAL_STATES}
     return {**labels, MISSED: f'{trials_label} {MISSED}'} if misses else labels
 
@@ -130,8 +155,9 @@ def snapshot_name(aura: int, name: str) -> str:
 
 
 def guard_reads(entry: dict) -> dict[str, dict]:
+    states = BLOCK_GUARD_STATES if blocks(entry) else GUARD_STATES
     reads = {name: {'actor': CASTER, 'metric': 'melee_attacks_taken', 'victim_state': state}
-             for name, state in GUARD_STATES.items()}
+             for name, state in states.items()}
     reads['own swings'] = {'actor': CASTER, 'metric': 'melee_attack_count'}
     return reads
 
@@ -157,30 +183,43 @@ def guard_steps(entry: dict) -> list[dict]:
 def avoidance_steps(entry: dict) -> list[dict]:
     from procs import attempt_auras
     trigger = entry['trigger']
-    return [fixture_health_step(CASTER, 100), *attempt_auras(entry),
-            {'action': 'set_combat_avoidance', 'actor': CASTER, 'dodge': trigger['dodge'], 'parry': trigger['parry']}]
+    avoidance = {'action': 'set_combat_avoidance', 'actor': CASTER, 'dodge': trigger['dodge'], 'parry': trigger['parry']}
+    if blocks(entry):
+        avoidance['block'] = BLOCK_PCT
+    return [fixture_health_step(CASTER, 100), *attempt_auras(entry), avoidance]
 
 
 def attempt_steps(entry: dict, attempts: int, swing_ms: int) -> list[dict]:
     return [step for _ in range(attempts) for step in avoidance_steps(entry) + [{'action': 'wait', 'ms': swing_ms}]]
 
 
-def trial_steps(trials_label: str, attempts_label: str | None = None, misses: bool = False) -> list[dict]:
-    steps = [measurement(label, CASTER, MISSED_METRIC) if outcome == MISSED
-             else measurement(label, CASTER, 'melee_attacks_taken', victim_state=TRIAL_STATES[outcome])
-             for outcome, label in trial_labels(trials_label, misses).items()]
+def outcome_measurement(outcome: str, label: str) -> dict:
+    if outcome == MISSED:
+        return measurement(label, CASTER, MISSED_METRIC)
+    if outcome == BLOCKED:
+        return measurement(label, CASTER, BLOCKS_METRIC, block_kind=BLOCK_KIND)
+    return measurement(label, CASTER, 'melee_attacks_taken', victim_state=TRIAL_STATES[outcome])
+
+
+def trial_steps(trials_label: str, attempts_label: str | None = None, misses: bool = False,
+                blocked: bool = False) -> list[dict]:
+    steps = [outcome_measurement(outcome, label)
+             for outcome, label in trial_labels(trials_label, misses, blocked).items()]
     if attempts_label:
         steps.append(measurement(attempts_label, CASTER, 'melee_attacks_taken'))
     return steps
 
 
-def reading(trials_label: str, misses: bool = False) -> dict:
+def reading(trials_label: str, misses: bool = False, blocked: bool = False) -> dict:
+    if blocked:
+        return {'name': BLOCKS_READING_NAME, 'labels': [trials_label], 'minus_events': False}
     return {'name': MISSES_READING_NAME if misses else READING_NAME,
             'labels': list(trial_labels(trials_label, misses).values()), 'minus_events': False}
 
 
-def attack_balance(trials_label: str, attempts_label: str) -> dict:
-    return {'total': attempts_label, 'parts': list(trial_labels(trials_label, True).values())}
+def attack_balance(trials_label: str, attempts_label: str, blocked: bool = False) -> dict:
+    balance = {'total': attempts_label, 'parts': list(trial_labels(trials_label, True, blocked).values())}
+    return {**balance, 'outcomes': 'blocked (full or partial) and missed'} if blocked else balance
 
 
 def attack_imbalance(balance: dict, values: dict) -> str | None:
@@ -189,12 +228,39 @@ def attack_imbalance(balance: dict, values: dict) -> str | None:
     if total is None or None in parts:
         return 'no attack balance reads'
     if total != sum(parts):
-        return (f'{total:g} attacks taken against {sum(parts):g} dodged, parried and missed with no landed or '
-                f'blocked swing, so a swing outcome is miscounted')
+        outcomes = balance.get('outcomes', 'dodged, parried and missed with no landed or blocked swing')
+        return f'{total:g} attacks taken against {sum(parts):g} {outcomes}, so a swing outcome is miscounted'
     return None
 
 
+def block_trial_rule(entry: dict) -> str:
+    trigger = entry['trigger']
+    carried = f', each carrying {striker_auras(entry)} (harness set_aura)' if striker_auras(entry) else ''
+    return (f'trials: melee swings of {strikers(entry)} aggressive stationary striker(s) {trigger["striker_entry"]} '
+            f'({trigger["swing_ms"]} ms swings{carried}) that the caster blocked, fully (victim state {FULL_BLOCKED}) '
+            f'or partially ({BLOCKS_METRIC} block_kind {BLOCK_KIND}); before every swing interval the caster\'s '
+            f'health is set to full and its dodge and parry to 0% and its block chance to {BLOCK_PCT}% '
+            f'(set_combat_avoidance), so every swing that does not miss is blocked'
+            + (f', and the caster\'s auras {[aura["spell"] for aura in entry["attempt_auras"]]} are set (harness '
+               f'set_aura, a precondition fixture)' if entry.get('attempt_auras') else '')
+            + f'; '
+            + (f'the caster learns {learned(entry)} before the engage (a precondition, in every part); '
+               if learned(entry) else '')
+            + f'the caster engages each striker once, at the same set health and avoidance, before the '
+            f'passive is learned and stops attacking; the blocked swings and the events up to that point are a held '
+            f'baseline; after the window the caster\'s own auto attacks and the dodged or parried swings since the '
+            f'engage must be 0, or the part fails before its reads; a part whose attacks taken differ from the '
+            f'blocked and missed swings ({MISSED_METRIC}, read for this balance only) is void'
+            + (f'; part 1 holds baseline swing intervals before the learn, with no event allowed'
+               if entry.get('baseline') else '')
+            + (f'; strikers are paused with aura {PAUSE_AURA} (Stun) during baseline and final counter reads so all '
+               f'counters reflect the same swing set'
+               if pauses_before_reads(entry) else ''))
+
+
 def trial_rule(entry: dict) -> str:
+    if blocks(entry):
+        return block_trial_rule(entry)
     trigger = entry['trigger']
     carried = f', each carrying {striker_auras(entry)} (harness set_aura)' if striker_auras(entry) else ''
     return (f'trials: melee swings of {strikers(entry)} aggressive stationary striker(s) {trigger["striker_entry"]} '
@@ -250,26 +316,30 @@ def baseline_steps(entry: dict, plan, swings: bool) -> list[dict]:
         if swings:
             steps += avoided_attempt_steps(entry, baseline_swings(entry, plan), plan.attempt_ms, True)
             steps += drain_steps(entry, {'action': 'wait', 'label': 'baseline drain', 'ms': DRAIN_MS}, True)
-        return steps + pause_steps(entry, True) + trial_steps(labels['trials'], misses=counts_misses(entry))
+        return steps + pause_steps(entry, True) + trial_steps(labels['trials'], misses=counts_misses(entry),
+                                                              blocked=blocks(entry))
     if swings:
         steps += attempt_steps(entry, baseline_swings(entry, plan), plan.attempt_ms)
         steps.append({'action': 'wait', 'label': 'baseline drain', 'ms': DRAIN_MS})
-    return steps + pause_steps(entry, True) + trial_steps(labels['trials'], misses=counts_misses(entry)) + [
+    return steps + pause_steps(entry, True) + trial_steps(labels['trials'], misses=counts_misses(entry),
+                                                          blocked=blocks(entry)) + [
         {**event_steps(entry)[0], 'label': labels['events']}]
 
 
 def avoided_baseline_model(entry: dict, plan, part: int) -> dict:
     from procs import baseline_labels, proc_measurements
     labels = baseline_labels(entry['aura'])
-    misses = counts_misses(entry)
-    own, held = trial_labels(proc_measurements(entry['aura'])['trials'], misses), trial_labels(labels['trials'], misses)
+    misses, blocked = counts_misses(entry), blocks(entry)
+    own = trial_labels(proc_measurements(entry['aura'])['trials'], misses, blocked)
+    held = trial_labels(labels['trials'], misses, blocked)
     from proc_stacks import STACK_EVENTS, baseline_model, counts_stacks
     attempts = baseline_swings(entry, plan) if holds_swings(entry, part) else 0
     stacks = {STACK_EVENTS: baseline_model(entry, attempts, labels['trials'])} if counts_stacks(entry) else {}
     if stacks and not attempts:
         stacks[STACK_EVENTS]['reads'] = []
     return {**labels, 'attempts': attempts,
-            'added_trials': {own[outcome]: held[outcome] for outcome in own if outcome != 'dodged'}, **stacks}
+            'added_trials': {} if blocked else {own[outcome]: held[outcome] for outcome in own if outcome != 'dodged'},
+            **stacks}
 
 
 def baseline_ms(entry: dict, plan, part: int) -> int:

@@ -78,6 +78,9 @@ VIEW_LEVEL_LABEL = 'target view_level'
 FLOAT32 = struct.Struct('<f')
 BASE_MANA_FIELD = 'base_mana'
 POWER_MANA = 0
+SCRIPTED_HIT_FACTORS = 'scripted_hit_factors'
+SCRIPTED_HIT_FACTOR_KEYS = frozenset({'root', 'factor_per_consumed', 'consumed', 'source'})
+SCRIPTED_FACTOR = 'scripted_factor'
 
 
 @dataclass(frozen=True)
@@ -1229,6 +1232,7 @@ def measured_hit_model(class_file: dict, expectation: Expectation, measured: Map
     role = expectation.check if expectation.check in HIT_ROLES else 'hit_mean'
     model = rank_hit(class_file, expectation.rank_id, caster, target, auras, expectation.model.get('learned'),
                      role, flat=flat, percent_part=percent_part).model
+    model = scaled_hit(model, expectation.model.get(SCRIPTED_FACTOR, 1.0))
     performed = expectation.model.get('part_casts', 1)
     multiplier = self_stack_multiplier(class_file, expectation.rank_id, performed) \
         * expectation.model.get('gate_multiplier', 1.0)
@@ -1374,6 +1378,45 @@ def base_mana_steps(class_file: dict, facts: RankFacts) -> list[dict]:
     return [{'action': 'set_power', 'actor': CASTER, 'power': POWER_MANA, 'value': base['value']}]
 
 
+def scripted_hit_factor_entry(class_file: dict, root: int) -> dict | None:
+    entries = [entry for entry in class_file.get(SCRIPTED_HIT_FACTORS, []) if entry.get('root') == root]
+    if not entries:
+        return None
+    if len(entries) > 1:
+        raise ValueError(f'{SCRIPTED_HIT_FACTORS} lists root {root} more than once')
+    entry = entries[0]
+    if set(entry) != SCRIPTED_HIT_FACTOR_KEYS:
+        raise ValueError(f'{SCRIPTED_HIT_FACTORS} entry of root {root} needs exactly the keys '
+                         f'{sorted(SCRIPTED_HIT_FACTOR_KEYS)}, not {sorted(entry)}')
+    if not isinstance(entry['factor_per_consumed'], (int, float)) or isinstance(entry['factor_per_consumed'], bool):
+        raise ValueError(f'{SCRIPTED_HIT_FACTORS} root {root}: factor_per_consumed must be a number')
+    if type(entry['consumed']) is not int or entry['consumed'] < 1:
+        raise ValueError(f'{SCRIPTED_HIT_FACTORS} root {root}: consumed must be a positive integer')
+    if not isinstance(entry['source'], str) or not entry['source'].strip():
+        raise ValueError(f'{SCRIPTED_HIT_FACTORS} root {root}: source must name the code line')
+    return entry
+
+
+def scripted_hit_factor(class_file: dict, root: int, facts: RankFacts) -> tuple[float, str]:
+    entry = scripted_hit_factor_entry(class_file, root)
+    if entry is None:
+        return 1.0, ''
+    held = [step['stacks'] for step in required_aura_steps(facts)]
+    if held != [entry['consumed']]:
+        raise ValueError(f'{SCRIPTED_HIT_FACTORS} root {root} consumes {entry["consumed"]}, but the hit scenario '
+                         f'sets its CasterAuraSpell stacks to {held or "nothing"} before each cast')
+    factor = 1.0 + entry['factor_per_consumed'] * entry['consumed']
+    return factor, (f'; scripted hit factor {factor:g} = 1 + {entry["factor_per_consumed"]:g} x '
+                    f'{entry["consumed"]} consumed {facts.caster_aura_spell} ({entry["source"]})')
+
+
+def scaled_hit(model: HitModel, factor: float) -> HitModel:
+    if factor == 1.0:
+        return model
+    engine = None if model.engine is None else scaled_hit(model.engine, factor)
+    return replace(model, mean=model.mean * factor, sigma=model.sigma * factor, engine=engine)
+
+
 def self_stack_multiplier(class_file: dict, rank_id: int, performed: int) -> float:
     entry = next((entry for entry in class_file.get('self_stack_bonus', []) if entry['rank'] == rank_id), None)
     if entry is None:
@@ -1454,7 +1497,8 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
         elif target_kind == ALLY:
             scenario['players'].append({**player_fixture(armed_file), 'id': ALLY})
         return [(timed(scenario, wait_ms), expectations)]
-    model = hit.model
+    factor, factor_note = scripted_hit_factor(class_file, spell.spell_id, hit.facts)
+    model = scaled_hit(hit.model, factor)
     hostile = model.kind not in HEAL_KINDS
     ally = not hostile and targets_ally(hit.facts)
     target, labels = target_steps(hit.school_mask) if hostile else ([], {})
@@ -1478,6 +1522,7 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
         raise ValueError(f'{rank_id} {HIT_LOCATION} needs a hostile hit model, got {model.kind!r}')
     rule = (f'{model.kind} hit{source}{order}, integer steps modelled'
             f'{weapon_note(class_file, armed_file, records, rank_id)}{gate_note}{learned_note}{resist_note}'
+            f'{factor_note}'
             + (f'; listed in {HIT_LOCATION}: cast at map {location["map"]} ({location["x"]:g}, {location["y"]:g}, '
                f'{location["z"]:g})' if location is not None else '')
             + (heal_pct_text(class_file, records, rank_id) if percent_steps else ''))
@@ -1527,14 +1572,15 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
         scaled = replace(model, mean=model.mean * self_stack_multiplier(armed_file, rank_id, performed)
                          * gate_multiplier)
         record = {**model_record(scaled, hit.school_mask, weapon, labels, casts), 'hit_spell': hit.hit_spell,
-                  'gate_multiplier': gate_multiplier, **({'learned': learned} if learned is not None else {})}
+                  'gate_multiplier': gate_multiplier, **({'learned': learned} if learned is not None else {}),
+                  **({SCRIPTED_FACTOR: factor} if factor != 1.0 else {})}
         expectation = Expectation(label, check, spell.spell_id, rank_id, hit.indexes[0],
                                   ' | '.join(model.displayed), rule,
                                   {**record, 'part': part, 'parts': len(shares), 'part_casts': performed})
         secondary_expectations = []
         if dual:
             secondary_record = {**model_record(scaled, hit.school_mask, weapon, secondary_labels, casts),
-                                'hit_spell': hit.hit_spell}
+                                'hit_spell': hit.hit_spell, **({SCRIPTED_FACTOR: factor} if factor != 1.0 else {})}
             secondary_record['minimum_hits'] = casts
             secondary_expectations = [Expectation(
                 secondary_label, check, spell.spell_id, rank_id, dual['secondary_effect'],

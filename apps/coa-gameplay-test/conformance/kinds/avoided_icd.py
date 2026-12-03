@@ -21,7 +21,7 @@ DODGE, PARRY = 50, 50
 QUIET_SHIFT_YD = 20
 QUIET_WAIT_MS = 200
 FIELDS = {'spell', 'name', 'kind', 'variant', 'label_suffix', 'quote', 'hit_spell', 'timer_ms', 'striker_entry',
-          'strikers', 'striker_auras', 'swing_ms', 'control_windows', 'windows', 'observe_source'}
+          'strikers', 'striker_auras', 'swing_ms', 'control_windows', 'windows', 'observe_source', 'block'}
 
 
 @dataclass(frozen=True)
@@ -38,15 +38,19 @@ class AvoidedIcdSpec:
     control_windows: int
     windows: int
     label_suffix: str
+    block: bool = False
 
 
 def avoided_icd_spec(entry: dict) -> AvoidedIcdSpec:
     if set(entry) - FIELDS:
         raise ValueError(f'{entry["spell"]} {KIND} has unknown fields {sorted(set(entry) - FIELDS)}')
+    if type(entry.get('block', False)) is not bool:
+        raise ValueError(f'{entry["spell"]} {KIND} block is a boolean')
     spec = AvoidedIcdSpec(int(entry['spell']), entry['name'], entry['quote'], int(entry['hit_spell']),
                           int(entry['timer_ms']), int(entry['striker_entry']), int(entry['strikers']),
                           tuple(int(spell) for spell in entry.get('striker_auras', ())), int(entry['swing_ms']),
-                          int(entry['control_windows']), int(entry['windows']), entry.get('label_suffix', KIND))
+                          int(entry['control_windows']), int(entry['windows']), entry.get('label_suffix', KIND),
+                          entry.get('block', False))
     if spec.timer_ms <= 0 or spec.swing_ms <= 0 or spec.control_windows < 1:
         raise ValueError(f'{spec.spell} {KIND} needs a positive timer_ms, swing_ms and control_windows')
     if spec.windows * spec.swing_ms < (MIN_INTERVALS + 2) * spec.timer_ms * (100 + NEIGHBOUR_PCT) / 100:
@@ -57,6 +61,11 @@ def avoided_icd_spec(entry: dict) -> AvoidedIcdSpec:
 
 
 def avoided_entry(spec: AvoidedIcdSpec) -> dict:
+    if spec.block:
+        return {'aura': spec.spell, 'trigger': {'action': proc_avoided.AVOIDED, 'striker_entry': spec.striker_entry,
+                                                'swing_ms': spec.swing_ms, 'dodge': 0, 'parry': 0,
+                                                'strikers': spec.strikers, 'striker_auras': list(spec.striker_auras),
+                                                'block': True}}
     return {'aura': spec.spell, 'trigger': {'action': proc_avoided.AVOIDED, 'striker_entry': spec.striker_entry,
                                             'swing_ms': spec.swing_ms, 'dodge': DODGE, 'parry': PARRY,
                                             'strikers': spec.strikers, 'striker_auras': list(spec.striker_auras),
@@ -112,12 +121,12 @@ def avoided_icd_scenario(class_file: dict, spec: AvoidedIcdSpec) -> tuple[dict, 
              + proc_avoided.attempt_steps(avoided, spec.control_windows, spec.swing_ms)
              + [{'action': 'wait', 'label': 'control drain', 'ms': DRAIN_MS},
                 measurement(mark(spec, 'control hits'), CASTER, 'spell_damage_count', **hits)]
-             + proc_avoided.trial_steps(start_trials, start_attempts, True)
+             + proc_avoided.trial_steps(start_trials, start_attempts, True, spec.block)
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell}]
              + proc_avoided.attempt_steps(avoided, spec.windows, spec.swing_ms)
              + [{'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS}] + proc_avoided.guard_steps(avoided)
              + quiet_steps(spec, avoided)
-             + proc_avoided.trial_steps(trials, attempts, True)
+             + proc_avoided.trial_steps(trials, attempts, True, spec.block)
              + [measurement(mark(spec, 'hits'), CASTER, 'spell_damage_count', **hits),
                 measurement(mark(spec, 'shortest'), CASTER, METRIC, stream='spell_damage', **hits),
                 measurement(mark(spec, 'median'), CASTER, 'event_interval_median_ms', stream='spell_damage',
@@ -127,13 +136,19 @@ def avoided_icd_scenario(class_file: dict, spec: AvoidedIcdSpec) -> tuple[dict, 
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour avoided icd',
         'contract': (f'{spec.strikers} aggressive stationary strikers {spec.striker_entry} swing at the caster, whose '
-                     f'dodge and parry are set to {DODGE}% and {PARRY}% before every {spec.swing_ms} ms window, so '
-                     f'every swing is dodged, parried or missed; {spec.control_windows} windows before {spec.spell} '
+                     + (f'dodge and parry are set to 0% and block chance to {proc_avoided.BLOCK_PCT}% before every '
+                        f'{spec.swing_ms} ms window, so every swing is blocked (fully or partially) or missed; '
+                        if spec.block else
+                        f'dodge and parry are set to {DODGE}% and {PARRY}% before every {spec.swing_ms} ms window, so '
+                        f'every swing is dodged, parried or missed; ')
+                     + f'{spec.control_windows} windows before {spec.spell} '
                      f'is learned must give no {spec.hit_spell} hit, then {spec.windows} windows with it. The '
                      f'shortest interval between two {spec.hit_spell} hits must lie in [{low:g}, {high:g}] ms, which '
                      f'excludes a timer {NEIGHBOUR_PCT}% shorter or longer than {spec.timer_ms} ms; the run is void '
                      f'with fewer than {MIN_INTERVALS} intervals, fewer than {MIN_AVOIDED_PER_HIT} avoided swings '
-                     f'per hit, attacks taken other than the dodged, parried and missed swings, a total of '
+                     + f'per hit, attacks taken other than the '
+                     + ('blocked and missed' if spec.block else 'dodged, parried and missed')
+                     + f' swings, a total of '
                      f'attacks taken that changed while the swing outcomes were read, a caster that stayed within '
                      f'{quiet_minimum_yd():g} yd of a striker after the {QUIET_SHIFT_YD} yd relocation that quiets '
                      f'the strikers before the reads, or a refused cast; '
@@ -141,8 +156,8 @@ def avoided_icd_scenario(class_file: dict, spec: AvoidedIcdSpec) -> tuple[dict, 
         'players': [player_fixture(class_file)],
         'creatures': proc_avoided.striker_fixtures(class_file, avoided),
         'steps': steps}
-    labels = proc_avoided.trial_labels(trials, True)
-    start_labels = proc_avoided.trial_labels(start_trials, True)
+    labels = proc_avoided.trial_labels(trials, True, spec.block)
+    start_labels = proc_avoided.trial_labels(start_trials, True, spec.block)
     model = {'kind': KIND, 'metric': METRIC, 'quote': entry.quote, 'timer_ms': spec.timer_ms, 'band': [low, high],
              'min_intervals': MIN_INTERVALS, 'min_avoided_per_hit': MIN_AVOIDED_PER_HIT,
              'reads': {'control_hits': mark(spec, 'control hits'), 'hits': mark(spec, 'hits'),
@@ -153,6 +168,8 @@ def avoided_icd_scenario(class_file: dict, spec: AvoidedIcdSpec) -> tuple[dict, 
                                            for striker in proc_avoided.striker_ids(avoided)]},
              'quiet_minimum_yd': quiet_minimum_yd(),
              'residual': residual_text(spec)}
+    if spec.block:
+        model['reads'].update({'avoided': [trials], 'start_avoided': [start_trials], 'balance': list(labels.values())})
     expectation = Expectation(mark(spec, '').rstrip(), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.hit_spell, None,
                               str(spec.timer_ms), prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps)), [expectation]
@@ -161,7 +178,7 @@ def avoided_icd_scenario(class_file: dict, spec: AvoidedIcdSpec) -> tuple[dict, 
 def avoided_icd_verdict(base: Verdict, run, model: dict) -> Verdict:
     reads = model['reads']
     labels = ([reads[name] for name in ('control_hits', 'hits', 'attacks', 'attacks_first')] + reads['avoided']
-              + reads['start_avoided'] + reads['quiet_distances'])
+              + reads['start_avoided'] + reads['quiet_distances'] + reads.get('balance', []))
     missing = next((label for label in labels if run.values.get(label) is None), None)
     if missing is not None:
         return replace(base, status='unmeasured', explanation=missing_measurement(run, missing))
@@ -180,7 +197,8 @@ def avoided_icd_verdict(base: Verdict, run, model: dict) -> Verdict:
         return replace(base, status='unmeasured',
                        explanation=f'void: attacks taken changed from {first:g} to {last:g} while the swing '
                                    f'outcomes were read')
-    imbalance = proc_avoided.attack_imbalance({'total': reads['attacks'], 'parts': reads['avoided']}, run.values)
+    imbalance = proc_avoided.attack_imbalance({'total': reads['attacks'], 'parts': reads.get('balance', reads['avoided'])},
+                                              run.values)
     if imbalance:
         return replace(base, status='unmeasured', explanation=f'void: {imbalance}')
     control = run.values[reads['control_hits']]

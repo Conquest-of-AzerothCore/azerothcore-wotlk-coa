@@ -2573,10 +2573,9 @@ void Player::GiveXP(uint32 xp, Unit* victim, float group_rate, bool isLFGReward,
     uint32 curXP = GetUInt32Value(PLAYER_XP);
     uint32 nextLvlXP = GetUInt32Value(PLAYER_NEXT_LEVEL_XP);
     uint32 bonusLimit = xp;
-    bool recruitAFriend = xpSource != XPSOURCE_PROFESSION && xpSource != XPSOURCE_PROFESSION_SKILL &&
-        !noBonusExperience && GetsRecruitAFriendBonus(true);
+    bool recruitAFriend = GetsRecruitAFriendXPBonus(xpSource);
     if (recruitAFriend)
-        bonusLimit = xp / 2;
+        bonusLimit = RecruitAFriendBonusXP(xp);
 
     if (levelCap < maxLevel)
     {
@@ -13827,6 +13826,12 @@ bool Player::GetsRecruitAFriendBonus(bool forXP)
         }
     }
     return recruitAFriend;
+}
+
+bool Player::GetsRecruitAFriendXPBonus(PlayerXPSource xpSource)
+{
+    return xpSource != XPSOURCE_PROFESSION && xpSource != XPSOURCE_PROFESSION_SKILL &&
+        !sScriptMgr->OnPlayerHasNoBonusExperience(this) && GetsRecruitAFriendBonus(true);
 }
 
 void Player::RewardPlayerAndGroupAtKill(Unit* victim, bool isBattleGround)

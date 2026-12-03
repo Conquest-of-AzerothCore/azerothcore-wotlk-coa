@@ -12,7 +12,13 @@ A `procs` entry of the class file describes one proc aura:
 | | target; the spell must name no enemy or ally target, and the trials are its completed casts `trial_casts` or the |
 | | landed hits of `trigger_lands_no_hit`, ADR 1425), or `{"action": "taken_hit", "spell": <id>, |
 | | "striker_entry": <entry>}`: a stationary striker casts `spell` at the caster (full health before every strike) and |
-| | each damage event of it on the caster is a trial; `baseline` runs the strikes before the learn (ADR 0710) |
+| | each damage event of it on the caster is a trial; `baseline` runs the strikes before the learn (ADR 0710); |
+| | with `"block": true` (ADR 1525, provisional) the caster's dodge and parry are set to 0 and its block chance to |
+| | 100 before every strike, the trials are the striker's logs of `spell` at the caster (`spell_log_count`: a full |
+| | block logs no damage event), and the part is `unmeasured` unless the striker's unblocked damage events of `spell` |
+| | (`spell_damage_count`, `blocked: false`), its melee swings at the caster and its Fierce Blow 975011 logs all |
+| | read 0; the label gains `blocked`; refused with `false`, off `taken_hit` and `avoided`, with stack events or an |
+| | absorb among the caster fixtures |
 | | or `{"action": "avoided", "striker_entry", "swing_ms", "dodge", "parry", "strikers", "striker_auras"}`: dodged and |
 | | parried melee swings of aggressive strikers are the trials (see "Avoided-swing trials" below, ADR 0900) |
 | `trigger_text` | the words of the tooltip that name the trigger |
@@ -46,6 +52,18 @@ A `procs` entry of the class file describes one proc aura:
 | `dbc` | `ProcChance`, `ProcFlags`, `ProcCharges` of the aura and of the spell of the chance token |
 | `spell_proc` | the `spell_proc` row of each spell, `{}` without one |
 | `internal_cooldown_ms` | the `spell_proc` `Cooldown`, the internal cooldown between procs |
+| `volley_icd` | optional, `taken_hit` only (ADR 1531, provisional): `{"strikes": k, "volleys": V, "inside_ms"?}` |
+| | replaces the rate with an internal cooldown judge: V volleys of k strikes, every strike of a volley inside |
+| | `internal_cooldown_ms` (first to last strike planned at 25 ms per step), each volley followed by the |
+| | `taken_hit` interval beyond it and its events and trials read; every volley must log k trials (else |
+| | `unmeasured`), give at most 1 event, and one volley must give 1, sized so that |
+| | q^V < 0.001 with q = (1-p)^k + k p (1-p)^(k-1) and (1-p)^(kV) < 0.001; `inside_ms` adds a second volley that |
+| | many ms after each one, still inside the cooldown, which must give 0 events after an event; the label gains |
+| | `volley`; refused with `baseline`, a chance reduction or modifiers, per-stack chance, `applied_by`, stack or |
+| | charge events, several event terms, streams, a per-trigger limit or a target state; `"logged_trials": true` |
+| | (ADR 1532, provisional) judges each volley on the trials it logged instead of requiring k: a count outside 0..k |
+| | is `unmeasured`, and both odds are recomputed as prod_v [(1-p)^n_v + n_v p (1-p)^(n_v-1)] and |
+| | prod_v (1-p)^n_v over every volley, each under 0.001 or `unmeasured` with both figures |
 | `base_mana_per_attempt` | `true` sets the caster's mana to the class file's `base_mana` before every attempt of a `cast` trigger that costs a percentage of base mana (`hits.base_mana_steps`), the baseline casts included; refused for a trigger without such a cost (ADR 0700) |
 | `trial` | `"effective_heal"` for a `cast` trigger at the ally whose handler rolls on an effective heal: the trials are the trigger's heals on the ally (`spell_heal_count`, target ally), the ally set to 1 health of a 2000000000 maximum before every cast and the caster left at full health; an overheal on the ally or an effective heal of the caster by the trigger, read at the end of each part, makes the rate unmeasured; a chain heal trigger is accepted only with it (ADR 1192) |
 | `control_weapon` | the name of a class-file weapon set with a one-handed main hand, for an `attack` trigger whose own |
@@ -65,12 +83,29 @@ A `procs` entry of the class file describes one proc aura:
 | | Frost stun without interrupt flags, keeps the dummy Frozen through the damage, ADR 0491) |
 | | or, for an `avoided` trigger (ADR 1261, provisional), set on the caster before every swing interval and every |
 | | engage, for a condition the handler needs while strikers swing (Demonic Fortitude 805245: Demonic Will 800209) |
-| | or, for a `taken_hit` trigger (ADR 1279, provisional), set on the caster before every strike (Demonic Fortitude |
-| | 805245 damage taken with `aura_stacks`: Felfury 800058 at 0, Demonic Will 800209 held; Regenerative Properties |
-| | 803210 with `spell_cast_count`: shattered state 803211 cleared to 0 so every strike rolls independently) |
+| | or, for a `taken_hit` trigger (ADR 1279 with `aura_stacks` events, ADR 1517 with any other event metric, both |
+| | provisional), set on the caster before every strike of both arms (Demonic Fortitude 805245 damage taken: |
+| | Felfury 800058 at 0, Demonic Will 800209 held; Bloodrider 704964: Path of Hellfire 804787 at 1, Losing |
+| | Momentum 805746 at 0, its `spell_cast_count` the event; Regenerative Properties 803210 with |
+| | `spell_cast_count`: shattered state 803211 cleared to 0 so every strike rolls independently) |
 | `applied_by` | `{"spell", "source"}`: the aura is not learned but granted by a cast of `spell` (an Oath), so the |
 | | scenario sets it (`set_aura`, 1 stack) instead of learning it, and the chance is the aura's own `$<aura>s1` |
 | | percent token in the tooltip of `spell`, which `tooltip` then copies (ADR 0151) |
+| `chance_reduction` | `true` for a `taken_hit` entry whose `chance_token` is the aura's own percent token that |
+| | reduces the chance of an event every trial gives without the aura (Bloodrider 704964 `$s1` = -25: Losing |
+| | Momentum 805746 on every strike): the expected event rate is 100 - \|value\| (75%), sized and judged like any |
+| | rate; `baseline: true` is required and its arm must read exactly one event per trial (an empty arm is |
+| | `unmeasured`, another count alerts); refused with `applied_by`, `chance_modifiers`, stack events or more |
+| | than one event per proc (ADR 1518, provisional) |
+| `per_stack_chance` | `{"token", "aura", "added", "source"}` for a chance that rises by a percent token per stack |
+| | of an aura the caster holds at the roll (Brimstone Splinters 805703: `$h` 30 plus `$707630s2` 5 per Demonfire |
+| | 500906): the expected chance is the chance token plus the token's value x (the stacks of `aura` held by its |
+| | `attempt_auras` fixture + `added`, the whole stacks the trigger itself adds before the roll, with its `source`), |
+| | the stack count capped at the aura's `StackAmount`, the chance at 100; sizing and the band use it. The token is |
+| | read from the tooltip that shows the chance. The label gains `held <n>`, so entries at two held counts are |
+| | separate rolls. Refused without a `source`, without one caster `attempt_auras` fixture of `aura`, with a token |
+| | the tooltip does not show or with `chance_reduction`; `unmodelled` when a caster fixture spell modifies |
+| | `SPELLMOD_MAX_AURA_STACKS` (ADR 1527, provisional) |
 | `question` | the log query of an `ambiguous_tooltip` entry ([questions](generate-and-compare.md#open-conformance-checks)) |
 
 The trigger comes from the tooltip text only. When the text does not say what triggers the proc, the entry is
@@ -376,7 +411,11 @@ introduces, and out of scope for a `baseline_co_learn` fixture to close.
 A `procs` entry may take the minion trigger action of
 [trigger entries](trigger-entries.md#minion-trigger-entries-adr-0340-adr-0342-adr-0343) with a `trial_metric` of
 `pet_melee_crits` or `owned_creature_damage_count`; the minion is raised before the passive is learned. `event_actor: "minion"` reads the proc spell cast by the minion; `aura_on_minion` reads a summons-only
-passive on the minion. `baseline: true` swings the minion before the learn for `max(20, ceil(log 0.01 / log(1 -
+passive on the minion. `presence_read: {"entry", "spell"}` (ADR 1520, provisional) replaces that read, with
+`aura_on_minion` on a minion trigger only, by `owned_creature_count` of `entry` holding `spell` cast by the caster at
+the end of each part: the minion aura that runs the proc when the passive itself never reaches a summon outside
+`m_Controlled` (Hellfire Reprimand 706565: Hellfire Imp 50301 holding 800443); a part without it is not counted.
+`baseline: true` swings the minion before the learn for `max(20, ceil(log 0.01 / log(1 -
 p)))` attempts at the stated chance `p` (90 at 5%, 44 at 10%, 21 at 20%): any event there is an alert, and those
 trials and events are left out of the rate. Minion entries are keyed by their summon spell, so two rigs of one aura
 keep separate labels (`<aura> proc_rate <proc spell> <summon>`). `extra_dummies` places more dummies at the given
@@ -533,6 +572,10 @@ source fails the part instead of being judged. Trials per attempt are the strike
 `avoided`; an avoided entry does not rename a sibling entry of the same aura.
 
 `count_misses: true` in the trigger (ADR 1210, provisional; mentor D-175) adds the swings that missed the caster (`melee_missed_taken`, read beside the dodged and parried swings and held in the baseline) to the trials, for a handler that rolls on a miss as well. Each counted part must then read as many attacks taken (`melee_attacks_taken`) as dodged, parried and missed swings, the guards having ruled out landed and blocked ones; otherwise the rate is `unmeasured` (void). Absent, the trials are the dodged and parried swings only.
+
+`block: true` in the trigger (ADR 1510, provisional) makes blocked swings the trials, for a handler that rolls on a block. `dodge` and `parry` must be 0; `count_misses` and `miss_exclusion` are refused. Before every engage and swing interval `set_combat_avoidance` also sets the caster's block chance to 100%, so every swing that does not miss is blocked. The trials are `melee_blocks_taken_count` with `block_kind` `all`: full blocks (victim state 5) and partial blocks (a landed swing with a blocked amount) alike. The guards hold the dodged (state 2) and parried (state 3) swings and the caster's own auto attacks at 0 since the engage; the missed swings are read for an attack balance only (attacks taken must equal blocked plus missed swings, otherwise the part is `unmeasured`). The label ends in `avoided blocked` (`92104 proc_rate avoided blocked`), so a dodge and parry entry of the same aura keeps its label. An internal cooldown stays refused, as for every avoided trigger. Absent, nothing changes.
+
+`striker_spell_trials: {"spell": <spell>, "source": "..."}` on an avoided entry (ADR 1519, provisional; mentor M-8-D2) adds every striker's hits of `spell` at the caster to the trials, for a striker spell that rolls the same handler outside the swing packets (Fierce Blow 975011, `CoA.FierceBlow`, which replaces a striker swing every 6-9.5 s and cannot be dodged or parried). Each striker's `spell_log_count` of the spell at the caster is read after the held baseline (before the learn) and at the end of the part, added to the reading's trials and its baseline subtracted like the swings. With `block: true` no added hit may deal unblocked damage (ADR 1524, provisional; mentor M-9-A1, superseding ADR 1519's guard): `spell_damage_count` of the spell from the strikers' entry (`caster_entry`) with `blocked: false` must read 0, otherwise the rate is `unmeasured`. A full block logs no damage event and a partial block a damage event with `blocked` set; both are successful blocks and count as trials. The key is refused on a block entry whose caster fixtures (the aura, `attempt_auras`, the trigger's `learn`, `chance_modifiers`) hold an absorb aura (69 or 97), since a fully absorbed unblocked hit would also log no damage. Without `block` every log is a trial (a "when attacked" handler that rolls on a landed hit). Refused off an avoided trigger, with stack events or without a `source`. The internal cooldown stays refused, so an ICD entry gets no added trials. Absent, nothing changes.
 
 `learn: [<spell>, ...]` in the trigger (ADR 1261, provisional) lists precondition spells the caster learns before the engage in every part, for an avoidance the reference character lacks (Vengeance Is Mine 804822: Nether Disciple 560576 lets the caster parry, so a parry 100 entry reads the parry leg). The spells must be distinct positive ids other than the passive. An entry with a learn list is its own roll: its label ends in `learn <spell>` (`804822 proc_rate avoided learn 560576`) and it does not rename the entry without one. Absent, nothing changes.
 

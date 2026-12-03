@@ -229,6 +229,21 @@ average multiplier over stacks `0, 1, ..., performed - 1`, since the buff is gra
 scenario part starts a fresh character (no stacks carry in). This is additive and class-agnostic: a class file that
 omits `self_stack_bonus` gets multiplier 1.0 (today's unstacked behaviour) for every rank.
 
+## Scripted hit factors (`scripted_hit_factors`, ADR 1513)
+
+A class script can multiply a hit after the engine computed it, by an amount the tooltip states elsewhere ("Deals
+increased damage per Demonfire consumed"). Knight of Xoroth: `AscensionXorothAbilities.cpp:377-392`
+(`OnSpellCalculatedTarget`) multiplies the damage of each Spender by `1 + step x fire`, `fire` being the
+Demonfire 500906 stacks the cast consumed. The hit scenario sets the rank's `CasterAuraSpell` to one stack before
+every cast (`required_aura_steps`), so every measured hit carries that factor. A class file's
+`scripted_hit_factors` list (`[{"root": <class spell>, "factor_per_consumed": <step>, "consumed": <count>,
+"source": "<file:line and the code>"}]`) names it: `hit_parts` scales the hit model of every rank of `root` by
+`1 + factor_per_consumed x consumed` (mean, spread and engine model), states it in the rule and records it as
+`scripted_factor`; `measured_hit_model` scales the compare-time model by the recorded factor, for `hit_mean` and
+`periodic_total` alike. `consumed` must equal the stacks the scenario sets before each cast, and a rank without a
+`CasterAuraSpell` is refused. The tooltip tokens and `tooltip_mean` stay unscaled. A class file without the key, or a
+root it does not list, keeps factor 1 and an unchanged scenario and manifest.
+
 ## Target-debuff-gated ranks (`target_aura_gates`, ADRs 0078, 0133 and 0134)
 
 A clause conditioned on the *target* carrying a specific debuff of the caster's ("on enemies affected by your
