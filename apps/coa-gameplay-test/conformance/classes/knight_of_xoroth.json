@@ -21637,10 +21637,48 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "578318 Effect[0] APPLY_AURA 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT (SpellAuraDefines.h:395), BasePoints -16 + int((60 - BaseLevel 10) x RealPointsPerLevel -3.5) = -191, plus DieSides 1 = -190 (SpellInfo.cpp CalcValue; server DBC set /srv/coa/server-data/dbc), cast on the target by the imp's proc (AscensionXorothEvents.cpp:201). The tooltip's ${-($578318m1+$578318ppl1)} shows -(-16 - 3.5 x 1) with a display negation of a negative amount: the stated 190-point reduction. The dummy's attack power is read before and after the aura is set on it (AP Test 56412 on the dummy holds a floor of 801, the Bone Ward 681529 read shape): the gain must be -190. The proc rate is measured by 706565 proc_rate (e5a-185)."
+    },
+    {
+      "spell": 801065,
+      "name": "Forgefiend's Bulwark (Enrage 801019 raises damage dealt by 10%)",
+      "kind": "hit_ratio",
+      "variant": "enrage_damage",
+      "label_suffix": "enrage_damage",
+      "quote": "increasing your damage dealt by $801019s1% for $801019d.",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "weapon_set": "Hellfire",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801019,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected": 1.1,
+      "expected_source": "801019 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (all schools), BasePoints 9 + DieSides 1 = +10% ($801019s1; server DBC set /srv/coa/server-data/dbc), the aura the Bulwark proc casts on the player (AscensionXorothEvents.cpp:186). Seeking Flame 560668 damage at the dummy over 40 casts in the control arm and 40 in the treatment arm with Enrage 801019 set before every trial; the class tuning aura 887005 (-20%) is in both arms and cancels in the ratio. Penetration 823764 keeps resists out of both arms. The proc rate and the block, parry and dodge trials are measured by the 801065 proc entries."
     }
   ],
   "value_links": [
-    {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"}
+    {"label": "706565 effect_value 578318e0 #2", "checked_by": ["706565 behaviour_metric_delta reprimand_ap"], "arithmetic": "${-($578318m1+$578318ppl1)} at level 60: 578318 Effect[0] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -16 + int((60 - BaseLevel 10) x -3.5) = -191, plus the DieSides 1 roll = -190 (SpellInfo.cpp CalcValue; server DBC set). The leading minus of the tooltip token negates that negative amount for display, so the stated 'reducing enemy attack power by 190' is the amount -190; the reprimand_ap entry measures it on the dummy's attack power: 839 before, 649 after, a gain of -190 (ADR 0645)"},
+    {"label": "801065 effect_value 801019e0 #1", "checked_by": ["801065 behaviour_hit_ratio enrage_damage"], "arithmetic": "$801019s1 = 801019 Effect[0] BasePoints 9 + DieSides 1 = 10 (server DBC set), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE misc 127 (all schools), the +10% the Bulwark proc's Enrage applies (AscensionXorothEvents.cpp:186); the enrage_damage entry measures it as the Seeking Flame 560668 damage ratio of an arm with 801019 set over an arm without, expected 1.10, the class tuning 887005 cancelling in the ratio (ADR 0610)"}
   ],
   "player_observations": [],
   "player_tooltip_readings": [],
