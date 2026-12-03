@@ -71,13 +71,14 @@ from bonus import bonus_band
 from behaviours import (COST_GATE_DUMMY_ROOT, RUN_DEFAULT_TIMEOUT_MS, hit_arm, hit_ratio_entry_label,
                         metric_delta_strike, cast_combat_spec, waited_ms)
 from compare import STACKED_SAME, Verdict, judge_behaviour
-from hits import MAX_SCENARIO_MS, TIMEOUT_MARGIN_MS, aura_modifiers, creature_fixture
+from hits import MAX_SCENARIO_MS, TIMEOUT_MARGIN_MS, aura_modifiers, creature_fixture, records_of
 import hit_ratio_versus
 from mitigation import armor_reduction
 from passives import BEHAVIOUR_LABELS
 from procs import cast_interval
 from behaviours import forced_chance_of
 from behaviours import require_scripted_crit_probe
+from behaviours import reagent_steps
 from profile import (CASTER, DBC_DIR, base_steps, control_entries, for_entry, load_class_file,
                      load_fixture_class_file)
 from tooltip import Records
@@ -12924,6 +12925,20 @@ class MetricDeltaReagentTests(unittest.TestCase):
                      if entry['spell'] == 801739 and entry.get('label_suffix') == 'held')
         steps = behaviour_scenario(load_fixture_class_file(23), entry)[0]['steps']
         self.assertFalse(any(step.get('action') == 'add_item' and step.get('item') == 37201 for step in steps))
+
+
+class TotemItemTests(unittest.TestCase):
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_cast_gets_its_totem_item(self):
+        records = records_of(load_class_file(17))
+        self.assertEqual(reagent_steps(records, 804773), [{'action': 'add_item', 'actor': 'caster', 'item': 5565,
+                                                           'count': 1}])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_cast_without_a_totem_adds_only_its_reagents(self):
+        records = records_of(load_fixture_class_file(23))
+        self.assertEqual(reagent_steps(records, 803777), [{'action': 'add_item', 'actor': 'caster', 'item': 37201,
+                                                           'count': 1}])
 
 
 class ImmunityCarrierAuraTests(unittest.TestCase):

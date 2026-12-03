@@ -1792,6 +1792,10 @@ def reagent_steps(records: Records, spell: int) -> list[dict]:
         count = int(records.field('Spell', spell, f'ReagentCount[{index}]') or 0)
         if item > 0 and count > 0:
             steps.append({'action': 'add_item', 'actor': CASTER, 'item': item, 'count': count})
+    for index in range(2):
+        item = int(records.field('Spell', spell, f'Totem[{index}]') or 0)
+        if item > 0:
+            steps.append({'action': 'add_item', 'actor': CASTER, 'item': item, 'count': 1})
     return steps
 
 
