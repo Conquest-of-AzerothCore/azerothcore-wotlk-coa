@@ -22621,6 +22621,54 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Godblade weapon set War (item 2531 Great Axe, 2H melee: 90.86-127.3 damage, speed 3600 ms, normalized_speed 3.3 s). Reference AP 416 adds 416/14*3.3 = 98.057, so W_base = [188.917, 225.357]. 802581 Warbringer (rank 1, BaseLevel 8) Effect[0]=121 NORMALIZED_WEAPON_DMG BasePoints 1, DieSides 1: flat 2; Effect[1]=31 WEAPON_PERCENT_DAMAGE bp 64+1 = 65%. The flat effect comes before the percent effect and AscensionFlatAfterWeaponPercent is set for Meatsaw only (AscensionXorothContracts.cpp:88-89), so (W + flat) x 0.65 (SpellEffects.cpp:4743-4776). The script multiplies the damage by 1 + 0.18 per Demonfire consumed (AscensionXorothAbilities.cpp:385-386, scripted_hit_factors 802581): one Demonfire 500906 is held, so x 1.18. Physical (armor applies): the dummy's armor 528 at level 60 reduces the hit by 0.08759 (mitigation.armor_reduction, Unit.cpp:1790) and the class tuning aura 887005 multiplies the damage by 0.8, so x 0.72993: (W + 2) x 0.65 x 1.18 x 0.72993 = [106.9, 127.3]. 823764 keeps resists out and 16255 = -100 keeps the hit from being critical. One cast; the dummy is the only enemy near the caster. The band is the range plus 1.5: the integer steps (weapon damage, armor, tuning) truncate, and a first run read 106 against 106.9."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802581,
+      "variant": "heal_received",
+      "label_suffix": "heal_received",
+      "name": "Warbringer (a heal the enemy player receives after the slam is 50% smaller)",
+      "quote": "reducing the effectiveness of any healing by $803240s1% for $803240d",
+      "trigger_spell": 802581,
+      "learn": [
+        802581
+      ],
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        9840
+      ],
+      "enemy_cast_wait_ms": 7500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 9840,
+        "target": "enemy"
+      },
+      "cast_power": 1000,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "weapon_set": "War",
+      "phase_auras": [
+        [
+          500906,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 78,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 9000,
+      "observe_source": "Warbringer 802581 Effect[2] triggers 803240 on the struck enemies (MaxAffectedTargets 8, radius 14 yd around the caster). 803240 Effect[0] aura 118 MOD_HEALING_PCT BasePoints -51 + 1 = -50 ($803240s1 shown as 50), DurationIndex 1 ($803240d). The heal read follows the Dismemberment 705018 heal_received entry (E5b prove e5b-03): an enemy player (race 2, PvP flagged) puts Rejuvenation 9840 on itself (78 every 3000 ms for 15000 ms, a HoT that does not crit) and its own heal events are read. Only the after phase casts Warbringer 802581 (one Demonfire 500906) and then the enemy's Rejuvenation; its two ticks inside the read, 3000 and 6000 ms after the cast, are floor(78 x 0.5) = 39 each = 78 (the uncut ticks are 78 each = 156, E5b prove e5b-03 control). A missing cut reads 156."
     }
   ],
   "value_links": [
