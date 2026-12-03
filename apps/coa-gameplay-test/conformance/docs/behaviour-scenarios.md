@@ -2737,6 +2737,8 @@ Options with a module:
   point of damage judged equal in both phases, by its own verdict (ADR 1004)
 - [`rage_per_swing`](metric_delta_options/rage_per_swing.md): auto-attack Rage judged over the stock
   `Unit::RewardRage` formula from the phase's melee damage and landed hits, 1 without the passive (ADR 1494)
+- [`select_ally`](metric_delta_options/select_ally.md): the caster selects an ally player right before every trigger
+  cast, for a spell that reads the caster's selection (ADR 1497, provisional)
 - [`stop_shooting_after_ms`](metric_delta_options/stop_shooting_after_ms.md): the caster moved out of range a set
   time after an auto-repeat shot, its hits read so no shot fires after the move (ADR 1005)
 - [`ally_arm`](metric_delta_options/ally_arm.md): grouped ally players to read or target, their health and casts at
