@@ -312,9 +312,14 @@
     "spell": 300983,
     "clause": "Enemies who stand inside will gain Peril every $T1 sec.",
     "labels": [
-      "300983 aura_amplitude_ms #2"
+      "300983 behaviour_metric_delta peril_500",
+      "300983 behaviour_metric_delta peril_2500",
+      "300983 behaviour_metric_delta peril_3500"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 300983,
@@ -394,7 +399,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01",
+    "source_prove": "p04",
     "dropped_labels": [
       "500168 effect_value #3"
     ],
@@ -403,7 +408,9 @@
   {
     "spell": 500168,
     "clause": "Raise your shield, increasing your block chance$?s92105[ $s1%][]",
-    "labels": [],
+    "labels": [
+      "500168 behaviour_metric_delta block_chance"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -414,15 +421,16 @@
       "ruling": null,
       "spell": 500168,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 500168,
     "clause": "and block value by $?s92105[$500613s1%][$s1%] for $d.",
     "labels": [
-      "500168 effect_value e0 #0",
-      "500168 aura_amount e0 #0",
-      "500168 aura_duration_ms #1"
+      "500168 behaviour_metric_delta block_value"
     ],
     "kind": "claim",
     "text_source": {
@@ -434,13 +442,17 @@
       "ruling": null,
       "spell": 500168,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 500168,
     "clause": "While active, blocking an attack restores $500493s1 Energy.",
     "labels": [
-      "500168 effect_value 500493e0 #2"
+      "500168 behaviour_metric_delta energy_one",
+      "500168 behaviour_metric_delta energy_two"
     ],
     "kind": "claim",
     "text_source": {
@@ -452,7 +464,10 @@
       "ruling": null,
       "spell": 500168,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 503350,
@@ -474,7 +489,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01",
+    "source_prove": "p13",
     "dropped_labels": [
       "503350 effect_value #3"
     ],
@@ -538,7 +553,10 @@
   {
     "spell": 503350,
     "clause": "If not recast, you will stomp at the end of the duration.",
-    "labels": [],
+    "labels": [
+      "503350 behaviour_metric_delta stomp_early",
+      "503350 behaviour_metric_delta stomp_at_end"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -549,7 +567,10 @@
       "ruling": null,
       "spell": 503350,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 500257,
@@ -1086,7 +1107,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01",
+    "source_prove": "p03",
     "dropped_labels": [
       "504151 effect_value #3"
     ],
@@ -1096,8 +1117,8 @@
     "spell": 504151,
     "clause": "Embrace your calling, restoring $s1% of your maximum health",
     "labels": [
-      "504151 effect_value e0 #0",
-      "504151 aura_amount e0 #0"
+      "504151 behaviour_metric_delta health_tick1",
+      "504151 behaviour_metric_delta health_tick2"
     ],
     "kind": "claim",
     "text_source": {
@@ -1109,14 +1130,17 @@
       "ruling": null,
       "spell": 504151,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504151,
     "clause": "and Energy, repeating every $t1 sec for $d.",
     "labels": [
-      "504151 aura_amplitude_ms #1",
-      "504151 aura_duration_ms #2"
+      "504151 behaviour_metric_delta power_tick1",
+      "504151 behaviour_metric_delta power_tick2"
     ],
     "kind": "claim",
     "text_source": {
@@ -1128,7 +1152,10 @@
       "ruling": null,
       "spell": 504151,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504159,
@@ -1309,9 +1336,12 @@
     "spell": 504910,
     "clause": "Steady your resolve, instantly restoring $s1 Energy and causing you to critically block the next attack against you.",
     "labels": [
-      "504910 effect_value e0 #0"
+      "504910 behaviour_metric_delta energy_gain"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 504910,
@@ -3501,14 +3531,24 @@
   {
     "spell": 802744,
     "clause": "2 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802744 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 802744,
     "clause": "6 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802744 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 802744,
@@ -3523,15 +3563,24 @@
     "spell": 802744,
     "clause": "and restoring $500175s1 Energy.",
     "labels": [
-      "802744 effect_value 500175e0 #2"
+      "802744 behaviour_metric_delta energy_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 802744,
     "clause": "Only usable after blocking an attack.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802744 behaviour_cast_gate caster_aura_blocked",
+      "802744 behaviour_cast_gate caster_aura_allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 800317,
@@ -3779,7 +3828,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01",
+    "source_prove": "p13",
     "dropped_labels": [
       "802188 effect_value #3"
     ],
@@ -3788,7 +3837,9 @@
   {
     "spell": 802188,
     "clause": "You automatically parry the next attack against you.",
-    "labels": [],
+    "labels": [
+      "802188 behaviour_metric_delta parry"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3799,7 +3850,10 @@
       "ruling": null,
       "spell": 802188,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 802188,
@@ -4235,7 +4289,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01",
+    "source_prove": "p05",
     "dropped_labels": [
       "802304 effect_value #1"
     ],
@@ -4245,7 +4299,7 @@
     "spell": 802304,
     "clause": "Toss a weighted net at an enemy that roots them for $d.",
     "labels": [
-      "802304 aura_duration_ms #0"
+      "802304 behaviour_metric_delta rooted"
     ],
     "kind": "claim",
     "text_source": {
@@ -4257,12 +4311,17 @@
       "ruling": null,
       "spell": 802304,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 802304,
     "clause": "While active, the target cannot dodge attacks.",
-    "labels": [],
+    "labels": [
+      "802304 behaviour_metric_delta dodge"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -4273,7 +4332,10 @@
       "ruling": null,
       "spell": 802304,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 802870,
@@ -4285,9 +4347,12 @@
     "spell": 802870,
     "clause": "Upon landing, deal $802874s1% Weapon Damage to enemies in the impact area,",
     "labels": [
-      "802870 effect_value 802874e0 #0"
+      "802870 behaviour_metric_delta landing_3000"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 802870,
@@ -4351,10 +4416,12 @@
     "spell": 803130,
     "clause": "Increases your movement speed by $s3%$?s92105[, reduces your damage taken by $807728s1%,][]",
     "labels": [
-      "803130 effect_value e2 #0",
-      "803130 aura_amount e2 #0"
+      "803130 behaviour_metric_delta run_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19"
   },
   {
     "spell": 803130,
@@ -4772,8 +4839,13 @@
   {
     "spell": 804691,
     "clause": "Can be used while Mounted.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804691 behaviour_metric_delta cast_mounted"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 804691,
@@ -4816,11 +4888,12 @@
     "spell": 504182,
     "clause": "and reduces their attack power by ${-($m3)} for $d.",
     "labels": [
-      "504182 effect_value e2 #3",
-      "504182 aura_amount e2 #3",
-      "504182 aura_duration_ms #4"
+      "504182 behaviour_metric_delta ap_reduction"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 805155,
