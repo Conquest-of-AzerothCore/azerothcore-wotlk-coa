@@ -125,9 +125,16 @@
     "spell": 300375,
     "clause": "Increases the damage of $?s800710[Brimstone Bludgeon][Sever] by $s1% against Burning targets",
     "labels": [
-      "300375 effect_value e0 #0"
+      "300375 effect_value e0 #0",
+      "300375 behaviour_hit_ratio burning_own",
+      "300375 behaviour_hit_ratio burning_foreign"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9a-01",
+    "dropped_labels": [],
+    "reason": "owner ruling Q-kx-2 a (2026-12-03), class ADR 0017; the data label 300375 effect_value e0 #0 stays and is read by the pair"
   },
   {
     "spell": 300375,
@@ -898,12 +905,16 @@
       "520295 behaviour_metric_delta usable_stunned",
       "520295 behaviour_metric_delta usable_incapacitated",
       "520295 behaviour_metric_delta usable_banished",
-      "520295 behaviour_metric_delta usable_polymorphed"
+      "520295 behaviour_metric_delta usable_polymorphed",
+      "520295 behaviour_metric_delta usable_gouged",
+      "520295 behaviour_metric_delta gouge_broken",
+      "520295 behaviour_metric_delta gouged_control"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "f9c-02",
+    "dropped_labels": []
   },
   {
     "spell": 520296,
@@ -2403,9 +2414,16 @@
     "spell": 706295,
     "clause": "but now has a $/1000;s2 sec cooldown.",
     "labels": [
-      "706295 effect_value e1 #0"
+      "706295 effect_value e1 #0",
+      "706295 behaviour_metric_delta cooldown_read",
+      "706295 behaviour_metric_delta cooldown_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n4",
+    "dropped_labels": [],
+    "reason": " Ruling: owner Q-kx-10 b (2026-12-03), ADR 0023."
   },
   {
     "spell": 706331,
@@ -2593,9 +2611,15 @@
     "labels": [
       "706565 effect_value #0",
       "706565 effect_value 800444e0 #1",
-      "706565 proc_rate"
+      "706565 proc_rate",
+      "706565 behaviour_hit_ratio firebolt_strength"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9a-01",
+    "dropped_labels": [],
+    "reason": "owner ruling Q-kx-13 a (2026-12-03), class ADR 0020; 706565 effect_value 800444e0 #1 read 51 against 51.2 on the F9a build (single value run f9a-pilot2, not a counted pair); 706565 effect_value #0 ($h) and proc_rate unchanged"
   },
   {
     "spell": 706565,
@@ -3235,9 +3259,15 @@
     "clause": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
     "labels": [
       "578119 effect_value e1 #1",
+      "578119 behaviour_metric_delta damage_base"
+    ],
+    "kind": "claim",
+    "dropped_labels": [
       "578119 effect_value #2"
     ],
-    "kind": "claim"
+    "evidence": "behaviour",
+    "source_prove": "h2",
+    "reason": "owner Q-kx-12 a (2026-12-03), Gash 514169 unobtainable: the conditional \"and applies Torn Flesh\" branch is unreachable, so its entries (578119 torn_flesh, torn_flesh_damage, gash_applied) are removed from the class file and the label 578119 effect_value #2 (the Torn Flesh token, unreadable) is dropped. The reachable text \"dealing $s2% Weapon Damage plus $s1\" is judged by 578119 behaviour_metric_delta damage_base (ok in both runs of prove h2, E6a). The unreachable conditional stays in the fix note lot-k gash-inert-torn-flesh.md as the starting point if a grant of Gash appears."
   },
   {
     "spell": 800702,
@@ -3652,9 +3682,17 @@
     "spell": 801063,
     "clause": "$?s[\r\n\r\nWhile active, damage taken is reduced by $706566s1%.][]",
     "labels": [
+      "801063 behaviour_metric_delta reduction_amount",
+      "801063 behaviour_hit_ratio damage_taken"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9a-01",
+    "dropped_labels": [
       "801063 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "unreadable: the token $706566s1 is 706566 effect 0, another spell's +2000 ms duration; the 10% is an owner value without source (Q-kx-8 c, 2026-12-03, to be adjusted later), class ADR 0019"
   },
   {
     "spell": 801065,
@@ -4604,9 +4642,16 @@
     "clause": "Mount your Xorothian Warsteed, increasing movement speed by $s1%.",
     "labels": [
       "804703 effect_value e0 #0",
-      "804703 aura_amount e0 #0"
+      "804703 aura_amount e0 #0",
+      "804703 behaviour_metric_delta amount_e0",
+      "804703 behaviour_metric_delta mounted_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n4",
+    "dropped_labels": [],
+    "reason": " Ruling: owner Q-kx-4 a (2026-12-03), ADR 0021."
   },
   {
     "spell": 804703,
@@ -4804,10 +4849,17 @@
     "clause": "Increases the mount speed of Xorothian Warsteed by $s1% for $d.",
     "labels": [
       "804785 effect_value e0 #0",
-      "804785 aura_amount e0 #0",
+      "804785 behaviour_metric_delta stirrups_speed",
       "804785 aura_duration_ms #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n4",
+    "dropped_labels": [
+      "804785 aura_amount e0 #0"
+    ],
+    "reason": " Ruling: owner Q-kx-4 a (2026-12-03), ADR 0021. Dropped label 804785 aura_amount e0 #0: its expected 75 is the clause's increment, not the stored sum: the Knight stores Warsteed 20 + Stirrups 75 = 95 in one aura-32 amount because mounted speed takes the maximum aura-32 modifier (Unit.cpp:12617-12621); the label stirrups_speed (1.2 to 1.95) carries the clause (mentor M-12 A4)."
   },
   {
     "spell": 804785,
@@ -4889,8 +4941,16 @@
   {
     "spell": 804788,
     "clause": "Cannot be used in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804788 behaviour_metric_delta combat",
+      "804788 behaviour_metric_delta combat_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "n4",
+    "dropped_labels": [],
+    "reason": " Ruling: owner Q-kx-5 a (2026-12-03), ADR 0022."
   },
   {
     "spell": 804879,
@@ -5218,9 +5278,17 @@
     "spell": 805678,
     "clause": "and reducing their damage taken by by $s2%.",
     "labels": [
+      "805678 behaviour_metric_delta grit_taken",
+      "805678 behaviour_metric_delta grit_taken_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9a-01",
+    "dropped_labels": [
       "805678 effect_value e1 #1"
     ],
-    "kind": "claim"
+    "reason": "the DBC holds damage done +10; owner ruling Q-kx-3 b (2026-12-03) follows the tooltip (damage taken), class ADR 0018"
   },
   {
     "spell": 805679,
@@ -5342,9 +5410,14 @@
     "spell": 805697,
     "clause": "Increases your critical damage against Burning targets by $s1%.",
     "labels": [
-      "805697 effect_value e0 #0"
+      "805697 effect_value e0 #0",
+      "805697 behaviour_hit_ratio burning_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9c-01",
+    "dropped_labels": []
   },
   {
     "spell": 805703,
@@ -5669,17 +5742,30 @@
     "spell": 807898,
     "clause": "and reducing their damage taken by by $s2%.",
     "labels": [
+      "807898 behaviour_metric_delta grit_taken",
+      "805678 behaviour_metric_delta grit_taken_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9a-01",
+    "dropped_labels": [
       "807898 effect_value e1 #1"
     ],
-    "kind": "claim"
+    "reason": "the DBC holds damage done +20; owner ruling Q-kx-3 b (2026-12-03) follows the tooltip (damage taken), class ADR 0018"
   },
   {
     "spell": 807899,
     "clause": "Increases your critical damage against Burning targets by $s1%.",
     "labels": [
-      "807899 effect_value e0 #0"
+      "807899 effect_value e0 #0",
+      "807899 behaviour_hit_ratio burning_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f9c-02",
+    "dropped_labels": []
   },
   {
     "spell": 807900,

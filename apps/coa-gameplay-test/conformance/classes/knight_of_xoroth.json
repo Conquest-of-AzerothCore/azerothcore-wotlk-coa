@@ -21258,31 +21258,6 @@
     },
     {
       "kind": "metric_delta",
-      "spell": 578119,
-      "name": "Meatsaw (with Gash it applies Torn Flesh)",
-      "variant": "torn_flesh",
-      "label_suffix": "torn_flesh",
-      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
-      "trigger_spell": 578119,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 800341,
-        "caster": "caster"
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 2500,
-      "void_on_cast_failure": true,
-      "observe_source": "Meatsaw 578119 tooltip: the sentence applies Torn Flesh 800341 while 514169 (Gash, Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger spell 800341, ProcChance 100) is known. A real Meatsaw at the dummy before and after a real learn of 514169; Torn Flesh 800341 cast by the caster is read on the dummy: 0 without Gash, 1 with it.",
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "gate_spell": 514169,
-      "cast_power": 1000
-    },
-    {
-      "kind": "metric_delta",
       "spell": 300395,
       "name": "Boiling Blood (healing received +25% aura after a Suffuse cast)",
       "variant": "healing_amount",
@@ -21526,56 +21501,6 @@
           "caster"
         ]
       ]
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 578119,
-      "name": "Meatsaw (with Gash the Torn Flesh damage ticks hit the dummy)",
-      "variant": "torn_flesh_damage",
-      "label_suffix": "torn_flesh_damage",
-      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
-      "trigger_spell": 578119,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 800341
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 4500,
-      "expire_ms": 2500,
-      "void_on_cast_failure": true,
-      "observe_source": "Second design for the torn_flesh entry: Torn Flesh 800341 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE; with Gash 514169 learned a real Meatsaw must be followed by damage events of 800341 from the caster. Read as the caster's damage events of 800341 after a real Meatsaw before and after a real learn of 514169.",
-      "target": "dummy",
-      "measure_actor": "caster",
-      "gate_spell": 514169,
-      "cast_power": 1000,
-      "after_at_least": 1
-    },
-    {
-      "kind": "metric_delta",
-      "spell": 578119,
-      "name": "Meatsaw (Gash is applied on the caster once learned)",
-      "variant": "gash_applied",
-      "label_suffix": "gash_applied",
-      "quote": "dealing $s2% Weapon Damage plus $s1$?s514169[ and applies Torn Flesh][].",
-      "trigger_spell": 578119,
-      "metric": "aura",
-      "fields": {
-        "spell": 514169,
-        "caster": "caster"
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Control for the torn_flesh entries: Gash 514169 is a passive spell (Attributes PASSIVE) whose aura sits on the caster after the learn, so a missing Torn Flesh is not a missing learn.",
-      "target": "caster",
-      "measure_actor": "caster",
-      "gate_spell": 514169,
-      "cast_in_before": false
     },
     {
       "kind": "metric_delta",

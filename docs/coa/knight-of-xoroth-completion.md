@@ -37,12 +37,15 @@ archived removal notice. The active Black Shield uses its base absorb; only Curs
 Shieldgore grants the additional +2 Stamina term. Sieger doubles either shield below 35% health.
 Suffuse retains base 200 plus 10% Stamina, 5% AP and 20% defense rating, using the explicit current
 tooltip and record 69189 (2026-07-23). Defense rating means the rating field, not total defense skill.
+Its active effect also reduces the Knight's damage taken by 10%: an owner value (Q-kx-8 c, 2026-12-03) with
+no recovered source, to be adjusted later (ADR 0019).
 
 The coefficient table has 65 exact effect slots, including separate Hellmaw direct/periodic terms,
 owned summon Firebolt/Imp Rush and the described triggered helpers. SQL removes stock bonus coefficients
-for these rows and actual-result copies. Shieldgore adds block value one for one; its exact private
-coefficient was not recovered, so this is an explicit local choice. Existing rank base points and native
-level scaling remain. Sever's native 142-to-804079 value forwarding is retained for all ten ranks.
+for these rows and actual-result copies. Shieldgore adds block value one for one (owner ruling Q-kx-1,
+2026-12-03). Existing rank base points and native level scaling remain, except that the Hellfire Reprimand
+Firebolt deals 40% of Strength with no base value (owner ruling Q-kx-13 a, ADR 0020). Sever's native
+142-to-804079 value forwarding is retained for all ten ranks.
 
 ## Finite effects and proc ownership
 
@@ -86,7 +89,8 @@ ten enemies within ten yards; Unbound Inferno uses an eight-yard area around the
 Native immunity, phase and target checks remain; several reconstructed area limits are local choices.
 
 Legion's Presence grants raid damage, plus the separate imp Fire/health bonuses. Demonic Grit reduces
-incoming damage and increases summon health. Infernal Bulwark absorbs 20% of the damage left after a
+the damage taken by the owner's imps by 10% (rank 1) or 20% (rank 2) and increases summon health (owner
+ruling Q-kx-3 b, ADR 0018). Infernal Bulwark absorbs 20% of the damage left after a
 real block. Resolve updates Strength from half the block rating, retaining native Strength-to-hit
 rating. Live owned imp GUIDs determine block, Strength, damage reduction, critical-block chance and
 the Abyssal Rage discount. Blood stacks update the owner's Buckler health bonus.
@@ -119,6 +123,12 @@ are handled. Hellbound has two sixty-second charges and forbids full mounted-com
 its short ride. Path scales mounted attacks and the native forward jump; the local jump scaling
 affects the native speed parameter and needs in-game movement acceptance. The portal accepts its owner
 or raid members within five yards, alive and out of combat.
+
+Xorothian Warsteed keeps its own 20% speed whatever the riding skill, and Stirrups add to that 20% (owner
+ruling Q-kx-4 a, ADR 0021). Hellfire Advance is refused in combat (Q-kx-5 a, ADR 0022). With Mounted
+Champion known, a Warsteed cast starts a ten-second cooldown on the Warsteed (Q-kx-10 b, ADR 0023). Seething
+Strikes and Inferno Blast treat any harmful Fire damage-over-time or leech aura, from any caster, as Burning
+(Q-kx-2 a, ADR 0017 and 0024). Burning Rage is usable under Gouge-type effects (Q-kx-6 b, ADR 0025).
 
 ## Installation boundary
 
