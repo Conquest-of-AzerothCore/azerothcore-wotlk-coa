@@ -21529,6 +21529,204 @@
       "expire_ms": 9000,
       "phase_since": true,
       "observe_source": "Dismemberment 705018 Effect[0] aura 42 PROC_TRIGGER_SPELL trigger 705019 (AscensionXorothAbilities.cpp:454-455 casts 705019 on the target of a Demonfire spender, Skulltaker 803900 with 1 Demonfire, while 705018 is known). 705019 Effect[0] aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints -21 + 1 = -20 ($705019s1), DurationIndex 31 = 8000 ms ($705019d). Healing reduction is not touched by the class damage factor 887005 (damage only). The heal read follows the Witch Doctor Hex of Death heal_cut entry (706557): an enemy player (race 2, PvP flagged) puts Rejuvenation 9840 on itself (78 every 3000 ms for 15000 ms, a HoT that does not crit) and its own heal events are read. Both phases cast a real Skulltaker 803900 at the enemy with 1 Demonfire (500906) and 823764 on the caster; 705018 is learned between them. 500 ms after the strike the enemy casts the Rejuvenation; its ticks come 3000 and 6000 ms later, both inside the 8000 ms debuff, and the read 7500 ms after the cast stops before the third tick (9000 ms, past the debuff). Each phase is read from its own trigger cast (phase_since); expire_ms 9000 lets the control Rejuvenation run out before the treatment snapshot. Control (705018 not known): 2 x 78 = 156. Treatment: 2 x floor(78 x 0.8) = 124, the ratio 0.795 against 0.8 within 0.01 (the integer tick moves it by 0.005; a missing cut reads 1.0, a doubled one 0.6)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "name": "Chainwhip (an interrupted Chainwhip is ready again 16500 ms later: the second cast runs, 2 casts)",
+      "variant": "refund_after",
+      "label_suffix": "refund_after",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 503365,
+          "target": "dummy",
+          "delay_ms": 16500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            503365,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. Interrupt (the dummy channels Evocation 12051 before the cast), attempt 500 ms after the refunded end 16000: 2 casts. A refund under 17.5% (cooldown over 16500 ms) leaves the attempt refused.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "name": "Chainwhip (an interrupted Chainwhip is not ready 15500 ms later: the second cast is refused, 1 cast)",
+      "variant": "refund_before",
+      "label_suffix": "refund_before",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 503365,
+          "target": "dummy",
+          "delay_ms": 15500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            503365,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. Interrupt, attempt 500 ms before the refunded end 16000: refused, 1 cast. A refund over 22.5% (cooldown under 15500 ms) lets the attempt run. With refund_after the share lies between 17.5% and 22.5%, the stated 20%.",
+      "target_casts_before": [
+        12051
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "name": "Chainwhip (without an interrupt the cooldown still runs 16500 ms later: the second cast is refused, 1 cast)",
+      "variant": "no_refund_early",
+      "label_suffix": "no_refund_early",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 503365,
+          "target": "dummy",
+          "delay_ms": 16500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            503365,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. No interrupt (the dummy casts nothing): the cooldown is the full 20000 ms, the attempt at 16500 ms is refused, 1 cast."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "name": "Chainwhip (without an interrupt the second cast runs once the 20000 ms cooldown has ended, 2 casts)",
+      "variant": "no_refund_late",
+      "label_suffix": "no_refund_late",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "after_trigger_casts": [
+        {
+          "spell": 503365,
+          "target": "dummy",
+          "delay_ms": 20500,
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            503365,
+            67
+          ]
+        ]
+      },
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime, CategoryRecoveryTime 20000). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1): the cooldown ends 20000 x 0.8 = 16000 ms after the cast with an interrupt, 20000 ms without (the refund and no_refund cooldown reads of this spell read 15394 and 19394 ms 606 ms after the cast). A real Chainwhip at a Kobold Vermin 6 (a Humanoid); a second Chainwhip attempt at the dummy delay_ms after the first one, with no cooldown reset (the cooldown the first cast started may refuse it, SPELL_FAILED_NOT_READY 67, which the entry allows), and the event read is the count of Chainwhip casts that ran (spell_cast_count 503365): an attempt succeeds exactly when the cooldown has ended, so the count brackets the refunded share. No interrupt: the attempt 500 ms after the full 20000 ms cooldown runs, 2 casts (the attempt mechanism works)."
     }
   ],
   "player_observations": [],
