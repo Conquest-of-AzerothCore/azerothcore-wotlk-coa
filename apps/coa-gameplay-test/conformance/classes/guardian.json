@@ -2351,6 +2351,21 @@
         "source": "705379 Effect[0] aura 354 (scripted to a dummy) BasePoints 19 + 1 = 20 ($s1) every $705380t1 = 1000 ms (Effect[0] amplitude) for $705380d = 3000 ms (DurationIndex 27): 3 ticks of 20% = 60% of the damage dealt (M-1-C item 3); AscensionGuardianEvents.cpp CarryBleed casts 705380 with the parent hit's damage x 20 / 100 per tick; 705380's own description (Shieldforge armor) is an unrelated DBC reuse, the claim is judged on 705379's text"
       },
       "observe_source": "705379 Bring Down The Hammer! Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT scripted to a dummy, trigger 705380 (SPELL_AURA_PERIODIC_DAMAGE every 1000 ms for 3000 ms). aura_ascension_guardian_event (AscensionGuardianEvents.cpp) fires on a direct hit of Heavy Blow (any rank) by the player and casts 705380 on the target; the bleed ignores caster and taken modifiers, crit and armor (M-1-C), so the expectation is the share of the parent hit's final damage. Every Heavy Blow hit is forced critical so the parent damage is read from critical hits only. The bleed's total damage at the dummy over its ticks (no 705379 in the before phase: 0) against the damage of 503125 at the dummy: 60% within 2 points."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 707713,
+      "name": "Hammer of the Law (silences the target for 3.5 sec)",
+      "variant": "silence",
+      "label_suffix": "silence",
+      "quote": "and silencing them for $d.",
+      "expected_ms": 3500,
+      "applied_aura": 707713,
+      "target": "dummy",
+      "cast_spell": 707713,
+      "cast_target": "dummy",
+      "read_after_ms": 499,
+      "observe_source": "707713 Hammer of the Law Effect[1] aura 27 SPELL_AURA_MOD_SILENCE (mechanic 9) on the enemy target, DurationIndex 551 = SpellDuration.dbc 3500 ms (the tooltip's $d). The spell is a missile (Speed 10): the aura is read 499 ms after the real cast at the dummy, after the hit lands (Mentor M-2 alert note), and the expiry pair times the silence from the cast: present just before 3500 ms, absent just after."
     }
   ],
   "player_observations": [],
