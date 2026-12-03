@@ -18141,6 +18141,92 @@
       "void_on_cast_failure": true,
       "expected_source": "680723 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9 + 1 = 10 ($s1), the class contract fixes it at 10 on the Physical mask (AscensionXorothContracts.cpp:407-413). Unit::CalculateMeleeDamage / SpellCriticalDamageBonus (Unit.cpp:10752-10779): a melee critical doubles the hit (crit bonus = damage) and AddPct adds the mod to that doubled amount, so 2.0 x 1.10 = 2.2 of the plain hit against 2.0: expected mean ratio 2.2 / 2.0 = 1.10 of critical hits of Sever 501505 with the passive learned over the same hits without it (forced melee crits).",
       "parts": 3
+    },
+    {
+      "spell": 704987,
+      "name": "Spiked Chains (the additional Chainwhip hit)",
+      "kind": "script_hit",
+      "quote": "Your Chainwhip now deals ${$806219m1*$<scalingbp>+$AP*.3} additional Physical damage,",
+      "hit_spell": 806219,
+      "casts": [
+        [
+          503365,
+          "dummy"
+        ]
+      ],
+      "settle_ms": 500,
+      "trials": 40,
+      "minimum_hits": 20,
+      "observe_source": "AscensionXorothAbilities.cpp:458-459: a Chainwhip hit (Named 800081, the rank 503365 is a twin) with 704987 known casts Spiked Chains 806219 at the target; 806219 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 320 + 1, DmgClass 2, Physical. Control: the same Chainwhip casts without 704987 (the hit spell hits on the dummy must count 0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Chainwhip (a successful interrupt refunds 20% of the cooldown: about 16000 ms left)",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "target_casts_before": [
+        12051
+      ],
+      "expected": 16000,
+      "tolerance": 1000,
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1). A real Chainwhip at a Kobold Vermin 6 (a Humanoid) that is channeling Evocation 12051: the cooldown read 600 ms after the cast is 20000 x 0.8 less the elapsed 600 ms, within 1000 of 16000."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 503365,
+      "quote": "If you successfully interrupt an enemy, this will refund $800835s1% of the cooldown.",
+      "trigger_spell": 503365,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 503365
+      },
+      "before_expected": 0,
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Chainwhip (no refund without an interrupt: about 19400 ms left)",
+      "variant": "no_refund",
+      "label_suffix": "no_refund",
+      "expected": 19400,
+      "tolerance": 1000,
+      "observe_source": "Chainwhip 503365 cooldown 20000 ms (RecoveryTime). AscensionXorothAbilities.cpp:370-374: a Chainwhip (Named 800081) whose target is casting a silence-preventable spell (SilencedByHit) reduces the Chainwhip cooldown by RecoveryTime x Amount(800835) / 100; 800835 Effect[0] BasePoints 19 + 1 = 20 ($800835s1). Control: the same Chainwhip at the same Humanoid that casts nothing leaves the full 20000 ms less the elapsed 600 ms, within 1000 of 19400."
     }
   ],
   "player_observations": [],
