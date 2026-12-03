@@ -632,6 +632,45 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 704964,
+      "name": "Bloodrider",
+      "tooltip": "Reduces the chance that you will lose your |cffffffffPath of Hellfire|r stacks from taking damage by $s1% and increases the duration of |cFFFFFFFFLosing Momentum|r by $s2%. ",
+      "chance_token": "$s1",
+      "chance_reduction": true,
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "trigger_text": "from taking damage",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805746,
+      "proc_spell_source": "xoroth_scaling::OnDamage casts Losing Momentum 805746 on the caster unless the Bloodrider keep roll passes (AscensionXorothContracts.cpp:665-668).",
+      "events_per_proc": 1,
+      "attempt_auras": [
+        {
+          "spell": 804703,
+          "stacks": 1,
+          "source": "Warsteed 804703 held before every strike: OnDamage rolls only for a mounted caster (HasAura(804703), AscensionXorothContracts.cpp:666)."
+        },
+        {
+          "spell": 804787,
+          "stacks": 1,
+          "source": "Path of Hellfire 804787 at 1 before every strike: OnDamage rolls only with a stack to lose (Count(player, 804787), AscensionXorothContracts.cpp:666)."
+        },
+        {
+          "spell": 805746,
+          "stacks": 0,
+          "source": "Losing Momentum 805746 at 0 before every strike: OnDamage does not roll while it is active (AscensionXorothContracts.cpp:667)."
+        }
+      ],
+      "handler": "xoroth_scaling::OnDamage (UnitScript, AscensionXorothContracts.cpp:659-670): for the damaged player with Warsteed 804703, Path of Hellfire 804787, no Stirrups 804785 and no Losing Momentum 805746, casts 805746 unless roll_chance_i(abs(Amount(704964))) = 25 passes (ADR 0012). No spell_proc row. Trigger: a stationary striker 36 casts Light of the Naaru 41394 at the caster (procs taken_hit trigger, ADR 0710); each damage event on the caster is one trial.",
+      "spell_proc": {},
+      "internal_cooldown_ms": 0
     }
   ],
   "triggers": [],
