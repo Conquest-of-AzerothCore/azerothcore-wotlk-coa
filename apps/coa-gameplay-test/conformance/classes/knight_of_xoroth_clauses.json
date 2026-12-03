@@ -63,10 +63,17 @@
     "spell": 92104,
     "clause": "Successful blocks now have a $h% chance to summon 1 Hellfire Imp to aid you in battle for $805966d.",
     "labels": [
-      "92104 effect_value #0",
-      "92104 spell_duration 805966 #1"
+      "92104 spell_duration 805966 #1",
+      "92104 proc_rate blocked"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6c-05",
+    "dropped_labels": [
+      "92104 effect_value #0"
+    ],
+    "reason": "The C0 compare reads 92104 effect_value #0 (the $h chance token) unmodelled: a chance_pct token has no no-combat metric. The chance of the clause is the stated value and is measured by 92104 proc_rate blocked (taken_hit block entry, Bark of Doom 2816 blocked at 100% block chance: 0.3056 and 0.2995 against 30%, between-part 99% interval inside [0.28, 0.32], both runs ok, prove e6c-05); a value_links row on the label is the other route (ADR 0610)."
   },
   {
     "spell": 92104,
@@ -258,10 +265,17 @@
     "spell": 300391,
     "clause": "Generating a stack of Demon's Blood now has a $h% chance to trigger a fiery explosion on up to $804011i nearby enemies,",
     "labels": [
-      "300391 effect_value #0",
-      "300391 effect_value #1"
+      "300391 effect_value #1",
+      "300391 behaviour_metric_delta explosion_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "unproven",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "l19",
+    "dropped_labels": [
+      "300391 effect_value #0"
+    ],
+    "reason": "The C0 compare reads 300391 effect_value #0 (the $h chance token) unmodelled. The chance of the clause is judged by the flat_chance_rate entry explosion_rate (Sever hits of the Bloodied Blade as trials, casts of Hellish Rebuke 804011 as events, 0.1476 and 0.1489 against 15%, both runs ok, counted pair l19, integration I-9). The label 300391 effect_value #1 (the count token $804011i, \"up to ... nearby enemies\") is NOT dropped: nothing measures the count, as for 256 and 258 in I-8."
   },
   {
     "spell": 300391,
@@ -430,8 +444,14 @@
   {
     "spell": 300963,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300963 behaviour_hit_ratio stack_cap_hit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a3",
+    "dropped_labels": []
   },
   {
     "spell": 301302,
@@ -521,10 +541,17 @@
     "spell": 302548,
     "clause": "Periodic damage dealt now has a $h% chance to reduce the cooldown of Curse of Xoroth by $/1000;302550s1 sec.",
     "labels": [
-      "302548 effect_value #0",
-      "302548 effect_value 302550e0 #1"
+      "302548 effect_value 302550e0 #1",
+      "302548 behaviour_metric_delta cooldown_cut_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "l41",
+    "dropped_labels": [
+      "302548 effect_value #0"
+    ],
+    "reason": "The C0 compare reads 302548 effect_value #0 (a chance_pct token) unmodelled, without a no-combat metric. The chance of the clause is judged by the flat_chance_rate entry cooldown_cut_rate (the periodic ticks of Curse of Xoroth 804169 as trials, the SMSG_MODIFY_COOLDOWN packets of 804169 as events, 15% with Demonfire at 0 stacks, counted pair l41). The amount label '302550e0 #1' (-3000, ok in C0) stays. Counted pair l41, rates 0.1518 and 0.1501 against 15%, both runs ok, integration I-9."
   },
   {
     "spell": 302548,
@@ -861,9 +888,14 @@
     "clause": "In addition, Physical critical strikes now increase the target's Physical damage taken by $520542s1% for $520542d.",
     "labels": [
       "520372 effect_value 520542e0 #1",
-      "520372 spell_duration 520542 #2"
+      "520372 spell_duration 520542 #2",
+      "520372 behaviour_hit_ratio physical_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1",
+    "dropped_labels": []
   },
   {
     "spell": 524897,
@@ -948,9 +980,15 @@
     "spell": 524920,
     "clause": "Ignite your weapon, causing you to send out searing fire with each melee critical strike, dealing ${$524919m2+$524919ppl2+$AP*0.325} Fire damage in a line",
     "labels": [
-      "524920 effect_value 524919e1 #0"
+      "524920 effect_value 524919e1 #0",
+      "524920 behaviour_metric_delta line_damage",
+      "524920 behaviour_metric_delta hits_df1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "j1",
+    "dropped_labels": []
   },
   {
     "spell": 524920,
@@ -1107,18 +1145,28 @@
     "clause": "Slam the ground, dealing $s2% Weapon Damage plus ${$m1+0} to nearby enemies,",
     "labels": [
       "570727 effect_value 802581e1 #0",
-      "570727 effect_value 802581e0 #1"
+      "570727 effect_value 802581e0 #1",
+      "802581 behaviour_metric_delta damage_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h3b",
+    "dropped_labels": []
   },
   {
     "spell": 570727,
     "clause": "reducing the effectiveness of any healing by $803240s1% for $803240d.",
     "labels": [
       "570727 effect_value 803240e0 #2",
-      "570727 spell_duration 803240 #3"
+      "570727 spell_duration 803240 #3",
+      "802581 behaviour_metric_delta heal_received"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h4",
+    "dropped_labels": []
   },
   {
     "spell": 570727,
@@ -1150,9 +1198,16 @@
     "spell": 573034,
     "clause": "Grants you a $h% chance to generate a stack of Demonfire when attacked.",
     "labels": [
+      "573034 proc_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6b-17",
+    "dropped_labels": [
       "573034 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The C0 compare reads 573034 effect_value #0 (the $h chance token) unmodelled: a chance_pct token has no no-combat metric. The chance of the clause is measured by 573034 proc_rate (taken_hit proc entry, Demonfire 500906 stack grants as events, 0.2956 and 0.3014 against 30%, both runs ok, counted pair e6b-17, integration I-9); the chance-token drop follows the 4/135/386 routes of lot E6c, ruling on the value_links alternative pending (e6c questions Q3)."
   },
   {
     "spell": 573035,
@@ -1193,13 +1248,15 @@
     "clause": "Increases your critical strike and hit chance by $s1%.",
     "labels": [
       "573036 behaviour_metric_delta crit_chance",
-      "573036 effect_value e0 #0"
+      "573036 effect_value e0 #0",
+      "573036 behaviour_metric_delta hit_chance"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f05",
-    "reason": "Kept data labels 573036 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Only the critical strike part is measured (melee_crit_chance +3); the hit chance part of the clause has no evidence metric here."
+    "source_prove": "j1",
+    "reason": "Kept data labels 573036 effect_value e0 #0 are ok in the C0 compare and not rejudged here: the integrator confirms them at the re-audit. Only the critical strike part is measured (melee_crit_chance +3); the hit chance part of the clause has no evidence metric here.",
+    "dropped_labels": []
   },
   {
     "spell": 573066,
@@ -1523,9 +1580,16 @@
     "clause": "Molten rain burns enemies in the area causing $o1 Fire Damage over $d.",
     "labels": [
       "704452 spell_duration 801006 #0",
+      "704452 behaviour_metric_delta rain_total"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6b-11",
+    "dropped_labels": [
       "704452 effect_value #1"
     ],
-    "kind": "claim"
+    "reason": "the $o1 total of the area aura 801006 is read through the rain_total behaviour label; the effect_value label is unreadable (no tool reads a persistent area aura total)"
   },
   {
     "spell": 704951,
@@ -1538,9 +1602,14 @@
     "spell": 704951,
     "clause": "Increases your melee haste rating by $s1% of your Strength.",
     "labels": [
-      "704951 effect_value e0 #0"
+      "704951 effect_value e0 #0",
+      "704951 behaviour_metric_delta haste_rating"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1",
+    "dropped_labels": []
   },
   {
     "spell": 704952,
@@ -1786,9 +1855,16 @@
     "spell": 704971,
     "clause": "When you block an attack you now have a $h% chance to unleash your active Pestilence at half of its effectiveness.",
     "labels": [
+      "704971 proc_rate blocked"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6c-06",
+    "dropped_labels": [
       "704971 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The C0 compare reads 704971 effect_value #0 (the $h chance token) unmodelled. The chance is measured by 704971 proc_rate blocked (taken_hit block entry, Bark of Doom 2816 blocked at 100% block chance, casts of Unleash Death 801055 as events: 0.0483 and 0.0503 against 5%, interval inside [0.03, 0.07], both runs ok, prove e6c-06); a value_links row on the label is the other route (ADR 0610)."
   },
   {
     "spell": 704971,
@@ -1949,9 +2025,14 @@
     "spell": 704987,
     "clause": "increased by $s2% on Humanoids.",
     "labels": [
-      "704987 effect_value e1 #1"
+      "704987 effect_value e1 #1",
+      "704987 script_hit 806219 humanoid"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6c-04",
+    "dropped_labels": []
   },
   {
     "spell": 704988,
@@ -2290,17 +2371,28 @@
     "spell": 706502,
     "clause": "At $707131u stacks,",
     "labels": [
-      "706502 max_stacks 707131 #1"
+      "706502 max_stacks 707131 #1",
+      "706502 behaviour_metric_delta grant_at_10"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "d2",
+    "dropped_labels": []
   },
   {
     "spell": 706502,
     "clause": "your next Meatsaw transforms into Annihilation for $712294d.",
     "labels": [
-      "706502 spell_duration 712294 #2"
+      "706502 spell_duration 712294 #2",
+      "706502 behaviour_metric_delta replace_meatsaw",
+      "706502 behaviour_metric_delta plain_meatsaw"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "d2d",
+    "dropped_labels": []
   },
   {
     "spell": 706502,
@@ -2322,9 +2414,14 @@
     "clause": "dealing $s3% Weapon Damage plus ${$m1} as Shadowflame Damage",
     "labels": [
       "706502 effect_value 504581e2 #4",
-      "706502 effect_value 504581e0 #5"
+      "706502 effect_value 504581e0 #5",
+      "504581 behaviour_metric_delta damage_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "h1",
+    "dropped_labels": []
   },
   {
     "spell": 706502,
@@ -2413,9 +2510,15 @@
     "labels": [
       "706565 effect_value 578318e0 #2",
       "706565 spell_duration 578318 #3",
+      "706565 behaviour_metric_delta reprimand_ap",
       "706565 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1",
+    "dropped_labels": [],
+    "reason": "Counts only once the integration compare applies the value_links row '706565 effect_value 578318e0 #2' (checked_by 706565 behaviour_metric_delta reprimand_ap, committed in the class file): until then the label reads ambiguous_tooltip and the audit says unproven. The ledger at c3bbfec760 has no 706565 proc_rate label on this claim."
   },
   {
     "spell": 706566,
@@ -2634,9 +2737,14 @@
     "spell": 707388,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "707388 effect_value e1 #1"
+      "707388 effect_value e1 #1",
+      "707388 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i1",
+    "dropped_labels": []
   },
   {
     "spell": 707390,
@@ -2872,9 +2980,14 @@
     "spell": 707839,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "707839 effect_value e1 #1"
+      "707839 effect_value e1 #1",
+      "707839 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i1",
+    "dropped_labels": []
   },
   {
     "spell": 707840,
@@ -3038,17 +3151,31 @@
     "spell": 800702,
     "clause": "Movement speed increased and global cooldowns reduced by $s1%.",
     "labels": [
-      "800702 effect_value 800703e0 #0"
+      "800702 effect_value 800703e0 #0",
+      "800702 behaviour_metric_delta run_speed_1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1",
+    "dropped_labels": []
   },
   {
     "spell": 800702,
     "clause": "Physical Damage and critical strike chance increased by $s3%,",
     "labels": [
-      "800702 effect_value 800703e2 #1"
+      "800702 effect_value 800703e2 #1",
+      "800702 behaviour_metric_delta crit_stacks_3",
+      "800702 behaviour_hit_ratio phys_stacks_5"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "b1",
+      "b2"
+    ],
+    "dropped_labels": []
   },
   {
     "spell": 800702,
@@ -3098,9 +3225,14 @@
     "spell": 800710,
     "clause": "Bludgeon an enemy and all nearby enemies, dealing $s2% Weapon Damage.",
     "labels": [
-      "800710 effect_value 520005e1 #0"
+      "800710 effect_value 520005e1 #0",
+      "520005 behaviour_metric_delta damage_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2",
+    "dropped_labels": []
   },
   {
     "spell": 800710,
@@ -3410,13 +3542,23 @@
     "spell": 801065,
     "clause": "Successful blocks, parries and dodges now have a $h% chance to Enrage you, increasing your damage dealt by $801019s1% for $801019d.",
     "labels": [
-      "801065 effect_value #0",
       "801065 effect_value 801019e0 #1",
       "801065 spell_duration 801019 #2",
       "801065 proc_rate avoided blocked",
-      "801065 proc_rate avoided"
+      "801065 proc_rate avoided",
+      "801065 behaviour_hit_ratio enrage_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": [
+      "a2",
+      "e6c-01"
+    ],
+    "dropped_labels": [
+      "801065 effect_value #0"
+    ],
+    "reason": "The C0 compare reads 801065 effect_value #0 (the $h chance token) unmodelled. The chance is measured by 801065 proc_rate avoided blocked and 801065 proc_rate avoided (both halves ok in both runs, prove e6c-01: 0.3049 and 0.2992 blocked, 0.3058 and 0.2995 dodged and parried, against 30%); a value_links row on the label is the other route (ADR 0610). Enrage half: 801065 behaviour_hit_ratio enrage_damage ok in both runs of a2 (10.10% and 9.86% against 10%) and the value_links row on 801065 effect_value 801019e0 #1 (E6a); integration I-9."
   },
   {
     "spell": 801067,
@@ -3613,12 +3755,15 @@
     "spell": 802610,
     "clause": "Your Skulltaker used with 6 stacks of Demonfire now reduces the cooldown of Doom by $/1000;802611s1 seconds.",
     "labels": [
-      "802610 behaviour_metric_delta doom_cooldown"
+      "802610 behaviour_metric_delta doom_cooldown",
+      "802610 behaviour_metric_delta cut_ready",
+      "802610 behaviour_metric_delta cut_not_over"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p32"
+    "source_prove": "e6b-02",
+    "dropped_labels": []
   },
   {
     "spell": 802610,
@@ -4485,8 +4630,14 @@
   {
     "spell": 804773,
     "clause": "Summons a friendly party or raid member to your location from anywhere in the world.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804773 behaviour_metric_delta summon_pending"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6c-02",
+    "dropped_labels": []
   },
   {
     "spell": 804774,
@@ -4810,9 +4961,14 @@
     "clause": "Quickly gore an enemy, dealing $s2% Weapon Damage plus ${$m1+0}.",
     "labels": [
       "680944 effect_value e1 #0",
-      "680944 effect_value e0 #1"
+      "680944 effect_value e0 #1",
+      "680944 behaviour_metric_delta damage_base"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1",
+    "dropped_labels": []
   },
   {
     "spell": 805669,
@@ -4866,9 +5022,15 @@
     "spell": 805677,
     "clause": "Sacrifice your Hellfire Imps within $a1 yds,",
     "labels": [
-      "805677 effect_radius e0 #0"
+      "805677 effect_radius e0 #0",
+      "805677 behaviour_metric_delta sac_in",
+      "805677 behaviour_metric_delta sac_out"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6b-11",
+    "dropped_labels": []
   },
   {
     "spell": 805677,
@@ -5049,17 +5211,29 @@
     "spell": 805703,
     "clause": "Grants Seeking Flame a $h% chance to generate 1 additional Demonfire when it deals damage.",
     "labels": [
+      "805703 proc_rate held 0"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6c-03",
+    "dropped_labels": [
       "805703 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The C0 compare reads 805703 effect_value #0 (the $h chance token) unmodelled. The chance is measured by 805703 proc_rate held 0, whose expected value is the derived 30 + 5 x 2 = 40% (per_stack_chance, ADR 1498: Seeking Flame's own 2 Demonfire are active when it deals damage): 0.4011 and 0.4019, interval inside [0.38, 0.42], both runs ok (prove e6c-03); a value_links row on the label is the other route (ADR 0610)."
   },
   {
     "spell": 805703,
     "clause": "Chance to trigger is increased by $707630s2% for each Demonfire you have active.",
     "labels": [
-      "805703 effect_value 707630e1 #1"
+      "805703 effect_value 707630e1 #1",
+      "805703 proc_rate held 2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e6c-03",
+    "dropped_labels": []
   },
   {
     "spell": 805706,
