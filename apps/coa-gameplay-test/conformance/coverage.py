@@ -450,7 +450,7 @@ METRIC_EVIDENCE = {
                      'owned_creature_health', 'server_packets', 'server_packet_u32', 'server_packet_float',
                      'owned_creature_spell_cast_count', 'owned_creature_summon_count', 'summon_pending',
                      'spell_cooldown_modify_count', 'spell_damage_min', 'spell_damage_max', 'spell_heal_min',
-                     'spell_heal_max'),
+                     'spell_heal_max', 'client_cooldown_clears'),
                     EVENT),
     **dict.fromkeys(('spell_modifier', 'spell_power_cost', 'spell_effect_value', 'spell_max_stacks',
                      'spell_cast_time_ms', 'spell_duration_ms', 'spell_effect_radius', 'spell_max_range',
