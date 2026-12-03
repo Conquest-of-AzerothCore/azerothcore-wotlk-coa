@@ -1,4 +1,4 @@
-# 0009. Demonskin armor follows the DBC spell modifier
+# 0010. Demonskin armor follows the DBC spell modifier
 
 - Status: accepted (mentor M-6-A3, 2026-12-03)
 - Date: 2026-12-03
