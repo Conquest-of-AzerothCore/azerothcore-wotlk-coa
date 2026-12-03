@@ -315,15 +315,24 @@ local function build(key, d, frame)
 	do
 		st.nameT = text(Style.fonts.CoAModernUIFontUnit)
 		st.nameT:SetPoint("CENTER", host, "CENTER", 0, 0)
-		-- the tooltip of a shortened name: a frame of ours over the name, mouse-enabled only while the name is shortened
-		local tip = CreateFrame("Frame", nil, st.hBox)
-		tip:SetAllPoints(st.nameT)
-		tip:EnableMouse(false)
-		tip:SetScript("OnEnter", function(self)
-			if GameTooltip and st.nameFull then GameTooltip:SetOwner(self, "ANCHOR_TOP") GameTooltip:SetText(st.nameFull) GameTooltip:Show() end
-		end)
-		tip:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-		st.nameTip = tip
+		-- Show full-name tooltip via the secure unit frame's hover hooks so clicks are never intercepted.
+		if frame and frame.HookScript then
+			frame:HookScript("OnEnter", function(self)
+				if GameTooltip and st.nameFull and st.nameShown and st.nameShown ~= st.nameFull then
+					if GameTooltip:IsOwned(self) then
+						GameTooltip:AddLine(st.nameFull, 1, 0.88, 0.35)
+						GameTooltip:Show()
+					else
+						GameTooltip:SetOwner(self, "ANCHOR_TOP")
+						GameTooltip:SetText(st.nameFull)
+						GameTooltip:Show()
+					end
+				end
+			end)
+			frame:HookScript("OnLeave", function(self)
+				if GameTooltip and GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+			end)
+		end
 	end
 	-- 2g3: the flat state cue (a small square at the health bar's top right; shown by Units.Cue)
 	if d.cues or d.stateCue then
@@ -522,7 +531,6 @@ function Units.NameLine(key)
 	local sep = level ~= "" and " " or ""
 	fs:SetText((nr and Units.Coloured(shown, nr, ng, nb) or shown) .. sep .. level)
 	st.nameSize, st.nameShown, st.nameArea, st.nameFull = size, shown, area, name
-	if st.nameTip then st.nameTip:EnableMouse(shown ~= name) end   -- 2g3: the full name when it had to be shortened
 end
 
 Units.STATE_COMBAT = { 1.0, 0.0, 0.0 }

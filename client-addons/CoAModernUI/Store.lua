@@ -84,22 +84,38 @@ function Store.ReadSaved()
 	return deepCopy(saved), nil
 end
 
+local pendingNotify = {}
+local loader = CreateFrame("Frame")
+
+local function flushNotify(self)
+	self:SetScript("OnUpdate", nil)
+	local batch = pendingNotify
+	pendingNotify = {}
+	for _, item in ipairs(batch) do
+		for _, fn in ipairs(listeners) do pcall(fn, item[1], item[2]) end
+	end
+end
+
 function Store.RequestSave()
 	ticket = ticket + 1
+	local kind
 	if deepEqual(db, saved) then
 		stats.same = stats.same + 1
-		stats.last = "same"
+		stats.last = "unchanged"
+		kind = "unchanged"
 	else
 		_G.CoAModernUIDB = deepCopy(db)
 		saved = deepCopy(db)
 		stats.writes = stats.writes + 1
-		stats.last = "ok"
+		stats.last = "written"
+		kind = "written"
 	end
-	for _, fn in ipairs(listeners) do pcall(fn, "ok", ticket) end
+	-- Deliver save result on the next frame so callers assign waiting/opTicket before listeners run.
+	pendingNotify[#pendingNotify + 1] = { kind, ticket }
+	loader:SetScript("OnUpdate", flushNotify)
 	return ticket
 end
 
-local loader = CreateFrame("Frame")
 loader:RegisterEvent("ADDON_LOADED")
 loader:SetScript("OnEvent", function(self, _, addon)
 	if addon == "CoAModernUI" then

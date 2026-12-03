@@ -346,8 +346,8 @@ F.commands.status = function()
 		tostring(F.ownsHUD), F.standDownReason and (" (" .. F.standDownReason .. ")") or "", F.ActiveLayoutName(),
 		from and (" (applied " .. applied .. ": the screen is narrower than " .. from .. " needs)") or "", key,
 		tostring(Store.PCDefault() or "-")))
-	F.Say(("files %s (bound at %s): %s / %s, current %d (n%d) | load %s (%d chars)%s | saves %d, insecure %d, lost %d, too big %d | last: %s (%d chars)")
-		:format(tostring(key), tostring(s.boundAt), tostring(s.slot1), tostring(s.slot2), cur, n, tostring(st), s.loadLen or 0,
+	F.Say(("files %s (bound at %s): %s / %s, current %s (n%d) | load %s (%d chars)%s | saves %d, insecure %d, lost %d, too big %d | last: %s (%d chars)")
+		:format(tostring(key), tostring(s.boundAt), tostring(s.slot1), tostring(s.slot2), tostring(cur), n or 0, tostring(st), s.loadLen or 0,
 		ro and " READ ONLY" or "", s.writes, s.insecure, s.lost, s.tooBig, s.last, s.lastLen or 0))
 	if ro and msg then F.Say(msg) end
 	local by = F.BarsHiddenBy()

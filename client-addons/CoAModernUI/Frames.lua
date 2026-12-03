@@ -1797,7 +1797,11 @@ function F.ApplyAll()
 		if spec and e and true then
 			local fn = apply[spec.kind]
 			local ok, res = pcall(fn, key, Frames.ShownEntry(key, e, name, bars), spec, bars)
-			Frames.results[key] = ok and res or ("error: " .. tostring(res))
+			if ok then
+				Frames.results[key] = res
+			else
+				Frames.results[key] = "error: " .. tostring(res)
+			end
 		end
 	end
 	placeDefaultGrids(entries, name, bars)

@@ -564,6 +564,7 @@ function Edit.CopyLayout()
 	end
 	db.layouts[name].frames = frames
 	Edit.resetArm = nil
+	Edit.dirty = false
 	Edit.name = name
 	F.override.name = name
 	F.SetCharLayout(name)

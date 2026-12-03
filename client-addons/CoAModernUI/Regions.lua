@@ -356,7 +356,7 @@ function Regions.PlaceReward(button)
 		if native and native:IsShown() then slots = slots + 1 end
 	end
 	placeAura(button, Frames.Holder("buffs"), slots + 1, appliedAuras.buffs,
-		false, direction, gap, perRow)
+		Regions.BuffsHidden(), direction, gap, perRow)
 	return true
 end
 

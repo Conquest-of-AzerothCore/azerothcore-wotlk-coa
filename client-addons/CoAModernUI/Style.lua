@@ -174,7 +174,7 @@ local function button(b)
 		icon:SetPoint("TOPLEFT", b, "TOPLEFT", 1, -1)
 		icon:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -1, 1)
 	end
-	Style.Hide(name .. "Border")
+	Style.Gone(name .. "Border")
 	Style.Hide(name .. "FloatingBG")
 	local edge = CreateFrame("Frame", nil, b)
 	edge:SetAllPoints(b)
