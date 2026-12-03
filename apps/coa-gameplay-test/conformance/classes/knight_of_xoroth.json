@@ -24284,6 +24284,31 @@
       "settle_ms": 800,
       "trials": 40,
       "minimum_hits": 20
+    },
+    {
+      "spell": 801054,
+      "kind": "hit_ratio",
+      "name": "Pestilence of Death (critical hits deal 10% more)",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "increasing your critical damage by $s2%",
+      "expected": 1.1,
+      "observe_spell": 501505,
+      "cast_power": 1000,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            801054,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "void_on_cast_failure": true,
+      "parts": 3,
+      "expected_source": "801054 Effect[1] SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), misc 127 (every school), BasePoints 9 + 1 = 10 ($s2): the caster's critical damage dealt rises by 10%, the same aura and amount as Brute Strength 680723 (crit_damage, 1.1 proven). The Sever strike 501505 is cast at the dummy with every hit forced to a melee critical, in a control arm without 801054 and a treatment arm with the aura 801054 set before each trial; the ratio of the mean critical hits is 1.1."
     }
   ],
   "player_observations": [],
