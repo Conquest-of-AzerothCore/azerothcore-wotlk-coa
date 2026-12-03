@@ -31,24 +31,34 @@
     "spell": 92106,
     "clause": "Your Ram now grants you a stack of Glory for $802302d.",
     "labels": [
-      "92106 spell_duration 802302 #0"
+      "92106 behaviour_metric_delta glory_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 92106,
     "clause": "At 3 stacks,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92106 behaviour_metric_delta glory_threshold"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 92106,
     "clause": "your next Ram within $802303d deals $802303s1% increased damage.",
     "labels": [
-      "92106 spell_duration 802303 #1",
-      "92106 effect_value 802303e0 #2"
+      "92106 behaviour_hit_ratio glory_executioner"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 92107,
@@ -324,8 +334,13 @@
   {
     "spell": 301057,
     "clause": "Casting Centurion Strike now grants 1 stack of Glory.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "301057 behaviour_metric_delta glory_stack"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 301252,
@@ -576,14 +591,25 @@
   {
     "spell": 500258,
     "clause": "and healing you for 15% of your maximum health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500258 behaviour_metric_delta heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 500258,
     "clause": "Only usable on enemies below 35% health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500258 cast_gate blocked",
+      "500258 cast_gate allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 500258,
@@ -800,7 +826,8 @@
     "spell": 572145,
     "clause": "$?a803417[][]Requires Assault Formation",
     "labels": [
-      "572145 effect_value #3"
+      "572145 behaviour_cast_gate caster_aura_blocked",
+      "572145 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -812,7 +839,14 @@
       "ruling": null,
       "spell": 572145,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "572145 effect_value #3"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 572145,
@@ -1093,17 +1127,23 @@
     "spell": 504184,
     "clause": "Increases your hit chance by $s2%",
     "labels": [
-      "504184 effect_value e1 #0"
+      "504184 behaviour_metric_delta hit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504184,
     "clause": "and expertise by $s1.",
     "labels": [
-      "504184 effect_value e0 #1"
+      "504184 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504383,
@@ -1133,17 +1173,23 @@
     "spell": 504503,
     "clause": "Increases your block value by $s1%",
     "labels": [
-      "504503 effect_value e0 #0"
+      "504503 behaviour_metric_delta block_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504503,
     "clause": "and chance to block by $s2%.",
     "labels": [
-      "504503 effect_value e1 #1"
+      "504503 behaviour_metric_delta block_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504530,
@@ -1169,9 +1215,13 @@
     "spell": 504730,
     "clause": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
     "labels": [
-      "504730 effect_value e0 #0"
+      "504730 behaviour_hit_ratio crit_centurion",
+      "504730 behaviour_hit_ratio crit_reprisal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 504782,
@@ -1195,25 +1245,35 @@
     "spell": 504883,
     "clause": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
     "labels": [
-      "504883 effect_value e0 #0"
+      "504883 behaviour_hit_ratio crit_centurion",
+      "504883 behaviour_hit_ratio crit_reprisal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 504884,
     "clause": "Increases your block value by $s1%",
     "labels": [
-      "504884 effect_value e0 #0"
+      "504884 behaviour_metric_delta block_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504884,
     "clause": "and chance to block by $s2%.",
     "labels": [
-      "504884 effect_value e1 #1"
+      "504884 behaviour_metric_delta block_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504910,
@@ -1362,9 +1422,12 @@
     "spell": 524885,
     "clause": "Increases your block rating by $s1% of your Strength.",
     "labels": [
-      "524885 effect_value e0 #0"
+      "524885 behaviour_metric_delta block_rating"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 524932,
@@ -1817,9 +1880,13 @@
     "spell": 704322,
     "clause": "stacking $707821u times.",
     "labels": [
-      "704322 max_stacks 707821 #1"
+      "704322 behaviour_metric_delta stack_to_cap",
+      "704322 behaviour_metric_delta cap_held"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 704322,
@@ -1832,8 +1899,15 @@
   {
     "spell": 704322,
     "clause": "your next auto attack deals an additional 500% Weapon Damage, consuming the stacks.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704322 behaviour_metric_delta auto_hit",
+      "704322 behaviour_metric_delta auto_ratio",
+      "704322 behaviour_metric_delta auto_consume"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 704413,
@@ -1929,25 +2003,42 @@
     "spell": 704515,
     "clause": "While an axe is equipped, your critical strike chance is increased by $s1%",
     "labels": [
-      "704515 effect_value e0 #0"
+      "704515 behaviour_metric_delta crit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 704515,
     "clause": "and critical damage increased by $s2%.",
     "labels": [
-      "704515 effect_value e1 #1"
+      "704515 behaviour_hit_ratio crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 704516,
     "clause": "Reduces the Energy cost of Broad Sweep, Spear Throw, and Centurion Strike by $s1.",
     "labels": [
-      "704516 effect_value e0 #0"
+      "704516 cost_gate 504182 without",
+      "704516 cost_gate 504182 with",
+      "704516 cost_gate 504182 beyond",
+      "704516 cost_gate 802738 without",
+      "704516 cost_gate 802738 with",
+      "704516 cost_gate 802738 beyond",
+      "704516 cost_gate 572145 without",
+      "704516 cost_gate 572145 with",
+      "704516 cost_gate 572145 beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 704524,
@@ -2165,16 +2256,30 @@
   {
     "spell": 705323,
     "clause": "Whenever you reach 3 stacks of Glory or 20 stacks of Favor,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705323 behaviour_metric_delta glory_trigger",
+      "705323 behaviour_metric_delta favor_trigger"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 705323,
     "clause": "your next 2 Pulverizes or Broad Sweeps within $707822d are free of cost.",
     "labels": [
-      "705323 spell_duration 707822 #0"
+      "705323 cost_gate 504182 without",
+      "705323 cost_gate 504182 with aura",
+      "705323 cost_gate 504182 with",
+      "705323 cost_gate 800311 without",
+      "705323 cost_gate 800311 with aura",
+      "705323 cost_gate 800311 with"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 705324,
@@ -2251,9 +2356,12 @@
     "spell": 705336,
     "clause": "While a mace is equipped, your armor penetration is increased by $s1%.",
     "labels": [
-      "705336 effect_value e0 #0"
+      "705336 behaviour_hit_ratio armor_penetration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 705338,
@@ -2729,10 +2837,13 @@
     "spell": 706807,
     "clause": "Your Centurion Strike and Broad Sweep now bleed an additional ${($706808d*1000/$706808t1)*($m1)}% of the damage dealt over $706808d.",
     "labels": [
-      "706807 effect_value e0 #0",
-      "706807 spell_duration 706808 #1"
+      "706807 behaviour_metric_delta bleed_centurion",
+      "706807 behaviour_metric_delta bleed_broad_sweep"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 707137,
@@ -2977,25 +3088,34 @@
     "spell": 707818,
     "clause": "While an axe is equipped, your critical strike chance is increased by $s1%",
     "labels": [
-      "707818 effect_value e0 #0"
+      "707818 behaviour_metric_delta crit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 707818,
     "clause": "and critical damage increased by $s2%.",
     "labels": [
-      "707818 effect_value e1 #1"
+      "707818 behaviour_hit_ratio crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 707819,
     "clause": "While a mace is equipped, your armor penetration is increased by $s1%.",
     "labels": [
-      "707819 effect_value e0 #0"
+      "707819 behaviour_hit_ratio armor_penetration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 707820,
@@ -3100,25 +3220,34 @@
     "spell": 712474,
     "clause": "While an axe is equipped, your critical strike chance is increased by $s1%",
     "labels": [
-      "712474 effect_value e0 #0"
+      "712474 behaviour_metric_delta crit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 712474,
     "clause": "and critical damage increased by $s2%.",
     "labels": [
-      "712474 effect_value e1 #1"
+      "712474 behaviour_hit_ratio crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 712475,
     "clause": "While a mace is equipped, your armor penetration is increased by $s1%.",
     "labels": [
-      "712475 effect_value e0 #0"
+      "712475 behaviour_hit_ratio armor_penetration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 573292,
@@ -3548,7 +3677,8 @@
     "spell": 501548,
     "clause": "$?a803417[][]Requires Assault Formation",
     "labels": [
-      "501548 effect_value #2"
+      "501548 behaviour_cast_gate caster_aura_blocked",
+      "501548 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -3560,7 +3690,14 @@
       "ruling": null,
       "spell": 501548,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "501548 effect_value #2"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 501548,
@@ -3753,7 +3890,7 @@
     "spell": 802738,
     "clause": "Sword: Triggers $807967s1 additional auto attacks.",
     "labels": [
-      "802738 effect_value 807967e0 #1"
+      "802738 behaviour_metric_delta sword_attacks"
     ],
     "kind": "claim",
     "text_source": {
@@ -3765,13 +3902,19 @@
       "ruling": null,
       "spell": 802738,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 802738,
     "clause": "Axe: Guaranteed to critically strike for $542238s2% increased damage.",
     "labels": [
-      "802738 effect_value 542238e1 #2"
+      "802738 behaviour_crit_rate axe_guaranteed_crit",
+      "802738 behaviour_hit_ratio sword_forced_crit",
+      "802738 behaviour_hit_ratio axe_crit_damage",
+      "802738 behaviour_hit_ratio axe_crit_damage mean_ratio"
     ],
     "kind": "claim",
     "text_source": {
@@ -3783,13 +3926,18 @@
       "ruling": null,
       "spell": 802738,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 802738,
     "clause": "Mace: Ignores $542265s1% of your target's Armor.",
     "labels": [
-      "802738 effect_value 542265e0 #3"
+      "802738 behaviour_hit_ratio sword_plain_armor",
+      "802738 behaviour_hit_ratio mace_ignore_armor",
+      "802738 behaviour_hit_ratio mace_ignore_armor mean_ratio"
     ],
     "kind": "claim",
     "text_source": {
@@ -3801,7 +3949,10 @@
       "ruling": null,
       "spell": 802738,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 802738,
@@ -4179,7 +4330,8 @@
     "spell": 803895,
     "clause": "$?a800317[][]Requires Tower Formation",
     "labels": [
-      "803895 effect_value #1"
+      "803895 behaviour_cast_gate caster_aura_blocked",
+      "803895 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "text_source": {
@@ -4191,7 +4343,14 @@
       "ruling": null,
       "spell": 803895,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
+      "803895 effect_value #1"
+    ],
+    "reason": "$?a...[][] is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked and caster_aura_allowed cast gate labels."
   },
   {
     "spell": 803895,
