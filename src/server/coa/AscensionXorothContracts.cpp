@@ -292,10 +292,9 @@ void ApplyContracts(SpellInfo* info)
     if (id == 680204)
         info->Effects[1].Effect = 0;
     if (id == 712294)
-    {
         info->Effects[1].Effect = 0;
-        info->Effects[2].Effect = 0;
-    }
+    if (id == 712402)
+        info->CasterAuraState = info->TargetAuraState = 0;
     if (id == 704953)
     {
         SpellEffectInfo& e = info->Effects[EFFECT_0];

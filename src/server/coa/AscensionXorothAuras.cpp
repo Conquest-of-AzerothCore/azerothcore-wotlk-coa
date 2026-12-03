@@ -102,6 +102,9 @@ class aura_ascension_xoroth_lifecycle : public AuraScript
         if (!player)
             return;
         uint32 id = GetId();
+        if (id == 712294 && effect->GetEffIndex() == EFFECT_2 && !player->HealthAbovePct(75) &&
+            !player->HealthBelowPct(35))
+            PreventDefaultAction();
         if (id == 804703 && effect->GetEffIndex() == EFFECT_2)
         {
             PreventDefaultAction();
