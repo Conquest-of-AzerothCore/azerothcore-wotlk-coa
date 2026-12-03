@@ -5795,6 +5795,986 @@
       "ally_arm": {
         "allies": 1
       }
+    },
+    {
+      "spell": 504910,
+      "name": "Heroic Resolve (instantly restores 50 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_gain",
+      "label_suffix": "energy_gain",
+      "quote": "Steady your resolve, instantly restoring $s1 Energy",
+      "observe_source": "504910 Heroic Resolve Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 3 (Energy) BasePoints 49 + 1 = 50 ($s1), TARGET_UNIT_CASTER (Spell.dbc). Energy 0 before the cast (regeneration disabled) and 50 after one real cast.",
+      "fields": {
+        "power": 3
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 504910,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50
+    },
+    {
+      "spell": 504151,
+      "name": "Knight's Calling (health restored after 1 tick(s))",
+      "kind": "metric_delta",
+      "variant": "health_tick1",
+      "label_suffix": "health_tick1",
+      "quote": "Embrace your calling, restoring $s1% of your maximum health",
+      "observe_source": "504151 Knight's Calling Effect[0] aura 20 SPELL_AURA_OBS_MOD_HEALTH BasePoints 14 + 1 = 15% ($s1), Amplitude 5000 ($t1), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE MiscValue 3 BasePoints 14 + 1 = 15% ($s1), Amplitude 5000, DurationIndex 1, CasterAuraSpell Tower Formation 800317 set by harness set_aura (Spell.dbc). Health 3000 of a 10000 maximum before; 1 x 15% of the maximum (1500) read 1000 ms after the cast.",
+      "fields": {},
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 504151,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 800317,
+      "caster_health": [
+        3000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "health",
+      "before_expected": 3000,
+      "expected": 4500,
+      "expected_gain": 1500
+    },
+    {
+      "spell": 504151,
+      "name": "Knight's Calling (Energy restored after 1 tick(s))",
+      "kind": "metric_delta",
+      "variant": "power_tick1",
+      "label_suffix": "power_tick1",
+      "quote": "and Energy, repeating every $t1 sec for $d.",
+      "observe_source": "504151 Knight's Calling Effect[0] aura 20 SPELL_AURA_OBS_MOD_HEALTH BasePoints 14 + 1 = 15% ($s1), Amplitude 5000 ($t1), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE MiscValue 3 BasePoints 14 + 1 = 15% ($s1), Amplitude 5000, DurationIndex 1, CasterAuraSpell Tower Formation 800317 set by harness set_aura (Spell.dbc). Energy 0 before; 1 tick(s) of 15% of the 100 maximum (15) plus the player's natural Energy regeneration of 10 per second (10 x 1 per 100 ms, the rate the A Hero's Tale entry 705361 reads as 50 in 5000 ms) read 1000 ms after the cast. Regeneration stays on: the OBS_MOD_POWER tick (AscensionGuardianCompletion.cpp:256-258) is skipped while the harness disables regeneration.",
+      "fields": {
+        "power": 3
+      },
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 504151,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 800317,
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "power",
+      "before_expected": 0,
+      "expected": 25,
+      "expected_gain": 25
+    },
+    {
+      "spell": 504151,
+      "name": "Knight's Calling (health restored after 2 tick(s))",
+      "kind": "metric_delta",
+      "variant": "health_tick2",
+      "label_suffix": "health_tick2",
+      "quote": "Embrace your calling, restoring $s1% of your maximum health",
+      "observe_source": "504151 Knight's Calling Effect[0] aura 20 SPELL_AURA_OBS_MOD_HEALTH BasePoints 14 + 1 = 15% ($s1), Amplitude 5000 ($t1), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE MiscValue 3 BasePoints 14 + 1 = 15% ($s1), Amplitude 5000, DurationIndex 1, CasterAuraSpell Tower Formation 800317 set by harness set_aura (Spell.dbc). Health 3000 of a 10000 maximum before; 2 x 15% of the maximum (3000) read 5500 ms after the cast.",
+      "fields": {},
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 504151,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 800317,
+      "caster_health": [
+        3000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "health",
+      "before_expected": 3000,
+      "expected": 6000,
+      "expected_gain": 3000
+    },
+    {
+      "spell": 504151,
+      "name": "Knight's Calling (Energy restored after 2 tick(s))",
+      "kind": "metric_delta",
+      "variant": "power_tick2",
+      "label_suffix": "power_tick2",
+      "quote": "and Energy, repeating every $t1 sec for $d.",
+      "observe_source": "504151 Knight's Calling Effect[0] aura 20 SPELL_AURA_OBS_MOD_HEALTH BasePoints 14 + 1 = 15% ($s1), Amplitude 5000 ($t1), Effect[1] aura 24 SPELL_AURA_PERIODIC_ENERGIZE MiscValue 3 BasePoints 14 + 1 = 15% ($s1), Amplitude 5000, DurationIndex 1, CasterAuraSpell Tower Formation 800317 set by harness set_aura (Spell.dbc). Energy 0 before; 2 tick(s) of 15% of the 100 maximum (30) plus the player's natural Energy regeneration of 10 per second (55 x 1 per 100 ms, the rate the A Hero's Tale entry 705361 reads as 50 in 5000 ms) read 5500 ms after the cast. Regeneration stays on: the OBS_MOD_POWER tick (AscensionGuardianCompletion.cpp:256-258) is skipped while the harness disables regeneration.",
+      "fields": {
+        "power": 3
+      },
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 504151,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 800317,
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "phase_power_in_uncast_before": true,
+      "metric": "power",
+      "before_expected": 0,
+      "expected": 85,
+      "expected_gain": 85
+    },
+    {
+      "spell": 500168,
+      "name": "Raise Shield (block chance +100%)",
+      "kind": "metric_delta",
+      "variant": "block_chance",
+      "label_suffix": "block_chance",
+      "quote": "Raise your shield, increasing your block chance",
+      "observe_source": "500168 Raise Shield Effect[0] aura 51 SPELL_AURA_MOD_BLOCK_PERCENT BasePoints 99 + 1 = 100 ($s1), Effect[2] aura 150 SPELL_AURA_MOD_SHIELD_BLOCKVALUE_PCT BasePoints 99 + 1 = 100 ($s1), CasterAuraSpell Tower Formation 800317 set by harness set_aura (Spell.dbc). block_chance read after one real cast, 5 before it.",
+      "fields": {},
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500168,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "metric": "block_chance",
+      "before_expected": 5,
+      "expected": 105,
+      "expected_gain": 100
+    },
+    {
+      "spell": 500168,
+      "name": "Raise Shield (block value +100%)",
+      "kind": "metric_delta",
+      "variant": "block_value",
+      "label_suffix": "block_value",
+      "quote": "and block value by $?s92105[$500613s1%][$s1%] for $d.",
+      "observe_source": "500168 Raise Shield Effect[0] aura 51 SPELL_AURA_MOD_BLOCK_PERCENT BasePoints 99 + 1 = 100 ($s1), Effect[2] aura 150 SPELL_AURA_MOD_SHIELD_BLOCKVALUE_PCT BasePoints 99 + 1 = 100 ($s1), CasterAuraSpell Tower Formation 800317 set by harness set_aura (Spell.dbc). block_value read after one real cast (72 before it, the Stalwart entries' baseline).",
+      "fields": {},
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500168,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "metric": "block_value",
+      "before_expected": 72,
+      "expected": 144,
+      "expected_gain": 72
+    },
+    {
+      "spell": 500168,
+      "name": "Raise Shield (blocking 1 attack(s) restores 20 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_one",
+      "label_suffix": "energy_one",
+      "quote": "While active, blocking an attack restores $500493s1 Energy.",
+      "observe_source": "500168 Raise Shield Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 500493 (Raise Shield) whose Effect[0] is SPELL_EFFECT_ENERGIZE MiscValue 3 BasePoints 19 + 1 = 20 ($500493s1; Spell.dbc). Tower Formation 800317 and Raise Shield are cast for real in the treatment phase only (setup_only_after); the striker 2118233 hits the caster with block chance set to 100 (caster_avoidance block), spell_energize_total of 500493 on the caster is read. 1 block(s) 300 ms apart: 20 Energy from 1 gain(s), 0 in the control phase without Raise Shield.",
+      "fields": {
+        "spell": 500493,
+        "power": 3
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 60235,
+      "gate_spell": 500168,
+      "target": "caster",
+      "setup_only_after": true,
+      "setup_casts": [
+        800317,
+        500168
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "metric": "spell_energize_total",
+      "before_expected": 0,
+      "expected": 20,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "spell": 500168,
+      "name": "Raise Shield (blocking 2 attack(s) restores 40 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_two",
+      "label_suffix": "energy_two",
+      "quote": "While active, blocking an attack restores $500493s1 Energy.",
+      "observe_source": "500168 Raise Shield Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 500493 (Raise Shield) whose Effect[0] is SPELL_EFFECT_ENERGIZE MiscValue 3 BasePoints 19 + 1 = 20 ($500493s1; Spell.dbc). Tower Formation 800317 and Raise Shield are cast for real in the treatment phase only (setup_only_after); the striker 2118233 hits the caster with block chance set to 100 (caster_avoidance block), spell_energize_total of 500493 on the caster is read. 2 block(s) 600 ms apart: 40 Energy from 2 gain(s), 0 in the control phase without Raise Shield.",
+      "fields": {
+        "spell": 500493,
+        "power": 3
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 60235,
+      "gate_spell": 500168,
+      "target": "caster",
+      "setup_only_after": true,
+      "setup_casts": [
+        800317,
+        500168
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "metric": "spell_energize_total",
+      "before_expected": 0,
+      "expected": 40,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 2,
+        "wait_ms": 600,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "spell": 802744,
+      "name": "Reprisal (one cast restores 20 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_cast",
+      "label_suffix": "energy_cast",
+      "quote": "and restoring $500175s1 Energy.",
+      "observe_source": "802744 Reprisal Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG; the clause 'restoring $500175s1 Energy' reads 500175 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 3 BasePoints 19 + 1 = 20 (Spell.dbc). CasterAuraSpell Reprisal 504885 set by harness set_aura (the gate fixture, not the claim). spell_energize_total of 500175 on the caster: 0 before the cast, 20 after one.",
+      "fields": {
+        "spell": 500175,
+        "power": 3
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 802744,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_actor_aura": 504885,
+      "metric": "spell_energize_total",
+      "before_expected": 0,
+      "expected": 20,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 504182,
+      "name": "Broad Sweep (reduces the target's attack power by 226)",
+      "kind": "metric_delta",
+      "variant": "ap_reduction",
+      "label_suffix": "ap_reduction",
+      "quote": "and reduces their attack power by ${-($m3)} for $d.",
+      "observe_source": "504182 Broad Sweep Effect[2] SPELL_EFFECT_APPLY_AURA aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT BasePoints -226 ($m3 = -226), TARGET_UNIT_CONE_ENEMY_104 (Spell.dbc). The dummy's attack power is lifted by AP Test 56412 (801 before, the Bone Ward 681529 fixture) and read after the landed hit; spell penetration 823764 on the caster. attack_power on the dummy 801 before, 575 after.",
+      "fields": {},
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 504182,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "metric": "attack_power",
+      "before_expected": 801,
+      "expected": 575,
+      "expected_gain": -226,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 802304,
+      "name": "Net Throw (roots the target)",
+      "kind": "metric_delta",
+      "variant": "rooted",
+      "label_suffix": "rooted",
+      "quote": "Toss a weighted net at an enemy that roots them for $d.",
+      "observe_source": "802304 Net Throw Effect[0] aura 26 SPELL_AURA_MOD_ROOT, Effect[2] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints -999 (Spell.dbc), missile Speed 25; Assault Formation 803417 set by harness set_aura (the gate fixture). Read on the dummy after the missile landed. rooted 0 before, 1 after.",
+      "fields": {},
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 802304,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803417,
+      "cast_power": 100,
+      "metric": "rooted",
+      "before_expected": 0,
+      "expected": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 802304,
+      "name": "Net Throw (the target cannot dodge)",
+      "kind": "metric_delta",
+      "variant": "dodge",
+      "label_suffix": "dodge",
+      "quote": "While active, the target cannot dodge attacks.",
+      "observe_source": "802304 Net Throw Effect[0] aura 26 SPELL_AURA_MOD_ROOT, Effect[2] aura 49 SPELL_AURA_MOD_DODGE_PERCENT BasePoints -999 (Spell.dbc), missile Speed 25; Assault Formation 803417 set by harness set_aura (the gate fixture). Read on the dummy after the missile landed. dodge_chance of an enemy player (orc, the caster's class, PvP-flagged) read before and after the net lands on it.",
+      "fields": {},
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 802304,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803417,
+      "cast_power": 100,
+      "metric": "dodge_chance",
+      "before_expected": 6.52673,
+      "expected": 0,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 802744,
+      "name": "Reprisal (requires the block-granted Reprisal Ready 504885)",
+      "kind": "caster_aura_gate",
+      "quote": "Only usable after blocking an attack.",
+      "observe_source": "Spell.dbc 802744 Reprisal has CasterAuraSpell 504885 (Reprisal Ready, granted by a block); caster_aura_gate attempts 802744 without 504885 (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted). The block-grant half is held (fix-notes/reprisal-802744-ready.md)."
+    },
+    {
+      "spell": 802744,
+      "name": "Reprisal (2 charges, 6 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 6 sec recharge",
+      "max_charges": 2,
+      "recharge_ms": 6000,
+      "target": "dummy",
+      "observe_source": "802744 tooltip first line '2 Charges, 6 sec recharge' (native spell charges, Spell.dbc/SpellCharges); charge_recharge casts it twice with the Reprisal Ready aura 504885 required by CasterAuraSpell, refuses the third and times the recharge."
+    },
+    {
+      "kind": "radius_edge",
+      "spell": 300983,
+      "name": "Glorious Arena (the ring radius is 10 yd)",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "Create a $a1 yd ring beneath you for $d.",
+      "gate_spell": 300983,
+      "cast_spell": 300983,
+      "cast_at": "caster",
+      "hit_spell": 524610,
+      "hit_metric": "aura",
+      "power": 100,
+      "radius": 10,
+      "dummy_reach": 1.275,
+      "primary_yd": 0.1,
+      "repeats": 1,
+      "settle_ms": 1500,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, Templar 1161 aggro_redirect edge run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. Dummies 0.5 yd inside and 0.5 yd beyond the 10 yd radius plus the dummy's combat reach: Peril read on each after the ring's first ticks."
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (Peril stacks on the dummy inside the ring after 500 ms)",
+      "kind": "metric_delta",
+      "variant": "peril_500",
+      "label_suffix": "peril_500",
+      "quote": "Enemies who stand inside will gain Peril every $T1 sec.",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. aura_stacks of 524610 from the caster on the dummy 3 yd from the caster, 500 ms after the cast.",
+      "fields": {
+        "spell": 524610,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "before_expected": 0,
+      "expected": 1,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (Peril stacks on the dummy inside the ring after 2500 ms)",
+      "kind": "metric_delta",
+      "variant": "peril_2500",
+      "label_suffix": "peril_2500",
+      "quote": "Enemies who stand inside will gain Peril every $T1 sec.",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. aura_stacks of 524610 from the caster on the dummy 3 yd from the caster, 2500 ms after the cast.",
+      "fields": {
+        "spell": 524610,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "before_expected": 0,
+      "expected": 3,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (Peril stacks on the dummy inside the ring after 3500 ms)",
+      "kind": "metric_delta",
+      "variant": "peril_3500",
+      "label_suffix": "peril_3500",
+      "quote": "Enemies who stand inside will gain Peril every $T1 sec.",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. aura_stacks of 524610 from the caster on the dummy 3 yd from the caster, 3500 ms after the cast.",
+      "fields": {
+        "spell": 524610,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "before_expected": 0,
+      "expected": 4,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (the dummy is stunned 3500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_3500",
+      "label_suffix": "stun_3500",
+      "quote": "@s:524610:0@",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. stunned on the dummy 3500 ms after the cast (5 stacks of Peril after four ticks).",
+      "fields": {},
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "stunned",
+      "before_expected": 0,
+      "expected": 0,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (the dummy is stunned 4500 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_4500",
+      "label_suffix": "stun_4500",
+      "quote": "@s:524610:0@",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. stunned on the dummy 4500 ms after the cast (5 stacks of Peril after four ticks).",
+      "fields": {},
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "stunned",
+      "before_expected": 0,
+      "expected": 1,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (the five stacks are consumed)",
+      "kind": "metric_delta",
+      "variant": "stacks_consumed",
+      "label_suffix": "stacks_consumed",
+      "quote": "@s:524610:0@",
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 524610 (Peril), Amplitude 1000 ($T1), RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, EffectBasePoints -1, ATTR5 EXTRA_INITIAL_PERIOD (Spell.dbc); Peril 524610 StackAmount 5, DurationIndex 8; Help! 524609 Effect[0] aura 12 SPELL_AURA_MOD_STUN, DurationIndex 28 = 5000 ms. aura_stacks of 524610 on the dummy 4500 ms after the cast.",
+      "fields": {
+        "spell": 524610,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "before_expected": 0,
+      "expected": 0,
+      "trigger_spell": 300983,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (three Peril stacks add 3 x 0.1 attack power damage)",
+      "kind": "metric_delta",
+      "variant": "damage_three",
+      "label_suffix": "damage_three",
+      "quote": "@s:524610:0@",
+      "observe_source": "524610 Peril tooltip (pulled into 300983): each stack is consumed by Pulverize 573292 for an additional AP x 0.1 Physical damage and a 10% cut ($524608s3) of the remaining Glorious Arena cooldown. Glorious Arena is cast for real at the caster, the dummy 3 yd away gains Peril from its ticks (3 stacks 2500 ms after the cast, the Peril entries), then a real Pulverize hits the dummy. spell_damage_total of 524608 (the additional hit) caster -> dummy: 0 before, 0.1 x AP 408 x 3 stacks = 122 before armor (dummy armor 528: x 0.9124), within 106..118 after (die roll +1..3).",
+      "fields": {
+        "spell": 524608,
+        "target": "dummy"
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_total",
+      "before_expected": 0,
+      "expected": 112,
+      "after_at_least": 106,
+      "after_at_most": 118,
+      "trigger_spell": 573292,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        300983
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2500,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (three Peril stacks cut the remaining cooldown by 30%)",
+      "kind": "metric_delta",
+      "variant": "cooldown_cut",
+      "label_suffix": "cooldown_cut",
+      "quote": "@s:524610:0@",
+      "observe_source": "524610 Peril tooltip (pulled into 300983): each stack is consumed by Pulverize 573292 for an additional AP x 0.1 Physical damage and a 10% cut ($524608s3) of the remaining Glorious Arena cooldown. Glorious Arena is cast for real at the caster, the dummy 3 yd away gains Peril from its ticks (3 stacks 2500 ms after the cast, the Peril entries), then a real Pulverize hits the dummy. SMSG_MODIFY_COOLDOWN (opcode 1169) diff for 300983 from the Pulverize: 3 stacks x 10% of the remaining 60000 ms minus about 2.6 s = 16800..18000 ms (the packet carries it as a negative u32).",
+      "fields": {
+        "opcode": 1169,
+        "row": 300983,
+        "index": 3
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "server_packet_u32",
+      "before_expected": -1,
+      "expected": 4294949896,
+      "after_at_least": 4294949296,
+      "after_at_most": 4294950496,
+      "trigger_spell": 573292,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_only_after": true,
+      "setup_casts": [
+        300983
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 2500,
+      "cast_power": 100,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 802188,
+      "name": "Counter Stance (parry chance +100%)",
+      "kind": "metric_delta",
+      "variant": "parry",
+      "label_suffix": "parry",
+      "quote": "You automatically parry the next attack against you.",
+      "observe_source": "802188 Counter Stance Effect[0] aura 47 SPELL_AURA_MOD_PARRY_PERCENT BasePoints 99 + 1 = 100 (Spell.dbc), Assault Formation 803417 set by harness set_aura (the gate fixture). parry_chance read after one real cast.",
+      "fields": {},
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 802188,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 803417,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "metric": "parry_chance",
+      "before_expected": 5,
+      "expected": 105,
+      "expected_gain": 100
+    },
+    {
+      "spell": 503350,
+      "name": "Advance (stomp count 0 at 3000 ms, not recast)",
+      "kind": "metric_delta",
+      "variant": "stomp_early",
+      "label_suffix": "stomp_early",
+      "quote": "If not recast, you will stomp at the end of the duration.",
+      "observe_source": "503350 Advance Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 801160, DurationIndex 28 = 5000 ms; the stomp is 500673 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY radius index 14 (Spell.dbc). Line Formation 803130 set by harness set_aura; the dummy stands 3 yd from the caster; spell_damage_count of 500673 caster -> dummy. 3000 ms after the cast: 0.",
+      "fields": {
+        "spell": 500673,
+        "target": "dummy"
+      },
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 503350,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803130,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "expected": 0
+    },
+    {
+      "spell": 503350,
+      "name": "Advance (stomp count 1 at 5800 ms, not recast)",
+      "kind": "metric_delta",
+      "variant": "stomp_at_end",
+      "label_suffix": "stomp_at_end",
+      "quote": "If not recast, you will stomp at the end of the duration.",
+      "observe_source": "503350 Advance Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 801160, DurationIndex 28 = 5000 ms; the stomp is 500673 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY radius index 14 (Spell.dbc). Line Formation 803130 set by harness set_aura; the dummy stands 3 yd from the caster; spell_damage_count of 500673 caster -> dummy. 5800 ms after the cast: 1.",
+      "fields": {
+        "spell": 500673,
+        "target": "dummy"
+      },
+      "tolerance": 0,
+      "wait_ms": 5800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 503350,
+      "target": "caster",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803130,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "before_expected": 0,
+      "expected": 1
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (can be cast while mounted)",
+      "kind": "metric_delta",
+      "variant": "cast_mounted",
+      "label_suffix": "cast_mounted",
+      "quote": "Can be used while Mounted.",
+      "observe_source": "804691 Cavalry Charge has no mount restriction in Spell.dbc (Attributes without NOT_MOUNTED); the caster has the generic ground mount aura 458 (Brown Horse, SPELL_AURA_MOUNTED) set by harness set_aura and casts it; cast_failure 0.",
+      "fields": {
+        "spell": 804691
+      },
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "trigger_spell": 804691,
+      "target": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "metric": "cast_failure",
+      "before_expected": 0,
+      "expected": 0
+    },
+    {
+      "spell": 802870,
+      "name": "Grand Entrance (immune to root while leaping)",
+      "kind": "immunity",
+      "variant": "root",
+      "label_suffix": "root",
+      "quote": "becoming immune to crowd control effects",
+      "aura": 803293,
+      "cast_target": "dummy",
+      "target": "caster",
+      "effects": [
+        {
+          "spell": 47021,
+          "words": "crowd control"
+        }
+      ],
+      "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). Fixture 47021 applied by the dummy at the caster before, during and after the leap carrier 803293; the mask 1735 holds root (7), silence (9), sleep (10), charm (1), disorient (2), grip (6)."
+    },
+    {
+      "spell": 802870,
+      "name": "Grand Entrance (immune to stun while leaping)",
+      "kind": "immunity",
+      "variant": "stun",
+      "label_suffix": "stun",
+      "quote": "becoming immune to crowd control effects",
+      "aura": 803293,
+      "cast_target": "dummy",
+      "target": "caster",
+      "effects": [
+        {
+          "spell": 56,
+          "words": "crowd control"
+        }
+      ],
+      "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). Fixture 56 applied by the dummy at the caster before, during and after the leap carrier 803293; the mask 1735 holds root (7), silence (9), sleep (10), charm (1), disorient (2), grip (6)."
+    },
+    {
+      "spell": 802870,
+      "name": "Grand Entrance (landing damage)",
+      "kind": "metric_delta",
+      "variant": "landing_3000",
+      "label_suffix": "landing_3000",
+      "quote": "Upon landing, deal $802874s1% Weapon Damage to enemies in the impact area,",
+      "trigger_spell": 802870,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802874,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_at_least": 1,
+      "after_at_most": 3,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). spell_damage_count of 802874 from the caster on the dummy 3000 ms after the leap cast: at least one landing hit."
+    },
+    {
+      "spell": 802870,
+      "name": "Grand Entrance (landing damage)",
+      "kind": "metric_delta",
+      "variant": "landing_5000",
+      "label_suffix": "landing_5000",
+      "quote": "Upon landing, deal $802874s1% Weapon Damage to enemies in the impact area,",
+      "trigger_spell": 802870,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802874,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_at_least": 1,
+      "after_at_most": 3,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). spell_damage_count of 802874 from the caster on the dummy 5000 ms after the leap cast: at least one landing hit."
+    },
+    {
+      "spell": 803130,
+      "name": "Line Formation (movement speed +15%)",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Increases your movement speed by $s3%",
+      "observe_source": "803130 Line Formation Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 14 + 1 = 15 ($s3) (Spell.dbc). run_speed_rate 1 before, 1.15 after one cast.",
+      "fields": {},
+      "tolerance": 1e-05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803130,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "run_speed_rate",
+      "before_expected": 1.0,
+      "expected": 1.15
     }
   ],
   "player_observations": [],
