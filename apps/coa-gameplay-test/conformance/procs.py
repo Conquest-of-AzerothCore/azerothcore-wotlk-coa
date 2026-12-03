@@ -97,6 +97,10 @@ HEAL_COUNT = 'spell_heal_count'
 TARGET_UNIT_TARGET_CHAINHEAL_ALLY = 45
 CAST_SELF_BUFF = 'cast_self_buff'
 CAST_SELF_BUFF_POWER = 'cast_self_buff_power'
+VOLLEY_ICD = 'volley_icd'
+VOLLEY_KEYS = frozenset({'strikes', 'volleys', 'inside_ms'})
+VOLLEY_RESIDUAL = 1e-3
+VOLLEY_LABEL = 'volley'
 
 
 @dataclass(frozen=True)
@@ -309,7 +313,8 @@ def same_roll(entry: dict, other: dict) -> bool:
         and per_stack_held(other) == per_stack_held(entry) \
         and is_avoided(other) == is_avoided(entry) \
         and (not is_avoided(entry) or learned(other) == learned(entry) and blocks(other) == blocks(entry)) \
-        and taken_hit_blocks(other) == taken_hit_blocks(entry)
+        and taken_hit_blocks(other) == taken_hit_blocks(entry) \
+        and (other.get(VOLLEY_ICD) is None) == (entry.get(VOLLEY_ICD) is None)
 
 
 def shares_aura(class_file: dict, entry: dict) -> bool:
@@ -338,7 +343,8 @@ def modifier_key(entry: dict) -> tuple:
         + ((AVOIDED,) if is_avoided(entry) else ()) \
         + ((BLOCKED,) if is_avoided(entry) and blocks(entry) or taken_hit_blocks(entry) else ()) \
         + (tuple(part for spell in learned(entry) for part in ('learn', spell)) if is_avoided(entry) else ()) \
-        + (('held', per_stack_held(entry)) if per_stack_chance(entry) else ())
+        + (('held', per_stack_held(entry)) if per_stack_chance(entry) else ()) \
+        + ((VOLLEY_LABEL,) if volley_icd(entry) else ())
 
 
 def entry_proc_label(class_file: dict, entry: dict) -> str:
@@ -816,6 +822,8 @@ def attempt_trials(entry: dict) -> int:
 def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> ProcPlan:
     if entry.get('status'):
         raise ValueError(f'Proc {entry["aura"]} is {entry["status"]}: {entry.get("reason", "")}')
+    if volley_icd(entry):
+        return volley_plan(class_file, entry)
     minion_cast_events = entry.get('event_actor') == MINION and entry['event_metric'] == 'spell_go_count'
     events_baseline(entry)
     if counts_summons(entry):
@@ -1179,6 +1187,154 @@ def taken_hit_baseline_steps(entry: dict, plan: ProcPlan) -> list[dict]:
                taken_hit_trials(entry, labels['trials']), {**event_steps(entry)[0], 'label': labels['events']}])
 
 
+def volley_icd(entry: dict) -> dict | None:
+    raw = entry.get(VOLLEY_ICD)
+    if raw is None:
+        return None
+    where = f'Proc {entry["aura"]} {VOLLEY_ICD}'
+    if not isinstance(raw, dict) or not {'strikes', 'volleys'} <= set(raw) <= VOLLEY_KEYS \
+            or any(type(raw[key]) is not int for key in raw) or raw['strikes'] < 2 or raw['volleys'] < 1 \
+            or raw.get('inside_ms', 1) < 1:
+        raise ValueError(f'{where} is {{"strikes": at least 2, "volleys": at least 1, optional "inside_ms": a positive '
+                         f'whole number of ms}}, not {raw!r}')
+    cooldown = entry.get('internal_cooldown_ms')
+    if entry['trigger']['action'] != TAKEN_HIT or type(cooldown) is not int or cooldown <= 0:
+        raise ValueError(f'{where} needs a taken_hit trigger and a positive internal_cooldown_ms')
+    if entry.get('baseline') or CHANCE_REDUCTION in entry or chance_modifiers(entry) or per_stack_chance(entry) \
+            or applied_by(entry) is not None or entry.get('events_per_proc', 1) != 1 \
+            or entry['event_metric'] not in EVENT_METRICS or counts_stacks(entry) or counts_charges(entry) \
+            or len(event_steps(entry)) != 1 or stream_count(entry) != 1 or PER_TRIGGER in entry \
+            or proc_target_state.KEY in entry:
+        raise ValueError(f'{where} counts one event metric per proc, with no baseline, chance reduction, chance '
+                         f'modifiers, per-stack chance, applied_by, streams, per-trigger limit or target state')
+    return raw
+
+
+def volley_odds(chance_pct: float, strikes: int, volleys: int) -> dict[str, float]:
+    p = chance_pct / 100
+    at_most_one = (1 - p) ** strikes + strikes * p * (1 - p) ** (strikes - 1)
+    return {'per_volley_at_most_one': at_most_one, 'all_at_most_one': at_most_one ** volleys,
+            'silent': (1 - p) ** (strikes * volleys)}
+
+
+def volley_labels(aura: int, volley: int, inside: bool = False) -> dict[str, str]:
+    where = f'{aura} proc volley {volley}' + (' inside' if inside else '')
+    return {'events': f'{where} events', 'trials': f'{where} trials'}
+
+
+def volley_reads(entry: dict, labels: dict[str, str]) -> list[dict]:
+    return [{**event_steps(entry)[0], 'label': labels['events']}, taken_hit_trials(entry, labels['trials'])]
+
+
+def volley_strikes(entry: dict) -> list[dict]:
+    from values import fixture_health_step
+    strike = {'action': 'cast', 'actor': TAKEN_HIT_STRIKER, 'spell': entry['trigger']['spell'], 'target': CASTER}
+    return attempt_auras(entry) + taken_hit_block_avoidance(entry) + [
+        step for _ in range(volley_icd(entry)['strikes']) for step in (fixture_health_step(CASTER, 100), strike)]
+
+
+def volley_steps(entry: dict, gap_ms: int, volley: int) -> list[dict]:
+    inside = volley_icd(entry).get('inside_ms')
+    steps = volley_strikes(entry)
+    if inside is not None:
+        steps += ([{'action': 'wait', 'label': f'volley {volley} inside the cooldown', 'ms': inside}]
+                  + volley_reads(entry, volley_labels(entry['aura'], volley)) + volley_strikes(entry))
+    steps += [{'action': 'wait', 'label': f'volley {volley} beyond the cooldown', 'ms': gap_ms}]
+    return steps + volley_reads(entry, volley_labels(entry['aura'], volley, inside is not None))
+
+
+def volley_window_ms(entry: dict, gap_ms: int) -> int:
+    steps = volley_steps(entry, gap_ms, 1)
+    strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast']
+    between = steps[strikes[0]:strikes[-1] + 1]
+    return sum(step['ms'] if step['action'] == 'wait' else READ_STEP_MS for step in between)
+
+
+def volley_plan(class_file: dict, entry: dict) -> ProcPlan:
+    volley = volley_icd(entry)
+    chance = proc_chance(class_file, entry)
+    odds = volley_odds(chance, volley['strikes'], volley['volleys'])
+    if odds['all_at_most_one'] >= VOLLEY_RESIDUAL or odds['silent'] >= VOLLEY_RESIDUAL:
+        raise ValueError(f'Proc {entry["aura"]} {VOLLEY_ICD} of {volley["volleys"]} volleys of {volley["strikes"]} '
+                         f'strikes at {chance:g}% leaves P(every volley <= 1 event | no cooldown) = '
+                         f'{odds["all_at_most_one"]:.3g} and P(no event) = {odds["silent"]:.3g}; both must be under '
+                         f'{VOLLEY_RESIDUAL:g}')
+    gap = attempt_interval(class_file, entry)
+    window = volley_window_ms(entry, gap)
+    if window >= entry['internal_cooldown_ms']:
+        raise ValueError(f'Proc {entry["aura"]} {VOLLEY_ICD} strikes span {window} ms from the first strike to the '
+                         f'last, not inside the {entry["internal_cooldown_ms"]} ms cooldown')
+    steps = volley_steps(entry, gap, 1)
+    volley_ms = sum(step['ms'] if step['action'] == 'wait' else READ_STEP_MS for step in steps)
+    capacity = PART_BUDGET_MS // volley_ms
+    if capacity < 1:
+        raise Unmodelled(f'one volley of {volley_ms} ms exceeds the scenario budget of {PART_BUDGET_MS} ms')
+    parts = math.ceil(volley['volleys'] / capacity)
+    per_part = math.ceil(volley['volleys'] / parts)
+    return ProcPlan(chance_pct=chance, needed=volley['volleys'], scheduled=per_part * parts, attempt_ms=volley_ms,
+                    parts=parts, per_part=per_part)
+
+
+def volley_rule(entry: dict, plan: ProcPlan, window_ms: int, gap_ms: int) -> str:
+    volley = volley_icd(entry)
+    k, cooldown = volley['strikes'], entry['internal_cooldown_ms']
+    odds = volley_odds(plan.chance_pct, k, plan.scheduled)
+    inside = volley.get('inside_ms')
+    rule = (f'volleys of {k} strikes of {entry["trigger"]["spell"]} by the striker at the caster, every strike of a '
+            f'volley inside the {cooldown} ms cooldown (the first to the last strike planned at {window_ms} ms), the '
+            f'last strike of a volley followed by {gap_ms} ms, beyond it, before the next; the events and trials are '
+            f'read after every volley; '
+            f'every volley must log {k} trials (else unmeasured), give at most 1 event, and at least one volley must '
+            f'give 1; without a cooldown a {plan.chance_pct:g}% roll gives at most 1 event in a volley with '
+            f'q = (1-p)^k + k p (1-p)^(k-1) = {odds["per_volley_at_most_one"]:.4f}, so every one of the '
+            f'{plan.scheduled} volleys with q^V = {odds["all_at_most_one"]:.3g}, and no event at all with '
+            f'(1-p)^(kV) = {odds["silent"]:.3g}, both under {VOLLEY_RESIDUAL:g}')
+    if inside is not None:
+        rule += (f'; {inside} ms after each volley a second volley of {k} strikes still inside the cooldown must give '
+                 f'0 events when the first gave 1, while the next volley beyond the cooldown rolls again')
+    if taken_hit_blocks(entry):
+        rule += '; ' + taken_hit_block_rule(entry)
+    return rule
+
+
+def volley_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple[dict, list[Expectation]]:
+    plan = volley_plan(class_file, entry)
+    if not 0 <= part < plan.parts:
+        raise ValueError(f'Proc {entry["aura"]} has parts 0 to {plan.parts - 1}, not {part}')
+    aura, volley = entry['aura'], volley_icd(entry)
+    inside = volley.get('inside_ms') is not None
+    gap = attempt_interval(class_file, entry)
+    labels = proc_measurements(aura)
+    marks = [{**volley_labels(aura, 0), 'inside': False}]
+    steps = aura_steps(entry, class_file) + volley_reads(entry, volley_labels(aura, 0))
+    for index in range(1, plan.per_part + 1):
+        steps += volley_steps(entry, gap, index)
+        marks.append({**volley_labels(aura, index), 'inside': False})
+        if inside:
+            marks.append({**volley_labels(aura, index, True), 'inside': True})
+    steps += taken_hit_block_guard_steps(entry) + [measurement(labels['aura'], CASTER, 'aura', spell=aura)]
+    window = volley_window_ms(entry, gap)
+    name = f'Conformance proc {class_file["name"]} {entry["name"]} {aura} volley part {part + 1} of {plan.parts}'
+    contract = (f'Internal cooldown of a taken-hit proc by volleys: {plan.per_part} volleys of {volley["strikes"]} '
+                f'strikes in this part, each volley inside the {entry["internal_cooldown_ms"]} ms cooldown and the '
+                f'volleys beyond it, the events counted per volley.')
+    scenario = scenario_shell(class_file, name, contract, steps)
+    scenario['creatures'] = [taken_hit_striker(class_file, entry)]
+    model = {'part': part, 'parts': plan.parts, 'chance_pct': plan.chance_pct, 'trigger': dict(entry['trigger']),
+             'proc_spell': entry['proc_spell'], 'event_metric': entry['event_metric'], 'events_per_proc': 1,
+             'measurements': labels,
+             VOLLEY_ICD: {'strikes': volley['strikes'], 'volleys': plan.scheduled, 'part_volleys': plan.per_part,
+                          'inside_ms': volley.get('inside_ms'), 'internal_cooldown_ms': entry['internal_cooldown_ms'],
+                          'window_ms': window, 'gap_ms': gap, 'marks': marks,
+                          **volley_odds(plan.chance_pct, volley['strikes'], plan.scheduled)}}
+    if taken_hit_blocks(entry):
+        model[TAKEN_HIT_BLOCK_GUARDS] = list(taken_hit_block_guards(entry))
+    expectation = Expectation(entry_proc_label(class_file, entry), PROC_CHECK, aura, aura, None, entry['chance_token'],
+                              f'{volley_rule(entry, plan, window, gap)}{handler_note(entry)}', model)
+    waited = sum(step['ms'] for step in steps if step['action'] == 'wait')
+    return timed(scenario, SETTLE_MS + waited + DRAIN_MS), [expectation]
+
+
 def taken_hit_striker(class_file: dict, entry: dict) -> dict:
     from behaviours import STRIKER_DISTANCE, STRIKER_HEALTH
     return {'id': TAKEN_HIT_STRIKER, 'owner': CASTER, 'entry': entry['trigger']['striker_entry'],
@@ -1477,6 +1633,8 @@ def stream_proc_scenario(class_file: dict, entry: dict, scenario: dict, model: d
 
 def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                   attempts: int | None = None) -> tuple[dict, list[Expectation]]:
+    if volley_icd(entry):
+        return volley_scenario(class_file, entry, part)
     plan = proc_plan(class_file, entry, attempts)
     streams = stream_count(entry)
     if streams > 1:

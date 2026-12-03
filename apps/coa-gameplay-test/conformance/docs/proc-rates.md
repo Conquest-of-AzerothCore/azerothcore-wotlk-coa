@@ -52,6 +52,15 @@ A `procs` entry of the class file describes one proc aura:
 | `dbc` | `ProcChance`, `ProcFlags`, `ProcCharges` of the aura and of the spell of the chance token |
 | `spell_proc` | the `spell_proc` row of each spell, `{}` without one |
 | `internal_cooldown_ms` | the `spell_proc` `Cooldown`, the internal cooldown between procs |
+| `volley_icd` | optional, `taken_hit` only (ADR 1502, provisional): `{"strikes": k, "volleys": V, "inside_ms"?}` |
+| | replaces the rate with an internal cooldown judge: V volleys of k strikes, every strike of a volley inside |
+| | `internal_cooldown_ms` (first to last strike planned at 25 ms per step), each volley followed by the |
+| | `taken_hit` interval beyond it and its events and trials read; every volley must log k trials (else |
+| | `unmeasured`), give at most 1 event, and one volley must give 1, sized so that |
+| | q^V < 0.001 with q = (1-p)^k + k p (1-p)^(k-1) and (1-p)^(kV) < 0.001; `inside_ms` adds a second volley that |
+| | many ms after each one, still inside the cooldown, which must give 0 events after an event; the label gains |
+| | `volley`; refused with `baseline`, a chance reduction or modifiers, per-stack chance, `applied_by`, stack or |
+| | charge events, several event terms, streams, a per-trigger limit or a target state |
 | `base_mana_per_attempt` | `true` sets the caster's mana to the class file's `base_mana` before every attempt of a `cast` trigger that costs a percentage of base mana (`hits.base_mana_steps`), the baseline casts included; refused for a trigger without such a cost (ADR 0700) |
 | `trial` | `"effective_heal"` for a `cast` trigger at the ally whose handler rolls on an effective heal: the trials are the trigger's heals on the ally (`spell_heal_count`, target ally), the ally set to 1 health of a 2000000000 maximum before every cast and the caster left at full health; an overheal on the ally or an effective heal of the caster by the trigger, read at the end of each part, makes the rate unmeasured; a chain heal trigger is accepted only with it (ADR 1192) |
 | `control_weapon` | the name of a class-file weapon set with a one-handed main hand, for an `attack` trigger whose own |
