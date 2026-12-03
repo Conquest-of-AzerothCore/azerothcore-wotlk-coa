@@ -14329,6 +14329,159 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 707835,
+      "name": "Mounted Reaver (Hellfire Stirrups cooldown -20%: 30000 to 24000 ms)",
+      "variant": "cooldown_stirrups",
+      "label_suffix": "cooldown_stirrups",
+      "quote": "Reduces the cooldown of all Mounted Combat abilities by $s1%.",
+      "gated_spell": 804785,
+      "resource": "cooldown",
+      "reduction": 6000,
+      "margin_ms": 500,
+      "target": "caster",
+      "cast_auras": [
+        {
+          "spell": 804785,
+          "auras": [
+            804703
+          ],
+          "reason": "the Warsteed aura 804703 is the CasterAuraSpell of every Mounted Combat ability: a precondition of each cast, not the subject"
+        }
+      ],
+      "observe_source": "707835 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -21 + 1 = -20 ($s1) on class mask [0, 8196, 0], which carries Hellfire Stirrups 804785 (SpellFamilyFlags[1] 8192). Stirrups RecoveryTime 30000 ms: 24000 ms with the talent."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 707835,
+      "name": "Mounted Reaver (Hellfire Trample cooldown -20%: 60000 to 48000 ms)",
+      "variant": "cooldown_trample",
+      "label_suffix": "cooldown_trample",
+      "quote": "Reduces the cooldown of all Mounted Combat abilities by $s1%.",
+      "gated_spell": 804704,
+      "resource": "cooldown",
+      "reduction": 12000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "cast_auras": [
+        {
+          "spell": 804704,
+          "auras": [
+            804703,
+            823764
+          ],
+          "reason": "the Warsteed aura 804703 is the CasterAuraSpell of every Mounted Combat ability: a precondition of each cast, not the subject"
+        }
+      ],
+      "observe_source": "707835 Effect[0] aura 108 SPELLMOD_COOLDOWN BasePoints -21 + 1 = -20 ($s1) on class mask [0, 8196, 0], which carries Hellfire Trample 804704 (SpellFamilyFlags[1] 8192). Trample RecoveryTime 60000 ms: 48000 ms with the talent.",
+      "dummy_distance": 8.0
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803889,
+      "name": "Hellrider (5 Demonfire: the aura lasts 20 sec)",
+      "variant": "window_5_demonfire",
+      "label_suffix": "window_5_demonfire",
+      "quote": "Duration and effectiveness increased by 20% per Demonfire consumed.",
+      "trigger_spell": 803889,
+      "gate_spell": 803889,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          500906,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803889
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "wait_ms": 19150,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          19150,
+          19650
+        ],
+        "expired": [
+          20700,
+          21090
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:297-309 OnCalcMaxDuration: 803889 duration x (1 + 0.2 x Demonfire consumed); Hellrider 803889 DurationIndex 1 (10000 ms) with 5 Demonfire consumed = 20000 ms: present 19.2 s after the cast and gone 20.7 s after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807247,
+      "name": "Hellbound Charge (movement speed +70% for 3 sec)",
+      "variant": "speed_window",
+      "label_suffix": "speed_window",
+      "quote": "increasing your movement speed by $807248s2% for $807248d.",
+      "trigger_spell": 807247,
+      "gate_spell": 807247,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.7,
+      "tolerance": 0.005,
+      "after_expiry_expected": 1.0,
+      "wait_ms": 2150,
+      "expiry_wait_ms": 1600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2150,
+          2650
+        ],
+        "expired": [
+          3700,
+          4090
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:575-576 adds Hellbound Charge 807248 to the caster on a real 807247 cast; 807248 Effect[0] aura 78 SPELL_AURA_MOUNTED and Effect[1] aura 32 SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED BasePoints 69 + 1 = 70 ($s2), DurationIndex 27 = 3000 ms ($d): the run speed rate reads 1.7 (Unit::UpdateSpeed mounted branch, no other mounted aura) 2.2 s after the cast and 1.0 once the aura is gone 3.7 s after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 805793,
+      "name": "Warpath (movement speed is kept at 90% while Unleash Pestilence is active)",
+      "variant": "min_speed",
+      "label_suffix": "min_speed",
+      "quote": "protects your movement speed from being reduced below $805792s1% of normal speed.",
+      "trigger_spell": 801002,
+      "target": "caster",
+      "phase_auras": [
+        [
+          802347,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.75,
+      "expected": 0.9,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionXorothAbilities.cpp:589-590: Unleash Pestilence 801002 casts 805792 on a caster that knows Warpath 805793 (AscensionXorothContracts.cpp:31-32 sets its duration to DurationIndex 27 = 3000 ms); 805792 Effect[0] aura 305 SPELL_AURA_MOD_MINIMUM_SPEED BasePoints 89 + 1 = 90 ($s1), Unit.cpp:12752 floors the run speed at 90% of the base. Pestilence of Famine's slow 802347 Effect[1] aura 33 BasePoints -26 + 1 = -25 stands on the caster in both phases: 0.75 without Warpath, 0.90 with it."
     }
   ],
   "player_observations": [],
