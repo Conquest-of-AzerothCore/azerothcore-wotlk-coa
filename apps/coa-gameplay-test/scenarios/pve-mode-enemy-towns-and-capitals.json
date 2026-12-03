@@ -4,14 +4,14 @@
   "contract": [
     "The PR author's ruling (2026-12-02), made to stop PvE Mode players from killing quest NPCs in an enemy town",
     "without risk: a PvE Mode 9931032 player is PvP flagged and attackable only in an enemy capital, in a town",
-    "subzone whose flight masters serve only the enemy faction, or in a free-for-all area, and the flag drops as",
-    "soon as they leave instead of after the usual five minutes. A PvE Orc in Sentinel Hill (area 108, Alliance",
-    "flight master Thor) is flagged within 3 s and stays flagged 8 s later. A War Mode Human, unflagged there by",
-    "its own Entering Town, can attack it, and once it does the Orc can fight back; in open Westfall the flag is",
-    "gone within 3 s, the Human's attack begun in the town lands no more swings, and the Human cannot attack. A",
-    "PvE Human is flagged in Stonard (area 75, Horde flight master Breyk) but not in Gadgetzan (area 976, flight",
-    "masters for both factions); in Orgrimmar it is, and it is unflagged within 3 s of stepping into Durotar. On",
-    "the Gurubashi Arena floor (area 2177, AREA_FLAG_ARENA) two PvE players can attack each other."
+    "that coa_entering_town gives only to the enemy faction, or in a free-for-all area, and the flag drops as",
+    "soon as they leave instead of after the usual five minutes. A PvE Orc in Sentinel Hill (area 108, Alliance)",
+    "is flagged within 3 s and stays flagged 8 s later. A War Mode Human, unflagged there by its own Entering",
+    "Town, can attack it, and once it does the Orc can fight back; in open Westfall the flag is gone within 3 s,",
+    "the Human's attack begun in the town lands no more swings, and the Human cannot attack. A PvE Human is",
+    "flagged in Stonard (area 75, Horde) but not in Gadgetzan (area 976, both factions); in Orgrimmar it is, and",
+    "it is unflagged within 3 s of stepping into Durotar. On the Gurubashi Arena floor (area 2177,",
+    "AREA_FLAG_ARENA) two PvE players can attack each other."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -245,11 +245,11 @@
       "y": -3261.91,
       "z": 20.1795,
       "o": 0,
-      "label": "The PvE Human enters Stonard, a town with a Horde-only flight master"
+      "label": "The PvE Human enters Stonard, a Horde town"
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: an enemy flight-master town flags the PvE Human",
+      "label": "DISCRIMINATING: an enemy town flags the PvE Human",
       "actor": "pve_ally",
       "metric": "pvp_flagged",
       "equals": 1,
@@ -263,7 +263,7 @@
       "y": -3785.34,
       "z": 8.36981,
       "o": 0,
-      "label": "The PvE Human goes to Gadgetzan, whose flight masters serve both factions"
+      "label": "The PvE Human goes to Gadgetzan, a town of both factions"
     },
     {
       "action": "wait",
@@ -272,7 +272,7 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: a neutral flight-master town flags nobody",
+      "label": "CONTROL: a town of both factions flags nobody",
       "actor": "pve_ally",
       "metric": "pvp_flagged",
       "equals": 0

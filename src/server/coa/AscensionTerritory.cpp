@@ -1,11 +1,9 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionTerritory.h"
-#include "AreaDefines.h"
 #include "DBCStores.h"
+#include "DatabaseEnv.h"
 #include "Log.h"
-#include "MapMgr.h"
-#include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include <unordered_map>
@@ -15,62 +13,15 @@ namespace
 enum TownAccess : uint8
 {
     TOWN_ACCESS_ALLIANCE = 0x1,
-    TOWN_ACCESS_HORDE = 0x2
+    TOWN_ACCESS_HORDE = 0x2,
+    TOWN_ACCESS_BOTH = TOWN_ACCESS_ALLIANCE | TOWN_ACCESS_HORDE
 };
 
-enum TownAreas : uint32
-{
-    AREA_DOLANAAR = 186,
-    AREA_BLOODHOOF_VILLAGE = 222,
-    AREA_NIGHTHAVEN = 2361
-};
-
-struct StarterTown
-{
-    uint32 AreaId;
-    uint8 Access;
-};
-
-constexpr StarterTown StarterTowns[] = {
-    {AREA_GOLDSHIRE, TOWN_ACCESS_ALLIANCE},
-    {AREA_KHARANOS, TOWN_ACCESS_ALLIANCE},
-    {AREA_DOLANAAR, TOWN_ACCESS_ALLIANCE},
-    {AREA_BRILL, TOWN_ACCESS_HORDE},
-    {AREA_BLOODHOOF_VILLAGE, TOWN_ACCESS_HORDE},
-    {AREA_RAZOR_HILL, TOWN_ACCESS_HORDE}
-};
-
-std::unordered_map<uint32, uint8> FlightMasterTowns;
+std::unordered_map<uint32, uint8> SafeTowns;
 
 uint8 AccessOf(TeamId team)
 {
     return team == TEAM_ALLIANCE ? TOWN_ACCESS_ALLIANCE : TOWN_ACCESS_HORDE;
-}
-
-FactionTemplateEntry const* PlayerFactionOf(Races race)
-{
-    ChrRacesEntry const* raceEntry = sChrRacesStore.LookupEntry(race);
-    return raceEntry ? sFactionTemplateStore.LookupEntry(raceEntry->FactionID) : nullptr;
-}
-
-bool Serves(FactionTemplateEntry const* master, FactionTemplateEntry const* player)
-{
-    return player && !master->IsHostileTo(*player) && !player->IsHostileTo(*master);
-}
-
-uint8 AccessFor(FactionTemplateEntry const* faction)
-{
-    uint8 access = 0;
-    if (Serves(faction, PlayerFactionOf(RACE_HUMAN)))
-        access |= TOWN_ACCESS_ALLIANCE;
-    if (Serves(faction, PlayerFactionOf(RACE_ORC)))
-        access |= TOWN_ACCESS_HORDE;
-    return access;
-}
-
-uint32 EffectiveNpcFlags(CreatureTemplate const* creature, CreatureData const& data)
-{
-    return data.npcflag ? data.npcflag : creature->npcflag;
 }
 
 uint32 OwnAreaTeam(Player const* player)
@@ -86,34 +37,36 @@ bool InCapitalOf(Player const* player, uint32 areaTeam)
 
 uint8 TownAccessAt(Player const* player)
 {
-    auto const town = FlightMasterTowns.find(player->GetAreaId());
-    return town == FlightMasterTowns.end() ? 0 : town->second;
+    auto const town = SafeTowns.find(player->GetAreaId());
+    return town == SafeTowns.end() ? 0 : town->second;
 }
 
-void IndexFlightMasterTowns()
+void LoadSafeTowns()
 {
-    FlightMasterTowns.clear();
-    for (auto const& [spawnId, data] : sObjectMgr->GetAllCreatureData())
+    SafeTowns.clear();
+    QueryResult result = WorldDatabase.Query("SELECT `area`, `team_mask` FROM `coa_entering_town`");
+    if (!result)
     {
-        CreatureTemplate const* creature = sObjectMgr->GetCreatureTemplate(data.id);
-        MapEntry const* map = sMapStore.LookupEntry(data.mapid);
-        if (!creature || !(EffectiveNpcFlags(creature, data) & UNIT_NPC_FLAG_FLIGHTMASTER) || !map
-            || map->Instanceable())
-            continue;
-
-        FactionTemplateEntry const* faction = sFactionTemplateStore.LookupEntry(creature->faction);
-        AreaTableEntry const* area = sAreaTableStore.LookupEntry(
-            sMapMgr->GetAreaId(PHASEMASK_NORMAL, data.mapid, data.posX, data.posY, data.posZ));
-        if (!faction || !area || !area->zone)
-            continue;
-
-        FlightMasterTowns[area->ID] |= AccessFor(faction);
+        LOG_ERROR("coa", "Entering Town: coa_entering_town is empty or missing");
+        return;
     }
 
-    FlightMasterTowns[AREA_NIGHTHAVEN] |= TOWN_ACCESS_ALLIANCE | TOWN_ACCESS_HORDE;
-    for (StarterTown const& town : StarterTowns)
-        FlightMasterTowns[town.AreaId] |= town.Access;
-    LOG_INFO("server.loading", ">> Indexed {} towns for Entering Town", FlightMasterTowns.size());
+    do
+    {
+        Field* fields = result->Fetch();
+        uint32 const areaId = fields[0].Get<uint32>();
+        uint8 const access = fields[1].Get<uint8>();
+        AreaTableEntry const* area = sAreaTableStore.LookupEntry(areaId);
+        if (!area || !area->zone || !access || (access & ~TOWN_ACCESS_BOTH))
+        {
+            LOG_ERROR("coa", "Entering Town: coa_entering_town area {} with team_mask {} is not a valid town", areaId,
+                access);
+            continue;
+        }
+        SafeTowns[areaId] = access;
+    } while (result->NextRow());
+
+    LOG_INFO("server.loading", ">> Loaded {} towns for Entering Town", SafeTowns.size());
 }
 
 class AscensionTerritoryWorld final : public WorldScript
@@ -123,7 +76,7 @@ public:
 
     void OnStartup() override
     {
-        IndexFlightMasterTowns();
+        LoadSafeTowns();
     }
 };
 }
