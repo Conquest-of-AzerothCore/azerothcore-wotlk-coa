@@ -63,8 +63,8 @@ from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, cap
                          part_offset as stack_part_offset)
 from procs import (AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK, DELTA_SANITY_FACTOR,
                    PER_STACK_CHANCE, PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, STRIKER_SPELL_TRIALS,
-                   TAKEN_HIT_BLOCK_GUARDS, UNBLOCKED_DAMAGE, chance_of, event_chance, rate_band, residual_note,
-                   wilson_interval)
+                   TAKEN_HIT_BLOCK_GUARDS, UNBLOCKED_DAMAGE, VOLLEY_ICD, chance_of, event_chance, rate_band,
+                   residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1692,6 +1692,68 @@ def taken_hit_block_fault(model: dict, values: dict[str, float]) -> str | None:
     return f'{", ".join(nonzero)}, not 0: a trial was not a blocked hit of the strike' if nonzero else None
 
 
+def volley_deltas(run: Run, model: dict) -> list[tuple[float, float, bool]] | None:
+    marks = model[VOLLEY_ICD]['marks']
+    reads = [(run.values.get(mark['events']), run.values.get(mark['trials'])) for mark in marks]
+    if any(None in read for read in reads):
+        return None
+    return [(after[0] - before[0], after[1] - before[1], mark['inside'])
+            for before, after, mark in zip(reads, reads[1:], marks[1:])]
+
+
+def judge_proc_volley(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource, base: Verdict) -> Verdict:
+    _, first_run, expectation = parts[0]
+    model = expectation.model
+    volley = model[VOLLEY_ICD]
+    strikes = volley['strikes']
+    if len(parts) != model['parts']:
+        return replace(base, status='unmeasured', explanation=f'{len(parts)} of {model["parts"]} volley parts ran')
+    deltas, unmeasured, without_aura = [], [], []
+    for _, run, part in parts:
+        aura = run.values.get(part.model['measurements']['aura'])
+        part_deltas = volley_deltas(run, part.model)
+        if aura is None or part_deltas is None:
+            unmeasured.append(f'{run.key} ({run.status}: {run.message})')
+        elif taken_hit_block_fault(part.model, run.values):
+            unmeasured.append(f'{run.key} ({taken_hit_block_fault(part.model, run.values)})')
+        elif aura <= 0:
+            without_aura.append(run.key)
+        else:
+            deltas += part_deltas
+    if unmeasured or without_aura:
+        reasons = ([f'no volley measurements or not all blocked hits in {", ".join(unmeasured)}'] if unmeasured
+                   else []) + ([f'aura {expectation.spell_id} absent in {", ".join(without_aura)}'] if without_aura
+                               else [])
+        return replace(base, status='unmeasured', explanation='; '.join(reasons))
+    short = [index for index, (_, trials, _) in enumerate(deltas, start=1) if trials != strikes]
+    if short:
+        return replace(base, status='unmeasured',
+                       explanation=f'{len(short)} of {len(deltas)} volleys did not log {strikes} trials (first: volley '
+                                   f'read {short[0]}), so not every strike rolled inside its volley')
+    events = [count for count, _, _ in deltas]
+    measured = max(events)
+    counts = Counter(events)
+    histogram = ', '.join(f'{count:g}: {counts[count]}' for count in sorted(counts))
+    refused = [index for index, ((first, _, _), (second, _, inside)) in enumerate(zip(deltas, deltas[1:]), start=1)
+               if inside and first >= 1 and second > 0]
+    with_one = counts.get(1.0, 0)
+    notes = (f'events per volley {histogram} over {len(deltas)} volleys of {strikes} strikes; P(every volley <= 1 | no '
+             f'cooldown) = {volley["all_at_most_one"]:.3g}, P(no event) = {volley["silent"]:.3g}')
+    chance = stated_chance(manifest, first_run, expectation, tooltips, base, measured)
+    if isinstance(chance, Verdict):
+        return chance
+    if measured > 1 or refused or not with_one or any(not float(count).is_integer() for count in events):
+        why = ('a volley gave more than 1 event' if measured > 1 else
+               f'{len(refused)} volleys inside the cooldown after an event gave an event' if refused else
+               'no volley gave an event' if not with_one else 'a volley gave a part of an event')
+        return replace(base, status='alert', measured=measured, expected=1.0,
+                       explanation=f'{why}; {notes}; {expectation.displayed} shows {chance:g}%; {expectation.rule}')
+    return replace(base, status='ok', measured=measured, expected=1.0,
+                   explanation=f'no volley gave more than 1 event and {with_one} gave 1'
+                               + (', none inside the cooldown after an event' if volley['inside_ms'] else '')
+                               + f'; {notes}; {expectation.displayed} shows {chance:g}%; {expectation.rule}')
+
+
 def heal_spoiled(guards: dict[str, str], run: Run) -> str:
     overheal = run.values[guards['ally total']] - run.values[guards['ally effective']]
     caster = run.values[guards['caster effective']]
@@ -1739,6 +1801,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
         first_run = parts[0][1]
     if model.get(PER_TRIGGER):
         return judge_proc_per_trigger(manifest, parts, tooltips, base)
+    if model.get(VOLLEY_ICD):
+        return judge_proc_volley(manifest, parts, tooltips, base)
     labels = model['measurements']
     readings = proc_readings(model)
     event_labels = model.get('event_labels') or [labels['events']]
