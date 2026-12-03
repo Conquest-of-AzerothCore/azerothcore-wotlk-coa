@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "name": "Criminal: Blood On Your Hands locks the player's ruleset",
+  "contract": [
+    "The PR author's ruling (2026-12-03, found in in-game testing): a player with Criminal: Blood On Your Hands",
+    "9930873 stays in the ruleset they had when they gained it. In Stormwind, where a player may rest and so choose a",
+    "ruleset, a High-Risk 1004019 Human with Criminal cannot select PvE Mode (84422) or War Mode (84420): both are",
+    "refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) and it keeps High-Risk. A second High-Risk Human without",
+    "Criminal switches to PvE Mode 9931032, and the first can once Criminal ends."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8809.6,
+    "y": 625.0,
+    "z": 94.979,
+    "o": 2.1
+  },
+  "players": [
+    {
+      "id": "criminal",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "control",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Stormwind lets the Human rest, so it may change ruleset",
+      "actor": "criminal",
+      "metric": "resting",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "The Human chooses High-Risk",
+      "actor": "criminal",
+      "spell": 84421
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is High-Risk",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a second Human rests there too",
+      "actor": "control",
+      "metric": "resting",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "control",
+      "spell": 84421
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second Human is High-Risk too",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "The first Human earns Criminal: Blood On Your Hands",
+      "actor": "criminal",
+      "spell": 9930873,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: it is still resting in Stormwind",
+      "actor": "criminal",
+      "metric": "resting",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The Criminal tries to switch to PvE Mode",
+      "actor": "criminal",
+      "spell": 84422
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the switch is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173)",
+      "actor": "criminal",
+      "metric": "cast_failure",
+      "spell": 84422,
+      "equals": 173,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Criminal has no PvE Mode",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and keeps High-Risk",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The Criminal tries War Mode instead",
+      "actor": "criminal",
+      "spell": 84420
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that is refused too",
+      "actor": "criminal",
+      "metric": "cast_failure",
+      "spell": 84420,
+      "equals": 173,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it is still High-Risk",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "The Human without Criminal switches to PvE Mode",
+      "actor": "control",
+      "spell": 84422
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Criminal the switch works",
+      "actor": "control",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "Criminal ends",
+      "actor": "criminal",
+      "spell": 9930873,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "The former Criminal switches to PvE Mode",
+      "actor": "criminal",
+      "spell": 84422
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: once Criminal ends the ruleset can change again",
+      "actor": "criminal",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}
