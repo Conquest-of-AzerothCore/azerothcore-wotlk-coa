@@ -9,7 +9,9 @@
     "either direction, nor can the Orc and a PvE Human who toggled PvP on. The Orc's Hamstring 1715 on the Human",
     "is refused with SPELL_FAILED_BAD_TARGETS (12), lands no aura and leaves it unflagged. Control: two War Mode",
     "players of opposite factions can still attack each other, and once the PvE Orc's duel with a War Mode Orc",
-    "starts they can attack each other. Pets and AoE are covered by the same owner check but are untested here."
+    "starts they can attack each other. Pets and AoE are covered by the same owner check but are untested here.",
+    "A War Mode Human priest's Dispel Magic 527 (TARGET_UNIT_TARGET_ANY, so no attack check of its own) on the PvE",
+    "Orc is refused with SPELL_FAILED_BAD_TARGETS (12) and the Orc keeps Power Word: Fortitude 1243."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -48,6 +50,12 @@
       "id": "war_ally",
       "race": 1,
       "class": 1,
+      "level": 60
+    },
+    {
+      "id": "war_priest",
+      "race": 1,
+      "class": 5,
       "level": 60
     }
   ],
@@ -276,6 +284,79 @@
       "actor": "pve",
       "metric": "pvp_flagged",
       "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_priest",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_priest",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_priest",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "war_priest",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode priest is PvP flagged",
+      "actor": "war_priest",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "The PvE Orc carries Power Word: Fortitude, a magic buff",
+      "actor": "pve",
+      "spell": 1243,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "war_priest",
+      "spell": 527
+    },
+    {
+      "action": "set_power",
+      "actor": "war_priest",
+      "power": 0,
+      "value": 5000
+    },
+    {
+      "action": "cast",
+      "label": "The War Mode priest casts Dispel Magic on the PvE Orc to strip it",
+      "actor": "war_priest",
+      "spell": 527,
+      "target": "pve"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the offensive dispel is refused as an invalid target",
+      "actor": "war_priest",
+      "metric": "cast_failure",
+      "spell": 527,
+      "equals": 12,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Orc keeps its Fortitude",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 1243,
+      "equals": 1
     },
     {
       "action": "cast",

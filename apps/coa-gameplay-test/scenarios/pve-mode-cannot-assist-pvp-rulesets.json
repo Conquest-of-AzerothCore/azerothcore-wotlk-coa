@@ -13,7 +13,9 @@
     "member but neither the War Mode nor the High-Risk member. In the Deadmines the cleric's Fortitude lands on",
     "the High-Risk player. By the PR author's ruling a PvE player who is PvP flagged in an enemy town may assist:",
     "in Stonard (a Horde town) the flagged cleric's Fortitude lands on the War Mode player. Back in Elwynn,",
-    "Resurrection 2006 on the dead War Mode player is refused with 12."
+    "Resurrection 2006 on the dead War Mode player is refused with 12.",
+    "A Renew 139 the flagged cleric put on the War Mode player in Stonard heals there, but its ticks stop healing",
+    "once both step out into open Swamp of Sorrows and the cleric is protected again."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -491,6 +493,87 @@
       "spell": 1243,
       "equals": 1,
       "within_ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "The flagged PvE cleric's Renew, ticking every 3 s for 15 s, is on the hurt War Mode player",
+      "actor": "war",
+      "spell": 139,
+      "caster": "cleric",
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: in Stonard the Renew heals the War Mode player",
+      "actor": "cleric",
+      "metric": "spell_heal_count",
+      "spell": 139,
+      "target": "war",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "teleport",
+      "label": "Both step out into open Swamp of Sorrows",
+      "actor": "war",
+      "map": 0,
+      "x": -10345.4,
+      "y": -2773.42,
+      "z": 21.99,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "cleric",
+      "map": 0,
+      "x": -10345.4,
+      "y": -2773.42,
+      "z": 21.99,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside the town the PvE cleric is protected and unflagged again",
+      "actor": "cleric",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cleric",
+      "metric": "spell_heal_count",
+      "spell": 139,
+      "target": "war",
+      "save_as": "renew_ticks"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Renew another tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew is still on the War Mode player",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: once the cleric is protected its Renew no longer heals the War Mode player",
+      "actor": "cleric",
+      "metric": "spell_heal_count",
+      "spell": 139,
+      "target": "war",
+      "relative_to": "renew_ticks",
+      "max": 0
     },
     {
       "action": "teleport",

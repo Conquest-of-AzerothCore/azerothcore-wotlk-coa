@@ -1240,7 +1240,7 @@ void AuraEffect::SendTickImmune(Unit* target, Unit* caster) const
 void AuraEffect::PeriodicTick(AuraApplication* aurApp, Unit* caster) const
 {
     bool prevented = GetBase()->CallScriptEffectPeriodicHandlers(this, aurApp);
-    if (prevented)
+    if (prevented || !sScriptMgr->CanAuraEffectPeriodicTick(this, aurApp, caster))
         return;
 
     Unit* target = aurApp->GetTarget();

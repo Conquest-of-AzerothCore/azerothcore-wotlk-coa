@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionAssistTarget.h"
+#include "AscensionInvalidAttacks.h"
 #include "AscensionRulesets.h"
 #include "AscensionTerritory.h"
 #include "Map.h"
@@ -8,8 +9,9 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
+#include "SpellAuraEffects.h"
+#include "SpellAuras.h"
 #include "SpellInfo.h"
-#include <vector>
 
 namespace
 {
@@ -63,17 +65,36 @@ bool PvPBlocked(Unit const* attacker, Unit const* target)
     return IsPveProtected(attackerPlayer) || IsPveProtected(targetPlayer);
 }
 
-void StopPlayerAttacks(Player* player)
+bool PlayerControlledGuid(ObjectGuid const& guid)
 {
-    if (Unit* victim = player->GetVictim(); victim && PvPBlocked(player, victim))
-        player->AttackStop();
+    return guid.IsPlayer() || guid.IsPet();
+}
 
-    std::vector<Unit*> blocked;
-    for (Unit* attacker : player->getAttackers())
-        if (PvPBlocked(attacker, player))
-            blocked.push_back(attacker);
-    for (Unit* attacker : blocked)
-        attacker->AttackStop();
+bool HostileTickBlocked(AuraApplication const* aurApp, Unit const* caster)
+{
+    Unit const* target = aurApp->GetTarget();
+    if (caster)
+        return PvPBlocked(caster, target);
+
+    ObjectGuid const casterGuid = aurApp->GetBase()->GetCasterGUID();
+    Player const* targetPlayer = OwnerPlayer(target);
+    return targetPlayer && PlayerControlledGuid(casterGuid) && casterGuid != targetPlayer->GetGUID()
+        && casterGuid != target->GetGUID() && IsPveProtected(targetPlayer);
+}
+
+bool PeriodicTickBlocked(AuraApplication const* aurApp, Unit const* caster)
+{
+    if (aurApp->IsPositive())
+        return caster && AssistBlocked(caster, aurApp->GetTarget());
+    return HostileTickBlocked(aurApp, caster);
+}
+
+bool HostileSpellBlocked(Spell const* spell)
+{
+    Unit* caster = spell->GetCaster();
+    Unit* target = spell->m_targets.GetUnitTarget();
+    return target && target != caster && !spell->GetSpellInfo()->HasEffect(SPELL_EFFECT_DUEL)
+        && !caster->IsFriendlyTo(target) && PvPBlocked(caster, target);
 }
 
 void SyncTerritoryPvP(Player* player)
@@ -93,7 +114,7 @@ void SyncTerritoryPvP(Player* player)
     if (!player->pvpInfo.IsHostile && player->IsPvP() && !player->HasPlayerFlag(PLAYER_FLAGS_IN_PVP))
         player->UpdatePvP(false);
     if (IsPveProtected(player))
-        StopPlayerAttacks(player);
+        AscensionInvalidAttacks::Stop(player);
 }
 
 void SyncTerritoryPvPAfterUpdate(Player* player)
@@ -110,7 +131,7 @@ class AscensionPveProtectionUnit final : public UnitScript
 {
 public:
     AscensionPveProtectionUnit() : UnitScript("AscensionPveProtectionUnit", true,
-        {UNITHOOK_CAN_UNIT_ATTACK, UNITHOOK_CAN_UNIT_ASSIST}) { }
+        {UNITHOOK_CAN_UNIT_ATTACK, UNITHOOK_CAN_UNIT_ASSIST, UNITHOOK_CAN_AURA_EFFECT_PERIODIC_TICK}) { }
 
     bool CanUnitAssist(Unit const* assister, Unit const* target, SpellInfo const*) override
     {
@@ -120,6 +141,11 @@ public:
     bool CanUnitAttack(Unit const* attacker, Unit const* target, SpellInfo const*) override
     {
         return !PvPBlocked(attacker, target);
+    }
+
+    bool CanAuraEffectPeriodicTick(AuraEffect const*, AuraApplication const* aurApp, Unit const* caster) override
+    {
+        return !PeriodicTickBlocked(aurApp, caster);
     }
 
     uint32 DealDamage(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType damageType,
@@ -137,8 +163,10 @@ public:
 
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
+        if (result != SPELL_CAST_OK)
+            return;
         Unit* target = AscensionAssistTarget::Of(spell);
-        if (result == SPELL_CAST_OK && target && AssistBlocked(spell->GetCaster(), target))
+        if ((target && AssistBlocked(spell->GetCaster(), target)) || HostileSpellBlocked(spell))
             result = SPELL_FAILED_BAD_TARGETS;
     }
 };

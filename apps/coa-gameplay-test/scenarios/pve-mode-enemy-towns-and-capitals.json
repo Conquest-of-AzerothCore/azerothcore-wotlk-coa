@@ -11,7 +11,11 @@
     "the Human's attack begun in the town lands no more swings, and the Human cannot attack. A PvE Human is",
     "flagged in Stonard (area 75, Horde) but not in Gadgetzan (area 976, both factions); in Orgrimmar it is, and",
     "it is unflagged within 3 s of stepping into Durotar. On the Gurubashi Arena floor (area 2177,",
-    "AREA_FLAG_ARENA) two PvE players can attack each other."
+    "AREA_FLAG_ARENA) two PvE players can attack each other.",
+    "Leaving the town without leaving combat (teleport keep_combat), the Human's and the Orc's swings stop at the",
+    "boundary, and a Rend the Human put on the Orc in the town takes neither health nor Power Word: Shield 17",
+    "absorption once the Orc is protected, with the Human nearby or on another map (the aura's caster is then",
+    "unavailable)."
   ],
   "timeout_ms": 150000,
   "location": {
@@ -176,14 +180,61 @@
       "equals": 1
     },
     {
-      "action": "teleport",
+      "action": "set_combat_avoidance",
+      "actor": "war_ally",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "attack",
+      "label": "The Orc fights back",
       "actor": "pve_horde",
+      "target": "war_ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is swinging at the Orc",
+      "actor": "war_ally",
+      "metric": "victim",
+      "target": "pve_horde",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and the Orc at the Human",
+      "actor": "pve_horde",
+      "metric": "victim",
+      "target": "war_ally",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Human's Rend, a 15 s bleed ticking every 3 s, is on the Orc",
+      "actor": "pve_horde",
+      "spell": 772,
+      "caster": "war_ally",
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "and the Orc has a Power Word: Shield that absorbs any damage",
+      "actor": "pve_horde",
+      "spell": 17,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Orc leaves for open Westfall without leaving combat",
+      "actor": "pve_horde",
+      "keep_combat": true,
       "map": 0,
       "x": -10235.2,
       "y": 1222.47,
       "z": 43.6252,
-      "o": 0,
-      "label": "The PvE Orc leaves for open Westfall"
+      "o": 0
     },
     {
       "action": "assert",
@@ -194,8 +245,27 @@
       "within_ms": 3000
     },
     {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Human's swing on the Orc stops at the boundary",
+      "actor": "war_ally",
+      "metric": "victim",
+      "target": "pve_horde",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and so does the Orc's swing on the Human",
+      "actor": "pve_horde",
+      "metric": "victim",
+      "target": "war_ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
       "action": "teleport",
       "actor": "war_ally",
+      "keep_combat": true,
       "map": 0,
       "x": -10235.2,
       "y": 1222.47,
@@ -211,19 +281,42 @@
       "within_ms": 3000
     },
     {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode Human can no longer attack the PvE Orc",
+      "actor": "war_ally",
+      "metric": "can_attack",
+      "target": "pve_horde",
+      "equals": 0
+    },
+    {
       "action": "snapshot",
       "actor": "pve_horde",
       "metric": "health",
       "save_as": "orc_health"
     },
     {
+      "action": "snapshot",
+      "actor": "pve_horde",
+      "metric": "aura_amount",
+      "spell": 17,
+      "save_as": "orc_shield"
+    },
+    {
       "action": "wait",
-      "label": "Give any leftover swing time to land",
+      "label": "Give the Rend a tick and any leftover swing time to land",
       "ms": 4000
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the Human's attack from the town takes no health once the Orc is protected",
+      "label": "SETUP: Rend is still on the Orc",
+      "actor": "pve_horde",
+      "metric": "aura",
+      "spell": 772,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: neither swings nor Rend take health once the Orc is protected",
       "actor": "pve_horde",
       "metric": "health",
       "relative_to": "orc_health",
@@ -231,11 +324,75 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the War Mode Human can no longer attack the PvE Orc",
+      "label": "DISCRIMINATING: and Rend's ticks no longer eat the Orc's shield",
+      "actor": "pve_horde",
+      "metric": "aura_amount",
+      "spell": 17,
+      "relative_to": "orc_shield",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The Human goes to Kalimdor, so the Rend's caster is no longer on the Orc's map",
       "actor": "war_ally",
-      "metric": "can_attack",
-      "target": "pve_horde",
-      "equals": 0
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is on Kalimdor",
+      "actor": "war_ally",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve_horde",
+      "metric": "health",
+      "save_as": "orc_health_alone"
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve_horde",
+      "metric": "aura_amount",
+      "spell": 17,
+      "save_as": "orc_shield_alone"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Rend another tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rend is still on the Orc with its caster gone",
+      "actor": "pve_horde",
+      "metric": "aura",
+      "spell": 772,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rend takes no health with its caster on another map",
+      "actor": "pve_horde",
+      "metric": "health",
+      "relative_to": "orc_health_alone",
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nor any of the shield",
+      "actor": "pve_horde",
+      "metric": "aura_amount",
+      "spell": 17,
+      "relative_to": "orc_shield_alone",
+      "min": 0,
+      "max": 0
     },
     {
       "action": "teleport",
