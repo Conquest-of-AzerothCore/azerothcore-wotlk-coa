@@ -4414,6 +4414,1387 @@
       "expire_ms": 1600,
       "void_on_cast_failure": true,
       "observe_source": "707621 Effect[0] aura 42 trigger 504586 (Spell.dbc); AscensionClassMechanics.cpp casts 504586 after Raise Shield 500168 while 707621 is held. Tower Formation 800317 is set first (Raise Shield requires it, caster_aura_gate entry), one real Raise Shield cast: 504586 on the caster, none before the learn."
+    },
+    {
+      "spell": 300860,
+      "name": "Strength In Unison (3 allies within 20 yd: melee haste +3%)",
+      "kind": "metric_delta",
+      "variant": "per_ally",
+      "label_suffix": "per_ally",
+      "quote": "Increases your melee haste by 1% for each ally within $a1 yds,",
+      "trigger_spell": 60235,
+      "gate_spell": 300860,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2233.0097,
+      "expected_gain": -66.99029999999993,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 3
+      },
+      "observe_source": "300860 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, EffectRadiusIndex 9 = 20 yd (SpellRadius.dbc); the amount is set by aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp DynamicAmount 300860: min(20, friendly player-controlled units within the radius, the caster excluded)), recalculated every 1000 ms. Inspiration main hand 2027 speed 2300 ms moves to 2300 / (1 + n/100). Three grouped allies stand at the shared spawn with the caster: 1% each, 3% in all."
+    },
+    {
+      "spell": 300860,
+      "name": "Strength In Unison (2 of 4 allies within 20 yd: melee haste +2%)",
+      "kind": "metric_delta",
+      "variant": "outside_radius",
+      "label_suffix": "outside_radius",
+      "quote": "Increases your melee haste by 1% for each ally within $a1 yds,",
+      "trigger_spell": 60235,
+      "gate_spell": 300860,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2254.902,
+      "expected_gain": -45.097999999999956,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 4,
+        "arms": [
+          {
+            "actors": [
+              "ally3"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 25,
+            "expected": 25,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally3 25 yd along x from the shared spawn, dz 0; the caster stays (20 yd radius, beyond it)"
+          },
+          {
+            "actors": [
+              "ally4"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 30,
+            "expected": 30,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally4 30 yd along x from the shared spawn, dz 0; the caster stays (beyond the 20 yd radius)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally3": 25,
+        "ally4": 30
+      },
+      "observe_source": "300860 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, EffectRadiusIndex 9 = 20 yd (SpellRadius.dbc); the amount is set by aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp DynamicAmount 300860: min(20, friendly player-controlled units within the radius, the caster excluded)), recalculated every 1000 ms. Inspiration main hand 2027 speed 2300 ms moves to 2300 / (1 + n/100). Four grouped allies, two at the spawn and two beyond 20 yd: only the two near ones count, 2% in all."
+    },
+    {
+      "spell": 504159,
+      "name": "Spirit of Battle (+1% melee hit chance)",
+      "kind": "metric_delta",
+      "variant": "melee_self",
+      "label_suffix": "melee_self",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 504159,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "504159 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + 1 = 1% ($s1; Spell.dbc); the aura adds to m_modMeleeHitChance and m_modSpellHitChance (StatSystem.cpp UpdateMeleeHitChances / UpdateSpellHitChances). Hit chance read before and after a real learn."
+    },
+    {
+      "spell": 504159,
+      "name": "Spirit of Battle (+1% spell hit chance)",
+      "kind": "metric_delta",
+      "variant": "spell_self",
+      "label_suffix": "spell_self",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 504159,
+      "target": "caster",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "504159 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + 1 = 1% ($s1; Spell.dbc); the aura adds to m_modMeleeHitChance and m_modSpellHitChance (StatSystem.cpp UpdateMeleeHitChances / UpdateSpellHitChances). Hit chance read before and after a real learn."
+    },
+    {
+      "spell": 504159,
+      "name": "Spirit of Battle (+1% party member hit chance)",
+      "kind": "metric_delta",
+      "variant": "melee_party",
+      "label_suffix": "melee_party",
+      "quote": "Increases chance to hit with all spells and attacks by $s1% for you and party and raid members.",
+      "trigger_spell": 60235,
+      "gate_spell": 504159,
+      "target": "caster",
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "observe_source": "504159 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 0 + 1 = 1% ($s1; Spell.dbc); the aura adds to m_modMeleeHitChance and m_modSpellHitChance (StatSystem.cpp UpdateMeleeHitChances / UpdateSpellHitChances). Hit chance read before and after a real learn.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 705361,
+      "name": "A Hero's Tale r1 (Energy regeneration +10%)",
+      "kind": "metric_delta",
+      "variant": "energy_regen",
+      "label_suffix": "energy_regen",
+      "quote": "Increases your Energy regeneration by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705361,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 50,
+      "expected": 55.0,
+      "expected_gain": 5.0,
+      "tolerance": 0.6,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705361 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT MiscValue 3 (Energy), BasePoints 9 + 1 = 10% ($s1; Spell.dbc); Player::UpdateEnergyRegen multiplies the 10 Energy/s base by the aura total. Both phases set Energy to 0 (phase_power) after the cast of the harmless instant 60235 and wait 5000 ms: 50 Energy gained without the talent, 55.0 with it after a real learn."
+    },
+    {
+      "spell": 707825,
+      "name": "A Hero's Tale r2 (Energy regeneration +20%)",
+      "kind": "metric_delta",
+      "variant": "energy_regen",
+      "label_suffix": "energy_regen",
+      "quote": "Increases your Energy regeneration by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707825,
+      "target": "caster",
+      "measure_actor": "caster",
+      "phase_power": [
+        3,
+        0,
+        0
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 50,
+      "expected": 60.0,
+      "expected_gain": 10.0,
+      "tolerance": 0.6,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707825 Effect[0] aura 110 SPELL_AURA_MOD_POWER_REGEN_PERCENT MiscValue 3 (Energy), BasePoints 19 + 1 = 20% ($s1; Spell.dbc); Player::UpdateEnergyRegen multiplies the 10 Energy/s base by the aura total. Both phases set Energy to 0 (phase_power) after the cast of the harmless instant 60235 and wait 5000 ms: 50 Energy gained without the talent, 60.0 with it after a real learn."
+    },
+    {
+      "spell": 504782,
+      "name": "Frontliner (movement speed +40% after a Sound of War)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Triggering a Sound of War now increases your movement speed by $505198s1%",
+      "trigger_spell": 574340,
+      "gate_spell": 504782,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.4,
+      "expected_gain": 0.3999999999999999,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "504782 Frontliner: HandleAscensionGuardianResourceCast casts 505198 on a 572612 cast; 505198 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 39 + 1 = 40% ($505198s1), DurationIndex 39 = 2000 ms. Caster run speed rate read 500 ms after the Ballad. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 504782,
+      "name": "Frontliner (allies within 20 yd gain +20% movement speed)",
+      "kind": "metric_delta",
+      "variant": "ally_speed",
+      "label_suffix": "ally_speed",
+      "quote": "and allies' within $505198a2 yds movement speed by $505198s2% for $505198d.",
+      "trigger_spell": 574340,
+      "gate_spell": 504782,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "expected_gain": 0.19999999999999996,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "505198 Effect[1] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 31, BasePoints 19 + 1 = 20% ($505198s2), EffectRadiusIndex 9 = 20 yd. A grouped ally at the spawn reads its run speed rate. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. ",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 705350,
+      "name": "Pied Piper (Ram damage aura after a Sound of War)",
+      "kind": "metric_delta",
+      "variant": "aura",
+      "label_suffix": "aura",
+      "quote": "Triggering a Sound of War now increases damage of your next Ram by $552780s1% for $552780d",
+      "trigger_spell": 574340,
+      "gate_spell": 705350,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 552780
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705350 Pied Piper: a 572612 cast casts 552780 on the caster (AscensionGuardianResources.cpp:111-112); 552780 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 19 + 1 = 20%, mask word 0 256 (Ram), DurationIndex 8 (Spell.dbc). The caster holds 552780 after the Ballad (0 before). Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 704539,
+      "name": "Echoes of War (a Sound of War grants an ally Echoes of War)",
+      "kind": "metric_delta",
+      "variant": "ally_echoes",
+      "label_suffix": "ally_echoes",
+      "quote": "Triggering a Sound of War now grants Echoes of War to nearby allies for $801778d.",
+      "trigger_spell": 574340,
+      "gate_spell": 704539,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 801778
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704539 Echoes of War: a 572612 cast casts 574338 (AscensionGuardianResources.cpp:113-114), Effect[0] trigger of 801778 on TARGET_UNIT_CASTER_AREA_RAID (radius index 9 = 20 yd, MaxAffectedTargets 25). A grouped ally at the spawn holds 801778 after the Ballad (0 before). Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. ",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 704525,
+      "name": "Into The Fray (a Sound of War casts the extra attack grant)",
+      "kind": "metric_delta",
+      "variant": "extra_attack",
+      "label_suffix": "extra_attack",
+      "quote": "Triggering a Sound of War now grants you an additional auto attack on your next swing.",
+      "trigger_spell": 574340,
+      "gate_spell": 704525,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707904
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704525 Into The Fray: a 572612 cast made without Hero's March / Song of Battle / Battle Drums casts 707904 on the caster (AscensionGuardianResources.cpp:108-110); 707904 Effect[0] SPELL_EFFECT_ADD_EXTRA_ATTACKS. Cast count of 707904 (ProcCounter) read on the caster. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 92107,
+      "name": "Tempo (a Ballad grants one stack of Tempo)",
+      "kind": "metric_delta",
+      "variant": "tempo_stack",
+      "label_suffix": "tempo_stack",
+      "quote": "Casting Ballads now grants Tempo, stacking $560514u times.",
+      "trigger_spell": 574340,
+      "gate_spell": 92107,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560514
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "92107 Tempo: HandleAscensionGuardianResourceCast casts 560514 on a Ballad cast; 560514 StackAmount 3 (Spell.dbc). One Ballad with no stack set before: 1 stack after, 0 before the learn. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 92107,
+      "name": "Tempo (the third stack is consumed and performs a Sound of War)",
+      "kind": "metric_delta",
+      "variant": "sow_cast",
+      "label_suffix": "sow_cast",
+      "quote": "Upon reaching 3 stacks of Tempo,",
+      "trigger_spell": 574340,
+      "gate_spell": 92107,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "92107 Tempo: at 3 stacks of 560514 the aura is removed and 572611 is cast, which triggers 572612 (AscensionGuardianResources.cpp:136-142). SPELL_GO count of 572612 on the caster, 0 without Tempo, 1 with it. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 92107,
+      "name": "Tempo (the third stack consumes the stacks)",
+      "kind": "metric_delta",
+      "variant": "sow_consume",
+      "label_suffix": "sow_consume",
+      "quote": "you consume them to perform a Sound of War,",
+      "trigger_spell": 574340,
+      "gate_spell": 92107,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560514
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "expected_gain": -2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "92107 Tempo: at 3 stacks 560514 is removed (RemoveAurasDueToSpell). Two stacks set before the Ballad: 2 without the talent (nothing consumes them), 0 with it. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 92107,
+      "name": "Tempo (Sound of War strikes the enemy)",
+      "kind": "metric_delta",
+      "variant": "sow_strike",
+      "label_suffix": "sow_strike",
+      "quote": "you consume them to perform a Sound of War, striking all enemies within $572612a1 yds",
+      "trigger_spell": 574340,
+      "gate_spell": 92107,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572612,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "572612 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE with TARGET_UNIT_SRC_AREA_ENEMY around the caster (radius index 14). Hits of 572612 on the dummy 3 yd away: 0 without Tempo, 1 with it. Fixture (not the claim): Tempo 92107 held by harness set_aura and two stacks of Tempo 560514 set before each Ballad of the Conqueror 574340 cast, so the Ballad (HandleAscensionGuardianResourceCast, AscensionGuardianResources.cpp:134-142) takes Tempo to 3, consumes it and casts Sound of War 572611 -> 572612. "
+    },
+    {
+      "spell": 705318,
+      "kind": "hit_ratio",
+      "variant": "sow_damage",
+      "label_suffix": "sow_damage",
+      "name": "Soundwave (Sound of War damage +15%)",
+      "quote": "Increases the damage dealt by Sound of War by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 572612,
+      "cast_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "cast_wait_ms": 1600,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            92107,
+            1
+          ],
+          [
+            560514,
+            2
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          705318
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            92107,
+            1
+          ],
+          [
+            560514,
+            2
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "705318 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 14 + 1 = 15% ($s1; Spell.dbc) on SpellClassMask word 2 65536 = SpellFamilyFlags[2] of Sound of War 572612. 572612 is performed by a Ballad of the Conqueror 574340 cast at 3 stacks of Tempo (Tempo 92107 and two 560514 stacks set before every cast by harness set_aura, the fixture); its non-critical hits at the dummy are averaged in a control arm without 705318 and a treatment arm after a real learn; spell penetration 823764 on the caster, attack power fixture 20000."
+    },
+    {
+      "spell": 704533,
+      "name": "Minstrel (one Ballad: melee haste +3%)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Casting a Ballad now increases your haste by $704534s1%,",
+      "trigger_spell": 574340,
+      "gate_spell": 704533,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2233.0097,
+      "expected_gain": -66.99029999999993,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704533 Minstrel Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 704534 (ProcChance 100); 704534 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 2 + 1 = 3% per stack ($704534s1), StackAmount 3 ($704534u), DurationIndex 31. Inspiration main hand 2027 speed 2300 ms moves to 2300 / 1.03 500 ms after one Ballad of the Conqueror 574340, 2300 ms before the learn."
+    },
+    {
+      "spell": 704533,
+      "name": "Minstrel (three Ballads stack Minstrel to 3)",
+      "kind": "metric_delta",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "stacking $704534u times,",
+      "trigger_spell": 574340,
+      "gate_spell": 704533,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 704534
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704533 Minstrel Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 704534 (ProcChance 100); 704534 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, BasePoints 2 + 1 = 3% per stack ($704534s1), StackAmount 3 ($704534u), DurationIndex 31. Two setup Ballads 1600 ms apart then the timed Ballad: 704534 reads 3 stacks after the learn, 0 before it.",
+      "setup_casts": [
+        574340,
+        574340
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 572821,
+      "kind": "metric_delta",
+      "variant": "heal_debuff",
+      "label_suffix": "heal_debuff",
+      "name": "Harrowing Melody (reduces enemies' healing received)",
+      "quote": "and reducing all healing received by enemies within $a1 yds by $s1% for $d.",
+      "trigger_spell": 572821,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "setup_actor_aura": 803130,
+      "metric": "aura",
+      "fields": {
+        "spell": 572821,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572821 Effect[0] SPELL_EFFECT_APPLY_AURA aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints -31 + 1 = -30% ($s1), TARGET_UNIT_SRC_AREA_ENEMY radius index 13 (Spell.dbc), CasterAuraSpell Line Formation 803130 set by harness set_aura (the gate fixture, not the claim). The dummy 3 yd away holds 572821 from the caster after a real cast (0 before)."
+    },
+    {
+      "spell": 572821,
+      "kind": "hit_ratio",
+      "variant": "next_ballad_damage",
+      "label_suffix": "next_ballad_damage",
+      "name": "Harrowing Melody (the next Ballad deals 50% more damage)",
+      "quote": "and deals $572820s2% increased damage.",
+      "expected": 1.5,
+      "observe_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            572820,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "observe_source": "572820 Harrowing Taste (triggered by 572821 Effect[2]) Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 49 + 1 = 50% ($572820s2) on SpellClassMask word 2 4104 = the Ballads (574340 SpellFamilyFlags[2] 4096). 572820 is set on the caster by harness set_aura before every treatment cast (the Melody's own cast is proven by its gate); non-critical Ballad of the Conqueror hits averaged with and without it."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 574340,
+      "gate_spell": 505228,
+      "target": "dummy",
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "spell": 505228,
+      "name": "Knight's Song (a Ballad grants a grouped ally Knight's Song)",
+      "variant": "ally_aura",
+      "label_suffix": "ally_aura",
+      "quote": "Casting a Ballad now grants allies Knight's Song.",
+      "metric": "aura",
+      "fields": {
+        "spell": 807460
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "observe_source": "505228 Knight's Song Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 807460 on a Ballad cast (ProcChance 100); 807460 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1 (Armor), BasePoints 399 + 1 = 400 plus RealPointsPerLevel 25 x (60 - SpellLevel 30) = 750 (SpellInfo::CalcValue, per-level points as M-2-6 item 3), radius index 12. A grouped ally at the spawn holds 807460 after one Ballad (0 before the learn)."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 574340,
+      "gate_spell": 505228,
+      "target": "dummy",
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "spell": 505228,
+      "name": "Knight's Song (armor of the ally +1150)",
+      "variant": "ally_armor",
+      "label_suffix": "ally_armor",
+      "quote": "Casting a Ballad now grants allies Knight's Song.",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 207,
+      "expected": 1357,
+      "expected_gain": 1150,
+      "tolerance": 2,
+      "observe_source": "505228 Knight's Song Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 807460 on a Ballad cast (ProcChance 100); 807460 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1 (Armor), BasePoints 399 + 1 = 400 plus RealPointsPerLevel 25 x (60 - SpellLevel 30) = 750 (SpellInfo::CalcValue, per-level points as M-2-6 item 3), radius index 12. Ally armor 207 (measured by the harness before the learn, p05 2026-12-03) gains 1150 = 400 + 25 x 30 after one Ballad; the tooltip $m1 reads 400 (text-align, status 2)."
+    },
+    {
+      "spell": 505201,
+      "kind": "hit_ratio",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "name": "War's Muse (melee critical damage +20%)",
+      "quote": "Increases your critical damage by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          505201
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 30,
+      "parts": 1,
+      "void_on_cast_failure": true,
+      "expected_source": "505201 War's Muse Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools), BasePoints 19 + 1 = 20% ($s1; Spell.dbc). Bonus-only scaling as the other crit-damage claims of the class (ADR 1441): a forced melee critical hit does 2.00x of the plain hit, 20% scales the 100% bonus: 2.2x, mean ratio 1.10 of forced-critical Broad Sweep 504182 hits at the dummy without and with 505201 learned."
+    },
+    {
+      "spell": 505201,
+      "kind": "hit_ratio",
+      "variant": "spell_crit",
+      "label_suffix": "spell_crit",
+      "name": "War's Muse (spell critical damage +20%)",
+      "quote": "Increases your critical damage by $s1%.",
+      "expected": 1.1,
+      "observe_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          505201
+        ]
+      },
+      "critical": true,
+      "force_crit": "weapon",
+      "trials": 20,
+      "parts": 1,
+      "void_on_cast_failure": true,
+      "expected_source": "505201 War's Muse Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools), BasePoints 19 + 1 = 20% ($s1; Spell.dbc). Bonus-only scaling as the other crit-damage claims of the class (ADR 1441): Ballad of the Conqueror 574340 has DmgClass 2 (SPELL_DAMAGE_CLASS_MELEE, Spell.dbc), so its critical hit (forced through force_crit weapon, ADR 1456) does 2.00x of the plain hit and the 20% scales the 100% bonus: 2.2x, mean ratio 1.10 of forced-critical Ballad hits at the dummy without and with 505201 learned."
+    },
+    {
+      "spell": 803963,
+      "kind": "cast_state",
+      "name": "Liberation (usable while stunned)",
+      "quote": "Usable while stunned, feared, or polymorphed.",
+      "state_aura": 56,
+      "control_spell": 801774,
+      "blocked_result": 108
+    },
+    {
+      "spell": 801774,
+      "name": "Hero's March (auto attacks trigger Sound of War)",
+      "kind": "metric_delta",
+      "variant": "sow_swings",
+      "label_suffix": "sow_swings",
+      "quote": "Beat the drums of war, causing your auto attacks to trigger a Sound of War",
+      "attack_swings": 5,
+      "gate_spell": 801774,
+      "gate_cast": true,
+      "trigger_spell": 572612,
+      "target": "dummy",
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "after_at_least": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801774 Hero's March Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 572612 (ProcChance 100) and Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($s2), DurationIndex 8 = 15000 ms; the 801774 proc on an auto attack casts 572612 (AscensionGuardianEvents.cpp:204-207). Five reference swing intervals (11500 ms) of auto attacks at the dummy: 0 casts of 572612 uncast, at least 5 (one per auto attack, 2300 ms main hand, faster under the haste) after a real cast of 801774."
+    },
+    {
+      "spell": 801774,
+      "name": "Hero's March (haste +15%)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "and increasing your haste by $s2% for $d.",
+      "trigger_spell": 801774,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2000.0,
+      "expected_gain": -300.0,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801774 Hero's March Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 572612 (ProcChance 100) and Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($s2), DurationIndex 8 = 15000 ms; the 801774 proc on an auto attack casts 572612 (AscensionGuardianEvents.cpp:204-207). Inspiration main hand 2027 speed 2300 ms reads 2300 uncast and 2300 / 1.15 = 2000 500 ms after the cast."
+    },
+    {
+      "spell": 801774,
+      "name": "Hero's March (does not work with Into The Fray)",
+      "kind": "metric_delta",
+      "variant": "itf_excluded",
+      "label_suffix": "itf_excluded",
+      "quote": "Beat the drums of war, causing your auto attacks to trigger a Sound of War",
+      "attack_swings": 5,
+      "gate_spell": 801774,
+      "gate_cast": true,
+      "trigger_spell": 572612,
+      "target": "dummy",
+      "phase_auras": [
+        [
+          704525,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707904
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "801774 Hero's March Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 572612 (ProcChance 100) and Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($s2), DurationIndex 8 = 15000 ms; the 801774 proc on an auto attack casts 572612 (AscensionGuardianEvents.cpp:204-207). Into The Fray 704525 is held by harness set_aura in both phases (a Sound of War triggered by 801774 must not cast the extra attack grant 707904: AscensionGuardianResources.cpp:108-110 excludes sources 801774, 803524, 803956 and 570759). The same swings make Sound of War casts (the sow_swings variant, at least 5 in the same layout); the cast count of 707904 reads 0 in both phases."
+    },
+    {
+      "spell": 803956,
+      "name": "Song of Battle (a Sound of War every 1.5 sec)",
+      "kind": "metric_delta",
+      "variant": "ticks",
+      "label_suffix": "ticks",
+      "quote": "Every $T1 sec you emanate Sounds of War,",
+      "trigger_spell": 803956,
+      "target": "dummy",
+      "cast_in_before": false,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803956 Song of Battle Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 572612, EffectAmplitude 1500 ms ($T1), DurationIndex 8 = 15000 ms; on a natural expiry 572329 is cast (AscensionGuardianCompletion.cpp:179-181), Effect[0] aura 12 SPELL_AURA_MOD_STUN with TARGET_UNIT_SRC_AREA_ENEMY radius index 14, DurationIndex 35 = 4000 ms. 5000 ms after the cast the ticks at 1500, 3000 and 4500 ms have cast 572612 (3), 0 before the cast."
+    },
+    {
+      "spell": 803956,
+      "name": "Song of Battle (stuns the enemies when it expires)",
+      "kind": "metric_delta",
+      "variant": "stun_expiry",
+      "label_suffix": "stun_expiry",
+      "quote": "Upon expiration, stun all enemies within $572329a1 yds for $572329d.",
+      "trigger_spell": 803956,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803956 Song of Battle Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 572612, EffectAmplitude 1500 ms ($T1), DurationIndex 8 = 15000 ms; on a natural expiry 572329 is cast (AscensionGuardianCompletion.cpp:179-181), Effect[0] aura 12 SPELL_AURA_MOD_STUN with TARGET_UNIT_SRC_AREA_ENEMY radius index 14, DurationIndex 35 = 4000 ms. The dummy 3 yd away reads stunned 0 before the cast and 1 at 16000 ms (the song expired at 15000 ms, the stun lasts until 19000 ms)."
+    },
+    {
+      "spell": 803956,
+      "name": "Song of Battle (does not work with Into The Fray)",
+      "kind": "metric_delta",
+      "variant": "itf_excluded",
+      "label_suffix": "itf_excluded",
+      "quote": "Every $T1 sec you emanate Sounds of War,",
+      "trigger_spell": 803956,
+      "target": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          704525,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707904
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803956 Song of Battle Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 572612, EffectAmplitude 1500 ms ($T1), DurationIndex 8 = 15000 ms; on a natural expiry 572329 is cast (AscensionGuardianCompletion.cpp:179-181), Effect[0] aura 12 SPELL_AURA_MOD_STUN with TARGET_UNIT_SRC_AREA_ENEMY radius index 14, DurationIndex 35 = 4000 ms. Into The Fray 704525 held by harness set_aura; its 707904 grant is excluded for a Sound of War triggered by 803956 (AscensionGuardianResources.cpp:108-110). 5000 ms after the cast 3 Sounds of War were cast (ticks variant) and the 707904 cast count reads 0."
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Spellwarding: magic resistance +20)",
+      "kind": "metric_delta",
+      "variant": "spellwarding",
+      "label_suffix": "spellwarding",
+      "quote": "Placing a Standard now causes you to unleash an additional unique effect.",
+      "trigger_spell": 500547,
+      "gate_spell": 705320,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705320 Field Commander is a known passive; spell_ascension_guardian_standard (AscensionGuardianStandards.cpp:RequireFieldCommander) prevents Effect[2] (the unique-effect trigger) of every Standard cast unless the caster holds 705320. The Standard 500547 is cast at the caster (Standard); Effect[2] triggers 562371. 562371 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126 (magic schools), BasePoints 19 + 1 = 20 ($s1), radius index 23. Fire resistance of the caster reads 0 without and 20 with 705320."
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Rallying: movement speed +15%)",
+      "kind": "metric_delta",
+      "variant": "rallying",
+      "label_suffix": "rallying",
+      "quote": "Placing a Standard now causes you to unleash an additional unique effect.",
+      "trigger_spell": 500263,
+      "gate_spell": 705320,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.15,
+      "expected_gain": 0.1499999999999999,
+      "tolerance": 0.005,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705320 Field Commander is a known passive; spell_ascension_guardian_standard (AscensionGuardianStandards.cpp:RequireFieldCommander) prevents Effect[2] (the unique-effect trigger) of every Standard cast unless the caster holds 705320. The Standard 500263 is cast at the caster (Standard); Effect[2] triggers 562373. 562373 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 14 + 1 = 15% ($s1). The caster run speed rate reads 1.0 without and 1.15 with 705320."
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Valiance: healing received +5%)",
+      "kind": "metric_delta",
+      "variant": "valiance",
+      "label_suffix": "valiance",
+      "quote": "Placing a Standard now causes you to unleash an additional unique effect.",
+      "trigger_spell": 803936,
+      "gate_spell": 705320,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 562377
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705320 Field Commander is a known passive; spell_ascension_guardian_standard (AscensionGuardianStandards.cpp:RequireFieldCommander) prevents Effect[2] (the unique-effect trigger) of every Standard cast unless the caster holds 705320. The Standard 803936 is cast at the caster (Standard); Effect[2] triggers 562377. 562377 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 4 + 1 = 5% ($s1). The caster holds 562377 with 705320 (0 without; the amount is not measured)."
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Might: enemy Armor -15%)",
+      "kind": "metric_delta",
+      "variant": "might",
+      "label_suffix": "might",
+      "quote": "Placing a Standard now causes you to unleash an additional unique effect.",
+      "trigger_spell": 706805,
+      "gate_spell": 705320,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 562372,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705320 Field Commander is a known passive; spell_ascension_guardian_standard (AscensionGuardianStandards.cpp:RequireFieldCommander) prevents Effect[2] (the unique-effect trigger) of every Standard cast unless the caster holds 705320. The Standard 706805 is cast at the caster (Standard); Effect[2] triggers 562372. 562372 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT MiscValue 1 (Armor), BasePoints -16 + 1 = -15%, TARGET_UNIT_SRC_AREA_ENEMY radius index 23. The dummy 3 yd away holds 562372 from the caster with 705320 (0 without; the amount is not measured).",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Recovery: enemy attack speed -15%)",
+      "kind": "metric_delta",
+      "variant": "recovery",
+      "label_suffix": "recovery",
+      "quote": "Placing a Standard now causes you to unleash an additional unique effect.",
+      "trigger_spell": 500260,
+      "gate_spell": 705320,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 562374,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705320 Field Commander is a known passive; spell_ascension_guardian_standard (AscensionGuardianStandards.cpp:RequireFieldCommander) prevents Effect[2] (the unique-effect trigger) of every Standard cast unless the caster holds 705320. The Standard 500260 is cast at the caster (Standard); Effect[2] triggers 562374. 562374 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_ENEMY aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints -16 + 1 = -15%, radius index 23. The dummy 3 yd away holds 562374 from the caster with 705320 (0 without; the amount is not measured).",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Supremacy: enemies critically struck +3%)",
+      "kind": "metric_delta",
+      "variant": "supremacy",
+      "label_suffix": "supremacy",
+      "quote": "Placing a Standard now causes you to unleash an additional unique effect.",
+      "trigger_spell": 800346,
+      "gate_spell": 705320,
+      "target": "dummy",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 562376,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705320 Field Commander is a known passive; spell_ascension_guardian_standard (AscensionGuardianStandards.cpp:RequireFieldCommander) prevents Effect[2] (the unique-effect trigger) of every Standard cast unless the caster holds 705320. The Standard 800346 is cast at the caster (Standard); Effect[2] triggers 562376. 562376 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_ENEMY aura 179 SPELL_AURA_MOD_ATTACKER_SPELL_CRIT_CHANCE BasePoints 2 + 1 = 3%, radius index 23. The dummy 3 yd away holds 562376 from the caster with 705320 (0 without; the amount is not measured).",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 505200,
+      "name": "You Shall Not Fall! (the Standard of Valiance covers the caster with 525043)",
+      "kind": "metric_delta",
+      "variant": "standard_aura",
+      "label_suffix": "standard_aura",
+      "quote": "While standing in your Standard of Valiance, allies have a $525043s1% increased chance to resist stun and grip effects.",
+      "trigger_spell": 803936,
+      "gate_spell": 505200,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 525043
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Valiance 803936 Effect[0] SPELL_EFFECT_SUMMON of creature 60062 whose AI casts its field spell 501543 and, when the owner holds the talent, the persistent area aura of the talent (RefreshTalents, AscensionGuardianStandards.cpp:96-110). 525043 Effect[0] and Effect[1] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE (MiscValue 12 stun and 6 grip) BasePoints -21 + 1 = -20, radius index 14. The caster, standing at the Standard, holds 525043 2500 ms after the cast with 505200 learned, 0 without. Current server behaviour only: the sign of the amount is the owner question Q-gd-1 (status 5)."
+    },
+    {
+      "spell": 806142,
+      "name": "Stand Your Ground! (the Standard of Valiance covers the caster with 524981)",
+      "kind": "metric_delta",
+      "variant": "standard_aura",
+      "label_suffix": "standard_aura",
+      "quote": "While standing in your Standard of Valiance, your allies' Physical damage taken is reduced by $524981s1%.",
+      "trigger_spell": 803936,
+      "gate_spell": 806142,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "aura",
+      "fields": {
+        "spell": 524981
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "Standard of Valiance 803936 Effect[0] SPELL_EFFECT_SUMMON of creature 60062 whose AI casts its field spell 501543 and, when the owner holds the talent, the persistent area aura of the talent (RefreshTalents, AscensionGuardianStandards.cpp:96-110). 524981 Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 1 (Physical), BasePoints -11 + 1 = -10%, radius index 14. The caster holds 524981 2500 ms after the cast with 806142 learned, 0 without (the amount is not measured)."
+    },
+    {
+      "spell": 500259,
+      "name": "Banner of Swiftness (haste +5% for the caster)",
+      "kind": "metric_delta",
+      "variant": "haste_self",
+      "label_suffix": "haste_self",
+      "quote": "Attach a Banner of Swiftness to your back, increasing the haste of party and raid members within $800704a1 yds by $800704s1%.",
+      "trigger_spell": 500259,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2190.4762,
+      "expected_gain": -109.52379999999994,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500259 Banner of Swiftness is cast on the caster (Effect[0] triggers 800704, Effect[1] periodic trigger of 800704 every 2001 ms); 800704 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($800704s1), radius index 23 (Spell.dbc). Inspiration main hand 2027 speed speed 2300 ms reads 2300 uncast and 2300 / 1.05 after the cast; the ally weapon reads 2200 ms (measured by the harness uncast, p10 2026-12-03) and 2200 / 1.05. Read on the caster."
+    },
+    {
+      "spell": 500259,
+      "name": "Banner of Swiftness (haste +5% for a grouped ally at the spawn)",
+      "kind": "metric_delta",
+      "variant": "haste_ally",
+      "label_suffix": "haste_ally",
+      "quote": "Attach a Banner of Swiftness to your back, increasing the haste of party and raid members within $800704a1 yds by $800704s1%.",
+      "trigger_spell": 500259,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2200,
+      "expected": 2095.2381,
+      "expected_gain": -104.76189999999997,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500259 Banner of Swiftness is cast on the caster (Effect[0] triggers 800704, Effect[1] periodic trigger of 800704 every 2001 ms); 800704 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 4 + 1 = 5% ($800704s1), radius index 23 (Spell.dbc). Inspiration main hand 2027 speed speed 2300 ms reads 2300 uncast and 2300 / 1.05 after the cast; the ally weapon reads 2200 ms (measured by the harness uncast, p10 2026-12-03) and 2200 / 1.05. Read on a grouped ally at the spawn.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 500261,
+      "name": "Banner of Conquest (critical strike chance +5% for the caster)",
+      "kind": "metric_delta",
+      "variant": "crit_self",
+      "label_suffix": "crit_self",
+      "quote": "Attach a Banner of Conquest to your back, increasing the critical strike chance of party and raid members within $500264a1 yds by $500264s1%.",
+      "trigger_spell": 500261,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 5.2131,
+      "expected": 10.2131,
+      "expected_gain": 5.000000000000001,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500261 Banner of Conquest is cast on the caster (Effect[0] triggers 500264); 500264 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 4 + 1 = 5% ($500264s1), radius index 23 (Spell.dbc). Critical strike chance (refreshed read, reference 5.2131 as the other Guardian crit entries) 5 points higher 1500 ms after the cast. melee_crit_chance_refreshed read on the caster."
+    },
+    {
+      "spell": 500261,
+      "name": "Banner of Conquest (critical strike chance +5% for a grouped ally at the spawn)",
+      "kind": "metric_delta",
+      "variant": "crit_ally",
+      "label_suffix": "crit_ally",
+      "quote": "Attach a Banner of Conquest to your back, increasing the critical strike chance of party and raid members within $500264a1 yds by $500264s1%.",
+      "trigger_spell": 500261,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 5.2131,
+      "expected": 10.2131,
+      "expected_gain": 5.000000000000001,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500261 Banner of Conquest is cast on the caster (Effect[0] triggers 500264); 500264 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 4 + 1 = 5% ($500264s1), radius index 23 (Spell.dbc). Critical strike chance (refreshed read, reference 5.2131 as the other Guardian crit entries) 5 points higher 1500 ms after the cast. melee_crit_chance_refreshed read on a grouped ally at the spawn.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 706410,
+      "name": "Song of Steel (attack power +145 for the caster)",
+      "kind": "metric_delta",
+      "variant": "ap_self",
+      "label_suffix": "ap_self",
+      "quote": "Boost the morale of party and raid members, increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 706410,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 145,
+      "expected_gain": 145,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706410 Song of Steel Effect[0] SPELL_EFFECT_APPLY_AURA aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT BasePoints 144 + 1 = 145 ($s1), target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 287 (Spell.dbc). attack_power read on the caster."
+    },
+    {
+      "spell": 706410,
+      "name": "Song of Steel (attack power +145 for a grouped ally at the spawn)",
+      "kind": "metric_delta",
+      "variant": "ap_ally",
+      "label_suffix": "ap_ally",
+      "quote": "Boost the morale of party and raid members, increasing their attack or spell power by $s1 for $d.",
+      "trigger_spell": 706410,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 145,
+      "expected_gain": 145,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706410 Song of Steel Effect[0] SPELL_EFFECT_APPLY_AURA aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT BasePoints 144 + 1 = 145 ($s1), target 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 287 (Spell.dbc). attack_power read on a grouped ally at the spawn.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 520835,
+      "name": "Champion's Presence (haste +30% for the caster)",
+      "kind": "metric_delta",
+      "variant": "haste_self",
+      "label_suffix": "haste_self",
+      "quote": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+      "trigger_spell": 520835,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 1769.2308,
+      "expected_gain": -530.7692,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520835 Champion's Presence Effect[1] SPELL_EFFECT_APPLY_AURA aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = 30 ($s1), target B 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 12 (Spell.dbc). attack_time_ms read on the caster."
+    },
+    {
+      "spell": 520835,
+      "name": "Champion's Presence (haste +30% for a grouped ally at the spawn)",
+      "kind": "metric_delta",
+      "variant": "haste_ally",
+      "label_suffix": "haste_ally",
+      "quote": "Enrage all nearby allies, increasing their haste by $s1% for $d.",
+      "trigger_spell": 520835,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2200,
+      "expected": 1692.3077,
+      "expected_gain": -507.69229999999993,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520835 Champion's Presence Effect[1] SPELL_EFFECT_APPLY_AURA aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 29 + 1 = 30 ($s1), target B 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 12 (Spell.dbc). attack_time_ms read on a grouped ally at the spawn.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
     }
   ],
   "player_observations": [],
