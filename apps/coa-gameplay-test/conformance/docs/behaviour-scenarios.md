@@ -2703,6 +2703,8 @@ Options with a module:
   reading and at or above its floor, for a decay without a stated rate (ADR 0738)
 - [`refill_power_after_setup_casts`](metric_delta_options/refill_power_after_setup_casts.md): the caster's power set to
   `cast_power` after every setup cast, refused for a claim about a resource (ADR 1207)
+- [`summoned_pet_power`](metric_delta_options/summoned_pet_power.md): the current pet's power set after the last setup
+  cast of each phase, before the trigger and the read (ADR 1482, provisional)
 - [`second_strike`](metric_delta_options/second_strike.md): a second strike no table avoids after the treatment
   cast, the state it meets read first, a missing state or strike is unmeasured (ADR 1222, provisional)
 - [`without_item`](metric_delta_options/without_item.md): destroys the equipped item (and resets the trigger's

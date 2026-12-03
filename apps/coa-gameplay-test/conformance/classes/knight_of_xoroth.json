@@ -7775,6 +7775,114 @@
       "kind": "metric_delta",
       "weapon_set": "Hellfire",
       "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 12000,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (the imp's Lesser Pestilence restores 445 mana every 5 sec)",
+      "variant": "lesser_mana",
+      "label_suffix": "lesser_mana",
+      "quote": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+      "gate_spell": 300398,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 806962,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 890,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:599-608: casting Pestilence of Apocalypse 804786 with 300398 known and the Greater Imp (pet entry 510100) present casts Lesser Pestilence 806962 on the imp. 806962 Effect[1] aura 24 PERIODIC_ENERGIZE (MiscValue 0, mana), BasePoints 144 + 1 = 145, RealPointsPerLevel 10, SpellLevel 30, no MaxLevel: 145 + 10 x (60 - 30) = 445 per tick (the C0 effect_value read 445), amplitude 5000 ms ($t2). DurationIndex 21 is permanent, and HandlePeriodicEnergizeAuraTick skips a permanent aura's tick at full power (SpellAuraEffects.cpp), so the imp's mana is set to 0 after its summon in both phases (summoned_pet_power). Read 12000 ms after the trigger: ticks at 5000 and 10000 ms, 2 x 445 = 890 mana energized on the imp; 0 without 300398.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "summoned_pet_power": {
+        "power": 0,
+        "value": 0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 12000,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (the imp's Lesser Pestilence ticks every 5 sec)",
+      "variant": "lesser_ticks",
+      "label_suffix": "lesser_ticks",
+      "quote": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+      "gate_spell": 300398,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 806962,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:599-608: casting Pestilence of Apocalypse 804786 with 300398 known and the Greater Imp (pet entry 510100) present casts Lesser Pestilence 806962 on the imp. 806962 Effect[1] aura 24 PERIODIC_ENERGIZE (MiscValue 0, mana), BasePoints 144 + 1 = 145, RealPointsPerLevel 10, SpellLevel 30, no MaxLevel: 145 + 10 x (60 - 30) = 445 per tick (the C0 effect_value read 445), amplitude 5000 ms ($t2). DurationIndex 21 is permanent, and HandlePeriodicEnergizeAuraTick skips a permanent aura's tick at full power (SpellAuraEffects.cpp), so the imp's mana is set to 0 after its summon in both phases (summoned_pet_power). Read 12000 ms after the trigger: ticks at 5000 and 10000 ms, 2 energize ticks on the imp (a 3 s or 10 s interval would read 3 or 1); 0 without 300398.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "summoned_pet_power": {
+        "power": 0,
+        "value": 0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
       "trigger_spell": 520661,
       "wait_ms": 10500,
       "expire_ms": 500,
