@@ -9410,6 +9410,7 @@ class ScriptHitSpec:
     trial_position: tuple[int, float, float, float, float] | None = None
     level_points: bool = False
     hand: str | None = None
+    target_entry: int | None = None
 
 
 def script_hit_label(spec: ScriptHitSpec) -> str:
@@ -9470,6 +9471,10 @@ def script_hit_validate(spec: ScriptHitSpec):
                          f'their timing needs them')
     if spec.trial_position is not None and (spec.receiver != TARGET or not spec.casts):
         raise ValueError(f'{spec.spell} script_hit trial_position restores a caster that casts at the dummy receiver')
+    if spec.target_entry is not None and (type(spec.target_entry) is not int or spec.target_entry < 1
+                                          or spec.receiver != TARGET):
+        raise ValueError(f'{spec.spell} script_hit target_entry {spec.target_entry!r} replaces the creature entry of '
+                         f'the dummy receiver with a positive entry')
 
 
 def script_hit_clean_start(spec: ScriptHitSpec, trial: int) -> list[dict]:
@@ -9658,6 +9663,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
     distance = dummy_placement(records, spec.spell, spec.dummy_distance, dummy_cast)
     creatures = ([creature_fixture(class_file, distance)] if spec.receiver == TARGET
                  or any(target == TARGET for _, target in spec.casts) else [])
+    if spec.target_entry is not None:
+        creatures[0]['entry'] = spec.target_entry
     if spec.strike_spell:
         creatures.append({'id': STRIKER, 'owner': CASTER, 'entry': spec.striker_entry, 'level': class_file['level'],
                           'health': STRIKER_HEALTH, 'distance': STRIKER_DISTANCE, 'stationary': True})
@@ -9705,6 +9712,7 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
                        f'arms, {"after the casts" if spec.receiver_auras_after_casts else "before the casts"}.'
                        if spec.receiver_auras else '')
                     + (dummy_placement_text(distance) if creatures else '')
+                    + (f' The dummy is creature entry {spec.target_entry}.' if spec.target_entry is not None else '')
                     + (f' {spec.contract_note}' if spec.contract_note else '')
                     + (f' Each treatment trial reads the {spec.hit_spell} casts of its creature {spec.caster_entry} '
                        f'before its last cast and after its settle, which must differ by {spec.strikes_per_cast}; the '
@@ -9758,6 +9766,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
         record['value_rolls'] = True
     if spec.level_points:
         record['level_points'] = True
+    if spec.target_entry is not None:
+        record['target_entry'] = spec.target_entry
     if spec.strikes_per_cast is not None:
         record['strikes'] = script_hit_strikes_record(spec, label)
     return scenario, [Expectation(label, 'hit_mean', spec.spell, spec.hit_spell, 0, ' | '.join(model.displayed), rule,
@@ -9799,7 +9809,7 @@ def script_hit_spec(entry: dict) -> ScriptHitSpec:
                          None if 'stacks_read_before_removal' not in entry
                          else tuple(int(value) for value in entry['stacks_read_before_removal']),
                          script_hit_trial_position(entry),
-                         entry.get('level_points', False) is True, entry.get('hand'))
+                         entry.get('level_points', False) is True, entry.get('hand'), entry.get('target_entry'))
 
 
 def script_hit_trial_position(entry: dict) -> tuple[int, float, float, float, float] | None:

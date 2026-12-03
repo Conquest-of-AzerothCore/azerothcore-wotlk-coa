@@ -1836,6 +1836,10 @@ casts, for a cast that moves the caster (Fel Torpedo 500610 dashes it 10 yd thro
 caster's `position_x` and `position_y` are then asserted within 0.5 yd (`within_ms` 2000, labels `SETUP position`),
 so a trial whose caster is not back fails the run, and the dummy's position is read. It needs casts and the dummy
 `receiver`; the judged expectation is unchanged.
+`target_entry` (a positive `creature_template` entry; ADR 1499, provisional) replaces the creature entry of the dummy
+receiver, as `crit_guarantee` and `metric_delta` do, for a hit whose script reads the receiver's creature type (Spiked
+Chains 704987: "increased by $s2% on Humanoids"); the entry author cites the entry's `creature_template.type`, and
+`multiplier` carries the stated factor. It needs the dummy `receiver`; the hit model is unchanged.
 `multiplier` judges the mean hit against that share of the tooltip figure, for a script that splits the figure over
 several hits (0.5 for two hits per leap); `contract_note` adds the reason to the scenario contract (Houndmaster
 705450 `one_leap`: one cast, one hound, one leap, a window under the 20 s auto-leap).
