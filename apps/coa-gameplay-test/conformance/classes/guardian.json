@@ -4260,6 +4260,112 @@
       "metric": "cast_failure",
       "before_expected": 0,
       "expected": 0
+    },
+    {
+      "spell": 802870,
+      "name": "Grand Entrance (immune to root while leaping)",
+      "kind": "immunity",
+      "variant": "root",
+      "label_suffix": "root",
+      "quote": "becoming immune to crowd control effects",
+      "aura": 803293,
+      "cast_target": "dummy",
+      "target": "caster",
+      "effects": [
+        {
+          "spell": 47021,
+          "words": "crowd control"
+        }
+      ],
+      "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). Fixture 47021 applied by the dummy at the caster before, during and after the leap carrier 803293; the mask 1735 holds root (7), silence (9), sleep (10), charm (1), disorient (2), grip (6)."
+    },
+    {
+      "spell": 802870,
+      "name": "Grand Entrance (immune to stun while leaping)",
+      "kind": "immunity",
+      "variant": "stun",
+      "label_suffix": "stun",
+      "quote": "becoming immune to crowd control effects",
+      "aura": 803293,
+      "cast_target": "dummy",
+      "target": "caster",
+      "effects": [
+        {
+          "spell": 56,
+          "words": "crowd control"
+        }
+      ],
+      "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). Fixture 56 applied by the dummy at the caster before, during and after the leap carrier 803293; the mask 1735 holds root (7), silence (9), sleep (10), charm (1), disorient (2), grip (6)."
+    },
+    {
+      "spell": 802870,
+      "name": "Grand Entrance (landing damage)",
+      "kind": "metric_delta",
+      "variant": "landing_3000",
+      "label_suffix": "landing_3000",
+      "quote": "Upon landing, deal $802874s1% Weapon Damage to enemies in the impact area,",
+      "trigger_spell": 802870,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802874,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_at_least": 1,
+      "after_at_most": 3,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). spell_damage_count of 802874 from the caster on the dummy 3000 ms after the leap cast: at least one landing hit."
+    },
+    {
+      "spell": 802870,
+      "name": "Grand Entrance (landing damage)",
+      "kind": "metric_delta",
+      "variant": "landing_5000",
+      "label_suffix": "landing_5000",
+      "quote": "Upon landing, deal $802874s1% Weapon Damage to enemies in the impact area,",
+      "trigger_spell": 802870,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802874,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "after_at_least": 1,
+      "after_at_most": 3,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802870 Grand Entrance Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED of 802871 (the leap), Effect[1] SPELL_EFFECT_TRIGGER_SPELL of 803293 whose Effect[2] aura 147 SPELL_AURA_MECHANIC_IMMUNITY_MASK MiscValue 1735 (Spell.dbc); 802874 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 399 + 1 = 400% ($802874s1). spell_damage_count of 802874 from the caster on the dummy 5000 ms after the leap cast: at least one landing hit."
     }
   ],
   "player_observations": [],
