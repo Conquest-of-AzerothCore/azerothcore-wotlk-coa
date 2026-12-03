@@ -1,0 +1,65 @@
+{
+  "schema":  1,
+  "name":  "Quillscale Murloc 9960784 stands on the Fading Shore camp\u0027s reachable ground (#14266)",
+  "contract":  [
+           "#14266: a Quillscale Murloc near the Fading Shore camp neither attacked nor could be attacked. Spawn 9960784",
+           "(entry 164429) stood at z 10.208 on an isolated 3-polygon navmesh island 9 yd above the ADT ground (0.98), so",
+           "players could not path to it and it evaded. rev_20261203_31 moves it to the camp\u0027s main navmesh at z 1.84.",
+           "Expected: the spawn is within 1.2 yd of the ground below it, not 9 yd above it, with room to stand."
+         ],
+  "timeout_ms":  60000,
+  "location":  {
+           "map":  0,
+           "x":  -7472.07,
+           "y":  1861.29,
+           "z":  3,
+           "o":  0
+         },
+  "players":  [
+          {
+            "id":  "p",
+            "race":  1,
+            "class":  1,
+            "level":  30
+          }
+        ],
+  "steps":  [
+          {
+            "action":  "set_phase",
+            "actor":  "p",
+            "value":  1
+          },
+          {
+            "action":  "wait",
+            "ms":  2000
+          },
+          {
+            "action":  "assert",
+            "label":  "SETUP: the murloc is in the area",
+            "actor":  "p",
+            "metric":  "nearby_creature_count",
+            "entry":  164429,
+            "min":  1,
+            "within_ms":  5000
+          },
+          {
+            "action":  "assert",
+            "label":  "DISCRIMINATING: the murloc stands on the ground instead of 9 yd above it on an unreachable island",
+            "actor":  "p",
+            "metric":  "spawn_ground_gap",
+            "min":  -0.3,
+            "max":  1.2,
+            "guid":  9960784,
+            "spawn_type":  "creature"
+          },
+          {
+            "action":  "assert",
+            "label":  "the murloc has room to stand",
+            "actor":  "p",
+            "metric":  "spawn_headroom",
+            "min":  2,
+            "guid":  9960784,
+            "spawn_type":  "creature"
+          }
+        ]
+}
