@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "name": "Their First Steps: the world Baby Thunderheads are friendly and calf-sized (#14447, #13748)",
+  "contract": "#14447/#13748: the six Baby Thunderhead spawns (764666, guids 9012573-9012578) used the neutral placeholder faction 7, so players could attack and kill them (a kill gave the escort credit), and they rendered at the adult Thunderhead size. Expected: a player next to the loaded world spawns cannot attack them and their object scale is 0.5.",
+  "timeout_ms": 30000,
+  "location": { "map": 1, "x": -3112.0, "y": -2334.0, "z": 93.0, "o": 0 },
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 24 }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: a Baby Thunderhead is loaded next to the player", "actor": "p", "metric": "nearby_creature_count", "entry": 764666, "min": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: an Alliance player cannot attack a Baby Thunderhead", "actor": "p", "metric": "nearby_creature_can_attack", "entry": 764666, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: a world Baby Thunderhead is calf-sized", "actor": "p", "metric": "nearby_creature_scale", "entry": 764666, "min": 0.49, "max": 0.51 }
+  ]
+}
