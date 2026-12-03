@@ -618,7 +618,7 @@ class xoroth_scaling : public UnitScript
                 if (uint32 invasion = player->HasAura(301357) ? 301357u : player->HasAura(300374) ? 300374u : 0u)
                     factor *= 1 + Amount(invasion) / 100.0f;
             }
-            else if (caster->GetEntry() == 50301 && player->HasAura(807669))
+            else if (caster->GetEntry() == 50301 && player->GetOwnedAura(807669, player->GetGUID()))
                 factor *= 1 + Amount(807669) / 100.0f;
         }
         if (!pet && Named(info, 805671))

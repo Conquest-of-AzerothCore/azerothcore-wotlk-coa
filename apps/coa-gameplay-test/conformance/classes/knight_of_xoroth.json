@@ -26324,6 +26324,50 @@
       "expected_gain": 60,
       "tolerance": 0.05,
       "observe_source": "707839 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7), BasePoints 59 + 1 = +60% ($s1; Spell.dbc). Scripted spell-done crit chance of Gore 680944 against the dummy before and after the learn: +60 expected. No contract rewrites 707839 (grep of src/server/coa)."
+    },
+    {
+      "kind": "hit_ratio",
+      "observe_spell": 800444,
+      "cast_spell": 501505,
+      "caster_entry": 50301,
+      "cast_wait_ms": 12500,
+      "weapon_set": "Hellfire",
+      "critical": false,
+      "trials": 40,
+      "cast_unit_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "spell": 807669,
+      "name": "Hellfire Embers (Hellfire Imp Fire damage +30% above 80% target health)",
+      "variant": "imp_fire_high",
+      "label_suffix": "imp_fire_high",
+      "quote": "by $s1% against enemies above 80% maximum health",
+      "expected": 1.3,
+      "control": {
+        "learn": [
+          706565,
+          807669
+        ],
+        "target_health_pct": 50,
+        "casts": [
+          804883
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706565,
+          807669
+        ],
+        "target_health_pct": 90,
+        "casts": [
+          804883
+        ]
+      },
+      "expected_source": "807669 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS, BasePoints 29 + 1 = +30% ($s1) (Spell.dbc). The learned passive is an aura owned by the player that UnitAura::FillTargetMap never applies to its owner, so the Xoroth Factor reads it with GetOwnedAura (class ADR 0013). Both arms learn 807669 and Hellfire Reprimand 706565; the imp's Firebolt 800444 hits the dummy held at 90% health (treatment) or 50% (control): ratio 1.30."
     }
   ],
   "value_links": [
