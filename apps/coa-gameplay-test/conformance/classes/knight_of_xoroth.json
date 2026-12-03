@@ -49,8 +49,8 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [],
-  "probe_auras": [],
+  "known_auras": [887005],
+  "probe_auras": [887037, 887038, 887039],
   "extra_spells": [
     {
       "spell": 500020,
@@ -277,7 +277,37 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 801065,
+      "name": "Forgefiend's Bulwark (blocked swings)",
+      "tooltip": "Successful blocks, parries and dodges now have a $h% chance to Enrage you, increasing your damage dealt by $801019s1% for $801019d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "avoided",
+        "striker_entry": 36,
+        "swing_ms": 500,
+        "dodge": 0,
+        "parry": 0,
+        "block": true,
+        "strikers": 10,
+        "striker_auras": [
+          42716,
+          62531,
+          2116852
+        ]
+      },
+      "trigger_text": "Successful blocks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 801019,
+      "proc_spell_source": "The handler casts Enrage 801019 on the caster (Cast(player, player, 801019), AscensionXorothEvents.cpp case 801065).",
+      "events_per_proc": 1,
+      "handler": "aura_ascension_xoroth_event (spell_script_names, rev_20260909_07_knight_of_xoroth_completion.sql): Check case 801065 (AscensionXorothEvents.cpp) passes an incoming block, parry or dodge and rolls Chance(player, 801065): the DBC ProcChance 30, no timer. spell_proc 801065 HitMask 9331 admits blocks (rev_20260909_08_class_block_proc_admission.sql). Trigger: the avoided trigger with block true (ADR 1481): ten stationary strikers 36 rooted by 42716 and hastened by Molten 62531 and Enrage 2116852 (Templar ADR 0161 fixtures) swing every 500 ms at the caster, whose dodge and parry are 0% and block chance 100% before every swing interval, so every swing that does not miss is blocked (Defiance weapon set with its shield 2451). The dodge and parry half of the clause is a separate entry.",
+      "internal_cooldown_ms": 0
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
@@ -2529,6 +2559,72 @@
         "done_factor": true
       },
       "expected_source": "The tooltip says only \"scaling with your block value\" (no amount); the server adds the block value once (AscensionXorothContracts.cpp:578-579). Two block values at one attack power: QA Test +100 Block Value 10037 Effect[0] aura 158 SPELL_AURA_MOD_SHIELD_BLOCKVALUE set to 1000 in the treatment arm only. The slope measures the server's coefficient for owner question Q-kx-1; it is not counted before the ruling. The damage-done factor of Shieldgore at the dummy is read before every cast (melee_spell_damage_done_scripted: a 1000 probe gives 800 on this server, a diagnostic run of 2026-12-02), so the difference judged is coefficient x stat difference x factor."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 560668,
+      "quote": "Sear an enemy, dealing",
+      "observe_spell": 560668,
+      "cast_power": 200,
+      "learn": [
+        560668
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Seeking Flame (fire spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.336188,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.336188,
+        "source": "tooltip ${$m1+0+$spfi*0.336188+$AP*0.33} of Seeking Flame 560668",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true
+      },
+      "expected_source": "Seeking Flame 560668 (DmgClass 1, SchoolMask 4 Fire, 20 rage) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Sear an enemy, dealing ${$m1+0+$spfi*0.336188+$AP*0.33} Fire damage\"; the server adds 0.336188 x the fire spell power and 0.33 x AP to the effect value (AscensionXorothData.h XorothCoefficients row 560668, school 4; AscensionXorothContracts.cpp ModifySpellEffectBaseValue). The reference character reads 0 spell power, so the hit mean cannot see the term. Two fire spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 before every cast; the per-hit difference is 0.336188 x the read difference x the damage-done factor (spell_damage_done, a 1000 probe of 560668 at the dummy: the class tuning aura 887005 gives 800, ADR 0009). Spell penetration 823764 in both arms, non-critical hits only."
     },
     {
       "kind": "metric_delta",
@@ -7739,6 +7835,114 @@
             7
           ]
         ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 12000,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (the imp's Lesser Pestilence restores 445 mana every 5 sec)",
+      "variant": "lesser_mana",
+      "label_suffix": "lesser_mana",
+      "quote": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+      "gate_spell": 300398,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 806962,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 890,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:599-608: casting Pestilence of Apocalypse 804786 with 300398 known and the Greater Imp (pet entry 510100) present casts Lesser Pestilence 806962 on the imp. 806962 Effect[1] aura 24 PERIODIC_ENERGIZE (MiscValue 0, mana), BasePoints 144 + 1 = 145, RealPointsPerLevel 10, SpellLevel 30, no MaxLevel: 145 + 10 x (60 - 30) = 445 per tick (the C0 effect_value read 445), amplitude 5000 ms ($t2). DurationIndex 21 is permanent, and HandlePeriodicEnergizeAuraTick skips a permanent aura's tick at full power (SpellAuraEffects.cpp), so the imp's mana is set to 0 after its summon in both phases (summoned_pet_power). Read 12000 ms after the trigger: ticks at 5000 and 10000 ms, 2 x 445 = 890 mana energized on the imp; 0 without 300398.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "summoned_pet_power": {
+        "power": 0,
+        "value": 0
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "weapon_set": "Hellfire",
+      "target": "caster",
+      "trigger_spell": 804786,
+      "wait_ms": 12000,
+      "expire_ms": 2500,
+      "spell": 300398,
+      "name": "Lesser Pestilence (the imp's Lesser Pestilence ticks every 5 sec)",
+      "variant": "lesser_ticks",
+      "label_suffix": "lesser_ticks",
+      "quote": "Using a Pestilence now applies a Lesser Pestilence to your pet.",
+      "gate_spell": 300398,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 806962,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "observe_source": "AscensionXorothAbilities.cpp:599-608: casting Pestilence of Apocalypse 804786 with 300398 known and the Greater Imp (pet entry 510100) present casts Lesser Pestilence 806962 on the imp. 806962 Effect[1] aura 24 PERIODIC_ENERGIZE (MiscValue 0, mana), BasePoints 144 + 1 = 145, RealPointsPerLevel 10, SpellLevel 30, no MaxLevel: 145 + 10 x (60 - 30) = 445 per tick (the C0 effect_value read 445), amplitude 5000 ms ($t2). DurationIndex 21 is permanent, and HandlePeriodicEnergizeAuraTick skips a permanent aura's tick at full power (SpellAuraEffects.cpp), so the imp's mana is set to 0 after its summon in both phases (summoned_pet_power). Read 12000 ms after the trigger: ticks at 5000 and 10000 ms, 2 energize ticks on the imp (a 3 s or 10 s interval would read 3 or 1); 0 without 300398.",
+      "learn": [
+        92101,
+        520661,
+        804786
+      ],
+      "setup_casts": [
+        520661
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 10500,
+      "phase_auras": [
+        [
+          92101,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            520661,
+            7
+          ]
+        ]
+      },
+      "summoned_pet_power": {
+        "power": 0,
+        "value": 0
       }
     },
     {

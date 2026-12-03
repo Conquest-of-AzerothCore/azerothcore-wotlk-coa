@@ -294,9 +294,10 @@ def cast_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list[d
 
 
 def same_roll(entry: dict, other: dict) -> bool:
-    from proc_avoided import is_avoided, learned
+    from proc_avoided import blocks, is_avoided, learned
     return other['aura'] == entry['aura'] and chance_modifiers(other) == chance_modifiers(entry) \
-        and is_avoided(other) == is_avoided(entry) and (not is_avoided(entry) or learned(other) == learned(entry))
+        and is_avoided(other) == is_avoided(entry) \
+        and (not is_avoided(entry) or learned(other) == learned(entry) and blocks(other) == blocks(entry))
 
 
 def shares_aura(class_file: dict, entry: dict) -> bool:
@@ -320,9 +321,10 @@ def chance_modifiers(entry: dict) -> tuple[tuple[int, str], ...]:
 
 
 def modifier_key(entry: dict) -> tuple:
-    from proc_avoided import AVOIDED, is_avoided, learned
+    from proc_avoided import AVOIDED, BLOCKED, blocks, is_avoided, learned
     return tuple(part for spell, _ in chance_modifiers(entry) for part in ('with', spell)) \
         + ((AVOIDED,) if is_avoided(entry) else ()) \
+        + ((BLOCKED,) if is_avoided(entry) and blocks(entry) else ()) \
         + (tuple(part for spell in learned(entry) for part in ('learn', spell)) if is_avoided(entry) else ())
 
 
@@ -967,7 +969,7 @@ def attempt_steps(class_file: dict, entry: dict, plan: ProcPlan, labels: dict[st
                    {'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS},
                    measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
                    measurement(labels['attempts'], CASTER, 'melee_attack_count', **hand_fields(entry))])
-    from proc_avoided import (attempt_steps as avoided_attempts, counts_misses, guard_steps, is_avoided,
+    from proc_avoided import (attempt_steps as avoided_attempts, blocks, counts_misses, guard_steps, is_avoided,
                               pause_steps, trial_steps)
     if is_avoided(entry):
         drain = {'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS}
@@ -978,7 +980,7 @@ def attempt_steps(class_file: dict, entry: dict, plan: ProcPlan, labels: dict[st
         else:
             swings = unpause + avoided_attempts(entry, plan.per_part, plan.attempt_ms) + [drain]
         return (swings + pause_steps(entry, True) + guard_steps(entry)
-                + trial_steps(labels['trials'], labels['attempts'], counts_misses(entry)))
+                + trial_steps(labels['trials'], labels['attempts'], counts_misses(entry), blocks(entry)))
     if entry['trigger']['action'] == TAKEN_HIT:
         drain = {'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS}
         return (taken_hit_attempts(entry, plan, plan.per_part)
@@ -1337,12 +1339,12 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                 added_trials_label(aura, term): baseline_trigger_label(aura, term['spell'])
                 for term in trigger_spell_terms(entry)}
     if avoided:
-        from proc_avoided import (ATTACK_BALANCE, attack_balance, avoided_baseline_model, counts_misses,
-                                  miss_exclusion_model, reading)
-        model['readings'] = [reading(labels['trials'], counts_misses(entry))]
+        from proc_avoided import (ATTACK_BALANCE, attack_balance, avoided_baseline_model, balances_attacks, blocks,
+                                  counts_misses, miss_exclusion_model, reading)
+        model['readings'] = [reading(labels['trials'], counts_misses(entry), blocks(entry))]
         model['baseline'] = avoided_baseline_model(entry, plan, part)
-        if counts_misses(entry):
-            model[ATTACK_BALANCE] = attack_balance(labels['trials'], labels['attempts'])
+        if balances_attacks(entry):
+            model[ATTACK_BALANCE] = attack_balance(labels['trials'], labels['attempts'], blocks(entry))
         if miss_exclusion_model(entry, labels['trials']):
             model['miss_exclusion'] = miss_exclusion_model(entry, labels['trials'])
     if control:

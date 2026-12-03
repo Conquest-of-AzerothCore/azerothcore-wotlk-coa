@@ -7828,8 +7828,9 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                           for spell, effect, _ in spec.treatment_amounts]
             if spec.stat_slope is not None:
                 for read in hit_ratio_stat_slope.reads(spec.stat_slope):
-                    metric, read_fields = hit_ratio_stat_slope.read_step(spec.stat_slope, read, spec.observe_spell,
-                                                                         spec.target)
+                    metric, read_fields = hit_ratio_stat_slope.read_step(
+                        spec.stat_slope, read, spec.observe_spell, spec.target,
+                        int(records.field('Spell', spec.observe_spell, 'DmgClass')))
                     steps.append(measurement(hit_ratio_stat_slope.label(versus_prefix, name, read, trial), CASTER,
                                              metric, **read_fields))
             steps += healed + hit_ratio_cast(records, spec.cast_spell or spec.observe_spell, spec.caster, spec.target,
@@ -8112,10 +8113,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                                                 spec.trials)
         scenario['contract'] += hit_ratio_amounts.contract(spec.treatment_amounts, spec.caster)
     if spec.stat_slope is not None:
+        observed_class = int(records.field('Spell', spec.observe_spell, 'DmgClass'))
         model[hit_ratio_stat_slope.NAME] = hit_ratio_stat_slope.model(spec.stat_slope,
                                                                       hit_ratio_label(spec.spell, spec.label_suffix),
-                                                                      spec.trials)
-        scenario['contract'] += hit_ratio_stat_slope.contract(spec.stat_slope, CASTER)
+                                                                      spec.trials, observed_class)
+        scenario['contract'] += hit_ratio_stat_slope.contract(spec.stat_slope, CASTER, observed_class)
     if spec.avoided_grant is not None:
         model[hit_ratio_avoided.NAME] = hit_ratio_avoided.model(spec.avoided_grant,
                                                                 hit_ratio_label(spec.spell, spec.label_suffix),
