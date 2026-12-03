@@ -1918,6 +1918,166 @@
           "reason": "Spear Throw 572145 has CasterAuraSpell 803417 (Assault Formation): a precondition of every cast, not the subject"
         }
       ]
+    },
+    {
+      "spell": 504730,
+      "name": "Legionnaire (Centurion Strike critical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "crit_centurion",
+      "label_suffix": "crit_centurion",
+      "quote": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504730
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "504730 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = 15 ($s1), EffectSpellClassMask word 2 2048 = SpellFamilyFlags[2] 2048 of Centurion Strike 802738 (added by AscensionGuardianResources.cpp: the DBC mask carries only word 1). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 15% scales the 100% bonus, 1.075x: expected mean ratio 1.075 of forced-critical Centurion Strike 802738 hits at the dummy, without and with 504730 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 504730,
+      "name": "Legionnaire (Reprisal critical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "crit_reprisal",
+      "label_suffix": "crit_reprisal",
+      "quote": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 800316,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ],
+        "learn": [
+          504730
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "504730 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = 15 ($s1), EffectSpellClassMask word 1 1074790400 includes 1073741824 = SpellFamilyFlags[1] of Reprisal 800316 (CasterAuraSpell 504885 Reprisal Ready, set on the caster by harness set_aura in both arms before every trial: a precondition fixture, not the claim's subject). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 15% scales the 100% bonus, 1.075x: expected mean ratio 1.075 of forced-critical Reprisal 800316 hits at the dummy, without and with 504730 learned; 823764 removes resists in both arms.",
+      "restore_charges": true
+    },
+    {
+      "spell": 504883,
+      "name": "Legionnaire (Centurion Strike critical damage +30%)",
+      "kind": "hit_ratio",
+      "variant": "crit_centurion",
+      "label_suffix": "crit_centurion",
+      "quote": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          504883
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "504883 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 29 + 1 = 30 ($s1), EffectSpellClassMask word 2 2048 = SpellFamilyFlags[2] 2048 of Centurion Strike 802738 (added by AscensionGuardianResources.cpp: the DBC mask carries only word 1). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 30% scales the 100% bonus, 1.150x: expected mean ratio 1.15 of forced-critical Centurion Strike 802738 hits at the dummy, without and with 504883 learned; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 504883,
+      "name": "Legionnaire (Reprisal critical damage +30%)",
+      "kind": "hit_ratio",
+      "variant": "crit_reprisal",
+      "label_suffix": "crit_reprisal",
+      "quote": "Increases the critical damage of Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 800316,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ],
+        "learn": [
+          504883
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "504883 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 29 + 1 = 30 ($s1), EffectSpellClassMask word 1 1074790400 includes 1073741824 = SpellFamilyFlags[1] of Reprisal 800316 (CasterAuraSpell 504885 Reprisal Ready, set on the caster by harness set_aura in both arms before every trial: a precondition fixture, not the claim's subject). As Knight of Pestilence 704981 (SPELLMOD_CRIT_DAMAGE_BONUS applied after the aura terms, bonus-only scaling of ADR 1441 live logs): a melee critical hit does 2.00x of the plain hit, the 30% scales the 100% bonus, 1.150x: expected mean ratio 1.15 of forced-critical Reprisal 800316 hits at the dummy, without and with 504883 learned; 823764 removes resists in both arms.",
+      "restore_charges": true
     }
   ],
   "player_observations": [],
