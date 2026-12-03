@@ -279,7 +279,22 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 802283,
+      "name": "Bastion (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 802283 Bastion has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 802283 without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 803830,
+      "name": "Hold the Line (requires Line Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Line Formation",
+      "observe_source": "Spell.dbc 803830 Hold the Line has CasterAuraSpell 803130 (Line Formation); caster_aura_gate attempts 803830 without Line Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
