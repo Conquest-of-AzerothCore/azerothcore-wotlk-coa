@@ -1885,6 +1885,20 @@
       "expire_ms": 1600,
       "void_on_cast_failure": true,
       "observe_source": "705330 Warstopper Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 14 (SPELLMOD_COST) BasePoints -21 + 1 = -20 ($s1), mask {0, 32, 0} = Standard of Valiance 803936 (ManaCost 50, Spell.dbc). The caster's Energy after a real cast of Standard of Valiance, before and after a real learn of 705330."
+    },
+    {
+      "spell": 501548,
+      "name": "Battle Rush (requires Assault Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Assault Formation",
+      "observe_source": "Spell.dbc 501548 Battle Rush has CasterAuraSpell 803417 (Assault Formation); caster_aura_gate attempts 501548 (SpellRange 95 8-25 yd) at the dummy 16.5 yd away without Assault Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 803895,
+      "name": "Guard (requires Tower Formation)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Tower Formation",
+      "observe_source": "Spell.dbc 803895 Guard has CasterAuraSpell 800317 (Tower Formation); caster_aura_gate attempts 803895 (TARGET_UNIT_TARGET_ALLY, SpellRange 95 8-25 yd) at a friendly player 16.5 yd away without Tower Formation (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
     }
   ],
   "player_observations": [],
