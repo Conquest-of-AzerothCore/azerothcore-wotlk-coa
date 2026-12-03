@@ -99,6 +99,25 @@
       "enabled": true
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "dispeller",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dispeller",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dispeller",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "assert",
       "label": "Victim starts without Soulrot",
       "actor": "victim",
