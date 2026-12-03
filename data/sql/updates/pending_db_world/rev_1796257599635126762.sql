@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS `coa_entering_town` (
     PRIMARY KEY (`area`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+START TRANSACTION;
 DELETE FROM `coa_entering_town`;
 INSERT INTO `coa_entering_town` (`area`, `team_mask`, `comment`) VALUES
 (42, 1, 'Darkshire'),
@@ -136,3 +137,4 @@ INSERT INTO `coa_entering_town` (`area`, `team_mask`, `comment`) VALUES
 (4579, 3, 'Dubra''Jin'),
 (4580, 3, 'Crusaders'' Pinnacle'),
 (10243, 1, 'Graysky');
+COMMIT;

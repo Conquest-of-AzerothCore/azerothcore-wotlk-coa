@@ -3,6 +3,7 @@
 #include "AscensionTerritory.h"
 #include "DBCStores.h"
 #include "DatabaseEnv.h"
+#include "Errors.h"
 #include "Log.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -46,10 +47,7 @@ void LoadSafeTowns()
     SafeTowns.clear();
     QueryResult result = WorldDatabase.Query("SELECT `area`, `team_mask` FROM `coa_entering_town`");
     if (!result)
-    {
-        LOG_ERROR("coa", "Entering Town: coa_entering_town is empty or missing");
-        return;
-    }
+        ABORT("Entering Town: coa_entering_town is empty");
 
     do
     {
@@ -66,6 +64,8 @@ void LoadSafeTowns()
         SafeTowns[areaId] = access;
     } while (result->NextRow());
 
+    if (SafeTowns.empty())
+        ABORT("Entering Town: coa_entering_town has no valid towns");
     LOG_INFO("server.loading", ">> Loaded {} towns for Entering Town", SafeTowns.size());
 }
 
