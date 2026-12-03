@@ -11228,7 +11228,7 @@
           "caster"
         ]
       ],
-      "observe_source": "302581 Effect[0] aura 107 SPELLMOD_EFFECT2 BasePoints 0 + 1 = 1 ($s1); AscensionXorothContracts.cpp:590-591 sets Effect[1] of Demon's Blood 800999 (aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, armor) to Amount(302581) = 1 per stack with 302581 known. Ten stacks of 800999 held in both phases: 1475 armor without 302581, +10% of the 1313 item armor with it (the 706564 entry measured the same 1313 base)."
+      "observe_source": "302581 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 BasePoints 0 + 1 = 1 ($s1), class mask word 2 = 16 (800999 SpellFamilyFlags[2]), adds 1 to Effect[1] of Demon's Blood 800999 (aura 142 SPELL_AURA_MOD_BASE_RESISTANCE_PCT, armor, BasePoints -1 + 1 = 0): 1% per stack with 302581 known, 0 without (ADR 0009). Ten stacks of 800999 held in both phases: 1475 armor without 302581, +10% of the 1313 item armor with it (the 706564 entry measured the same 1313 base)."
     },
     {
       "kind": "metric_delta",
