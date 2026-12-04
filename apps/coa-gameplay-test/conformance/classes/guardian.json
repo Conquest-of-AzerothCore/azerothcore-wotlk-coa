@@ -17127,6 +17127,824 @@
         458
       ],
       "observe_source": "804691's three effects (raid area auras, 40 yd) are SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK (172), SPELL_AURA_MOD_FLIGHT_SPEED_MOUNTED_NOT_STACKING (211) and SPELL_AURA_MOD_FLIGHT_SPEED_NOT_STACKING (210), each +50 (BasePoints 49 + 1, Spell.dbc). The caster and a grouped ally, both on Brown Horse 458, each cast 804691 (the cast_auras mount first), so the caster carries two copies, its own and the ally's; Unit::UpdateSpeed takes the highest NOT_STACK amount. Run and flight speed rates are read with no source, the own copy and both copies; each must read the same with both as with one."
+    },
+    {
+      "spell": 800313,
+      "name": "Brace (damage taken -50%)",
+      "kind": "taken_hit",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "judge": "damage_ratio",
+      "expected": 0.5,
+      "quote": "Fortify your defenses, reducing all damage taken by $s1%",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              800317,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              800317,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              800313,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 800313,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "800313 Brace Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 (every school) BasePoints -51 + 1 = -50 ($s1), CasterAuraSpell 800317 (Tower Formation, set by harness set_aura in both arms) (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 550 vs 1100 = 0.50 with Brace cast for real. Brace lasts 10 s (DurationIndex 1), so the arm holds only 5 trials and every strike lands inside the aura.",
+      "settle_ms": 300
+    },
+    {
+      "spell": 803417,
+      "name": "Assault Formation (Magic damage taken +10%)",
+      "kind": "taken_hit",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "judge": "damage_ratio",
+      "expected": 1.1,
+      "quote": "but increases your damage taken by $s3%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "opening_casts": [
+            [
+              803417,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 803417,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "803417 Assault Formation Effect[2] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (Magic schools) BasePoints 9 + 1 = 10 ($s3) (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 1210 vs 1100 = 1.10 with the formation cast for real; the aura does not touch Physical damage (MiscValue 126), which is a tooltip wording point, not tested here."
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (damage taken -3%)",
+      "kind": "taken_hit",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "and reduces damage you take by $s2%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            804661
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            804661
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 804661,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "804661 Heroic Deeds Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 (every school) BasePoints -4 + 1 = -3 ($s2) on TARGET_UNIT_CASTER (Spell.dbc); the caster already holds the aura once the spell is known (a cast reads 1067 in both arms), so the control arm unlearns it and the treatment arm learns it. Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 1067 vs 1100 = 0.97."
+    },
+    {
+      "spell": 653280,
+      "name": "Magic Reinforcement (Magic damage taken -5%)",
+      "kind": "taken_hit",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.95,
+      "quote": "Reinforce your shield with arcane alloys, reducing your Magic damage taken by $653304s1%,",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              653304,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 653304,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "653304 Magic Reinforcement Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (Magic) BasePoints -6 + 1 = -5 ($653304s1), the aura the enchant 1019 of 653280 grants while the shield is worn (Spell.dbc); the aura is set by harness set_aura in the treatment arm (the enchant chain itself is claim 150's shape). Light of the Naaru 41394 (1100 Holy, single target) strikes the caster at 100000 health: 1045 vs 1100 = 0.95."
+    },
+    {
+      "spell": 653280,
+      "name": "Magic Reinforcement (area Magic damage taken -5% beyond the -5% of any Magic hit)",
+      "kind": "taken_hit",
+      "variant": "aoe_taken",
+      "label_suffix": "aoe_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9025,
+      "quote": "plus an additional $653304s2% from area of effect attacks,",
+      "strike_spell": 101350,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              653304,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 653304,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "653304 Magic Reinforcement Effect[0] aura 87 Magic -5% ($653304s1) and Effect[1] aura 229 SPELL_AURA_MOD_AOE_DAMAGE_AVOIDANCE MiscValue 126 BasePoints -6 + 1 = -5 ($653304s2), an additional -5% from area of effect attacks (Spell.dbc). Holy Nova 101350 (2000 Holy, an area strike around the striker) at the caster with 653304 set by harness set_aura: both reductions apply to an area hit, 0.95 x 0.95 = 0.9025; the single-target hit of the 158 entry reads 0.95."
+    },
+    {
+      "spell": 582937,
+      "name": "Valiant Knight (the next Pulverize deals +25%)",
+      "kind": "hit_ratio",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "quote": "and deal $583027s2% increased damage.",
+      "expected": 1.25,
+      "observe_spell": 573292,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            583027,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "583027 Valiant Knight Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 24 + 1 = 25% ($583027s2) on EffectSpellClassMask word 1 = 16 (SpellFamilyFlags[1] of Pulverize 573292), ProcCharges 1 (AscensionGuardianResources.cpp), DurationIndex 32 (Spell.dbc). The state a critical Ram leaves, 583027 set on the caster by harness set_aura before every trial. Non-critical hits of Pulverize 573292 at the dummy without and with 583027; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 800317,
+      "name": "Tower Formation (damage dealt -10%)",
+      "kind": "hit_ratio",
+      "variant": "damage_done",
+      "label_suffix": "damage_done",
+      "quote": "but your damage dealt is reduced by $s3%.",
+      "expected": 0.9,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            800317,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "800317 Tower Formation Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (every school) BasePoints -11 + 1 = -10 ($s3) (Spell.dbc). Non-critical hits of Ram 573211 at the dummy without and with the formation aura set on the caster by harness set_aura: ratio 0.9; 823764 removes resists in both arms."
+    },
+    {
+      "spell": 705378,
+      "name": "Knight's Advantage (damage dealt against Humanoids +6%)",
+      "kind": "hit_ratio",
+      "variant": "humanoid",
+      "label_suffix": "humanoid",
+      "quote": "Increases your damage dealt against Humanoids by $s1%.",
+      "expected": 1.06,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705378
+        ]
+      },
+      "critical": false,
+      "trials": 90,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705378 Knight's Advantage Effect[0] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS MiscValue 64 (Humanoid, creature type 7) BasePoints 5 + 1 = 6% ($s1) (Spell.dbc). Non-critical hits of Ram 573211 at Kobold Vermin (creature entry 6, a Humanoid) without and with 705378 learned; the attack power fixture 20000 makes each hit large so the weapon roll adds little spread; 823764 removes resists in both arms.",
+      "target_entry": 6,
+      "fixture": {
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 705343,
+      "name": "Relentless (Ram ignores 15% of the target's Armor)",
+      "kind": "hit_ratio",
+      "variant": "armor_ignore",
+      "label_suffix": "armor_ignore",
+      "quote": "Your $?s92107[ ][Pulverizes or ]Rams now ignores $s1% of the target's Armor.",
+      "expected": 1.0813,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            673,
+            0,
+            5000
+          ]
+        ],
+        "learn": [
+          705343
+        ]
+      },
+      "critical": false,
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "705343 Relentless Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 13 (SPELLMOD_IGNORE_ARMOR) BasePoints -16 + 1 = -15 ($s1 = 15) on EffectSpellClassMask word 0 = 8 and word 1 = 132 (Ram and Pulverize families, Spell.dbc). Unit::CalcArmorReducedDamage applies SPELLMOD_IGNORE_ARMOR to the armor first: the dummy armor is 528 pinned reference armor + 5000 (Lesser Armor 673 effect 0, a fixture size) = 5528, times 0.85 = 4698.8. Kept fraction K / (armor + K), K = 85 x 60 + 400 = 5500 (the constant the Centurion Strike mace_ignore_armor entry settled): the hit scales by (5528 + 5500) / (4698.8 + 5500) = 1.0813. Non-critical hits of Ram 573211 at the dummy without and with 705343 learned; attack power fixture 20000 keeps the weapon roll spread small.",
+      "fixture": {
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 653279,
+      "name": "Jagged Reinforcement (critical damage +10%)",
+      "kind": "hit_ratio",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "Reinforce your shield with razor edges, increasing your critical damage by $653281s2%",
+      "expected": 1.05,
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653281,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "trials": 100,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "653281 Jagged Reinforcement Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS MiscValue 127 (every school) BasePoints 9 + 1 = 10 ($653281s2), the aura the enchant 1015 of 653279 grants while the shield is worn (Spell.dbc); set on the caster by harness set_aura in the treatment arm (the enchant chain itself is claim 150's shape). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus, so a critical melee hit does 2.10x instead of 2.00x of the plain hit: expected mean ratio 1.05 of forced-critical Broad Sweep 504182 hits at the dummy without and with 653281; 823764 removes resists in both arms.",
+      "force_crit": "melee"
+    },
+    {
+      "spell": 802744,
+      "name": "Reprisal (135% Weapon Damage)",
+      "kind": "hit_ratio",
+      "variant": "weapon_slope",
+      "label_suffix": "weapon_slope",
+      "quote": "Counterattack an enemy, dealing $s2% Weapon Damage plus ${$m1+0}",
+      "expected": 0.2314285714285714,
+      "observe_spell": 802744,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "Reprisal (135% Weapon Damage): tooltip ${$s2}% Weapon Damage of Reprisal 802744: 135% x 2.4 normalized weapon speed / 14 per attack power (Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG makes the whole spell normalized, Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 134 + 1 = 135%, Spell.dbc). Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone. Reprisal Ready 504885 (CasterAuraSpell) is set by harness set_aura in both arms; spell penetration 823764 in both arms, non-critical casts. The flat ${$m1+0} part is the intercept and is not read by this slope entry.",
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.2314285714285714,
+        "source": "tooltip ${$s2}% Weapon Damage of Reprisal 802744: 135% x 2.4 normalized weapon speed / 14 per attack power (Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG makes the whole spell normalized, Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 134 + 1 = 135%, Spell.dbc). Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone. Reprisal Ready 504885 (CasterAuraSpell) is set by harness set_aura in both arms; spell penetration 823764 in both arms, non-critical casts. The flat ${$m1+0} part is the intercept and is not read by this slope entry.",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "restore_charges": true
+    },
+    {
+      "spell": 505199,
+      "name": "Fearless (each enemy within 10 yd lowers damage taken by 1%)",
+      "kind": "taken_hit",
+      "variant": "per_enemy_taken",
+      "label_suffix": "per_enemy_taken",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "Each nearby enemy within $a2 yds now reduces your damage taken by 1%,",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 3,
+      "settle_ms": 1600,
+      "targets": [
+        [
+          "d1",
+          3.0
+        ],
+        [
+          "d2",
+          3.5
+        ],
+        [
+          "d3",
+          14.0
+        ],
+        [
+          "d4",
+          15.0
+        ]
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            505199
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 505199,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            505199
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 505199,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "505199 Fearless: aura_ascension_guardian_lifecycle sets Effect[0] (aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127, all schools) to -min(MaxAffectedTargets 10, enemies within the Effect[1] radius, radius index 13 = 10 yd; AscensionGuardianCompletion.cpp DynamicAmount 505199), refreshed every 1000 ms (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster: the enemies within 10 yd are the striker and two stationary dummies at 3 and 3.5 yd; two dummies at 14 and 15 yd lie beyond the radius: 3 enemies = -3%, 1067 vs 1100 = 0.97."
+    },
+    {
+      "spell": 505199,
+      "name": "Fearless (damage taken reduction capped at 10%)",
+      "kind": "taken_hit",
+      "variant": "cap_taken",
+      "label_suffix": "cap_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "up to a maximum of $i%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 3,
+      "settle_ms": 1600,
+      "targets": [
+        [
+          "d1",
+          3.0
+        ],
+        [
+          "d2",
+          3.5
+        ],
+        [
+          "d3",
+          4.0
+        ],
+        [
+          "d4",
+          4.5
+        ],
+        [
+          "d5",
+          5.0
+        ],
+        [
+          "d6",
+          5.5
+        ],
+        [
+          "d7",
+          6.0
+        ],
+        [
+          "d8",
+          6.5
+        ],
+        [
+          "d9",
+          7.0
+        ],
+        [
+          "d10",
+          8.0
+        ],
+        [
+          "d11",
+          9.0
+        ]
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            505199
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 505199,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            505199
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 505199,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "505199 Fearless: aura_ascension_guardian_lifecycle sets Effect[0] (aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127, all schools) to -min(MaxAffectedTargets 10, enemies within the Effect[1] radius, radius index 13 = 10 yd; AscensionGuardianCompletion.cpp DynamicAmount 505199), refreshed every 1000 ms (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster: eleven stationary dummies between 3 and 9 yd and the striker make twelve enemies inside the radius (the 12 creatures the harness admits), above MaxAffectedTargets 10: -10%, 990 vs 1100 = 0.90."
+    },
+    {
+      "spell": 505202,
+      "name": "Dissonance (Magic damage taken +2%)",
+      "kind": "hit_ratio",
+      "variant": "magic_taken_ratio",
+      "label_suffix": "magic_taken_ratio",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "expected": 1.02,
+      "observe_spell": 572612,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            92107,
+            1
+          ],
+          [
+            560514,
+            2
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            92107,
+            1
+          ],
+          [
+            560514,
+            2
+          ]
+        ],
+        "casts": [
+          803721
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "803721 Dissonance Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (Magic), BasePoints set to 1 at load (AscensionGuardianCompletion.cpp:307) + 1 = 2% ($803513s2 = 2) (Spell.dbc, code). Non-critical hits of Sound of War 572612 (Magic, SchoolMask 126), performed by a Ballad of the Conqueror 574340 cast at 3 stacks of Tempo (92107 and two 560514 stacks set before every cast, the fixture), at the dummy without and with 803721 cast on it by the caster before every trial; attack power fixture 20000; spell penetration 823764 on the caster.",
+      "cast_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_wait_ms": 1600,
+      "fixture": {
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 505202,
+      "name": "Dissonance (the curse holds on the dummy at 7.7 s and has ended at 8.3 s)",
+      "kind": "metric_delta",
+      "variant": "dissonance_expiry",
+      "label_suffix": "dissonance_expiry",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "trigger_spell": 574340,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 803721,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7600,
+          7950
+        ],
+        "expired": [
+          8200,
+          8550
+        ]
+      },
+      "observe_source": "803721 Dissonance DurationIndex 31 = 8000 ms (Spell.dbc, SpellDuration.dbc), the $803513d of the tooltip. A real Ballad of the Conqueror 574340 performs a Sound of War whose proc roll is forced (forced_roll 505202); aura 803721 from the caster is read on the dummy 7.7 s and 8.3 s after the Ballad (game time).",
+      "gate_spell": 505202,
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 505202
+    },
+    {
+      "spell": 704524,
+      "name": "War Drums (the echo of Echoes of War is 20% of the damage)",
+      "kind": "metric_delta",
+      "variant": "echo_ratio",
+      "label_suffix": "echo_ratio",
+      "quote": "Adds $s2% to the value of Echoes of War.",
+      "trigger_spell": 574340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "learn": [
+        574340,
+        704524
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801778,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 575831,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "expected_gain": 0.2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 574340,
+          "target": "dummy"
+        },
+        "ratio": 0.2,
+        "tolerance": 0.01,
+        "least": 1,
+        "source": "704524 War Drums Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 4 + 1 = +5 ($s2) on SpellClassMask[3] 2048 of Echoes of War 801778, whose Effect[0] BasePoints 14 + 1 = 15 ($801778s1): 15 + 5 = 20% of the damage of the direct spell that carries the echo"
+      },
+      "observe_source": "704524 War Drums Effect[1] +5 on Echoes of War 801778 (BasePoints 14 + 1 = 15, so 20 with War Drums; Spell.dbc). 704524 learned with the Ballad 574340; Echoes of War 801778 set on the caster by harness set_aura after the learn (its usual holder is an ally), a real Ballad of the Conqueror 574340 at the dummy (carrying Blessed Resilience 33143: no crit chance taken; spell penetration 823764 on the caster): damage of 575831 on the dummy over the damage of 574340 = 0.20."
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Valiance: healing received +5%)",
+      "kind": "hit_ratio",
+      "variant": "valiance_heal",
+      "label_suffix": "valiance_heal",
+      "quote": "@s:562377:0@",
+      "expected": 1.05,
+      "metric": "spell_heal_total",
+      "observe_spell": 10917,
+      "caster": "caster",
+      "target": "caster",
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            562377,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "562377 Valiance Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT MiscValue 127, BasePoints 4 + 1 = 5% ($s1), DurationIndex 1 = 10000 ms (Spell.dbc), the aura the Standard of Valiance 803936 grants under Field Commander 705320 (the chain is the valiance label). 562377 set on the caster by harness set_aura in the treatment arm; a heal from another source, Flash Heal 10917 cast by the caster on itself: non-critical heal per hit without and with the aura (Necromancer 680388 healing_received design). The aura's own 10 s are judged elsewhere."
     }
   ],
   "player_observations": [],
