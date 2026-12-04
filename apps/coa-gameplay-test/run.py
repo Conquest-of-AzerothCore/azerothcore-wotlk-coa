@@ -139,6 +139,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'challenge_start_code',
     'owned_creature_scale', 'owned_creature_visible', 'owned_creature_display', 'owned_creature_virtual_item',
     'owned_creature_armor', 'owned_creature_stat', 'owned_creature_aura_max_duration_ms',
+    'owned_creature_aura_type_count',
     'owned_creature_applied_aura_count', 'owned_creature_max_health',
     'owned_creature_health', 'owned_creature_health_modifier', 'power_type', 'active_power', 'unit_flag_set',
     'owned_creature_attack_time_ms', 'owned_creature_crit_chance',
@@ -298,7 +299,7 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
 }
 METRIC_FIELDS = {'actor', 'metric', 'spell', 'power', 'field', 'mask', 'caster', 'effect', 'item', 'entry', 'button',
                  'relative_to', 'ratio_to', 'target', 'quest', 'id', 'stat', 'aura_state', 'school', 'hand',
-                 'rating', 'op', 'subclass', 'part',
+                 'rating', 'op', 'subclass', 'part', 'aura_type',
                  'base', 'key', 'index', 'pet', 'critical', 'target_pet', 'periodic', 'name', 'text',
                  'min_distance', 'owner_display', 'creator_only', 'caster_entry', 'ranged_weapon_subclass',
                  'sheath_state', 'skill', 'amount', 'healing', 'absorb',
@@ -1682,6 +1683,8 @@ def validate(scenario, clock=REAL_CLOCK):
                     number(step.get(key), f'{where}.{key}', -17000, 17000)
             elif 'x' in step or 'y' in step:
                 require(False, f'{where}: x and y only apply to point metrics')
+            if metric == 'owned_creature_aura_type_count':
+                number(step.get('aura_type'), f'{where}.aura_type', 1, 366, True)
             if metric in {'stat', 'stat_exact', 'owned_creature_stat', 'pet_stat'}:
                 number(step.get('stat'), f'{where}.stat', 0, 4, True)
             if metric == 'track_creature_type':
@@ -1785,6 +1788,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'owned_creature_spell_hit_chance', 'owned_creature_attackable', 'owned_creature_sent_faction', 'owned_creature_victim',
                           'owned_creature_distance_2d', 'owned_creature_remaining_ms',
                           'owned_creature_armor', 'owned_creature_stat', 'owned_creature_aura_max_duration_ms',
+                          'owned_creature_aura_type_count',
                           'owned_creature_applied_aura_count', 'owned_creature_max_health',
                           'owned_creature_health', 'owned_creature_health_modifier',
                           'owned_creature_attack_time_ms', 'owned_creature_crit_chance',
@@ -1935,6 +1939,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'owned_creature_attackable', 'owned_creature_sent_faction', 'owned_creature_victim', 'owned_creature_virtual_item',
                           'owned_creature_distance_2d', 'owned_creature_remaining_ms',
                           'owned_creature_armor', 'owned_creature_stat', 'owned_creature_aura_max_duration_ms',
+                          'owned_creature_aura_type_count',
                           'owned_creature_applied_aura_count', 'owned_creature_max_health',
                           'owned_creature_health', 'owned_creature_health_modifier',
                           'owned_creature_attack_time_ms', 'owned_creature_crit_chance',
