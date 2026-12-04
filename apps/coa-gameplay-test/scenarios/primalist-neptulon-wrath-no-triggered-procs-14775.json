@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "name": "Primalist: Neptulon's Wrath does not proc from triggered damage like Body of Lightning (#14775)",
+  "contract": "Neptulon's Wrath (807467 -> ally aura 537250 -> Froststorm 537252) promises additional Froststorm damage when allied players deal direct damage; Spell.dbc 537250 lacks SPELL_ATTR3_CAN_PROC_FROM_PROCS. Previously rev_1789953853862044800.sql set AttributesMask = 2 (PROC_ATTR_TRIGGERED_CAN_PROC) on 537250, so every triggered direct-damage proc (such as a Stormbringer's Body of Lightning 800406 chains off direct hits and periodic Volt ticks) procced 537252. With AttributesMask = 0, a Stormbringer ally holding both 537250 and Body of Lightning 500041 casts Fire Blast 2136 on one dummy: 800406 chains across both dummies (>= 2 hits), while 537252 fires exactly once (answering 2136 only). Casting periodic Volt 501409 then triggers 800406 from its tick without triggering any additional 537252 hits.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000
+    },
+    {
+      "id": "storm",
+      "race": 1,
+      "class": 16,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    },
+    {
+      "id": "d2",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 6
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "primalist",
+      "target": "storm"
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 0,
+      "value": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 9333,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 807467
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "power": 0,
+      "value": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 80
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 500041
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 2136
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 501409
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 807467
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Neptulon's Wrath aura lands on the grouped Stormbringer",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 537250,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 500041,
+      "target": "storm"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Body of Lightning lands on the Stormbringer",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 500041,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Stormbringer global cooldown expire",
+      "ms": 1700
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 2136,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire Blast hit the primary dummy",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Body of Lightning procced and chained across both dummies",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Neptulon's Wrath answers only Fire Blast, not the triggered Body of Lightning hits",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 537252,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "save_as": "bol_before_volt"
+    },
+    {
+      "action": "snapshot",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 537252,
+      "save_as": "nw_before_volt"
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "power": 0,
+      "value": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 501409,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Neptulon's Wrath aura is still active after the Volt tick",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 537250,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: periodic Volt tick landed",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 501409,
+      "target": "d1",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: periodic Volt tick triggered Body of Lightning",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "relative_to": "bol_before_volt",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning triggered off Volt triggers zero Neptulon's Wrath hits",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 537252,
+      "relative_to": "nw_before_volt",
+      "equals": 0
+    }
+  ]
+}
