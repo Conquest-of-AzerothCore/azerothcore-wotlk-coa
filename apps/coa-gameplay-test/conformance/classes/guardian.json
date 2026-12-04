@@ -8635,6 +8635,171 @@
       "metric": "spell_hit_chance",
       "fields": {},
       "observe_source": "data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql:365-377 spell_group 2000183 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; SpellMgr.cpp aura 333) groups Spirit of Battle 504159 (+1%, Effect[0] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT) with Clear Skies 500069 (+1%, Effect[0] aura 333). spell_hit_chance is read baseline, after learning 504159 alone (+1.0) and after also learning 500069 (stays +1.0, not +2.0; relation additive, tolerance 0.01). 500069 is learned as fixture only (same entry shape as Blood Mage Invigorated Flesh 704632)."
+    },
+    {
+      "spell": 505202,
+      "name": "Dissonance (a Sound of War hit puts Dissonance on the enemy)",
+      "kind": "metric_delta",
+      "variant": "proc",
+      "label_suffix": "proc",
+      "quote": "Damage dealt by Sound of War now has a $h% chance to reduce enemies' resistances by ${-($803513m1+$803513ppl1)}",
+      "trigger_spell": 574340,
+      "gate_spell": 505202,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 803721,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "505202 Dissonance Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 803721, ProcChance 25; aura_ascension_guardian_events (AscensionGuardianEvents.cpp:72, :166) procs on an outgoing direct hit of Sound of War 572612 and casts 803721 at the target. 803721 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126, BasePoints -21 + (-1.14583 per level); Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints set to 1 at load (AscensionGuardianCompletion.cpp:307), DurationIndex 31. Fixture (not the claim): Tempo 92107 and two stacks of 560514 set so a Ballad of the Conqueror 574340 performs the Sound of War; the proc roll is forced (forced_roll 505202, a +1000% chance-of-success mutant) so one strike always procs. The dummy holds 803721 from the caster after the Ballad (0 before the learn).",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 505202
+    },
+    {
+      "spell": 505202,
+      "name": "Dissonance (resistances reduced)",
+      "kind": "metric_delta",
+      "variant": "resist",
+      "label_suffix": "resist",
+      "quote": "Damage dealt by Sound of War now has a $h% chance to reduce enemies' resistances by ${-($803513m1+$803513ppl1)}",
+      "trigger_spell": 574340,
+      "gate_spell": 505202,
+      "target": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803721,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": -75,
+      "expected_gain": -75,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "505202 Dissonance Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 803721, ProcChance 25; aura_ascension_guardian_events (AscensionGuardianEvents.cpp:72, :166) procs on an outgoing direct hit of Sound of War 572612 and casts 803721 at the target. 803721 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126, BasePoints -21 + (-1.14583 per level); Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints set to 1 at load (AscensionGuardianCompletion.cpp:307), DurationIndex 31. Fixture (not the claim): Tempo 92107 and two stacks of 560514 set so a Ballad of the Conqueror 574340 performs the Sound of War; the proc roll is forced (forced_roll 505202, a +1000% chance-of-success mutant) so one strike always procs. aura_amount of effect 0 on the dummy: BasePoints -21 + 1 = -20 plus -1.14583 x 48 levels above BaseLevel 12 at level 60 = -75.0 before the int32 truncation (-74 read), within 1.",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 505202
+    },
+    {
+      "spell": 505202,
+      "name": "Dissonance (Magic damage taken increased)",
+      "kind": "metric_delta",
+      "variant": "damage_taken",
+      "label_suffix": "damage_taken",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "trigger_spell": 574340,
+      "gate_spell": 505202,
+      "target": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803721,
+        "effect": 1,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "505202 Dissonance Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 803721, ProcChance 25; aura_ascension_guardian_events (AscensionGuardianEvents.cpp:72, :166) procs on an outgoing direct hit of Sound of War 572612 and casts 803721 at the target. 803721 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126, BasePoints -21 + (-1.14583 per level); Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints set to 1 at load (AscensionGuardianCompletion.cpp:307), DurationIndex 31. Fixture (not the claim): Tempo 92107 and two stacks of 560514 set so a Ballad of the Conqueror 574340 performs the Sound of War; the proc roll is forced (forced_roll 505202, a +1000% chance-of-success mutant) so one strike always procs. aura_amount of effect 1 on the dummy (BasePoints 1 + 1 = 2%, tooltip $803513s2 = 2).",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 505202
+    },
+    {
+      "spell": 505202,
+      "name": "Dissonance (lasts its duration)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "trigger_spell": 574340,
+      "gate_spell": 505202,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803721,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "505202 Dissonance Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 803721, ProcChance 25; aura_ascension_guardian_events (AscensionGuardianEvents.cpp:72, :166) procs on an outgoing direct hit of Sound of War 572612 and casts 803721 at the target. 803721 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 126, BasePoints -21 + (-1.14583 per level); Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126, BasePoints set to 1 at load (AscensionGuardianCompletion.cpp:307), DurationIndex 31. Fixture (not the claim): Tempo 92107 and two stacks of 560514 set so a Ballad of the Conqueror 574340 performs the Sound of War; the proc roll is forced (forced_roll 505202, a +1000% chance-of-success mutant) so one strike always procs. DurationIndex 31 = 8000 ms (SpellDuration.dbc); aura_duration_ms on the dummy about 500 ms after the Ballad.",
+      "measure_actor": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 505202
     }
   ],
   "player_observations": [],
