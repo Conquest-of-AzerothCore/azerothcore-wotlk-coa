@@ -167,7 +167,7 @@ class AscensionPveProtectionUnit final : public UnitScript
 public:
     AscensionPveProtectionUnit() : UnitScript("AscensionPveProtectionUnit", true,
         {UNITHOOK_CAN_UNIT_ATTACK, UNITHOOK_CAN_UNIT_ASSIST, UNITHOOK_CAN_AURA_EFFECT_PERIODIC_TICK,
-            UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE}) { }
+            UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_DEAL_DAMAGE}) { }
 
     void OnAuraApply(Unit* unit, Aura* aura) override
     {

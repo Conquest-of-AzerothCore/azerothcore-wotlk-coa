@@ -9,7 +9,8 @@
     "The dummy casts Dominate Mind 20740 (Spell.dbc: charm aura on a humanoid enemy up to level 25 for 15 s) on one",
     "of them. While charmed, each can attack the other and the friend's Hamstring 1715 lands on the charmed player.",
     "The friend has 2000 melee hit and expertise rating, so Hamstring cannot miss, be dodged or parried. Once the",
-    "15 s charm ends, the friend can no longer attack the formerly charmed player."
+    "15 s charm ends, the friend can no longer attack the formerly charmed player. 1000 direct damage run through the",
+    "registered Unit::DealDamage hooks stays above 0 from the friend while the charm lasts and becomes 0 after it."
   ],
   "timeout_ms": 60000,
   "location": { "map": 1, "x": 6387.91, "y": -2862.41, "z": 608.648, "o": 0 },
@@ -54,6 +55,10 @@
       "action": "assert", "label": "DISCRIMINATING: the mind-controlled player can attack the friend",
       "actor": "charmed", "metric": "can_attack", "target": "friend", "equals": 1
     },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the friend's damage to the charmed player passes the damage hooks",
+      "actor": "friend", "metric": "script_damage_dealt", "target": "charmed", "min": 1
+    },
     { "action": "learn", "actor": "friend", "spell": 1715 },
     { "action": "set_power", "actor": "friend", "power": 1, "value": 1000 },
     {
@@ -71,6 +76,10 @@
     {
       "action": "assert", "label": "DISCRIMINATING: protection returns once the mind control ends",
       "actor": "friend", "metric": "can_attack", "target": "charmed", "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the friend's damage is vetoed again once the mind control ends",
+      "actor": "friend", "metric": "script_damage_dealt", "target": "charmed", "equals": 0
     }
   ]
 }

@@ -10,6 +10,9 @@
     "is refused with SPELL_FAILED_BAD_TARGETS (12), lands no aura and leaves it unflagged. Control: two War Mode",
     "players of opposite factions can still attack each other, and once the PvE Orc's duel with a War Mode Orc",
     "starts they can attack each other. Pets and AoE are covered by the same owner check but are untested here.",
+    "Damage that reaches Unit::DealDamage without an attack check (a swing or tick already under way) is vetoed there:",
+    "1000 direct damage run through the registered damage hooks stays above 0 between the two War Mode players",
+    "and becomes 0 between the PvE Orc and the War Mode Human in either direction.",
     "A War Mode Human priest's Dispel Magic 527 (TARGET_UNIT_TARGET_ANY, so no attack check of its own) on the PvE",
     "Orc is refused with SPELL_FAILED_BAD_TARGETS (12) and the Orc keeps Power Word: Fortitude 1243."
   ],
@@ -235,6 +238,30 @@
       "label": "DISCRIMINATING: the flagged PvE Human cannot attack the PvE Orc",
       "actor": "pve_ally",
       "metric": "can_attack",
+      "target": "pve",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: damage between two War Mode players passes the damage hooks",
+      "actor": "war_orc",
+      "metric": "script_damage_dealt",
+      "target": "war_ally",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: damage from the PvE Orc to the War Mode Human is vetoed in the damage hooks",
+      "actor": "pve",
+      "metric": "script_damage_dealt",
+      "target": "war",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: damage from the War Mode Human to the PvE Orc is vetoed in the damage hooks",
+      "actor": "war",
+      "metric": "script_damage_dealt",
       "target": "pve",
       "equals": 0
     },
