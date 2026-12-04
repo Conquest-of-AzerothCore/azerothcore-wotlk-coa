@@ -4286,40 +4286,6 @@
       "setup_wait_ms": 800
     },
     {
-      "kind": "metric_delta",
-      "spell": 707137,
-      "name": "Resilient 707137 (block with Tower Formation only, Raise Shield not cast)",
-      "variant": "block_no_raise",
-      "label_suffix": "block_no_raise",
-      "quote": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
-      "trigger_spell": 60235,
-      "gate_spell": 707137,
-      "target": "caster",
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 707140,
-        "caster": "caster"
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with aura 800317 (Tower Formation) present and casts 707140. Raise Shield 500168 requires Tower Formation (caster_aura_gate entry). Tower Formation only (Raise Shield not cast), one blocked strike: the tooltip says 0 (Raise Shield not active); the code checks only 800317.",
-      "strike": {
-        "spell": 2118233,
-        "health": 1000000,
-        "max_health": 1000000,
-        "count": 1,
-        "wait_ms": 300,
-        "reaction": 0
-      },
-      "caster_avoidance": {
-        "block": 100
-      }
-    },
-    {
       "kind": "cast_applies_aura",
       "spell": 707716,
       "name": "Order in the Court 707716 (Hammer of the Law reduces damage dealt by the target, 8 sec)",
@@ -8195,6 +8161,268 @@
       "before_expected": 0,
       "expected": 20,
       "observe_source": "707372 proc (spell_proc ProcFlags 2 killing blow, AttributesMask 1 PROC_ATTR_REQ_EXP_OR_HONOR, Cooldown 5000) casts 707373 (Effect[0] SPELL_EFFECT_ENERGIZE, see ledger row 275 BasePoints). Broad Sweep 805150 is cast at the dummy at full health (control: no kill) and at 1 health (treatment: the cast kills it); the energize total of 707373 reads 0 and 20."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705369,
+      "name": "Knight's Conviction 705369 (Raise Shield block value +25%)",
+      "variant": "raise_shield",
+      "label_suffix": "raise_shield",
+      "quote": "Increases the block value provided by Raise Shield by $s1%",
+      "trigger_spell": 500168,
+      "gate_spell": 705369,
+      "target": "caster",
+      "metric": "block_value",
+      "fields": {},
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "before_expected": 144,
+      "expected": 162,
+      "expected_gain": 18,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 4600,
+      "void_on_cast_failure": true,
+      "observe_source": "705369 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 23 (SPELLMOD_EFFECT3) BasePoints 24 + 1 = 25 ($s1) on Raise Shield 500168 (Spell.dbc), whose Effect[2] is aura 150 MOD_SHIELD_BLOCKVALUE_PCT 100: the percent becomes 125. Block value read after a real Raise Shield cast (Tower Formation 800317 set by harness set_aura): 72 x 2.0 = 144 before, 72 x 2.25 = 162 after the learn (Raise Shield block_value pass 1 entry reads 72 -> 144)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707815,
+      "name": "Knight's Conviction 707815 (Raise Shield block value +50%)",
+      "variant": "raise_shield",
+      "label_suffix": "raise_shield",
+      "quote": "Increases the block value provided by Raise Shield by $s1%",
+      "trigger_spell": 500168,
+      "gate_spell": 707815,
+      "target": "caster",
+      "metric": "block_value",
+      "fields": {},
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "before_expected": 144,
+      "expected": 180,
+      "expected_gain": 36,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 4600,
+      "void_on_cast_failure": true,
+      "observe_source": "707815 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 23 (SPELLMOD_EFFECT3) BasePoints 49 + 1 = 50 ($s1) on Raise Shield 500168 (Spell.dbc), whose Effect[2] is aura 150 MOD_SHIELD_BLOCKVALUE_PCT 100: the percent becomes 150. Block value read after a real Raise Shield cast (Tower Formation 800317 set by harness set_aura): 72 x 2.0 = 144 before, 72 x 2.5 = 180 after the learn (Raise Shield block_value pass 1 entry reads 72 -> 144)."
+    },
+    {
+      "spell": 92105,
+      "name": "Footman's Calling (damage taken -10% under Tower Formation)",
+      "kind": "taken_hit",
+      "variant": "tower",
+      "label_suffix": "tower",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "Your damage taken is reduced by $807728s1% while Tower Formation or Line Formation is active.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            92105
+          ],
+          "auras": [
+            [
+              800317,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807728,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            92105
+          ],
+          "opening_casts": [
+            [
+              800317,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807728,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "92105 grants 807728 when Tower 800317 or Line 803130 Formation is cast (AscensionClassMechanics.cpp:253-258); AscensionGuardianResources.cpp:56-62 turns 807728 Effect[0] into aura 87 MOD_DAMAGE_PERCENT_TAKEN all schools, BasePoints -11 + 1 = -10 ($807728s1). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 990 vs 1100 = 0.90."
+    },
+    {
+      "spell": 92105,
+      "name": "Footman's Calling (damage taken -10% under Line Formation)",
+      "kind": "taken_hit",
+      "variant": "line",
+      "label_suffix": "line",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "Your damage taken is reduced by $807728s1% while Tower Formation or Line Formation is active.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            92105
+          ],
+          "auras": [
+            [
+              803130,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807728,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            92105
+          ],
+          "opening_casts": [
+            [
+              803130,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807728,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "92105 grants 807728 when Tower 800317 or Line 803130 Formation is cast (AscensionClassMechanics.cpp:253-258); AscensionGuardianResources.cpp:56-62 turns 807728 Effect[0] into aura 87 MOD_DAMAGE_PERCENT_TAKEN all schools, BasePoints -11 + 1 = -10 ($807728s1). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 990 vs 1100 = 0.90."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707137,
+      "name": "Resilient 707137 (block with Tower Formation only, Raise Shield not cast)",
+      "variant": "block_no_raise",
+      "label_suffix": "block_no_raise",
+      "quote": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
+      "trigger_spell": 60235,
+      "gate_spell": 707137,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707140,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with aura 800317 (Tower Formation) present and casts 707140. Raise Shield 500168 requires Tower Formation (caster_aura_gate entry). Tower Formation only (Raise Shield not cast), one blocked strike: the tooltip says 0 (Raise Shield not active); the code checks only 800317.",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 707621,
+      "name": "High Guard 707621 (Raise Shield grants High Guard 504586 for 15 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "@s:504586:0@",
+      "expected_ms": 15000,
+      "applied_aura": 504586,
+      "target": "caster",
+      "cast_spell": 500168,
+      "cast_target": "caster",
+      "caster_auras": [
+        800317
+      ],
+      "observe_source": "707621 Effect[0] aura 42 PROC_TRIGGER_SPELL 504586 (Spell.dbc), 504586 DurationIndex 8 = SpellDuration.dbc 15000 ms. Raise Shield 500168 cast for real with Tower Formation 800317 set; the aura is read at the DBC end and after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 803830,
+      "name": "Hold the Line 803830 (immunity lasts 15 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+      "expected_ms": 15000,
+      "applied_aura": 803830,
+      "target": "caster",
+      "cast_spell": 803830,
+      "cast_target": "caster",
+      "caster_auras": [
+        803130
+      ],
+      "observe_source": "803830 Hold the Line DurationIndex 8 = SpellDuration.dbc 15000 ms, Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster (Spell.dbc), CasterAuraSpell 803130 (Line Formation) set by harness. The aura on the caster is read at the DBC end and after it; the immunities themselves are not measured (no fixture spells of those mechanics)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 804892,
+      "name": "Refuse To Die (Advance resets Raise Shield)",
+      "quote": "Casting Advance now resets the cooldown of Raise Shield.",
+      "gated_spell": 500168,
+      "resource": "cooldown",
+      "reduction": 25000,
+      "target": "dummy",
+      "after_casts": [
+        [
+          503350,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "resets": true,
+      "margin_ms": 2000,
+      "cast_auras": [
+        {
+          "spell": 500168,
+          "auras": [
+            800317
+          ],
+          "reason": "Raise Shield 500168 has CasterAuraSpell 800317 (Tower Formation): a precondition of every cast (Spell.dbc)."
+        },
+        {
+          "spell": 503350,
+          "auras": [
+            803130
+          ],
+          "reason": "Advance 503350 has CasterAuraSpell 803130 (Line Formation): a precondition of every cast (Spell.dbc)."
+        }
+      ],
+      "observe_source": "804892 Effect[0] aura 42 PROC_TRIGGER_SPELL 807191 (Spell.dbc); AscensionClassMechanics.cpp:1531 casts 807191 when Advance is cast with 804892 known. Raise Shield 500168 RecoveryTime 25000 ms (Spell.dbc). Raise Shield is primed, Advance is cast 2000 ms later, Raise Shield is attempted 500 ms after it: refused (NOT_READY 67) without the talent, through with it."
     }
   ],
   "player_observations": [],
