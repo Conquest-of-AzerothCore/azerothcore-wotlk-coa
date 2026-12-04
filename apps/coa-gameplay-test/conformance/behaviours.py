@@ -24,7 +24,7 @@ from metric_delta_options import (checked_options, forbids_expected, option_afte
                                   parsed_options)
 from procs import cast_interval, swing_interval
 from profile import (CASTER, DBC_DIR, DISPEL_TYPE_NAMES, base_steps, measurement, off_hand_steps, off_hand_weapon,
-                     USES_RANGED_SLOT_ATTRIBUTE, one_hand_main, player_fixture)
+                     USES_RANGED_SLOT_ATTRIBUTE, one_hand_main, player_fixture, pvp_steps)
 from tooltip import COLOR_CODE, SKILL_PER_LEVEL, CasterStats, Records, Tooltip, Unreadable
 from values import (ALLY, CAST_MARGIN_MS, CHARGE_OFFSET_YD, DUMMY_DISTANCE, DUMMY_ENTRY, DUMMY_HEALTH,
                     FORCE_CRIT_RATINGS, RANGED_FORCE_CRIT,
@@ -2325,8 +2325,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         scenario['players'][0][FORCE_CRIT_RATINGS[spec.force_crit]] = FORCED_CRIT_RATING
     if spec.enemy_player_race:
         settled = len(base_steps(class_file))
-        steps[settled:settled] = [{'action': 'pvp', 'actor': CASTER, 'enabled': True},
-                                  {'action': 'pvp', 'actor': ENEMY_PLAYER, 'enabled': True},
+        steps[settled:settled] = [*pvp_steps(CASTER), *pvp_steps(ENEMY_PLAYER),
                                   {'action': 'wait', 'label': 'pvp settle', 'ms': ENEMY_PLAYER_SETTLE_MS}]
         scenario['players'].append({**player_fixture(class_file), 'id': ENEMY_PLAYER, 'race': spec.enemy_player_race,
                                     **({'class': spec.enemy_player_class} if spec.enemy_player_class else {})})
@@ -2336,7 +2335,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         if spec.helper_casts:
             scenario['players'].append({**player_fixture(class_file), 'id': ENEMY_HELPER,
                                         'race': spec.enemy_player_race})
-            steps[settled:settled] = ([{'action': 'pvp', 'actor': ENEMY_HELPER, 'enabled': True}]
+            steps[settled:settled] = (pvp_steps(ENEMY_HELPER)
                                       + [{'action': 'learn', 'actor': ENEMY_HELPER, 'spell': spell}
                                          for spell in dict.fromkeys(spec.helper_casts)])
         scenario['location'] = dict(TAKEN_HIT_PVP_LOCATION)
@@ -9232,8 +9231,7 @@ def taken_hit_scenario(class_file: dict, spec: TakenHitSpec) -> tuple[dict, list
     targets |= ({spec.struck} - {CASTER}) | taken_aura_casters(spec)
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned] + ally_group_steps(targets)
     if spec.striker_race:
-        steps += [{'action': 'pvp', 'actor': CASTER, 'enabled': True},
-                  {'action': 'pvp', 'actor': STRIKER, 'enabled': True},
+        steps += [*pvp_steps(CASTER), *pvp_steps(STRIKER),
                   {'action': 'learn', 'actor': STRIKER, 'spell': spec.strike_spell}]
     for arm in spec.arms:
         steps += taken_hit_arm_steps(records, spec, arm)
