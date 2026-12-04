@@ -13692,48 +13692,6 @@
       "cast_power": 100
     },
     {
-      "spell": 500269,
-      "name": "Unyielding Stand (the taunted dummy takes 100% more damage from the caster's Spiked Reinforcement)",
-      "kind": "metric_delta",
-      "variant": "damage_from_caster",
-      "label_suffix": "damage_from_caster",
-      "quote": "and increasing the damage they take from your Spiked Reinforcement by $s2%.",
-      "target": "caster",
-      "cast_power": 100,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "trigger_spell": 500269,
-      "dummy_distance": 3,
-      "measure_actor": "dummy",
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "setup_casts": [
-        800317
-      ],
-      "setup_target": "caster",
-      "setup_wait_ms": 800,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "aura_amount",
-      "fields": {
-        "spell": 500269,
-        "effect": 1,
-        "caster": "caster"
-      },
-      "before_expected": 0,
-      "expected": 100,
-      "observe_source": "500269 Unyielding Stand Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 99 + 1 = 100 ($s2) on enemies around the caster (TARGET_UNIT_SRC_AREA_ENEMY, radius index 13), EffectSpellClassMask word 5 33554432. Formation Stance cast for real first (Tower Formation 800317, Stances high 12), then a real cast: aura_amount of effect 1 on the dummy 0 -> 100.",
-      "expected_gain": 100
-    },
-    {
       "spell": 802283,
       "name": "Bastion (a grouped ally 10 yd away holds the aura)",
       "kind": "metric_delta",
@@ -15595,6 +15553,401 @@
         "armor": true
       },
       "restore_charges": true
+    },
+    {
+      "spell": 500269,
+      "name": "Unyielding Stand (the taunted dummy takes 100% more damage from the caster's Spiked Reinforcement)",
+      "kind": "metric_delta",
+      "variant": "damage_from_caster",
+      "label_suffix": "damage_from_caster",
+      "quote": "and increasing the damage they take from your Spiked Reinforcement by $s2%.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500269,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500269,
+        "effect": 1,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "observe_source": "500269 Unyielding Stand Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 99 + 1 = 100 ($s2) on enemies around the caster (TARGET_UNIT_SRC_AREA_ENEMY, radius index 13), EffectSpellClassMask word 5 33554432. Formation Stance cast for real first (Tower Formation 800317, Stances high 12), then a real cast: aura_amount of effect 1 on the dummy 0 -> 100.",
+      "expected_gain": 100
+    },
+    {
+      "spell": 505199,
+      "name": "Fearless (each enemy within 10 yd lowers damage taken by 1%)",
+      "kind": "taken_hit",
+      "variant": "per_enemy_taken",
+      "label_suffix": "per_enemy_taken",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "Each nearby enemy within $a2 yds now reduces your damage taken by 1%,",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 3,
+      "settle_ms": 1600,
+      "targets": [
+        [
+          "d1",
+          3.0
+        ],
+        [
+          "d2",
+          3.5
+        ],
+        [
+          "d3",
+          14.0
+        ],
+        [
+          "d4",
+          15.0
+        ]
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            505199
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 505199,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            505199
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 505199,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "505199 Fearless: aura_ascension_guardian_lifecycle sets Effect[0] (aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127, all schools) to -min(MaxAffectedTargets 10, enemies within the Effect[1] radius, radius index 13 = 10 yd; AscensionGuardianCompletion.cpp DynamicAmount 505199), refreshed every 1000 ms (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster: the enemies within 10 yd are the striker and two stationary dummies at 3 and 3.5 yd; two dummies at 14 and 15 yd lie beyond the radius: 3 enemies = -3%, 1067 vs 1100 = 0.97."
+    },
+    {
+      "spell": 505199,
+      "name": "Fearless (damage taken reduction capped at 10%)",
+      "kind": "taken_hit",
+      "variant": "cap_taken",
+      "label_suffix": "cap_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "up to a maximum of $i%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 3,
+      "settle_ms": 1600,
+      "targets": [
+        [
+          "d1",
+          3.0
+        ],
+        [
+          "d2",
+          3.5
+        ],
+        [
+          "d3",
+          4.0
+        ],
+        [
+          "d4",
+          4.5
+        ],
+        [
+          "d5",
+          5.0
+        ],
+        [
+          "d6",
+          5.5
+        ],
+        [
+          "d7",
+          6.0
+        ],
+        [
+          "d8",
+          6.5
+        ],
+        [
+          "d9",
+          7.0
+        ],
+        [
+          "d10",
+          8.0
+        ],
+        [
+          "d11",
+          9.0
+        ]
+      ],
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            505199
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 505199,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            505199
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 505199,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "505199 Fearless: aura_ascension_guardian_lifecycle sets Effect[0] (aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127, all schools) to -min(MaxAffectedTargets 10, enemies within the Effect[1] radius, radius index 13 = 10 yd; AscensionGuardianCompletion.cpp DynamicAmount 505199), refreshed every 1000 ms (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster: eleven stationary dummies between 3 and 9 yd and the striker make twelve enemies inside the radius (the 12 creatures the harness admits), above MaxAffectedTargets 10: -10%, 990 vs 1100 = 0.90."
+    },
+    {
+      "spell": 505202,
+      "name": "Dissonance (Magic damage taken +2%)",
+      "kind": "hit_ratio",
+      "variant": "magic_taken_ratio",
+      "label_suffix": "magic_taken_ratio",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "expected": 1.02,
+      "observe_spell": 572612,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            92107,
+            1
+          ],
+          [
+            560514,
+            2
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            92107,
+            1
+          ],
+          [
+            560514,
+            2
+          ]
+        ],
+        "casts": [
+          803721
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "void_on_cast_failure": true,
+      "expected_source": "803721 Dissonance Effect[1] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (Magic), BasePoints set to 1 at load (AscensionGuardianCompletion.cpp:307) + 1 = 2% ($803513s2 = 2) (Spell.dbc, code). Non-critical hits of Sound of War 572612 (Magic, SchoolMask 126), performed by a Ballad of the Conqueror 574340 cast at 3 stacks of Tempo (92107 and two 560514 stacks set before every cast, the fixture), at the dummy without and with 803721 cast on it by the caster before every trial; attack power fixture 20000; spell penetration 823764 on the caster.",
+      "cast_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_wait_ms": 1600,
+      "fixture": {
+        "attack_power": 20000
+      }
+    },
+    {
+      "spell": 505202,
+      "name": "Dissonance (the curse holds on the dummy at 7.7 s and has ended at 8.3 s)",
+      "kind": "metric_delta",
+      "variant": "dissonance_expiry",
+      "label_suffix": "dissonance_expiry",
+      "quote": "and increases their Magic damage taken by $803513s2% for $803513d.",
+      "trigger_spell": 574340,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 803721,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7600,
+          7950
+        ],
+        "expired": [
+          8200,
+          8550
+        ]
+      },
+      "observe_source": "803721 Dissonance DurationIndex 31 = 8000 ms (Spell.dbc, SpellDuration.dbc), the $803513d of the tooltip. A real Ballad of the Conqueror 574340 performs a Sound of War whose proc roll is forced (forced_roll 505202); aura 803721 from the caster is read on the dummy 7.7 s and 8.3 s after the Ballad (game time).",
+      "gate_spell": 505202,
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": 505202
+    },
+    {
+      "spell": 704524,
+      "name": "War Drums (the echo of Echoes of War is 20% of the damage)",
+      "kind": "metric_delta",
+      "variant": "echo_ratio",
+      "label_suffix": "echo_ratio",
+      "quote": "Adds $s2% to the value of Echoes of War.",
+      "trigger_spell": 574340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "learn": [
+        574340,
+        704524
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801778,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 575831,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.2,
+      "expected_gain": 0.2,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 574340,
+          "target": "dummy"
+        },
+        "ratio": 0.2,
+        "tolerance": 0.01,
+        "least": 1,
+        "source": "704524 War Drums Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) BasePoints 4 + 1 = +5 ($s2) on SpellClassMask[3] 2048 of Echoes of War 801778, whose Effect[0] BasePoints 14 + 1 = 15 ($801778s1): 15 + 5 = 20% of the damage of the direct spell that carries the echo"
+      },
+      "observe_source": "704524 War Drums Effect[1] +5 on Echoes of War 801778 (BasePoints 14 + 1 = 15, so 20 with War Drums; Spell.dbc). 704524 learned with the Ballad 574340; Echoes of War 801778 set on the caster by harness set_aura after the learn (its usual holder is an ally), a real Ballad of the Conqueror 574340 at the dummy (carrying Blessed Resilience 33143: no crit chance taken; spell penetration 823764 on the caster): damage of 575831 on the dummy over the damage of 574340 = 0.20."
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Valiance: healing received +5%)",
+      "kind": "hit_ratio",
+      "variant": "valiance_heal",
+      "label_suffix": "valiance_heal",
+      "quote": "@s:562377:0@",
+      "expected": 1.05,
+      "metric": "spell_heal_total",
+      "observe_spell": 10917,
+      "caster": "caster",
+      "target": "caster",
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            562377,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 4,
+      "void_on_cast_failure": true,
+      "expected_source": "562377 Valiance Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT MiscValue 127, BasePoints 4 + 1 = 5% ($s1), DurationIndex 1 = 10000 ms (Spell.dbc), the aura the Standard of Valiance 803936 grants under Field Commander 705320 (the chain is the valiance label). 562377 set on the caster by harness set_aura in the treatment arm; a heal from another source, Flash Heal 10917 cast by the caster on itself: non-critical heal per hit without and with the aura (Necromancer 680388 healing_received design). The aura's own 10 s are judged elsewhere."
     }
   ],
   "player_observations": [],
