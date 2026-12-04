@@ -10,9 +10,17 @@
     "spell": 92105,
     "clause": "Your damage taken is reduced by $807728s1% while Tower Formation or Line Formation is active.",
     "labels": [
+      "92105 behaviour_hit_ratio tower",
+      "92105 behaviour_hit_ratio line"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
       "92105 effect_value 807728e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 92105,
@@ -716,7 +724,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "source_prove": "i7c-500258"
   },
   {
     "spell": 500258,
@@ -991,8 +999,17 @@
   {
     "spell": 500344,
     "clause": "This effect is toggled, moving will end the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500344 behaviour_metric_delta posture_still",
+      "500344 behaviour_metric_delta posture_moved"
+    ],
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06",
+    "dropped_labels": [],
+    "reason": "T3-3: no harness change. Lot A2 moved during the 1000 ms cast (CastingTimeIndex 4), before the self-channel aura existed, and its control Drink 430 has no MOVE interrupt bit (AuraInterruptFlags NOT_ABOVEWATER|NOT_SEATED). Shadowmeld 58984 control (MOVE bit) still 1 / moved 0 ok x2 (p05, not kept); 500344 still 1 and moved (3 yd 1300 ms after the cast start) 0, ok x2."
   },
   {
     "spell": 572145,
@@ -1165,10 +1182,18 @@
     "spell": 503837,
     "clause": "Allies within $a1 yds now take $s1% less Magic damage from area of effect attacks.",
     "labels": [
+      "503837 behaviour_hit_ratio aoe",
+      "503837 behaviour_hit_ratio single"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17",
+    "dropped_labels": [
       "503837 effect_radius e0 #0",
       "503837 effect_value e0 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 504139,
@@ -1795,18 +1820,35 @@
     "spell": 524932,
     "clause": "and reduce your target's chance to hit by $572714s1% for $572714d.",
     "labels": [
+      "524932 behaviour_metric_delta strike_debuff",
+      "524932 behaviour_metric_delta strike_debuff_amount",
+      "524932 behaviour_metric_delta strike_debuff_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17",
+    "dropped_labels": [
       "524932 effect_value 572714e0 #1",
       "524932 spell_duration 572714 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 531515,
     "clause": "Your Shield of Denial now strikes $s1 additional enemy.",
     "labels": [
+      "531515 chain_with behaviour_fixed_count",
+      "531515 chain_without behaviour_fixed_count"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15",
+    "dropped_labels": [
       "531515 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 560093,
@@ -1856,9 +1898,18 @@
     "spell": 570713,
     "clause": "Melee attacks now reduce the cooldown of Brace by $/1000;704414S1 sec.",
     "labels": [
+      "570713 cost_gate 800313 without",
+      "570713 cost_gate 800313 with",
+      "570713 cost_gate 800313 beyond"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05",
+    "dropped_labels": [
       "570713 effect_value 704414e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 572821,
@@ -2121,9 +2172,16 @@
     "spell": 582937,
     "clause": "Melee ability critical strikes now cause your next Pulverize within $583027d to be free of cost",
     "labels": [
+      "582937 behaviour_metric_delta crit_grant"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "582937 spell_duration 583027 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 582937,
@@ -2151,9 +2209,17 @@
     "spell": 653277,
     "clause": "Reinforce your shield with heavy alloys, increasing your attack power by $653409s1%,",
     "labels": [
-      "653277 effect_value 653409e0 #0"
+      "653277 effect_value 653409e0 #0",
+      "653277 behaviour_metric_delta shield_enchant",
+      "653277 behaviour_metric_delta ap_pct"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [],
+    "reason": "T3-1, ADR 1541: Weighted Reinforcement really cast at the worn shield 17190 (trigger_target_item): temporary enchantment slot 1 0 -> 1017 and attack power 408 -> 448.8 (653409 +10%), ok x2; mutant expecting enchant 1016 (p02, not kept) alert x2. The existing \"653277 effect_value 653409e0 #0\" data label is kept. \"Lasts 1 hr.\" (152) stays unproven: the enchantment remaining-time read needs harness C++ (g39-note-enchant-duration.md)."
   },
   {
     "spell": 653277,
@@ -2900,9 +2966,18 @@
     "spell": 705333,
     "clause": "Critical strikes with Ram now reduces the remaining cooldown of Hold the Line by $/1000;705334s2 sec.",
     "labels": [
+      "705333 cost_gate 803830 without",
+      "705333 cost_gate 803830 with",
+      "705333 cost_gate 803830 beyond"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05",
+    "dropped_labels": [
       "705333 effect_value 705334e1 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 705336,
@@ -2955,17 +3030,31 @@
     "spell": 705346,
     "clause": "Casting Raise Shield and Heavy Blow now extends the duration of your Brace by $/1000;705347s1 sec.",
     "labels": [
+      "705346 behaviour_metric_delta brace_extend"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "705346 effect_value 705347e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 705346,
     "clause": "@ext:Brace cannot be extended beyond it's maximum duration.:ext@",
     "labels": [
+      "705346 behaviour_metric_delta brace_cap"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "705346 effect_value #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 705350,
@@ -3119,9 +3208,16 @@
     "spell": 705369,
     "clause": "Increases the block value provided by Raise Shield by $s1%",
     "labels": [
+      "705369 behaviour_metric_delta raise_shield"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
       "705369 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 705369,
@@ -3280,39 +3376,73 @@
     "spell": 706514,
     "clause": "Deals ${$m1+0+$AP*.37} Physical damage to all nearby enemies.",
     "labels": [
+      "706514 behaviour_hit_ratio smash_ap_slope"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15",
+    "dropped_labels": [
       "706514 effect_value 802629e0 #3"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 706514,
     "clause": "Increases your chance to block by $803432s1%",
     "labels": [
+      "706514 behaviour_metric_delta smash_block"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15",
+    "dropped_labels": [
       "706514 effect_value 803432e0 #4"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 706514,
     "clause": "and each block reduces the cooldown of Brace by $/1000;712295s1 sec.",
     "labels": [
+      "706514 behaviour_metric_delta smash_brace"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15",
+    "dropped_labels": [
       "706514 effect_value 712295e0 #5"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 706514,
     "clause": "Lasts for 5 blocks or $803432d.",
     "labels": [
+      "706514 behaviour_metric_delta smash_duration",
+      "706514 behaviour_metric_delta smash_charges"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15",
+    "dropped_labels": [
       "706514 spell_duration 803432 #6"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 706514,
     "clause": "Scales with modifiers to Heavy Blow.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706514 behaviour_metric_delta smash_modifiers"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 706514,
@@ -3594,9 +3724,19 @@
     "spell": 707621,
     "clause": "Your next Heavy Blow within $504586d triggers no cooldown and allows the use of Reprisal as if you had recently blocked an attack.",
     "labels": [
+      "707621 behaviour_cast_applies_aura duration",
+      "707621 behaviour_expiry duration",
+      "707621 behaviour_metric_delta hb_no_cooldown",
+      "707621 behaviour_metric_delta hb_reprisal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19",
+    "dropped_labels": [
       "707621 spell_duration 504586 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 707633,
@@ -3664,9 +3804,16 @@
     "spell": 707815,
     "clause": "Increases the block value provided by Raise Shield by $s1%",
     "labels": [
+      "707815 behaviour_metric_delta raise_shield"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
       "707815 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 707815,
@@ -4551,9 +4698,9 @@
     "spell": 802283,
     "clause": "reducing their damage taken by $s1% for $d.",
     "labels": [
-      "802283 effect_value e0 #1",
-      "802283 aura_amount e0 #1",
-      "802283 aura_duration_ms #2"
+      "802283 behaviour_cast_applies_aura duration",
+      "802283 behaviour_expiry duration",
+      "802283 behaviour_hit_ratio taken"
     ],
     "kind": "claim",
     "text_source": {
@@ -4565,7 +4712,16 @@
       "ruling": null,
       "spell": 802283,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
+      "802283 effect_value e0 #1",
+      "802283 aura_amount e0 #1",
+      "802283 aura_duration_ms #2"
+    ],
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 573211,
@@ -4580,9 +4736,17 @@
     "clause": "scaling with your block value, and reduces the target's Armor by ${$807184m1}% for $807184d,",
     "labels": [
       "573211 effect_value 807184e0 #1",
-      "573211 spell_duration 807184 #2"
+      "573211 spell_duration 807184 #2",
+      "573211 behaviour_metric_delta block_value_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [],
+    "reason": "T3-2, ADR 1542: power_term_direction control_spell Pulverize 573292 (no 705376): Pulverize 550 at 72 and 1072 block value (growth 0.00 x2), Ram growth 920.95 / 929.85, interaction z 98 / 117, ok x2; mutant control_spell = Ram (p04, not kept) alert x2. Proves the block value direction only; the armor reduction and its duration stay on the existing data labels.",
+    "coverage": "partial"
   },
   {
     "spell": 573211,
@@ -4902,18 +5066,33 @@
     "spell": 803126,
     "clause": "Melee critical strikes now have a $h% chance to reset the cooldown of Hammer of the Law.",
     "labels": [
+      "803126 behaviour_metric_delta ram_crit_reset"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19",
+    "dropped_labels": [
       "803126 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803126,
     "clause": "Casting$?s803420[ Hammer of Kings][ Standard of Valiance] now increases your attack power by $803416s1% for $803416d.",
     "labels": [
+      "803126 behaviour_metric_delta valiance_ap",
+      "803126 behaviour_metric_delta valiance_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19",
+    "dropped_labels": [
       "803126 effect_value 803416e0 #1",
       "803126 spell_duration 803416 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803128,
@@ -5075,8 +5254,13 @@
   {
     "spell": 803738,
     "clause": "You may now use two-handed Maces and can now equip two-handed Maces with a shield.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803738 behaviour_metric_delta equip"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 803738,
@@ -5119,7 +5303,8 @@
     "spell": 803830,
     "clause": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
     "labels": [
-      "803830 aura_duration_ms #0"
+      "803830 behaviour_cast_applies_aura duration",
+      "803830 behaviour_expiry duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -5131,7 +5316,14 @@
       "ruling": null,
       "spell": 803830,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
+      "803830 aura_duration_ms #0"
+    ],
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803831,
@@ -5385,12 +5577,13 @@
     "spell": 804383,
     "clause": "Blocking an attack or landing an auto attack now grants a stack of Vanguard for $804384d,",
     "labels": [
-      "804383 behaviour_metric_delta block_stack"
+      "804383 behaviour_metric_delta block_stack",
+      "804383 behaviour_metric_delta auto_attack_stacks"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19"
+    "source_prove": "p09"
   },
   {
     "spell": 804383,
@@ -5407,9 +5600,16 @@
     "spell": 804383,
     "clause": "Magic Damage taken reduced by $s1%.",
     "labels": [
+      "804383 behaviour_hit_ratio magic_taken"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
       "804383 effect_value 804384e0 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 804383,
@@ -5486,8 +5686,14 @@
   {
     "spell": 804892,
     "clause": "Casting Advance now resets the cooldown of Raise Shield.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804892 cost_gate 500168 without",
+      "804892 cost_gate 500168 with"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 504182,

@@ -2647,7 +2647,10 @@
       },
       "cast_in_before": false,
       "caster_health_pct": 50,
-      "target_health_pct": 30,
+      "phase_target_health_pct": [
+        30,
+        29
+      ],
       "cast_power": 100,
       "before_expected": 0,
       "expected": 1500,
