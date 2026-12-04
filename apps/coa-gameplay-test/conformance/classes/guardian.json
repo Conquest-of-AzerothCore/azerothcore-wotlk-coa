@@ -366,6 +366,49 @@
         "587252": {}
       },
       "internal_cooldown_ms": 1000
+    },
+    {
+      "aura": 653281,
+      "name": "Jagged Reinforcement",
+      "tooltip": "Reinforce your shield with razor edges, increasing your critical damage by $653281s2% and giving your blocks a $653281h% chance to guarantee your next attack to critically strike. Lasts 1 hr. Can only occur once every 5 sec.",
+      "chance_token": "$653281h",
+      "applied_by": {
+        "spell": 653279,
+        "source": "Jagged Reinforcement 653279 Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY enchant 1015 on the shield, whose equip aura is 653281 (the 653279 lasts entry reads the enchant); the scenario sets 653281 on the caster, and the chance is the $653281h of the 653279 tooltip"
+      },
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 2118233,
+        "striker_entry": 36,
+        "block": true
+      },
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger_text": "your blocks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653303,
+      "events_per_proc": 1,
+      "proc_spell_source": "aura_ascension_guardian_event Proc case 653281 casts 653303 on the caster (AscensionGuardianEvents.cpp:179); 653303 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 99 + 1 = +100% (the guaranteed critical strike), DurationIndex 28 (Spell.dbc). Each cast of 653303 by the caster is one proc.",
+      "handler": "spell_proc row rev_20260908_05_guardian_completion.sql:13 (SpellId 653281, ProcFlags 40 = TAKEN_MELEE_AUTO_ATTACK | TAKEN_SPELL_MELEE_DMG_CLASS, HitMask 8256 = block | full block, Chance 30, Cooldown 5000) set to Chance 0 by rev_20260919_20_coa_proc_chance_parity.sql:16, so the DBC ProcChance 30 = $653281h applies with the 5000 ms proc cooldown ('Can only occur once every 5 sec.'); aura_ascension_guardian_event CheckProc case 653281 passes a block (AscensionGuardianEvents.cpp:84-87). The strike 2118233 is the 653131 spike_blocks strike, whose blocks proc the same shield-aura path.",
+      "dbc": {
+        "653281": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653281": {
+          "ProcFlags": 40,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 5000,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 5000
     }
   ],
   "triggers": [],
