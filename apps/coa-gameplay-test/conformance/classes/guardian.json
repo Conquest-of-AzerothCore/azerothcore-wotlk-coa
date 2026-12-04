@@ -13339,6 +13339,276 @@
       "observe_source": "705315 Master of Arms Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 4 (SPELLMOD_CHARGES) BasePoints 0 + 1 = +1 on Turn The Blade 707170 (EffectSpellClassMask 512). Tower Formation 800317 set (CasterAuraSpell of Turn The Blade), a real cast of 707170, aura_charges of 707170 on the caster read 500 ms later before and after a real learn of 705315.",
       "setup_actor_aura": 800317,
       "cast_power": 100
+    },
+    {
+      "spell": 500269,
+      "name": "Unyielding Stand (the taunted dummy takes 100% more damage from the caster's Spiked Reinforcement)",
+      "kind": "metric_delta",
+      "variant": "damage_from_caster",
+      "label_suffix": "damage_from_caster",
+      "quote": "and increasing the damage they take from your Spiked Reinforcement by $s2%.",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500269,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500269,
+        "effect": 1,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "observe_source": "500269 Unyielding Stand Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 99 + 1 = 100 ($s2) on enemies around the caster (TARGET_UNIT_SRC_AREA_ENEMY, radius index 13), EffectSpellClassMask word 5 33554432. Formation Stance cast for real first (Tower Formation 800317, Stances high 12), then a real cast: aura_amount of effect 1 on the dummy 0 -> 100.",
+      "expected_gain": 100
+    },
+    {
+      "spell": 802283,
+      "name": "Bastion (a grouped ally 10 yd away holds the aura)",
+      "kind": "metric_delta",
+      "variant": "ally_in",
+      "label_suffix": "ally_in",
+      "quote": "Raise your shield and lead your allies within $a1 yds,",
+      "trigger_spell": 802283,
+      "gate_spell": 802283,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 802283
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802283 Bastion Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 87 BasePoints -41 + 1 = -40, RadiusIndex 32 = 12 yd ($a1). Tower Formation 800317 set; the grouped ally's aura 802283 is read 800 ms after a real cast (0 before). The ally stands 10 yd away.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 10,
+            "expected": 10,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 10 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10
+      },
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 802283,
+      "name": "Bastion (a grouped ally 18 yd away does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "ally_out",
+      "label_suffix": "ally_out",
+      "quote": "Raise your shield and lead your allies within $a1 yds,",
+      "trigger_spell": 802283,
+      "gate_spell": 802283,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 802283
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802283 Bastion Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 87 BasePoints -41 + 1 = -40, RadiusIndex 32 = 12 yd ($a1). Tower Formation 800317 set; the grouped ally's aura 802283 is read 800 ms after a real cast (0 before). The ally stands 18 yd away (the area search adds the units' reach to the radius: Cavalry Charge 804691 took 42 yd in and 44 yd out for 40 yd).",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 18,
+            "expected": 18,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 18 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 18
+      },
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 707704,
+      "name": "Shield of Denial (area1 is struck by the bounce)",
+      "kind": "metric_delta",
+      "variant": "bounce_first",
+      "label_suffix": "bounce_first",
+      "quote": "Toss a shield at an enemy that bounces to up 2 nearby enemies,",
+      "trigger_spell": 707704,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 707704,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707704 Shield of Denial Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE, EffectChainTarget 3 and MaxAffectedTargets 3 (Spell.dbc): the tooltip's bounce to up to 2 nearby enemies. Tower Formation 800317 cast for real first (Stances high 12), a real Shield of Denial at the dummy with extra enemies area1, area2 and area3 at 4, 5 and 6 yd from the caster; spell_damage_count of 707704 on area1, 1500 ms after the cast. The first bounce lands.",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 800,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707704,
+      "name": "Shield of Denial (area2 is struck by the bounce)",
+      "kind": "metric_delta",
+      "variant": "bounce_second",
+      "label_suffix": "bounce_second",
+      "quote": "Toss a shield at an enemy that bounces to up 2 nearby enemies,",
+      "trigger_spell": 707704,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 707704,
+        "target": "area2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707704 Shield of Denial Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE, EffectChainTarget 3 and MaxAffectedTargets 3 (Spell.dbc): the tooltip's bounce to up to 2 nearby enemies. Tower Formation 800317 cast for real first (Stances high 12), a real Shield of Denial at the dummy with extra enemies area1, area2 and area3 at 4, 5 and 6 yd from the caster; spell_damage_count of 707704 on area2, 1500 ms after the cast. The second bounce lands.",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 800,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707704,
+      "name": "Shield of Denial (area3 is not struck by the bounce)",
+      "kind": "metric_delta",
+      "variant": "bounce_cap",
+      "label_suffix": "bounce_cap",
+      "quote": "Toss a shield at an enemy that bounces to up 2 nearby enemies,",
+      "trigger_spell": 707704,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 707704,
+        "target": "area3"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707704 Shield of Denial Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE, EffectChainTarget 3 and MaxAffectedTargets 3 (Spell.dbc): the tooltip's bounce to up to 2 nearby enemies. Tower Formation 800317 cast for real first (Stances high 12), a real Shield of Denial at the dummy with extra enemies area1, area2 and area3 at 4, 5 and 6 yd from the caster; spell_damage_count of 707704 on area3, 1500 ms after the cast. A third bounce does not land: the chain stops at the primary target and 2 more.",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 800,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
