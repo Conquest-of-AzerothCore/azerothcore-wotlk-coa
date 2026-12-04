@@ -10,7 +10,10 @@
 #include "Spell.h"
 #include "SpellInfo.h"
 #include "StringFormat.h"
+#include <map>
+#include <mutex>
 #include <string>
+#include <utility>
 
 namespace
 {
@@ -18,6 +21,18 @@ using namespace Ascension::BattleResurrection;
 
 constexpr char const* BudgetKey = "AscensionBattleResurrection";
 constexpr char const* NoChargesMessage = "No battle resurrections left.";
+
+std::mutex& OverridesLock()
+{
+    static std::mutex lock;
+    return lock;
+}
+
+std::map<std::pair<uint32, uint32>, uint32>& Overrides()
+{
+    static std::map<std::pair<uint32, uint32>, uint32> overrides;
+    return overrides;
+}
 
 struct InstanceBudget final : DataMap::Base
 {
@@ -53,7 +68,7 @@ public:
     AscensionBattleResurrectionEncounters() : GlobalScript("AscensionBattleResurrectionEncounters",
         {GLOBALHOOK_ON_BEFORE_SET_BOSS_STATE}) { }
 
-    void OnBeforeSetBossState(uint32, EncounterState newState, EncounterState oldState, Map* instance) override
+    void OnBeforeSetBossState(uint32 bossId, EncounterState newState, EncounterState oldState, Map* instance) override
     {
         if (newState != IN_PROGRESS || oldState == IN_PROGRESS || !instance->IsRaid())
             return;
@@ -65,7 +80,7 @@ public:
 
         InstanceBudget* state = instance->CustomData.GetDefault<InstanceBudget>(BudgetKey);
         if (!state->mythicPlus)
-            state->budget.Start(RaidCharges(instance->GetPlayersCountExceptGMs()));
+            state->budget.Start(EncounterCharges(instance->GetId(), bossId, instance->GetPlayersCountExceptGMs()));
     }
 };
 
@@ -105,6 +120,19 @@ public:
         });
     }
 };
+}
+
+void Ascension::BattleResurrection::SetEncounterCharges(uint32 mapId, uint32 bossId, uint32 charges)
+{
+    std::lock_guard<std::mutex> guard(OverridesLock());
+    Overrides()[{mapId, bossId}] = charges;
+}
+
+uint32 Ascension::BattleResurrection::EncounterCharges(uint32 mapId, uint32 bossId, uint32 players)
+{
+    std::lock_guard<std::mutex> guard(OverridesLock());
+    auto const found = Overrides().find({mapId, bossId});
+    return found != Overrides().end() ? found->second : RaidCharges(players);
 }
 
 void Ascension::BattleResurrection::StartMythicPlusRun(Map* map)
