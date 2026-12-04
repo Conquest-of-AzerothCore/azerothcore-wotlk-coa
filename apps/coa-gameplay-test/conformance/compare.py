@@ -1620,7 +1620,7 @@ def proc_part_counts(per_part: list[tuple[dict[str, float], float]], model: dict
     counts = []
     for part_totals, offset in per_part:
         events = offset + sum(part_totals[label] for label in event_labels)
-        excluded = events if reading.get('minus_events') else 0.0
+        excluded = events * reading.get('minus_events_factor', 1) if reading.get('minus_events') else 0.0
         counts.append((events / model['events_per_proc'],
                        sum(part_totals[label] for label in reading['labels']) - excluded))
     return counts
@@ -1993,7 +1993,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     expected = chance / 100
     judged = []
     for reading in readings:
-        excluded = events if reading.get('minus_events') else 0.0
+        excluded = events * reading.get('minus_events_factor', 1) if reading.get('minus_events') else 0.0
         reading_trials = sum(totals[label] for label in reading['labels']) - excluded
         part_rates = proc_part_counts(per_part, model, event_labels, reading)
         residual = model.get('residual')

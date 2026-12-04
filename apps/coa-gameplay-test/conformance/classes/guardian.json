@@ -274,7 +274,51 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 802295,
+      "name": "Upper Hand (melee auto attacks)",
+      "tooltip": "Your melee auto attacks now have a $h% chance to strike 2 additional times.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "attack"
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "trigger_text": "Your melee auto attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 802289,
+      "events_per_proc": 1,
+      "proc_spell_source": "802295 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 802289 (Upper Hand), whose Effect[0] is SPELL_EFFECT_ADD_EXTRA_ATTACKS with BasePoints 1 (+1 = 2 extra attacks); Spell.dbc. Each cast of 802289 by the caster is one proc.",
+      "handler": "Native spell_proc row rev_20260908_02_guardian_favor.sql:8 (SpellId 802295, ProcFlags 4 = DONE_MELEE_AUTO_ATTACK, Chance 20) set to Chance 0 by rev_20260919_20_coa_proc_chance_parity.sql:16, so the DBC ProcChance 20 = $h applies; no script handles 802295. Gladiator weapon set: one-hand scimitar and shield, the main hand rolls.",
+      "dbc": {
+        "802295": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "802295": {
+          "ProcFlags": 4,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "trial_readings": [
+        {
+          "name": "primary swings",
+          "meaning": "the triggering swings less the 2 extra attacks each proc grants (802289 SPELL_EFFECT_ADD_EXTRA_ATTACKS BasePoints 1 + DieSides 1, read from the DBC): the extra swings do not roll the proc. Live (mentor M-5-3): 150 SPELL_EXTRA_ATTACKS of 802289 against 1081 swings of the same 7 players, raw 0.139, 0.192 on the 781 primary swings; a roll on every swing would read raw 0.2.",
+          "minus_events": "extra_attacks"
+        }
+      ]
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],

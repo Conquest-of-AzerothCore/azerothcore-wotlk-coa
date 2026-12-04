@@ -34,6 +34,7 @@ VINDICATION = 573324
 RETRIBUTION = 707391
 ARGENT_BLADE_MAX_RANK = 807268
 SCOURGEBANE_STRIKE = 801832
+UPPER_HAND = 802295
 CHANCE_TOKEN = '$520007h'
 PROC_LABEL = '92111 proc_rate'
 PROC_KEY = 'conformance-templar-proc-92111-part-1'
@@ -308,6 +309,22 @@ class ProcCompareTest(unittest.TestCase):
         self.assertIn('every strike: 340 procs in 2039 trials', verdict.explanation)
         self.assertIn(f'minus the completed player casts of {ARGENT_BLADE_MAX_RANK}', verdict.explanation)
 
+    def test_extra_attacks_subtracted_per_event_leave_the_primary_swings(self):
+        primary = [{'name': 'primary swings', 'labels': [LABELS['trials']], 'minus_events': True,
+                    'minus_events_factor': 2}]
+        self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(readings=primary)], steps=proc_steps(2400, 340))
+        verdict = self.verdict()
+        self.assertEqual(verdict.status, 'ok')
+        self.assertAlmostEqual(verdict.measured, 340 / 1720)
+        self.assertIn('primary swings: 340 procs in 1720 trials', verdict.explanation)
+
+    def test_one_swing_subtracted_per_extra_attack_proc_alerts(self):
+        one = [{'name': 'primary swings', 'labels': [LABELS['trials']], 'minus_events': True}]
+        self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(readings=one)], steps=proc_steps(2400, 340))
+        verdict = self.verdict()
+        self.assertEqual(verdict.status, 'alert')
+        self.assertAlmostEqual(verdict.measured, 340 / 2060)
+
     def test_readings_that_agree_on_an_alert_stay_an_alert(self):
         self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(readings=READINGS)],
                                 steps=proc_steps(1699, 0, strikes=0))
@@ -567,6 +584,27 @@ class WholeProcsPerTriggerCompareTest(unittest.TestCase):
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class ProcScenarioTest(unittest.TestCase):
+    def test_an_extra_attacks_reading_takes_its_factor_from_the_proc_spell(self):
+        from profile import load_class_file
+        guardian = load_class_file(18)
+        entry = next(proc for proc in guardian['procs'] if proc['aura'] == UPPER_HAND)
+        self.assertEqual(entry['trial_readings'][0]['minus_events'], 'extra_attacks')
+        _, expectations = proc_scenario(guardian, entry)
+        [rate] = [expectation for expectation in expectations if expectation.check == PROC_CHECK]
+        self.assertEqual(rate.model['readings'], [{'name': 'primary swings', 'labels': ['802295 proc trials'],
+                                                   'minus_events': True, 'minus_events_factor': 2}])
+        plain = {key: value for key, value in entry.items() if key != 'trial_readings'}
+        _, expectations = proc_scenario(guardian, plain)
+        [rate] = [expectation for expectation in expectations if expectation.check == PROC_CHECK]
+        self.assertEqual(rate.model['readings'], [{'name': 'triggering hits only', 'labels': ['802295 proc trials'],
+                                                   'minus_events': False}])
+        with self.assertRaisesRegex(ValueError, 'one event per proc'):
+            proc_scenario(guardian, {**entry, 'events_per_proc': 2})
+        with self.assertRaisesRegex(ValueError, 'not true, false'):
+            proc_scenario(guardian, {**entry, 'trial_readings': [{'name': 'swings', 'minus_events': 'swings'}]})
+        with self.assertRaisesRegex(ValueError, 'SPELL_EFFECT_ADD_EXTRA_ATTACKS'):
+            proc_scenario(guardian, {**entry, 'proc_spell': UPPER_HAND})
+
     def test_min_parts_adds_parts_of_the_same_size(self):
         entry = templar_proc(SCOURGEBANE)
         base = proc_plan(CLASS_FILE, entry)
