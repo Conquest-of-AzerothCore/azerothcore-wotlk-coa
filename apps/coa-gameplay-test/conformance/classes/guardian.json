@@ -13143,6 +13143,57 @@
       "expire_ms": 2000,
       "void_on_cast_failure": true,
       "observe_source": "705320 Field Commander: the Standard of Valiance 803936 triggers 562377 (RequireFieldCommander). 562377 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 4 + 1 = 5 ($s1). aura_amount of effect 0 of 562377 on the caster after a real cast, before and after a real learn of 705320; the healing itself is not read."
+    },
+    {
+      "spell": 803895,
+      "name": "Guard (critical block aura on the caster: 100% critical block chance)",
+      "kind": "metric_delta",
+      "variant": "crit_block_amount",
+      "label_suffix": "crit_block_amount",
+      "quote": "Rush towards an ally, intercepting the next melee attack made against them and causing you to critically block the next attack against you.",
+      "trigger_spell": 803895,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803895
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "803895 Effect[1] aura 111 SPELL_AURA_ADD_CASTER_HIT_TRIGGER on the grouped ally: the intercepting aura is present after the cast"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803895,
+        "effect": 2
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803895 Guard Effect[1] aura 111 SPELL_AURA_ADD_CASTER_HIT_TRIGGER at the ally (the intercepted melee attack) and Effect[2] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 99 + 1 = 100% at the caster (the critical block). Tower Formation 800317 set, a real Guard at the grouped ally 12 yd away: aura_amount of effect 2 on the caster 0 -> 100 and the ally holds 803895. The intercepted hit and the critical block themselves are not struck."
     }
   ],
   "player_observations": [],
