@@ -86,7 +86,8 @@
       "actor": "boosted",
       "metric": "notification_contains",
       "text": "Your Experience boosts have been preserved in your Aetherial Boon Reliquary.",
-      "equals": 1
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "relog",

@@ -69,9 +69,10 @@ class aura_ascension_pyromancer_event : public AuraScript
         case 704863:
             return healing && info && Any(info, {707110, 706856});
         case 524624:
-            return damage && !periodic && roll_chance_i(GetSpellInfo()->ProcChance);
+            return damage && e.GetActionTarget() != GetTarget() && e.GetActionTarget()->IsAlive() &&
+                   roll_chance_i(GetSpellInfo()->ProcChance);
         case 680378:
-            return damage && !periodic;
+            return damage && !periodic && e.GetActionTarget() != GetTarget() && e.GetActionTarget()->IsAlive();
         case 538441:
             return damage && periodic && Chance(player, id);
         case 572582:
@@ -122,8 +123,25 @@ class aura_ascension_pyromancer_event : public AuraScript
         if (Named(GetSpellInfo(), 504380))
         {
             float retaliation = GetSpellInfo()->Effects[1].CalcValue(player) + player->GetStat(STAT_SPIRIT) * .1f;
-            player->ApplySpellMod(id, SPELLMOD_DAMAGE, retaliation);
-            Copy(player, target, 524623, uint32(std::clamp(retaliation, 0.0f, float(INT32_MAX / 2))));
+            Unit* shielded = GetTarget();
+            uint32 amount = uint32(std::clamp(retaliation, 0.0f, float(INT32_MAX / 2)));
+            if (shielded && target && target->IsAlive() && amount)
+            {
+                if (target->IsImmunedToDamage(shielded, GetSpellInfo()))
+                {
+                    shielded->SendSpellDamageImmune(target, GetSpellInfo()->Id);
+                }
+                else
+                {
+                    SpellNonMeleeDamage damageInfo(shielded, target, GetSpellInfo(), GetSpellInfo()->SchoolMask);
+                    uint32 dealt = player->SpellDamageBonusDone(target, GetSpellInfo(), amount, SPELL_DIRECT_DAMAGE, EFFECT_1);
+                    dealt = target->SpellDamageBonusTaken(shielded, GetSpellInfo(), dealt, SPELL_DIRECT_DAMAGE);
+                    shielded->CalculateSpellDamageTaken(&damageInfo, dealt, GetSpellInfo());
+                    Unit::DealDamageMods(damageInfo.target, damageInfo.damage, &damageInfo.absorb);
+                    shielded->SendSpellNonMeleeDamageLog(&damageInfo);
+                    shielded->DealSpellDamage(&damageInfo, true);
+                }
+            }
         }
         switch (id)
         {
@@ -153,10 +171,12 @@ class aura_ascension_pyromancer_event : public AuraScript
             Resource(player, HeatAura, 5);
             break;
         case 524624:
-            GetTarget()->CastSpell(target, 524623, true, nullptr, nullptr, player->GetGUID());
+            if (Unit* ally = GetTarget(); ally && target && target->IsAlive())
+                ally->CastSpell(target, 524623, true, nullptr, GetEffect(EFFECT_0), ally->GetGUID());
             break;
         case 680378:
-            Cast(player, target, 680366);
+            if (Unit* ally = GetTarget(); ally && target && target->IsAlive())
+                ally->CastSpell(target, 680366, true, nullptr, GetEffect(EFFECT_2), ally->GetGUID());
             break;
         case 538441:
             Cast(player, player, 800103);

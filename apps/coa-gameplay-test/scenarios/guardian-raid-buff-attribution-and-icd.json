@@ -1,0 +1,977 @@
+{
+  "schema": 1,
+  "name": "Guardian: Inspiring Presence (attribution + 1s ICD), Hero's March and Battle Drums (attribution + no triggered procs)",
+  "contract": "Inspiring Presence (503634 -> 573275) must credit the attacking ally and enforce its live 1,000 ms ICD across both simultaneous AoE hits and a separate Fire Blast strictly inside 1,000 ms before resuming after > 1,000 ms. Hero's March (803524 -> 572612) must credit the attacking ally (not the Guardian) on direct hits and produce 0 Sound of War casts across >= 120 triggered Nanobot Swarm (573054) hits while 803524 remains continuously active. Battle Drums (570759 -> 572612) must credit the attacking ally (not the Guardian) and block triggered direct procs (Body of Lightning 800406) from firing Sound of War 572612.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 80,
+      "attack_power": 2000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 16,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "tinker1",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "tinker2",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 4
+    },
+    {
+      "id": "d2",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 5
+    },
+    {
+      "id": "d3",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 6
+    },
+    {
+      "id": "d4",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 3
+    },
+    {
+      "id": "d5",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 4
+    },
+    {
+      "id": "d6",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 5
+    },
+    {
+      "id": "d7",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 6
+    },
+    {
+      "id": "d8",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 3
+    },
+    {
+      "id": "d9",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 4
+    },
+    {
+      "id": "d10",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "guardian",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "guardian",
+      "target": "tinker1"
+    },
+    {
+      "action": "group",
+      "actor": "guardian",
+      "target": "tinker2"
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 705352
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 803683
+    },
+    {
+      "action": "learn",
+      "actor": "tinker1",
+      "spell": 801709
+    },
+    {
+      "action": "learn",
+      "actor": "tinker2",
+      "spell": 801709
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 1449
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 500041
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 705352
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 503634,
+      "caster": "guardian",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Simultaneous 10-target AoE must trigger Inspiring Presence once (1,000 ms ICD)",
+      "actor": "ally",
+      "spell": 1449
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Inspiring Presence credits ally once (1,000 ms ICD)",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573275,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: guardian receives 0 Inspiring Presence credit",
+      "actor": "guardian",
+      "metric": "spell_damage_count",
+      "spell": 573275,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "save_as": "fb_in_ip_icd"
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire Blast hit d1 inside Inspiring Presence 1,000 ms ICD",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "relative_to": "fb_in_ip_icd",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: separate attack inside Inspiring Presence 1,000 ms ICD does not proc 573275",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573275,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Inspiring Presence fires again after 1,000 ms ICD",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573275,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "actor": "guardian",
+      "metric": "spell_damage_count",
+      "spell": 573275,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 503634,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 803524,
+      "caster": "guardian",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hero's March Sound of War credits ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hero's March Sound of War does not credit guardian",
+      "actor": "guardian",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "save_as": "sow_casts_before_hm_neg"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "save_as": "nano_before_hm_neg"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 803524,
+      "caster": "guardian",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker1",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "tinker1",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker2",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "tinker2",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 17000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 17000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 17000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "PRECONDITION: Hero's March 803524 stayed active during Nanobot Swarm ticks",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 803524,
+      "caster": "guardian",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: triggered Nanobot Swarm 573054 dealt >= 120 ally-attributed hits under Hero's March",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "relative_to": "nano_before_hm_neg",
+      "min": 120
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: triggered Nanobot Swarm 573054 produced 0 Hero's March Sound of War casts",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "sow_casts_before_hm_neg",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 801709,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 801709,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 803524,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "save_as": "sow_casts_before_drums"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "save_as": "sow_dmg_before_drums"
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803683,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "Battle Drums aura 570759 reaches ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 570759,
+      "caster": "guardian",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 803102,
+      "stacks": 80
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 500041,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Body of Lightning hit multiple targets",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Battle Drums triggered Sound of War once for Fire Blast, ignoring chained 800406",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "sow_casts_before_drums",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Battle Drums Sound of War damage credits ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "relative_to": "sow_dmg_before_drums",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Battle Drums Sound of War never credits guardian",
+      "actor": "guardian",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "equals": 0
+    }
+  ]
+}

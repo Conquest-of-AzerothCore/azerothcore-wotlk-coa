@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "name": "Scaled open-world kills below 60 roll Bloodforged gear capped at item level 56 outside endgame zones",
+  "contract": "Requires Bloodforged.Enable = 1, Bloodforged.Level60EndgameZonesOnly = 1, Bloodforged.Rates55 = \"0.00 99.99 0.00\", Bloodforged.DropRate.Rare = 1, Bloodforged.DropRate.Epic = 1, PvpPower.Enable = 1, DestinyWeaver.Enable = 1, DestinyWeaver.LevelScaling = 1, CoA.Ruleset.DisableLevelScaling = 0 and the catalogue SQL. Two level-58 High-Risk (1004019) characters fight natural Riverpaw Mongrels (123, native level 13-14, grey to level 58) in Westfall, outside the eight endgame zones. With open-world scaling on, scaling raises the mongrel to level 54 (not grey) so the kill rolls one Bloodforged item whose item level lies in 36-56 (never 57+ outside endgame zones). With open-world scaling off, the mongrel remains grey at its authored level and drops no Bloodforged item.",
+  "players": [
+    {
+      "id": "scaled",
+      "race": 2,
+      "class": 1,
+      "level": 58,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "unscaled",
+      "race": 2,
+      "class": 1,
+      "level": 58,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -10022.6,
+    "y": 1813.3,
+    "z": 37.9,
+    "o": 0
+  },
+  "timeout_ms": 180000,
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "scaled",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "unscaled",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "scaled",
+      "maximum": 100000,
+      "value": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "unscaled",
+      "maximum": 100000,
+      "value": 100000
+    },
+    {
+      "action": "set_phase",
+      "actor": "scaled",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "unscaled",
+      "value": 1
+    },
+    {
+      "action": "level_scaling_packet",
+      "actor": "scaled",
+      "value": 1
+    },
+    {
+      "action": "level_scaling_packet",
+      "actor": "unscaled",
+      "value": 0
+    },
+    {
+      "action": "assert",
+      "actor": "scaled",
+      "metric": "level_scaling_choice",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "unscaled",
+      "metric": "level_scaling_choice",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "scaled",
+      "guid": 87028
+    },
+    {
+      "action": "assert",
+      "actor": "scaled",
+      "metric": "nearby_creature_count",
+      "entry": 123,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "scaled",
+      "entry": 123,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "scaled",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "scaled",
+      "entry": 123
+    },
+    {
+      "action": "assert",
+      "actor": "scaled",
+      "metric": "loot_gold",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "scaled",
+      "metric": "loot_bloodforged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "scaled",
+      "metric": "loot_item_level",
+      "quality": 3,
+      "min": 36,
+      "max": 56
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "unscaled",
+      "guid": 87027
+    },
+    {
+      "action": "assert",
+      "actor": "unscaled",
+      "metric": "nearby_creature_count",
+      "entry": 123,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "unscaled",
+      "entry": 123,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "unscaled",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "unscaled",
+      "entry": 123
+    },
+    {
+      "action": "assert",
+      "actor": "unscaled",
+      "metric": "loot_gold",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "unscaled",
+      "metric": "loot_bloodforged",
+      "equals": 0
+    }
+  ]
+}

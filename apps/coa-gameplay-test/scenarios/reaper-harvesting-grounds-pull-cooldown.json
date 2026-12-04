@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "name": "Harvesting Grounds pulls the same enemy at most once every 5 sec",
+  "contract": [
+    "Harvesting Grounds (705413) must pull a departing enemy via spell 707231 (DurationIndex 28 = 5000 ms,",
+    "ExcludeTargetAuraSpell = 707231) cast from the summoned ground anchor (NPC 300662). The first exit",
+    "applies debuff 707231 and pulls the enemy back to the center. A second exit while 707231 is active",
+    "drops aura 705413 without pulling the enemy back. Once 707231 expires after 5 seconds while the",
+    "15-second ground is still active, a third exit applies 707231 and pulls the enemy back again."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "r",
+      "race": 1,
+      "class": 30,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 2,
+      "class": 19,
+      "level": 80
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "pvp",
+      "actor": "r",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "enemy",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 705413
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 705413,
+      "destination": {
+        "x": -9617.06,
+        "y": -288.949,
+        "z": 57.3053
+      }
+    },
+    {
+      "action": "assert",
+      "label": "Harvesting Grounds creates its native zone",
+      "actor": "r",
+      "metric": "dynamic_object",
+      "spell": 705413,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The enemy is inside Harvesting Grounds",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 705413,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "enemy",
+      "map": 0,
+      "x": -9597.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "First exit applies the 5-second pull lockout debuff",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707231,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "save_as": "pull_applied_ms",
+      "actor": "enemy",
+      "metric": "game_time_ms"
+    },
+    {
+      "action": "assert",
+      "label": "First pull lockout starts with a 5-second duration",
+      "actor": "enemy",
+      "metric": "aura_duration_ms",
+      "spell": 707231,
+      "min": 4500,
+      "max": 5000
+    },
+    {
+      "action": "assert",
+      "label": "First exit pulls the enemy back to the ground center",
+      "actor": "enemy",
+      "metric": "distance",
+      "target": "r",
+      "max": 3,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "The returned enemy regains the Harvesting Grounds area aura",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 705413,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The pull lockout debuff is still active before the second exit",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707231,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "enemy",
+      "map": 0,
+      "x": -9597.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "Second exit removes the area aura cleanly",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 705413,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Second exit inside the 5-second lockout does not pull the enemy back",
+      "actor": "enemy",
+      "metric": "distance",
+      "target": "r",
+      "min": 17
+    },
+    {
+      "action": "teleport",
+      "actor": "enemy",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "Enemy re-enters Harvesting Grounds inside its 15-second duration",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 705413,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Advance to 4.4 seconds after the first pull",
+      "actor": "enemy",
+      "metric": "game_time_ms",
+      "relative_to": "pull_applied_ms",
+      "min": 4400,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The 5-second pull lockout debuff is still active 4.4 seconds after initial application",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707231,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The 5-second pull lockout debuff expires",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707231,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The 5-second pull lockout debuff expired 5 seconds after initial application",
+      "actor": "enemy",
+      "metric": "game_time_ms",
+      "relative_to": "pull_applied_ms",
+      "min": 4700,
+      "max": 5500
+    },
+    {
+      "action": "assert",
+      "label": "Harvesting Grounds is still active after the lockout expires",
+      "actor": "r",
+      "metric": "dynamic_object",
+      "spell": 705413,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "enemy",
+      "map": 0,
+      "x": -9597.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "Third exit after lockout expiry reapplies the pull lockout debuff",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707231,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Third exit after lockout expiry pulls the enemy back to the center",
+      "actor": "enemy",
+      "metric": "distance",
+      "target": "r",
+      "max": 3,
+      "within_ms": 2500
+    }
+  ]
+}

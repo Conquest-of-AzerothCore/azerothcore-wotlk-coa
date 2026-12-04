@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "Faction change: auctions and bids do not block it when the auction house is shared (#14429)",
+  "contract": [
+    "Issue #14429: a Faction Change Potion sets the faction change at-login flag, but the character screen answers every attempt with 'Could not change race for character.' while the character owns an auction or holds a bid. With AllowTwoSide.Interaction.Auction = 1 every auction lives in the one shared house (AuctionHouseMgr::GetAuctionsMap returns the neutral house for every faction), so a faction change leaves the auction exactly where it was.",
+    "Expected: with the shared house, neither the seller of a Peacebloom (2447) listed at an auctioneer nor the player bidding on it is blocked. The faction change request and .debug factionchange share AuctionHouseMgr::HasAuctionsBlockingFactionChange; the debug command reports the auction check per character.",
+    "Controls: the listing left the seller's bags and the bid took the bidder's 150 copper, so both characters have a live auction entry; the debug output carries the faction change flag line, so the faction change checks ran. faction-change-own-auction-house-blocks-14429 keeps the block with separate faction houses."
+  ],
+  "timeout_ms": 30000,
+  "two_side": {
+    "auction": true
+  },
+  "players": [
+    { "id": "seller", "race": 1, "class": 1, "level": 20 },
+    { "id": "bidder", "race": 1, "class": 1, "level": 20 },
+    { "id": "gm_seller", "race": 1, "class": 1, "level": 20, "security": 3 },
+    { "id": "gm_bidder", "race": 1, "class": 1, "level": 20, "security": 3 }
+  ],
+  "location": { "map": 0, "x": -9465, "y": 64, "z": 56, "o": 0 },
+  "creatures": [
+    { "id": "auctioneer", "owner": "seller", "entry": 8719, "faction": 35, "distance": 2 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "money", "label": "fixture: the seller's deposit", "actor": "seller", "copper": 1000 },
+    { "action": "money", "label": "fixture: the bidder's bid", "actor": "bidder", "copper": 1000 },
+    { "action": "add_item", "label": "fixture: the Peacebloom to sell", "actor": "seller", "item": 2447 },
+    { "action": "client_packet", "label": "List the Peacebloom: bid 100, buyout 500, 12 hours", "actor": "seller", "opcode": 598, "consumed": false, "fields": [{ "actor_guid": "auctioneer" }, { "u32": 1 }, { "item_guid": 2447 }, { "u32": 1 }, { "u32": 100 }, { "u32": 500 }, { "u32": 720 }] },
+    { "action": "assert", "label": "CONTROL: the Peacebloom is listed", "actor": "seller", "metric": "item_count", "item": 2447, "equals": 0, "within_ms": 1000 },
+    { "action": "snapshot", "actor": "bidder", "metric": "carried_money", "save_as": "bidder_purse" },
+    { "action": "client_packet", "label": "The bidder bids 150", "actor": "bidder", "opcode": 602, "consumed": false, "fields": [{ "actor_guid": "auctioneer" }, { "auction_id": 2447 }, { "u32": 150 }] },
+    { "action": "assert", "label": "CONTROL: the bid is placed", "actor": "bidder", "metric": "carried_money", "relative_to": "bidder_purse", "equals": -150, "within_ms": 1000 },
+    { "action": "add_at_login_flag", "label": "fixture: the seller drank a Faction Change Potion", "actor": "seller", "id": 64 },
+    { "action": "add_at_login_flag", "label": "fixture: the bidder drank a Faction Change Potion", "actor": "bidder", "id": 64 },
+    { "action": "wait", "ms": 500 },
+    { "action": "command", "actor": "gm_seller", "command": ".debug factionchange Harnessa" },
+    { "action": "command", "actor": "gm_bidder", "command": ".debug factionchange Harnessb" },
+    { "action": "assert", "label": "CONTROL: the seller's faction change checks ran", "actor": "gm_seller", "metric": "system_message_contains", "text": "Faction change flag: SET [OK]", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "The seller's auction does not block the faction change", "actor": "gm_seller", "metric": "system_message_contains", "text": "Auctions: no active auctions or bids, or cross-faction auction house enabled [OK]", "equals": 1 },
+    { "action": "assert", "label": "and is not reported as a blocker", "actor": "gm_seller", "metric": "system_message_contains", "text": "must clear auctions", "equals": 0 },
+    { "action": "assert", "label": "CONTROL: the bidder's faction change checks ran", "actor": "gm_bidder", "metric": "system_message_contains", "text": "Faction change flag: SET [OK]", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "The bidder's bid does not block the faction change", "actor": "gm_bidder", "metric": "system_message_contains", "text": "Auctions: no active auctions or bids, or cross-faction auction house enabled [OK]", "equals": 1 },
+    { "action": "assert", "label": "and is not reported as a blocker", "actor": "gm_bidder", "metric": "system_message_contains", "text": "must clear auctions", "equals": 0 }
+  ]
+}

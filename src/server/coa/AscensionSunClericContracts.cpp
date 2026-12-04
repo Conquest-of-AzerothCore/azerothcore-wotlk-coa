@@ -28,6 +28,8 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx &= ~SPELL_ATTR1_NO_THREAT;
     if (id == 803493)
         info->Effects[EFFECT_0].ChainTarget = 0;
+    if (id == 805639 || id == 807447 || id == 570034 || id == 804252 || id == 680701)
+        info->AttributesEx3 |= SPELL_ATTR3_NOT_A_PROC;
     if (id == ValianceExtraAttack)
         info->ExcludeTargetAuraSpell = 0;
     if (id == ValianceMarker)

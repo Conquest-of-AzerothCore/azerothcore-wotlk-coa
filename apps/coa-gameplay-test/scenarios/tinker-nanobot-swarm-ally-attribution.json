@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "name": "Tinker: Nanobot Swarm credits buffed ally and scales each concurrent aura from its own Tinker's SP",
+  "contract": "Nanobot Swarm (801709 -> 573054) must credit its periodic AoE damage to the buffed ally (not either Tinker) while scaling effect 0 with the ticking Tinker's 0.171 x Arcane SP (base 14 + int((30 - 27) * 0.65) + 1 = 16 at level 80, + 0.171 * Arcane SP; ally is a level-80 Warrior with 0 SP, 823764 -9999 target resistance, and no CoA class tuning aura; 33143 Blessed Resilience prevents crits). Phase 1 tests tinker_low (0 SP -> 16, bounded [10, 40]); Phase 2 stacks tinker_high (4000 SP -> 16 + 0.171 * 4000 = 700, bounded [660, 740]) concurrently on the same ally so one tick from each Tinker lands in a 2-hit window (total delta 716, bounded [675, 760]; min [10, 40]; max [660, 740]), rejecting unscaled, wrong-Tinker, and doubled damage.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tinker_low",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "spell_power": 0,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "tinker_high",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "spell_power": 4000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "spell_power": 0,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "tinker_low",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "tinker_low",
+      "target": "tinker_high"
+    },
+    {
+      "action": "learn",
+      "actor": "tinker_low",
+      "spell": 801709
+    },
+    {
+      "action": "learn",
+      "actor": "tinker_high",
+      "spell": 801709
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "PRECONDITION: tinker_low has 0 Arcane SP",
+      "actor": "tinker_low",
+      "metric": "spell_power",
+      "school": 6,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "PRECONDITION: tinker_high has 4000 Arcane SP",
+      "actor": "tinker_high",
+      "metric": "spell_power",
+      "school": 6,
+      "equals": 4000
+    },
+    {
+      "action": "assert",
+      "label": "PRECONDITION: ally has 0 Arcane SP",
+      "actor": "ally",
+      "metric": "spell_power",
+      "school": 6,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Blessed Resilience (33143) prevents critical Nanobot Swarm ticks in Phase 1",
+      "actor": "d1",
+      "spell": 33143
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker_low",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "tinker_low",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 801709,
+      "caster": "tinker_low",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Phase 1 Nanobot Swarm tick credits buffed ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "target": "d1",
+      "critical": false,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Phase 1 0-SP tinker_low deals base 16 (bounded [10, 40])",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 573054,
+      "target": "d1",
+      "critical": false,
+      "min": 10,
+      "max": 40
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: tinker_low receives 0 damage credit in Phase 1",
+      "actor": "tinker_low",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Refresh Blessed Resilience (33143) on d1 for Phase 2 concurrent ticks",
+      "actor": "d1",
+      "spell": 33143
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "target": "d1",
+      "critical": false,
+      "save_as": "p2_count_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 573054,
+      "target": "d1",
+      "critical": false,
+      "save_as": "p2_dmg_before"
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker_high",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "tinker_high",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 801709,
+      "caster": "tinker_low",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 801709,
+      "caster": "tinker_high",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Phase 2 delivers one tick from each concurrent Tinker aura to ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "target": "d1",
+      "critical": false,
+      "relative_to": "p2_count_before",
+      "equals": 2,
+      "within_ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Phase 2 two-tick sum equals tinker_low (16) + tinker_high (700) = 716 (bounded [675, 760])",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 573054,
+      "target": "d1",
+      "critical": false,
+      "relative_to": "p2_dmg_before",
+      "min": 675,
+      "max": 760
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: lowest non-crit 573054 hit remains in tinker_low base range [10, 40]",
+      "actor": "ally",
+      "metric": "spell_damage_min",
+      "spell": 573054,
+      "target": "d1",
+      "critical": false,
+      "min": 10,
+      "max": 40
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: highest non-crit 573054 hit equals 16 + 0.171*4000 = 700 (bounded [660, 740])",
+      "actor": "ally",
+      "metric": "spell_damage_max",
+      "spell": 573054,
+      "target": "d1",
+      "critical": false,
+      "min": 660,
+      "max": 740
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: tinker_low receives 0 damage credit",
+      "actor": "tinker_low",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: tinker_high receives 0 damage credit",
+      "actor": "tinker_high",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "equals": 0
+    }
+  ]
+}

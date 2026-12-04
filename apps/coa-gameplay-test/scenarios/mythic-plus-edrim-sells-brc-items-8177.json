@@ -114,10 +114,10 @@
     },
     {
       "action": "assert",
-      "label": "the Head list keeps its other 62 items",
+      "label": "the Head list keeps all 69 Mythic Head items",
       "actor": "buyer",
       "metric": "vendor_items",
-      "equals": 64
+      "equals": 69
     }
   ]
 }

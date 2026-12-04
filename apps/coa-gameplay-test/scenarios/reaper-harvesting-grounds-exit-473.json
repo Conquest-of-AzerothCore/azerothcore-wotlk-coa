@@ -135,7 +135,7 @@
     },
     {
       "action": "wait",
-      "ms": 2000
+      "ms": 2300
     },
     {
       "action": "assert",
@@ -176,7 +176,7 @@
     },
     {
       "action": "wait",
-      "ms": 7000
+      "ms": 6700
     },
     {
       "action": "assert",

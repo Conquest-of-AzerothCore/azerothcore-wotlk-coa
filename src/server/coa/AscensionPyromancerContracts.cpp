@@ -220,6 +220,10 @@ class pyromancer_scaling : public UnitScript
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
         Player* player = Owner(caster);
+        if (info && info->Id == 680366 && index == EFFECT_0 && caster)
+            if (Aura const* emberheart = caster->GetAura(680378))
+                if (Player* source = Owner(emberheart->GetCaster()))
+                    player = source;
         if (!player || !info)
             return;
         for (auto const& row : PyromancerCoefficients)

@@ -37,6 +37,7 @@ void AddSC_AscensionQuestLogOverflow();
 void AddSC_AscensionQuestLogExtended();
 void AddSC_AscensionClientHotPatch();
 void AddSC_AscensionCrowsCache();
+void AddSC_AscensionAsyncCharacterSave();
 void AddSC_AscensionAetherialReliquary();
 void AddSC_CoAProbeRelay();
 void AddSC_CoAChatLog();
@@ -908,6 +909,7 @@ void AddCoAScripts()
     AddSC_AscensionQuestLogExtended();
     AddSC_AscensionClientHotPatch();
     AddSC_AscensionCrowsCache();
+    AddSC_AscensionAsyncCharacterSave();
     AddSC_AscensionAetherialReliquary();
     AddSC_CoAProbeRelay();
     AddSC_CoAChatLog();

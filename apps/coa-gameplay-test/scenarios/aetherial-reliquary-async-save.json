@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "name": "Aetherial Reliquary and Prestige serialize async saves cleanly through level 80 cap",
+  "contract": "Leveling to the realm cap (80) with Aura of Experience 818059 and Potion of Experience 818046 captures both boosts via CoAAsyncSave and queues the Reliquary save asynchronously; speaking to Chromie immediately and activating Prestige serializes cleanly after the in-flight Reliquary commit without blocking or deadlock, sends the character to level 1 at homebind, delivers the capture notification, and restores both boosts with remaining potion duration when Aetherial Reliquary 8263512 is used.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "prestiger",
+      "race": 1,
+      "class": 20,
+      "level": 79
+    }
+  ],
+  "creatures": [
+    {
+      "id": "chromie",
+      "owner": "prestiger",
+      "entry": 178081,
+      "distance": 2,
+      "faction": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "prestiger",
+      "id": 25
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "prestiger",
+      "spell": 818059,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "prestiger",
+      "spell": 818046,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "The Potion time left when stored",
+      "actor": "prestiger",
+      "metric": "aura_duration_ms",
+      "spell": 818046,
+      "save_as": "potion_left"
+    },
+    {
+      "action": "set_level",
+      "actor": "prestiger",
+      "value": 80
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: both boosts were removed on capture",
+      "actor": "prestiger",
+      "metric": "carried_aura_count",
+      "spells": [
+        818059,
+        818046
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Reliquary is carried",
+      "actor": "prestiger",
+      "metric": "item_count",
+      "item": 8263512,
+      "equals": 1
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "prestiger",
+      "target": "chromie",
+      "label": "Speak to Chromie immediately"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "prestiger",
+      "option": 0,
+      "label": "I would like to prestige!"
+    },
+    {
+      "action": "assert",
+      "label": "Async Prestige save returned the character to level 1",
+      "actor": "prestiger",
+      "metric": "level",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The character receives the Prestiged aura",
+      "actor": "prestiger",
+      "metric": "aura",
+      "spell": 9930831,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Sent to racial homebind after async Prestige commit finishes",
+      "actor": "prestiger",
+      "metric": "at_homebind",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "Reliquary capture notification arrived from async callback",
+      "actor": "prestiger",
+      "metric": "notification_contains",
+      "text": "Your Experience boosts have been preserved in your Aetherial Boon Reliquary.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Prestige completion message arrived from async callback",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "use_item",
+      "actor": "prestiger",
+      "item": 8263512,
+      "spell": 8263512
+    },
+    {
+      "action": "assert",
+      "label": "Aura of Experience is restored",
+      "actor": "prestiger",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Potion of Experience is restored",
+      "actor": "prestiger",
+      "metric": "aura",
+      "spell": 818046,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Potion resumes with the time it had left when stored",
+      "actor": "prestiger",
+      "metric": "aura_duration_ms",
+      "spell": 818046,
+      "relative_to": "potion_left",
+      "min": -5000,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Reliquary was consumed",
+      "actor": "prestiger",
+      "metric": "item_count",
+      "item": 8263512,
+      "equals": 0
+    },
+    {
+      "action": "relog",
+      "actor": "prestiger"
+    },
+    {
+      "action": "assert",
+      "label": "After a relog the character remains at level 1",
+      "actor": "prestiger",
+      "metric": "level",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "After a relog the Prestiged aura persists",
+      "actor": "prestiger",
+      "metric": "aura",
+      "spell": 9930831,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "After a relog the character stays at racial homebind",
+      "actor": "prestiger",
+      "metric": "at_homebind",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "After a relog Aura of Experience remains restored",
+      "actor": "prestiger",
+      "metric": "aura",
+      "spell": 818059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "After a relog Potion of Experience remains restored",
+      "actor": "prestiger",
+      "metric": "aura",
+      "spell": 818046,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "After a relog the consumed Reliquary does not return",
+      "actor": "prestiger",
+      "metric": "item_count",
+      "item": 8263512,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the Reliquary cooldown pass",
+      "ms": 6000
+    },
+    {
+      "action": "add_item",
+      "actor": "prestiger",
+      "item": 8263512
+    },
+    {
+      "action": "use_item",
+      "actor": "prestiger",
+      "item": 8263512,
+      "spell": 8263512
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "An empty Reliquary is kept",
+      "actor": "prestiger",
+      "metric": "item_count",
+      "item": 8263512,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The player is told it holds nothing",
+      "actor": "prestiger",
+      "metric": "notification_contains",
+      "text": "Your Aetherial Reliquary holds no stored buffs.",
+      "equals": 1
+    }
+  ]
+}

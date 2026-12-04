@@ -747,7 +747,8 @@ class npc_ascension_necromancer : public ScriptedAI
             Cast(me, target, 801518);
             break;
         case 50076:
-            Cast(me, target, 801516);
+            if (_command == 504319)
+                Cast(me, target, 801516);
             break;
         case 50323:
             Cast(me, target, 822074);
