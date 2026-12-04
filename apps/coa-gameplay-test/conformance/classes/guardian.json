@@ -8922,6 +8922,103 @@
         "block": 100
       },
       "observe_source": "706514 known; Paragon Smash's aura 803432 (set by harness set_aura in the after phase only: the aura Paragon Smash 802629 applies, proven by smash_duration and smash_charges) with its spell_proc row (ProcFlags 40, HitMask block, Charges 5, rev_20260908_05_guardian_completion.sql); 803432 Effect[1] aura 42 triggers 712295 (Spell.dbc), whose Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms on Brace 800313 (RecoveryTime 180000, Tower 800317 set by harness). Both phases cast Brace and take one blocked Speed Slash 2118233 (block 100): Brace's remaining cooldown is 2000 ms shorter with 803432."
+    },
+    {
+      "kind": "fixed_count",
+      "spell": 531515,
+      "quote": "Your Shield of Denial now strikes $s1 additional enemy.",
+      "radius": 8,
+      "far_dummy": true,
+      "metric": "spell_damage_count",
+      "cast_spell": 707704,
+      "target_rank": 707704,
+      "repeats": 3,
+      "settle_ms": 1100,
+      "auras": [
+        [
+          800317,
+          1
+        ]
+      ],
+      "count_primary": false,
+      "radius_reason": "Shield of Denial 707704 is a melee-class chain (DmgClass 2, EffectChainTarget[0] and [1] 3, Target A 6 TARGET_UNIT_TARGET_ENEMY): Spell::SearchChainTargets takes a jump radius of 10 yd for SPELL_DAMAGE_CLASS_MELEE (Spell.cpp:2210-2213); 531515 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS) adds one target, class mask word 0 33554432 = SpellFamilyFlags of Shield of Denial. The extra dummies stand within 8 yd of the primary and one beyond it. Tower Formation 800317 set before each cast (Shield of Denial needs a formation, M-4-2a).",
+      "name": "Lionheart (Shield of Denial strikes 3 additional enemies with it)",
+      "variant": "chain_with",
+      "label_suffix": "chain_with",
+      "expected": 3,
+      "learn": [
+        531515
+      ],
+      "observe_source": "Shield of Denial 707704 chains to 3 targets (primary and 2 additional): with 531515 learned the cast strikes one more, 3 additional enemies, and no fourth."
+    },
+    {
+      "kind": "fixed_count",
+      "spell": 531515,
+      "quote": "Your Shield of Denial now strikes $s1 additional enemy.",
+      "radius": 8,
+      "far_dummy": true,
+      "metric": "spell_damage_count",
+      "cast_spell": 707704,
+      "target_rank": 707704,
+      "repeats": 3,
+      "settle_ms": 1100,
+      "auras": [
+        [
+          800317,
+          1
+        ]
+      ],
+      "count_primary": false,
+      "radius_reason": "Shield of Denial 707704 is a melee-class chain (DmgClass 2, EffectChainTarget[0] and [1] 3, Target A 6 TARGET_UNIT_TARGET_ENEMY): Spell::SearchChainTargets takes a jump radius of 10 yd for SPELL_DAMAGE_CLASS_MELEE (Spell.cpp:2210-2213); 531515 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS) adds one target, class mask word 0 33554432 = SpellFamilyFlags of Shield of Denial. The extra dummies stand within 8 yd of the primary and one beyond it. Tower Formation 800317 set before each cast (Shield of Denial needs a formation, M-4-2a).",
+      "name": "Lionheart (control: Shield of Denial strikes 2 additional enemies without it)",
+      "variant": "chain_without",
+      "label_suffix": "chain_without",
+      "expected": 2,
+      "learn": [],
+      "observe_source": "Control of chain_with on the same build: 531515 not learned, 707704 strikes the primary and 2 additional enemies, never a third."
+    },
+    {
+      "kind": "equip_grant",
+      "spell": 803738,
+      "name": "Shieldlord's Strength (a two-handed mace with a shield)",
+      "label_suffix": "equip",
+      "quote": "You may now use two-handed Maces and can now equip two-handed Maces with a shield.",
+      "pairs": [
+        {
+          "main_hand": 2525,
+          "off_hand": 17190,
+          "skill_line": 160,
+          "source": "War Hammer 2525 (data/sql/base/db_world/item_template.sql: class 2 subclass 5 two-handed mace, InventoryType 17) with the Vanguard shield 17190 (Ornate Buckler, class 4 subclass 6, InventoryType 14): the off-hand shield is refused beside a two-hander until 803738 is learned"
+        }
+      ],
+      "observe_source": "803738 Shieldlord's Strength: the Vanguard Two-Handed Mace weapon set (class file weapon_set_spells); main hand War Hammer 2525 and off-hand shield 17190 equipped before and after the learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon Smash (scales with Heavy Blow modifiers: Bring Down The Hammer bleed)",
+      "variant": "smash_modifiers",
+      "label_suffix": "smash_modifiers",
+      "quote": "@s:802629:0@",
+      "trigger_spell": 802629,
+      "gate_spell": 705379,
+      "target": "dummy",
+      "setup_actor_aura": 707138,
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 705380,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "observe_source": "705379 Bring Down The Hammer (a Heavy Blow modifier: AscensionGuardianEvents.cpp case 705379 accepts HeavyBlow(spell) or spell == 802629) adds the bleed 705380 to the damage of Heavy Blow; Paragon Smash 802629 (Paragon Smash 707138 set by harness) cast at the dummy: 705380 absent before 705379 is learned, present after it."
     }
   ],
   "player_observations": [],
