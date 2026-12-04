@@ -139,6 +139,21 @@ class aura_ascension_shadowhide_infusion : public AuraScript
 
     void Register() override { DoCheckProc += AuraCheckProcFn(aura_ascension_shadowhide_infusion::Check); }
 };
+
+class shadowhide_infusion_metadata : public GlobalScript
+{
+public:
+    shadowhide_infusion_metadata()
+        : GlobalScript("shadowhide_infusion_metadata", {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info)
+            return;
+        if (info->Id == 312915 || info->Id == 316915 || info->Id == 320915)
+            info->AttributesEx3 &= ~SPELL_ATTR3_CAN_PROC_FROM_PROCS;
+    }
+};
 }
 
 void AddSC_AscensionRaidDamageAuras()
@@ -146,4 +161,5 @@ void AddSC_AscensionRaidDamageAuras()
     RegisterSpellScript(spell_ascension_raid_damage_aura);
     RegisterSpellScript(aura_ascension_raid_damage_aura);
     RegisterSpellScript(aura_ascension_shadowhide_infusion);
+    new shadowhide_infusion_metadata();
 }
