@@ -12731,6 +12731,127 @@
         "source": "Pulverize 800311 is single target; the 8 streams stand 14.3 yd apart, each stream a caster of its own at its own dummy; the event is that caster's cast of 520284."
       },
       "observe_source": "803134 ProcChance 10 ($h), Effect[0] aura 42 PROC_TRIGGER_SPELL 520284 (Spell.dbc); AscensionClassMechanics.cpp:353-362 rolls roll_chance_i(10) on a Pulverize or Ram hit with a 1000 ms internal cooldown and casts 520284 (reset of Raise Shield)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653277,
+      "trigger_spell": 653277,
+      "trigger_target_item": 17190,
+      "cast_in_before": false,
+      "target": "caster",
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "name": "Weighted Reinforcement (temporary enchant on the shield)",
+      "variant": "shield_enchant",
+      "label_suffix": "shield_enchant",
+      "quote": "Reinforce your shield with heavy alloys,",
+      "metric": "item_enchantment",
+      "fields": {
+        "item": 17190,
+        "slot": 1
+      },
+      "before_expected": 0,
+      "expected": 1017,
+      "tolerance": 0,
+      "observe_source": "653277 Weighted Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1017, Targets 16 (item), CastingTimeIndex 14 (3000 ms) (Spell.dbc). A real cast at the worn off-hand shield Ornate Buckler 17190 (Vanguard weapon set) through trigger_target_item (ADR 1541); the before phase does not cast. item_enchantment reads the shield's temporary enchantment slot 1 (TEMP_ENCHANTMENT_SLOT): 0 before, 1017 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653277,
+      "trigger_spell": 653277,
+      "trigger_target_item": 17190,
+      "cast_in_before": false,
+      "target": "caster",
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "name": "Weighted Reinforcement (attack power from the shield enchant)",
+      "variant": "ap_pct",
+      "label_suffix": "ap_pct",
+      "quote": "Reinforce your shield with heavy alloys, increasing your attack power by $653409s1%,",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 448.8,
+      "tolerance": 1.5,
+      "observe_source": "653277 Weighted Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1017, Targets 16 (item), CastingTimeIndex 14 (3000 ms) (Spell.dbc). A real cast at the worn off-hand shield Ornate Buckler 17190 (Vanguard weapon set) through trigger_target_item (ADR 1541); the before phase does not cast. 653409 Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT BasePoints 9 + 1 = 10% ($653409s1) (Spell.dbc), reached through the enchant 1017 on the worn shield; the caster's attack power 408 before, 408 x 1.10 = 448.8 after."
+    },
+    {
+      "spell": 573211,
+      "name": "Ram (damage scaling with block value)",
+      "kind": "power_term_direction",
+      "variant": "block_value_control",
+      "label_suffix": "block_value_control",
+      "quote": "scaling with your block value",
+      "control_spell": 573292,
+      "cast_spell": 573211,
+      "power_aura": 10037,
+      "power_aura_source": "QA Test +100 Block Value 10037 Effect[0] aura 158 SPELL_AURA_MOD_SHIELD_BLOCKVALUE BasePoints 99 + 1 = 100 per stack, StackAmount 500; 10 stacks = +1000 block value on the equipped shield",
+      "power_metric": "block_value",
+      "power_stacks": 10,
+      "casts": 20,
+      "cast_wait_ms": 1600,
+      "cast_power": 100,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "spell penetration (brief rule for damage reads)"
+        }
+      ],
+      "observe_source": "Ram 573211 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 493 (Spell.dbc); AscensionGuardianCompletion.cpp:95-96 adds ShieldValue(player) (the worn shield's GetShieldBlockValue, :30-35) to Ram's effect 0 at cast time; the tooltip states the block value term without a figure, so the direction is judged against a control spell (power_term_direction control_spell, ADR 1542): Pulverize 573292 (Effect[0] SCHOOL_DAMAGE, no block value term without Footman's Call 705376, which is not learned) at the dummy without and with +1000 block value, then Ram with and without it. Ram's own armor debuff 807184 (-5% armor, 5 stacks) builds during the first Ram arm (with the block value), which can only lower that arm's mean."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500344,
+      "name": "Assume Peak Posture (kept without a move)",
+      "variant": "posture_still",
+      "label_suffix": "posture_still",
+      "quote": "This effect is toggled, moving will end the effect.",
+      "trigger_spell": 500344,
+      "gate_spell": 500344,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500344
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500344 Assume Peak Posture: SPELL_ATTR1_IS_CHANNELED | IS_SELF_CHANNELED, CastingTimeIndex 4 (1000 ms), DurationIndex 21 (until cancelled), AuraInterruptFlags 34078776 and ChannelInterruptFlags 34211896, both holding AURA_INTERRUPT_FLAG_MOVE 0x8 (Spell.dbc). The harness relocate step calls Player::UpdatePosition -> Unit::UpdatePosition, which runs RemoveAurasWithInterruptFlags(MOVE) when the position changed (Unit.cpp:17850-17856). Lot A2's moves at 300 and 600 ms fell inside the 1000 ms cast, before the aura existed (T3-3 diagnosis); here the first move follows the cast by 1300 ms. Present 2600 ms after the cast start without a move.",
+      "wait_ms": 2600,
+      "cast_power": 100
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500344,
+      "name": "Assume Peak Posture (moving ends the effect)",
+      "variant": "posture_moved",
+      "label_suffix": "posture_moved",
+      "quote": "This effect is toggled, moving will end the effect.",
+      "trigger_spell": 500344,
+      "gate_spell": 500344,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500344
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500344 Assume Peak Posture: SPELL_ATTR1_IS_CHANNELED | IS_SELF_CHANNELED, CastingTimeIndex 4 (1000 ms), DurationIndex 21 (until cancelled), AuraInterruptFlags 34078776 and ChannelInterruptFlags 34211896, both holding AURA_INTERRUPT_FLAG_MOVE 0x8 (Spell.dbc). The harness relocate step calls Player::UpdatePosition -> Unit::UpdatePosition, which runs RemoveAurasWithInterruptFlags(MOVE) when the position changed (Unit.cpp:17850-17856). Lot A2's moves at 300 and 600 ms fell inside the 1000 ms cast, before the aura existed (T3-3 diagnosis); here the first move follows the cast by 1300 ms. Moved 3 yd 1300 ms after the cast start and back 1300 ms later: gone.",
+      "wait_ms": 1000,
+      "cast_power": 100,
+      "relocate_during_wait": {
+        "every_ms": 1300,
+        "count": 2,
+        "dy": 3.0
+      }
     }
   ],
   "player_observations": [],

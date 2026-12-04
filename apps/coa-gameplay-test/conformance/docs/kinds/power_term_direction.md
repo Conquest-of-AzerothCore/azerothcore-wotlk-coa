@@ -53,6 +53,11 @@ Options (ADR 1269; without them the scenario, model and verdict text stay byte-i
 - `power_stacks` (default 1) and `power_companions` (`[{"spell", "stacks", "source"}]`): the power aura's stacks and
   auras set with it in the high arms and removed with it, to hold another input equal (the attack power that
   Agility gives).
+- `control_spell` (ADR 1542, provisional), in place of `talent`: for a spell whose own damage carries the term, so
+  no talent can be learned for the contrast. The control arms cast `control_spell` (a spell without the term) and
+  read its hits; the learned arms cast `cast_spell`; nothing is learned between the arms. Both spells are learned at
+  the start, and `cast_power` is required and must pay both flat costs. It refuses `talent`, `hit_spell` and
+  `sample`. The alert texts name the control spell and the cast spell instead of the passive.
 - `hit_spell`: the spell whose non-critical damage on the dummy is read (default `cast_spell`).
 - `cast_power`: the caster's power of the cast spell's type is set to this value before each cast (refused below its
   flat cost).
@@ -73,5 +78,6 @@ Felsworn (ADR 1269): Felcaked Blades 574145 and Felblade 574146 on Sargeron Smit
 Barrier 707527 with Infernal Constitution 805256, Ray of Pain 54416 and Full Heal 17683.
 
 Guardian (ADR 1540): Footman's Call 705376 on Pulverize 800311, QA Test +100 Block Value 10037 at 10 stacks (+1000
-block value), `power_settle_ms` 1100 for the 1 s refresh of 707662's dynamic amount. A spell whose own damage scales
-with block value (Ram 573211) has no talent to learn, so its control arms already grow: this kind does not judge it.
+block value), `power_settle_ms` 1100 for the 1 s refresh of 707662's dynamic amount. Ram 573211 (ADR 1542): its own
+damage scales with block value, so `control_spell` Pulverize 573292 (Footman's Call not learned) stands for the
+control arms.

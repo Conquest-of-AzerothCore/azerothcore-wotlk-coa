@@ -2872,6 +2872,8 @@ Options with a module:
   provisional)
 - [`game_time_anchor`](metric_delta_options/game_time_anchor.md): the game time also read before the treatment's last
   cast of a named setup spell, the after and expired readings judged in windows from that cast (ADR 1389, provisional)
+- [`trigger_target_item`](metric_delta_options/trigger_target_item.md): the trigger cast at an item the caster
+  carries instead of a unit, with the `item_enchantment` read as state evidence (ADR 1541, provisional)
 - `single_target` (`target_entry`, `cast_power`, ADR 1328): optional hostile-target mode for `SPELL_ATTR5_LIMIT_N`
   crowd control; when `target_entry` is set, spawns two hostile creatures (`dummy`, `dummy2`) of that entry at 5 yd
   instead of two grouped allies, with optional explicit `cast_power` before each cast. Omitting both reproduces the
