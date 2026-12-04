@@ -12171,7 +12171,7 @@
       "name": "Vanguard 804383 (a spell hit removes one stack)",
       "variant": "spell_hit_loses_stack",
       "label_suffix": "spell_hit_loses_stack",
-      "quote": "Whenever you are hit by a spell, you lose 1 stack of this effect.",
+      "quote": "@s:804384:0@",
       "phase_auras": [
         [
           804384,
@@ -12199,7 +12199,7 @@
       "label_suffix": "spell_hit_stack",
       "judge": "damage_ratio",
       "expected": 0.86,
-      "quote": "Whenever you are hit by a spell, you lose 1 stack of this effect.",
+      "quote": "@s:804384:0@",
       "strike_spell": 41394,
       "striker_untriggered": true,
       "learn": [
@@ -12246,7 +12246,7 @@
       "name": "Vanguard 804383 (white swings taken keep the stacks)",
       "variant": "white_swing_keeps_stacks",
       "label_suffix": "white_swing_keeps_stacks",
-      "quote": "Whenever you are hit by a spell, you lose 1 stack of this effect.",
+      "quote": "@s:804384:0@",
       "phase_auras": [
         [
           804384,
