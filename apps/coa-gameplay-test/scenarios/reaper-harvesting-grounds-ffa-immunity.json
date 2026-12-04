@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "name": "Harvesting Grounds respects school immunity in same-faction FFA PvP",
+  "contract": [
+    "In a free-for-all PvP zone (Gurubashi Arena, area 2177 Battle Ring), the summoned Harvesting",
+    "Grounds anchor (NPC 300662) must inherit UNIT_FLAG_PLAYER_CONTROLLED and UNIT_FIELD_BYTES_2 byte 1",
+    "from its owner so anchor->CastSpell(target, 707231, true) treats same-faction FFA opponents as",
+    "hostile. Applying Anti-Magic Shield (7121, non-purging SPELL_AURA_SCHOOL_IMMUNITY for magic",
+    "schools 126, AttributesEx = 0) before exiting exercises IgnoresSchoolImmunityFromFriendlyCaster",
+    "without purging 705413 inside the zone: the shielded FFA opponent must drop aura 705413 on exit",
+    "without being pulled or receiving aura 707231, while the unshielded FFA opponent is pulled back."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "r",
+      "race": 1,
+      "class": 30,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "immune",
+      "race": 1,
+      "class": 19,
+      "level": 80
+    },
+    {
+      "id": "target",
+      "race": 1,
+      "class": 19,
+      "level": 80
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -13210.4,
+    "y": 294.518,
+    "z": 21.8575,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Reaper is free-for-all PvP flagged in Gurubashi Arena",
+      "actor": "r",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Immune opponent is free-for-all PvP flagged in Gurubashi Arena",
+      "actor": "immune",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Unshielded opponent is free-for-all PvP flagged in Gurubashi Arena",
+      "actor": "target",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "pvp",
+      "actor": "r",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 705413
+    },
+    {
+      "action": "cast",
+      "actor": "r",
+      "spell": 705413,
+      "destination": {
+        "x": -13210.4,
+        "y": 294.518,
+        "z": 21.8575
+      }
+    },
+    {
+      "action": "assert",
+      "label": "Harvesting Grounds creates its native zone",
+      "actor": "r",
+      "metric": "dynamic_object",
+      "spell": 705413,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Immune opponent is inside Harvesting Grounds",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 705413,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Unshielded opponent is inside Harvesting Grounds",
+      "actor": "target",
+      "metric": "aura",
+      "spell": 705413,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "immune",
+      "spell": 7121,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Anti-Magic Shield is active on the immune opponent",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 7121,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Harvesting Grounds aura remains active on the immune opponent before exit",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 705413,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "immune",
+      "map": 0,
+      "x": -13210.4,
+      "y": 274.518,
+      "z": 21.8575,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "Immune opponent loses the Harvesting Grounds aura upon exit",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 705413,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Magic school immunity prevents pull lockout debuff in same-faction FFA PvP",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 707231,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Magic school immunity prevents pull back in same-faction FFA PvP",
+      "actor": "immune",
+      "metric": "distance",
+      "target": "r",
+      "min": 17
+    },
+    {
+      "action": "teleport",
+      "actor": "target",
+      "map": 0,
+      "x": -13210.4,
+      "y": 274.518,
+      "z": 21.8575,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "Unshielded same-faction FFA opponent receives the pull lockout debuff",
+      "actor": "target",
+      "metric": "aura",
+      "spell": 707231,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Unshielded same-faction FFA opponent is pulled back to the ground center",
+      "actor": "target",
+      "metric": "distance",
+      "target": "r",
+      "max": 3,
+      "within_ms": 2500
+    }
+  ]
+}
