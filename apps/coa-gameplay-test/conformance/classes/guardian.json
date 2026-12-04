@@ -10002,6 +10002,59 @@
         }
       ],
       "observe_source": "Ram 573211 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 493 (Spell.dbc); AscensionGuardianCompletion.cpp:95-96 adds ShieldValue(player) (the worn shield's GetShieldBlockValue, :30-35) to Ram's effect 0 at cast time; the tooltip states the block value term without a figure, so the direction is judged against a control spell (power_term_direction control_spell, ADR 1542): Pulverize 573292 (Effect[0] SCHOOL_DAMAGE, no block value term without Footman's Call 705376, which is not learned) at the dummy without and with +1000 block value, then Ram with and without it. Ram's own armor debuff 807184 (-5% armor, 5 stacks) builds during the first Ram arm (with the block value), which can only lower that arm's mean."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500344,
+      "name": "Assume Peak Posture (kept without a move)",
+      "variant": "posture_still",
+      "label_suffix": "posture_still",
+      "quote": "This effect is toggled, moving will end the effect.",
+      "trigger_spell": 500344,
+      "gate_spell": 500344,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500344
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500344 Assume Peak Posture: SPELL_ATTR1_IS_CHANNELED | IS_SELF_CHANNELED, CastingTimeIndex 4 (1000 ms), DurationIndex 21 (until cancelled), AuraInterruptFlags 34078776 and ChannelInterruptFlags 34211896, both holding AURA_INTERRUPT_FLAG_MOVE 0x8 (Spell.dbc). The harness relocate step calls Player::UpdatePosition -> Unit::UpdatePosition, which runs RemoveAurasWithInterruptFlags(MOVE) when the position changed (Unit.cpp:17850-17856). Lot A2's moves at 300 and 600 ms fell inside the 1000 ms cast, before the aura existed (T3-3 diagnosis); here the first move follows the cast by 1300 ms. Present 2600 ms after the cast start without a move.",
+      "wait_ms": 2600,
+      "cast_power": 100
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500344,
+      "name": "Assume Peak Posture (moving ends the effect)",
+      "variant": "posture_moved",
+      "label_suffix": "posture_moved",
+      "quote": "This effect is toggled, moving will end the effect.",
+      "trigger_spell": 500344,
+      "gate_spell": 500344,
+      "cast_in_before": false,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500344
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500344 Assume Peak Posture: SPELL_ATTR1_IS_CHANNELED | IS_SELF_CHANNELED, CastingTimeIndex 4 (1000 ms), DurationIndex 21 (until cancelled), AuraInterruptFlags 34078776 and ChannelInterruptFlags 34211896, both holding AURA_INTERRUPT_FLAG_MOVE 0x8 (Spell.dbc). The harness relocate step calls Player::UpdatePosition -> Unit::UpdatePosition, which runs RemoveAurasWithInterruptFlags(MOVE) when the position changed (Unit.cpp:17850-17856). Lot A2's moves at 300 and 600 ms fell inside the 1000 ms cast, before the aura existed (T3-3 diagnosis); here the first move follows the cast by 1300 ms. Moved 3 yd 1300 ms after the cast start and back 1300 ms later: gone.",
+      "wait_ms": 1000,
+      "cast_power": 100,
+      "relocate_during_wait": {
+        "every_ms": 1300,
+        "count": 2,
+        "dy": 3.0
+      }
     }
   ],
   "player_observations": [],
