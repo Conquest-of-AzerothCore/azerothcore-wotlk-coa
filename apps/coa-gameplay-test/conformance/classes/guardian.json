@@ -9703,7 +9703,7 @@
       "name": "Song of Battle (Sound of War attack power term 0.127449)",
       "variant": "sow_ap_slope",
       "label_suffix": "sow_ap_slope",
-      "quote": "dealing ${$572612m1+$572612ppl1+$AP*0.127449} Physical damage to all enemies within $572612a1 yds.",
+      "quote": "dealing ${$572612m1+$572612ppl1+$AP*0.127449} Magic damage to all enemies within $572612a1 yds.",
       "expected": 0.127449,
       "observe_spell": 572612,
       "cast_spell": 574340,
@@ -9836,7 +9836,7 @@
       "kind": "metric_delta",
       "variant": "charges",
       "label_suffix": "charges",
-      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651s1+$AP*0.1} Magic damage for $520651d.",
       "trigger_spell": 573211,
       "gate_spell": 520650,
       "target": "dummy",
@@ -9860,7 +9860,7 @@
       "kind": "metric_delta",
       "variant": "amount",
       "label_suffix": "amount",
-      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651s1+$AP*0.1} Magic damage for $520651d.",
       "trigger_spell": 573211,
       "gate_spell": 520650,
       "target": "dummy",
@@ -9885,7 +9885,7 @@
       "kind": "metric_delta",
       "variant": "duration",
       "label_suffix": "duration",
-      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651s1+$AP*0.1} Magic damage for $520651d.",
       "trigger_spell": 573211,
       "gate_spell": 520650,
       "target": "dummy",
@@ -13296,7 +13296,7 @@
     {
       "kind": "hit_ratio",
       "spell": 573292,
-      "quote": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.355} Physical damage.",
+      "quote": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.4} Physical damage.",
       "observe_spell": 573292,
       "cast_power": 100,
       "critical": false,
@@ -13355,6 +13355,75 @@
         "armor": true
       },
       "expected_source": "Pulverize (attack power term 0.4): spell_bonus_data 573292 ap_bonus 0.4, CoA changelog 69621, rev_20260831_02_local_coa_changelog.sql:27; the tooltip 0.355 is the pre-change text. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value; the per-hit difference of non-critical hits at the dummy is 0.4 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (Spear Throw 572145 ap_slope design). Spell penetration 823764 in both arms."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 573211,
+      "quote": "Ram an enemy with your shield, dealing ${$m1+0+$AP*0.42} Physical damage, scaling with your block value, and reduces the target's Armor by ${$807184m1}% for $807184d, stacking up to $807184u times.",
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Ram (attack power term 0.42 from the server row)",
+      "target_auras": [
+        [
+          807184,
+          5
+        ]
+      ],
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.42,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.42,
+        "source": "server row spell_bonus_data 573211 ap_bonus 0.42, CoA changelog 69620, rev_20260831_02_local_coa_changelog.sql:18; the tooltip 0.385 is the pre-change text",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Ram (attack power term 0.42): spell_bonus_data 573211 ap_bonus 0.42, CoA changelog 69620, rev_20260831_02_local_coa_changelog.sql:18; the tooltip 0.385 is the pre-change text. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value (held), the dummy holding its own armor debuff 807184 at its 5 stack maximum before every cast so that its armor reads the same in every trial; the per-hit difference of non-critical hits at the dummy is 0.42 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy before every cast (Pulverize 573292 ap_slope design). Spell penetration 823764 in both arms."
     },
     {
       "spell": 803895,
