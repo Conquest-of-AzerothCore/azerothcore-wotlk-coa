@@ -14366,6 +14366,7 @@ from test_cost_gate_relocate import CostGateRelocateBeforeAttemptTests  # noqa: 
 from test_cost_gate_aura_removal import CostGateCooldownOnEventTests  # noqa: E402,F401
 from test_cost_gate_cast_end import CostGateCooldownFromCastEndTests  # noqa: E402,F401
 from test_cost_gate_excluding_aura import CostGateExcludingAuraTests  # noqa: E402,F401
+from test_cost_gate_power_force_crit import CostGatePowerForceCritTests  # noqa: E402,F401
 from test_dispel_count_group import DispelCountGroupTests  # noqa: E402,F401
 from test_cast_applies_aura_ranged_slot import CastAppliesAuraRangedSlotTests  # noqa: E402,F401
 from test_cast_applies_aura_target_auras import CastAppliesAuraTargetAurasTests  # noqa: E402,F401
