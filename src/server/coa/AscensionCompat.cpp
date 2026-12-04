@@ -60,6 +60,7 @@
 #include "AscensionMountSpeed.h"
 #include "AscensionClientSpellPatches.h"
 #include "DBCfmt.h"
+#include "CoALoginPrefetch.h"
 #include "AscensionClassTuning.h"
 #include "AscensionBarbarian.h"
 #include "AscensionBarbarianScaling.h"
@@ -4835,7 +4836,7 @@ public:
 
     if (sendSpellVisuals)
     {
-      bytes += SendSpellVisualRows(player);
+      bytes += SendSpellVisualRows(player, rows);
       bytes += SendSoundEntryRows(player);
     }
 
@@ -5079,6 +5080,10 @@ private:
     std::vector<NamedDbcPatchRow> WorldMapOverlays;
     std::unordered_map<uint32, std::array<std::string, 4>> CreatureDisplayTextures;
     std::unordered_map<uint32, uint8> CreatureDisplayAlphas;
+    std::vector<WorldPacket> SpellVisualPackets;
+    std::vector<WorldPacket> SpellVisualKitPackets;
+    std::vector<WorldPacket> SpellVisualKitModelAttachPackets;
+    std::vector<WorldPacket> SpellVisualEffectNamePackets;
   };
 
   static constexpr uint32 SPELL_ATTRIBUTES_FIELD = 4;
@@ -5467,18 +5472,16 @@ private:
     return SendRowPacket(player, packet);
   }
 
-  std::size_t SendSpellVisualRow(Player *player, uint16 opcode,
-                                 std::vector<uint32> const &values) const {
+  static WorldPacket BuildSpellVisualRowPacket(uint16 opcode, std::vector<uint32> const& values)
+  {
     WorldPacket packet(opcode, values.size() * sizeof(uint32));
     for (uint32 value : values)
       packet << value;
-    return SendRowPacket(player, packet);
+    return packet;
   }
 
-  std::size_t SendSpellVisualRows(Player *player) const {
-    std::size_t bytes = 0;
-    uint32 visuals = 0, kits = 0, attaches = 0, effects = 0;
-
+  static void LoadSpellVisualPatchRows(PreparedPatchRows& rows)
+  {
     if (QueryResult result = WorldDatabase.Query(
             "SELECT `ID`, `PrecastKit`, `CastKit`, `ImpactKit`, `StateKit`, `StateDoneKit`, `ChannelKit`, "
             "`HasMissile`, `MissileModel`, `MissilePathType`, `MissileDestinationAttachment`, `MissileSound`, "
@@ -5489,27 +5492,30 @@ private:
             "`MissileCastOffsetZ`, `MissileImpactOffsetX`, `MissileImpactOffsetY`, `MissileImpactOffsetZ` "
             "FROM `spellvisual_dbc`"))
     {
-      do {
-        Field *fields = result->Fetch();
+      rows.SpellVisualPackets.reserve(static_cast<std::size_t>(result->GetRowCount()));
+      do
+      {
+        Field* fields = result->Fetch();
         std::vector<uint32> values(32);
         for (uint32 i = 0; i < 26; ++i)
           values[i] = fields[i].Get<uint32>();
         for (uint32 i = 26; i < 32; ++i)
           values[i] = std::bit_cast<uint32>(fields[i].Get<float>());
-        bytes += SendSpellVisualRow(player, SMSG_PATCH_SPELL_VISUAL, values);
-        ++visuals;
+        rows.SpellVisualPackets.push_back(BuildSpellVisualRowPacket(SMSG_PATCH_SPELL_VISUAL, values));
       } while (result->NextRow());
     }
 
-    if (QueryResult result = WorldDatabase.Query("SELECT * FROM `spellvisualkit_dbc`"))
+    if (QueryResult result = WorldDatabase.Query("SELECT * FROM `spellvisualkit_dbc`");
+        result && result->GetFieldCount() >= 38)
     {
-      do {
-        Field *fields = result->Fetch();
+      rows.SpellVisualKitPackets.reserve(static_cast<std::size_t>(result->GetRowCount()));
+      do
+      {
+        Field* fields = result->Fetch();
         std::vector<uint32> values(38);
         for (uint32 i = 0; i < 38; ++i)
           values[i] = fields[i].Get<uint32>();
-        bytes += SendSpellVisualRow(player, SMSG_PATCH_SPELL_VISUAL_KIT, values);
-        ++kits;
+        rows.SpellVisualKitPackets.push_back(BuildSpellVisualRowPacket(SMSG_PATCH_SPELL_VISUAL_KIT, values));
       } while (result->NextRow());
     }
 
@@ -5517,15 +5523,17 @@ private:
             "SELECT `ID`, `ParentSpellVisualKitID`, `SpellVisualEffectNameID`, `AttachmentID`, `OffsetX`, "
             "`OffsetY`, `OffsetZ`, `Yaw`, `Pitch`, `Roll` FROM `spellvisualkitmodelattach_dbc`"))
     {
-      do {
-        Field *fields = result->Fetch();
+      rows.SpellVisualKitModelAttachPackets.reserve(static_cast<std::size_t>(result->GetRowCount()));
+      do
+      {
+        Field* fields = result->Fetch();
         std::vector<uint32> values(10);
         for (uint32 i = 0; i < 4; ++i)
           values[i] = fields[i].Get<uint32>();
         for (uint32 i = 4; i < 10; ++i)
           values[i] = std::bit_cast<uint32>(fields[i].Get<float>());
-        bytes += SendSpellVisualRow(player, SMSG_PATCH_SPELL_VISUAL_KIT_MODEL_ATTACH, values);
-        ++attaches;
+        rows.SpellVisualKitModelAttachPackets.push_back(
+            BuildSpellVisualRowPacket(SMSG_PATCH_SPELL_VISUAL_KIT_MODEL_ATTACH, values));
       } while (result->NextRow());
     }
 
@@ -5533,21 +5541,37 @@ private:
             "SELECT `ID`, `Name`, `FilePath`, `Scale`, `Scale2`, `MinScale`, `MaxScale` "
             "FROM `spellvisualeffectname_dbc`"))
     {
-      do {
-        Field *fields = result->Fetch();
+      rows.SpellVisualEffectNamePackets.reserve(static_cast<std::size_t>(result->GetRowCount()));
+      do
+      {
+        Field* fields = result->Fetch();
         WorldPacket packet(SMSG_PATCH_SPELL_VISUAL_EFFECT_NAME, 28 + 64);
         packet << uint32(fields[0].Get<uint32>());
         AppendSizedString(packet, fields[1].Get<std::string>());
         AppendSizedString(packet, fields[2].Get<std::string>());
         for (uint32 i = 3; i < 7; ++i)
           packet << fields[i].Get<float>();
-        bytes += SendRowPacket(player, packet);
-        ++effects;
+        rows.SpellVisualEffectNamePackets.push_back(std::move(packet));
       } while (result->NextRow());
     }
+  }
+
+  std::size_t SendSpellVisualRows(Player* player, PreparedPatchRows const& rows) const
+  {
+    std::size_t bytes = 0;
+    for (WorldPacket const& packet : rows.SpellVisualPackets)
+      bytes += SendRowPacket(player, packet);
+    for (WorldPacket const& packet : rows.SpellVisualKitPackets)
+      bytes += SendRowPacket(player, packet);
+    for (WorldPacket const& packet : rows.SpellVisualKitModelAttachPackets)
+      bytes += SendRowPacket(player, packet);
+    for (WorldPacket const& packet : rows.SpellVisualEffectNamePackets)
+      bytes += SendRowPacket(player, packet);
 
     LOG_INFO("coa", "Streamed {} SpellVisual, {} SpellVisualKit, {} attach and {} effect rows to {}",
-             visuals, kits, attaches, effects, player->GetName());
+             rows.SpellVisualPackets.size(), rows.SpellVisualKitPackets.size(),
+             rows.SpellVisualKitModelAttachPackets.size(), rows.SpellVisualEffectNamePackets.size(),
+             player->GetName());
 
     return bytes;
   }
@@ -5974,6 +5998,7 @@ private:
       _rows.CreatureModels = BuildCreatureModelPatchRows();
       _rows.CreatureDisplayTextures = LoadCreatureDisplayTextureRows();
       _rows.CreatureDisplayAlphas = LoadCreatureDisplayAlphaRows();
+      LoadSpellVisualPatchRows(_rows);
       _rowsPrepared = true;
     }
     return _rows;
@@ -8451,60 +8476,101 @@ private:
     return node.empty() ? nullptr : std::move(node.mapped());
   }
 
-  void LoadPlayerState(Player *player, PlayerCollectionState &state) {
-    uint32 accountId = state.AccountId;
-    uint32 characterGuid = player->GetGUID().GetCounter();
+  void LoadPlayerState(Player* player, PlayerCollectionState& state)
+  {
+    uint32 const accountId = state.AccountId;
+    uint32 const characterGuid = player->GetGUID().GetCounter();
 
-    if (QueryResult result = CharacterDatabase.Query(
-            "SELECT `appearance_id` FROM `account_appearance_collection` WHERE "
-            "`account_id` = {}",
-            accountId)) {
-      do {
-        state.CollectedAppearances.insert(result->Fetch()[0].Get<uint32>());
+    auto const loadCollectedAppearances = [&state](auto result)
+    {
+      if (!result)
+        return;
+
+      do
+      {
+        Field* fields = result->Fetch();
+        state.CollectedAppearances.insert(fields[0].Get<uint32>());
       } while (result->NextRow());
-    }
+    };
 
-    if (QueryResult result = CharacterDatabase.Query(
-            "SELECT `category_id`, `appearance_id` FROM `character_appearance` "
-            "WHERE `guid` = {}",
-            characterGuid)) {
-      do {
-        Field *fields = result->Fetch();
-        uint32 categoryId = fields[0].Get<uint32>();
+    auto const loadActiveAppearances = [&state](auto result)
+    {
+      if (!result)
+        return;
+
+      do
+      {
+        Field* fields = result->Fetch();
+        uint32 const categoryId = fields[0].Get<uint8>();
         if (categoryId < APPEARANCE_CATEGORY_COUNT)
           state.ActiveAppearances[categoryId] = fields[1].Get<uint32>();
       } while (result->NextRow());
-    }
+    };
 
-    if (QueryResult result = CharacterDatabase.Query(
-            "SELECT `name`, `appearances` FROM `character_appearance_outfit` "
-            "WHERE `guid` = {}",
-            characterGuid)) {
-      do {
-        Field *fields = result->Fetch();
-        std::vector<uint32> &outfit = state.Outfits[fields[0].Get<std::string>()];
+    auto const loadOutfits = [&state](auto result)
+    {
+      if (!result)
+        return;
+
+      do
+      {
+        Field* fields = result->Fetch();
+        std::vector<uint32>& outfit = state.Outfits[fields[0].Get<std::string>()];
         std::string const appearances = fields[1].Get<std::string>();
         for (std::string_view token : Acore::Tokenize(appearances, ' ', false))
           outfit.push_back(Acore::StringTo<uint32>(token).value_or(0));
       } while (result->NextRow());
-    }
+    };
 
-    if (QueryResult result = CharacterDatabase.Query(
-            "SELECT `can_see_item`, `can_see_spell` FROM "
-            "`character_appearance_settings` WHERE `guid` = {}",
-            characterGuid)) {
-      Field *fields = result->Fetch();
+    auto const loadSettings = [&state](auto result)
+    {
+      if (!result)
+        return;
+
+      Field* fields = result->Fetch();
       state.CanSeeItemAppearances = fields[0].Get<uint8>() != 0;
       state.CanSeeSpellAppearances = fields[1].Get<uint8>() != 0;
-    }
+    };
 
-    if (QueryResult result = CharacterDatabase.Query(
-            "SELECT `item_id` FROM `account_vanity_collection` WHERE "
-            "`account_id` = {}",
-            accountId)) {
-      do {
-        state.OwnedVanityItems.insert(result->Fetch()[0].Get<uint32>());
+    auto const loadVanityItems = [&state](auto result)
+    {
+      if (!result)
+        return;
+
+      do
+      {
+        Field* fields = result->Fetch();
+        state.OwnedVanityItems.insert(fields[0].Get<uint32>());
       } while (result->NextRow());
+    };
+
+    if (CoALoginPrefetchData* prefetch = player->CustomData.Get<CoALoginPrefetchData>(CoALoginPrefetchKey);
+        prefetch && prefetch->loaded && !prefetch->collectionConsumed)
+    {
+      prefetch->collectionConsumed = true;
+      loadCollectedAppearances(std::move(prefetch->accountAppearances));
+      loadActiveAppearances(std::move(prefetch->characterAppearances));
+      loadOutfits(std::move(prefetch->characterAppearanceOutfits));
+      loadSettings(std::move(prefetch->characterAppearanceSettings));
+      loadVanityItems(std::move(prefetch->accountVanityItems));
+    }
+    else
+    {
+      loadCollectedAppearances(CharacterDatabase.Query(
+          "SELECT `appearance_id` FROM `account_appearance_collection` WHERE `account_id` = {}",
+          accountId));
+      loadActiveAppearances(CharacterDatabase.Query(
+          "SELECT `category_id`, `appearance_id` FROM `character_appearance` WHERE `guid` = {}",
+          characterGuid));
+      loadOutfits(CharacterDatabase.Query(
+          "SELECT `name`, `appearances` FROM `character_appearance_outfit` WHERE `guid` = {}",
+          characterGuid));
+      loadSettings(CharacterDatabase.Query(
+          "SELECT `can_see_item`, `can_see_spell` FROM `character_appearance_settings` WHERE `guid` = {}",
+          characterGuid));
+      loadVanityItems(CharacterDatabase.Query(
+          "SELECT `item_id` FROM `account_vanity_collection` WHERE `account_id` = {}",
+          accountId));
     }
 
     GrantStarterVanityItems(player, state);
