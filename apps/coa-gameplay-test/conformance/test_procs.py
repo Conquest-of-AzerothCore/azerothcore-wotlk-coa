@@ -1600,13 +1600,13 @@ class AppliedChanceTokenTests(unittest.TestCase):
     JAGGED_ENCHANT = 653279
 
     def entry(self, **changes) -> dict:
-        from profile import load_fixture_class_file
-        entry = next(entry for entry in load_fixture_class_file(18)['procs'] if entry['aura'] == self.JAGGED_AURA)
+        from profile import load_class_file
+        entry = next(entry for entry in load_class_file(18)['procs'] if entry['aura'] == self.JAGGED_AURA)
         return {**entry, **changes}
 
     def class_file(self, entry: dict) -> dict:
-        from profile import load_fixture_class_file
-        class_file = load_fixture_class_file(18)
+        from profile import load_class_file
+        class_file = load_class_file(18)
         return {**class_file, 'procs': [*(other for other in class_file['procs'] if other['aura'] != entry['aura']),
                                         entry]}
 
