@@ -8423,6 +8423,193 @@
         }
       ],
       "observe_source": "804892 Effect[0] aura 42 PROC_TRIGGER_SPELL 807191 (Spell.dbc); AscensionClassMechanics.cpp:1531 casts 807191 when Advance is cast with 804892 known. Raise Shield 500168 RecoveryTime 25000 ms (Spell.dbc). Raise Shield is primed, Advance is cast 2000 ms later, Raise Shield is attempted 500 ms after it: refused (NOT_READY 67) without the talent, through with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803126,
+      "trigger_spell": 803936,
+      "gate_spell": 803126,
+      "target": "caster",
+      "cast_power": 100,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "name": "Wreck Formation (Standard of Valiance: attack power +10%)",
+      "variant": "valiance_ap",
+      "label_suffix": "valiance_ap",
+      "quote": "Casting$?s803420[ Hammer of Kings][ Standard of Valiance] now increases your attack power by $803416s1% for $803416d.",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 1,
+      "expected_ratio": 1.1,
+      "expected": 1.1,
+      "tolerance": 0.01,
+      "observe_source": "803126 Wreck Formation known: AscensionClassMechanics.cpp:1569-1572 casts 803416 (Effect[0] aura 166 MOD_ATTACK_POWER_PCT BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms, Spell.dbc) on the caster when Standard of Valiance 803936 is cast. Attack power read right after a real Standard of Valiance cast, before and after the learn of 803126: ratio 1.1."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803126,
+      "trigger_spell": 803936,
+      "gate_spell": 803126,
+      "target": "caster",
+      "cast_power": 100,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "name": "Wreck Formation (Standard of Valiance: 803416 lasts 15 sec)",
+      "variant": "valiance_duration",
+      "label_suffix": "valiance_duration",
+      "quote": "Casting$?s803420[ Hammer of Kings][ Standard of Valiance] now increases your attack power by $803416s1% for $803416d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803416
+      },
+      "before_expected": 0,
+      "expected": 13500,
+      "expected_gain": 13500,
+      "tolerance": 500,
+      "observe_source": "803126 Wreck Formation known: AscensionClassMechanics.cpp:1569-1572 casts 803416 (Effect[0] aura 166 MOD_ATTACK_POWER_PCT BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms, Spell.dbc) on the caster when Standard of Valiance 803936 is cast. 803416 read 1500 ms after the cast: 15000 - 1500 = 13500 ms with tolerance 500, absent before the learn."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705333,
+      "name": "Plate Buster (a critical Ram cuts Hold the Line by 4 sec)",
+      "quote": "Critical strikes with Ram now reduces the remaining cooldown of Hold the Line by $/1000;705334s2 sec.",
+      "gated_spell": 803830,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "target": "dummy",
+      "after_casts": [
+        [
+          573211,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "force_crit": "melee",
+      "cast_auras": [
+        {
+          "spell": 803830,
+          "auras": [
+            803130
+          ],
+          "reason": "Hold the Line 803830 has CasterAuraSpell 803130 (Line Formation): a precondition of every cast (Spell.dbc)."
+        }
+      ],
+      "observe_source": "705333 Effect[0] aura 42 PROC_TRIGGER_SPELL 705334 (Spell.dbc, ProcChance 100); 705334 Effect[1] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -4001 + 1 = -4000 ms on 803830. Hold the Line 803830 RecoveryTime 120000 ms. Hold the Line is primed, a forced-critical Ram 573211 is cast 2000 ms later; the arms attempt Hold the Line at 120000 - 4000 + 500 ms from the priming cast, and 500 ms before the reduced end."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 582937,
+      "name": "Valiant Knight (a critical Ram grants 583027 for 6 sec)",
+      "variant": "crit_grant",
+      "label_suffix": "crit_grant",
+      "quote": "Melee ability critical strikes now cause your next Pulverize within $583027d to be free of cost",
+      "trigger_spell": 573211,
+      "gate_spell": 582937,
+      "target": "dummy",
+      "cast_power": 100,
+      "force_crit": "melee",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 583027
+      },
+      "before_expected": 0,
+      "expected": 5700,
+      "expected_gain": 5700,
+      "tolerance": 400,
+      "wait_ms": 300,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "582937 Effect[0] aura 42 PROC_TRIGGER_SPELL 583027 (Spell.dbc, ProcChance 100); 583027 DurationIndex 32 = SpellDuration.dbc 6000 ms, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST -100% and Effect[1] +25% damage. A forced-critical Ram 573211 (melee ability): 583027 absent before the learn, 6000 - 300 ms remaining after it."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 570713,
+      "name": "Experienced Soldier (a melee attack cuts Brace by 1 sec)",
+      "quote": "Melee attacks now reduce the cooldown of Brace by $/1000;704414S1 sec.",
+      "gated_spell": 800313,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "dummy",
+      "after_casts": [
+        [
+          800311,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "cast_auras": [
+        {
+          "spell": 800313,
+          "auras": [
+            800317
+          ],
+          "reason": "Brace 800313 has CasterAuraSpell 800317 (Tower Formation): a precondition of every cast (Spell.dbc)."
+        }
+      ],
+      "observe_source": "570713 Effect[0] aura 42 PROC_TRIGGER_SPELL 704414 (Spell.dbc, ProcChance 100); 704414 Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -1001 + 1 = -1000 ms on 800313. Brace 800313 RecoveryTime 180000 ms. Brace is primed, Pulverize 800311 (a melee attack) is cast 2000 ms later."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705346,
+      "trigger_spell": 500168,
+      "gate_spell": 705346,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800313
+      },
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "wait_ms": 500,
+      "expire_ms": 10600,
+      "void_on_cast_failure": true,
+      "name": "Forceful Impact (Raise Shield extends Brace by 1 sec)",
+      "variant": "brace_extend",
+      "label_suffix": "brace_extend",
+      "quote": "Casting Raise Shield and Heavy Blow now extends the duration of your Brace by $/1000;705347s1 sec.",
+      "setup_wait_ms": 3000,
+      "before_expected": 6500,
+      "expected": 7500,
+      "expected_gain": 1000,
+      "tolerance": 400,
+      "observe_source": "705346 Effect[1] aura 42 PROC_TRIGGER_SPELL 705347 (Spell.dbc); 705347 Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION BasePoints 999 + 1 = 1000 ms on Brace 800313 (DurationIndex 1 = 10000 ms). Brace is cast for real under Tower Formation 800317 (set by harness), Raise Shield 500168 is cast after the setup wait. Brace is 3000 ms old when Raise Shield is cast: 10000 - 3000 - 500 = 6500 ms remaining read before the learn, 7500 after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705346,
+      "trigger_spell": 500168,
+      "gate_spell": 705346,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800313
+      },
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "wait_ms": 500,
+      "expire_ms": 10600,
+      "void_on_cast_failure": true,
+      "name": "Forceful Impact (Brace is not extended beyond its maximum duration)",
+      "variant": "brace_cap",
+      "label_suffix": "brace_cap",
+      "quote": "@ext:Brace cannot be extended beyond it's maximum duration.:ext@",
+      "before_expected": 9500,
+      "expected": 9500,
+      "expected_gain": 0,
+      "tolerance": 400,
+      "observe_source": "705346 Effect[1] aura 42 PROC_TRIGGER_SPELL 705347 (Spell.dbc); 705347 Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION BasePoints 999 + 1 = 1000 ms on Brace 800313 (DurationIndex 1 = 10000 ms). Brace is cast for real under Tower Formation 800317 (set by harness), Raise Shield 500168 is cast after the setup wait. Raise Shield is cast right after Brace: its remaining duration is already the maximum, so the extension changes nothing: 10000 - 500 = 9500 ms before and after the learn."
     }
   ],
   "player_observations": [],
