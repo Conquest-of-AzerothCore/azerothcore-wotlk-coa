@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "name": "Book of Ascension hides held Malefic Wrath ranks while Shadowhunting shows them as Malefic Arrow (#10554, #14129)",
+  "contract": [
+    "Shadowhunting (specialization 4) grants Malefic Arrow passive 707854, and AscensionWitchDoctor::SyncReplacements",
+    "learns the Malefic Arrow rank for each held Malefic Wrath rank and replaces it (807211 -> 680908, 807477 ->",
+    "680909). The client spellbook then holds Malefic Arrow, not Malefic Wrath, so on its next redraw it drew the",
+    "held Malefic Wrath rows green; the server refused the click as known (#10554, #14129). The book now leaves out a",
+    "held Witch Doctor ladder while a temporary replacement covers it, and publishes each row's prerequisite as the",
+    "spell the client holds (807477 requires 807211, sent as 680908). Without a specialization nothing is replaced and",
+    "the held ranks stay as used rows (state 2). trainer_buy of 807477 (trainer_spell 900013, level 14, requires",
+    "807211) still succeeds, and the bought rank is then replaced by 680909 and leaves the list."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "doctor", "race": 8, "class": 13, "level": 19 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks and class synchronisation settle", "ms": 5000 },
+    { "action": "money", "actor": "doctor", "copper": 200000, "label": "fixture: a purse for one rank" },
+    { "action": "learn", "actor": "doctor", "spell": 807037 },
+    { "action": "learn", "actor": "doctor", "spell": 807211 },
+    { "action": "learn", "actor": "doctor", "spell": 97930, "label": "learn the book companion spell" },
+    { "action": "cast", "actor": "doctor", "spell": 97930, "label": "summon the Book of Ascension" },
+    { "action": "assert", "actor": "doctor", "metric": "owned_creature_count", "entry": 75115, "equals": 1, "within_ms": 5000, "label": "SETUP: the book is out" },
+
+    { "action": "gossip_hello", "actor": "doctor", "label": "open the book without a specialization" },
+    { "action": "assert", "actor": "doctor", "metric": "temporary_spell_replacement", "spell": 807211, "equals": 807211, "label": "CONTROL: without Shadowhunting Malefic Wrath rank 2 is not replaced" },
+    { "action": "assert", "actor": "doctor", "metric": "trainer_window_state", "spell": 807211, "equals": 2, "label": "CONTROL: the held rank 2 is a used row" },
+    { "action": "assert", "actor": "doctor", "metric": "trainer_window_ability", "spell": 807477, "equals": 807211, "label": "CONTROL: rank 3 requires Malefic Wrath rank 2 as held" },
+
+    { "action": "specialization", "actor": "doctor", "id": 4 },
+    { "action": "assert", "actor": "doctor", "metric": "temporary_spell_replacement", "spell": 807211, "equals": 680908, "within_ms": 3000, "label": "SETUP: Shadowhunting shows rank 2 as Malefic Arrow rank 2" },
+
+    { "action": "gossip_hello", "actor": "doctor", "label": "reopen the book in Shadowhunting" },
+    { "action": "assert", "actor": "doctor", "metric": "trainer_window_state", "spell": 807037, "equals": -1, "label": "THE FIX: held rank 1 is not listed" },
+    { "action": "assert", "actor": "doctor", "metric": "trainer_window_state", "spell": 807211, "equals": -1, "label": "THE FIX: held rank 2 is not listed" },
+    { "action": "assert", "actor": "doctor", "metric": "trainer_window_state", "spell": 807477, "equals": 0, "label": "rank 3 is offered: level 14, prerequisite held" },
+    { "action": "assert", "actor": "doctor", "metric": "trainer_window_ability", "spell": 807477, "equals": 680908, "label": "THE FIX: rank 3 requires the spell the client holds" },
+
+    { "action": "trainer_buy", "actor": "doctor", "spell": 807477, "label": "buy rank 3" },
+    { "action": "assert", "actor": "doctor", "metric": "spellbook_buy_succeeded", "spell": 807477, "equals": 1, "label": "rank 3 was granted" },
+    { "action": "assert", "actor": "doctor", "metric": "knows_spell", "spell": 807477, "equals": 1, "label": "rank 3 was learned" },
+    { "action": "assert", "actor": "doctor", "metric": "temporary_spell_replacement", "spell": 807477, "equals": 680909, "within_ms": 3000, "label": "Shadowhunting shows rank 3 as Malefic Arrow rank 3" },
+
+    { "action": "gossip_hello", "actor": "doctor", "label": "reopen the book" },
+    { "action": "assert", "actor": "doctor", "metric": "trainer_window_state", "spell": 807477, "equals": -1, "label": "THE FIX: the bought rank leaves the list while it is shown as Malefic Arrow" }
+  ]
+}
