@@ -9347,6 +9347,88 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 500259,
+      "name": "Banner of Swiftness (does not stack with Monster Hunting 300872: the stronger 10% holds)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 500259,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2090.9091,
+      "expected": 2090.9091,
+      "expected_gain": 0.0,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800704 Banner of Swiftness (Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE +5%) is in spell_group 2000182 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST, SpellMgr aura 192) with Monster Hunting 300872 (Effect[0] aura 192, BasePoints 9 + 1 = +10%). 300872 is set on the caster by harness set_aura in both phases (the fixture): the main-hand attack time is 2300 / 1.10 before the Banner and stays there after it (stacking would read 2300 / 1.155 = 1991.3).",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          300872,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500261,
+      "name": "Banner of Conquest (does not stack with Chilling Presence 300958: the stronger 5% holds)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 500261,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 8.2131,
+      "expected": 10.2131,
+      "expected_gain": 2.0,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500264 Banner of Conquest (Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT +5%) is in spell_group 2000181 with Chilling Presence 300958 (Effect[0] aura 290, BasePoints 2 + 1 = +3%). 300958 is set on the caster by harness set_aura in both phases (the fixture): the refreshed melee crit chance is 5.2131 + 3 before the Banner and 5.2131 + 5 after it (the stronger one, not 5.2131 + 8).",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          300958,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 803956,
+      "name": "Song of Battle (lasts 15 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 803956,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803956
+      },
+      "before_expected": 0,
+      "expected": 15000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803956 Song of Battle DurationIndex 8 = 15000 ms (SpellDuration.dbc). aura_duration_ms of 803956 on the caster 500 ms after a real cast (0 before).",
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
