@@ -93,7 +93,7 @@ class aura_ascension_guardian_event : public AuraScript
                 return block || (outgoing && Direct(event)) ||
                     (!outgoing && TakenSpellHit(event) && owner->HasAura(804384));
             case 300927:
-                return !outgoing && spell && ((event.GetHitMask() & PROC_HIT_REFLECT) || Direct(event));
+                return !outgoing && ((event.GetHitMask() & PROC_HIT_REFLECT) || (spell && Direct(event)));
             case 707170:
             case 802188:
             case 504910:

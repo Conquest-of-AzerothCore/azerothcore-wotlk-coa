@@ -8510,6 +8510,119 @@
       ]
     },
     {
+      "spell": 300927,
+      "name": "Reflective Shield (a reflected Holy hit ends the effect)",
+      "kind": "metric_delta",
+      "variant": "reflect_consumed",
+      "label_suffix": "reflect_consumed",
+      "quote": "Raise your shield and reflect the next harmful spell cast on you within $d.",
+      "target": "caster",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 300927,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "in_before": true,
+        "triggered": false
+      },
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "trigger_spell": 60235,
+      "gate_spell": 300927,
+      "setup_casts": [
+        800317,
+        300927
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "observe_source": "300927 Reflective Shield: 'reflect the next harmful spell cast on you within $d' (DurationIndex 27 = 3000 ms, no ProcCharges, Spell.dbc). CasterAuraSpell Tower Formation 800317, set with a real cast first (setup casts); after the last setup cast 300927 is read present (after_setup_reads). Light of the Naaru 41394 (1100 Holy, untriggered strike, striker 16255 -100% crit) is reflected; the reflect proc (ReflectEvent, Spell.cpp:8574-8579) carries no damage, so it is typed NO_DMG_HEAL (Unit.cpp:7812-7817) and the 300927 spell_proc SpellTypeMask 5 (guardian ADR 0006) lets it reach AscensionGuardianEvents.cpp case 300927, which removes the aura on PROC_HIT_REFLECT: 300927 is 0 after the hit. The before phase casts nothing (no aura, 0).",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_setup_reads": [
+        {
+          "spell": 300927,
+          "expected": 1
+        }
+      ]
+    },
+    {
+      "spell": 300927,
+      "name": "Reflective Shield (only the first Holy hit is reflected: the second lands)",
+      "kind": "metric_delta",
+      "variant": "reflect_next",
+      "label_suffix": "reflect_next",
+      "quote": "Raise your shield and reflect the next harmful spell cast on you within $d.",
+      "target": "caster",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 97800,
+      "expected": 98900,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 2,
+        "wait_ms": 500,
+        "in_before": true,
+        "triggered": false
+      },
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "trigger_spell": 60235,
+      "gate_spell": 300927,
+      "setup_casts": [
+        800317,
+        300927
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "observe_source": "300927 Reflective Shield: 'reflect the next harmful spell cast on you within $d' (DurationIndex 27 = 3000 ms, Spell.dbc): one reflect ends the effect (guardian ADR 0006). Tower Formation 800317 then 300927 cast for real (setup casts). Two Light of the Naaru 41394 strikes (1100 exact Holy, untriggered, striker 16255 -100% crit) 500 ms apart at the caster held at 100000 of 100000 health: control (no 300927) 100000 - 2 x 1100 = 97800; with 300927 the first is reflected and the second lands, 98900 (both reflected would read 100000).",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
       "spell": 802744,
       "name": "Reprisal (a block grants Reprisal Ready when 800316 is known beside 802744)",
       "kind": "metric_delta",
