@@ -9934,6 +9934,1690 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 300536,
+      "name": "Bulwark Rush (block rating +25% of Strength after Battle Rush)",
+      "kind": "metric_delta",
+      "variant": "block_rating",
+      "label_suffix": "block_rating",
+      "quote": "Casting Battle Rush increases your block rating by $300537s1% of Strength for $300537d.",
+      "trigger_spell": 802197,
+      "gate_spell": 300536,
+      "target": "dummy",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 4
+      },
+      "before_expected": 0,
+      "expected": 31,
+      "expected_gain": 31,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "300536 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 300537 on a Battle Rush 802197 cast (Spell.dbc). 300537 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 16 (1 << CR_BLOCK 4), BasePoints 24 + 1 = 25 ($300537s1), DurationIndex 32 = 6000 ms (SpellDuration.dbc). Assault Formation 803417 set on the caster (Battle Rush's CasterAuraSpell), Battle Rush cast for real at the dummy. Block rating read 500 ms after the cast, before and after a real learn of 300536: gain 0.25 x Strength 124 = 31, tolerance 1 for rounding.",
+      "dummy_distance": 10,
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 803417,
+      "cast_power": 100
+    },
+    {
+      "spell": 300536,
+      "name": "Bulwark Rush (the block rating lasts 6 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Casting Battle Rush increases your block rating by $300537s1% of Strength for $300537d.",
+      "trigger_spell": 802197,
+      "gate_spell": 300536,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 300537
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "300536 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 300537 on a Battle Rush 802197 cast (Spell.dbc). 300537 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 16 (1 << CR_BLOCK 4), BasePoints 24 + 1 = 25 ($300537s1), DurationIndex 32 = 6000 ms (SpellDuration.dbc). Assault Formation 803417 set on the caster (Battle Rush's CasterAuraSpell), Battle Rush cast for real at the dummy. aura_duration_ms of 300537 on the caster 500 ms after the cast (0 before the learn).",
+      "dummy_distance": 10,
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 803417,
+      "cast_power": 100
+    },
+    {
+      "spell": 300972,
+      "name": "Champion (Raise Shield held to 7 s and gone after: 4 s plus the 3 s extension)",
+      "kind": "metric_delta",
+      "variant": "raise_shield",
+      "label_suffix": "raise_shield",
+      "quote": "Your Centurion Strike now extends the duration of Raise Shield on you by $/1000;504721s1 sec.",
+      "trigger_spell": 802738,
+      "gate_spell": 300972,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 500168,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300972 Effect[0] aura 4 SPELL_AURA_DUMMY; AscensionGuardianResources.cpp casts 504721 on a real Centurion Strike when 300972 is held. 504721 Effect[0] SPELL_EFFECT 177 BasePoints 2999 + 1 = 3000 ms ($/1000;504721s1 = 3 s), MiscValue 500168 Raise Shield (DurationIndex 35 = 4000 ms): the stated end is 4000 + 3000 = 7000 ms after the Raise Shield cast. 300972 is learned from the start; Tower Formation 800317 set, a real Raise Shield, 1600 ms later a real Centurion Strike at the dummy. Raise Shield is read on the caster at 6300..6800 ms game time after the Raise Shield cast (held; without the extension it ended at 4000 ms) and gone at 7250..7800 ms.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        500168
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 100,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4650,
+          5200
+        ],
+        "expired": [
+          5650,
+          6200
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 500168,
+        "after": [
+          6300,
+          6800
+        ],
+        "expired": [
+          7250,
+          7800
+        ],
+        "source": "Raise Shield 500168 DurationIndex 35 = 4000 ms plus the 3000 ms of 504721 effect 0: stated end 7000 ms after the Raise Shield cast; the windows exclude an end more than about 10% off"
+      }
+    },
+    {
+      "spell": 301252,
+      "name": "Pinned Down (Net Throw held to 6 s and gone after: refreshed by a Spear Throw 2 s in)",
+      "kind": "metric_delta",
+      "variant": "net_refresh",
+      "label_suffix": "net_refresh",
+      "quote": "Damage dealt by Spear Throw now refreshes the duration of Net Throw on your target.",
+      "trigger_spell": 572145,
+      "gate_spell": 301252,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802304,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "301252 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL; AscensionClassMechanics.cpp:1435-1440 casts 600325 at the target when a Spear Throw hits with 301252 held. 600325 Effect[0] SPELL_EFFECT 173 BasePoints 3999 + 1 = 4000 ms, MiscValue 802304 Net Throw (DurationIndex 35 = 4000 ms). 301252 learned from the start; Net Throw cast at the dummy 14 yd away, 2000 ms later a real Spear Throw: the net is refreshed to 4000 ms from the hit, stated end about 6000 ms after the Net Throw cast (without the refresh it ended at 4000 ms). The Spear Throw missile adds its flight time to the end, so the end is 4000 ms plus the flight after the Spear Throw cast. The net is read on the dummy 3200..3550 ms game time after the Spear Throw cast (held; without the refresh it ended about 2000 ms after that cast) and gone at 4900..5300 ms.",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803417,
+      "setup_casts": [
+        802304
+      ],
+      "setup_wait_ms": 2000,
+      "dummy_distance": 14,
+      "cast_power": 100,
+      "expiry_wait_ms": 1650,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          3200,
+          3550
+        ],
+        "expired": [
+          4900,
+          5300
+        ]
+      }
+    },
+    {
+      "spell": 572145,
+      "name": "Spear Throw (healing received reduced by 51%)",
+      "kind": "metric_delta",
+      "variant": "heal_reduction",
+      "label_suffix": "heal_reduction",
+      "quote": "reducing the effectiveness of any healing by $804572s1% for $804572d.",
+      "trigger_spell": 572145,
+      "target": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 804572,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -50,
+      "expected_gain": -50,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572145 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 804572 (Spell.dbc); 804572 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, BasePoints -51 + 1 = -50 ($804572s1 = 50), DurationIndex 1 = 10000 ms. aura_amount of effect 0 on the dummy after a real Spear Throw (0 before).",
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 14,
+      "cast_power": 100
+    },
+    {
+      "spell": 572145,
+      "name": "Spear Throw (the healing reduction held to 10 s and gone after)",
+      "kind": "metric_delta",
+      "variant": "heal_reduction_duration",
+      "label_suffix": "heal_reduction_duration",
+      "quote": "reducing the effectiveness of any healing by $804572s1% for $804572d.",
+      "trigger_spell": 572145,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804572,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804572 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $804572d). One real Spear Throw at the dummy 14 yd away: 804572 is present on the dummy when read 9000..9700 ms game time after the cast and gone at 10300..11000 ms.",
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 14,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1400,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9000,
+          9700
+        ],
+        "expired": [
+          10300,
+          11000
+        ]
+      }
+    },
+    {
+      "spell": 300541,
+      "name": "One-Handed Mastery (sword: damage dealt +10%)",
+      "kind": "hit_ratio",
+      "variant": "sword",
+      "label_suffix": "sword",
+      "quote": "Increases your damage dealt by $s1% while a one-handed weapon is equipped.",
+      "expected": 1.1,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300541
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "300541 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 9 + 1 = 10% ($s1), EquippedItemClass 2 subclass mask 41105 (one-handed axe, mace, sword, dagger, fist). Non-critical Ram 573211 hits at the dummy (823764 removes resists in both arms) without and with 300541 learned, wearing the Vanguard scimitar (one-handed): 10% more damage, ratio 1.1."
+    },
+    {
+      "spell": 300541,
+      "name": "One-Handed Mastery (polearm: damage dealt unchanged)",
+      "kind": "hit_ratio",
+      "variant": "polearm",
+      "label_suffix": "polearm",
+      "quote": "Increases your damage dealt by $s1% while a one-handed weapon is equipped.",
+      "expected": 1.0,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300541
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "300541 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 9 + 1 = 10% ($s1), EquippedItemClass 2 subclass mask 41105 (one-handed axe, mace, sword, dagger, fist). Non-critical Ram 573211 hits at the dummy (823764 removes resists in both arms) without and with 300541 learned, wearing the Gladiator Polearm set (a polearm, two-handed, with the shield): no bonus, ratio 1.0.",
+      "weapon_set": "Gladiator Polearm"
+    },
+    {
+      "spell": 504531,
+      "name": "Momentum (a melee hit reduces the Chivalry cooldown)",
+      "kind": "metric_delta",
+      "variant": "chivalry_cut",
+      "label_suffix": "chivalry_cut",
+      "quote": "Melee damage dealt now reduces the cooldown of your Chivalry by $/1000;504146s1 sec.",
+      "trigger_spell": 573211,
+      "gate_spell": 504531,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 504149
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "504531 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 504146 (spell_proc ProcFlags 20 = melee auto attack and melee spell hits, SpellPhaseMask 2, Chance 100: rev_20260908_02_guardian_favor.sql). 504146 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165, BasePoints -2001 + 1 = -2000 ms ($/1000;504146s1 = 2 sec), MiscValue 504149 Chivalry (RecoveryTime 120000). Chivalry is cast first (its cooldown runs), then one real Ram 573211 at the dummy: the cooldown-modify packets of Chivalry read 0 without 504531 and 1 with it.",
+      "setup_casts": [
+        504149
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 100
+    },
+    {
+      "spell": 802300,
+      "name": "No Escape (Ram on a rooted enemy cuts the Battle Rush cooldown)",
+      "kind": "metric_delta",
+      "variant": "rooted",
+      "label_suffix": "rooted",
+      "quote": "Ram now reduces the cooldown of your Battle Rush by $/1000;806544s1 sec when used against a rooted enemy.",
+      "trigger_spell": 573211,
+      "gate_spell": 802300,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802197
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802300 Effect[0] aura 4 SPELL_AURA_DUMMY; the effect runs in the class script on a Ram 573211 cast at a rooted target. 806544 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165, BasePoints -10001 + 1 = -10000 ms ($/1000;806544s1 = 10 sec), MiscValue 802197 Battle Rush (RecoveryTime 30000). 802300 is learned from the start; Assault Formation set, a real Battle Rush at the dummy 16 yd away (the 8 yd minimum range counts the combat reaches: 10 yd read TOO_CLOSE) starts its cooldown, a real Net Throw 802304 roots the dummy, then one real Ram: the cooldown-modify packets of Battle Rush read 1.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803417,
+      "setup_casts": [
+        802197,
+        802304
+      ],
+      "setup_wait_ms": 1700,
+      "dummy_distance": 16,
+      "cast_power": 100
+    },
+    {
+      "spell": 802300,
+      "name": "No Escape (Ram on an enemy that is not rooted changes nothing)",
+      "kind": "metric_delta",
+      "variant": "not_rooted",
+      "label_suffix": "not_rooted",
+      "quote": "Ram now reduces the cooldown of your Battle Rush by $/1000;806544s1 sec when used against a rooted enemy.",
+      "trigger_spell": 573211,
+      "gate_spell": 802300,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802197
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802300 Effect[0] aura 4 SPELL_AURA_DUMMY; the effect runs in the class script on a Ram 573211 cast at a rooted target. 806544 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165, BasePoints -10001 + 1 = -10000 ms ($/1000;806544s1 = 10 sec), MiscValue 802197 Battle Rush (RecoveryTime 30000). 802300 is learned from the start; Assault Formation set, a real Battle Rush at the dummy 16 yd away (the 8 yd minimum range counts the combat reaches: 10 yd read TOO_CLOSE) starts its cooldown, then one real Ram on the dummy that is not rooted: the cooldown-modify packets of Battle Rush read 0.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803417,
+      "setup_casts": [
+        802197
+      ],
+      "setup_wait_ms": 1700,
+      "dummy_distance": 16,
+      "cast_power": 100
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 572145,
+      "quote": "Throw a massive spear at an enemy, dealing ${$m1+0+$AP*0.665} Physical damage,",
+      "observe_spell": 572145,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Spear Throw (attack power term 0.665)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.665,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803417,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803417,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.665,
+        "source": "tooltip ${$m1+0+$AP*0.665} of Spear Throw 572145",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Spear Throw (attack power term 0.665): tooltip ${$m1+0+$AP*0.665} of 572145. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 0.665 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical hits only. Assault Formation 803417 on the caster (Spear Throw's CasterAuraSpell) in both arms; the dummy 14 yd away (8 yd minimum range counts the combat reaches).",
+      "dummy_distance": 14
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 500258,
+      "quote": "Give the final verdict to your target, dealing ${$m1+0+$AP*1} Physical damage",
+      "observe_spell": 500258,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Final Verdict (attack power term 1.0)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 1.0,
+        "source": "tooltip ${$m1+0+$AP*1} of Final Verdict 500258",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Final Verdict (attack power term 1.0): tooltip ${$m1+0+$AP*1} of 500258. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 1.0 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical hits only. The dummy is held at 30% health in both arms (TargetAuraState 13, below 35%; the 50000000 health is not killed)."
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (a stack every 2 s in combat)",
+      "kind": "metric_delta",
+      "variant": "tick",
+      "label_suffix": "tick",
+      "quote": "While in combat, every $t1 sec,",
+      "trigger_spell": 573211,
+      "gate_spell": 504139,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504145,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504139 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 504145, EffectAmplitude 2000 ($t1); aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp Tick) removes 504145 and blocks the trigger while the caster is out of combat. 504145 StackAmount 15 ($504145u). 504139 learned from the start; a real Ram at the dummy puts the caster in combat; the stacks of 504145 read 4500 ms later: two ticks (2000 and 4000 ms after the learn) = 2.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (no stacks out of combat)",
+      "kind": "metric_delta",
+      "variant": "tick_control",
+      "label_suffix": "tick_control",
+      "quote": "While in combat, every $t1 sec,",
+      "trigger_spell": 60235,
+      "gate_spell": 504139,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504145,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504139 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 504145, EffectAmplitude 2000 ($t1); aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp Tick) removes 504145 and blocks the trigger while the caster is out of combat. 504145 StackAmount 15 ($504145u). Same wait with no combat (no cast at the dummy): no tick adds a stack.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (stacks up to 15)",
+      "kind": "metric_delta",
+      "variant": "cap",
+      "label_suffix": "cap",
+      "quote": "stacking up to $504145u times.",
+      "trigger_spell": 573211,
+      "gate_spell": 504139,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504145,
+        "caster": "caster"
+      },
+      "before_expected": 14,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504139 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 504145, EffectAmplitude 2000 ($t1); aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp Tick) removes 504145 and blocks the trigger while the caster is out of combat. 504145 StackAmount 15 ($504145u). 14 stacks are set on the caster (harness set_aura) in the combat the Ram starts; the next tick (2000 ms) makes 15 and the following one (4000 ms) adds nothing: 15 at 4500 ms.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          504145,
+          14,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (ten stacks: Spear Throw costs 10 more Energy, 55 -> 65)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "increase the range and Energy cost of your next Spear Throw by $504145s1",
+      "trigger_spell": 572145,
+      "target": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 45,
+      "expected": 35,
+      "expected_gain": -10,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 1700,
+      "void_on_cast_failure": true,
+      "observe_source": "504145 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints 0 + 1 = +1 Energy per stack, Effect[1] aura 107 MiscValue 5 (SPELLMOD_RANGE) +1 yd per stack, Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 2 + 1 = +3% damage per stack, all on EffectSpellClassMask word 0 262144 = SpellFamilyFlags[0] of Spear Throw 572145 (Spell.dbc; ProcCharges 1 set in AscensionGuardianCompletion.cpp). Assault Formation 803417 set, 10 stacks of 504145 set after the first read (harness set_aura, the state the passive generates), Energy 100 before each cast, regeneration off: a real Spear Throw at the dummy leaves 45 without the stacks and 35 with them.",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 14,
+      "disable_regeneration": true,
+      "cast_power": 100,
+      "after_auras": [
+        [
+          504145,
+          10,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (ten stacks: Spear Throw reaches 10 yd farther)",
+      "kind": "metric_delta",
+      "variant": "range",
+      "label_suffix": "range",
+      "quote": "increase the range and Energy cost of your next Spear Throw by $504145s1",
+      "trigger_spell": 572145,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572145
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "504145 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints 0 + 1 = +1 Energy per stack, Effect[1] aura 107 MiscValue 5 (SPELLMOD_RANGE) +1 yd per stack, Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 2 + 1 = +3% damage per stack, all on EffectSpellClassMask word 0 262144 = SpellFamilyFlags[0] of Spear Throw 572145 (Spell.dbc; ProcCharges 1 set in AscensionGuardianCompletion.cpp). Assault Formation 803417 set, the dummy 33 yd away (Spear Throw range 25 yd plus the combat reaches): the cast is refused SPELL_FAILED_OUT_OF_RANGE 97 without the stacks and goes through (0) with 10 stacks of 504145 set after the first read.",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 33,
+      "cast_power": 100,
+      "after_auras": [
+        [
+          504145,
+          10,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504139,
+      "quote": "and its damage dealt by $504145s3%,",
+      "observe_spell": 572145,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 90,
+      "name": "No Retreating! (ten stacks: Spear Throw damage +30%)",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "expected": 1.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803417,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803417,
+            1
+          ],
+          [
+            504145,
+            10
+          ]
+        ]
+      },
+      "dummy_distance": 14,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "504145 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints 0 + 1 = +1 Energy per stack, Effect[1] aura 107 MiscValue 5 (SPELLMOD_RANGE) +1 yd per stack, Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 2 + 1 = +3% damage per stack, all on EffectSpellClassMask word 0 262144 = SpellFamilyFlags[0] of Spear Throw 572145 (Spell.dbc; ProcCharges 1 set in AscensionGuardianCompletion.cpp). Non-critical Spear Throw hits at the dummy with the attack power fixture 20000 (the attack-power term dominates every hit, so the weapon roll adds little spread) without and with 10 stacks of 504145 set on the caster before every trial: 10 x 3% = +30%, ratio 1.3."
+    },
+    {
+      "spell": 707820,
+      "name": "Crashing Force (Centurion Strike +40%)",
+      "kind": "hit_ratio",
+      "variant": "centurion",
+      "label_suffix": "centurion",
+      "quote": "Increases the damage of your Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.4,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707820
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "707820 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 39 + 1 = 40% ($s1), EffectSpellClassMask word 1 1073741824 = SpellFamilyFlags[1] of Reprisal 800316 and word 2 2048 = SpellFamilyFlags[2] of Centurion Strike 802738 (Spell.dbc). Non-critical hits of Centurion Strike 802738 at the dummy without and with 707820 learned (823764 removes resists in both arms): ratio 1.4."
+    },
+    {
+      "spell": 707820,
+      "name": "Crashing Force (Reprisal +40%)",
+      "kind": "hit_ratio",
+      "variant": "reprisal",
+      "label_suffix": "reprisal",
+      "quote": "Increases the damage of your Centurion Strike and Reprisal by $s1%.",
+      "expected": 1.4,
+      "observe_spell": 800316,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            504885,
+            1
+          ]
+        ],
+        "learn": [
+          707820
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "restore_charges": true,
+      "expected_source": "707820 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 (SPELLMOD_DAMAGE), BasePoints 39 + 1 = 40% ($s1), EffectSpellClassMask word 1 1073741824 = SpellFamilyFlags[1] of Reprisal 800316 and word 2 2048 = SpellFamilyFlags[2] of Centurion Strike 802738 (Spell.dbc). Non-critical hits of Reprisal 800316 at the dummy (CasterAuraSpell 504885 Reprisal Ready set before every trial in both arms, charges restored) without and with 707820 learned: ratio 1.4."
+    },
+    {
+      "kind": "crit_rate",
+      "spell": 707310,
+      "name": "Clinch Brawler (Centurion Strike always critical against a Net Throw target)",
+      "variant": "net",
+      "label_suffix": "net",
+      "quote": "Centurion Strike is now guaranteed to critically strike against enemies affected by Net Throw.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "control": {},
+      "treatment": {
+        "learn": [
+          707310
+        ]
+      },
+      "target_auras": [
+        [
+          802304,
+          1
+        ]
+      ],
+      "trials": 160,
+      "expected_source": "707310 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 12 (SPELLMOD_CRIT_CHANCE_DAMAGE? class mask word 1 262144), BasePoints 99 + 1 = +100 on EffectSpellClassMask[1] 262144 (Spell.dbc; the aura 802304 Net Throw carries SpellFamilyFlags[1] 262144). Centurion Strike at the dummy that carries Net Throw 802304 (set by harness set_aura before every cast): every landed hit critical with 707310 learned (treatment), the natural share without it (control)."
+    },
+    {
+      "spell": 712367,
+      "name": "Overwhelming Presence (attack power +5%)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases the attack power of all party and raid members $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 712367,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 428.4,
+      "expected_gain": 20.399999999999977,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712367 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_PARTY (65), aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT, BasePoints 4 + 1 = 5% ($s1), radius index 287 (Spell.dbc; the caster is in its own party). Attack power read on the caster before and after a real learn: reference 408 (class file reference_stats), 408 x 1.05 = 428.4."
+    },
+    {
+      "spell": 712367,
+      "name": "Overwhelming Presence group stack cap",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 30802,
+      "partner_effect": 1,
+      "metric": "attack_power",
+      "fields": {},
+      "observe_source": "712367 is in spell_group 2000180 (stack_rule 3, SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; rev_20260908_05_guardian_completion.sql) with 30802 Unleashed Rage, 19506 and the other attack power percent auras (aura 166). 712367 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_PARTY (65) BasePoints 4 + 1 = 5%; 30802 Effect[1] is the matching area effect, BasePoints 3 + 1 = 4% (the weaker, as Call of the Monastery 560550 in the Templar entry). The attack power of the caster is read with neither, after 712367 alone (5%) and after 30802 too: the combined reading is the stronger 5%, not a sum."
+    },
+    {
+      "spell": 504140,
+      "name": "Supremacy (Centurion Strike grants Reprisal Ready)",
+      "kind": "metric_delta",
+      "variant": "ready",
+      "label_suffix": "ready",
+      "quote": "Casting Centurion Strike now allows the use of and refreshes a charge of Reprisal.",
+      "trigger_spell": 802738,
+      "gate_spell": 504140,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 504885,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "504140 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 504143; AscensionClassMechanics.cpp:1515-1517 casts 504143 after a Centurion Strike cast while 504140 is held; 504143 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 504885 Reprisal Ready (Reprisal 800316 CasterAuraSpell 504885). A real Centurion Strike at the dummy: 504885 on the caster 0 without 504140, 1 with it.",
+      "cast_power": 100
+    },
+    {
+      "spell": 504140,
+      "name": "Supremacy (Centurion Strike refreshes a Reprisal charge)",
+      "kind": "metric_delta",
+      "variant": "refresh",
+      "label_suffix": "refresh",
+      "quote": "Casting Centurion Strike now allows the use of and refreshes a charge of Reprisal.",
+      "trigger_spell": 802738,
+      "gate_spell": 504140,
+      "target": "dummy",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 800316
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 6600,
+      "void_on_cast_failure": true,
+      "observe_source": "504140 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 504143; AscensionClassMechanics.cpp:1515-1517 casts 504143 after a Centurion Strike cast while 504140 is held; 504143 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 504885 Reprisal Ready (Reprisal 800316 CasterAuraSpell 504885). Reprisal 800316 (2 charges, 6 s recharge) is cast once with Reprisal Ready set (a charge spent: 1 left), then a real Centurion Strike: the charges of 800316 read 1 without 504140 and 2 with it (expire_ms 6600 lets the 6000 ms recharge refill the pool between the phases; the 6 s recharge cannot return one inside the 2000 ms of a phase).",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "learn": [
+        800316
+      ],
+      "setup_actor_aura": 504885,
+      "setup_casts": [
+        800316
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 1700,
+      "cast_power": 100
+    },
+    {
+      "spell": 807297,
+      "name": "Shield Combat (Ram raises attack power by the block rating)",
+      "kind": "metric_delta",
+      "variant": "ram",
+      "label_suffix": "ram",
+      "quote": "Casting Ram and Pulverize now increases your attack power based on your block rating for $705381d.",
+      "trigger_spell": 573211,
+      "gate_spell": 807297,
+      "target": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 432.8,
+      "expected_gain": 24.80000000000001,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "807297 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 705381 (Spell.dbc); AscensionGuardianAbilities.cpp:150-151 casts 705381 on the player after a real Ram or Pulverize while 807297 is held. 705381 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, amount = the player's CR_BLOCK combat rating (AscensionGuardianCompletion.cpp:70), DurationIndex 32 = 6000 ms. Shield Training 524885 (20% of Strength as block rating: 0.20 x Strength 124 = 24.8) set on the caster in both phases so the block rating is nonzero. Attack power read 500 ms after a real Ram at the dummy, before and after a real learn of 807297: 408 and 408 + block rating 24.8.",
+      "setup_actor_aura": 524885,
+      "cast_power": 100
+    },
+    {
+      "spell": 807297,
+      "name": "Shield Combat (Pulverize raises attack power by the block rating)",
+      "kind": "metric_delta",
+      "variant": "pulverize",
+      "label_suffix": "pulverize",
+      "quote": "Casting Ram and Pulverize now increases your attack power based on your block rating for $705381d.",
+      "trigger_spell": 800311,
+      "gate_spell": 807297,
+      "target": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 432.8,
+      "expected_gain": 24.80000000000001,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "807297 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 705381 (Spell.dbc); AscensionGuardianAbilities.cpp:150-151 casts 705381 on the player after a real Ram or Pulverize while 807297 is held. 705381 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, amount = the player's CR_BLOCK combat rating (AscensionGuardianCompletion.cpp:70), DurationIndex 32 = 6000 ms. Shield Training 524885 (20% of Strength as block rating: 0.20 x Strength 124 = 24.8) set on the caster in both phases so the block rating is nonzero. Attack power read 500 ms after a real Pulverize at the dummy, before and after a real learn of 807297: 408 and 408 + block rating 24.8.",
+      "setup_actor_aura": 524885,
+      "cast_power": 100
+    },
+    {
+      "spell": 807297,
+      "name": "Shield Combat (the attack power lasts 6 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Casting Ram and Pulverize now increases your attack power based on your block rating for $705381d.",
+      "trigger_spell": 573211,
+      "gate_spell": 807297,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 705381
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "807297 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 705381 (Spell.dbc); AscensionGuardianAbilities.cpp:150-151 casts 705381 on the player after a real Ram or Pulverize while 807297 is held. 705381 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER, amount = the player's CR_BLOCK combat rating (AscensionGuardianCompletion.cpp:70), DurationIndex 32 = 6000 ms. Shield Training 524885 (20% of Strength as block rating: 0.20 x Strength 124 = 24.8) set on the caster in both phases so the block rating is nonzero. aura_duration_ms of 705381 on the caster 500 ms after a real Ram at the dummy (0 before the learn).",
+      "setup_actor_aura": 524885,
+      "cast_power": 100
+    },
+    {
+      "spell": 805155,
+      "name": "Earthsplitter (the next Broad Sweep strikes one more enemy)",
+      "kind": "metric_delta",
+      "variant": "extra_targets",
+      "label_suffix": "extra_targets",
+      "quote": "Casting Broad Sweep now increases the amount of enemies struck by your next Broad Sweep by $806081s3",
+      "trigger_spell": 504182,
+      "gate_spell": 805155,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504182,
+        "target": "dummy"
+      },
+      "before_expected": 16,
+      "expected": 33,
+      "expected_gain": 17,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "805155 is learned; AscensionGuardianAbilities.cpp:161-162 casts 806081 on the player after a real Broad Sweep (first rank 805150 chain) while 805155 is held. 806081 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 34 (SPELLMOD_MAX_TARGETS), BasePoints 0 + 1 = +1 ($s3), Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -11 + 1 = -10% ($s2), DurationIndex 32 (6000 ms, $d), StackAmount 3 ($u), both on SpellFamilyFlags[0] 16 = Broad Sweep (Spell.dbc). Broad Sweep 504182 MaxAffectedTargets 8. Eleven dummies stand in front of the caster inside the 5 yd cone (the primary at 2 yd, ten more from 2.5 to 4.75 yd): a real Broad Sweep, then a second real Broad Sweep whose hits are counted over all eleven; the metric counts every hit of 504182 so far, across both phases and the setup casts: the before phase gives 8 + 8 = 16 (without 805155 each cast strikes the cap of 8), the after phase adds 8 for the first cast and 9 for the second (the first cast leaves one stack): 16 + 17 = 33",
+      "dummy_distance": 2,
+      "area_dummies": [
+        2.5,
+        2.75,
+        3.0,
+        3.25,
+        3.5,
+        3.75,
+        4.0,
+        4.25,
+        4.5,
+        4.75
+      ],
+      "area_sum": true,
+      "setup_casts": [
+        504182
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 805155,
+      "name": "Earthsplitter (stacks 3 times)",
+      "kind": "metric_delta",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "stacking $806081u times.",
+      "trigger_spell": 504182,
+      "gate_spell": 805155,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806081,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "805155 is learned; AscensionGuardianAbilities.cpp:161-162 casts 806081 on the player after a real Broad Sweep (first rank 805150 chain) while 805155 is held. 806081 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 34 (SPELLMOD_MAX_TARGETS), BasePoints 0 + 1 = +1 ($s3), Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -11 + 1 = -10% ($s2), DurationIndex 32 (6000 ms, $d), StackAmount 3 ($u), both on SpellFamilyFlags[0] 16 = Broad Sweep (Spell.dbc). Broad Sweep 504182 MaxAffectedTargets 8. Four real Broad Sweeps at the dummy 1700 ms apart: stacks of 806081 read 0 without 805155 and 3 with it (a fourth cast adds none).",
+      "setup_casts": [
+        504182,
+        504182,
+        504182
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 100
+    },
+    {
+      "spell": 805155,
+      "name": "Earthsplitter (each stack cuts the Broad Sweep Energy cost by 10%: two stacks, 50 -> 40)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "and reduces its Energy cost by $806081s2% for $806081d,",
+      "trigger_spell": 504182,
+      "gate_spell": 805155,
+      "target": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "805155 is learned; AscensionGuardianAbilities.cpp:161-162 casts 806081 on the player after a real Broad Sweep (first rank 805150 chain) while 805155 is held. 806081 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 34 (SPELLMOD_MAX_TARGETS), BasePoints 0 + 1 = +1 ($s3), Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -11 + 1 = -10% ($s2), DurationIndex 32 (6000 ms, $d), StackAmount 3 ($u), both on SpellFamilyFlags[0] 16 = Broad Sweep (Spell.dbc). Broad Sweep 504182 MaxAffectedTargets 8. Two real Broad Sweeps build two stacks, the third cast costs 50 x (1 - 0.2) = 40 Energy (regeneration off, Energy set to 50 before each cast): 10 left against 0 without 805155.",
+      "setup_casts": [
+        504182,
+        504182
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 100,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 805155,
+      "name": "Earthsplitter (the stack lasts 6 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and reduces its Energy cost by $806081s2% for $806081d,",
+      "trigger_spell": 504182,
+      "gate_spell": 805155,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 806081
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "805155 is learned; AscensionGuardianAbilities.cpp:161-162 casts 806081 on the player after a real Broad Sweep (first rank 805150 chain) while 805155 is held. 806081 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 34 (SPELLMOD_MAX_TARGETS), BasePoints 0 + 1 = +1 ($s3), Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -11 + 1 = -10% ($s2), DurationIndex 32 (6000 ms, $d), StackAmount 3 ($u), both on SpellFamilyFlags[0] 16 = Broad Sweep (Spell.dbc). Broad Sweep 504182 MaxAffectedTargets 8. aura_duration_ms of 806081 on the caster 500 ms after a real Broad Sweep (0 before the learn).",
+      "cast_power": 100
+    },
+    {
+      "spell": 704322,
+      "name": "Favor (a killing blow grants a stack)",
+      "kind": "metric_delta",
+      "variant": "kill_stack",
+      "label_suffix": "kill_stack",
+      "quote": "Critical strikes and killing blows now grant you Favor for $707821d,",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20, DurationIndex 3 = 60000 ms); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp:16-31) accepts a proc on PROC_FLAG_KILL or on a critical hit and casts 707821. Broad Sweep 504182 at the dummy: in the first phase (704322 unknown) at full health, no kill and no stack; the dummy's health is set to 1 for the second phase (after_target_health) and the cast kills it, with 704322 learned: 1 stack of 707821 after 500 ms. A natural critical hit of the killing cast (about 5%) would add a second stack.",
+      "after_target_health": 1,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          707821,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704322,
+      "name": "Favor (the stack lasts 60 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Critical strikes and killing blows now grant you Favor for $707821d,",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 707821
+      },
+      "before_expected": 0,
+      "expected": 60000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20, DurationIndex 3 = 60000 ms); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp:16-31) accepts a proc on PROC_FLAG_KILL or on a critical hit and casts 707821. Broad Sweep 504182 at the dummy with every hit forced to a melee critical: aura_duration_ms of 707821 500 ms after the cast, 0 before the learn.",
+      "force_crit": "melee",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          707821,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704322,
+      "name": "Favor (19 stacks: the auto attack adds no 500% hit)",
+      "kind": "metric_delta",
+      "variant": "auto_below",
+      "label_suffix": "auto_below",
+      "quote": "At $707821u stacks,",
+      "trigger_spell": 704322,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 712476,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704322 Favor; 707821 StackAmount 20 ($707821u); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp:28-31) accepts an auto attack only at 20 or more stacks and casts 712476 (Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE 499 + 1 = 500%) from it. 19 stacks of 707821 set (harness set_aura, a precondition) and one auto-attack swing at the dummy with 704322 learned: no 712476 damage event (the stack of 20 is the other arm, auto_hit).",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          707821,
+          19,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 802738,
+      "quote": "Stab an enemy, dealing $s3% Weapon Damage plus an additional effect based on your weapon.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Centurion Strike (275% Weapon Damage)",
+      "variant": "weapon_slope",
+      "label_suffix": "weapon_slope",
+      "expected": 0.4714285714285714,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.4714285714285714,
+        "source": "tooltip ${$s3}% Weapon Damage: 275% x 2.4 normalized weapon speed / 14 per attack power of Centurion Strike 802738",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Centurion Strike (275% Weapon Damage): tooltip ${$s3}% Weapon Damage: 275% x 2.4 normalized weapon speed / 14 per attack power of 802738. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 0.4714285714285714 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical casts. 802738 Effect[2] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 274 + 1 = 275%; Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG makes the whole spell normalized (SpellEffects.cpp:4690-4696), so the attack power term uses the normalized speed 2.4 of a one-handed weapon (class file normalized_speed 2.4 of Scimitar 2027): attack power / 14 x 2.4 added to the weapon roll."
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (polearm: enemies behind the target are struck too)",
+      "kind": "metric_delta",
+      "variant": "polearm_swipe",
+      "label_suffix": "polearm_swipe",
+      "quote": "Polearm: Swipe the target and enemies behind them an additional time.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802738,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802738 Effect[2] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE; AscensionClassMechanics.cpp:398-440 (AddGuardianCenturionPolearmTargets) adds every unfriendly unit that stands 0 to 5 yd behind the primary target along the line from the caster (depth), within 2.5 yd plus its combat reach to the side, to the targets of the damage effect when the main-hand weapon is a polearm (subclass 6). The primary dummy stands 3 yd in front of the caster. Weapon set Gladiator Polearm (2.9 s polearm 420 and the shield, Polearm Training 802299 learned). One real Centurion Strike at the dummy: the Centurion Strike damage events read 2 on the primary (the strike and the additional swipe; one with the sword, swipe_control), 1 on the dummy 3 yd behind it (6 yd from the caster) and 0 on the one 7 yd behind it (10 yd from the caster, outside the 5 yd depth).",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 10,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      }
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (sword: the target is struck once)",
+      "kind": "metric_delta",
+      "variant": "swipe_control",
+      "label_suffix": "swipe_control",
+      "quote": "Polearm: Swipe the target and enemies behind them an additional time.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802738,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802738 Effect[2] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE; AscensionClassMechanics.cpp:398-440 (AddGuardianCenturionPolearmTargets) adds every unfriendly unit that stands 0 to 5 yd behind the primary target along the line from the caster (depth), within 2.5 yd plus its combat reach to the side, to the targets of the damage effect when the main-hand weapon is a polearm (subclass 6). The primary dummy stands 3 yd in front of the caster. Same cast with the Gladiator weapon set (Scimitar 2027): damage events of the Centurion Strike on the primary dummy.",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "weapon_set": "Gladiator"
+    },
+    {
+      "spell": 802299,
+      "name": "Polearm Training 802299 (melee abilities reach 2 yd farther)",
+      "kind": "metric_delta",
+      "variant": "range_in",
+      "label_suffix": "range_in",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (802299: BasePoints 1 + 1 = 2 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 7.5 yd away: the cast is refused SPELL_FAILED_OUT_OF_RANGE 97 with the polearm and the learned rank: goes through (0); the base melee reach without the bonus would refuse it.",
+      "dummy_distance": 7.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 802299,
+      "name": "Polearm Training 802299 (and no farther than 2 yd)",
+      "kind": "metric_delta",
+      "variant": "range_out",
+      "label_suffix": "range_out",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 97,
+      "expected_gain": 97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (802299: BasePoints 1 + 1 = 2 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 8.5 yd away: the cast is refused (97) with the learned rank, so the bonus is not larger.",
+      "dummy_distance": 8.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 803832,
+      "name": "Polearm Training 803832 (melee abilities reach 3 yd farther)",
+      "kind": "metric_delta",
+      "variant": "range_in",
+      "label_suffix": "range_in",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 803832,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (803832: BasePoints 2 + 1 = 3 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 8.5 yd away: the cast is refused SPELL_FAILED_OUT_OF_RANGE 97 with the polearm and the learned rank: goes through (0); the base melee reach without the bonus would refuse it.",
+      "dummy_distance": 8.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 803832,
+      "name": "Polearm Training 803832 (and no farther than 3 yd)",
+      "kind": "metric_delta",
+      "variant": "range_out",
+      "label_suffix": "range_out",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 803832,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 97,
+      "expected_gain": 97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (803832: BasePoints 2 + 1 = 3 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 9.5 yd away: the cast is refused (97) with the learned rank, so the bonus is not larger.",
+      "dummy_distance": 9.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 807892,
+      "name": "Polearm Training 807892 (melee abilities reach 5 yd farther)",
+      "kind": "metric_delta",
+      "variant": "range_in",
+      "label_suffix": "range_in",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 807892,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (807892: BasePoints 4 + 1 = 5 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 10.5 yd away: the cast is refused SPELL_FAILED_OUT_OF_RANGE 97 with the polearm and the learned rank: goes through (0); the base melee reach without the bonus would refuse it.",
+      "dummy_distance": 10.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 807892,
+      "name": "Polearm Training 807892 (and no farther than 5 yd)",
+      "kind": "metric_delta",
+      "variant": "range_out",
+      "label_suffix": "range_out",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 807892,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 97,
+      "expected_gain": 97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (807892: BasePoints 4 + 1 = 5 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 11.5 yd away: the cast is refused (97) with the learned rank, so the bonus is not larger.",
+      "dummy_distance": 11.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 704514,
+      "name": "Close Combat (Guard cooldown 45 s -> 35 s)",
+      "kind": "metric_delta",
+      "variant": "guard_cooldown",
+      "label_suffix": "guard_cooldown",
+      "quote": "Removes the shared cooldown of your Standards and reduces the cooldown of Guard by $/1000;s2 sec.",
+      "trigger_spell": 803895,
+      "gate_spell": 704514,
+      "target": "ally",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803895
+      },
+      "before_expected": 44700,
+      "expected": 34700,
+      "expected_gain": -10000,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 46000,
+      "void_on_cast_failure": true,
+      "observe_source": "704514 Close Combat Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -5001 + 1 = -5000 ms on EffectSpellClassMask word 2 524304 = SpellFamilyFlags[2] of the Standards (Standard of Valiance 800319 CategoryRecoveryTime 5000 ms, category 1254), Effect[1] the same aura BasePoints -10001 + 1 = -10000 ms ($/1000;s2 = 10 sec) on word 0 67108864 = SpellFamilyFlags[0] of Guard 803895 (RecoveryTime 45000 ms) (Spell.dbc). Tower Formation 800317 set (Guard's CasterAuraSpell), a real Guard at the grouped ally 12 yd away, cooldown_ms of 803895 read 300 ms later before and after a real learn of 704514: 45000 - 300 and 35000 - 300 (the read follows the cast by the wait).",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 800317,
+      "cast_power": 100
+    },
+    {
+      "spell": 704514,
+      "name": "Close Combat (the Standards' shared cooldown is removed)",
+      "kind": "metric_delta",
+      "variant": "standard_shared",
+      "label_suffix": "standard_shared",
+      "quote": "Removes the shared cooldown of your Standards and reduces the cooldown of Guard by $/1000;s2 sec.",
+      "trigger_spell": 800319,
+      "gate_spell": 704514,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800346
+      },
+      "before_expected": 4700,
+      "expected": 0,
+      "expected_gain": -4700,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "704514 Close Combat Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -5001 + 1 = -5000 ms on EffectSpellClassMask word 2 524304 = SpellFamilyFlags[2] of the Standards (Standard of Valiance 800319 CategoryRecoveryTime 5000 ms, category 1254), Effect[1] the same aura BasePoints -10001 + 1 = -10000 ms ($/1000;s2 = 10 sec) on word 0 67108864 = SpellFamilyFlags[0] of Guard 803895 (RecoveryTime 45000 ms) (Spell.dbc). A real Standard of Valiance 800319 starts the 5 s category cooldown shared by the Standards; cooldown_ms of Standard of Supremacy 800346 read 300 ms later: 5000 - 300 before the learn of 704514 and 0 after (the -5000 ms flat modifier empties the shared cooldown).",
+      "cast_power": 100
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (the stun lasts at least 4.3 s: held 8300..8700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_held",
+      "label_suffix": "stun_held",
+      "quote": "@s:524610:0@",
+      "trigger_spell": 300983,
+      "gate_spell": 300983,
+      "target": "caster",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA (27), DurationIndex 8 = 15000 ms, EffectAmplitude 1000 ms ($T1) of the periodic Peril 524610; AscensionGuardianCompletion.cpp:161-165 casts 524609 Help! (DurationIndex 28 = 5000 ms, $524609d: the stun) on the enemy when Peril reaches 5 stacks. 300983 learned from the start, a real cast at the caster with the dummy 3 yd away inside the ring (823764 set). Peril reaches 5 stacks at 4000 ms (stun_3500 reads 0, stun_4500 reads 1) and the stun of 524609 runs 5000 ms to about 9000 ms (aura_duration_ms of 524609 read 4712 at 4300 ms and 208 at 8800 ms in the probe run p35): the dummy is read stunned at 8300..8700 ms game time after the cast. A second stun starts at 9000 ms (the next five Peril ticks; 2206 ms left at 9300 ms) so the end of the first one cannot be bracketed from outside: this entry is the lower bound only.",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          8300,
+          8700
+        ]
+      }
+    },
+    {
+      "spell": 560093,
+      "name": "Bloodletter (every dodged swing reduces the Glorious Arena cooldown)",
+      "kind": "metric_delta",
+      "variant": "dodge_cooldown",
+      "label_suffix": "dodge_cooldown",
+      "quote": "Avoiding an attack now reduces the remaining cooldown of Glorious Arena by $302585s1%.",
+      "trigger_spell": 300983,
+      "gate_spell": 560093,
+      "target": "caster",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 300983
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0.1,
+      "wait_ms": 5000,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "560093 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 302585 (BasePoints 9 + 1 = 10, $302585s1); spell_proc row 560093 ProcFlags 40 (taken melee auto attack, taken melee spell), HitMask 52 (dodge, parry, block), SpellTypeMask 1, Cooldown 1000 ms (rev_20260908_05_guardian_completion.sql:22); aura_ascension_guardian_event (AscensionGuardianEvents.cpp:190-193) takes one tenth of the remaining cooldown of Glorious Arena 300983 (RecoveryTime 60000 ms) with Player::ModifySpellCooldown. A dodged Speed Slash is a spell event without damage (NO_DMG_HEAL), which the row's SpellTypeMask 1 rejects (M-4-4, Unit.cpp:7812-7817), so the avoided attacks here are white swings: a Harvest Golem striker engaged by Light of the Naaru 41394 then meleeing the caster (attack_after), the caster at dodge 100 (QA Test 100% Dodge 10020 and caster_avoidance). Glorious Arena 300983 is cast first (trigger, its cooldown runs); the packets that modify its cooldown are counted per dodged swing (melee_attacks_taken of the striker, victim_state 2): 0 before the learn, 1 per dodge after it.",
+      "disable_regeneration": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          10020,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 1
+      },
+      "caster_avoidance": {
+        "dodge": 100
+      },
+      "ratio_to_metric": {
+        "metric": "melee_attacks_taken",
+        "fields": {
+          "target": "striker",
+          "victim_state": 2
+        },
+        "increments": true
+      }
     }
   ],
   "player_observations": [],
@@ -10147,6 +11831,21 @@
         "skill_line": 433
       },
       "ranged": null
+    },
+    "Gladiator Polearm Bare": {
+      "main_hand": {
+        "item": 420,
+        "slot": 15,
+        "subclass": 6,
+        "min_damage": 5.4375,
+        "max_damage": 9.0625,
+        "speed_ms": 2900,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 229
+      },
+      "off_hand": null,
+      "ranged": null
     }
   },
   "default_weapon_set": "Vanguard",
@@ -10335,6 +12034,9 @@
     ],
     "Vanguard Two-Handed Mace": [
       803738
+    ],
+    "Gladiator Polearm Bare": [
+      802299
     ]
   }
 }
