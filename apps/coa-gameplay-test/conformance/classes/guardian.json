@@ -19189,6 +19189,66 @@
       "expected_gain": 3,
       "tolerance": 0,
       "observe_source": "802870 Grand Entrance lands and casts 802874 at the destination (AscensionGuardianAbilities.cpp:70-75); 802874 Effect[2] aura 3 SPELL_AURA_PERIODIC_DAMAGE BasePoints 202 + DieSides 1, EffectRealPointsPerLevel 0.75 from BaseLevel/SpellLevel 59 (at caster level 60, 202 + int32(1 x 0.75) + 1 = 203), EffectAmplitude 2000 ms ($802874T3), DurationIndex 32 = 6000 ms ($802874d) (Spell.dbc, SpellDuration.dbc): 3 ticks. spell_bonus_data 802874 ap_dot_bonus 0.2575 (rev_20260908_05_guardian_completion.sql:279) adds int32(0.2575 x attack power) to each tick (Unit::SpellDamageBonusDone, DOT); the class script sets SPELL_ATTR0_CU_IGNORE_ARMOR on 802874 (AscensionGuardianCompletion.cpp:323-325). A real cast of 802870 at the dummy (as landing_3000); the periodic damage of 802874 (periodic true, so the landing hit of Effect[0] is not counted) on the dummy read 10000 ms after the cast, after the 1600 ms delayed leap, the landing and the three ticks. Thundering Strikes 16255 Effect[0] SPELL_AURA_MOD_CRIT_PCT set to -100 removes crits; spell penetration 823764. The count of periodic 802874 hits on the dummy: 6000 / 2000 = 3 ticks ($802874d*1000/$802874T3)."
+    },
+    {
+      "spell": 804047,
+      "name": "Elegant Combat (a Ballad proc raises Ram's critical chance by 10%)",
+      "kind": "metric_delta",
+      "variant": "ram_crit",
+      "label_suffix": "ram_crit",
+      "quote": "and increase its critical chance by $524615s2%.",
+      "trigger_spell": 574340,
+      "gate_spell": 804047,
+      "forced_roll": 804047,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "learn": [
+        573211
+      ],
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 573211,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "observe_source": "804047 Elegant Combat Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 524615 on a Ballad (ProcChance 20, forced by forced_roll 804047, as the proc entry); 524615 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 9 + 1 = +10% ($524615s2) on SpellClassMask[1] 128 = Ram 573211 (SpellFamilyFlags[1] 268435584), DurationIndex 8 = 15000 ms (Spell.dbc). spell_done_crit_chance_scripted of Ram 573211 at the dummy (Player::SpellDoneCritChance with the script hook) on the caster, before and after a real learn of 804047 (the read is 0 before the learn, as the Knight of Xoroth crit reads). A Ballad of the Conqueror 574340 at the dummy in both phases: without 804047 no 524615 (before), with it 524615 is granted (after): +10 points."
+    },
+    {
+      "spell": 804047,
+      "name": "Elegant Combat (no Ballad: Ram's critical chance unchanged)",
+      "kind": "metric_delta",
+      "variant": "ram_crit_no_ballad",
+      "label_suffix": "ram_crit_no_ballad",
+      "quote": "and increase its critical chance by $524615s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 804047,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "learn": [
+        573211
+      ],
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 573211,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804047 Elegant Combat Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 524615 on a Ballad (ProcChance 20, forced by forced_roll 804047, as the proc entry); 524615 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 9 + 1 = +10% ($524615s2) on SpellClassMask[1] 128 = Ram 573211 (SpellFamilyFlags[1] 268435584), DurationIndex 8 = 15000 ms (Spell.dbc). spell_done_crit_chance_scripted of Ram 573211 at the dummy (Player::SpellDoneCritChance with the script hook) on the caster, before and after a real learn of 804047 (the read is 0 before the learn, as the Knight of Xoroth crit reads). Zero-gain partner: Greatness 60235 (a self-cast, no Ballad) in both phases, so 804047 grants no 524615 and Ram's crit chance gains 0 points."
     }
   ],
   "player_observations": [],

@@ -2125,6 +2125,14 @@ class ScriptedCritPartnerTest(unittest.TestCase):
     def test_a_conditional_clause_with_the_non_zero_arm_only_stays_data(self):
         self.assertEqual(self.evidence(self.GIFT, self.arm(self.ABOVE, 50)), [DATA])
 
+    def test_a_critical_chance_wording_is_promised_and_still_needs_both_arms(self):
+        ram = 'and increase its critical chance by $524615s2%.'
+        self.assertTrue(conditional_text(ram))
+        self.assertEqual(self.evidence(ram, self.arm(self.ABOVE, 10), self.arm(self.BELOW, 0)), [BEHAVIOUR])
+        self.assertEqual(self.evidence(ram, self.arm(self.ABOVE, 10)), [DATA])
+        self.assertEqual(self.evidence('and increase its critical damage by $s2%.', self.arm(self.ABOVE, 10),
+                                       self.arm(self.BELOW, 0)), [DATA])
+
     def test_a_zero_gain_arm_alone_stays_data(self):
         self.assertEqual(self.evidence(self.GIFT, self.arm(self.BELOW, 0)), [DATA])
         self.assertEqual(self.evidence(self.PLAIN, self.arm(self.BELOW, 0)), [DATA])

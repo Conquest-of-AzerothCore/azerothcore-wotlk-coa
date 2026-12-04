@@ -496,6 +496,7 @@ METRIC_EVIDENCE = {
     'combat_rating_bonus': STATE,
 }
 CRIT_WORDS = r'critical strike chance|chance to critically'
+SPELL_CRIT_WORDS = rf'{CRIT_WORDS}|critically str(?:ike|uck)|critical chance'
 RATING_WORDS = '|'.join(['rating', *sorted({re.escape(name) for name in RATING_NAMES.values()})])
 POWER_WORDS = '|'.join(sorted(re.escape(name) for name in POWER_NAMES.values()))
 STATE_PROMISES = {
@@ -531,9 +532,9 @@ STATE_PROMISES = {
     'threat_multiplier': r'threat',
     'owned_creature_spell_crit_chance': CRIT_WORDS,
     'owned_creature_school_spell_crit_chance': CRIT_WORDS,
-    'spell_done_crit_chance': rf'{CRIT_WORDS}|critically str(?:ike|uck)',
-    'spell_done_crit_chance_scripted': rf'{CRIT_WORDS}|critically str(?:ike|uck)',
-    'spell_taken_crit_chance': rf'{CRIT_WORDS}|critically str(?:ike|uck)',
+    'spell_done_crit_chance': SPELL_CRIT_WORDS,
+    'spell_done_crit_chance_scripted': SPELL_CRIT_WORDS,
+    'spell_taken_crit_chance': SPELL_CRIT_WORDS,
     'spell_hit_bonus_taken': r'hit chance|chance (?:for (?:allies|spells) )?to hit|chance to be hit',
     'critical_block_chance': r'critical block',
     'owned_creature_spell_hit_chance': r'hit chance|chance to hit',
