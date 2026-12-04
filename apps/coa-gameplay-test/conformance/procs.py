@@ -429,8 +429,11 @@ def chance_source(entry: dict) -> tuple[int, str]:
     granted = applied_by(entry)
     if granted is None:
         return entry['aura'], CHANCE_KIND
+    if entry['chance_token'] == f'${entry["aura"]}h':
+        return granted, CHANCE_KIND
     if entry['chance_token'] != f'${entry["aura"]}s1':
-        raise ValueError(f'Proc {entry["aura"]} applied by {granted} must show its chance as ${entry["aura"]}s1')
+        raise ValueError(f'Proc {entry["aura"]} applied by {granted} must show its chance as ${entry["aura"]}s1 or '
+                         f'${entry["aura"]}h')
     return granted, PERCENT_KIND
 
 

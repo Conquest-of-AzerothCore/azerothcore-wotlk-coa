@@ -1595,6 +1595,38 @@ class ChanceModifierTests(unittest.TestCase):
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AppliedChanceTokenTests(unittest.TestCase):
+    JAGGED_AURA = 653281
+    JAGGED_ENCHANT = 653279
+
+    def entry(self, **changes) -> dict:
+        from profile import load_class_file
+        entry = next(entry for entry in load_class_file(18)['procs'] if entry['aura'] == self.JAGGED_AURA)
+        return {**entry, **changes}
+
+    def class_file(self, entry: dict) -> dict:
+        from profile import load_class_file
+        class_file = load_class_file(18)
+        return {**class_file, 'procs': [*(other for other in class_file['procs'] if other['aura'] != entry['aura']),
+                                        entry]}
+
+    def test_an_applied_aura_may_show_its_chance_as_its_own_h_token(self):
+        entry = self.entry()
+        self.assertEqual(proc_plan(self.class_file(entry), entry).chance_pct, 30.0)
+        scenario, [expectation, *_] = proc_scenario(self.class_file(entry), entry)
+        self.assertEqual((expectation.model['chance_spell'], expectation.model['chance_kind']),
+                         (self.JAGGED_ENCHANT, 'chance_pct'))
+        steps = run.validate(scenario)['steps']
+        self.assertFalse([step for step in steps if step['action'] == 'learn' and step['spell'] == self.JAGGED_AURA])
+        self.assertEqual([step['spell'] for step in steps if step['action'] == 'set_aura'], [self.JAGGED_AURA])
+
+    def test_an_applied_aura_with_another_token_is_refused(self):
+        entry = self.entry(chance_token='$653281s2')
+        with self.assertRaises(ValueError):
+            proc_plan(self.class_file(entry), entry)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class BorrowedModifierTokenTests(unittest.TestCase):
     FLAMES_OF_THE_SINNED = 560207
     FLAMES_OF_SIN = 803422

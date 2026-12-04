@@ -1425,6 +1425,10 @@ a probe that moves with the spell power reads differently in the two arms, so th
 Xoroth Seeking Flame 560668 `sp_slope`: QA Test +1000 SP 10030 effect 0 (aura 345, all schools) at 1000 and 3000, fire
 (school 2) spell power read, attack power held, coefficient 0.336188 from the tooltip `$spfi*0.336188`.
 
+`stamina` (ADR 1554, provisional) is a fourth stat, read as the caster's `stat` 2 (Stamina): a damage formula with a
+Stamina term takes two Stamina values from an arm aura and its `aura_amounts`, with `attack_power` held. Guardian
+Spiked Reinforcement 803131 `spike_sta_slope`: ${$STA*0.0375} of 653131's tooltip.
+
 `armor: true` (ADR 1539, provisional; a Physical observed spell, SchoolMask 1, only) reads the target's `armor` and the
 caster's `view_level` of it before every observed cast (`... stat_slope target_armor <trial>`, `target_level`); both
 must read the same in both arms, and the stated difference is scaled by one minus `mitigation.armor_reduction` of that
@@ -1725,10 +1729,10 @@ with a Scattered Star 804378, so its 8 s entry sets `[[804378, 1]]`.
 A clause whose ledger entry lists the `behaviour_expiry` label is behaviour-proven by it; an `unmeasured` or `alert`
 pair leaves the clause unproven.
 
-An expiry scenario may wait up to one hour of game time (`hits.MAX_ACCELERATED_SCENARIO_MS`, ADR 0139), and
+An expiry scenario may wait up to two hours of game time (`hits.MAX_ACCELERATED_SCENARIO_MS`, ADRs 0139 and 1552), and
 `generate` validates every scenario for the accelerated clock. An end past the real-pace cap, such as Righteous
-Custodian's 30 minutes, therefore runs only through the default accelerated gameplay stage; its pair (1755 s and
-1845 s after the cast) took about 9 s of real time.
+Custodian's 30 minutes, therefore runs only through the default accelerated gameplay stage; its pair (1755 s and 1845 s
+after the cast) took about 9 s of real time.
 
 ### Taken-hit scenarios (`behaviour_taken_hit`, `kind: "taken_hit"`)
 
