@@ -110,9 +110,10 @@ class aura_ascension_guardian_event : public AuraScript
                 return outgoing && event.GetDamageInfo() && event.GetDamageInfo()->GetDamage() &&
                     spell != 572612 && spell != 575831;
             case 801774:
-            case 524932:
             case 520651:
                 return outgoing && Direct(event);
+            case 524932:
+                return outgoing && Direct(event) && owner->GetLastExtraAttackSpell() != 572714;
             case 653303:
                 return outgoing && Direct(event) && (!spell || CastByPlayer(event));
             default:
