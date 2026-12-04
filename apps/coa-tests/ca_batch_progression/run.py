@@ -29,8 +29,10 @@ def check_invariants(source):
     upload_fn = normalize(method(source, "bool ApplyKnownEntriesUpload("))
     forget_fn = normalize(method(source, "uint32 ForgetAscensionClassTalents("))
     startup_fn = normalize(method(source, "void OnStartup("))
+    forgot_fn = normalize(method(source, "void OnPlayerForgotSpell("))
 
     assert "ProgressionBatchScope batch(*this, player, false);" in sync_fn
+    assert "batch.Flush();" in sync_fn
     assert "if (!inBatch) StorePurchasedRanks(player);" in set_rank_fn
     assert "if (!inBatch) SynchronizeProgression(player);" in set_rank_fn
     assert "ProgressionBatchScope batch(*this, player, true);" in reset_paid_fn
@@ -39,10 +41,11 @@ def check_invariants(source):
     assert "SetTalentRank(player, *entry, rank, error, true, true)" in restore_fn
     assert ("AscensionClassService::ProgressionBatchScope "
             "batch(AscensionClassService::Instance(), player, false);") in forget_fn
-    assert "WarmupProgressionTables();" in startup_fn
+    assert startup_fn.index("LoadCoATalentData();") < startup_fn.index("WarmupProgressionTables();")
 
     assert "if (!previousSpecialization && restoreStoredBuild) StorePurchasedRanks(player);" in switch_fn
     assert "if (nestedBatch && deferredCompletion)" in switch_fn
+    assert "deferredCompletion->hasFirstActivationLog = true;" in switch_fn
     assert "deferredCompletion->hasBarSpells = true;" in switch_fn
 
     assert "entry->SpecId != 0 ||" in upload_fn
@@ -50,8 +53,10 @@ def check_invariants(source):
     assert "ownerItr->second != 1" in upload_fn
     assert "if (!changes.empty() && (!switching || activeSpecMissing)) StorePurchasedRanks(player);" in upload_fn
     assert "batch.CancelProgressionSync();" in upload_fn
+    assert "if (deferredCompletion.hasFirstActivationLog)" in upload_fn
     assert upload_fn.index("batch.Flush();") < upload_fn.index("AscensionRemovedSpellActionBars::Reconcile")
     assert upload_fn.index("AscensionRemovedSpellActionBars::Reconcile") < upload_fn.index("RestoreBarButtons")
+    assert "if (batch && !service.IsReplacementOriginalSpell(spellId))" in forgot_fn
 
 
 def build_cpp(source):
@@ -64,6 +69,7 @@ def build_cpp(source):
         "#include <array>",
         "#include <cassert>",
         "#include <cstdint>",
+        "#include <exception>",
         "#include <map>",
         "#include <mutex>",
         "#include <set>",
@@ -75,6 +81,7 @@ def build_cpp(source):
         "using uint8 = std::uint8_t;",
         "using uint32 = std::uint32_t;",
         "constexpr uint8 MAX_CLASSES = 33;",
+        "#define LOG_ERROR(...) ((void)0)",
         "",
         "struct Guid { uint32 value = 0; uint32 GetCounter() const { return value; } };",
         "struct Player",
@@ -368,19 +375,72 @@ def build_cpp(source):
         "    g_counters = TestCounters{};",
         "    g_counters.throwOnProficiency = true;",
         "    bool caught = false;",
-        "    try",
         "    {",
-        "        AscensionClassService::ProgressionBatchScope throwing(service, &p1, true);",
-        "        hooks.OnPlayerLearnSpell(&p1, 6400);",
-        "        throwing.Flush();",
+        "        AscensionClassService::ProgressionBatchScope outer(service, &p2, false);",
+        "        hooks.OnPlayerLearnSpell(&p2, 6100);",
+        "        try",
+        "        {",
+        "            AscensionClassService::ProgressionBatchScope throwing(service, &p1, true);",
+        "            hooks.OnPlayerLearnSpell(&p1, 6400);",
+        "            throwing.Flush();",
+        "        }",
+        "        catch (std::runtime_error const&)",
+        "        {",
+        "            caught = true;",
+        "        }",
+        "        assert(caught);",
+        "        assert(service.IsBatchActiveFor(&p2));",
+        "        assert(!service.IsBatchActiveFor(&p1));",
         "    }",
-        "    catch (std::runtime_error const&)",
-        "    {",
-        "        caught = true;",
-        "    }",
-        "    assert(caught);",
-        "    assert(!service.IsBatchActiveFor(&p1));",
+        "    assert(g_counters.taught == 1);",
         "    assert(service.ActiveBatchFor(&p1) == nullptr);",
+        "    assert(service.ActiveBatchFor(&p2) == nullptr);",
+        "",
+        "    g_counters = TestCounters{};",
+        "    {",
+        "        AscensionClassService::ProgressionBatchScope outer(service, &p1, false);",
+        "        {",
+        "            AscensionClassService::ProgressionBatchScope inner(service, &p1, true);",
+        "            assert(inner.Flush() == 0);",
+        "        }",
+        "        assert(g_counters.syncProg == 0);",
+        "    }",
+        "    assert(g_counters.syncProg == 1);",
+        "",
+        "    g_counters = TestCounters{};",
+        "    {",
+        "        AscensionClassService::ProgressionBatchScope batch(service, &p1, false);",
+        "        hooks.OnPlayerForgotSpell(&p1, 6302);",
+        "        assert(g_counters.replacements == 1);",
+        "        hooks.OnPlayerLearnSpell(&p1, 6302);",
+        "        assert(g_counters.replacements == 2);",
+        "    }",
+        "    assert(g_counters.replacements == 2);",
+        "",
+        "    g_counters = TestCounters{};",
+        "    caught = false;",
+        "    {",
+        "        AscensionClassService::ProgressionBatchScope outer(service, &p2, false);",
+        "        hooks.OnPlayerLearnSpell(&p2, 6100);",
+        "        try",
+        "        {",
+        "            AscensionClassService::ProgressionBatchScope innerThrow(service, &p1, true);",
+        "            hooks.OnPlayerLearnSpell(&p1, 6100);",
+        "            throw std::runtime_error(\"unwind\");",
+        "        }",
+        "        catch (std::runtime_error const&)",
+        "        {",
+        "            caught = true;",
+        "        }",
+        "        assert(caught);",
+        "        assert(service.IsBatchActiveFor(&p2));",
+        "        assert(!service.IsBatchActiveFor(&p1));",
+        "        assert(g_counters.syncProg == 0);",
+        "        assert(g_counters.taught == 0);",
+        "    }",
+        "    assert(g_counters.taught == 1);",
+        "    assert(g_counters.syncProg == 0);",
+        "    assert(service.ActiveBatchFor(&p2) == nullptr);",
         "    return 0;",
         "}",
     ])

@@ -142,6 +142,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <exception>
 #include <filesystem>
 #include <fstream>
 #include <type_traits>
@@ -970,6 +971,7 @@ public:
 
     struct DeferredSwitchCompletion
     {
+        bool hasFirstActivationLog = false;
         bool hasBarSpells = false;
         std::set<uint32> barSpellsBefore;
         bool hasSwitchNotice = false;
@@ -1229,6 +1231,7 @@ public:
                uint32(player->GetLevel()));
     }
 
+    batch.Flush();
     return learned;
   }
 
@@ -2534,6 +2537,11 @@ public:
     auto finishBatch = [&](bool restoreButtons)
     {
       uint32 const granted = batch.Flush();
+      if (deferredCompletion.hasFirstActivationLog)
+        LOG_INFO("coa",
+                 "Synchronized {} (class {}) with local specialization {}, restored {} stored rank(s) and "
+                 "granted {} missing automatic spells",
+                 player->GetName(), uint32(player->getClass()), targetSpec, deferredCompletion.restored, granted);
       if (deferredCompletion.hasBarSpells)
         AscensionRemovedSpellActionBars::Reconcile(player, deferredCompletion.barSpellsBefore);
       if (restoreButtons)
@@ -3000,10 +3008,17 @@ public:
       }
       player->UpdatePlayerSetting(ASCENSION_ACTIVE_SPEC_SETTING, 0, specializationId);
 
-      ProgressionBatchScope batch(*this, player, !nestedBatch);
+      ProgressionBatchScope batch(*this, player, true);
       uint32 const restored = previousSpecialization || !restoreStoredBuild
           ? 0
           : RestoreBuilds(player, specializationId);
+      if (nestedBatch && deferredCompletion)
+      {
+        deferredCompletion->hasFirstActivationLog = true;
+        deferredCompletion->restored = restored;
+        return true;
+      }
+
       uint32 const granted = batch.Flush();
       LOG_INFO("coa",
                "Synchronized {} (class {}) with local specialization {}, restored {} stored rank(s) and "
@@ -3034,7 +3049,7 @@ public:
       barSpellsBefore = AscensionRemovedSpellActionBars::Capture(player);
     }
 
-    ProgressionBatchScope batch(*this, player, !nestedBatch);
+    ProgressionBatchScope batch(*this, player, true);
     for (AscensionCompatData::CoATalentEntry const* entry : cls->allTalents)
     {
       for (uint32 spellId : entry->SpellIds)
@@ -3534,7 +3549,29 @@ inline AscensionClassService::ProgressionBatchScope::ProgressionBatchScope(
 
 inline AscensionClassService::ProgressionBatchScope::~ProgressionBatchScope()
 {
-    Flush();
+    if (!_batch || _flushed)
+        return;
+
+    if (std::uncaught_exceptions() > 0)
+    {
+        _flushed = true;
+        if (_ownsBatch)
+            ActiveBatchSlot() = _prev;
+        return;
+    }
+
+    try
+    {
+        Flush();
+    }
+    catch (std::exception const& ex)
+    {
+        LOG_ERROR("coa", "ProgressionBatchScope destructor flush threw an exception: {}", ex.what());
+    }
+    catch (...)
+    {
+        LOG_ERROR("coa", "ProgressionBatchScope destructor flush threw an unknown exception.");
+    }
 }
 
 inline void AscensionClassService::ProgressionBatchScope::CancelProgressionSync()
@@ -3552,21 +3589,23 @@ inline uint32 AscensionClassService::ProgressionBatchScope::Flush()
     if (!_ownsBatch)
         return 0;
 
-    struct SlotRestore
-    {
-        ActiveBatch*& slot;
-        ActiveBatch* prev;
-        ~SlotRestore()
-        {
-            slot = prev;
-        }
-    } restore{ ActiveBatchSlot(), _prev };
-
     uint32 granted = 0;
-    if (_batch->runProgression)
     {
-        _batch->runProgression = false;
-        granted = _service.SynchronizeProgression(_player);
+        struct SlotRestore
+        {
+            ActiveBatch*& slot;
+            ActiveBatch* prev;
+            ~SlotRestore()
+            {
+                slot = prev;
+            }
+        } restore{ ActiveBatchSlot(), _prev };
+
+        if (_batch->runProgression)
+        {
+            _batch->runProgression = false;
+            granted = _service.SynchronizeProgression(_player);
+        }
     }
 
     uint32 const activeSpec = _service.GetActiveSpecialization(_player);
@@ -10777,7 +10816,7 @@ public:
     if (service.AffectsTalentReplacements(spellId))
     {
       player->SetTemporarySpellReplacement(spellId, 0);
-      if (batch)
+      if (batch && !service.IsReplacementOriginalSpell(spellId))
         batch->replacementsDirty = true;
       else
         service.SynchronizeTalentReplacements(player);
