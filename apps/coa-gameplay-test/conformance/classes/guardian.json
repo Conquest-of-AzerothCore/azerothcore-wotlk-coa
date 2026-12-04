@@ -8610,6 +8610,126 @@
       "expected_gain": 0,
       "tolerance": 400,
       "observe_source": "705346 Effect[1] aura 42 PROC_TRIGGER_SPELL 705347 (Spell.dbc); 705347 Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION BasePoints 999 + 1 = 1000 ms on Brace 800313 (DurationIndex 1 = 10000 ms). Brace is cast for real under Tower Formation 800317 (set by harness), Raise Shield 500168 is cast after the setup wait. Raise Shield is cast right after Brace: its remaining duration is already the maximum, so the extension changes nothing: 10000 - 500 = 9500 ms before and after the learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804383,
+      "trigger_spell": 804384,
+      "gate_spell": 804383,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804384,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 15000,
+      "void_on_cast_failure": true,
+      "name": "Vanguard 804383 (landing auto attacks grants stacks, capped at 10)",
+      "variant": "auto_attack_stacks",
+      "label_suffix": "auto_attack_stacks",
+      "quote": "Blocking an attack or landing an auto attack now grants a stack of Vanguard for $804384d,",
+      "attack_swings": 12,
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "804383 Effect[1] aura 42 PROC_TRIGGER_SPELL 804384 (Spell.dbc), AscensionGuardianEvents.cpp case 804383 takes a block or a direct landed auto attack and adds a stack of 804384 (StackAmount 10). Twelve auto attack swings at the dummy (melee hit rating 10000, no miss): 0 stacks before the learn, the cap of 10 after it (as Parry Dance 804912)."
+    },
+    {
+      "spell": 804383,
+      "name": "Vanguard's Shield (Magic damage taken -10% at 5 stacks)",
+      "kind": "taken_hit",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "@s:804384:0@",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "refresh": true,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              804384,
+              5
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "804384 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (Magic) BasePoints -3 + 1 = -2 ($s1) per stack (StackAmount 10), Spell.dbc. Five stacks set each trial: Light of the Naaru 41394 (1100 Holy) strikes the caster: 990 vs 1100 = 0.90. 804383 is not learned in either arm (the stacks are set, the passive is not needed)."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 802283,
+      "name": "Bastion 802283 (damage reduction lasts 10 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "reducing their damage taken by $s1% for $d.",
+      "expected_ms": 10000,
+      "applied_aura": 802283,
+      "target": "caster",
+      "cast_spell": 802283,
+      "cast_target": "caster",
+      "caster_auras": [
+        800317
+      ],
+      "observe_source": "802283 Bastion DurationIndex 1 = SpellDuration.dbc 10000 ms, Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 87 MOD_DAMAGE_PERCENT_TAKEN (Spell.dbc), CasterAuraSpell 800317 (Tower Formation) set by harness. The aura on the caster is read at the DBC end and after it."
+    },
+    {
+      "spell": 802283,
+      "name": "Bastion (damage taken -40%)",
+      "kind": "taken_hit",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "judge": "damage_ratio",
+      "expected": 0.6,
+      "quote": "reducing their damage taken by $s1% for $d.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 6,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              800317,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              800317,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              802283,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 802283,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "802283 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 BasePoints -41 + 1 = -40 ($s1), RadiusIndex 32 = 12 yd, caster inside its own area (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 660 vs 1100 = 0.60 with the aura cast for real under Tower Formation (set aura 800317)."
     }
   ],
   "player_observations": [],
