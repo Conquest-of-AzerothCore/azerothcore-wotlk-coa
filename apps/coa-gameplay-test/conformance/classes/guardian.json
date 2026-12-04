@@ -13647,6 +13647,70 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 560093,
+      "name": "Bloodletter (two dodged swings inside 2 seconds modify the cooldown once: 1 s internal cooldown)",
+      "kind": "metric_delta",
+      "variant": "icd",
+      "label_suffix": "icd",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 300983,
+      "gate_spell": 560093,
+      "target": "caster",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 300983
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.2,
+      "wait_ms": 1900,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "560093 spell_proc row Cooldown 1000 ms (rev_20260908_05_guardian_completion.sql:22). The Harvest Golem striker carries Enrage 23128 (Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 149 + 1 = +150%), set by the harness, so its white swings come less than 1000 ms apart; the caster dodges every swing (QA Test 100% Dodge 10020). Modifications of the Glorious Arena 300983 cooldown over the dodged swings read over a 1900 ms window: with the 1 s internal cooldown fewer modifications than dodges.",
+      "disable_regeneration": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          10020,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          23128,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 1
+      },
+      "caster_avoidance": {
+        "dodge": 100
+      },
+      "ratio_to_metric": {
+        "metric": "melee_attacks_taken",
+        "fields": {
+          "target": "striker",
+          "victim_state": 2
+        },
+        "increments": true
+      }
     }
   ],
   "player_observations": [],
