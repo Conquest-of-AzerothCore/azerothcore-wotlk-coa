@@ -4058,7 +4058,8 @@
     "spell": 707170,
     "clause": "Parry the next attack against you within $d.",
     "labels": [
-      "707170 behaviour_metric_delta ttb_window_expiry"
+      "707170 behaviour_metric_delta ttb_window_expiry",
+      "707170 behaviour_metric_delta ability_consumed"
     ],
     "kind": "claim",
     "text_source": {
@@ -4083,7 +4084,8 @@
     "spell": 707170,
     "clause": "Successfully parrying an attack in this way will disarm the enemy's melee weapons for $707722d.",
     "labels": [
-      "707170 behaviour_metric_delta disarm_expiry"
+      "707170 behaviour_metric_delta disarm_expiry",
+      "707170 behaviour_metric_delta ability_disarm"
     ],
     "kind": "claim",
     "text_source": {
