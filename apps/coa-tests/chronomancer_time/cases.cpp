@@ -66,6 +66,7 @@ int main()
         assert(target.GetAura(Protection)->GetDuration() == duration + 5000);
         player.RemoveAurasDueToSpell(ProtectionAeon);
     }
+    assert(manager.GetSpellInfo(Protection)->AscensionInheritsPowerScaling);
     player.Add(ProtectionAeon, &player);
     target.RemoveAurasDueToSpell(Protection);
     ApplyEpochAeon(&player, &target, 0, 2000);

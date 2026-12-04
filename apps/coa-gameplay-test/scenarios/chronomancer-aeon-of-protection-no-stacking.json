@@ -11,9 +11,10 @@
     "(705128, Aura 317 +20% absorb effectiveness) replace Protection rather than stacking or compounding across",
     "Aura 317 (ratio_to epoch_k_heal in [0.60, 0.69]) and refresh duration to 14-16 s with Time Beacon Rank 2.",
     "Phase 2: A smaller Epoch Rank 1 (801270) cast replaces the larger Protection shield with [80, 400].",
-    "Phase 3: Full-health overhealing with Epoch Rank 8 still applies Protection (>= 750).",
-    "Phase 4: Inside Deadmines (map 36) with +234 PvE Power (+4.68%) equipped via Starfire pieces, two consecutive",
-    "Epoch casts on self keep Protection at [0.530, 0.556] of Epoch healing, proving no PvE Power double-scaling."
+    "Phase 3: Full-health overhealing with Epoch Rank 8 applies bounded Protection (ratio_to epoch_p3_heal in [0.60, 0.69]).",
+    "Phase 4: With +234 PvE Power (+4.68%) equipped via Starfire pieces, a positive control with Power Word: Shield",
+    "(25218) verifies +4.68% PvE Power scaling in Deadmines (map 36) vs open world (ratio in [1.044, 1.050]), before",
+    "two consecutive Epoch casts on self keep Protection at [0.530, 0.556] of Epoch healing, proving no double-scaling."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -384,6 +385,13 @@
       "within_ms": 2000
     },
     {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "epoch_p3_before"
+    },
+    {
       "action": "cast",
       "label": "Phase 3: 100% overhealing Epoch Rank 8 on full-health tank",
       "actor": "chrono",
@@ -408,13 +416,23 @@
       "within_ms": 4000
     },
     {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "epoch_p3_before",
+      "save_as": "epoch_p3_heal"
+    },
+    {
       "action": "assert",
-      "label": "100% overheal still applies full Protection shield",
+      "label": "100% overheal applies bounded Protection shield matching 1.20 * (0.50 * H + 59)",
       "actor": "tank",
       "metric": "aura_amount",
       "spell": 560374,
       "caster": "chrono",
-      "min": 750
+      "ratio_to": "epoch_p3_heal",
+      "min": 0.60,
+      "max": 0.69
     },
     {
       "action": "add_item",
@@ -514,7 +532,60 @@
     },
     {
       "action": "wait",
-      "ms": 2000
+      "ms": 6000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 25218
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 25218,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Phase 4 control: Power Word: Shield in open world with +234 PvE Power",
+      "actor": "chrono",
+      "spell": 25218,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 25218,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "aura_amount",
+      "spell": 25218,
+      "save_as": "pws_open_world"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 25218,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 6788,
+      "stacks": 0
     },
     {
       "action": "teleport",
@@ -534,6 +605,57 @@
       "actor": "chrono",
       "metric": "map_id",
       "equals": 36
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 25218,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Phase 4 control: Power Word: Shield in Deadmines with +234 PvE Power",
+      "actor": "chrono",
+      "spell": 25218,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 25218,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: +234 PvE Power scales Power Word: Shield by +4.68% in Deadmines",
+      "actor": "chrono",
+      "metric": "aura_amount",
+      "spell": 25218,
+      "ratio_to": "pws_open_world",
+      "min": 1.044,
+      "max": 1.050
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 25218,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 6788,
+      "stacks": 0
     },
     {
       "action": "set_health",
