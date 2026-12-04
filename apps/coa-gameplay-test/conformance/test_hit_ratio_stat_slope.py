@@ -98,6 +98,18 @@ class StatSlopeScenarioTests(unittest.TestCase):
                    and step['spell'] == BLOCK_AURA and 'amount' in step]
         self.assertEqual(amounts, [1000] * TRIALS)
 
+    def test_a_stamina_slope_reads_the_stamina_stat_and_holds_attack_power(self):
+        raw = {**AP_ENTRY[hit_ratio_stat_slope.NAME], 'stat': 'stamina', 'held': ['attack_power']}
+        scenario, [expectation] = behaviour_scenario(load_class_file(KNIGHT),
+                                                     {**AP_ENTRY, hit_ratio_stat_slope.NAME: raw})
+        option = expectation.model[hit_ratio_stat_slope.NAME]
+        self.assertEqual((option['stat'], option['held']), ('stamina', ['attack_power']))
+        reads = [step for step in scenario['steps'] if step['action'] == 'assert'
+                 and step['label'].endswith(' 1') and f'{hit_ratio_stat_slope.NAME} stamina' in step['label']]
+        self.assertEqual([(step['metric'], step['stat'], step['actor']) for step in reads],
+                         [('stat', 2, 'caster'), ('stat', 2, 'caster')])
+        self.assertIn('must differ by 0.35 times the stamina difference', scenario['contract'])
+
     def test_an_entry_without_the_option_reads_no_stat_slope(self):
         plain = {key: value for key, value in AP_ENTRY.items() if key != hit_ratio_stat_slope.NAME}
         plain = {**plain, 'expected': 1.5}

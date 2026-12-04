@@ -2,8 +2,9 @@ from mitigation import armor_reduction
 
 NAME = 'stat_slope'
 ARMS = ('control', 'treatment')
-STATS = ('attack_power', 'block_value', 'spell_power')
+STATS = ('attack_power', 'block_value', 'spell_power', 'stamina')
 SPELL_POWER = 'spell_power'
+STAT_READS = {'stamina': ('stat', {'stat': 2})}
 KEYS = {'stat', 'coefficient', 'source', 'held', 'done_factor', 'done_effect', 'school', 'armor'}
 ARMOR = 'armor'
 TARGET_ARMOR = 'target_armor'
@@ -130,6 +131,9 @@ def read_step(option: dict, read: str, observed: int, target: str,
         return 'armor', {}
     if read == TARGET_LEVEL:
         return 'view_level', {'target': target}
+    if read in STAT_READS:
+        metric, fields = STAT_READS[read]
+        return metric, dict(fields)
     return (read, {'school': option['school']}) if read == SPELL_POWER else (read, {})
 
 

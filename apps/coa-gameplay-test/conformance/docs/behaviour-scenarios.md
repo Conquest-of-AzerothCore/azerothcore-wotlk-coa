@@ -1425,6 +1425,10 @@ a probe that moves with the spell power reads differently in the two arms, so th
 Xoroth Seeking Flame 560668 `sp_slope`: QA Test +1000 SP 10030 effect 0 (aura 345, all schools) at 1000 and 3000, fire
 (school 2) spell power read, attack power held, coefficient 0.336188 from the tooltip `$spfi*0.336188`.
 
+`stamina` (ADR 1554, provisional) is a fourth stat, read as the caster's `stat` 2 (Stamina): a damage formula with a
+Stamina term takes two Stamina values from an arm aura and its `aura_amounts`, with `attack_power` held. Guardian
+Spiked Reinforcement 803131 `spike_sta_slope`: ${$STA*0.0375} of 653131's tooltip.
+
 `armor: true` (ADR 1539, provisional; a Physical observed spell, SchoolMask 1, only) reads the target's `armor` and the
 caster's `view_level` of it before every observed cast (`... stat_slope target_armor <trial>`, `target_level`); both
 must read the same in both arms, and the stated difference is scaled by one minus `mitigation.armor_reduction` of that

@@ -18565,6 +18565,178 @@
       "behind_yd": 3.0,
       "layout": "caster",
       "observe_source": "504182 MaxAffectedTargets 8 ($i = 8), cone 104 of 5 yd (Spell.dbc), DmgClass 2 (melee: a dummy can dodge or parry a strike, so the judge takes the widest of ten casts, compare.per_cast_count_verdict). StartRecoveryTime 1500 (global cooldown), no own cooldown: casts 1600 ms apart, Energy set before each."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 653131,
+      "name": "Spiked Reinforcement (attack power term 0.06)",
+      "variant": "spike_ap_slope",
+      "label_suffix": "spike_ap_slope",
+      "quote": "Reinforce your shield with spikes, causing your blocks to deal ${$803131m1+$803131ppl1+$AP*0.06+$STA*0.0375} High Threat Physical damage to the attacker.",
+      "observe_spell": 803131,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.06,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            10000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.06,
+        "source": "tooltip $AP*0.06 of Spiked Reinforcement 653131 (803131)",
+        "held": [
+          "block_value",
+          "stamina"
+        ],
+        "done_factor": true,
+        "done_effect": 0,
+        "armor": true
+      },
+      "expected_source": "Spiked Reinforcement 803131 (the spell 653386, the enchant 1016's proc aura, casts at the attacker on a block: AscensionGuardianEvents.cpp case 653386, a plain cast, no custom base points): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Physical, BasePoints 4 + DieSides 2, RealPointsPerLevel 0.495; spell_bonus_data 803131 ap_bonus 0.06 (rev_20260908_05_guardian_completion.sql); guardian_scaling adds 0.0375 x Stamina to its Effect[0] base value (AscensionGuardianCompletion.cpp, StatTermReader Stamina). The caster casts 803131 at the dummy directly, the same formula as the proc path; non-critical hits (803131 SPELL_ATTR2_CANT_CRIT), spell penetration 823764 in both arms, dummy armor scaled out (stat_slope armor, ADR 1539), damage-done factor on the spell path (done_effect 0, ADR 1548). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 at 1000 (control) and 10000 (treatment), Stamina and block value held."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 653131,
+      "name": "Spiked Reinforcement (Stamina term 0.0375)",
+      "variant": "spike_sta_slope",
+      "label_suffix": "spike_sta_slope",
+      "quote": "Reinforce your shield with spikes, causing your blocks to deal ${$803131m1+$803131ppl1+$AP*0.06+$STA*0.0375} High Threat Physical damage to the attacker.",
+      "observe_spell": 803131,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.0375,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            48101,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            48101,
+            0,
+            100
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            48101,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            48101,
+            0,
+            4000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "stamina",
+        "coefficient": 0.0375,
+        "source": "tooltip $STA*0.0375 of Spiked Reinforcement 653131 (803131)",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "done_effect": 0,
+        "armor": true
+      },
+      "expected_source": "Spiked Reinforcement 803131 (the spell 653386, the enchant 1016's proc aura, casts at the attacker on a block: AscensionGuardianEvents.cpp case 653386, a plain cast, no custom base points): Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Physical, BasePoints 4 + DieSides 2, RealPointsPerLevel 0.495; spell_bonus_data 803131 ap_bonus 0.06 (rev_20260908_05_guardian_completion.sql); guardian_scaling adds 0.0375 x Stamina to its Effect[0] base value (AscensionGuardianCompletion.cpp, StatTermReader Stamina). The caster casts 803131 at the dummy directly, the same formula as the proc path; non-critical hits (803131 SPELL_ATTR2_CANT_CRIT), spell penetration 823764 in both arms, dummy armor scaled out (stat_slope armor, ADR 1539), damage-done factor on the spell path (done_effect 0, ADR 1548). Two Stamina values: Stamina 48101 Effect[0] aura 29 SPELL_AURA_MOD_STAT MiscValue 2 set to 100 (control) and 4000 (treatment) (stat_slope stamina, ADR 1554), attack power held."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653131,
+      "name": "Spiked Reinforcement (blocks strike back at the attacker after a real cast)",
+      "variant": "spike_blocks",
+      "label_suffix": "spike_blocks",
+      "quote": "Reinforce your shield with spikes, causing your blocks to deal ${$803131m1+$803131ppl1+$AP*0.06+$STA*0.0375} High Threat Physical damage to the attacker.",
+      "trigger_spell": 653131,
+      "trigger_target_item": 17190,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 25,
+        "wait_ms": 150,
+        "after_trigger_ms": 2500
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803131,
+        "target": "striker"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653131 Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1016 (cast at the worn shield 17190 through trigger_target_item, ADR 1541); the enchant's proc aura 653386 (aura 42 PROC_TRIGGER_SPELL 803131, ProcChance 30, Spell.dbc; spell_proc ProcFlags 40, HitMask 8256 block / full block, Chance 30) casts Spiked Reinforcement 803131 at the attacker. 25 Speed Slash 2118233 strikes, all blocked (caster_avoidance block 100), 150 ms apart: without the cast 803131 never hits the striker; after a real 653131 cast it hits at least once (at 30% per block the chance of none in 25 is 0.7^25 = 1.3e-4)."
     }
   ],
   "player_observations": [],
