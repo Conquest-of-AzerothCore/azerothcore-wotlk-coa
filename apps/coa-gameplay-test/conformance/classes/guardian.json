@@ -13387,6 +13387,66 @@
       },
       "cast_power": 100,
       "cast_in_before": false
+    },
+    {
+      "spell": 704539,
+      "name": "Echoes of War (the next direct damage echoes 15% of itself as Magic damage)",
+      "kind": "metric_delta",
+      "variant": "echo_ratio",
+      "label_suffix": "echo_ratio",
+      "quote": "@s:801778:0@",
+      "trigger_spell": 574340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "learn": [
+        574340
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801778,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 575831,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "expected_gain": 0.15,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 574340,
+          "target": "dummy"
+        },
+        "ratio": 0.15,
+        "tolerance": 0.01,
+        "least": 1,
+        "source": "704539 / 801778 Effect[0] BasePoints 14 + 1 = 15 ($s1): the echo is 15% of the damage of the direct spell that carries it"
+      },
+      "observe_source": "801778 Echoes of War Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT BasePoints 14 + 1 = 15% ($s1) triggering 575831 (Spell.dbc). The aura set on the caster by harness (its usual holder is an ally), a real Ballad of the Conqueror 574340 at the dummy (carrying Blessed Resilience 33143: no crit chance taken; spell penetration 823764 on the caster): damage of 575831 on the dummy over the damage of 574340."
     }
   ],
   "player_observations": [],
