@@ -19092,6 +19092,776 @@
       ],
       "observe_source": "803683 Battle Drums: three Battle Drum objects (AscensionGuardianDrums.cpp) cast 570759 on friendly player-controlled units within its radius index 32 = 12 yd; they apply it again only when the aura has 15000 ms or less left, at most once a second per unit. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. Six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the Drums for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s, before any re-application (the aura is consumed at the fifth and the drums may cast it again 1000 ms after the first application). The cast count of 572612 by the caster reads 0 before and 0 after the same six instances without Battle Drums (60235 is the trigger, 803683 is never cast).",
       "gate_spell": 803683
+    },
+    {
+      "spell": 704524,
+      "name": "War Drums (the echo strikes 500 ms after its Sound of War)",
+      "kind": "metric_delta",
+      "variant": "echo_delay",
+      "label_suffix": "echo_delay",
+      "quote": "striking an additional time after",
+      "trigger_spell": 572612,
+      "gate_spell": 704524,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572612
+      ],
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 572612,
+        "caster": "caster",
+        "target": "dummy"
+      },
+      "before_expected": 1200,
+      "expected": 500,
+      "tolerance": 100,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        }
+      ],
+      "observe_source": "704524 War Drums: AscensionGuardianResources.cpp HandleAscensionGuardianResourceCast runs on every cast of Sound of War 572612 by a Guardian: with 704524 known, off its cooldown and a 40% roll, it adds a 1000 ms cooldown on 704524 and casts 587253 (Effect[0] 183, BasePoints 499 + 1 = 500 ms, Spell.dbc), which triggers 572612 again. The caster performs 572612 60 times 1200 ms apart (a real cast each, cooldown reset), in both phases. Sound of War damage events on the dummy (spell_damage stream of 572612) are 1200 ms apart without the passive. With it, each echo follows its cause by 500 ms, so the shortest interval is 500 ms; an echo that could echo again would land 500 ms after the echo, 200 ms before the next cause at 1200 ms, which a shortest interval of 500 ms excludes. At least one of the 60 causes echoes with probability 1 - 0.6^60 (about 1 - 5e-14). Claim 186: the shortest interval between the Sound of War damage events is 500 ms, the delay of 587253."
+    },
+    {
+      "spell": 704524,
+      "name": "War Drums (an echo never echoes again: the shortest interval stays 500 ms)",
+      "kind": "metric_delta",
+      "variant": "echo_cooldown",
+      "label_suffix": "echo_cooldown",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 572612,
+      "gate_spell": 704524,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572612
+      ],
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 572612,
+        "caster": "caster",
+        "target": "dummy"
+      },
+      "before_expected": 1200,
+      "expected": 500,
+      "tolerance": 100,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        }
+      ],
+      "observe_source": "704524 War Drums: AscensionGuardianResources.cpp HandleAscensionGuardianResourceCast runs on every cast of Sound of War 572612 by a Guardian: with 704524 known, off its cooldown and a 40% roll, it adds a 1000 ms cooldown on 704524 and casts 587253 (Effect[0] 183, BasePoints 499 + 1 = 500 ms, Spell.dbc), which triggers 572612 again. The caster performs 572612 60 times 1200 ms apart (a real cast each, cooldown reset), in both phases. Sound of War damage events on the dummy (spell_damage stream of 572612) are 1200 ms apart without the passive. With it, each echo follows its cause by 500 ms, so the shortest interval is 500 ms; an echo that could echo again would land 500 ms after the echo, 200 ms before the next cause at 1200 ms, which a shortest interval of 500 ms excludes. At least one of the 60 causes echoes with probability 1 - 0.6^60 (about 1 - 5e-14). Claim 187: no interval below 500 ms, so no echo of an echo inside the 1000 ms cooldown; the shortest interval with a possible chained echo would be 200 ms."
     }
   ],
   "player_observations": [],
