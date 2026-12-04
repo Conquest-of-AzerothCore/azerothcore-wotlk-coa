@@ -76,18 +76,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p02"
+    "source_prove": "p14"
   },
   {
     "spell": 92107,
     "clause": "Upon reaching 3 stacks of Tempo,",
     "labels": [
-      "92107 behaviour_metric_delta sow_cast"
+      "92107 behaviour_metric_delta sow_cast",
+      "92107 behaviour_metric_delta sow_consume"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p02"
+    "source_prove": "p14"
   },
   {
     "spell": 92107,
@@ -99,15 +100,22 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p02"
+    "source_prove": "p14"
   },
   {
     "spell": 92107,
     "clause": "Critical strike chance increased by $s1%,",
     "labels": [
+      "92107 behaviour_metric_delta tempo_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14",
+    "dropped_labels": [
       "92107 effect_value 560514e0 #3"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 92107,
@@ -149,9 +157,16 @@
     "spell": 300540,
     "clause": "You now restore $705382s1% of your base health whenever you block an attack.",
     "labels": [
+      "300540 behaviour_metric_delta block_heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08",
+    "dropped_labels": [
       "300540 effect_value 705382e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 300541,
@@ -255,7 +270,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01",
+    "source_prove": "p07",
     "dropped_labels": [
       "300927 effect_value #2"
     ],
@@ -265,7 +280,7 @@
     "spell": 300927,
     "clause": "Raise your shield and reflect the next harmful spell cast on you within $d.",
     "labels": [
-      "300927 aura_duration_ms #0"
+      "300927 behaviour_metric_delta reflect_damage"
     ],
     "kind": "claim",
     "text_source": {
@@ -277,13 +292,16 @@
       "ruling": null,
       "spell": 300927,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 300927,
     "clause": "While active, being hit by a spell restores $500493s1 Energy.",
     "labels": [
-      "300927 effect_value 500493e0 #1"
+      "300927 behaviour_metric_delta energy_hit"
     ],
     "kind": "claim",
     "text_source": {
@@ -295,7 +313,10 @@
       "ruling": null,
       "spell": 300927,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 300972,
@@ -690,13 +711,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p13"
   },
   {
     "spell": 500259,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500259 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 500260,
@@ -717,15 +743,13 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p02"
+    "source_prove": "p04"
   },
   {
     "spell": 500260,
     "clause": "healing allies within $500266a yds for ${$500266m1+$STR*.25} health every $500266t1 sec,",
     "labels": [
-      "500260 effect_value 500266e0 #1",
-      "500260 aura_amplitude_ms #2",
-      "500260 effect_value #4"
+      "500260 behaviour_metric_delta heal"
     ],
     "kind": "claim",
     "text_source": {
@@ -737,7 +761,11 @@
       "ruling": null,
       "spell": 500260,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "reason": "Status 2 text-align (Q-s2-1, M-4-3): the server heals 1 + Strength x 0.25 (x1.05 received), not $500266m1 (80) + Strength x 0.25. Live evidence (coa-history 500248 SPELL_HEAL, minion source): logs 8 and 9 (2026-05-17, 20-38 per tick), 74 (2026-07-19, 27), 174 (2026-08-29, 30-62); a base of 80 cannot give 20. Owner rule live > DBC > tooltip text; client-text issue #8369. Measured 33 = floor((1 + floor(124 x 0.25)) x 1.05) twice."
   },
   {
     "spell": 500260,
@@ -758,7 +786,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p02"
+    "source_prove": "p04"
   },
   {
     "spell": 500260,
@@ -779,7 +807,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p02"
+    "source_prove": "p04"
   },
   {
     "spell": 500261,
@@ -791,13 +819,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p13"
   },
   {
     "spell": 500261,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500261 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 500263,
@@ -887,9 +920,12 @@
     "spell": 500269,
     "clause": "Stand your ground, taunting enemies around you for $d",
     "labels": [
-      "500269 aura_duration_ms #0"
+      "500269 behaviour_metric_delta taunt_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 500269,
@@ -1056,9 +1092,16 @@
     "spell": 503631,
     "clause": "Reduces the cooldown of your Cavalry Charge by $/1000;s1 sec and it now prevents root and slow effects on allies.",
     "labels": [
+      "503631 behaviour_metric_delta cooldown"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "503631 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 503837,
@@ -1235,13 +1278,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p05"
   },
   {
     "spell": 504159,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504159 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 504184,
@@ -1422,17 +1470,31 @@
     "spell": 505199,
     "clause": "Each nearby enemy within $a2 yds now reduces your damage taken by 1%,",
     "labels": [
+      "505199 behaviour_metric_delta per_enemy"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "505199 effect_radius e1 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 505199,
     "clause": "up to a maximum of $i%.",
     "labels": [
+      "505199 behaviour_metric_delta cap"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "505199 effect_value #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 505200,
@@ -1462,19 +1524,35 @@
     "spell": 505202,
     "clause": "Damage dealt by Sound of War now has a $h% chance to reduce enemies' resistances by ${-($803513m1+$803513ppl1)}",
     "labels": [
+      "505202 behaviour_metric_delta proc",
+      "505202 behaviour_metric_delta resist"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06",
+    "dropped_labels": [
       "505202 effect_value #0",
       "505202 effect_value 803513e0 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 505202,
     "clause": "and increases their Magic damage taken by $803513s2% for $803513d.",
     "labels": [
+      "505202 behaviour_metric_delta damage_taken",
+      "505202 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06",
+    "dropped_labels": [
       "505202 effect_value 803513e1 #2",
       "505202 spell_duration 803513 #3"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 505228,
@@ -1512,23 +1590,43 @@
   {
     "spell": 505228,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807460 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 505344,
     "clause": "You pledge to inspire your allies in the midst of battle, transforming your Pulverize and your Broad Sweep into Ballads.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "505344 behaviour_metric_delta pulverize_ballad",
+      "505344 behaviour_metric_delta sweep_ballad"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 520650,
     "clause": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
     "labels": [
+      "520650 behaviour_metric_delta charges",
+      "520650 behaviour_metric_delta amount",
+      "520650 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12",
+    "dropped_labels": [
       "520650 effect_value 520651e0 #0",
       "520650 spell_duration 520651 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 520835,
@@ -1540,15 +1638,22 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "p10"
   },
   {
     "spell": 520835,
     "clause": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
     "labels": [
+      "520835 behaviour_metric_delta worn_out"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10",
+    "dropped_labels": [
       "520835 spell_duration 804457 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 524694,
@@ -1657,7 +1762,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04",
+    "source_prove": "p02",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261007_10_guardian_formation_tooltips.sql",
@@ -1706,13 +1811,13 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p02"
   },
   {
     "spell": 572821,
     "clause": "In addition, your next Ballad within $572820d is free of cost",
     "labels": [
-      "572821 spell_duration 572820 #4"
+      "572821 behaviour_metric_delta free_ballad"
     ],
     "kind": "claim",
     "text_source": {
@@ -1724,7 +1829,14 @@
       "ruling": null,
       "spell": 572821,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
+      "572821 spell_duration 572820 #4"
+    ],
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 572821,
@@ -1745,7 +1857,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p02"
   },
   {
     "spell": 572904,
@@ -1778,27 +1890,49 @@
     "spell": 574340,
     "clause": "Play the Ballad of the Conqueror, instantly dealing ${$m1+0+$AP*0.29988} Magic damage to an enemy, ignoring resistances.",
     "labels": [
+      "574340 behaviour_hit_ratio ap_slope"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
       "574340 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 574364,
     "clause": "Play the Ballad of the Dragonslayer, instantly dealing ${$m1+0+$AP*0.179928} Magic damage to all nearby enemies,",
     "labels": [
+      "574364 behaviour_hit_ratio ap_slope"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "574364 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 574364,
     "clause": "ignoring resistances, and reducing their attack power by ${-($m2)} for $d.",
     "labels": [
+      "574364 behaviour_metric_delta ap_debuff",
+      "574364 behaviour_metric_delta ap_debuff_duration"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [
       "574364 effect_value e1 #1",
       "574364 aura_amount e1 #1",
       "574364 aura_duration_ms #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 582535,
@@ -2034,9 +2168,14 @@
     "spell": 707704,
     "clause": "and interrupting their spellcast, preventing any spell from that school of magic from being cast for $d.",
     "labels": [
-      "707704 aura_duration_ms #1"
+      "707704 behaviour_metric_delta interrupts_channel",
+      "707704 behaviour_metric_delta lockout_held",
+      "707704 behaviour_metric_delta lockout_free"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 704322,
@@ -2140,8 +2279,15 @@
   {
     "spell": 704420,
     "clause": "Sing a beautiful song, instantly resetting the cooldown of Liberation, Harrowing Melody, and Hero's March.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704420 behaviour_metric_delta reset_march",
+      "704420 behaviour_metric_delta reset_liberation",
+      "704420 behaviour_metric_delta reset_melody"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 704421,
@@ -2237,9 +2383,16 @@
     "spell": 704524,
     "clause": "Adds $s2% to the value of Echoes of War.",
     "labels": [
+      "704524 behaviour_metric_delta echoes_value"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07",
+    "dropped_labels": [
       "704524 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704524,
@@ -2278,9 +2431,16 @@
     "spell": 704526,
     "clause": "Reduces the cooldown of Hero's March by $/1000;s1 sec.",
     "labels": [
+      "704526 behaviour_metric_delta cooldown"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
       "704526 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704533,
@@ -2291,7 +2451,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p10"
   },
   {
     "spell": 704533,
@@ -2302,31 +2462,53 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p10"
   },
   {
     "spell": 704533,
     "clause": "for $704534d.",
     "labels": [
+      "704533 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10",
+    "dropped_labels": [
       "704533 spell_duration 704534 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704535,
     "clause": "The damage increase of Harrowing Melody now affects an additional $s1 Ballad casts",
     "labels": [
+      "704535 behaviour_metric_delta lc_charges"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
       "704535 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704535,
     "clause": "and guarantees them to critically strike and deal $s3% more damage.",
     "labels": [
+      "704535 behaviour_metric_delta lc_crit",
+      "704535 behaviour_metric_delta lc_damage"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
       "704535 effect_value e2 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704539,
@@ -2504,9 +2686,13 @@
     "spell": 705324,
     "clause": "Reprisal now regenerates an additional $s1 Energy.",
     "labels": [
-      "705324 effect_value e0 #0"
+      "705324 behaviour_metric_delta reprisal",
+      "705324 behaviour_metric_delta diag_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 705329,
@@ -2671,9 +2857,16 @@
     "spell": 705352,
     "clause": "Emanate an aura around you for $560530d,",
     "labels": [
+      "705352 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10",
+    "dropped_labels": [
       "705352 spell_duration 560530 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 705352,
@@ -2696,9 +2889,17 @@
     "spell": 705356,
     "clause": "Increases the critical strike chance of your Ballads by $s1%.",
     "labels": [
+      "705356 behaviour_metric_delta crit_conq",
+      "705356 behaviour_metric_delta crit_dragon"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
       "705356 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 705359,
@@ -3637,7 +3838,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "p05"
   },
   {
     "spell": 802744,
@@ -3648,7 +3849,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "p05"
   },
   {
     "spell": 802744,
@@ -3668,19 +3869,20 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "p05"
   },
   {
     "spell": 802744,
     "clause": "Only usable after blocking an attack.",
     "labels": [
+      "802744 behaviour_metric_delta ready_after_block",
       "802744 behaviour_cast_gate caster_aura_blocked",
       "802744 behaviour_cast_gate caster_aura_allowed"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "p05"
   },
   {
     "spell": 800317,
@@ -4626,33 +4828,62 @@
     "spell": 803683,
     "clause": "Place down 3 Battle Drums around you for $d.",
     "labels": [
+      "803683 behaviour_metric_delta drums"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
       "803683 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803683,
     "clause": "Allies within $570759a1 yards of the drums have their critical strike chance,",
     "labels": [
+      "803683 behaviour_metric_delta ally_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
       "803683 effect_radius 570759e0 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803683,
     "clause": "haste, damage, and healing done increased by $570759s1%",
     "labels": [
+      "803683 behaviour_metric_delta ally_haste"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
       "803683 effect_value 570759e0 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803683,
     "clause": "and their damage dealt will trigger a Sound of War for their next 5 instances of damage or $570759d.",
     "labels": [
+      "803683 behaviour_metric_delta ally_charges",
+      "803683 behaviour_metric_delta ally_duration"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
       "803683 spell_duration 570759 #3"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803738,
@@ -4809,24 +5040,39 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p13"
   },
   {
     "spell": 803956,
     "clause": "dealing ${$572612m1+$572612ppl1+$AP*0.127449} Physical damage to all enemies within $572612a1 yds.",
     "labels": [
+      "803956 behaviour_hit_ratio sow_ap_slope"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13",
+    "dropped_labels": [
       "803956 effect_value 572612e0 #1",
       "803956 effect_radius 572612e0 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803956,
     "clause": "Lasts $d.",
     "labels": [
+      "803956 behaviour_metric_delta duration",
+      "803956 behaviour_metric_delta stun_expiry"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13",
+    "dropped_labels": [
       "803956 aura_duration_ms #3"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803956,
@@ -4837,7 +5083,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p13"
   },
   {
     "spell": 803956,
@@ -4848,7 +5094,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p13"
   },
   {
     "spell": 803963,
@@ -4920,9 +5166,17 @@
     "spell": 804047,
     "clause": "Casting a Ballad has a $h% chance to remove the cost of the next Ram",
     "labels": [
+      "804047 behaviour_metric_delta proc",
+      "804047 behaviour_metric_delta ram_free"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12",
+    "dropped_labels": [
       "804047 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 804047,
