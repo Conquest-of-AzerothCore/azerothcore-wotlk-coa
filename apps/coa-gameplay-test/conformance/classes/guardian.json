@@ -9564,6 +9564,165 @@
       "cast_in_before": false,
       "cast_power": 100,
       "weapon_set": "Gladiator"
+    },
+    {
+      "spell": 802299,
+      "name": "Polearm Training 802299 (melee abilities reach 2 yd farther)",
+      "kind": "metric_delta",
+      "variant": "range_in",
+      "label_suffix": "range_in",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (802299: BasePoints 1 + 1 = 2 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 7.5 yd away: the cast is refused SPELL_FAILED_OUT_OF_RANGE 97 with the polearm and the learned rank: goes through (0); the base melee reach without the bonus would refuse it.",
+      "dummy_distance": 7.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 802299,
+      "name": "Polearm Training 802299 (and no farther than 2 yd)",
+      "kind": "metric_delta",
+      "variant": "range_out",
+      "label_suffix": "range_out",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 97,
+      "expected_gain": 97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (802299: BasePoints 1 + 1 = 2 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 8.5 yd away: the cast is refused (97) with the learned rank, so the bonus is not larger.",
+      "dummy_distance": 8.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 803832,
+      "name": "Polearm Training 803832 (melee abilities reach 3 yd farther)",
+      "kind": "metric_delta",
+      "variant": "range_in",
+      "label_suffix": "range_in",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 803832,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (803832: BasePoints 2 + 1 = 3 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 8.5 yd away: the cast is refused SPELL_FAILED_OUT_OF_RANGE 97 with the polearm and the learned rank: goes through (0); the base melee reach without the bonus would refuse it.",
+      "dummy_distance": 8.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 803832,
+      "name": "Polearm Training 803832 (and no farther than 3 yd)",
+      "kind": "metric_delta",
+      "variant": "range_out",
+      "label_suffix": "range_out",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 803832,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 97,
+      "expected_gain": 97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (803832: BasePoints 2 + 1 = 3 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 9.5 yd away: the cast is refused (97) with the learned rank, so the bonus is not larger.",
+      "dummy_distance": 9.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 807892,
+      "name": "Polearm Training 807892 (melee abilities reach 5 yd farther)",
+      "kind": "metric_delta",
+      "variant": "range_in",
+      "label_suffix": "range_in",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 807892,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (807892: BasePoints 4 + 1 = 5 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 10.5 yd away: the cast is refused SPELL_FAILED_OUT_OF_RANGE 97 with the polearm and the learned rank: goes through (0); the base melee reach without the bonus would refuse it.",
+      "dummy_distance": 10.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 807892,
+      "name": "Polearm Training 807892 (and no farther than 5 yd)",
+      "kind": "metric_delta",
+      "variant": "range_out",
+      "label_suffix": "range_out",
+      "quote": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
+      "trigger_spell": 802738,
+      "gate_spell": 807892,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 802738
+      },
+      "before_expected": 0,
+      "expected": 97,
+      "expected_gain": 97,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Player::GetMeleeAbilityRangeBonus (Player.cpp:14424-14434) returns the amount of Effect[0] of the Polearm Training aura (807892: BasePoints 4 + 1 = 5 yd, $s1) while a polearm is the main-hand weapon; Unit::GetSpellMaxRangeForTarget (Unit.cpp:13441-13463) adds it to the max range of a melee-class spell with the melee range flag, and Spell::CheckRange (Spell.cpp:7395-7408) tests the melee range of max range minus 4 (no leeway). Centurion Strike 802738 (RangeIndex 2); the polearm proficiency comes with Polearm Training, so the set learns 802299 before it equips the polearm (a higher rank learned as the gate takes precedence in GetMeleeAbilityRangeBonus, which reads 807892, then 803832, then 802299; for 802299 itself the set's own learn is the rank under test and the gate is the trigger spell) with the polearm-only weapon set Gladiator Polearm Bare (polearm 420, no off hand, no shield). Dummy 11.5 yd away: the cast is refused (97) with the learned rank, so the bonus is not larger.",
+      "dummy_distance": 11.5,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm Bare",
+      "gate_timing": "start",
+      "trigger_only_after": true
     }
   ],
   "player_observations": [],
@@ -9777,6 +9936,21 @@
         "skill_line": 433
       },
       "ranged": null
+    },
+    "Gladiator Polearm Bare": {
+      "main_hand": {
+        "item": 420,
+        "slot": 15,
+        "subclass": 6,
+        "min_damage": 5.4375,
+        "max_damage": 9.0625,
+        "speed_ms": 2900,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 229
+      },
+      "off_hand": null,
+      "ranged": null
     }
   },
   "default_weapon_set": "Vanguard",
@@ -9965,6 +10139,9 @@
     ],
     "Vanguard Two-Handed Mace": [
       803738
+    ],
+    "Gladiator Polearm Bare": [
+      802299
     ]
   }
 }
