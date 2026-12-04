@@ -22,6 +22,14 @@ bool Direct(ProcEventInfo const& event)
         !(event.GetTypeMask() & (PROC_FLAG_DONE_PERIODIC | PROC_FLAG_TAKEN_PERIODIC));
 }
 
+bool TakenSpellHit(ProcEventInfo const& event)
+{
+    DamageInfo const* damage = event.GetDamageInfo();
+    uint32 type = event.GetTypeMask();
+    return (type & (PROC_FLAG_TAKEN_SPELL_MAGIC_DMG_CLASS_NEG | PROC_FLAG_TAKEN_SPELL_NONE_DMG_CLASS_NEG)) &&
+        !(type & PROC_FLAG_TAKEN_PERIODIC) && damage && (damage->GetDamage() || damage->GetAbsorb());
+}
+
 bool CastByPlayer(ProcEventInfo const& event)
 {
     return event.GetProcSpell() && !event.GetProcSpell()->IsTriggered();
@@ -82,7 +90,8 @@ class aura_ascension_guardian_event : public AuraScript
             case 707137:
                 return block && owner->HasAura(500168);
             case 804383:
-                return block || (outgoing && Direct(event));
+                return block || (outgoing && Direct(event)) ||
+                    (!outgoing && TakenSpellHit(event) && owner->HasAura(804384));
             case 300927:
                 return !outgoing && spell && ((event.GetHitMask() & PROC_HIT_REFLECT) || Direct(event));
             case 707170:
@@ -169,7 +178,15 @@ class aura_ascension_guardian_event : public AuraScript
             case 653410: cast(653305); break;
             case 653281: cast(653303); break;
             case 707137: cast(707140); break;
-            case 804383: cast(804384); break;
+            case 804383:
+                if (event.GetActor() != owner && TakenSpellHit(event))
+                {
+                    if (Aura* vanguard = owner->GetAura(804384))
+                        vanguard->ModStackAmount(-1);
+                }
+                else
+                    cast(804384);
+                break;
             case 706514:
                 AscensionGuardian::AddParagon(owner->ToPlayer(), 1);
                 break;

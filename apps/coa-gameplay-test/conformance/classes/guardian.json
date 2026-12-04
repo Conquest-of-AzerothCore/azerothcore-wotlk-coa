@@ -12041,6 +12041,125 @@
       "observe_source": "804384 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (Magic) BasePoints -3 + 1 = -2 ($s1) per stack (StackAmount 10), Spell.dbc. Five stacks set each trial: Light of the Naaru 41394 (1100 Holy) strikes the caster: 990 vs 1100 = 0.90. 804383 is not learned in either arm (the stacks are set, the passive is not needed)."
     },
     {
+      "kind": "metric_delta",
+      "spell": 804383,
+      "trigger_spell": 60235,
+      "gate_spell": 804383,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804384,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Vanguard 804383 (a spell hit removes one stack)",
+      "variant": "spell_hit_loses_stack",
+      "label_suffix": "spell_hit_loses_stack",
+      "quote": "@s:804384:0@",
+      "phase_auras": [
+        [
+          804384,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 41394,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 300,
+        "hit": true
+      },
+      "before_expected": 5,
+      "expected": 4,
+      "observe_source": "804384 tooltip (via @s:804384:0@): 'Whenever you are hit by a spell, you lose 1 stack of this effect.' 804384 holds 5 stacks (set_aura, both phases). Light of the Naaru 41394 (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE BasePoints 1099 + 1, DmgClass 1 magic, Spell.dbc), an ordinary dummy cast at the caster: 5 stacks before the learn of 804383, 4 after it. spell_proc 804383 takes taken magic and none-class harmful spells (ProcFlags 139308, guardian ADR 0005) and AscensionGuardianEvents.cpp case 804383 removes one stack of 804384 on a non-periodic spell hit with damage or absorb."
+    },
+    {
+      "spell": 804383,
+      "name": "Vanguard's Shield (each spell hit removes one stack: 9 to 5 over five strikes)",
+      "kind": "taken_hit",
+      "variant": "spell_hit_stack",
+      "label_suffix": "spell_hit_stack",
+      "judge": "damage_ratio",
+      "expected": 0.86,
+      "quote": "@s:804384:0@",
+      "strike_spell": 41394,
+      "striker_untriggered": true,
+      "learn": [
+        804383
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 6,
+      "settle_ms": 1200,
+      "arms": [
+        {
+          "name": "control",
+          "strikes": 5
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              804384,
+              9
+            ]
+          ],
+          "refresh": true,
+          "strikes": 5
+        }
+      ],
+      "observe_source": "804384 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (Magic) BasePoints -3 + 1 = -2 per stack (Spell.dbc). 804383 learned in both arms; nine stacks set before each treatment trial, five untriggered Light of the Naaru 41394 strikes (1100 Holy): with one stack lost per spell hit the strikes meet 9, 8, 7, 6 and 5 stacks (-18%, -16%, -14%, -12%, -10%), mean -14% = 0.86; without a loss all five read -18% = 0.82. The strikes are untriggered: the 804383 spell_proc row keeps AttributesMask 0, so a triggered spell does not proc it (guardian ADR 0005)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804383,
+      "trigger_spell": 60235,
+      "gate_spell": 804383,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804384,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Vanguard 804383 (white swings taken keep the stacks)",
+      "variant": "white_swing_keeps_stacks",
+      "label_suffix": "white_swing_keeps_stacks",
+      "quote": "@s:804384:0@",
+      "phase_auras": [
+        [
+          804384,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "attack_after": true,
+        "reaction": 1
+      },
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0
+      },
+      "before_expected": 10,
+      "expected": 10,
+      "observe_source": "Control of the 804384 stack loss (guardian ADR 0005): a white swing is not a spell. 804384 holds its cap of 10 stacks (StackAmount 10, Spell.dbc; set_aura, both phases), so a blocked swing cannot add one (the block fixture cannot reach 0%, lot Q4). The striker engages with one Speed Slash 2118233 (melee damage class, not a spell for Vanguard), then melees the caster for 10000 ms (attack_after), dodge and parry 0. 10 stacks before the learn of 804383 and 10 after it. The number of swings is not read."
+    },
+    {
       "kind": "cast_applies_aura",
       "spell": 802283,
       "name": "Bastion 802283 (damage reduction lasts 10 sec)",
