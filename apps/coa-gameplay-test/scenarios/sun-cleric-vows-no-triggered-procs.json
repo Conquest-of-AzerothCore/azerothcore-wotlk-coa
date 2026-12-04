@@ -3,7 +3,7 @@
   "name": "Sun Cleric: five Vows ignore external triggered procs while preserving Sunslam ticks",
   "contract": [
     "Clearing PROC_ATTR_TRIGGERED_CAN_PROC (AttributesMask & ~2) on all five done-event Sun Cleric Vows (Radiance 803489, Dawn 803491, Grace 803719, Eclipse 807435, Valkyr 807749) stops triggered procs like Barbarian's Clanlord's Totem Frost hit (560530 -> 560529) and Shadowhide Strike (312916) from generating Solar Power, triggering Vow helpers, or spending Dawn Fulfillment charges.",
-    "Stamping SPELL_ATTR3_NOT_A_PROC on Sunslam's triggered strikes (805639/807447) preserves full Sunslam and Radiant Flame (807058, already SPELL_ATTR3_NOT_A_PROC in DBC) Vow interaction and Dawn Fulfillment."
+    "Stamping SPELL_ATTR3_NOT_A_PROC on Sunslam's triggered strikes (805639/807447) preserves full Sunslam and Radiant Flame (807058, already SPELL_ATTR3_NOT_A_PROC in DBC) Vow interaction and Dawn Fulfillment: a complete 4000 ms Sunslam channel (EffectAmplitude 1000 ms) deals 4 ticks of 805639, fulfills Valkyr into 4 MH (506824) and 4 OH (506823) hits with zero proc cascade, and consumes 1 Dawn charge (9 -> 8)."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -180,10 +180,12 @@
     { "action": "wait", "ms": 1600 },
     { "action": "set_power", "actor": "cleric", "power": 0, "value": 2000 },
     { "action": "cast", "label": "POSITIVE CONTROL: Channel Sunslam under Dawn to prove 805639 still fulfills Valkyr", "actor": "cleric", "spell": 805629, "target": "d1" },
-    { "action": "assert", "actor": "cleric", "metric": "spell_damage_count", "spell": 805639, "target": "d1", "min": 2, "within_ms": 3500 },
-    { "action": "wait", "ms": 500 },
-    { "action": "assert", "label": "POSITIVE CONTROL: Sunslam 805639 (SPELL_ATTR3_NOT_A_PROC) fulfills Valkyr MH", "actor": "cleric", "metric": "spell_damage_count", "spell": 506824, "target": "d1", "min": 2 },
-    { "action": "assert", "label": "POSITIVE CONTROL: Sunslam 805639 fulfills Valkyr OH", "actor": "cleric", "metric": "spell_damage_count", "spell": 506823, "target": "d1", "min": 2 },
-    { "action": "assert", "actor": "cleric", "metric": "aura_charges", "spell": 807440, "max": 8 }
+    { "action": "assert", "label": "SETUP: Sunslam channel debuff is active on d1", "actor": "d1", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "Wait for the full 4000 ms Sunslam channel to complete", "actor": "d1", "metric": "aura", "spell": 805629, "caster": "cleric", "equals": 0, "within_ms": 5000 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "All four Sunslam 805639 ticks landed", "actor": "cleric", "metric": "spell_damage_count", "spell": 805639, "target": "d1", "equals": 4 },
+    { "action": "assert", "label": "POSITIVE CONTROL: Sunslam 805639 (SPELL_ATTR3_NOT_A_PROC) fulfills Valkyr MH once per tick without cascading", "actor": "cleric", "metric": "spell_damage_count", "spell": 506824, "target": "d1", "equals": 4 },
+    { "action": "assert", "label": "POSITIVE CONTROL: Sunslam 805639 fulfills Valkyr OH once per tick without cascading", "actor": "cleric", "metric": "spell_damage_count", "spell": 506823, "target": "d1", "equals": 4 },
+    { "action": "assert", "label": "POSITIVE CONTROL: only the channeled Sunslam cast consumed 1 Dawn charge (9 -> 8)", "actor": "cleric", "metric": "aura_charges", "spell": 807440, "equals": 8 }
   ]
 }
