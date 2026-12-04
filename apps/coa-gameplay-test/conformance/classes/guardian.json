@@ -15478,6 +15478,64 @@
       "observe_source": "504383 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 11 (SPELLMOD_COOLDOWN) BasePoints -4001 + 1 = -4000 ms ($/1000;s1 = 4 sec) (Spell.dbc). Ram 573211 has RecoveryTime and CategoryRecoveryTime 10000 ms (Spell.dbc): a real cast, then an attempt 4000 ms less the cooldown plus 500 ms later must go through with the talent and be refused without, and the attempt 4000 ms less than 500 ms before the reduced end must be refused (beyond arm)."
     },
     {
+      "spell": 504383,
+      "name": "With Honor (Ram critical strike chance +25)",
+      "kind": "metric_delta",
+      "variant": "ram_crit",
+      "label_suffix": "ram_crit",
+      "quote": "and increases its critical strike chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 504383,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "learn": [
+        573211
+      ],
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 573211,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "expected_gain": 25,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504383 With Honor Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 24 + 1 = +25% ($s2; Spell.dbc, owner ruling Q-gd-1 C: the server follows the DBC) on Ram 573211 (SpellFamilyFlags mask of Effect[0]'s Ram). spell_done_crit_chance_scripted of Ram 573211 at the dummy (Player::SpellDoneCritChance with the script hook) on the caster before and after a real learn of 504383 (the read is 0 before the learn): +25 points."
+    },
+    {
+      "spell": 504383,
+      "name": "With Honor (another spell's critical strike chance unchanged)",
+      "kind": "metric_delta",
+      "variant": "ram_crit_other",
+      "label_suffix": "ram_crit_other",
+      "quote": "and increases its critical strike chance by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 504383,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "learn": [
+        573211
+      ],
+      "metric": "spell_done_crit_chance_scripted",
+      "fields": {
+        "spell": 574340,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504383 With Honor Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 24 + 1 = +25% ($s2; Spell.dbc, owner ruling Q-gd-1 C: the server follows the DBC) on Ram 573211 (SpellFamilyFlags mask of Effect[0]'s Ram). Zero-gain control: the same read on Ballad of the Conqueror 574340, outside the Ram class mask, before and after a real learn of 504383 (base critical chance 0, as the Powerful Voice crit reads): the modifier does not reach it, gain 0 points."
+    },
+    {
       "kind": "cost_gate",
       "spell": 704513,
       "name": "Unstoppable 704513 (Battle Rush cooldown 30 s less 5 s, without arm)",
@@ -18975,6 +19033,37 @@
     },
     {
       "spell": 706410,
+      "name": "Song of Steel (with partner 705070 of the same stack group the caster's spell power gain is 80)",
+      "kind": "metric_delta",
+      "variant": "no_stack_weaker_sp",
+      "label_suffix": "no_stack_weaker_sp",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706410,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_power",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0,
+      "expected": 80,
+      "expected_gain": 80,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          705070,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706410 Song of Steel is a rank of 704540 (spell_ranks), which is in spell_group 1133 (stack rule 4 EXCLUSIVE_HIGHEST) with 705070, 567237, 805442, 705156 and 806124 (all aura 345 (Effect[1], MiscValue 127)/345): SpellMgr.cpp:900-901 reads the first rank, so only the highest of the group holds. 706410 Effect[0] aura 345 (Effect[1], MiscValue 127) BasePoints 144 + 1 = 145 (Spell.dbc). Partner Battle Screech 705070 (Effect[0] aura 345 (Effect[1], MiscValue 127) BasePoints 64 + 1 = 65) is set on the caster by set_aura in both phases (the fixture): Shadow spell power gain of a real Song cast over the partner alone is 145 - 65 = 80 (the stronger replaces the weaker; a sum would give 145). The partner's Effect[1] is aura 345 with the same BasePoints as its Effect[0] (Spell.dbc), so the spell power gains are those of the attack power twin, read as the caster's Shadow spell power."
+    },
+    {
+      "spell": 706410,
       "name": "Song of Steel (with partner 567237 of the same stack group the caster's attack power gain is 0)",
       "kind": "metric_delta",
       "variant": "no_stack_stronger",
@@ -19001,6 +19090,37 @@
         ]
       ],
       "observe_source": "706410 Song of Steel is a rank of 704540 (spell_ranks), which is in spell_group 1133 (stack rule 4 EXCLUSIVE_HIGHEST) with 705070, 567237, 805442, 705156 and 806124 (all aura 344/345): SpellMgr.cpp:900-901 reads the first rank, so only the highest of the group holds. 706410 Effect[0] aura 344 BasePoints 144 + 1 = 145 (Spell.dbc). Partner 567237 (Effect[0] aura 344 BasePoints 354 + 1 = 355) is set on the caster by set_aura in both phases: attack power gain of a real Song cast over the partner alone is 0 (the stronger 355 holds; a sum would give 145)."
+    },
+    {
+      "spell": 706410,
+      "name": "Song of Steel (with partner 567237 of the same stack group the caster's spell power gain is 0)",
+      "kind": "metric_delta",
+      "variant": "no_stack_stronger_sp",
+      "label_suffix": "no_stack_stronger_sp",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706410,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_power",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          567237,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706410 Song of Steel is a rank of 704540 (spell_ranks), which is in spell_group 1133 (stack rule 4 EXCLUSIVE_HIGHEST) with 705070, 567237, 805442, 705156 and 806124 (all aura 345 (Effect[1], MiscValue 127)/345): SpellMgr.cpp:900-901 reads the first rank, so only the highest of the group holds. 706410 Effect[0] aura 345 (Effect[1], MiscValue 127) BasePoints 144 + 1 = 145 (Spell.dbc). Partner 567237 (Effect[0] aura 345 (Effect[1], MiscValue 127) BasePoints 354 + 1 = 355) is set on the caster by set_aura in both phases: Shadow spell power gain of a real Song cast over the partner alone is 0 (the stronger 355 holds; a sum would give 145). The partner's Effect[1] is aura 345 with the same BasePoints as its Effect[0] (Spell.dbc), so the spell power gains are those of the attack power twin, read as the caster's Shadow spell power."
     },
     {
       "spell": 804691,
@@ -19387,7 +19507,7 @@
     },
     {
       "spell": 803130,
-      "name": "Line Formation (a root of 8 s is applied for 6 s: remaining duration 7000 before and 4900 after, read about 1 s after each cast)",
+      "name": "Line Formation (a root of 8 s is cut to 6 s: held about 5600 ms after the cast, gone about 6300 ms after it)",
       "kind": "metric_delta",
       "variant": "root_reduced",
       "label_suffix": "root_reduced",
@@ -19396,15 +19516,14 @@
       "gate_spell": 803130,
       "target": "caster",
       "measure_actor": "caster",
-      "metric": "aura_duration_ms",
+      "metric": "aura",
       "fields": {
         "spell": 122,
         "caster": "dummy"
       },
-      "before_expected": 7000,
-      "expected": 4900,
-      "tolerance": 150,
-      "wait_ms": 100,
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 4600,
       "expire_ms": 28000,
       "void_on_cast_failure": true,
       "gate_timing": "start",
@@ -19413,8 +19532,12 @@
       "cast_power": 100,
       "game_time": {
         "after": [
-          1350,
-          1550
+          5850,
+          6050
+        ],
+        "expired": [
+          6550,
+          6750
         ]
       },
       "dummy_casts_at_caster": {
@@ -19424,11 +19547,13 @@
         "lead_ms": 300,
         "hit": true
       },
-      "observe_source": "803130 Line Formation Effect[0] SPELL_AURA_MECHANIC_DURATION_MOD (232) MiscValue 7 (root) BasePoints -26 (the tooltip reads 25: reduces by 25%), DurationIndex 21 = infinite. Frost Nova 122 (Effect[1] aura 26 SPELL_AURA_MOD_ROOT, EffectMechanic 7, DurationIndex 31 = 8000 ms, Spell.dbc/SpellDuration.dbc) is cast once by the dummy at the caster (an ordinary cast, hit 100) in both phases (the before phase is the unreduced control; the 28 s between the phases outlasts the diminishing-returns reset), 300 ms after the trigger cast; the aura 122 from the dummy is read on the caster at the end of the reduced duration. The remaining duration of the root is read about 1000 ms (before) and 1100 ms (after) after the dummy cast: unreduced 8000 - 1000 = 7000, reduced 8000 x (1 - 25/100) - 1100 = 4900, each within 150."
+      "observe_source": "803130 Line Formation Effect[0] SPELL_AURA_MECHANIC_DURATION_MOD (232) MiscValue 7 (root) BasePoints -26 (the tooltip reads 25: reduces by 25%), DurationIndex 21 = infinite. Frost Nova 122 (Effect[1] aura 26 SPELL_AURA_MOD_ROOT, EffectMechanic 7, DurationIndex 31 = 8000 ms, Spell.dbc/SpellDuration.dbc) is cast once by the dummy at the caster (an ordinary cast, hit 100) in both phases (the before phase is the unreduced control; the 28 s between the phases outlasts the diminishing-returns reset), 300 ms after the trigger cast; the aura 122 from the dummy is read on the caster at the end of the reduced duration. The aura 122 from the dummy is read on the caster about 5600 ms after the dummy cast (held: a root 30% short, 5600 ms, would be gone) and about 700 ms later (gone: a root only 20% short, 6400 ms, would still be there): reduced 8000 x (1 - 25/100) = 6000 ms; the before phase (no Line Formation) holds the unreduced 8000 ms root at the first read.",
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 700
     },
     {
       "spell": 706805,
-      "name": "Standard of Might (a disarm of 10 s is applied for 7 s: remaining duration 9000 before and 5900 after, read about 1 s after each cast)",
+      "name": "Standard of Might (a disarm of 10 s is cut to 7 s: held about 6600 ms after the cast, gone about 7400 ms after it)",
       "kind": "metric_delta",
       "variant": "disarm_reduced",
       "label_suffix": "disarm_reduced",
@@ -19437,15 +19562,14 @@
       "gate_spell": 706805,
       "target": "caster",
       "measure_actor": "caster",
-      "metric": "aura_duration_ms",
+      "metric": "aura",
       "fields": {
         "spell": 13534,
         "caster": "dummy"
       },
-      "before_expected": 9000,
-      "expected": 5900,
-      "tolerance": 150,
-      "wait_ms": 100,
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 5600,
       "expire_ms": 28000,
       "void_on_cast_failure": true,
       "gate_timing": "start",
@@ -19454,8 +19578,12 @@
       "cast_power": 100,
       "game_time": {
         "after": [
-          3050,
-          3250
+          8550,
+          8750
+        ],
+        "expired": [
+          9350,
+          9550
         ]
       },
       "dummy_casts_at_caster": {
@@ -19465,7 +19593,9 @@
         "lead_ms": 2000,
         "hit": true
       },
-      "observe_source": "706805 Standard of Might summons the Standard whose field aura 500602 (APPLY_AREA_AURA_FRIEND, radius index 217) holds on the caster; 500602 Effect[1] SPELL_AURA_MECHANIC_DURATION_MOD (232) MiscValue 3 (disarm) BasePoints -31 (the tooltip $500602s2 reads 30: reduces by 30%). Disarm 13534 (Mechanic 3, Effect[0] aura 67, DmgClass 0, DurationIndex 1 = 10000 ms, Spell.dbc/SpellDuration.dbc) is cast once by the dummy at the armed caster (an ordinary cast, hit 100) in both phases (the before phase is the unreduced control; the 28 s between the phases outlasts the diminishing-returns reset), 2000 ms after the trigger cast (the field aura is held from about 1.5 s); the aura 676 from the dummy is read on the caster at the end of the reduced duration. The remaining duration of the disarm is read about 1000 ms (before) and 1100 ms (after) after the dummy cast: unreduced 10000 - 1000 = 9000, reduced 10000 x (1 - 30/100) - 1100 = 5900, each within 150."
+      "observe_source": "706805 Standard of Might summons the Standard whose field aura 500602 (APPLY_AREA_AURA_FRIEND, radius index 217) holds on the caster; 500602 Effect[1] SPELL_AURA_MECHANIC_DURATION_MOD (232) MiscValue 3 (disarm) BasePoints -31 (the tooltip $500602s2 reads 30: reduces by 30%). Disarm 13534 (Mechanic 3, Effect[0] aura 67, DmgClass 0, DurationIndex 1 = 10000 ms, Spell.dbc/SpellDuration.dbc) is cast once by the dummy at the armed caster (an ordinary cast, hit 100) in both phases (the before phase is the unreduced control; the 28 s between the phases outlasts the diminishing-returns reset), 2000 ms after the trigger cast (the field aura is held from about 1.5 s); the aura 676 from the dummy is read on the caster at the end of the reduced duration. The aura 13534 from the dummy is read on the caster about 6600 ms after the dummy cast (held: a disarm 40% short, 6000 ms, would be gone) and about 800 ms later (gone: a disarm only 20% short, 8000 ms, would still be there): reduced 10000 x (1 - 30/100) = 7000 ms; the before phase (no Standard) holds the unreduced 10000 ms disarm at the first read.",
+      "after_expiry_expected": 0,
+      "expiry_wait_ms": 800
     },
     {
       "kind": "metric_delta",
