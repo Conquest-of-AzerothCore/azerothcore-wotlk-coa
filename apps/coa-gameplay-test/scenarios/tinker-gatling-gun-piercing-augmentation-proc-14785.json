@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "name": "Tinker: Piercing Augmentation procs from Gatling Gun inside the Mechsuit (#14785)",
+  "contract": [
+    "Piercing Augmentation 653234 puts 653235 on the Tinker: 'an additional ... Physical damage with each shot',",
+    "dealt by the proc 653268 (spell_proc 100%, ranged hits). Gatling Gun 500213 fires its rounds 500577 as triggered casts,",
+    "and Aura::GetProcEffectMask lets a triggered spell proc only auras whose spell_proc row has PROC_ATTR_TRIGGERED_CAN_PROC.",
+    "653235 lacked it, so Gatling rounds never added the piercing hit (#14785); Explosive Augmentation 653237 got the",
+    "same attribute for #9417. Scrap Shot 500549 is the control: a direct, untriggered cast that already procs 653268.",
+    "Expected: a Gatling Gun channel inside the Mechsuit lands 653268 on its target."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "control_target",
+      "owner": "tinker",
+      "entry": 36,
+      "level": 60,
+      "health": 2000000,
+      "distance": 5
+    },
+    {
+      "id": "target",
+      "owner": "tinker",
+      "entry": 36,
+      "level": 60,
+      "health": 2000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "label": "Fixture: ranged gun",
+      "actor": "tinker",
+      "item": 450265
+    },
+    {
+      "action": "equip",
+      "label": "Equip the gun",
+      "actor": "tinker",
+      "item": 450265,
+      "slot": 17
+    },
+    {
+      "action": "assert",
+      "actor": "tinker",
+      "metric": "equipped_item",
+      "slot": 17,
+      "equals": 450265
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 653234
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 653234
+    },
+    {
+      "action": "assert",
+      "label": "Piercing Augmentation is on the gun",
+      "actor": "tinker",
+      "metric": "aura",
+      "spell": 653235,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 500549
+    },
+    {
+      "action": "snapshot",
+      "actor": "tinker",
+      "metric": "spell_damage_count",
+      "spell": 653268,
+      "target": "control_target",
+      "save_as": "control_before"
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 500549,
+      "target": "control_target"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a direct Scrap Shot (outside the Mechsuit) procs Piercing Augmentation",
+      "actor": "tinker",
+      "metric": "spell_damage_count",
+      "spell": 653268,
+      "target": "control_target",
+      "relative_to": "control_before",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 92141
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 801384
+    },
+    {
+      "action": "set_aura",
+      "actor": "tinker",
+      "spell": 801816,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 801384
+    },
+    {
+      "action": "assert",
+      "label": "Mechsuit is on",
+      "actor": "tinker",
+      "metric": "aura",
+      "spell": 803451,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "tinker",
+      "metric": "spell_damage_count",
+      "spell": 653268,
+      "target": "target",
+      "save_as": "target_before"
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 500213,
+      "target": "target"
+    },
+    {
+      "action": "cancel_mount",
+      "actor": "tinker"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14785): a Gatling Gun round inside the Mechsuit procs Piercing Augmentation's hit",
+      "actor": "tinker",
+      "metric": "spell_damage_count",
+      "spell": 653268,
+      "target": "target",
+      "relative_to": "target_before",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
