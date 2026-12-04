@@ -5,8 +5,10 @@
     "Round 14 (user, 2026-12-04): Ascension's combat resurrection frame shows while a raid boss fight goes on, with",
     "the fight's charges. World state 6000 shows the frame, 6001 holds the charges left. A pull sends 6000 = 1 and the",
     "fight's total (one for a three-player raid, 100 for Mandokir); a battle resurrection counts 6001 down; a boss",
-    "pulled into a running fight changes nothing; a relog mid-fight lands outside (stock refuses a raid login during an encounter) with the frame hidden; the end of the",
-    "fight and leaving the raid hide the frame. Druid Rebirth (20484) stands in for the class battle resurrections."
+    "pulled into a running fight changes nothing; a relog mid-fight lands outside (stock refuses a raid login during",
+    "an encounter) with the frame hidden; a reconnect to a character still inside, whose login resends every world",
+    "state, keeps the frame and its charges; the end of the fight and leaving the raid hide the frame. Druid Rebirth",
+    "(20484) stands in for the class battle resurrections."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -311,6 +313,39 @@
       "variable": 6000,
       "equals": 1,
       "within_ms": 3000
+    },
+    {
+      "action": "reconnect",
+      "label": "The watcher reconnects to the character still in the raid",
+      "actor": "watcher"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the watcher is still in the raid",
+      "actor": "watcher",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "wait",
+      "label": "Let the reconnect's packets arrive",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the reconnect's world states keep the frame shown",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and keep Mandokir's 100 charges",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6001,
+      "equals": 100
     },
     {
       "action": "teleport",

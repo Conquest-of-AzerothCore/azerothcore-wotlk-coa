@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionBattleResurrection.h"
+#include "AscensionBattleResurrectionWorldStates.h"
 #include "AscensionRaidEncounter.h"
 #include "Chat.h"
 #include "DataMap.h"
@@ -11,6 +12,7 @@
 #include "Spell.h"
 #include "SpellInfo.h"
 #include "StringFormat.h"
+#include "WorldStatePackets.h"
 #include <map>
 #include <mutex>
 #include <string>
@@ -162,6 +164,17 @@ public:
         SendCounter(player, map ? map->CustomData.Get<InstanceBudget>(BudgetKey) : nullptr);
     }
 };
+}
+
+void AscensionBattleResurrectionWorldStates::Fill(Player* player, WorldPackets::WorldState::InitWorldStates& packet)
+{
+    Map* map = player->FindMap();
+    InstanceBudget const* state = map ? map->CustomData.Get<InstanceBudget>(BudgetKey) : nullptr;
+    if (!state || !state->counterShown)
+        return;
+
+    packet.Worldstates.emplace_back(WorldStateCounterShown, 1);
+    packet.Worldstates.emplace_back(WorldStateChargesLeft, state->budget.Remaining());
 }
 
 void Ascension::BattleResurrection::SetEncounterCharges(uint32 mapId, uint32 bossId, uint32 charges)
