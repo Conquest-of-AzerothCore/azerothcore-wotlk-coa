@@ -1,12 +1,11 @@
 {
   "schema": 1,
-  "name": "Raid release: a kill resurrects the held dead in place; no combat left also ends the hold",
+  "name": "Raid release: nobody is revived for free when the fight ends with a kill; Release then works",
   "contract": [
-    "Tester (ZG, 2026-11-24) and the user's decision: a player who dies during a raid boss fight cannot release",
-    "until the fight ends. When the boss dies, every player still dead is resurrected where they lie. If a boss",
-    "state stays in progress but no living player on the map is in combat any more, the fight is treated as over",
-    "so nobody stays dead forever. Gahz'ranka (8) and Jin'do (7) encounter states stand in for the fights; a",
-    "summoned cobra keeps the watcher in combat."
+    "Round 14 (user, 2026-12-04, \"like Ascension\"): a player who dies during a raid boss fight cannot release while",
+    "the encounter goes on. When the boss dies, the dead stay dead: the server revives no one in place. Release then",
+    "goes through and makes the player a ghost, as stock does. Gahz'ranka's encounter state (8) stands in for the",
+    "fight; a summoned cobra keeps the watcher in combat."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -185,95 +184,36 @@
       "command": ".instance setbossstate 8 3"
     },
     {
-      "action": "assert",
-      "label": "DISCRIMINATING: the kill resurrects the held player",
-      "actor": "fallen",
-      "metric": "alive",
-      "equals": 1,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING: where they died",
-      "actor": "fallen",
-      "metric": "point_distance_2d",
-      "x": -11518.0,
-      "y": -1275.5,
-      "max": 3
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING: dying during the fight alone holds the player, so the kill resurrects them too",
-      "actor": "silent",
-      "metric": "alive",
-      "equals": 1,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING: where they died",
-      "actor": "silent",
-      "metric": "point_distance_2d",
-      "x": -11524.0,
-      "y": -1275.5,
-      "max": 3
-    },
-    {
-      "action": "command",
-      "actor": "watcher",
-      "command": ".instance setbossstate 7 1"
-    },
-    {
-      "action": "die",
-      "actor": "fallen"
-    },
-    {
-      "action": "release_spirit",
-      "label": "Release during the fight is refused",
-      "actor": "fallen",
-      "refused": true
-    },
-    {
-      "action": "assert",
-      "actor": "fallen",
-      "metric": "notification_contains",
-      "text": "You cannot release your spirit during a boss fight.",
-      "equals": 1,
-      "within_ms": 3000
-    },
-    {
       "action": "wait",
-      "ms": 2000
+      "label": "Give a free revive time to happen",
+      "ms": 10000
     },
     {
       "action": "assert",
-      "label": "CONTROL: held while the fight goes on",
+      "label": "DISCRIMINATING: the kill revives no one",
       "actor": "fallen",
       "metric": "alive",
       "equals": 0
     },
     {
-      "action": "attack_nearby",
-      "label": "The last fighter's combat ends while Jin'do's state stays in progress",
-      "actor": "watcher",
-      "entry": 11373,
-      "kill": true
+      "action": "assert",
+      "label": "DISCRIMINATING: the player who never pressed Release stays dead too",
+      "actor": "silent",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "release_spirit",
+      "label": "After the fight Release goes through",
+      "actor": "fallen"
     },
     {
       "action": "assert",
-      "label": "CONTROL: nobody alive is in combat",
-      "actor": "watcher",
-      "metric": "combat",
-      "equals": 0,
-      "within_ms": 10000
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING: with no combat left the held player is resurrected",
+      "label": "DISCRIMINATING: as a ghost, not revived",
       "actor": "fallen",
       "metric": "alive",
-      "equals": 1,
-      "within_ms": 10000
+      "equals": 0,
+      "within_ms": 3000
     }
   ]
 }

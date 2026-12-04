@@ -5,7 +5,7 @@
     "Tester (ZG, 2026-11-24): after a death in a raid boss fight, Release Spirit resurrects the player at once near",
     "the fight, where the boss's zone pulse pulls them back in and kills them again. During a raid boss fight the",
     "server now refuses Release with an on-screen message and the player stays dead on the corpse, whether they died",
-    "during the fight or before the pull. Outside a boss fight Release still resurrects at once. Gahz'ranka's",
+    "during the fight or before the pull. Release outside a fight is covered by raid-release-stock-graveyard-zul-gurub. Gahz'ranka's",
     "encounter state (8) stands in for any ZG boss fight; a summoned cobra keeps the watcher in combat."
   ],
   "timeout_ms": 120000,
@@ -105,23 +105,6 @@
       "actor": "watcher",
       "value": 10000000,
       "maximum": 10000000
-    },
-    {
-      "action": "die",
-      "label": "CONTROL: a death with no boss fight",
-      "actor": "fallen"
-    },
-    {
-      "action": "release_spirit",
-      "actor": "fallen"
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: outside a boss fight Release resurrects at once",
-      "actor": "fallen",
-      "metric": "alive",
-      "equals": 1,
-      "within_ms": 5000
     },
     {
       "action": "die",
