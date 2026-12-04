@@ -274,6 +274,10 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].Effect = 0;
     if (id == 524903)
         info->Effects[1].Effect = 0;
+    if (id == 573269)
+        info->Effects[0].ApplyAuraName = SPELL_AURA_MOD_CRIT_PCT;
+    if (id == 706700)
+        info->Effects[1].Effect = 0;
     if (id == 578335)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
     if (id == 801982 || id == 802477 || id == 500601 || id == 806074 || id == 706648 || id == 802336)
