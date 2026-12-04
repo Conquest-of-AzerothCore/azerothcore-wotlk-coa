@@ -98,6 +98,21 @@
       "within_ms": 1500
     },
     {
+      "action": "snapshot",
+      "save_as": "pull_applied_ms",
+      "actor": "enemy",
+      "metric": "game_time_ms"
+    },
+    {
+      "action": "assert",
+      "label": "First pull lockout starts with a 5-second duration",
+      "actor": "enemy",
+      "metric": "aura_duration_ms",
+      "spell": 707231,
+      "min": 4500,
+      "max": 5000
+    },
+    {
       "action": "assert",
       "label": "First exit pulls the enemy back to the ground center",
       "actor": "enemy",
@@ -143,7 +158,7 @@
     },
     {
       "action": "wait",
-      "ms": 1500
+      "ms": 1000
     },
     {
       "action": "assert",
@@ -173,12 +188,38 @@
     },
     {
       "action": "assert",
+      "label": "Advance to 4.4 seconds after the first pull",
+      "actor": "enemy",
+      "metric": "game_time_ms",
+      "relative_to": "pull_applied_ms",
+      "min": 4400,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The 5-second pull lockout debuff is still active 4.4 seconds after initial application",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 707231,
+      "equals": 1
+    },
+    {
+      "action": "assert",
       "label": "The 5-second pull lockout debuff expires",
       "actor": "enemy",
       "metric": "aura",
       "spell": 707231,
       "equals": 0,
-      "within_ms": 5000
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The 5-second pull lockout debuff expired 5 seconds after initial application",
+      "actor": "enemy",
+      "metric": "game_time_ms",
+      "relative_to": "pull_applied_ms",
+      "min": 4700,
+      "max": 5500
     },
     {
       "action": "assert",
