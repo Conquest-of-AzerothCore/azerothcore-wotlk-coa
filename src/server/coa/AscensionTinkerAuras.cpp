@@ -133,6 +133,7 @@ class aura_ascension_tinker_lifecycle : public AuraScript
             if (SpellInfo const* helper = sSpellMgr->GetSpellInfo(573054); helper && helper->MaxAffectedTargets &&
                 targets.size() > helper->MaxAffectedTargets)
                 targets.resize(helper->MaxAffectedTargets);
+            ScopedNanobotSource scope(player);
             for (Unit* enemy : targets)
                 ally->CastCustomSpell(573054,SPELLVALUE_BASE_POINT0,effect->GetAmount(),enemy,
                     TRIGGERED_FULL_MASK,nullptr,effect,ally->GetGUID());

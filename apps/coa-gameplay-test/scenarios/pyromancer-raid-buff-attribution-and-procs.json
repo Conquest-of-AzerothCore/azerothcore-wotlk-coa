@@ -293,6 +293,12 @@
     },
     {
       "action": "cast",
+      "label": "Blessed Resilience (33143) prevents a critical Emberheart roll",
+      "actor": "d1",
+      "spell": 33143
+    },
+    {
+      "action": "cast",
       "actor": "ally",
       "spell": 2136,
       "target": "d1",
@@ -320,11 +326,14 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Emberheart 680366 uses pyro's 3000 SP (0.35 * 3000 = 1050)",
+      "label": "DISCRIMINATING: non-crit Emberheart 680366 uses pyro's 3000 SP ((119..126)*1.6052 + 0.35*3000 = 1241..1252, *1.46 Stormbringer PvE tuning 887004, *1.019 Static Cowl 501973 PvE power 38 = 1845..1862)",
       "actor": "ally",
       "metric": "spell_damage_total",
       "spell": 680366,
-      "min": 800
+      "target": "d1",
+      "critical": false,
+      "min": 1700,
+      "max": 1950
     },
     {
       "action": "assert",

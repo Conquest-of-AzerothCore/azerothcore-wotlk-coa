@@ -331,14 +331,9 @@ public:
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
         Player* player = Owner(caster);
-        if (info && info->Id == 573054 && index == EFFECT_0 && caster)
-            for (auto const& pair : caster->GetAppliedAuras())
-                if (Aura const* aura = pair.second->GetBase(); Named(aura->GetSpellInfo(), 801709))
-                    if (Player* source = Owner(aura->GetCaster()))
-                    {
-                        player = source;
-                        break;
-                    }
+        if (info && info->Id == 573054 && index == EFFECT_0)
+            if (Player* source = ActiveNanobotSource())
+                player = source;
         if (!player || !info || info->SpellFamilyName != 34 || Derived(info) || !std::isfinite(value))
             return;
         for (auto const& row : TinkerCoefficients)

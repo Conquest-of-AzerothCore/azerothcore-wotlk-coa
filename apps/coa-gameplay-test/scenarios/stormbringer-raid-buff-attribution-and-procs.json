@@ -238,6 +238,28 @@
       "within_ms": 2000
     },
     {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d2",
+      "save_as": "bol_d2_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d3",
+      "save_as": "bol_d3_before"
+    },
+    {
+      "action": "cast",
+      "label": "Blessed Resilience (33143) prevents a critical Surge of Might roll",
+      "actor": "d1",
+      "spell": 33143
+    },
+    {
       "action": "reset_cooldown",
       "actor": "ally",
       "spell": 2136
@@ -270,11 +292,50 @@
     },
     {
       "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning dealt new ally-attributed chain damage on d2 while Surge of Might was active",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d2",
+      "relative_to": "bol_d2_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning dealt new ally-attributed chain damage on d3 while Surge of Might was active",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d3",
+      "relative_to": "bol_d3_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: storm still receives 0 Body of Lightning damage credit during Surge of Might",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "equals": 0
+    },
+    {
+      "action": "assert",
       "label": "DISCRIMINATING: Surge of Might procs once for Fire Blast, not for triggered 800406 chains",
       "actor": "ally",
       "metric": "spell_damage_count",
       "spell": 573254,
       "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: non-crit Surge of Might 573254 uses storm's 2000 SP (0.7*2000 = 1400, *1.46 Stormbringer PvE tuning 887004, *1.019 Static Cowl 501973 PvE power 38 = 2082)",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 573254,
+      "target": "d1",
+      "critical": false,
+      "min": 1900,
+      "max": 2200
     },
     {
       "action": "assert",
