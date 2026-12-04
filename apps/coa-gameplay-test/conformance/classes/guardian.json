@@ -18882,6 +18882,56 @@
       "ally_offsets": {
         "ally": 33
       }
+    },
+    {
+      "spell": 803895,
+      "name": "Guard (the first melee attack made against the caster after the charge is a critical block)",
+      "kind": "metric_delta",
+      "variant": "crit_block_taken",
+      "label_suffix": "crit_block_taken",
+      "quote": "Rush towards an ally, intercepting the next melee attack made against them and causing you to critically block the next attack against you.",
+      "trigger_spell": 803895,
+      "target": "ally",
+      "metric": "melee_blocks_taken_count",
+      "fields": {
+        "block_kind": "critical"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "observe_source": "803895 Guard Effect[2] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE on the caster, DurationIndex 28 = 5000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 800317 (Tower Formation) set by harness set_aura; Guard is a charge with range index 95 (8 to 25 yd), so the grouped ally stands 12 yd away and the caster is moved back before the cast (the earlier cast_applies_aura entry cast from beside the ally and failed with TOO_CLOSE, 128). The striker (creature 12397, melee_hit_bonus; its swings exceed twice the block value of the caster so a block is partial and its size tells normal from critical) is struck once before the cast to set the block fixture, then melees the caster (attack_after) across the Guard cast; the caster blocks every attack (block 100). melee_blocks_taken_count with block_kind critical (a block of twice the base block value, the harness read critical_block_rate uses) reads 0 in the phase without Guard and 1 in the phase with Guard: the aura crit-blocks the next attack only.",
+      "setup_actor_aura": 800317,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "expected_gain": 1,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 12397,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "disable_regeneration": true
     }
   ],
   "player_observations": [],
