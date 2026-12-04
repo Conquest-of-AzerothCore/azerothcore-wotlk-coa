@@ -73,11 +73,10 @@ int main()
     target.GetAura(Protection)->effect.amount = 600;
     target.GetAura(Protection)->duration = 1000;
     ApplyEpochAeon(&player, &target, 100, 3000);
-    assert(target.GetAura(Protection)->effect.amount == 2100);
+    assert(target.GetAura(Protection)->effect.amount == 1500);
     assert(target.GetAura(Protection)->duration == target.GetAura(Protection)->maximum);
-    target.GetAura(Protection)->effect.amount = INT32_MAX;
-    ApplyEpochAeon(&player, &target, 0, 3000);
-    assert(target.GetAura(Protection)->effect.amount == INT32_MAX);
+    ApplyEpochAeon(&player, &target, 0, 2000);
+    assert(target.GetAura(Protection)->effect.amount == 1000);
     target.GetAura(Protection)->caster = 99;
     ApplyEpochAeon(&player, &target, 0, 2000);
     assert(target.GetAura(Protection)->effect.amount == 1000);

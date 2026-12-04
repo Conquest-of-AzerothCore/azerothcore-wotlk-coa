@@ -109,8 +109,10 @@ public:
 
     void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount) override
     {
-        if (amount > 0 && (effect->GetAuraType() == SPELL_AURA_SCHOOL_ABSORB
-            || effect->GetAuraType() == SPELL_AURA_MANA_SHIELD))
+        SpellInfo const* spell = effect->GetSpellInfo();
+        if (amount > 0 && (!spell || !spell->AscensionInheritsPowerScaling) &&
+            (effect->GetAuraType() == SPELL_AURA_SCHOOL_ABSORB
+             || effect->GetAuraType() == SPELL_AURA_MANA_SHIELD))
             amount = int32(Scale(uint32(amount), HealingPower(caster), 2));
     }
 };
