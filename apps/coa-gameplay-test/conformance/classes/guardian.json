@@ -18760,6 +18760,1695 @@
       ],
       "wait_ms": 1000,
       "expire_ms": 500
+    },
+    {
+      "spell": 706410,
+      "name": "Song of Steel (with partner 705070 of the same stack group the caster's attack power gain is 80)",
+      "kind": "metric_delta",
+      "variant": "no_stack_weaker",
+      "label_suffix": "no_stack_weaker",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706410,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 80,
+      "expected_gain": 80,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          705070,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706410 Song of Steel is a rank of 704540 (spell_ranks), which is in spell_group 1133 (stack rule 4 EXCLUSIVE_HIGHEST) with 705070, 567237, 805442, 705156 and 806124 (all aura 344/345): SpellMgr.cpp:900-901 reads the first rank, so only the highest of the group holds. 706410 Effect[0] aura 344 BasePoints 144 + 1 = 145 (Spell.dbc). Partner Battle Screech 705070 (Effect[0] aura 344 BasePoints 64 + 1 = 65) is set on the caster by set_aura in both phases (the fixture): attack power gain of a real Song cast over the partner alone is 145 - 65 = 80 (the stronger replaces the weaker; a sum would give 145)."
+    },
+    {
+      "spell": 706410,
+      "name": "Song of Steel (with partner 567237 of the same stack group the caster's attack power gain is 0)",
+      "kind": "metric_delta",
+      "variant": "no_stack_stronger",
+      "label_suffix": "no_stack_stronger",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706410,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          567237,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706410 Song of Steel is a rank of 704540 (spell_ranks), which is in spell_group 1133 (stack rule 4 EXCLUSIVE_HIGHEST) with 705070, 567237, 805442, 705156 and 806124 (all aura 344/345): SpellMgr.cpp:900-901 reads the first rank, so only the highest of the group holds. 706410 Effect[0] aura 344 BasePoints 144 + 1 = 145 (Spell.dbc). Partner 567237 (Effect[0] aura 344 BasePoints 354 + 1 = 355) is set on the caster by set_aura in both phases: attack power gain of a real Song cast over the partner alone is 0 (the stronger 355 holds; a sum would give 145)."
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (partner Crusader Aura on the caster: no_stack_speed)",
+      "kind": "metric_delta",
+      "variant": "no_stack_speed",
+      "label_suffix": "no_stack_speed",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 804691,
+      "gate_spell": 804691,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.92,
+      "expected": 2.4,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          32223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804691 Cavalry Charge Effect[0..2] SPELL_EFFECT_APPLY_AREA_AURA_PARTY (65) auras 172 MOD_MOUNTED_SPEED_NOT_STACK, 211 and 210 each +50 (BasePoints 49 + 1); partner Crusader Aura 32223 has the same three auras at +20 (BasePoints 19 + 1), Spell.dbc. The caster has Brown Horse 458 (set_aura) and Crusader Aura 32223 (set_aura, both phases). mounted run speed rate: 1.6 x 1.2 with the partner alone (control, the before reading), 1.6 x 1.5 after the cast (NOT_STACK takes the highest, 2.88 if they stacked).",
+      "expected_gain": 0.48
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (partner Crusader Aura on the caster: no_stack_present)",
+      "kind": "metric_delta",
+      "variant": "no_stack_present",
+      "label_suffix": "no_stack_present",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 804691,
+      "gate_spell": 804691,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804691
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          32223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804691 Cavalry Charge Effect[0..2] SPELL_EFFECT_APPLY_AREA_AURA_PARTY (65) auras 172 MOD_MOUNTED_SPEED_NOT_STACK, 211 and 210 each +50 (BasePoints 49 + 1); partner Crusader Aura 32223 has the same three auras at +20 (BasePoints 19 + 1), Spell.dbc. The caster has Brown Horse 458 (set_aura) and Crusader Aura 32223 (set_aura, both phases). 804691 is absent from the caster before the cast and present after it while the partner stays (both auras present together)."
+    },
+    {
+      "spell": 653278,
+      "name": "Poised Reinforcement (a block at 70% health leaves block value aura amount 25)",
+      "kind": "metric_delta",
+      "variant": "below75",
+      "label_suffix": "below75",
+      "quote": "causing blocking attacks while below 75% health",
+      "trigger_spell": 60235,
+      "gate_spell": 653278,
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653305,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "expected_gain": 25,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 700000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 200
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          653410,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "653278 Effect[0] is the shield enchant (SpellItemEnchantment 1018) whose equip aura 653410 (spell_proc ProcFlags 40, SpellTypeMask 1, HitMask 8256 = block and full block, Chance 100, rev_20260927_94_poised_reinforcement_block_proc.sql) makes AscensionGuardianEvents.cpp:178 cast 653305 on a block taken below 75% health. 653305 Effect[0] aura 150 BasePoints 24 + 1 = 25 ($653305s1%). 653410 is set on the caster by set_aura in the after phase only; one blocked strike (block 100); the strike fixture sets the caster health to 700000 of 1000000 (70%): aura amount of 653305 effect 0 on the caster reads 0 before and 25 after."
+    },
+    {
+      "spell": 653278,
+      "name": "Poised Reinforcement (a block at 80% health leaves block value aura amount 0)",
+      "kind": "metric_delta",
+      "variant": "above75",
+      "label_suffix": "above75",
+      "quote": "causing blocking attacks while below 75% health",
+      "trigger_spell": 60235,
+      "gate_spell": 653278,
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653305,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 800000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 200
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          653410,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "653278 Effect[0] is the shield enchant (SpellItemEnchantment 1018) whose equip aura 653410 (spell_proc ProcFlags 40, SpellTypeMask 1, HitMask 8256 = block and full block, Chance 100, rev_20260927_94_poised_reinforcement_block_proc.sql) makes AscensionGuardianEvents.cpp:178 cast 653305 on a block taken below 75% health. 653305 Effect[0] aura 150 BasePoints 24 + 1 = 25 ($653305s1%). 653410 is set on the caster by set_aura in the after phase only; one blocked strike (block 100); the strike fixture sets the caster health to 800000 of 1000000 (80%, above the 75% bound): aura amount of 653305 effect 0 reads 0 before and 0 after (control, nothing granted)."
+    },
+    {
+      "spell": 705315,
+      "name": "Master of Arms (Turn The Blade holds 2 parry charges before the first swing lands)",
+      "kind": "metric_delta",
+      "variant": "ttb_pre_swing",
+      "label_suffix": "ttb_pre_swing",
+      "quote": "Your Turn the Blade now guarantees you to parry 1 additional attack",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 707170
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 150,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "game_time": {
+        "after": [
+          500,
+          1450
+        ]
+      },
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707170 Turn The Blade Effect[0] aura 42 PROC_TRIGGER_SPELL and Effect[1] aura 47 MOD_PARRY_PERCENT +100, spell_proc 707170 ProcFlags 40 with 1 charge; 705315 Master of Arms Effect[0] aura 107 MiscValue 4 (SPELLMOD_CHARGES) +1. The armed striker (creature 94, melee_hit_bonus, as 707170 disarm_expiry) swings every 2000 ms and its first swing lands about 1524 ms after the cast and is parried (parry 100): one swing consumes one charge. aura_charges of 707170 on the caster is read about 2.5 s after the cast (between the first swing at about 1.5 s and the second at about 3.5 s). With 705315 learned the aura holds 2 charges, so one parried swing leaves 1.",
+      "gate_spell": 705315
+    },
+    {
+      "spell": 705315,
+      "name": "Master of Arms (Turn The Blade after one parried swing holds 1 parry charge(s))",
+      "kind": "metric_delta",
+      "variant": "ttb_parry_extra",
+      "label_suffix": "ttb_parry_extra",
+      "quote": "Your Turn the Blade now guarantees you to parry 1 additional attack",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 707170
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "game_time": {
+        "after": [
+          2300,
+          3000
+        ]
+      },
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707170 Turn The Blade Effect[0] aura 42 PROC_TRIGGER_SPELL and Effect[1] aura 47 MOD_PARRY_PERCENT +100, spell_proc 707170 ProcFlags 40 with 1 charge; 705315 Master of Arms Effect[0] aura 107 MiscValue 4 (SPELLMOD_CHARGES) +1. The armed striker (creature 94, melee_hit_bonus, as 707170 disarm_expiry) swings every 2000 ms and its first swing lands about 1524 ms after the cast and is parried (parry 100): one swing consumes one charge. aura_charges of 707170 on the caster is read about 2.5 s after the cast (between the first swing at about 1.5 s and the second at about 3.5 s). With 705315 learned the aura holds 2 charges, so one parried swing leaves 1.",
+      "gate_spell": 705315
+    },
+    {
+      "spell": 705315,
+      "name": "Master of Arms (after one parried swing the caster still has the +100 parry chance of the aura)",
+      "kind": "metric_delta",
+      "variant": "ttb_parry_still",
+      "label_suffix": "ttb_parry_still",
+      "quote": "Your Turn the Blade now guarantees you to parry 1 additional attack",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "game_time": {
+        "after": [
+          2300,
+          3000
+        ]
+      },
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707170 Turn The Blade Effect[0] aura 42 PROC_TRIGGER_SPELL and Effect[1] aura 47 MOD_PARRY_PERCENT +100, spell_proc 707170 ProcFlags 40 with 1 charge; 705315 Master of Arms Effect[0] aura 107 MiscValue 4 (SPELLMOD_CHARGES) +1. The armed striker (creature 94, melee_hit_bonus, as 707170 disarm_expiry) swings every 2000 ms and its first swing lands about 1524 ms after the cast and is parried (parry 100): one swing consumes one charge. aura_charges of 707170 on the caster is read about 2.5 s after the cast (between the first swing at about 1.5 s and the second at about 3.5 s). With 705315 learned the aura holds 2 charges, so one parried swing leaves 1. parry_chance on the caster reads 5 before the cast and 105 after the first parried swing (the aura is still present).",
+      "gate_spell": 705315
+    },
+    {
+      "spell": 653278,
+      "name": "Poised Reinforcement (the block value aura holds at 4.8 s after the cast and has ended at 5.4 s, 5 s after the block at 0.2 s)",
+      "kind": "metric_delta",
+      "variant": "below75_duration",
+      "label_suffix": "below75_duration",
+      "quote": "causing blocking attacks while below 75% health",
+      "trigger_spell": 60235,
+      "gate_spell": 653278,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 653305,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4400,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 700000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 200
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          653410,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "653305 DurationIndex 28 = 5000 ms (Spell.dbc, SpellDuration.dbc), the $653305d of the tooltip; it is granted by the first blocked strike 200 ms after the trigger cast (strike after_trigger_ms) at 70% health, so it holds until about 5.2 s after the cast. Aura 653305 from the caster is read on the caster at about 4.8-5.15 s and 5.35-5.7 s after the cast (game time). 653278 Effect[0] is the shield enchant (SpellItemEnchantment 1018) whose equip aura 653410 (spell_proc ProcFlags 40, SpellTypeMask 1, HitMask 8256 = block and full block, Chance 100, rev_20260927_94_poised_reinforcement_block_proc.sql) makes AscensionGuardianEvents.cpp:178 cast 653305 on a block taken below 75% health. 653305 Effect[0] aura 150 BasePoints 24 + 1 = 25 ($653305s1%). 653410 is set on the caster by set_aura in the after phase only; ",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4800,
+          5150
+        ],
+        "expired": [
+          5350,
+          5700
+        ]
+      },
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 803130,
+      "name": "Line Formation (a root of 8 s is applied for 6 s: remaining duration 7000 before and 4900 after, read about 1 s after each cast)",
+      "kind": "metric_delta",
+      "variant": "root_reduced",
+      "label_suffix": "root_reduced",
+      "quote": "and reduces the duration of movement impairing effects on you by ${-($m1)}%.",
+      "trigger_spell": 803130,
+      "gate_spell": 803130,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 122,
+        "caster": "dummy"
+      },
+      "before_expected": 7000,
+      "expected": 4900,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 28000,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "select_dummy": true,
+      "cast_power": 100,
+      "game_time": {
+        "after": [
+          1350,
+          1550
+        ]
+      },
+      "dummy_casts_at_caster": {
+        "spell": 122,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 300,
+        "hit": true
+      },
+      "observe_source": "803130 Line Formation Effect[0] SPELL_AURA_MECHANIC_DURATION_MOD (232) MiscValue 7 (root) BasePoints -26 (the tooltip reads 25: reduces by 25%), DurationIndex 21 = infinite. Frost Nova 122 (Effect[1] aura 26 SPELL_AURA_MOD_ROOT, EffectMechanic 7, DurationIndex 31 = 8000 ms, Spell.dbc/SpellDuration.dbc) is cast once by the dummy at the caster (an ordinary cast, hit 100) in both phases (the before phase is the unreduced control; the 28 s between the phases outlasts the diminishing-returns reset), 300 ms after the trigger cast; the aura 122 from the dummy is read on the caster at the end of the reduced duration. The remaining duration of the root is read about 1000 ms (before) and 1100 ms (after) after the dummy cast: unreduced 8000 - 1000 = 7000, reduced 8000 x (1 - 25/100) - 1100 = 4900, each within 150."
+    },
+    {
+      "spell": 706805,
+      "name": "Standard of Might (a disarm of 10 s is applied for 7 s: remaining duration 9000 before and 5900 after, read about 1 s after each cast)",
+      "kind": "metric_delta",
+      "variant": "disarm_reduced",
+      "label_suffix": "disarm_reduced",
+      "quote": "and reducing the duration of disarm effects against them by $500602s2%.",
+      "trigger_spell": 706805,
+      "gate_spell": 706805,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 13534,
+        "caster": "dummy"
+      },
+      "before_expected": 9000,
+      "expected": 5900,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 28000,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "select_dummy": true,
+      "cast_power": 100,
+      "game_time": {
+        "after": [
+          3050,
+          3250
+        ]
+      },
+      "dummy_casts_at_caster": {
+        "spell": 13534,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 2000,
+        "hit": true
+      },
+      "observe_source": "706805 Standard of Might summons the Standard whose field aura 500602 (APPLY_AREA_AURA_FRIEND, radius index 217) holds on the caster; 500602 Effect[1] SPELL_AURA_MECHANIC_DURATION_MOD (232) MiscValue 3 (disarm) BasePoints -31 (the tooltip $500602s2 reads 30: reduces by 30%). Disarm 13534 (Mechanic 3, Effect[0] aura 67, DmgClass 0, DurationIndex 1 = 10000 ms, Spell.dbc/SpellDuration.dbc) is cast once by the dummy at the armed caster (an ordinary cast, hit 100) in both phases (the before phase is the unreduced control; the 28 s between the phases outlasts the diminishing-returns reset), 2000 ms after the trigger cast (the field aura is held from about 1.5 s); the aura 676 from the dummy is read on the caster at the end of the reduced duration. The remaining duration of the disarm is read about 1000 ms (before) and 1100 ms (after) after the dummy cast: unreduced 10000 - 1000 = 9000, reduced 10000 x (1 - 30/100) - 1100 = 5900, each within 150."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803126,
+      "name": "Wreck Formation (after a forced critical Ram the recast of Hammer of the Law is accepted, refused as not ready without the talent)",
+      "variant": "ram_crit_recast",
+      "label_suffix": "ram_crit_recast",
+      "quote": "Melee critical strikes now have a $h% chance to reset the cooldown of Hammer of the Law.",
+      "trigger_spell": 573211,
+      "gate_spell": 803126,
+      "forced_roll": 803126,
+      "force_crit": "melee",
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        707713
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 300,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 707713
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "expected_gain": -67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "observe_source": "803126 Wreck Formation Effect[0] aura 42 PROC_TRIGGER_SPELL 803127 (Spell.dbc, ProcFlags 4, ProcChance 50); 803127 Effect[0] 195 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of 704418, the first rank of Hammer of the Law (CategoryRecoveryTime 40000 ms; every known rank is reset, SpellEffects.cpp ModifyAscensionCooldown). forced_roll 803126 makes the proc certain, so the 50% chance itself is not measured; the reset is. Hammer of the Law 707713 (CategoryRecoveryTime 40000 ms) is cast for real as the setup cast, then a forced-critical Ram 573211 (forced_roll 803126 makes the proc certain), then 500 ms later a second real cast of Hammer of the Law without a cooldown reset in both phases: cast_failure of 707713 reads 67 (SPELL_FAILED_NOT_READY) without the talent and 0 (accepted) with it.",
+      "after_trigger_casts": [
+        {
+          "spell": 707713,
+          "target": "dummy",
+          "delay_ms": 500,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 3,
+            "value": 100
+          }
+        }
+      ]
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (reputation gain +5% on the caster: the gain of the learn is 50.)",
+      "kind": "metric_delta",
+      "variant": "rep_caster",
+      "label_suffix": "rep_caster",
+      "quote": "Increases the reputation gains of your allies within",
+      "trigger_spell": 60235,
+      "gate_spell": 804661,
+      "target": "caster",
+      "metric": "reputation_gain",
+      "fields": {
+        "id": 72
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804661 Heroic Deeds Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_FRIEND (128) with aura 156 SPELL_AURA_MOD_REPUTATION_GAIN BasePoints 4 + 1 = +5% ($s1), radius index 10 (Spell.dbc). The harness reputation_gain metric reads Player::CalculateReputationGain(REPUTATION_SOURCE_SPELL, level, 1000, faction 72 Stormwind), so the aura adds 50 to a base gain of 1000 (the gain is read, not the absolute value, which carries the server reputation rate). on the caster: the gain of the learn is 50."
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (reputation gain +5% on a grouped ally: the area aura reaches the ally standing 5 yd away.)",
+      "kind": "metric_delta",
+      "variant": "rep_ally",
+      "label_suffix": "rep_ally",
+      "quote": "Increases the reputation gains of your allies within",
+      "trigger_spell": 60235,
+      "gate_spell": 804661,
+      "target": "caster",
+      "metric": "reputation_gain",
+      "fields": {
+        "id": 72
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804661 Heroic Deeds Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_FRIEND (128) with aura 156 SPELL_AURA_MOD_REPUTATION_GAIN BasePoints 4 + 1 = +5% ($s1), radius index 10 (Spell.dbc). The harness reputation_gain metric reads Player::CalculateReputationGain(REPUTATION_SOURCE_SPELL, level, 1000, faction 72 Stormwind), so the aura adds 50 to a base gain of 1000 (the gain is read, not the absolute value, which carries the server reputation rate). on a grouped ally: the area aura reaches the ally standing 5 yd away.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5
+      }
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (reputation gain +5% on a grouped ally 28 yd away, inside the 30 yd radius (radius index 10): gain of 50.)",
+      "kind": "metric_delta",
+      "variant": "rep_ally_in",
+      "label_suffix": "rep_ally_in",
+      "quote": "Increases the reputation gains of your allies within",
+      "trigger_spell": 60235,
+      "gate_spell": 804661,
+      "target": "caster",
+      "metric": "reputation_gain",
+      "fields": {
+        "id": 72
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804661 Heroic Deeds Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_FRIEND (128) with aura 156 SPELL_AURA_MOD_REPUTATION_GAIN BasePoints 4 + 1 = +5% ($s1), radius index 10 (Spell.dbc). The harness reputation_gain metric reads Player::CalculateReputationGain(REPUTATION_SOURCE_SPELL, level, 1000, faction 72 Stormwind), so the aura adds 50 to a base gain of 1000 (the gain is read, not the absolute value, which carries the server reputation rate). on a grouped ally 28 yd away, inside the 30 yd radius (radius index 10): gain of 50.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 28,
+            "expected": 28,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 28 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 28
+      }
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (reputation gain +5% on a grouped ally 33 yd away, outside the 30 yd radius (radius index 10): gain of 0.)",
+      "kind": "metric_delta",
+      "variant": "rep_ally_out",
+      "label_suffix": "rep_ally_out",
+      "quote": "Increases the reputation gains of your allies within",
+      "trigger_spell": 60235,
+      "gate_spell": 804661,
+      "target": "caster",
+      "metric": "reputation_gain",
+      "fields": {
+        "id": 72
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804661 Heroic Deeds Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_FRIEND (128) with aura 156 SPELL_AURA_MOD_REPUTATION_GAIN BasePoints 4 + 1 = +5% ($s1), radius index 10 (Spell.dbc). The harness reputation_gain metric reads Player::CalculateReputationGain(REPUTATION_SOURCE_SPELL, level, 1000, faction 72 Stormwind), so the aura adds 50 to a base gain of 1000 (the gain is read, not the absolute value, which carries the server reputation rate). on a grouped ally 33 yd away, outside the 30 yd radius (radius index 10): gain of 0.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 33,
+            "expected": 33,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 33 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 33
+      }
+    },
+    {
+      "spell": 803895,
+      "name": "Guard (the first melee attack made against the caster after the charge is a critical block)",
+      "kind": "metric_delta",
+      "variant": "crit_block_taken",
+      "label_suffix": "crit_block_taken",
+      "quote": "Rush towards an ally, intercepting the next melee attack made against them and causing you to critically block the next attack against you.",
+      "trigger_spell": 803895,
+      "target": "ally",
+      "metric": "melee_blocks_taken_count",
+      "fields": {
+        "block_kind": "critical"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "observe_source": "803895 Guard Effect[2] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE on the caster, DurationIndex 28 = 5000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 800317 (Tower Formation) set by harness set_aura; Guard is a charge with range index 95 (8 to 25 yd), so the grouped ally stands 12 yd away and the caster is moved back before the cast (the earlier cast_applies_aura entry cast from beside the ally and failed with TOO_CLOSE, 128). The striker (creature 12397, melee_hit_bonus; its swings exceed twice the block value of the caster so a block is partial and its size tells normal from critical) is struck once before the cast to set the block fixture, then melees the caster (attack_after) across the Guard cast; the caster blocks every attack (block 100). melee_blocks_taken_count with block_kind critical (a block of twice the base block value, the harness read critical_block_rate uses) reads 0 in the phase without Guard and 1 in the phase with Guard: the aura crit-blocks the next attack only.",
+      "setup_actor_aura": 800317,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "expected_gain": 1,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 12397,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "disable_regeneration": true
+    },
+    {
+      "spell": 704525,
+      "name": "Into The Fray (the first swing after the Sound of War performs two attacks)",
+      "kind": "metric_delta",
+      "variant": "extra_attack_swing",
+      "label_suffix": "extra_attack_swing",
+      "quote": "Triggering a Sound of War now grants you an additional auto attack on your next swing.",
+      "trigger_spell": 574340,
+      "gate_spell": 704525,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "melee_attack_count",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 3,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704525 Into The Fray: a 572612 cast made without Hero's March / Song of Battle / Battle Drums casts 707904 on the caster (AscensionGuardianResources.cpp:108-110); 707904 Effect[0] SPELL_EFFECT_ADD_EXTRA_ATTACKS. After the Ballad the caster melees the dummy for 1500 ms (one swing of the 2300 ms reference weapon, hit and expertise 10000): its melee_attack_count reads 1 attack in the phase without the talent and, cumulatively, 3 after the talent phase, so the phase performed 2 attacks: the swing and the extra attack of 707904.",
+      "after_trigger_swings": {
+        "ms": 1500,
+        "min_swings": 1
+      }
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums (six instances of damage dealt by the caster trigger five Sounds of War)",
+      "kind": "metric_delta",
+      "variant": "next_five",
+      "label_suffix": "next_five",
+      "quote": "and their damage dealt will trigger a Sound of War for their next 5 instances",
+      "trigger_spell": 803683,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92559
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 500
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        }
+      ],
+      "observe_source": "803683 Battle Drums: three Battle Drum objects (AscensionGuardianDrums.cpp) cast 570759 on friendly player-controlled units within its radius index 32 = 12 yd; they apply it again only when the aura has 15000 ms or less left, at most once a second per unit. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. Six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the Drums for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s, before any re-application (the aura is consumed at the fifth and the drums may cast it again 1000 ms after the first application). The cast count of 572612 by the caster reads 0 before and 5 after the six instances: the sixth triggers none."
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums control (the same six instances of damage without the Drums trigger no Sound of War)",
+      "kind": "metric_delta",
+      "variant": "next_five_control",
+      "label_suffix": "next_five_control",
+      "quote": "and their damage dealt will trigger a Sound of War for their next 5 instances",
+      "trigger_spell": 60235,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92559
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 500
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        }
+      ],
+      "observe_source": "803683 Battle Drums: three Battle Drum objects (AscensionGuardianDrums.cpp) cast 570759 on friendly player-controlled units within its radius index 32 = 12 yd; they apply it again only when the aura has 15000 ms or less left, at most once a second per unit. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. Six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the Drums for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s, before any re-application (the aura is consumed at the fifth and the drums may cast it again 1000 ms after the first application). The cast count of 572612 by the caster reads 0 before and 0 after the same six instances without Battle Drums (60235 is the trigger, 803683 is never cast).",
+      "gate_spell": 803683
+    },
+    {
+      "spell": 704524,
+      "name": "War Drums (the echo strikes 500 ms after its Sound of War)",
+      "kind": "metric_delta",
+      "variant": "echo_delay",
+      "label_suffix": "echo_delay",
+      "quote": "striking an additional time after",
+      "trigger_spell": 572612,
+      "gate_spell": 704524,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572612
+      ],
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 572612,
+        "caster": "caster",
+        "target": "dummy"
+      },
+      "before_expected": 1200,
+      "expected": 500,
+      "tolerance": 100,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        }
+      ],
+      "observe_source": "704524 War Drums: AscensionGuardianResources.cpp HandleAscensionGuardianResourceCast runs on every cast of Sound of War 572612 by a Guardian: with 704524 known, off its cooldown and a 40% roll, it adds a 1000 ms cooldown on 704524 and casts 587253 (Effect[0] 183, BasePoints 499 + 1 = 500 ms, Spell.dbc), which triggers 572612 again. The caster performs 572612 60 times 1200 ms apart (a real cast each, cooldown reset), in both phases. Sound of War damage events on the dummy (spell_damage stream of 572612) are 1200 ms apart without the passive. With it, each echo follows its cause by 500 ms, so the shortest interval is 500 ms; an echo that could echo again would land 500 ms after the echo, 200 ms before the next cause at 1200 ms, which a shortest interval of 500 ms excludes. At least one of the 60 causes echoes with probability 1 - 0.6^60 (about 1 - 5e-14). Claim 186: the shortest interval between the Sound of War damage events is 500 ms, the delay of 587253."
+    },
+    {
+      "spell": 704524,
+      "name": "War Drums (an echo never echoes again: the shortest interval stays 500 ms)",
+      "kind": "metric_delta",
+      "variant": "echo_cooldown",
+      "label_suffix": "echo_cooldown",
+      "quote": "Can only occur once per sec.",
+      "trigger_spell": 572612,
+      "gate_spell": 704524,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572612
+      ],
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 572612,
+        "caster": "caster",
+        "target": "dummy"
+      },
+      "before_expected": 1200,
+      "expected": 500,
+      "tolerance": 100,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        },
+        {
+          "spell": 572612,
+          "target": "dummy",
+          "delay_ms": 1200,
+          "in_before": true
+        }
+      ],
+      "observe_source": "704524 War Drums: AscensionGuardianResources.cpp HandleAscensionGuardianResourceCast runs on every cast of Sound of War 572612 by a Guardian: with 704524 known, off its cooldown and a 40% roll, it adds a 1000 ms cooldown on 704524 and casts 587253 (Effect[0] 183, BasePoints 499 + 1 = 500 ms, Spell.dbc), which triggers 572612 again. The caster performs 572612 60 times 1200 ms apart (a real cast each, cooldown reset), in both phases. Sound of War damage events on the dummy (spell_damage stream of 572612) are 1200 ms apart without the passive. With it, each echo follows its cause by 500 ms, so the shortest interval is 500 ms; an echo that could echo again would land 500 ms after the echo, 200 ms before the next cause at 1200 ms, which a shortest interval of 500 ms excludes. At least one of the 60 causes echoes with probability 1 - 0.6^60 (about 1 - 5e-14). Claim 187: no interval below 500 ms, so no echo of an echo inside the 1000 ms cooldown; the shortest interval with a possible chained echo would be 200 ms."
     }
   ],
   "player_observations": [],
