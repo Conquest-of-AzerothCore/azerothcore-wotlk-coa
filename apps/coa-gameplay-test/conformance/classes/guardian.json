@@ -8730,6 +8730,198 @@
         }
       ],
       "observe_source": "802283 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 BasePoints -41 + 1 = -40 ($s1), RadiusIndex 32 = 12 yd, caster inside its own area (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 660 vs 1100 = 0.60 with the aura cast for real under Tower Formation (set aura 800317)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 706514,
+      "quote": "@s:802629:0@",
+      "observe_spell": 802629,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 30,
+      "name": "Paragon Smash (attack power term 0.37)",
+      "variant": "smash_ap_slope",
+      "label_suffix": "smash_ap_slope",
+      "expected": 0.37,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            707138,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            707138,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.37,
+        "source": "tooltip ${$m1+0+$AP*.37} of Paragon Smash 802629",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Paragon Smash 802629 tooltip ${$m1+0+$AP*.37}: Heavy Blow 503125 ap_slope design (ADR 1504, armor ADR 1539) with Paragon Smash 707138 set in both arms (802629 refuses to cast without it); QA Test +1000 Melee and Ranged AP 10031 at 1000 (control) and 3000 (treatment), spell penetration 823764, non-critical hits.",
+      "observe_source": ""
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "trigger_spell": 802629,
+      "gate_spell": 706514,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_actor_aura": 707138,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Paragon Smash (803432 lasts 10 sec)",
+      "variant": "smash_duration",
+      "label_suffix": "smash_duration",
+      "quote": "@s:802629:0@",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803432
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "expected_gain": 9500,
+      "tolerance": 500,
+      "observe_source": "706514 Paragon known, Paragon Smash aura 707138 set by harness set_aura (the state ten blocks give, AddParagon in AscensionGuardianCompletion.cpp); Paragon Smash 802629 (CasterAura check 707138 in AscensionGuardianAbilities.cpp:117) cast for real at the dummy; Effect[1] triggers 803432 on the caster (Effect[0] aura 51 MOD_BLOCK_PERCENT BasePoints 9 + 1 = 10, Effect[1] aura 42 trigger 712295, DurationIndex 1 = 10000 ms; spell_proc row of 803432 has Charges 5, rev_20260908_05_guardian_completion.sql). "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "trigger_spell": 802629,
+      "gate_spell": 706514,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_actor_aura": 707138,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Paragon Smash (803432 lasts 5 blocks)",
+      "variant": "smash_charges",
+      "label_suffix": "smash_charges",
+      "quote": "@s:802629:0@",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 803432
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "observe_source": "706514 Paragon known, Paragon Smash aura 707138 set by harness set_aura (the state ten blocks give, AddParagon in AscensionGuardianCompletion.cpp); Paragon Smash 802629 (CasterAura check 707138 in AscensionGuardianAbilities.cpp:117) cast for real at the dummy; Effect[1] triggers 803432 on the caster (Effect[0] aura 51 MOD_BLOCK_PERCENT BasePoints 9 + 1 = 10, Effect[1] aura 42 trigger 712295, DurationIndex 1 = 10000 ms; spell_proc row of 803432 has Charges 5, rev_20260908_05_guardian_completion.sql). "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "trigger_spell": 802629,
+      "gate_spell": 706514,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_actor_aura": 707138,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Paragon Smash (block chance +10%)",
+      "variant": "smash_block",
+      "label_suffix": "smash_block",
+      "quote": "@s:802629:0@",
+      "metric": "block_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 15,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "observe_source": "706514 Paragon known, Paragon Smash aura 707138 set by harness set_aura (the state ten blocks give, AddParagon in AscensionGuardianCompletion.cpp); Paragon Smash 802629 (CasterAura check 707138 in AscensionGuardianAbilities.cpp:117) cast for real at the dummy; Effect[1] triggers 803432 on the caster (Effect[0] aura 51 MOD_BLOCK_PERCENT BasePoints 9 + 1 = 10, Effect[1] aura 42 trigger 712295, DurationIndex 1 = 10000 ms; spell_proc row of 803432 has Charges 5, rev_20260908_05_guardian_completion.sql). Block chance read before and after the cast: 5 -> 15."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon Smash (each block cuts Brace by 2 sec)",
+      "variant": "smash_brace",
+      "label_suffix": "smash_brace",
+      "quote": "@s:802629:0@",
+      "trigger_spell": 60235,
+      "gate_spell": 706514,
+      "target": "caster",
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "after_auras": [
+        [
+          803432,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800313
+      },
+      "before_expected": 177000,
+      "expected": 175000,
+      "expected_gain": -2000,
+      "tolerance": 500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "observe_source": "706514 known; Paragon Smash's aura 803432 (set by harness set_aura in the after phase only: the aura Paragon Smash 802629 applies, proven by smash_duration and smash_charges) with its spell_proc row (ProcFlags 40, HitMask block, Charges 5, rev_20260908_05_guardian_completion.sql); 803432 Effect[1] aura 42 triggers 712295 (Spell.dbc), whose Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms on Brace 800313 (RecoveryTime 180000, Tower 800317 set by harness). Both phases cast Brace and take one blocked Speed Slash 2118233 (block 100): Brace's remaining cooldown is 2000 ms shorter with 803432."
     }
   ],
   "player_observations": [],
