@@ -359,6 +359,7 @@ bool Pet::LoadPetFromDB(Player* owner, uint32 petEntry, uint32 petnumber, bool c
     }
 
     SetReactState(petInfo->ReactState);
+    m_charmInfo->SetPlayerReactState(petInfo->ReactState);
     SetCanModifyStats(true);
 
     // set current pet as current
