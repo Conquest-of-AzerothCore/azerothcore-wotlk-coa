@@ -18346,6 +18346,31 @@
       },
       "void_on_cast_failure": true,
       "observe_source": "653280 Magic Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1019, Targets item, cast time 2000 ms (CastingTimeIndex, SpellCastTimes.dbc); the tooltip states 1 hour. A real cast at the worn off-hand shield Ornate Buckler 17190 through trigger_target_item (ADR 1541); item_enchantment reads the temporary enchantment slot 1: 0 before the cast, 1019 3590 s after the enchantment is applied (game time after the cast start 3592000 ms) and 0 at 3610 s, game time stamped. Accelerated only (two-hour cap, ADR 1552)."
+    },
+    {
+      "spell": 300860,
+      "name": "Strength In Unison (21 allies within 20 yd: melee haste capped at +20%)",
+      "kind": "metric_delta",
+      "variant": "cap",
+      "label_suffix": "cap",
+      "quote": "up to a maximum of 20%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300860,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 1916.6667,
+      "expected_gain": -383.3333,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 21
+      },
+      "observe_source": "300860 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE, EffectRadiusIndex 9 = 20 yd (SpellRadius.dbc); the tooltip caps the haste at 20%. The amount is set by aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp DynamicAmount 300860: friendly player-controlled units within the radius, the caster excluded), recalculated every 1000 ms. Inspiration main hand 2027 speed 2300 ms. 21 grouped allies (ADR 1553) stand at the shared spawn with the caster: one more than the cap, so the attack time reads 2300 / 1.20 = 1916.67 ms, not 2300 / 1.21 = 1900.83 ms."
     }
   ],
   "player_observations": [],
