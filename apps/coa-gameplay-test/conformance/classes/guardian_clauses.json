@@ -1987,7 +1987,8 @@
     "spell": 572821,
     "clause": "Play a harrowing melody, dealing ${$m2+0+$AP*.42} Magic damage",
     "labels": [
-      "572821 effect_value e1 #0"
+      "572821 effect_value e1 #0",
+      "572821 behaviour_hit_ratio ap_slope"
     ],
     "kind": "claim",
     "text_source": {
@@ -1999,7 +2000,12 @@
       "ruling": null,
       "spell": 572821,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [],
+    "reason": "T5-1, ADR 1548: stat_slope done_effect 1 (Magic, no armor): spell_damage_done 2000 - 1000 probes 2591 - 1591 and 3431 - 2431, factor 1 in both arms (the probe's own 0.42 attack-power term cancels; the I3 gap was 1591 against 2431 at base 1000). +840.5 and +835.4 per hit against 0.42 x 2000 = 840, ok x2; mutant 0.38 (p03, not kept) alert x2."
   },
   {
     "spell": 572821,
@@ -2391,9 +2397,16 @@
     "spell": 707704,
     "clause": "dealing ${$m2+0+$AP*.33} Physical damage",
     "labels": [
-      "707704 effect_value e1 #0"
+      "707704 effect_value e1 #0",
+      "707704 behaviour_hit_ratio ap_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": null,
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [],
+    "reason": "T5-1, ADR 1548: stat_slope done_effect 1 reads the done factor on the spell path of Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE (spell_damage_done 2000 - 1000 probes, 2217 - 1317 = 900 under Tower Formation 800317 aura 79 -10%), with armor 0.912409: +542.0 per hit in both runs against 0.33 x 2000 x 0.9 x 0.912409 = 541.97, ok x2; mutant 0.30 (p03, not kept) alert x2. spell_bonus_data 707704 ap_bonus 0.33 = tooltip; the R1 0.297 was the melee probe skipping aura 79 (M-6-1)."
   },
   {
     "spell": 707704,
@@ -4704,7 +4717,8 @@
     "spell": 501548,
     "clause": "Charge an enemy, dealing ${$m2+0+$AP*0.09996} Physical damage",
     "labels": [
-      "501548 effect_value e1 #0"
+      "501548 effect_value e1 #0",
+      "501548 behaviour_hit_ratio ap_slope"
     ],
     "kind": "claim",
     "text_source": {
@@ -4716,7 +4730,12 @@
       "ruling": null,
       "spell": 501548,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04",
+    "dropped_labels": [],
+    "reason": "T5-5, ADR 1549 with ADR 1548: hit_ratio relocate_before_cast dx -10 with the dummy 12 yd away (SpellRange 95, 8-25 yd; the Effect[0] charge leaves the caster adjacent, R1 gap TOO_CLOSE), stat_slope done_effect 1 (DmgClass 1 with an attack-power row; factor 1, 2140 - 1140 and 2340 - 1340) and armor 0.912409: +182 per hit in both runs against 0.09996 x 2000 x 0.912409 = 182.41, ok x2; mutant 0.09 (p05, not kept) alert x2."
   },
   {
     "spell": 501548,
