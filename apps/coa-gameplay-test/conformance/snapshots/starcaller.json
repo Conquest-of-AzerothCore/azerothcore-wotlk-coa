@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "6c93ee93f689841a383f2971815b9b6520435d50888770eeae8a07784b3d1f7e",
+        "manifest.json": "2b7c7b09365f2a1a6c7e46c38e1b24e2f2abc98150b0ce0c08794bdf178a3b28",
         "scenarios/conformance-starcaller-behaviour-300237-metric-delta-favor-hand.json": "7334463a3ae3dfa58e398bbca65ceabd3e6435dd42b1ebfff8e5701139a69594",
         "scenarios/conformance-starcaller-behaviour-300237-metric-delta-favor-touch.json": "0a81aef47cdf45a41a17d0f9b521f8377f03ded0bed372acb5e1b110085a95ff",
         "scenarios/conformance-starcaller-behaviour-300249-metric-delta-ranged-haste.json": "1151a7c258a8b3ae2107ac19f070dc8bbeeb6f726a8496016cb247d5a4e2fc4a",
@@ -1350,8 +1350,8 @@
         "scenarios/conformance-starcaller-behaviour-804381-metric-delta-blanket-block.json": "5583bc4ad0daafae861d4b177186354a81e579bfcf38fc703291ff631e890a96",
         "scenarios/conformance-starcaller-behaviour-804381-metric-delta-blanket-value.json": "89114652945c03b7e3c15e14bd08a3d16c3dd1c8f995206ee95dac8202fa5703",
         "scenarios/conformance-starcaller-behaviour-804385-cast-applies-aura-aegis-plus3.json": "13b8a9f1e696dd6774c77aafb448f254d69d4df2a7230dd33e91350453d7e41b",
-        "scenarios/conformance-starcaller-behaviour-804386-metric-delta-player-stuck-gone.json": "2c452d4b6a72d108145910a86ce48a73fb021b93b3c4f2edd7917b9d08303343",
-        "scenarios/conformance-starcaller-behaviour-804386-metric-delta-player-stuck-present.json": "3424cb81ac6519f35d21de0337198b8533f6983a89071fb73227d6dc2085c3d3",
+        "scenarios/conformance-starcaller-behaviour-804386-metric-delta-player-stuck-gone.json": "c444ab11cf19484e3efb7f7814a667e7e19486ce2c89cf9304db671dc987aa9d",
+        "scenarios/conformance-starcaller-behaviour-804386-metric-delta-player-stuck-present.json": "ba8b5a5698fc0791f67f6a5b4b8ebada7c7a4e2dd435f08f615c2a5de8d7180d",
         "scenarios/conformance-starcaller-behaviour-804386-metric-delta-taunt.json": "6ff264bfbd8a8f321cf52e69c2ed32df56cd4947d4b7ff31b252ab8c9fda534c",
         "scenarios/conformance-starcaller-behaviour-804469-metric-delta-burn-gone.json": "c957468b8ba8222b69f14bec007f74a1ffc34869e26eed6968dd7c6797b12648",
         "scenarios/conformance-starcaller-behaviour-804469-metric-delta-burn-present.json": "11180b93ba7fc2a9fe2c3e0e29570077a2485f195407f55e3d9f96d208014f87",
@@ -1527,7 +1527,7 @@
         "scenarios/conformance-starcaller-behaviour-806816-metric-delta-cradle-heal.json": "b5c46ca83708be272232c44e6cbf144b1228f6522bd5913b9aff704c2a69104b",
         "scenarios/conformance-starcaller-behaviour-806816-metric-delta-cradle-present.json": "60cd23391b10d0ceead22f2948b6ea9123ec22ec69fd1bd4449dd56461e7c2d2",
         "scenarios/conformance-starcaller-behaviour-806816-metric-delta-cradle-ticks.json": "0a65e9e6f63a1397b000306787e307bbf31d539f0767e259bfafdcadea327d54",
-        "scenarios/conformance-starcaller-behaviour-806816-metric-delta-heal-reduction.json": "e03f1c7e3e074bce3ae58b4bb95feb108ae03a67a2ba8da30cb14ab3f1223035",
+        "scenarios/conformance-starcaller-behaviour-806816-metric-delta-heal-reduction.json": "ad2915edaf3cebdd484db033f2410a94d9a4654de186ed1a6fc6660b7c068f15",
         "scenarios/conformance-starcaller-behaviour-806816-metric-delta-weapon-damage-ap.json": "91102d8f75437782fce3b637a79da3087124961c18dab233b9b8af4f799be61b",
         "scenarios/conformance-starcaller-behaviour-806816-metric-delta-weapon-damage-armor.json": "b28c72b09db7db01e4495005e945068772793bfd537dc0a28c16913c2c85015f",
         "scenarios/conformance-starcaller-behaviour-806816-metric-delta-weapon-damage.json": "31f62cf7dd1d8093c7f9c76b06271395ad880201f00ab0a65fb9b713e02f86f0",
