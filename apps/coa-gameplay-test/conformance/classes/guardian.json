@@ -9723,6 +9723,65 @@
       "weapon_set": "Gladiator Polearm Bare",
       "gate_timing": "start",
       "trigger_only_after": true
+    },
+    {
+      "spell": 704514,
+      "name": "Close Combat (Guard cooldown 45 s -> 35 s)",
+      "kind": "metric_delta",
+      "variant": "guard_cooldown",
+      "label_suffix": "guard_cooldown",
+      "quote": "Removes the shared cooldown of your Standards and reduces the cooldown of Guard by $/1000;s2 sec.",
+      "trigger_spell": 803895,
+      "gate_spell": 704514,
+      "target": "ally",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803895
+      },
+      "before_expected": 44700,
+      "expected": 34700,
+      "expected_gain": -10000,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 46000,
+      "void_on_cast_failure": true,
+      "observe_source": "704514 Close Combat Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -5001 + 1 = -5000 ms on EffectSpellClassMask word 2 524304 = SpellFamilyFlags[2] of the Standards (Standard of Valiance 800319 CategoryRecoveryTime 5000 ms, category 1254), Effect[1] the same aura BasePoints -10001 + 1 = -10000 ms ($/1000;s2 = 10 sec) on word 0 67108864 = SpellFamilyFlags[0] of Guard 803895 (RecoveryTime 45000 ms) (Spell.dbc). Tower Formation 800317 set (Guard's CasterAuraSpell), a real Guard at the grouped ally 12 yd away, cooldown_ms of 803895 read 300 ms later before and after a real learn of 704514: 45000 - 300 and 35000 - 300 (the read follows the cast by the wait).",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 800317,
+      "cast_power": 100
+    },
+    {
+      "spell": 704514,
+      "name": "Close Combat (the Standards' shared cooldown is removed)",
+      "kind": "metric_delta",
+      "variant": "standard_shared",
+      "label_suffix": "standard_shared",
+      "quote": "Removes the shared cooldown of your Standards and reduces the cooldown of Guard by $/1000;s2 sec.",
+      "trigger_spell": 800319,
+      "gate_spell": 704514,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800346
+      },
+      "before_expected": 4700,
+      "expected": 0,
+      "expected_gain": -4700,
+      "tolerance": 600,
+      "wait_ms": 300,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "704514 Close Combat Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -5001 + 1 = -5000 ms on EffectSpellClassMask word 2 524304 = SpellFamilyFlags[2] of the Standards (Standard of Valiance 800319 CategoryRecoveryTime 5000 ms, category 1254), Effect[1] the same aura BasePoints -10001 + 1 = -10000 ms ($/1000;s2 = 10 sec) on word 0 67108864 = SpellFamilyFlags[0] of Guard 803895 (RecoveryTime 45000 ms) (Spell.dbc). A real Standard of Valiance 800319 starts the 5 s category cooldown shared by the Standards; cooldown_ms of Standard of Supremacy 800346 read 300 ms later: 5000 - 300 before the learn of 704514 and 0 after (the -5000 ms flat modifier empties the shared cooldown).",
+      "cast_power": 100
     }
   ],
   "player_observations": [],
