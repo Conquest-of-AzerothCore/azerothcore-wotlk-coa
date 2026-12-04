@@ -103,7 +103,7 @@
     { "action": "assert", "label": "SETUP: Primordial Blast hit d1", "actor": "rm", "metric": "spell_damage_count", "spell": 800732, "target": "d1", "equals": 1, "within_ms": 3000 },
     { "action": "wait", "ms": 500 },
     { "action": "assert", "label": "SETUP: triggered Clanlord's Totem 560529 also fired on Primordial Blast", "actor": "rm", "metric": "spell_damage_count", "spell": 560529, "target": "d1", "relative_to": "totem_codex", "min": 1 },
-    { "action": "assert", "label": "SETUP: Body of Lightning chained to multiple targets", "actor": "rm", "metric": "spell_damage_count", "spell": 800406, "min": 2 },
+    { "action": "assert", "label": "SETUP: Body of Lightning chained to multiple targets", "actor": "rm", "metric": "spell_damage_count", "spell": 800406, "min": 2, "max": 3 },
     { "action": "assert", "label": "POSITIVE CONTROL: Fire Palm Sigil fired once and consumed", "actor": "rm", "metric": "spell_cast_count", "spell": 807012, "equals": 1 },
     { "action": "assert", "label": "Fire Palm Sigil removed", "actor": "rm", "metric": "aura", "spell": 534803, "equals": 0 },
     { "action": "assert", "label": "DISCRIMINATING: Earthen Codex spent exactly 1 charge (neither 560529, 800406, nor 807012 stole charges)", "actor": "rm", "metric": "aura_charges", "spell": 707730, "equals": 2 },
@@ -231,6 +231,26 @@
     { "action": "set_power", "actor": "rm", "power": 0, "value": 2000 },
     { "action": "cast", "actor": "rm", "spell": 800732, "target": "d1" },
     { "action": "assert", "label": "POSITIVE CONTROL: direct Primordial Blast triggers Wind Palm Sigil once", "actor": "rm", "metric": "spell_cast_count", "spell": 807826, "equals": 1, "within_ms": 3000 },
-    { "action": "assert", "actor": "rm", "metric": "aura", "spell": 807013, "equals": 0 }
+    { "action": "assert", "actor": "rm", "metric": "aura", "spell": 807013, "equals": 0 },
+
+    { "action": "learn", "actor": "rm", "spell": 674 },
+    { "action": "add_item", "actor": "rm", "item": 2092, "count": 1 },
+    { "action": "equip", "actor": "rm", "item": 2092, "slot": 16 },
+    { "action": "learn", "actor": "rm", "spell": 712299 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_aura", "actor": "rm", "spell": 500288, "stacks": 1 },
+    { "action": "assert", "actor": "rm", "metric": "aura", "spell": 808089, "equals": 1, "within_ms": 1000 },
+    { "action": "reset_cooldown", "actor": "rm", "spell": 534803 },
+    { "action": "set_power", "actor": "rm", "power": 0, "value": 2000 },
+    { "action": "cast", "label": "Activate Fire Palm Sigil for Runic Brand control", "actor": "rm", "spell": 534803 },
+    { "action": "assert", "actor": "rm", "metric": "aura_charges", "spell": 534803, "equals": 1, "within_ms": 3000 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "snapshot", "actor": "rm", "metric": "spell_cast_count", "spell": 807012, "save_as": "fire_sigil_rb_before" },
+    { "action": "snapshot", "actor": "rm", "metric": "spell_damage_count", "spell": 712322, "save_as": "rb_hit_before" },
+    { "action": "set_power", "actor": "rm", "power": 0, "value": 2000 },
+    { "action": "cast", "label": "POSITIVE CONTROL: Runic Brand (712299 -> 712322 SPELL_ATTR3_NOT_A_PROC) triggers Fire Palm Sigil", "actor": "rm", "spell": 712299, "target": "d1" },
+    { "action": "assert", "actor": "rm", "metric": "spell_damage_count", "spell": 712322, "relative_to": "rb_hit_before", "min": 1, "within_ms": 3000 },
+    { "action": "assert", "actor": "rm", "metric": "spell_cast_count", "spell": 807012, "relative_to": "fire_sigil_rb_before", "equals": 1, "within_ms": 1500 },
+    { "action": "assert", "actor": "rm", "metric": "aura", "spell": 534803, "equals": 0 }
   ]
 }

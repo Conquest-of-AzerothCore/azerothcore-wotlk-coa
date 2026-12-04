@@ -316,7 +316,7 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
-        if (info->SpellFamilyName != 37)
+        if (!info || info->SpellFamilyName != 37)
             return;
         if (info->Id == SPELL_SAVAGE_FRENZY)
         {
@@ -365,7 +365,7 @@ public:
         }
         if (IsSeismicWave(info->Id) && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_SCHOOL_DAMAGE)
             info->Effects[EFFECT_1].RadiusEntry = info->Effects[EFFECT_0].RadiusEntry;
-        if (info->Id == SPELL_WILDCLAW_OFFHAND)
+        if (info->Id == SPELL_WILDCLAW_OFFHAND || info->Id == 500693 || info->Id == 806186 || info->Id == 803140)
             info->AttributesEx3 |= SPELL_ATTR3_NOT_A_PROC;
     }
 };

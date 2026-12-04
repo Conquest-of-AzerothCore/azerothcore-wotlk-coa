@@ -3,7 +3,7 @@
   "name": "Sun Cleric: five Vows ignore external triggered procs while preserving Sunslam ticks",
   "contract": [
     "Clearing PROC_ATTR_TRIGGERED_CAN_PROC (AttributesMask & ~2) on all five done-event Sun Cleric Vows (Radiance 803489, Dawn 803491, Grace 803719, Eclipse 807435, Valkyr 807749) stops triggered procs like Barbarian's Clanlord's Totem Frost hit (560530 -> 560529) and Shadowhide Strike (312916) from generating Solar Power, triggering Vow helpers, or spending Dawn Fulfillment charges.",
-    "Stamping SPELL_ATTR3_NOT_A_PROC on Sunslam's triggered strikes (805639/807447) preserves full Sunslam and Radiant Flame (807058, already SPELL_ATTR3_NOT_A_PROC in DBC) Vow interaction and Dawn Fulfillment: a complete 4000 ms Sunslam channel (EffectAmplitude 1000 ms) deals 4 ticks of 805639, fulfills Valkyr into 4 MH (506824) and 4 OH (506823) hits with zero proc cascade, and consumes 1 Dawn charge (9 -> 8)."
+    "Stamping SPELL_ATTR3_NOT_A_PROC on Sunslam's triggered strikes (805639/807447) and Sun Cleric contract strikes (570034/804252/680701; Radiant Flame 807058 already has it in DBC) preserves full Vow interaction and Dawn Fulfillment: a complete 4000 ms Sunslam channel deals 4 ticks of 805639, fulfills Valkyr into 4 MH (506824) and 4 OH (506823) hits with zero proc cascade while consuming 1 Dawn charge (9 -> 8), and Blessing of Absolution (804249 -> 804252) fulfills Vow of Radiance (803489 -> 803490) while consuming 1 Dawn charge (8 -> 7)."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -186,6 +186,21 @@
     { "action": "assert", "label": "All four Sunslam 805639 ticks landed", "actor": "cleric", "metric": "spell_damage_count", "spell": 805639, "target": "d1", "equals": 4 },
     { "action": "assert", "label": "POSITIVE CONTROL: Sunslam 805639 (SPELL_ATTR3_NOT_A_PROC) fulfills Valkyr MH once per tick without cascading", "actor": "cleric", "metric": "spell_damage_count", "spell": 506824, "target": "d1", "equals": 4 },
     { "action": "assert", "label": "POSITIVE CONTROL: Sunslam 805639 fulfills Valkyr OH once per tick without cascading", "actor": "cleric", "metric": "spell_damage_count", "spell": 506823, "target": "d1", "equals": 4 },
-    { "action": "assert", "label": "POSITIVE CONTROL: only the channeled Sunslam cast consumed 1 Dawn charge (9 -> 8)", "actor": "cleric", "metric": "aura_charges", "spell": 807440, "equals": 8 }
+    { "action": "assert", "label": "POSITIVE CONTROL: only the channeled Sunslam cast consumed 1 Dawn charge (9 -> 8)", "actor": "cleric", "metric": "aura_charges", "spell": 807440, "equals": 8 },
+
+    { "action": "learn", "actor": "cleric", "spell": 804249 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "cleric", "power": 0, "value": 2000 },
+    { "action": "cast", "label": "Take Vow of Radiance for Blessing of Absolution positive control", "actor": "cleric", "spell": 803489 },
+    { "action": "assert", "actor": "cleric", "metric": "aura", "spell": 803489, "equals": 1, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_aura", "actor": "cleric", "spell": 804247, "stacks": 1 },
+    { "action": "set_power", "actor": "cleric", "power": 0, "value": 2000 },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_damage_count", "spell": 804252, "save_as": "abs_before" },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_cast_count", "spell": 803490, "save_as": "rad_before_abs" },
+    { "action": "cast", "label": "POSITIVE CONTROL: Blessing of Absolution (804249 -> 804252 SPELL_ATTR3_NOT_A_PROC) fulfills Vow of Radiance", "actor": "cleric", "spell": 804249, "target": "cleric" },
+    { "action": "assert", "actor": "cleric", "metric": "spell_damage_count", "spell": 804252, "relative_to": "abs_before", "min": 1, "within_ms": 3000 },
+    { "action": "assert", "actor": "cleric", "metric": "spell_cast_count", "spell": 803490, "relative_to": "rad_before_abs", "min": 1, "within_ms": 1500 },
+    { "action": "assert", "actor": "cleric", "metric": "aura_charges", "spell": 807440, "equals": 7 }
   ]
 }
