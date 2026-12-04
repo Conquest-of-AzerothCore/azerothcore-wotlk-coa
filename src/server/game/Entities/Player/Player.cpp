@@ -3618,21 +3618,20 @@ void Player::_learnSpell(uint32 spellId, bool temporary, bool learnFromSkill, bo
     bool const added = addSpell(spellId, specMask, true, temporary, learnFromSkill || !announce);
     if (added)
     {
+        uint32 const replacementBeforeHook = GetTemporarySpellReplacement(spellId);
         sScriptMgr->OnPlayerLearnSpell(this, spellId);
+        uint32 const replacementAfterHook = GetTemporarySpellReplacement(spellId);
 
         // pussywizard: a system message "you have learnt spell X (rank Y)"
         // Player::_addSpell already sent this packet for a temporary learn that did not come from a skill line,
         // and Player::removeSpell answers such a grant with a single SMSG_REMOVED_SPELL. Announcing it twice
         // leaves the client one extra copy of the spell per grant/revoke cycle, which both hides the real
         // spellbook entry behind duplicates and keeps the client believing a revoked spell is still known.
-        if (announce && IsInWorld() && (!temporary || learnFromSkill))
-        {
-            uint32 const replacement = GetTemporarySpellReplacement(spellId);
-            bool const artificersWandReplacement = replacement != spellId &&
-                (replacement == 561284 || (replacement >= 561354 && replacement <= 561357));
-            if (!artificersWandReplacement)
-                SendLearnPacket(spellId, true);
-        }
+        // A temporary replacement that the learn hook sets up reaches the client as SMSG_SUPERCEDED_SPELL;
+        // announcing the original as well leaves both rows in the spellbook until relog.
+        bool const supersededByHook = replacementAfterHook != spellId && replacementAfterHook != replacementBeforeHook;
+        if (announce && IsInWorld() && (!temporary || learnFromSkill) && !supersededByHook)
+            SendLearnPacket(spellId, true);
     }
 
     // pussywizard: rank stuff at the end!

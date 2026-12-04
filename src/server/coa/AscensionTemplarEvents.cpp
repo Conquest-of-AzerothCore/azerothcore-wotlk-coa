@@ -33,7 +33,7 @@ class aura_ascension_templar_event : public AuraScript
         if (id == 801482 || id == 801483)
             return outgoing && damage && event.GetActionTarget() != player &&
                    (id != 801483 || !player->HasAura(801482));
-        bool const legacyHeal = (id == 680397 || id == 705298) && info && info->Id == 707302;
+        bool const legacyHeal = (id == 680397 && heal) || (id == 705298 && info && info->Id == 707302);
         bool const consecratedZealotry = (id == 801441 || (id >= 803890 && id <= 803893)) && info && info->Id == 801450;
         if (State(player).event && !legacyHeal && !consecratedZealotry)
             return false;
