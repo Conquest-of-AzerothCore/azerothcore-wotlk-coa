@@ -22,6 +22,8 @@ using namespace Ascension::BattleResurrection;
 
 constexpr char const* BudgetKey = "AscensionBattleResurrection";
 constexpr char const* NoChargesMessage = "No battle resurrections left.";
+constexpr uint32 WorldStateCounterShown = 6000;
+constexpr uint32 WorldStateChargesLeft = 6001;
 
 std::mutex& OverridesLock()
 {
@@ -39,7 +41,21 @@ struct InstanceBudget final : DataMap::Base
 {
     Budget budget;
     bool mythicPlus = false;
+    bool counterShown = false;
 };
+
+void SendCounter(Player* player, InstanceBudget const* state)
+{
+    bool const shown = state && state->counterShown;
+    player->SendUpdateWorldState(WorldStateCounterShown, shown ? 1 : 0);
+    if (shown)
+        player->SendUpdateWorldState(WorldStateChargesLeft, state->budget.Remaining());
+}
+
+void SendCounter(Map* map, InstanceBudget const* state)
+{
+    map->DoForAllPlayers([state](Player* player) { SendCounter(player, state); });
+}
 
 bool IsBattleResurrection(Spell const* spell)
 {
@@ -105,12 +121,45 @@ public:
         if (!state || !state->budget.Consume())
             return;
 
+        if (state->counterShown)
+            SendCounter(caster->GetMap(), state);
+
         std::string const text = Acore::StringFormat("{} used a battle resurrection: {} of {} left.",
             caster->GetName(), state->budget.Remaining(), state->budget.Total());
         caster->GetMap()->DoForAllPlayers([&text](Player* player)
         {
             ChatHandler(player->GetSession()).SendNotification(text);
         });
+    }
+};
+
+class AscensionBattleResurrectionCounterMap final : public AllMapScript
+{
+public:
+    AscensionBattleResurrectionCounterMap() : AllMapScript("AscensionBattleResurrectionCounterMap",
+        {ALLMAPHOOK_ON_MAP_UPDATE}) { }
+
+    void OnMapUpdate(Map* map, uint32) override
+    {
+        InstanceBudget* state = map->CustomData.Get<InstanceBudget>(BudgetKey);
+        if (!state || !state->counterShown || CoARaidEncounterInProgress(map))
+            return;
+
+        state->counterShown = false;
+        SendCounter(map, state);
+    }
+};
+
+class AscensionBattleResurrectionCounterPlayer final : public PlayerScript
+{
+public:
+    AscensionBattleResurrectionCounterPlayer() : PlayerScript("AscensionBattleResurrectionCounterPlayer",
+        {PLAYERHOOK_ON_UPDATE_ZONE}) { }
+
+    void OnPlayerUpdateZone(Player* player, uint32, uint32) override
+    {
+        Map* map = player->FindMap();
+        SendCounter(player, map ? map->CustomData.Get<InstanceBudget>(BudgetKey) : nullptr);
     }
 };
 }
@@ -138,12 +187,18 @@ void Ascension::BattleResurrection::StartMythicPlusRun(Map* map)
 void Ascension::BattleResurrection::StartEncounter(Map* map, uint32 bossId)
 {
     InstanceBudget* state = map->CustomData.GetDefault<InstanceBudget>(BudgetKey);
-    if (!state->mythicPlus)
-        state->budget.Start(EncounterCharges(map->GetId(), bossId, map->GetPlayersCountExceptGMs()));
+    if (state->mythicPlus)
+        return;
+
+    state->budget.Start(EncounterCharges(map->GetId(), bossId, map->GetPlayersCountExceptGMs()));
+    state->counterShown = true;
+    SendCounter(map, state);
 }
 
 void AddSC_AscensionBattleResurrection()
 {
     new AscensionBattleResurrectionEncounters();
     new AscensionBattleResurrectionSpells();
+    new AscensionBattleResurrectionCounterMap();
+    new AscensionBattleResurrectionCounterPlayer();
 }
