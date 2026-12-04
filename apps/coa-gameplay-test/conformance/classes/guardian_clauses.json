@@ -3605,12 +3605,13 @@
     "clause": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
     "labels": [
       "707137 behaviour_metric_delta block_raised",
-      "707137 behaviour_metric_delta block_no_raise"
+      "707137 behaviour_metric_delta block_no_raise",
+      "707137 behaviour_metric_delta block_tower_only"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19"
+    "source_prove": "f2-f01"
   },
   {
     "spell": 707170,
@@ -5157,9 +5158,12 @@
     "spell": 803134,
     "clause": "Your Pulverize and Ram now have a $h% chance to reset the cooldown of Raise Shield.",
     "labels": [
-      "803134 effect_value #0"
+      "803134 behaviour_metric_delta proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i8-374"
   },
   {
     "spell": 803417,

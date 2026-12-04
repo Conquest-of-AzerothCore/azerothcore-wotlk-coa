@@ -12763,9 +12763,9 @@
         "metric": "spell_cast_count",
         "spell": 520284
       },
-      "cycles": 64,
+      "cycles": 200,
       "unlearned_cycles": 2,
-      "trials_per_cycle": 3,
+      "trials_per_cycle": 1,
       "parts": 6,
       "streams": 8,
       "isolation": {
