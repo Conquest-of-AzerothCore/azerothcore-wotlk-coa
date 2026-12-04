@@ -11,6 +11,8 @@
     "src/server/coa/AscensionAmmunitionData.h",
     "src/server/coa/AscensionArenaQueue.cpp",
     "src/server/coa/AscensionArenaReadyCrystal.cpp",
+    "src/server/coa/AscensionAsyncCharacterSave.cpp",
+    "src/server/coa/AscensionAsyncCharacterSave.h",
     "src/server/coa/AscensionAuraAmounts.cpp",
     "src/server/coa/AscensionAuraAmounts.h",
     "src/server/coa/AscensionAverageItemLevel.h",

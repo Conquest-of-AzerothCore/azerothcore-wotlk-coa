@@ -22,6 +22,7 @@
     { "action": "gossip_hello", "actor": "rider", "target": "chromie", "label": "Speak to Chromie" },
     { "action": "gossip_select", "actor": "rider", "option": 0, "label": "I would like to prestige!" },
     { "action": "assert", "label": "Back to level 1", "actor": "rider", "metric": "level", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "Prestige save and gear mail completed", "actor": "rider", "metric": "system_message_contains", "text": "Chromie winds back time. Prestige 1:", "equals": 1, "within_ms": 5000 },
 
     { "action": "snapshot", "actor": "rider", "metric": "mail_count", "save_as": "mail_before_second_20" },
     { "action": "set_level", "actor": "rider", "value": 20, "label": "Relevel through 20 again inside the same prestige cycle" },
