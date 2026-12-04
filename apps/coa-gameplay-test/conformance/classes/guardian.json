@@ -11618,6 +11618,1119 @@
         },
         "increments": true
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705369,
+      "name": "Knight's Conviction 705369 (Raise Shield block value +25%)",
+      "variant": "raise_shield",
+      "label_suffix": "raise_shield",
+      "quote": "Increases the block value provided by Raise Shield by $s1%",
+      "trigger_spell": 500168,
+      "gate_spell": 705369,
+      "target": "caster",
+      "metric": "block_value",
+      "fields": {},
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "before_expected": 144,
+      "expected": 162,
+      "expected_gain": 18,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 4600,
+      "void_on_cast_failure": true,
+      "observe_source": "705369 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 23 (SPELLMOD_EFFECT3) BasePoints 24 + 1 = 25 ($s1) on Raise Shield 500168 (Spell.dbc), whose Effect[2] is aura 150 MOD_SHIELD_BLOCKVALUE_PCT 100: the percent becomes 125. Block value read after a real Raise Shield cast (Tower Formation 800317 set by harness set_aura): 72 x 2.0 = 144 before, 72 x 2.25 = 162 after the learn (Raise Shield block_value pass 1 entry reads 72 -> 144)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707815,
+      "name": "Knight's Conviction 707815 (Raise Shield block value +50%)",
+      "variant": "raise_shield",
+      "label_suffix": "raise_shield",
+      "quote": "Increases the block value provided by Raise Shield by $s1%",
+      "trigger_spell": 500168,
+      "gate_spell": 707815,
+      "target": "caster",
+      "metric": "block_value",
+      "fields": {},
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "before_expected": 144,
+      "expected": 180,
+      "expected_gain": 36,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 4600,
+      "void_on_cast_failure": true,
+      "observe_source": "707815 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 23 (SPELLMOD_EFFECT3) BasePoints 49 + 1 = 50 ($s1) on Raise Shield 500168 (Spell.dbc), whose Effect[2] is aura 150 MOD_SHIELD_BLOCKVALUE_PCT 100: the percent becomes 150. Block value read after a real Raise Shield cast (Tower Formation 800317 set by harness set_aura): 72 x 2.0 = 144 before, 72 x 2.5 = 180 after the learn (Raise Shield block_value pass 1 entry reads 72 -> 144)."
+    },
+    {
+      "spell": 92105,
+      "name": "Footman's Calling (damage taken -10% under Tower Formation)",
+      "kind": "taken_hit",
+      "variant": "tower",
+      "label_suffix": "tower",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "Your damage taken is reduced by $807728s1% while Tower Formation or Line Formation is active.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            92105
+          ],
+          "auras": [
+            [
+              800317,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807728,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            92105
+          ],
+          "opening_casts": [
+            [
+              800317,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807728,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "92105 grants 807728 when Tower 800317 or Line 803130 Formation is cast (AscensionClassMechanics.cpp:253-258); AscensionGuardianResources.cpp:56-62 turns 807728 Effect[0] into aura 87 MOD_DAMAGE_PERCENT_TAKEN all schools, BasePoints -11 + 1 = -10 ($807728s1). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 990 vs 1100 = 0.90."
+    },
+    {
+      "spell": 92105,
+      "name": "Footman's Calling (damage taken -10% under Line Formation)",
+      "kind": "taken_hit",
+      "variant": "line",
+      "label_suffix": "line",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "Your damage taken is reduced by $807728s1% while Tower Formation or Line Formation is active.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            92105
+          ],
+          "auras": [
+            [
+              803130,
+              1
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807728,
+              "equals": 0
+            }
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            92105
+          ],
+          "opening_casts": [
+            [
+              803130,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807728,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "92105 grants 807728 when Tower 800317 or Line 803130 Formation is cast (AscensionClassMechanics.cpp:253-258); AscensionGuardianResources.cpp:56-62 turns 807728 Effect[0] into aura 87 MOD_DAMAGE_PERCENT_TAKEN all schools, BasePoints -11 + 1 = -10 ($807728s1). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 990 vs 1100 = 0.90."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 707621,
+      "name": "High Guard 707621 (Raise Shield grants High Guard 504586 for 15 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "@s:504586:0@",
+      "expected_ms": 15000,
+      "applied_aura": 504586,
+      "target": "caster",
+      "cast_spell": 500168,
+      "cast_target": "caster",
+      "caster_auras": [
+        800317
+      ],
+      "observe_source": "707621 Effect[0] aura 42 PROC_TRIGGER_SPELL 504586 (Spell.dbc), 504586 DurationIndex 8 = SpellDuration.dbc 15000 ms. Raise Shield 500168 cast for real with Tower Formation 800317 set; the aura is read at the DBC end and after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 803830,
+      "name": "Hold the Line 803830 (immunity lasts 15 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+      "expected_ms": 15000,
+      "applied_aura": 803830,
+      "target": "caster",
+      "cast_spell": 803830,
+      "cast_target": "caster",
+      "caster_auras": [
+        803130
+      ],
+      "observe_source": "803830 Hold the Line DurationIndex 8 = SpellDuration.dbc 15000 ms, Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster (Spell.dbc), CasterAuraSpell 803130 (Line Formation) set by harness. The aura on the caster is read at the DBC end and after it; the immunities themselves are not measured (no fixture spells of those mechanics)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 804892,
+      "name": "Refuse To Die (Advance resets Raise Shield)",
+      "quote": "Casting Advance now resets the cooldown of Raise Shield.",
+      "gated_spell": 500168,
+      "resource": "cooldown",
+      "reduction": 25000,
+      "target": "dummy",
+      "after_casts": [
+        [
+          503350,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "resets": true,
+      "margin_ms": 2000,
+      "cast_auras": [
+        {
+          "spell": 500168,
+          "auras": [
+            800317
+          ],
+          "reason": "Raise Shield 500168 has CasterAuraSpell 800317 (Tower Formation): a precondition of every cast (Spell.dbc)."
+        },
+        {
+          "spell": 503350,
+          "auras": [
+            803130
+          ],
+          "reason": "Advance 503350 has CasterAuraSpell 803130 (Line Formation): a precondition of every cast (Spell.dbc)."
+        }
+      ],
+      "observe_source": "804892 Effect[0] aura 42 PROC_TRIGGER_SPELL 807191 (Spell.dbc); AscensionClassMechanics.cpp:1531 casts 807191 when Advance is cast with 804892 known. Raise Shield 500168 RecoveryTime 25000 ms (Spell.dbc). Raise Shield is primed, Advance is cast 2000 ms later, Raise Shield is attempted 500 ms after it: refused (NOT_READY 67) without the talent, through with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803126,
+      "trigger_spell": 803936,
+      "gate_spell": 803126,
+      "target": "caster",
+      "cast_power": 100,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "name": "Wreck Formation (Standard of Valiance: attack power +10%)",
+      "variant": "valiance_ap",
+      "label_suffix": "valiance_ap",
+      "quote": "Casting$?s803420[ Hammer of Kings][ Standard of Valiance] now increases your attack power by $803416s1% for $803416d.",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 1,
+      "expected_ratio": 1.1,
+      "expected": 1.1,
+      "tolerance": 0.01,
+      "observe_source": "803126 Wreck Formation known: AscensionClassMechanics.cpp:1569-1572 casts 803416 (Effect[0] aura 166 MOD_ATTACK_POWER_PCT BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms, Spell.dbc) on the caster when Standard of Valiance 803936 is cast. Attack power read right after a real Standard of Valiance cast, before and after the learn of 803126: ratio 1.1."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803126,
+      "trigger_spell": 803936,
+      "gate_spell": 803126,
+      "target": "caster",
+      "cast_power": 100,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "name": "Wreck Formation (Standard of Valiance: 803416 lasts 15 sec)",
+      "variant": "valiance_duration",
+      "label_suffix": "valiance_duration",
+      "quote": "Casting$?s803420[ Hammer of Kings][ Standard of Valiance] now increases your attack power by $803416s1% for $803416d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803416
+      },
+      "before_expected": 0,
+      "expected": 13500,
+      "expected_gain": 13500,
+      "tolerance": 500,
+      "observe_source": "803126 Wreck Formation known: AscensionClassMechanics.cpp:1569-1572 casts 803416 (Effect[0] aura 166 MOD_ATTACK_POWER_PCT BasePoints 9 + 1 = 10, DurationIndex 8 = 15000 ms, Spell.dbc) on the caster when Standard of Valiance 803936 is cast. 803416 read 1500 ms after the cast: 15000 - 1500 = 13500 ms with tolerance 500, absent before the learn."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705333,
+      "name": "Plate Buster (a critical Ram cuts Hold the Line by 4 sec)",
+      "quote": "Critical strikes with Ram now reduces the remaining cooldown of Hold the Line by $/1000;705334s2 sec.",
+      "gated_spell": 803830,
+      "resource": "cooldown",
+      "reduction": 4000,
+      "target": "dummy",
+      "after_casts": [
+        [
+          573211,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "force_crit": "melee",
+      "cast_auras": [
+        {
+          "spell": 803830,
+          "auras": [
+            803130
+          ],
+          "reason": "Hold the Line 803830 has CasterAuraSpell 803130 (Line Formation): a precondition of every cast (Spell.dbc)."
+        }
+      ],
+      "observe_source": "705333 Effect[0] aura 42 PROC_TRIGGER_SPELL 705334 (Spell.dbc, ProcChance 100); 705334 Effect[1] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -4001 + 1 = -4000 ms on 803830. Hold the Line 803830 RecoveryTime 120000 ms. Hold the Line is primed, a forced-critical Ram 573211 is cast 2000 ms later; the arms attempt Hold the Line at 120000 - 4000 + 500 ms from the priming cast, and 500 ms before the reduced end."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 582937,
+      "name": "Valiant Knight (a critical Ram grants 583027 for 6 sec)",
+      "variant": "crit_grant",
+      "label_suffix": "crit_grant",
+      "quote": "Melee ability critical strikes now cause your next Pulverize within $583027d to be free of cost",
+      "trigger_spell": 573211,
+      "gate_spell": 582937,
+      "target": "dummy",
+      "cast_power": 100,
+      "force_crit": "melee",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 583027
+      },
+      "before_expected": 0,
+      "expected": 5700,
+      "expected_gain": 5700,
+      "tolerance": 400,
+      "wait_ms": 300,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "observe_source": "582937 Effect[0] aura 42 PROC_TRIGGER_SPELL 583027 (Spell.dbc, ProcChance 100); 583027 DurationIndex 32 = SpellDuration.dbc 6000 ms, Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST -100% and Effect[1] +25% damage. A forced-critical Ram 573211 (melee ability): 583027 absent before the learn, 6000 - 300 ms remaining after it."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 570713,
+      "name": "Experienced Soldier (a melee attack cuts Brace by 1 sec)",
+      "quote": "Melee attacks now reduce the cooldown of Brace by $/1000;704414S1 sec.",
+      "gated_spell": 800313,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "dummy",
+      "after_casts": [
+        [
+          800311,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "cast_auras": [
+        {
+          "spell": 800313,
+          "auras": [
+            800317
+          ],
+          "reason": "Brace 800313 has CasterAuraSpell 800317 (Tower Formation): a precondition of every cast (Spell.dbc)."
+        }
+      ],
+      "observe_source": "570713 Effect[0] aura 42 PROC_TRIGGER_SPELL 704414 (Spell.dbc, ProcChance 100); 704414 Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -1001 + 1 = -1000 ms on 800313. Brace 800313 RecoveryTime 180000 ms. Brace is primed, Pulverize 800311 (a melee attack) is cast 2000 ms later."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705346,
+      "trigger_spell": 500168,
+      "gate_spell": 705346,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800313
+      },
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "wait_ms": 500,
+      "expire_ms": 10600,
+      "void_on_cast_failure": true,
+      "name": "Forceful Impact (Raise Shield extends Brace by 1 sec)",
+      "variant": "brace_extend",
+      "label_suffix": "brace_extend",
+      "quote": "Casting Raise Shield and Heavy Blow now extends the duration of your Brace by $/1000;705347s1 sec.",
+      "setup_wait_ms": 3000,
+      "before_expected": 6500,
+      "expected": 7500,
+      "expected_gain": 1000,
+      "tolerance": 400,
+      "observe_source": "705346 Effect[1] aura 42 PROC_TRIGGER_SPELL 705347 (Spell.dbc); 705347 Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION BasePoints 999 + 1 = 1000 ms on Brace 800313 (DurationIndex 1 = 10000 ms). Brace is cast for real under Tower Formation 800317 (set by harness), Raise Shield 500168 is cast after the setup wait. Brace is 3000 ms old when Raise Shield is cast: 10000 - 3000 - 500 = 6500 ms remaining read before the learn, 7500 after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705346,
+      "trigger_spell": 500168,
+      "gate_spell": 705346,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 800313
+      },
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "wait_ms": 500,
+      "expire_ms": 10600,
+      "void_on_cast_failure": true,
+      "name": "Forceful Impact (Brace is not extended beyond its maximum duration)",
+      "variant": "brace_cap",
+      "label_suffix": "brace_cap",
+      "quote": "@ext:Brace cannot be extended beyond it's maximum duration.:ext@",
+      "before_expected": 9500,
+      "expected": 9500,
+      "expected_gain": 0,
+      "tolerance": 400,
+      "observe_source": "705346 Effect[1] aura 42 PROC_TRIGGER_SPELL 705347 (Spell.dbc); 705347 Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION BasePoints 999 + 1 = 1000 ms on Brace 800313 (DurationIndex 1 = 10000 ms). Brace is cast for real under Tower Formation 800317 (set by harness), Raise Shield 500168 is cast after the setup wait. Raise Shield is cast right after Brace: its remaining duration is already the maximum, so the extension changes nothing: 10000 - 500 = 9500 ms before and after the learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 804383,
+      "trigger_spell": 804384,
+      "gate_spell": 804383,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804384,
+        "caster": "caster"
+      },
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 15000,
+      "void_on_cast_failure": true,
+      "name": "Vanguard 804383 (landing auto attacks grants stacks, capped at 10)",
+      "variant": "auto_attack_stacks",
+      "label_suffix": "auto_attack_stacks",
+      "quote": "Blocking an attack or landing an auto attack now grants a stack of Vanguard for $804384d,",
+      "attack_swings": 12,
+      "before_expected": 0,
+      "expected": 10,
+      "observe_source": "804383 Effect[1] aura 42 PROC_TRIGGER_SPELL 804384 (Spell.dbc), AscensionGuardianEvents.cpp case 804383 takes a block or a direct landed auto attack and adds a stack of 804384 (StackAmount 10). Twelve auto attack swings at the dummy (melee hit rating 10000, no miss): 0 stacks before the learn, the cap of 10 after it (as Parry Dance 804912)."
+    },
+    {
+      "spell": 804383,
+      "name": "Vanguard's Shield (Magic damage taken -10% at 5 stacks)",
+      "kind": "taken_hit",
+      "variant": "magic_taken",
+      "label_suffix": "magic_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "@s:804384:0@",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "refresh": true,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              804384,
+              5
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "804384 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (Magic) BasePoints -3 + 1 = -2 ($s1) per stack (StackAmount 10), Spell.dbc. Five stacks set each trial: Light of the Naaru 41394 (1100 Holy) strikes the caster: 990 vs 1100 = 0.90. 804383 is not learned in either arm (the stacks are set, the passive is not needed)."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 802283,
+      "name": "Bastion 802283 (damage reduction lasts 10 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "reducing their damage taken by $s1% for $d.",
+      "expected_ms": 10000,
+      "applied_aura": 802283,
+      "target": "caster",
+      "cast_spell": 802283,
+      "cast_target": "caster",
+      "caster_auras": [
+        800317
+      ],
+      "observe_source": "802283 Bastion DurationIndex 1 = SpellDuration.dbc 10000 ms, Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 87 MOD_DAMAGE_PERCENT_TAKEN (Spell.dbc), CasterAuraSpell 800317 (Tower Formation) set by harness. The aura on the caster is read at the DBC end and after it."
+    },
+    {
+      "spell": 802283,
+      "name": "Bastion (damage taken -40%)",
+      "kind": "taken_hit",
+      "variant": "taken",
+      "label_suffix": "taken",
+      "judge": "damage_ratio",
+      "expected": 0.6,
+      "quote": "reducing their damage taken by $s1% for $d.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 6,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              800317,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              800317,
+              1
+            ]
+          ],
+          "opening_casts": [
+            [
+              802283,
+              "caster"
+            ]
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 802283,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "observe_source": "802283 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 BasePoints -41 + 1 = -40 ($s1), RadiusIndex 32 = 12 yd, caster inside its own area (Spell.dbc). Light of the Naaru 41394 (1100 Holy) strikes the caster at 100000 health: 660 vs 1100 = 0.60 with the aura cast for real under Tower Formation (set aura 800317)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 706514,
+      "quote": "@s:802629:0@",
+      "observe_spell": 802629,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 30,
+      "name": "Paragon Smash (attack power term 0.37)",
+      "variant": "smash_ap_slope",
+      "label_suffix": "smash_ap_slope",
+      "expected": 0.37,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            707138,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            707138,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.37,
+        "source": "tooltip ${$m1+0+$AP*.37} of Paragon Smash 802629",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Paragon Smash 802629 tooltip ${$m1+0+$AP*.37}: Heavy Blow 503125 ap_slope design (ADR 1504, armor ADR 1539) with Paragon Smash 707138 set in both arms (802629 refuses to cast without it); QA Test +1000 Melee and Ranged AP 10031 at 1000 (control) and 3000 (treatment), spell penetration 823764, non-critical hits.",
+      "observe_source": ""
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "trigger_spell": 802629,
+      "gate_spell": 706514,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_actor_aura": 707138,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Paragon Smash (803432 lasts 10 sec)",
+      "variant": "smash_duration",
+      "label_suffix": "smash_duration",
+      "quote": "@s:802629:0@",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803432
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "expected_gain": 9500,
+      "tolerance": 500,
+      "observe_source": "706514 Paragon known, Paragon Smash aura 707138 set by harness set_aura (the state ten blocks give, AddParagon in AscensionGuardianCompletion.cpp); Paragon Smash 802629 (CasterAura check 707138 in AscensionGuardianAbilities.cpp:117) cast for real at the dummy; Effect[1] triggers 803432 on the caster (Effect[0] aura 51 MOD_BLOCK_PERCENT BasePoints 9 + 1 = 10, Effect[1] aura 42 trigger 712295, DurationIndex 1 = 10000 ms; spell_proc row of 803432 has Charges 5, rev_20260908_05_guardian_completion.sql). "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "trigger_spell": 802629,
+      "gate_spell": 706514,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_actor_aura": 707138,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Paragon Smash (803432 lasts 5 blocks)",
+      "variant": "smash_charges",
+      "label_suffix": "smash_charges",
+      "quote": "@s:802629:0@",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 803432
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "observe_source": "706514 Paragon known, Paragon Smash aura 707138 set by harness set_aura (the state ten blocks give, AddParagon in AscensionGuardianCompletion.cpp); Paragon Smash 802629 (CasterAura check 707138 in AscensionGuardianAbilities.cpp:117) cast for real at the dummy; Effect[1] triggers 803432 on the caster (Effect[0] aura 51 MOD_BLOCK_PERCENT BasePoints 9 + 1 = 10, Effect[1] aura 42 trigger 712295, DurationIndex 1 = 10000 ms; spell_proc row of 803432 has Charges 5, rev_20260908_05_guardian_completion.sql). "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "trigger_spell": 802629,
+      "gate_spell": 706514,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_actor_aura": 707138,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Paragon Smash (block chance +10%)",
+      "variant": "smash_block",
+      "label_suffix": "smash_block",
+      "quote": "@s:802629:0@",
+      "metric": "block_chance",
+      "fields": {},
+      "before_expected": 5,
+      "expected": 15,
+      "expected_gain": 10,
+      "tolerance": 0.05,
+      "observe_source": "706514 Paragon known, Paragon Smash aura 707138 set by harness set_aura (the state ten blocks give, AddParagon in AscensionGuardianCompletion.cpp); Paragon Smash 802629 (CasterAura check 707138 in AscensionGuardianAbilities.cpp:117) cast for real at the dummy; Effect[1] triggers 803432 on the caster (Effect[0] aura 51 MOD_BLOCK_PERCENT BasePoints 9 + 1 = 10, Effect[1] aura 42 trigger 712295, DurationIndex 1 = 10000 ms; spell_proc row of 803432 has Charges 5, rev_20260908_05_guardian_completion.sql). Block chance read before and after the cast: 5 -> 15."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon Smash (each block cuts Brace by 2 sec)",
+      "variant": "smash_brace",
+      "label_suffix": "smash_brace",
+      "quote": "@s:802629:0@",
+      "trigger_spell": 60235,
+      "gate_spell": 706514,
+      "target": "caster",
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "after_auras": [
+        [
+          803432,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 800313
+      },
+      "before_expected": 177000,
+      "expected": 175000,
+      "expected_gain": -2000,
+      "tolerance": 500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "observe_source": "706514 known; Paragon Smash's aura 803432 (set by harness set_aura in the after phase only: the aura Paragon Smash 802629 applies, proven by smash_duration and smash_charges) with its spell_proc row (ProcFlags 40, HitMask block, Charges 5, rev_20260908_05_guardian_completion.sql); 803432 Effect[1] aura 42 triggers 712295 (Spell.dbc), whose Effect[0] 165 SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN BasePoints -2001 + 1 = -2000 ms on Brace 800313 (RecoveryTime 180000, Tower 800317 set by harness). Both phases cast Brace and take one blocked Speed Slash 2118233 (block 100): Brace's remaining cooldown is 2000 ms shorter with 803432."
+    },
+    {
+      "kind": "fixed_count",
+      "spell": 531515,
+      "quote": "Your Shield of Denial now strikes $s1 additional enemy.",
+      "radius": 8,
+      "far_dummy": true,
+      "metric": "spell_damage_count",
+      "cast_spell": 707704,
+      "target_rank": 707704,
+      "repeats": 3,
+      "settle_ms": 1100,
+      "auras": [
+        [
+          800317,
+          1
+        ]
+      ],
+      "count_primary": false,
+      "radius_reason": "Shield of Denial 707704 is a melee-class chain (DmgClass 2, EffectChainTarget[0] and [1] 3, Target A 6 TARGET_UNIT_TARGET_ENEMY): Spell::SearchChainTargets takes a jump radius of 10 yd for SPELL_DAMAGE_CLASS_MELEE (Spell.cpp:2210-2213); 531515 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS) adds one target, class mask word 0 33554432 = SpellFamilyFlags of Shield of Denial. The extra dummies stand within 8 yd of the primary and one beyond it. Tower Formation 800317 set before each cast (Shield of Denial needs a formation, M-4-2a).",
+      "name": "Lionheart (Shield of Denial strikes 3 additional enemies with it)",
+      "variant": "chain_with",
+      "label_suffix": "chain_with",
+      "expected": 3,
+      "learn": [
+        531515
+      ],
+      "observe_source": "Shield of Denial 707704 chains to 3 targets (primary and 2 additional): with 531515 learned the cast strikes one more, 3 additional enemies, and no fourth."
+    },
+    {
+      "kind": "fixed_count",
+      "spell": 531515,
+      "quote": "Your Shield of Denial now strikes $s1 additional enemy.",
+      "radius": 8,
+      "far_dummy": true,
+      "metric": "spell_damage_count",
+      "cast_spell": 707704,
+      "target_rank": 707704,
+      "repeats": 3,
+      "settle_ms": 1100,
+      "auras": [
+        [
+          800317,
+          1
+        ]
+      ],
+      "count_primary": false,
+      "radius_reason": "Shield of Denial 707704 is a melee-class chain (DmgClass 2, EffectChainTarget[0] and [1] 3, Target A 6 TARGET_UNIT_TARGET_ENEMY): Spell::SearchChainTargets takes a jump radius of 10 yd for SPELL_DAMAGE_CLASS_MELEE (Spell.cpp:2210-2213); 531515 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS) adds one target, class mask word 0 33554432 = SpellFamilyFlags of Shield of Denial. The extra dummies stand within 8 yd of the primary and one beyond it. Tower Formation 800317 set before each cast (Shield of Denial needs a formation, M-4-2a).",
+      "name": "Lionheart (control: Shield of Denial strikes 2 additional enemies without it)",
+      "variant": "chain_without",
+      "label_suffix": "chain_without",
+      "expected": 2,
+      "learn": [],
+      "observe_source": "Control of chain_with on the same build: 531515 not learned, 707704 strikes the primary and 2 additional enemies, never a third."
+    },
+    {
+      "kind": "equip_grant",
+      "spell": 803738,
+      "name": "Shieldlord's Strength (a two-handed mace with a shield)",
+      "label_suffix": "equip",
+      "quote": "You may now use two-handed Maces and can now equip two-handed Maces with a shield.",
+      "pairs": [
+        {
+          "main_hand": 2525,
+          "off_hand": 17190,
+          "skill_line": 160,
+          "source": "War Hammer 2525 (data/sql/base/db_world/item_template.sql: class 2 subclass 5 two-handed mace, InventoryType 17) with the Vanguard shield 17190 (Ornate Buckler, class 4 subclass 6, InventoryType 14): the off-hand shield is refused beside a two-hander until 803738 is learned"
+        }
+      ],
+      "observe_source": "803738 Shieldlord's Strength: the Vanguard Two-Handed Mace weapon set (class file weapon_set_spells); main hand War Hammer 2525 and off-hand shield 17190 equipped before and after the learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon Smash (scales with Heavy Blow modifiers: Bring Down The Hammer bleed)",
+      "variant": "smash_modifiers",
+      "label_suffix": "smash_modifiers",
+      "quote": "@s:802629:0@",
+      "trigger_spell": 802629,
+      "gate_spell": 705379,
+      "target": "dummy",
+      "setup_actor_aura": 707138,
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 705380,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "observe_source": "705379 Bring Down The Hammer (a Heavy Blow modifier: AscensionGuardianEvents.cpp case 705379 accepts HeavyBlow(spell) or spell == 802629) adds the bleed 705380 to the damage of Heavy Blow; Paragon Smash 802629 (Paragon Smash 707138 set by harness) cast at the dummy: 705380 absent before 705379 is learned, present after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524932,
+      "trigger_spell": 60235,
+      "gate_spell": 524932,
+      "forced_roll": 524932,
+      "target": "dummy",
+      "attack_swings": 6,
+      "wait_ms": 600,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "name": "Valorous Strikes (a proc applies 572714 to the target)",
+      "variant": "strike_debuff",
+      "label_suffix": "strike_debuff",
+      "quote": "and reduce your target's chance to hit by $572714s1% for $572714d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 572714,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "observe_source": "524932 Valorous Strikes Effect[1] aura 42 PROC_TRIGGER_SPELL 572714 (Spell.dbc, ProcChance 20); 572714 Effect[0] aura 54 MOD_HIT_CHANCE BasePoints -4 + 1 = -3 at TARGET_UNIT_TARGET_ENEMY, Effect[1] 19 SPELL_EFFECT_ADD_EXTRA_ATTACKS, DurationIndex 8 = 15000 ms. forced_roll 524932 (SPELLMOD_CHANCE_OF_SUCCESS +1000% on the talent, removed at the end) makes every auto attack proc, so the 20% chance itself is not measured; the effect of a proc is. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524932,
+      "trigger_spell": 60235,
+      "gate_spell": 524932,
+      "forced_roll": 524932,
+      "target": "dummy",
+      "attack_swings": 6,
+      "wait_ms": 600,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "name": "Valorous Strikes (572714 reduces the target's chance to hit by 3%)",
+      "variant": "strike_debuff_amount",
+      "label_suffix": "strike_debuff_amount",
+      "quote": "and reduce your target's chance to hit by $572714s1% for $572714d.",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 572714,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": -3,
+      "expected_gain": -3,
+      "tolerance": 0,
+      "observe_source": "524932 Valorous Strikes Effect[1] aura 42 PROC_TRIGGER_SPELL 572714 (Spell.dbc, ProcChance 20); 572714 Effect[0] aura 54 MOD_HIT_CHANCE BasePoints -4 + 1 = -3 at TARGET_UNIT_TARGET_ENEMY, Effect[1] 19 SPELL_EFFECT_ADD_EXTRA_ATTACKS, DurationIndex 8 = 15000 ms. forced_roll 524932 (SPELLMOD_CHANCE_OF_SUCCESS +1000% on the talent, removed at the end) makes every auto attack proc, so the 20% chance itself is not measured; the effect of a proc is. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524932,
+      "trigger_spell": 60235,
+      "gate_spell": 524932,
+      "forced_roll": 524932,
+      "target": "dummy",
+      "attack_swings": 6,
+      "wait_ms": 600,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "name": "Valorous Strikes (572714 lasts 15 sec)",
+      "variant": "strike_debuff_duration",
+      "label_suffix": "strike_debuff_duration",
+      "quote": "and reduce your target's chance to hit by $572714s1% for $572714d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572714,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 13800,
+      "expected_gain": 13800,
+      "tolerance": 1500,
+      "observe_source": "524932 Valorous Strikes Effect[1] aura 42 PROC_TRIGGER_SPELL 572714 (Spell.dbc, ProcChance 20); 572714 Effect[0] aura 54 MOD_HIT_CHANCE BasePoints -4 + 1 = -3 at TARGET_UNIT_TARGET_ENEMY, Effect[1] 19 SPELL_EFFECT_ADD_EXTRA_ATTACKS, DurationIndex 8 = 15000 ms. forced_roll 524932 (SPELLMOD_CHANCE_OF_SUCCESS +1000% on the talent, removed at the end) makes every auto attack proc, so the 20% chance itself is not measured; the effect of a proc is. Read within one 2300 ms swing of the last proc: 15000 less up to 2300 ms."
+    },
+    {
+      "spell": 503837,
+      "kind": "taken_hit",
+      "judge": "damage_ratio",
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "quote": "Allies within $a1 yds now take $s1% less Magic damage from area of effect attacks.",
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            503837
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            503837
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 503837,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "name": "Unscuffable (area Magic damage taken -10%)",
+      "variant": "aoe",
+      "label_suffix": "aoe",
+      "expected": 0.9,
+      "strike_spell": 101350,
+      "observe_source": "503837 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 229 SPELL_AURA_MOD_AOE_DAMAGE_AVOIDANCE MiscValue 126 (Magic) BasePoints -11 + 1 = -10 ($s1), RadiusIndex 10 = 30 yd (Spell.dbc), the caster inside its own area. Holy Nova 101350 (2000 Holy, an area strike around the striker): 1800 vs 2000 = 0.90."
+    },
+    {
+      "spell": 503837,
+      "kind": "taken_hit",
+      "judge": "damage_ratio",
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "quote": "Allies within $a1 yds now take $s1% less Magic damage from area of effect attacks.",
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            503837
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            503837
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 503837,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "name": "Unscuffable (a single-target Magic hit is not reduced)",
+      "variant": "single",
+      "label_suffix": "single",
+      "expected": 1.0,
+      "strike_spell": 41394,
+      "observe_source": "Control of aoe: Light of the Naaru 41394 (1100 Holy, single target) is not an area of effect attack: 1100 with and without 503837."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707621,
+      "quote": "@s:504586:0@",
+      "gate_spell": 707621,
+      "target": "dummy",
+      "cast_power": 100,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          504586,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "High Guard (the next Heavy Blow triggers no cooldown)",
+      "variant": "hb_no_cooldown",
+      "label_suffix": "hb_no_cooldown",
+      "trigger_spell": 503125,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 503125
+      },
+      "before_expected": 9000,
+      "expected": 0,
+      "expected_gain": -9000,
+      "tolerance": 1000,
+      "observe_source": "707621 High Guard grants 504586 after Raise Shield, Advance or Battle Rush (proven by duration, claim 278): 504586 Effect[1] aura 108 ADD_PCT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -101 + 1 = -100 on the class mask of Heavy Blow (word 4 4194304), Effect[2] aura 42 PROC_TRIGGER_SPELL 504885 (Reprisal Ready, the CasterAuraSpell of Reprisal 800316). 504586 is set by harness set_aura in the after phase only. Heavy Blow 503125 RecoveryTime 10000 ms: remaining cooldown read 500 ms after a real cast, about 9500 without 504586 and 0 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707621,
+      "quote": "@s:504586:0@",
+      "gate_spell": 707621,
+      "target": "dummy",
+      "cast_power": 100,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          504586,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "High Guard (the next Heavy Blow allows Reprisal)",
+      "variant": "hb_reprisal",
+      "label_suffix": "hb_reprisal",
+      "trigger_spell": 503125,
+      "metric": "aura",
+      "fields": {
+        "spell": 504885
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "observe_source": "707621 High Guard grants 504586 after Raise Shield, Advance or Battle Rush (proven by duration, claim 278): 504586 Effect[1] aura 108 ADD_PCT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -101 + 1 = -100 on the class mask of Heavy Blow (word 4 4194304), Effect[2] aura 42 PROC_TRIGGER_SPELL 504885 (Reprisal Ready, the CasterAuraSpell of Reprisal 800316). 504586 is set by harness set_aura in the after phase only. Reprisal Ready 504885 on the caster after a real Heavy Blow cast: absent without 504586, present with it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803126,
+      "name": "Wreck Formation (a critical Ram resets Hammer of the Law, roll forced)",
+      "variant": "ram_crit_reset",
+      "label_suffix": "ram_crit_reset",
+      "quote": "Melee critical strikes now have a $h% chance to reset the cooldown of Hammer of the Law.",
+      "trigger_spell": 573211,
+      "gate_spell": 803126,
+      "forced_roll": 803126,
+      "force_crit": "melee",
+      "target": "dummy",
+      "cast_power": 100,
+      "setup_casts": [
+        707713
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 300,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 704418
+      },
+      "before_expected": 37000,
+      "expected": 0,
+      "expected_gain": -37000,
+      "tolerance": 3500,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "803126 Wreck Formation Effect[0] aura 42 PROC_TRIGGER_SPELL 803127 (Spell.dbc, ProcFlags 4, ProcChance 50); 803127 Effect[0] 195 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of 704418, the first rank of Hammer of the Law (CategoryRecoveryTime 40000 ms; every known rank is reset, SpellEffects.cpp ModifyAscensionCooldown). forced_roll 803126 makes the proc certain, so the 50% chance itself is not measured; the reset is. Hammer of the Law is cast for real, then a forced-critical Ram 573211: its remaining cooldown is about 39000 ms without the talent and 0 with it."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 803134,
+      "name": "King's Guard (10%: Pulverize resets Raise Shield)",
+      "variant": "proc_rate",
+      "label_suffix": "proc_rate",
+      "quote": "Your Pulverize and Ram now have a $h% chance to reset the cooldown of Raise Shield.",
+      "chance_pct": 10,
+      "trigger_spell": 800311,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "cast_wait_ms": 1700,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "spell penetration fixture"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 800311,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 520284
+      },
+      "cycles": 64,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 3,
+      "parts": 6,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "Pulverize 800311 is single target; the 8 streams stand 14.3 yd apart, each stream a caster of its own at its own dummy; the event is that caster's cast of 520284."
+      },
+      "observe_source": "803134 ProcChance 10 ($h), Effect[0] aura 42 PROC_TRIGGER_SPELL 520284 (Spell.dbc); AscensionClassMechanics.cpp:353-362 rolls roll_chance_i(10) on a Pulverize or Ram hit with a 1000 ms internal cooldown and casts 520284 (reset of Raise Shield)."
     }
   ],
   "player_observations": [],
