@@ -18656,6 +18656,110 @@
       "expire_ms": 500,
       "disable_regeneration": true,
       "observe_source": "707372 Triumphant spell_proc (ProcFlags 2 killing blow, AttributesMask 1 PROC_ATTR_REQ_EXP_OR_HONOR, Cooldown 5000 ms) casts 707373 (Effect[0] SPELL_EFFECT_ENERGIZE, 20 Energy); the 5000 ms cooldown is the tooltip's 'once every 5 sec'. Corpse fixture (as From Life Comes Death icd_closed/icd_open): two Kobold Vermin 6 (level 60, 100 health, yield experience) killed in the treatment phase only by real Void Zone 92559 casts (1000 Physical damage, no global cooldown) 6000 ms apart (mentor decision M-4-4: the second kill cast 6 s later): the second kill is outside the 5 s, so two energizes: energize count of 707373 on the caster reads 0 before any kill and 2 after."
+    },
+    {
+      "spell": 707170,
+      "name": "Turn The Blade (a parried melee ability disarms the striker)",
+      "kind": "metric_delta",
+      "variant": "ability_disarm",
+      "label_suffix": "ability_disarm",
+      "quote": "Successfully parrying an attack in this way will disarm the enemy's melee weapons for $707722d.",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 707722,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "striker",
+      "observe_source": "707170 spell_proc SpellTypeMask 5 (guardian ADR 0009): a parried melee ability deals no damage, is typed NO_DMG_HEAL (Unit.cpp 7803-7817) and reaches the proc, which casts 707722 (Mechanic 3 disarm, DurationIndex 32 = 6000 ms) on PROC_HIT_PARRY. Tower Formation 800317 set by harness set_aura. The striker is creature 94 Defias Cutpurse (armed), melee_hit_bonus true; it casts an untriggered creature melee ability at the caster 500 ms after the 707170 cast, no auto attack, and the caster parries every attack (caster_avoidance parry 100). Aura 707722 from the caster is read on the striker 1 s after the ability.",
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": false,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true,
+        "triggered": false
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500
+    },
+    {
+      "spell": 707170,
+      "name": "Turn The Blade (a parried melee ability spends the parry charge)",
+      "kind": "metric_delta",
+      "variant": "ability_consumed",
+      "label_suffix": "ability_consumed",
+      "quote": "Parry the next attack against you within $d.",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 707170,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "observe_source": "707170 spell_proc SpellTypeMask 5 (guardian ADR 0009): a parried melee ability deals no damage, is typed NO_DMG_HEAL (Unit.cpp 7803-7817) and reaches the proc, which casts 707722 (Mechanic 3 disarm, DurationIndex 32 = 6000 ms) on PROC_HIT_PARRY. Tower Formation 800317 set by harness set_aura. The striker is creature 94 Defias Cutpurse (armed), melee_hit_bonus true; it casts an untriggered creature melee ability at the caster 500 ms after the 707170 cast, no auto attack, and the caster parries every attack (caster_avoidance parry 100). Aura 707170 from the caster is read on the caster after the ability: spent (0); the control before phase reads it present.",
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": false,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true,
+        "triggered": false
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500
     }
   ],
   "player_observations": [],
