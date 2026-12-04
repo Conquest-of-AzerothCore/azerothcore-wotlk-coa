@@ -212,9 +212,16 @@
     "spell": 300542,
     "clause": "While Line Formation is active, your movement speed cannot be reduced below $s1%,",
     "labels": [
+      "300542 behaviour_metric_delta speed_floor"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01",
+    "dropped_labels": [
       "300542 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 300542,
@@ -1296,9 +1303,17 @@
     "spell": 504144,
     "clause": "While affected by your Banner of Swiftness or Banner of Conquest, the initial damage dealt by your Standard of Valiance now deals $s1% more damage.",
     "labels": [
+      "504144 behaviour_metric_delta first_tick",
+      "504144 behaviour_metric_delta no_banner"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02",
+    "dropped_labels": [
       "504144 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 504148,
@@ -2766,9 +2781,16 @@
     "spell": 704539,
     "clause": "Next direct ability or spell deals $s1% of their damage as additional Magic Damage.",
     "labels": [
+      "704539 behaviour_metric_delta echo_ratio"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07",
+    "dropped_labels": [
       "704539 effect_value 801778e0 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 706410,
@@ -2898,8 +2920,13 @@
   {
     "spell": 705320,
     "clause": "Increases the healing received for party and raid members within $a1 yds by $s1% for $d.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705320 behaviour_metric_delta valiance_amount"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 705323,
@@ -3167,10 +3194,19 @@
     "spell": 705352,
     "clause": "causing allied players within $a yds to deal ${$AP*0.28} additional damage as Holy damage when they deal direct damage.",
     "labels": [
+      "705352 behaviour_hit_ratio ap_slope",
+      "705352 behaviour_metric_delta ally_in",
+      "705352 behaviour_metric_delta ally_out"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06",
+    "dropped_labels": [
       "705352 effect_value #1",
       "705352 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 705352,
@@ -4480,9 +4516,17 @@
     "spell": 801219,
     "clause": "@ext:You cannot use other abilities while Press the Attack is active.:ext@",
     "labels": [
+      "801219 behaviour_metric_delta only_ability",
+      "801219 behaviour_metric_delta only_ability_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05",
+    "dropped_labels": [
       "801219 effect_value #6"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 801774,
@@ -5412,7 +5456,20 @@
     "clause": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
     "labels": [
       "803830 behaviour_cast_applies_aura duration",
-      "803830 behaviour_expiry duration"
+      "803830 behaviour_expiry duration",
+      "803830 immunity disorient 803830 cast",
+      "803830 immunity disorient 803830 applied",
+      "803830 immunity disorient 2094 without",
+      "803830 immunity disorient 2094 with",
+      "803830 immunity disorient 2094 control",
+      "803830 immunity disorient 803830 expired",
+      "803830 immunity grip 803830 cast",
+      "803830 immunity grip 803830 applied",
+      "803830 immunity grip 92578 without",
+      "803830 immunity grip 92578 with",
+      "803830 immunity grip 92578 control",
+      "803830 immunity grip 803830 expired",
+      "803830 behaviour_metric_delta ally_knockback_98"
     ],
     "kind": "claim",
     "text_source": {
@@ -5427,7 +5484,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p03",
+    "source_prove": "p01",
     "dropped_labels": [
       "803830 aura_duration_ms #0"
     ],
@@ -5503,7 +5560,9 @@
   {
     "spell": 803895,
     "clause": "Rush towards an ally, intercepting the next melee attack made against them and causing you to critically block the next attack against you.",
-    "labels": [],
+    "labels": [
+      "803895 behaviour_metric_delta crit_block_amount"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -5514,7 +5573,10 @@
       "ruling": null,
       "spell": 803895,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 803895,
