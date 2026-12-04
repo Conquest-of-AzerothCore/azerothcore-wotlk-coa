@@ -9782,6 +9782,45 @@
       "void_on_cast_failure": true,
       "observe_source": "704514 Close Combat Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -5001 + 1 = -5000 ms on EffectSpellClassMask word 2 524304 = SpellFamilyFlags[2] of the Standards (Standard of Valiance 800319 CategoryRecoveryTime 5000 ms, category 1254), Effect[1] the same aura BasePoints -10001 + 1 = -10000 ms ($/1000;s2 = 10 sec) on word 0 67108864 = SpellFamilyFlags[0] of Guard 803895 (RecoveryTime 45000 ms) (Spell.dbc). A real Standard of Valiance 800319 starts the 5 s category cooldown shared by the Standards; cooldown_ms of Standard of Supremacy 800346 read 300 ms later: 5000 - 300 before the learn of 704514 and 0 after (the -5000 ms flat modifier empties the shared cooldown).",
       "cast_power": 100
+    },
+    {
+      "spell": 300983,
+      "name": "Glorious Arena (the stun lasts at least 4.3 s: held 8300..8700 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_held",
+      "label_suffix": "stun_held",
+      "quote": "@s:524610:0@",
+      "trigger_spell": 300983,
+      "gate_spell": 300983,
+      "target": "caster",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA (27), DurationIndex 8 = 15000 ms, EffectAmplitude 1000 ms ($T1) of the periodic Peril 524610; AscensionGuardianCompletion.cpp:161-165 casts 524609 Help! (DurationIndex 28 = 5000 ms, $524609d: the stun) on the enemy when Peril reaches 5 stacks. 300983 learned from the start, a real cast at the caster with the dummy 3 yd away inside the ring (823764 set). Peril reaches 5 stacks at 4000 ms (stun_3500 reads 0, stun_4500 reads 1) and the stun of 524609 runs 5000 ms to about 9000 ms (aura_duration_ms of 524609 read 4712 at 4300 ms and 208 at 8800 ms in the probe run p35): the dummy is read stunned at 8300..8700 ms game time after the cast. A second stun starts at 9000 ms (the next five Peril ticks; 2206 ms left at 9300 ms) so the end of the first one cannot be bracketed from outside: this entry is the lower bound only.",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          8300,
+          8700
+        ]
+      }
     }
   ],
   "player_observations": [],
