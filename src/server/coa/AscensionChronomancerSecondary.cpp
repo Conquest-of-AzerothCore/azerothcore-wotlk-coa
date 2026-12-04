@@ -652,6 +652,8 @@ public:
             info->AttributesCu &= ~SPELL_ATTR0_CU_FORCE_AURA_SAVING;
             info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
         }
+        if (IsChromaticShardRank(info->Id))
+            info->InterruptFlags |= SPELL_INTERRUPT_FLAG_MOVEMENT;
     }
 };
 }
