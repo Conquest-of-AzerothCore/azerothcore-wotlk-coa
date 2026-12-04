@@ -31,6 +31,15 @@ struct TinkerState
     bool event = false, refreshing = false;
 };
 Player* Owner(Unit const* unit);
+struct ScopedNanobotSource
+{
+    explicit ScopedNanobotSource(Player* source);
+    ~ScopedNanobotSource();
+    ScopedNanobotSource(ScopedNanobotSource const&) = delete;
+    ScopedNanobotSource& operator=(ScopedNanobotSource const&) = delete;
+    Player* previous;
+};
+Player* ActiveNanobotSource();
 TinkerState& State(Player* player);
 bool NotifyAttack(Player* player, Unit* target);
 bool NotifySpellAttack(Player* player, SpellInfo const* spellInfo, Unit* target);
