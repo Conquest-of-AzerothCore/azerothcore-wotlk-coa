@@ -137,10 +137,18 @@
     "spell": 300536,
     "clause": "Casting Battle Rush increases your block rating by $300537s1% of Strength for $300537d.",
     "labels": [
+      "300536 behaviour_metric_delta block_rating",
+      "300536 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
       "300536 effect_value 300537e0 #0",
       "300536 spell_duration 300537 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 300538,
@@ -172,9 +180,17 @@
     "spell": 300541,
     "clause": "Increases your damage dealt by $s1% while a one-handed weapon is equipped.",
     "labels": [
+      "300541 behaviour_hit_ratio sword",
+      "300541 behaviour_hit_ratio polearm"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06",
+    "dropped_labels": [
       "300541 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 300542,
@@ -322,9 +338,16 @@
     "spell": 300972,
     "clause": "Your Centurion Strike now extends the duration of Raise Shield on you by $/1000;504721s1 sec.",
     "labels": [
+      "300972 behaviour_metric_delta raise_shield"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05",
+    "dropped_labels": [
       "300972 effect_value 504721e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 300983,
@@ -346,7 +369,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p36"
   },
   {
     "spell": 300983,
@@ -357,7 +380,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p36"
   },
   {
     "spell": 300983,
@@ -368,7 +391,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p36"
   },
   {
     "spell": 300983,
@@ -381,15 +404,23 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p36"
   },
   {
     "spell": 300983,
     "clause": "the stacks are instantly consumed to stun the enemy for $524609d.",
     "labels": [
+      "300983 behaviour_metric_delta stun_held",
+      "300983 behaviour_metric_delta stun_4500"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p36",
+    "dropped_labels": [
       "300983 spell_duration 524609 #5"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 301057,
@@ -405,8 +436,13 @@
   {
     "spell": 301252,
     "clause": "Damage dealt by Spear Throw now refreshes the duration of Net Throw on your target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "301252 behaviour_metric_delta net_refresh"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 301355,
@@ -660,9 +696,16 @@
     "spell": 500258,
     "clause": "Give the final verdict to your target, dealing ${$m1+0+$AP*1} Physical damage",
     "labels": [
+      "500258 behaviour_hit_ratio ap_slope"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p41",
+    "dropped_labels": [
       "500258 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 500258,
@@ -685,7 +728,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "source_prove": "p41"
   },
   {
     "spell": 500258,
@@ -697,7 +740,7 @@
     "text_source": null,
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p03",
+    "source_prove": "p41",
     "dropped_labels": [],
     "reason": "T2-5, ADR 1537: client_cooldown_clears of 500258 0 at 30% (control) and 1 after the kill at 1 health, ok x2; mutant without the kill (not kept) alert x2."
   },
@@ -971,7 +1014,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01",
+    "source_prove": "p09",
     "dropped_labels": [
       "572145 effect_value #3"
     ],
@@ -981,7 +1024,7 @@
     "spell": 572145,
     "clause": "Throw a massive spear at an enemy, dealing ${$m1+0+$AP*0.665} Physical damage,",
     "labels": [
-      "572145 effect_value e0 #0"
+      "572145 behaviour_hit_ratio ap_slope"
     ],
     "kind": "claim",
     "text_source": {
@@ -993,14 +1036,21 @@
       "ruling": null,
       "spell": 572145,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
+      "572145 effect_value e0 #0"
+    ],
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 572145,
     "clause": "reducing the effectiveness of any healing by $804572s1% for $804572d.",
     "labels": [
-      "572145 effect_value 804572e0 #1",
-      "572145 spell_duration 804572 #2"
+      "572145 behaviour_metric_delta heal_reduction",
+      "572145 behaviour_metric_delta heal_reduction_duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -1012,7 +1062,15 @@
       "ruling": null,
       "spell": 572145,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09",
+    "dropped_labels": [
+      "572145 effect_value 804572e0 #1",
+      "572145 spell_duration 804572 #2"
+    ],
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 500547,
@@ -1116,39 +1174,75 @@
     "spell": 504139,
     "clause": "While in combat, every $t1 sec,",
     "labels": [
+      "504139 behaviour_metric_delta tick",
+      "504139 behaviour_metric_delta tick_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11",
+    "dropped_labels": [
       "504139 aura_amplitude_ms #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 504139,
     "clause": "increase the range and Energy cost of your next Spear Throw by $504145s1",
     "labels": [
+      "504139 behaviour_metric_delta cost",
+      "504139 behaviour_metric_delta range"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11",
+    "dropped_labels": [
       "504139 effect_value 504145e0 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 504139,
     "clause": "and its damage dealt by $504145s3%,",
     "labels": [
+      "504139 behaviour_hit_ratio damage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11",
+    "dropped_labels": [
       "504139 effect_value 504145e2 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 504139,
     "clause": "stacking up to $504145u times.",
     "labels": [
+      "504139 behaviour_metric_delta cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11",
+    "dropped_labels": [
       "504139 max_stacks 504145 #3"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 504140,
     "clause": "Casting Centurion Strike now allows the use of and refreshes a charge of Reprisal.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504140 behaviour_metric_delta ready",
+      "504140 behaviour_metric_delta refresh"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 504144,
@@ -1375,9 +1469,16 @@
     "spell": 504531,
     "clause": "Melee damage dealt now reduces the cooldown of your Chivalry by $/1000;504146s1 sec.",
     "labels": [
+      "504531 behaviour_metric_delta chivalry_cut"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06",
+    "dropped_labels": [
       "504531 effect_value 504146e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 504730,
@@ -1711,9 +1812,16 @@
     "spell": 560093,
     "clause": "Avoiding an attack now reduces the remaining cooldown of Glorious Arena by $302585s1%.",
     "labels": [
+      "560093 behaviour_metric_delta dodge_cooldown"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p40",
+    "dropped_labels": [
       "560093 effect_value 302585e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 560093,
@@ -2188,9 +2296,18 @@
     "spell": 704322,
     "clause": "Critical strikes and killing blows now grant you Favor for $707821d,",
     "labels": [
+      "704322 behaviour_metric_delta crit_stack",
+      "704322 behaviour_metric_delta kill_stack",
+      "704322 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p22",
+    "dropped_labels": [
       "704322 spell_duration 707821 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704322,
@@ -2202,15 +2319,23 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14"
+    "source_prove": "p22"
   },
   {
     "spell": 704322,
     "clause": "At $707821u stacks,",
     "labels": [
+      "704322 behaviour_metric_delta auto_hit",
+      "704322 behaviour_metric_delta auto_below"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p22",
+    "dropped_labels": [
       "704322 max_stacks 707821 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704322,
@@ -2223,7 +2348,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14"
+    "source_prove": "p22"
   },
   {
     "spell": 704413,
@@ -2334,9 +2459,17 @@
     "spell": 704514,
     "clause": "Removes the shared cooldown of your Standards and reduces the cooldown of Guard by $/1000;s2 sec.",
     "labels": [
+      "704514 behaviour_metric_delta guard_cooldown",
+      "704514 behaviour_metric_delta standard_shared"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p32",
+    "dropped_labels": [
       "704514 effect_value e1 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704515,
@@ -3414,8 +3547,13 @@
   {
     "spell": 707310,
     "clause": "Centurion Strike is now guaranteed to critically strike against enemies affected by Net Throw.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707310 behaviour_crit_rate net"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 707372,
@@ -3627,9 +3765,17 @@
     "spell": 707820,
     "clause": "Increases the damage of your Centurion Strike and Reprisal by $s1%.",
     "labels": [
+      "707820 behaviour_hit_ratio centurion",
+      "707820 behaviour_hit_ratio reprisal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13",
+    "dropped_labels": [
       "707820 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 707825,
@@ -3680,15 +3826,27 @@
     "spell": 712367,
     "clause": "Increases the attack power of all party and raid members $s1%.",
     "labels": [
+      "712367 behaviour_metric_delta attack_power"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16",
+    "dropped_labels": [
       "712367 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 712367,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712367 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 712367,
@@ -3699,7 +3857,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p03"
+    "source_prove": "p16"
   },
   {
     "spell": 712473,
@@ -4438,7 +4596,7 @@
     "spell": 802738,
     "clause": "Stab an enemy, dealing $s3% Weapon Damage plus an additional effect based on your weapon.",
     "labels": [
-      "802738 effect_value e2 #0"
+      "802738 behaviour_hit_ratio weapon_slope"
     ],
     "kind": "claim",
     "text_source": {
@@ -4450,7 +4608,14 @@
       "ruling": null,
       "spell": 802738,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25",
+    "dropped_labels": [
+      "802738 effect_value e2 #0"
+    ],
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 802738,
@@ -4471,7 +4636,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "p25"
   },
   {
     "spell": 802738,
@@ -4495,7 +4660,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "p25"
   },
   {
     "spell": 802738,
@@ -4518,12 +4683,15 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "p25"
   },
   {
     "spell": 802738,
     "clause": "Polearm: Swipe the target and enemies behind them an additional time.",
-    "labels": [],
+    "labels": [
+      "802738 behaviour_metric_delta polearm_swipe",
+      "802738 behaviour_metric_delta swipe_control"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -4534,7 +4702,10 @@
       "ruling": null,
       "spell": 802738,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 802290,
@@ -4589,17 +4760,33 @@
     "spell": 802299,
     "clause": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
     "labels": [
+      "802299 behaviour_metric_delta range_in",
+      "802299 behaviour_metric_delta range_out"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p29",
+    "dropped_labels": [
       "802299 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 802300,
     "clause": "Ram now reduces the cooldown of your Battle Rush by $/1000;806544s1 sec when used against a rooted enemy.",
     "labels": [
+      "802300 behaviour_metric_delta rooted",
+      "802300 behaviour_metric_delta not_rooted"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07",
+    "dropped_labels": [
       "802300 effect_value 806544e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 802304,
@@ -4967,9 +5154,17 @@
     "spell": 803832,
     "clause": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
     "labels": [
+      "803832 behaviour_metric_delta range_in",
+      "803832 behaviour_metric_delta range_out"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p29",
+    "dropped_labels": [
       "803832 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803895,
@@ -5319,26 +5514,48 @@
     "spell": 805155,
     "clause": "Casting Broad Sweep now increases the amount of enemies struck by your next Broad Sweep by $806081s3",
     "labels": [
+      "805155 behaviour_metric_delta extra_targets"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18",
+    "dropped_labels": [
       "805155 effect_value 806081e2 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 805155,
     "clause": "and reduces its Energy cost by $806081s2% for $806081d,",
     "labels": [
+      "805155 behaviour_metric_delta cost",
+      "805155 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18",
+    "dropped_labels": [
       "805155 effect_value 806081e1 #1",
       "805155 spell_duration 806081 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 805155,
     "clause": "stacking $806081u times.",
     "labels": [
+      "805155 behaviour_metric_delta stacks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18",
+    "dropped_labels": [
       "805155 max_stacks 806081 #3"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 806134,
@@ -5438,9 +5655,18 @@
     "spell": 807297,
     "clause": "Casting Ram and Pulverize now increases your attack power based on your block rating for $705381d.",
     "labels": [
+      "807297 behaviour_metric_delta ram",
+      "807297 behaviour_metric_delta pulverize",
+      "807297 behaviour_metric_delta duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p21",
+    "dropped_labels": [
       "807297 spell_duration 705381 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 807346,
@@ -5475,8 +5701,16 @@
     "spell": 807892,
     "clause": "While a polearm is equipped, your melee abilities have $s1 yds increased range.",
     "labels": [
+      "807892 behaviour_metric_delta range_in",
+      "807892 behaviour_metric_delta range_out"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p29",
+    "dropped_labels": [
       "807892 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   }
 ]
