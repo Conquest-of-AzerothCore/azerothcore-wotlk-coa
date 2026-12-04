@@ -10,8 +10,8 @@ disarm the enemy's melee weapons for $707722d." Live logs hold no event of `7071
 
 The `707170` row of `spell_proc` (`rev_20260908_05_guardian_completion.sql:19`) has ProcFlags 40 (taken auto attack 8
 plus taken melee-class spell 32), so it intends abilities, with SpellTypeMask 1 (DAMAGE). A parried ability deals no
-damage and `Unit.cpp:7803-7817` types it PROC_SPELL_TYPE_NO_DMG_HEAL, which mask 1 rejects (`SpellMgr.cpp:994-997`). Only a
-parried auto attack consumed the charge and disarmed (lot D-273). The charge also stayed on after a parried ability, so
+damage and `Unit.cpp:7803-7817` types it PROC_SPELL_TYPE_NO_DMG_HEAL, which mask 1 rejects
+(`SpellMgr.cpp:994-997`). Only a parried auto attack consumed the charge and disarmed (lot D-273). The charge also stayed on after a parried ability, so
 the +100% parry (Effect[1] aura 47) kept parrying further abilities until a white swing or the end of the window.
 
 ## Options
