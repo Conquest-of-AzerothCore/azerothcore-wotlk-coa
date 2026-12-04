@@ -133,7 +133,8 @@ When the text leaves open which events are trials, `trial_readings` lists each r
 counts in `adds`, less the events when `minus_events` is true. `"minus_events": "extra_attacks"` (ADR 1544,
 provisional) subtracts k trials per event instead, k being the extra attacks of `proc_spell` read from its only
 `SPELL_EFFECT_ADD_EXTRA_ATTACKS` effect (BasePoints + DieSides, DieSides 0 or 1, no per-level points), never typed;
-it needs one event per proc. Upper Hand 802295 judges its 20% on the primary swings this way (2 per proc). No reading is chosen: the comparison judges each one,
+it needs one event per proc. Upper Hand 802295 judges its 20% on the primary swings this way (2 per proc).
+No reading is chosen: the comparison judges each one,
 gives their common verdict when they agree and `ambiguous_tooltip` with every reading's numbers when they do not, so
 that the owner can rule. "Direct damage dealt" (Scourgebane) is settled by the owner ruling of 2026-11-11 (ADR 0130):
 the chance applies to weapon hits, 20% per hit, and a Scourgebane strike 801832 never triggers another one, so its

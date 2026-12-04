@@ -28,7 +28,8 @@ skill line 229 set), so lot G3's entries failed at the main-hand step (p26, gap 
 - Without the key the scenario, contract and model are byte-identical (Shieldlord's Strength 803738 and every finished
   class regenerate unchanged).
 - Guardian 802299, 803832, 807892 with polearm 420 and shield 17190: the unlearned main hand is refused (error 8,
-  the reference shield worn) and the learned arm holds polearm and shield, ok in a counted pair. The same entries without
-  the key are lot G3's p26 run, which alerted at the main-hand step on all three.
-- Test: `kinds/test_equip_grant.py` (`test_a_refused_main_hand_is_the_unlearned_arm_and_both_hands_hold_after_the_learn`,
+  the reference shield worn) and the learned arm holds polearm and shield, ok in a counted pair. The same entries
+  without the key are lot G3's p26 run, which alerted at the main-hand step on all three.
+- Test: `kinds/test_equip_grant.py`
+  (`test_a_refused_main_hand_is_the_unlearned_arm_and_both_hands_hold_after_the_learn`,
   `test_the_default_refuses_the_off_hand_and_a_bad_refused_hand_is_refused`).

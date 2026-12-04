@@ -13012,6 +13012,27 @@
         }
       ],
       "observe_source": "807892 Polearm Training (Effect[0] aura 4 DUMMY, no proficiency effect in the DBC; AscensionCustomClassData.h ties 807892 to the Polearms proficiency 200). Unlearned arm: the polearm main hand must be refused; learned arm: polearm 420 in the main hand and shield 17190 in the off hand both held (M-5-3 T4-4)."
+    },
+    {
+      "spell": 92105,
+      "name": "Footman's Calling (Physical threat per damage above the unlearned control under Tower Formation)",
+      "kind": "threat_above_control",
+      "label_suffix": "threat_formation",
+      "quote": "In addition, your threat generated from Physical Damage dealt is increased significantly while Tower Formation or Line Formation is active.",
+      "hit_spell": 573292,
+      "learned_contrast": [
+        92105
+      ],
+      "contrast_aura": 807728,
+      "opening_auras": [
+        [
+          800317,
+          1
+        ]
+      ],
+      "samples": 5,
+      "observe_source": "Mentor M-5-3 T4-5 and M-1-D: \"increased significantly\" has no figure, so the claim is judged as a direction. Tower Formation 800317 is held in both arms (set after the base steps; the aura-apply hook ApplyGuardianFormation, AscensionClassMechanics.cpp:1616-1621 and 253-258, casts 807728 when 92105 is known). The treatment arm learns 92105 before its cast (the aura-apply hook of 92105, AscensionClassMechanics.cpp:1625-1632, reapplies the formation and so 807728); the control arm unlearns it (the aura-remove hook, AscensionClassMechanics.cpp:1670-1676, removes 807728). 807728 is read before each cast: present in treatment, absent in control. The same Physical hit, Pulverize 573292 (SchoolMask 1, Effect[0] SCHOOL_DAMAGE, shield required: the Vanguard shield 17190), in both arms; settle_ms 1100 keeps the next cast after the 1500 ms global cooldown of 573292 (StartRecoveryTime 1500; without it the control cast read SPELL_FAILED_NOT_READY 67 in p06). Observed and not asserted: 807728 Effect[1] aura 10 SPELL_AURA_MOD_THREAT MiscValue 1 (Physical) BasePoints 179 (+180%) in Spell.dbc; the figure is a local value, not an expectation (M-1-D).",
+      "settle_ms": 1100
     }
   ],
   "player_observations": [],
