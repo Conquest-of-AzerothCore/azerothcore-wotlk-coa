@@ -4295,8 +4295,15 @@ private:
             return unit->IsInCombat();
         if (metric == "can_attack")
         {
+            Player* owner = unit->ToPlayer();
+            Unit* attacker = unit;
+            if (step.get<bool>("pet", false))
+                attacker = owner ? owner->GetGuardianPet() : nullptr;
+            if (auto entry = step.get_optional<uint32>("owned_entry"))
+                attacker = owner ? GetOwnedCreature(owner, *entry) : nullptr;
+            Require(attacker != nullptr, "Attack check needs a present attacker");
             auto spell = step.get_optional<uint32>("spell");
-            return unit->IsValidAttackTarget(GetUnit(step.get<std::string>("target")),
+            return attacker->IsValidAttackTarget(GetUnit(step.get<std::string>("target")),
                 spell ? sSpellMgr->GetSpellInfo(*spell) : nullptr);
         }
         if (metric == "channel_object_entry")

@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "name": "Zul'Gurub: High Priestess Arlokk stays vanished through area damage on Mythic",
+  "name": "Zul'Gurub: area damage does not reach a vanished High Priestess Arlokk on Mythic",
   "contract": [
     "The round-6 tester (Mythic): Arlokk's Vanish ends almost at once. On live (Bronzebeard Mythic, 2025-12-22) her",
-    "Vanish (2118312) lasted its full 9.95 s while about 40 Earthquake, Volley, Fire Storm, Thunder Clap and other",
-    "area hits landed on her. A hostile spell hit removed every stealth aura of its target, so the first area hit",
-    "ended her Vanish. Here a warrior hero pulls Arlokk at the Zul'Gurub entrance on Mythic, wounds her below half",
-    "health so she takes panther form and vanishes, then hits her with Thunder Clap (6343). Vanish must still be",
-    "on her and she must stay hidden from the hero's client; after 10 s she steps out, visible again, and Ravages."
+    "Vanish (2118312) lasted its full 9.95 s through area hits, and round 6 kept it on her while Thunder Clap hit her.",
+    "Round 14 (user, 2026-12-04): area damage must not reach her at all while she is vanished. A warrior hero pulls",
+    "Arlokk at the Zul'Gurub entrance on Mythic, wounds her below half health so she takes panther form and",
+    "vanishes, then casts Thunder Clap (6343) beside her. It must not hit her, Vanish must stay on her and she must",
+    "stay hidden from the hero's client; after 10 s she steps out, visible again, and Ravages."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -160,22 +160,22 @@
       "equals": 0
     },
     {
+      "action": "wait",
+      "ms": 1000,
+      "label": "Give Thunder Clap time to land"
+    },
+    {
       "action": "assert",
-      "label": "CONTROL: Thunder Clap hits the vanished Arlokk",
+      "label": "DISCRIMINATING: Thunder Clap does not hit the vanished Arlokk",
       "actor": "hero",
       "metric": "spell_damage_count",
       "spell": 6343,
       "target": "arlokk",
-      "min": 1,
-      "within_ms": 1000
-    },
-    {
-      "action": "wait",
-      "ms": 500
+      "equals": 0
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Vanish survives the area hit",
+      "label": "CONTROL: Vanish stays on her",
       "actor": "arlokk",
       "metric": "aura",
       "spell": 2118312,
