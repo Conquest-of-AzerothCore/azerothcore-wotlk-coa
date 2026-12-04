@@ -124,6 +124,14 @@
       "save_as": "bol_casts_0"
     },
     {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "save_as": "fb_in_bol_icd"
+    },
+    {
       "action": "set_power",
       "actor": "ally",
       "power": 0,
@@ -136,12 +144,30 @@
       "spell": 1449
     },
     {
+      "action": "cast",
+      "label": "Separate Fire Blast on next world tick (<100 ms) must stay blocked by Body of Lightning 100 ms ICD",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
       "action": "wait",
-      "ms": 300
+      "ms": 200
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Body of Lightning casts once on simultaneous AoE",
+      "label": "SETUP: Fire Blast hit d1 inside Body of Lightning 100 ms ICD",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "relative_to": "fb_in_bol_icd",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning casts once on simultaneous AoE plus separate <100 ms Fire Blast",
       "actor": "ally",
       "metric": "spell_cast_count",
       "spell": 800406,
@@ -167,6 +193,11 @@
     {
       "action": "wait",
       "ms": 200
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 2136
     },
     {
       "action": "set_power",

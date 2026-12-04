@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Guardian: Inspiring Presence (attribution + 1s ICD), Hero's March and Battle Drums (attribution + no triggered procs)",
-  "contract": "Inspiring Presence (503634 -> 573275) must credit the attacking ally and enforce its live 1,000 ms ICD. Hero's March (803524 -> 572612) must credit the attacking ally (not the Guardian). Battle Drums (570759 -> 572612) must credit the attacking ally (not the Guardian) and block triggered direct procs (Body of Lightning 800406) from firing Sound of War 572612.",
-  "timeout_ms": 90000,
+  "contract": "Inspiring Presence (503634 -> 573275) must credit the attacking ally and enforce its live 1,000 ms ICD across both simultaneous AoE hits and a separate Fire Blast strictly inside 1,000 ms before resuming after > 1,000 ms. Hero's March (803524 -> 572612) must credit the attacking ally (not the Guardian) on direct hits and produce 0 Sound of War casts across >= 120 triggered Nanobot Swarm (573054) hits while 803524 remains continuously active. Battle Drums (570759 -> 572612) must credit the attacking ally (not the Guardian) and block triggered direct procs (Body of Lightning 800406) from firing Sound of War 572612.",
+  "timeout_ms": 120000,
   "location": {
     "map": 0,
     "x": -8917.41,
@@ -22,6 +22,20 @@
       "id": "ally",
       "race": 1,
       "class": 16,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "tinker1",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "tinker2",
+      "race": 1,
+      "class": 28,
       "level": 80,
       "spell_hit_rating": 10000
     }
@@ -119,6 +133,16 @@
       "target": "ally"
     },
     {
+      "action": "group",
+      "actor": "guardian",
+      "target": "tinker1"
+    },
+    {
+      "action": "group",
+      "actor": "guardian",
+      "target": "tinker2"
+    },
+    {
       "action": "learn",
       "actor": "guardian",
       "spell": 705352
@@ -132,6 +156,16 @@
       "action": "learn",
       "actor": "guardian",
       "spell": 803683
+    },
+    {
+      "action": "learn",
+      "actor": "tinker1",
+      "spell": 801709
+    },
+    {
+      "action": "learn",
+      "actor": "tinker2",
+      "spell": 801709
     },
     {
       "action": "learn",
@@ -207,8 +241,56 @@
       "equals": 0
     },
     {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "save_as": "fb_in_ip_icd"
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
       "action": "wait",
-      "ms": 1200
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire Blast hit d1 inside Inspiring Presence 1,000 ms ICD",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "relative_to": "fb_in_ip_icd",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: separate attack inside Inspiring Presence 1,000 ms ICD does not proc 573275",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573275,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 2136
     },
     {
       "action": "set_power",
@@ -607,6 +689,177 @@
       "actor": "guardian",
       "metric": "spell_damage_count",
       "spell": 572612,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "save_as": "sow_casts_before_hm_neg"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "save_as": "nano_before_hm_neg"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 803524,
+      "caster": "guardian",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker1",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "tinker1",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker2",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "tinker2",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 17000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 17000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 17000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "guardian",
+      "spell": 803524
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "guardian",
+      "spell": 803524,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "PRECONDITION: Hero's March 803524 stayed active during Nanobot Swarm ticks",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 803524,
+      "caster": "guardian",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: triggered Nanobot Swarm 573054 dealt >= 120 ally-attributed hits under Hero's March",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "relative_to": "nano_before_hm_neg",
+      "min": 120
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: triggered Nanobot Swarm 573054 produced 0 Hero's March Sound of War casts",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "sow_casts_before_hm_neg",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 801709,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 801709,
       "equals": 0
     },
     {
