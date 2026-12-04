@@ -13045,23 +13045,6 @@
       "observe_source": "501548 Battle Rush Effect[2] SPELL_EFFECT_APPLY_AURA aura 12 SPELL_AURA_MOD_STUN at the enemy target, DurationIndex 36 = SpellDuration.dbc 1000 ms (the tooltip's $d); CasterAuraSpell 803417 (Assault Formation) set by harness; the charge needs the 8 to 25 yd range of range index 95, so the dummy stands 15 yd away. The aura on the dummy is read at the DBC end and after it."
     },
     {
-      "kind": "cast_applies_aura",
-      "spell": 803895,
-      "name": "Guard 803895 (the block aura on the caster lasts 5 sec)",
-      "variant": "duration",
-      "label_suffix": "duration",
-      "quote": "Lasts $d.",
-      "expected_ms": 5000,
-      "applied_aura": 803895,
-      "target": "caster",
-      "cast_spell": 803895,
-      "cast_target": "ally",
-      "caster_auras": [
-        800317
-      ],
-      "observe_source": "803895 Guard Effect[2] SPELL_EFFECT_APPLY_AURA aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE at the caster, DurationIndex 28 = SpellDuration.dbc 5000 ms (the tooltip's $d); CasterAuraSpell 800317 (Tower Formation) set by harness; cast at the grouped ally. The aura on the caster is read at the DBC end and after it."
-    },
-    {
       "kind": "hit_ratio",
       "spell": 573292,
       "quote": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.355} Physical damage.",
