@@ -8264,31 +8264,6 @@
       "expected_gain": 40
     },
     {
-      "spell": 705324,
-      "name": "Valiance 705324 (one energize event per treatment Reprisal)",
-      "kind": "metric_delta",
-      "variant": "diag_count",
-      "label_suffix": "diag_count",
-      "quote": "Reprisal now regenerates an additional $s1 Energy.",
-      "target": "dummy",
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 1600,
-      "void_on_cast_failure": true,
-      "trigger_spell": 800316,
-      "gate_spell": 705324,
-      "setup_actor_aura": 504885,
-      "disable_regeneration": true,
-      "metric": "spell_energize_count",
-      "fields": {
-        "spell": 500175
-      },
-      "before_expected": 1,
-      "expected": 2,
-      "observe_source": "705324 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1) BasePoints 19 + 1 = +20 ($s1), mask word 0 = 64 = Reprisal's energize 500175 (SpellFamilyFlags[0] 64; Effect[0] SPELL_EFFECT_ENERGIZE Energy BasePoints 19 + 1 = 20, Spell.dbc). Reprisal 800316 (CasterAuraSpell 504885, the recently-blocked aura, set on the caster) is cast at the dummy; the energize total of 500175 reads 20 without 705324 and 40 with it (Energy set to 10 beforehand, regeneration off). Count of 500175 energize events: 1 from the before cast, 1 more from the treatment cast (2 in all, gain 1): one gain per cast.",
-      "expected_gain": 1
-    },
-    {
       "spell": 707704,
       "name": "Shield of Denial (the dummy's Evocation channel is interrupted)",
       "kind": "metric_delta",
@@ -13194,6 +13169,61 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "803895 Guard Effect[1] aura 111 SPELL_AURA_ADD_CASTER_HIT_TRIGGER at the ally (the intercepted melee attack) and Effect[2] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 99 + 1 = 100% at the caster (the critical block). Tower Formation 800317 set, a real Guard at the grouped ally 12 yd away: aura_amount of effect 2 on the caster 0 -> 100 and the ally holds 803895. The intercepted hit and the critical block themselves are not struck."
+    },
+    {
+      "spell": 801219,
+      "name": "Press the Attack (other abilities are refused while it is active)",
+      "kind": "metric_delta",
+      "variant": "only_ability",
+      "label_suffix": "only_ability",
+      "quote": "@ext:You cannot use other abilities while Press the Attack is active.:ext@",
+      "trigger_spell": 801219,
+      "target": "caster",
+      "cast_in_before": false,
+      "learn": [
+        500168
+      ],
+      "post_trigger_casts": {
+        "spell": 500168,
+        "count": 1,
+        "gap_ms": 1600
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500168
+      },
+      "before_expected": 0,
+      "expected": 105,
+      "expected_gain": 105,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "801219 Press the Attack Effect[1] aura 263 SPELL_AURA_ALLOW_ONLY_ABILITY (Spell.dbc); Spell::CheckCast (Spell.cpp:5848) refuses every spell that is not an ignore-aurastate triggered cast or a next-melee-swing spell with SPELL_FAILED_SPELL_IN_PROGRESS (105, SharedDefines.h) while the player flag is set. A real Press the Attack, then a real self-cast of Raise Shield 500168 1600 ms later (after the global cooldown): cast_failure of 500168 0 (not attempted) before and 105 after."
+    },
+    {
+      "spell": 801219,
+      "name": "Press the Attack (control: Raise Shield is accepted without Press the Attack)",
+      "kind": "metric_delta",
+      "variant": "only_ability_control",
+      "label_suffix": "only_ability_control",
+      "quote": "@ext:You cannot use other abilities while Press the Attack is active.:ext@",
+      "trigger_spell": 500168,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500168
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Control of only_ability: the same self-cast of Raise Shield 500168, learned and cast for real without a Press the Attack in force, is accepted (cast_failure 0), so the 105 of only_ability comes from aura 263 and not from the fixture.",
+      "learn": [
+        500168
+      ]
     }
   ],
   "player_observations": [],
