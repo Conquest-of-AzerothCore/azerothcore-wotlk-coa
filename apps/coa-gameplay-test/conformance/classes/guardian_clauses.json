@@ -363,7 +363,8 @@
     "spell": 300927,
     "clause": "While active, being hit by a spell restores $500493s1 Energy.",
     "labels": [
-      "300927 behaviour_metric_delta energy_hit"
+      "300927 behaviour_metric_delta energy_hit",
+      "300927 behaviour_metric_delta energy_hit_count"
     ],
     "kind": "claim",
     "text_source": {
@@ -378,7 +379,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "p02"
   },
   {
     "spell": 300972,
@@ -582,7 +583,9 @@
     "clause": "While active, blocking an attack restores $500493s1 Energy.",
     "labels": [
       "500168 behaviour_metric_delta energy_one",
-      "500168 behaviour_metric_delta energy_two"
+      "500168 behaviour_metric_delta energy_two",
+      "500168 behaviour_metric_delta energy_one_count",
+      "500168 behaviour_metric_delta energy_two_count"
     ],
     "kind": "claim",
     "text_source": {
@@ -597,7 +600,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "p02"
   },
   {
     "spell": 503350,
@@ -1074,7 +1077,8 @@
       "500344 effect_value e0 #0",
       "500344 aura_amount e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "Status 4 (mentor M-8, 2026-12-04): proven impossibility. $s1 is the amount of Effect[0], aura 23 PERIODIC_TRIGGER_SPELL (500345 every 300 s, BasePoints 99); no server quantity reads it, so no behaviour can be measured. The behaviour part of the spell is the toggle clause (proven). The data labels stay ok."
   },
   {
     "spell": 500344,
@@ -1707,12 +1711,13 @@
     "spell": 504910,
     "clause": "Steady your resolve, instantly restoring $s1 Energy and causing you to critically block the next attack against you.",
     "labels": [
-      "504910 behaviour_metric_delta energy_gain"
+      "504910 behaviour_metric_delta energy_gain",
+      "504910 behaviour_metric_delta energy_gain_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p02"
   },
   {
     "spell": 504910,
@@ -2490,8 +2495,14 @@
   {
     "spell": 653279,
     "clause": "Can only occur once every 5 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653279 behaviour_metric_delta icd_tight",
+      "653279 behaviour_metric_delta icd_spaced"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 653280,
@@ -3206,12 +3217,13 @@
       "705323 cost_gate 800311 with",
       "705323 cost_gate 800311 cast_2",
       "705323 cost_gate 800311 cast_2 aura",
-      "705323 cost_gate 800311 cast_3"
+      "705323 cost_gate 800311 cast_3",
+      "705323 behaviour_metric_delta glory_charges"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04",
+    "source_prove": "p02",
     "text_source": null,
     "dropped_labels": [],
     "reason": "T2-3, ADR 1538: cost_gate charges 2 on both power gates: cast 2 through, 707822 absent after cast 2, cast 3 refused 85, ok x2; charges 3 mutants (not kept) alert x2 on cast_3. The six existing cost_gate labels are kept."
@@ -4107,18 +4119,25 @@
     "spell": 707372,
     "clause": "Killing an enemy that yields experience or honor now restores $707373s1 Energy to you.",
     "labels": [
-      "707372 behaviour_metric_delta kill_energy"
+      "707372 behaviour_metric_delta kill_energy",
+      "707372 behaviour_metric_delta kill_energy_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p10"
+    "source_prove": "p02"
   },
   {
     "spell": 707372,
     "clause": "Can only occur once every 5 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707372 behaviour_metric_delta icd_closed",
+      "707372 behaviour_metric_delta icd_open"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 707621,
@@ -4850,12 +4869,14 @@
     "clause": "Taking Physical damage or blocking a physical attack now restores $803135s1 Energy.",
     "labels": [
       "801121 behaviour_metric_delta block_energy",
-      "801121 behaviour_metric_delta hit_energy"
+      "801121 behaviour_metric_delta hit_energy",
+      "801121 behaviour_metric_delta block_energy_count",
+      "801121 behaviour_metric_delta hit_energy_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "p02"
   },
   {
     "spell": 801219,
