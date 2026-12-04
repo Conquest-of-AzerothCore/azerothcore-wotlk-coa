@@ -50,18 +50,19 @@ neither is used as a health target.
 Last Checkpoint (tester, 2026-12-04, round 14): the first pull of each boss makes its checkpoint the instance's Last
 Checkpoint, and the client's death window offers the button (SMSG 0x767). Its request (CMSG 0x774) revives a dead
 player there, corpse or ghost, except while an encounter is in progress or for Ironman, Survivalist and Felforged
-characters. With no pull recorded since the instance loaded, the last checkpoint in table order whose boss is dead
-stands in. Release Spirit is refused during an encounter and otherwise takes the stock path to the graveyard. The
-positions are the tester's `.gps` lines; Mar'li and the Edge of Madness keep their round-11 positions because the two
-coordinate lines in their screenshots disagree. Venoxis has none yet.
+characters. Only a pull activates a checkpoint, whether the raid then kills the boss or wipes; a boss that is dead
+without a pull recorded since the instance loaded (after a server restart) activates none, and pulling an earlier
+boss again does not move it back. Release Spirit is refused during an encounter and otherwise takes the stock path to
+the graveyard. The positions are the tester's per-boss `.gps` screenshots, which replace the round-11 spots; Jeklik's
+is the later Altar of Hir'eek screenshot. Venoxis has none yet.
 
 | boss (id) | checkpoint (x, y, z, o) |
 |---|---|
-| Mar'li (2) | -12111.865, -1794.2035, 80.478745, 2.6665816 |
+| Mar'li (2) | -12314.134, -1649.9927, 130.26102, 1.57146 |
 | Mandokir (6) | -12291.713, -1898.7659, 130.28117, 2.2026312 |
 | Arlokk (3) | -11535.33, -1622.0432, 71.32377, 6.2315106 |
-| Edge of Madness (9) | -11945.865, -1813.931, 52.090435, 0.07633516 |
-| Jeklik (0) | -12239.856, -1680.64, 129.78143, 6.282186 |
+| Edge of Madness (9) | -11938.061, -1841.0674, 56.7112, 2.3741 |
+| Jeklik (0) | -12092.36, -1477.7301, 123.008354, 3.0606945 |
 | Jin'do (7) | -11589.544, -1324.3002, 77.482925, 1.1056631 |
 | Thekal (4) | -11716.114, -1903.292, 54.995417, 1.2230124 |
 | Hakkar (5) | -11791.329, -1555.1622, 19.605633, 4.760431 |
@@ -214,7 +215,7 @@ Left as is unless decided otherwise: quests 580290 and 580295 carry local Path t
 | tester feedback of 2026-11-20, round 11: each boss resets once the 2.5 s boundary check finds it past the line the tester marked across its way out, a straight line through the mark at right angles to the direction from the boss's home to the mark (Jeklik from her cave home; Mar'li's, Venoxis's, Thekal's, Mandokir's and Jin'do's homes are their spawns; the Edge of Madness line runs from the summon spot): Jeklik (-12104.9, -1478.3), Venoxis (-11992.4, -1657.1), Mar'li (-12240.4, -1680.8), Thekal (-11716.1, -1864.6), Mandokir (-12285.6, -1905.0), Jin'do (-11614.6, -1360.5) and Gri'lek (-11939.5, -1843.1); Hazza'rah, Renataki and Wushoolay keep their stock scripts and no line, Arlokk's mark is still awaited, and Hakkar keeps his platform height check | `zg_coa_leash.h`, the seven boss scripts | tester |
 | tester feedback of 2026-11-20, round 11: Release Spirit revives the player at the nearest checkpoint whose boss is dead (§3), exact 3D distance; with no boss dead the player goes to the entrance as before. Mar'li and Mandokir share one spot, so the most recent kill never has to break a tie; Venoxis has no checkpoint yet | `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp` | tester, user decision (nearest) |
 | tester feedback of 2026-12-01, round 13: Mandokir also resets once he leaves a circle of 85 yards (estimated, between the ledge at 54.8 and the north plateau at 101.2) around the Chained Spirit ring (-12219.7, -1945.0), so a pull down the north-east ramp no longer keeps him in the fight; a Shade of Jin'do aims its Seeking Shadow Bolts bar 2118556 at a player carrying the Delusions vision 2118511, otherwise at a random player, never at a pet or guardian (live bolts hit players only); Razzashi Venombrood's Poison Volley 2118914 applies its poison 2118915 to each target it hits, with Heroic, Mythic and Ascended tiers 2118916-2118918 (live log of 2026-08-02; the volley's two effects are dummies, so it hit for nothing) | `zg_coa_leash.h`, `boss_jindo_coa.cpp`, `rev_20261201_00` | tester, live log, dbc |
-| tester feedback of 2026-12-04, round 14: raid rules for every raid and the world boss maps 880-883 and 885-891: battle resurrections 1 up to 15 players, 2 for 16-24 and 3 from 25 (Mandokir 100), shown in the combat resurrection frame (world states 6000/6001) while an encounter is in progress; no free revive when a fight ends; Release Spirit refused during an encounter and otherwise to the graveyard; Last Checkpoint from the client's death window (§3), Hakkar included; while Arlokk is vanished (2118312) no player detection finds her and no player, pet, guardian or area spell reaches her, which reverses the round-6 area hit by user decision; the leash lines move to the tester's per-boss `.gps` marks (Jeklik -12239.7, -1680.6; Mar'li -12314.1, -1650.0; Thekal -11716.1, -1903.3; Mandokir -12291.7, -1898.8; Jin'do -11603.5, -1324.3; Gri'lek -11938.1, -1841.1) and Arlokk gets one through -11535.3, -1622.0 from her spawn; Hakkar's room check evades him below Z 40.2 instead of 52, half a yard under the lower wooden stairs (.gps Z 40.73); the Delusions vision's +350% damage against undead also raises the melee, spell and periodic damage of the cursed player's pets and guardians | `AscensionBattleResurrection.cpp`, `AscensionRaidEncounter.cpp`, `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp`, `zg_coa_leash.h`, `boss_arlokk_coa.cpp`, `boss_hakkar_coa.cpp`, `boss_jindo_coa.cpp` | tester, user decisions |
+| tester feedback of 2026-12-04, round 14: raid rules for every raid and the world boss maps 880-883 and 885-891: battle resurrections 1 up to 15 players, 2 for 16-24 and 3 from 25 (Mandokir 100), shown in the combat resurrection frame (world states 6000/6001) while an encounter is in progress; no free revive when a fight ends; Release Spirit refused during an encounter and otherwise to the graveyard; Last Checkpoint from the client's death window (§3), activated only by a boss's first pull, at the tester's per-boss `.gps` positions, Hakkar included, Jeklik's on the Altar of Hir'eek path; while Arlokk is vanished (2118312) no player detection finds her and no player, pet, guardian or area spell reaches her, which reverses the round-6 area hit by user decision; the leash lines stay as in round 11; Hakkar's room check evades him below Z 40.2 instead of 52, half a yard under the lower wooden stairs (.gps Z 40.73); the Delusions vision's +350% damage against undead also raises the melee, spell and periodic damage of the cursed player's pets and guardians | `AscensionBattleResurrection.cpp`, `AscensionRaidEncounter.cpp`, `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp`, `zg_coa_leash.h`, `boss_arlokk_coa.cpp`, `boss_hakkar_coa.cpp`, `boss_jindo_coa.cpp` | tester, user decisions |
 
 Normal boss health is unchanged except Gri'lek's and the Heart of Hakkar's. Knockdown 520871 is not added: it is a player ability, and the bosses are immune
 to it in the log.
@@ -383,8 +384,10 @@ to it in the log.
       Shade of Jin'do while their owner carries the Delusions vision 2118511, may attack it and a Sacrificed Troll
       14826, and wound the shade. The vision's damage bonus against undead sat on the owner only, so the companions
       hit for plain damage; it now applies to the owner's pets and guardians as well.
-    - Jeklik's new leash mark lies about 300 yards south of her cave home, beside Mar'li's old mark; it is applied as
-      the tester labelled it.
-    - Mar'li's and the Edge of Madness checkpoints: the screenshots' two coordinate lines disagree (Mar'li Y -1645.9
-      against -1650.0, Gri'lek X 0.6 yards apart); the tester is asked for the `.gps` text.
+    - The per-boss `.gps` screenshots are checkpoints, not leash marks (user, 2026-12-04); only Hakkar's two
+      screenshots set a boundary. Jeklik has two: the first (-12239.66, -1680.64, Z 129.78) lies about 300 yards south
+      of her cave home, beside Mar'li's, and the one labelled "Jeklik Checkpoint if you wipe" is on the Altar of
+      Hir'eek path (-12092.36, -1477.7301, Z 123.008354); the latter is used.
+    - Mar'li's and Gri'lek's coordinates are blurred in the screenshots; their X and Y agree with the ZoneX/ZoneY lines
+      within 0.2 yards (WorldMapArea 793), and Z and the orientation are rounded to the legible digits.
     - World boss maps 885-888 and 891 have no creature spawns, so their raid rules do nothing until content exists.

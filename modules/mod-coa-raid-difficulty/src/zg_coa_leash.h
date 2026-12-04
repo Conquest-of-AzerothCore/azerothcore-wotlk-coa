@@ -59,18 +59,17 @@ namespace coa_zg
         LeashCircle circle = { 0.0f, 0.0f, 0.0f };
     };
 
-    constexpr LeashLine LEASH_JEKLIK = { -12291.9f, -1380.08f, -12239.658f, -1680.64f };
+    constexpr LeashLine LEASH_JEKLIK = { -12291.9f, -1380.08f, -12104.915f, -1478.2906f };
     constexpr LeashCircle ARENA_MANDOKIR = { -12219.7f, -1945.0f, 85.0f };
 
-    constexpr std::array<BossLeash, 8> BOSS_LEASHES = { {
+    constexpr std::array<BossLeash, 7> BOSS_LEASHES = { {
         { DATA_JEKLIK, LEASH_JEKLIK },
         { DATA_VENOXIS, { -12029.8f, -1707.9f, -11992.385f, -1657.1074f } },
-        { DATA_MARLI, { -12326.5f, -1577.1f, -12314.134f, -1649.9927f } },
-        { DATA_THEKAL, { -11700.8f, -1998.9f, -11716.116f, -1903.292f } },
-        { DATA_ARLOKK, { -11561.9f, -1627.868f, -11535.33f, -1622.0432f } },
-        { DATA_MANDOKIR, { -12167.8f, -1927.2f, -12291.713f, -1898.7659f }, ARENA_MANDOKIR },
-        { DATA_JINDO, { -11515.8f, -1275.5f, -11603.544f, -1324.3032f } },
-        { DATA_EDGE_OF_MADNESS, { -11901.229f, -1906.366f, -11938.061f, -1841.0674f } },
+        { DATA_MARLI, { -12326.5f, -1577.1f, -12240.448f, -1680.7545f } },
+        { DATA_THEKAL, { -11700.8f, -1998.9f, -11716.085f, -1864.5771f } },
+        { DATA_MANDOKIR, { -12167.8f, -1927.2f, -12285.58f, -1905.0387f }, ARENA_MANDOKIR },
+        { DATA_JINDO, { -11515.8f, -1275.5f, -11614.576f, -1360.4701f } },
+        { DATA_EDGE_OF_MADNESS, { -11901.229f, -1906.366f, -11939.485f, -1843.0857f } },
     } };
 
     static_assert(InsideLeash(LEASH_JEKLIK, -12273.9f, -1407.8f));

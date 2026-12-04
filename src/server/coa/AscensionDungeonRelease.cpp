@@ -91,24 +91,6 @@ std::optional<Position> RegisteredCheckpoint(uint32 mapId, uint32 bossId)
     return std::nullopt;
 }
 
-std::optional<Position> LastDefeatedCheckpoint(Map const* map)
-{
-    InstanceMap const* instanceMap = map->ToInstanceMap();
-    InstanceScript const* instance = instanceMap ? instanceMap->GetInstanceScript() : nullptr;
-    if (!instance)
-        return std::nullopt;
-
-    std::lock_guard<std::mutex> guard(g_checkpointsLock);
-    auto itr = g_checkpoints.find(map->GetId());
-    if (itr == g_checkpoints.end())
-        return std::nullopt;
-
-    for (auto checkpoint = itr->second.rbegin(); checkpoint != itr->second.rend(); ++checkpoint)
-        if (instance->GetBossState(checkpoint->bossId) == DONE)
-            return checkpoint->position;
-    return std::nullopt;
-}
-
 std::optional<LastCheckpoint> LastCheckpointOf(Map* map)
 {
     {
@@ -124,9 +106,6 @@ std::optional<LastCheckpoint> LastCheckpointOf(Map* map)
     ActiveCheckpoint const* active = map->CustomData.Get<ActiveCheckpoint>(ACTIVE_CHECKPOINT);
     if (active && active->position)
         return LastCheckpoint{ *active->position, true };
-
-    if (std::optional<Position> defeated = LastDefeatedCheckpoint(map))
-        return LastCheckpoint{ *defeated, true };
     return std::nullopt;
 }
 
