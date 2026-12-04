@@ -8195,6 +8195,233 @@
       "before_expected": 0,
       "expected": 20,
       "observe_source": "707372 proc (spell_proc ProcFlags 2 killing blow, AttributesMask 1 PROC_ATTR_REQ_EXP_OR_HONOR, Cooldown 5000) casts 707373 (Effect[0] SPELL_EFFECT_ENERGIZE, see ledger row 275 BasePoints). Broad Sweep 805150 is cast at the dummy at full health (control: no kill) and at 1 health (treatment: the cast kills it); the energize total of 707373 reads 0 and 20."
+    },
+    {
+      "spell": 300536,
+      "name": "Bulwark Rush (block rating +25% of Strength after Battle Rush)",
+      "kind": "metric_delta",
+      "variant": "block_rating",
+      "label_suffix": "block_rating",
+      "quote": "Casting Battle Rush increases your block rating by $300537s1% of Strength for $300537d.",
+      "trigger_spell": 802197,
+      "gate_spell": 300536,
+      "target": "dummy",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 4
+      },
+      "before_expected": 0,
+      "expected": 31,
+      "expected_gain": 31,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "300536 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 300537 on a Battle Rush 802197 cast (Spell.dbc). 300537 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 16 (1 << CR_BLOCK 4), BasePoints 24 + 1 = 25 ($300537s1), DurationIndex 32 = 6000 ms (SpellDuration.dbc). Assault Formation 803417 set on the caster (Battle Rush's CasterAuraSpell), Battle Rush cast for real at the dummy. Block rating read 500 ms after the cast, before and after a real learn of 300536: gain 0.25 x Strength 124 = 31, tolerance 1 for rounding.",
+      "dummy_distance": 10,
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 803417,
+      "cast_power": 100
+    },
+    {
+      "spell": 300536,
+      "name": "Bulwark Rush (the block rating lasts 6 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Casting Battle Rush increases your block rating by $300537s1% of Strength for $300537d.",
+      "trigger_spell": 802197,
+      "gate_spell": 300536,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 300537
+      },
+      "before_expected": 0,
+      "expected": 6000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "300536 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 300537 on a Battle Rush 802197 cast (Spell.dbc). 300537 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 16 (1 << CR_BLOCK 4), BasePoints 24 + 1 = 25 ($300537s1), DurationIndex 32 = 6000 ms (SpellDuration.dbc). Assault Formation 803417 set on the caster (Battle Rush's CasterAuraSpell), Battle Rush cast for real at the dummy. aura_duration_ms of 300537 on the caster 500 ms after the cast (0 before the learn).",
+      "dummy_distance": 10,
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 803417,
+      "cast_power": 100
+    },
+    {
+      "spell": 300972,
+      "name": "Champion (Raise Shield held to 7 s and gone after: 4 s plus the 3 s extension)",
+      "kind": "metric_delta",
+      "variant": "raise_shield",
+      "label_suffix": "raise_shield",
+      "quote": "Your Centurion Strike now extends the duration of Raise Shield on you by $/1000;504721s1 sec.",
+      "trigger_spell": 802738,
+      "gate_spell": 300972,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 500168,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300972 Effect[0] aura 4 SPELL_AURA_DUMMY; AscensionGuardianResources.cpp casts 504721 on a real Centurion Strike when 300972 is held. 504721 Effect[0] SPELL_EFFECT 177 BasePoints 2999 + 1 = 3000 ms ($/1000;504721s1 = 3 s), MiscValue 500168 Raise Shield (DurationIndex 35 = 4000 ms): the stated end is 4000 + 3000 = 7000 ms after the Raise Shield cast. 300972 is learned from the start; Tower Formation 800317 set, a real Raise Shield, 1600 ms later a real Centurion Strike at the dummy. Raise Shield is read on the caster at 6300..6800 ms game time after the Raise Shield cast (held; without the extension it ended at 4000 ms) and gone at 7250..7800 ms.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        500168
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 100,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4650,
+          5200
+        ],
+        "expired": [
+          5650,
+          6200
+        ]
+      },
+      "game_time_anchor": {
+        "setup_spell": 500168,
+        "after": [
+          6300,
+          6800
+        ],
+        "expired": [
+          7250,
+          7800
+        ],
+        "source": "Raise Shield 500168 DurationIndex 35 = 4000 ms plus the 3000 ms of 504721 effect 0: stated end 7000 ms after the Raise Shield cast; the windows exclude an end more than about 10% off"
+      }
+    },
+    {
+      "spell": 301252,
+      "name": "Pinned Down (Net Throw held to 6 s and gone after: refreshed by a Spear Throw 2 s in)",
+      "kind": "metric_delta",
+      "variant": "net_refresh",
+      "label_suffix": "net_refresh",
+      "quote": "Damage dealt by Spear Throw now refreshes the duration of Net Throw on your target.",
+      "trigger_spell": 572145,
+      "gate_spell": 301252,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 802304,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "301252 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL; AscensionClassMechanics.cpp:1435-1440 casts 600325 at the target when a Spear Throw hits with 301252 held. 600325 Effect[0] SPELL_EFFECT 173 BasePoints 3999 + 1 = 4000 ms, MiscValue 802304 Net Throw (DurationIndex 35 = 4000 ms). 301252 learned from the start; Net Throw cast at the dummy 14 yd away, 2000 ms later a real Spear Throw: the net is refreshed to 4000 ms from the hit, stated end about 6000 ms after the Net Throw cast (without the refresh it ended at 4000 ms). The Spear Throw missile adds its flight time to the end, so the end is 4000 ms plus the flight after the Spear Throw cast. The net is read on the dummy 3200..3550 ms game time after the Spear Throw cast (held; without the refresh it ended about 2000 ms after that cast) and gone at 4900..5300 ms.",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803417,
+      "setup_casts": [
+        802304
+      ],
+      "setup_wait_ms": 2000,
+      "dummy_distance": 14,
+      "cast_power": 100,
+      "expiry_wait_ms": 1650,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          3200,
+          3550
+        ],
+        "expired": [
+          4900,
+          5300
+        ]
+      }
+    },
+    {
+      "spell": 572145,
+      "name": "Spear Throw (healing received reduced by 51%)",
+      "kind": "metric_delta",
+      "variant": "heal_reduction",
+      "label_suffix": "heal_reduction",
+      "quote": "reducing the effectiveness of any healing by $804572s1% for $804572d.",
+      "trigger_spell": 572145,
+      "target": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 804572,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -50,
+      "expected_gain": -50,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572145 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 804572 (Spell.dbc); 804572 Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT, BasePoints -51 + 1 = -50 ($804572s1 = 50), DurationIndex 1 = 10000 ms. aura_amount of effect 0 on the dummy after a real Spear Throw (0 before).",
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 14,
+      "cast_power": 100
+    },
+    {
+      "spell": 572145,
+      "name": "Spear Throw (the healing reduction held to 10 s and gone after)",
+      "kind": "metric_delta",
+      "variant": "heal_reduction_duration",
+      "label_suffix": "heal_reduction_duration",
+      "quote": "reducing the effectiveness of any healing by $804572s1% for $804572d.",
+      "trigger_spell": 572145,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 804572,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804572 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $804572d). One real Spear Throw at the dummy 14 yd away: 804572 is present on the dummy when read 9000..9700 ms game time after the cast and gone at 10300..11000 ms.",
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 14,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1400,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9000,
+          9700
+        ],
+        "expired": [
+          10300,
+          11000
+        ]
+      }
     }
   ],
   "player_observations": [],
