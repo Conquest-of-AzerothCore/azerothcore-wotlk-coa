@@ -12961,6 +12961,57 @@
           15800
         ]
       }
+    },
+    {
+      "kind": "equip_grant",
+      "spell": 802299,
+      "name": "Polearm Training 802299 (a polearm, then with a shield)",
+      "label_suffix": "equip",
+      "quote": "Allows you to wield polearms and to wield them with a shield equipped.",
+      "refused_hand": "main_hand",
+      "pairs": [
+        {
+          "main_hand": 420,
+          "off_hand": 17190,
+          "skill_line": 229,
+          "source": "Gladiator Polearm weapon set: polearm 420 (subclass 6, InventoryType 17) with the shield 17190 (Ornate Buckler, InventoryType 14). Without the rank the polearm main hand is refused (lot G3 p26: equip error 8, EQUIP_ERR_NO_REQUIRED_PROFICIENCY, skill line 229 set); with it Player::CanUseTwoHandWithShield (Player.cpp:14417-14421) lets a Guardian hold a polearm with a shield"
+        }
+      ],
+      "observe_source": "802299 Polearm Training (Effect[0] aura 4 DUMMY, no proficiency effect in the DBC; AscensionCustomClassData.h ties 802299 to the Polearms proficiency 200). Unlearned arm: the polearm main hand must be refused; learned arm: polearm 420 in the main hand and shield 17190 in the off hand both held (M-5-3 T4-4)."
+    },
+    {
+      "kind": "equip_grant",
+      "spell": 803832,
+      "name": "Polearm Training 803832 (a polearm, then with a shield)",
+      "label_suffix": "equip",
+      "quote": "Allows you to wield polearms and to wield them with a shield equipped.",
+      "refused_hand": "main_hand",
+      "pairs": [
+        {
+          "main_hand": 420,
+          "off_hand": 17190,
+          "skill_line": 229,
+          "source": "Gladiator Polearm weapon set: polearm 420 (subclass 6, InventoryType 17) with the shield 17190 (Ornate Buckler, InventoryType 14). Without the rank the polearm main hand is refused (lot G3 p26: equip error 8, EQUIP_ERR_NO_REQUIRED_PROFICIENCY, skill line 229 set); with it Player::CanUseTwoHandWithShield (Player.cpp:14417-14421) lets a Guardian hold a polearm with a shield"
+        }
+      ],
+      "observe_source": "803832 Polearm Training (Effect[0] aura 4 DUMMY, no proficiency effect in the DBC; AscensionCustomClassData.h ties 803832 to the Polearms proficiency 200). Unlearned arm: the polearm main hand must be refused; learned arm: polearm 420 in the main hand and shield 17190 in the off hand both held (M-5-3 T4-4)."
+    },
+    {
+      "kind": "equip_grant",
+      "spell": 807892,
+      "name": "Polearm Training 807892 (a polearm, then with a shield)",
+      "label_suffix": "equip",
+      "quote": "Allows you to wield polearms and to wield them with a shield equipped.",
+      "refused_hand": "main_hand",
+      "pairs": [
+        {
+          "main_hand": 420,
+          "off_hand": 17190,
+          "skill_line": 229,
+          "source": "Gladiator Polearm weapon set: polearm 420 (subclass 6, InventoryType 17) with the shield 17190 (Ornate Buckler, InventoryType 14). Without the rank the polearm main hand is refused (lot G3 p26: equip error 8, EQUIP_ERR_NO_REQUIRED_PROFICIENCY, skill line 229 set); with it Player::CanUseTwoHandWithShield (Player.cpp:14417-14421) lets a Guardian hold a polearm with a shield"
+        }
+      ],
+      "observe_source": "807892 Polearm Training (Effect[0] aura 4 DUMMY, no proficiency effect in the DBC; AscensionCustomClassData.h ties 807892 to the Polearms proficiency 200). Unlearned arm: the polearm main hand must be refused; learned arm: polearm 420 in the main hand and shield 17190 in the off hand both held (M-5-3 T4-4)."
     }
   ],
   "player_observations": [],
