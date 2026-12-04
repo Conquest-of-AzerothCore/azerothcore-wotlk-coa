@@ -9329,6 +9329,104 @@
       "void_on_cast_failure": true,
       "observe_source": "805155 is learned; AscensionGuardianAbilities.cpp:161-162 casts 806081 on the player after a real Broad Sweep (first rank 805150 chain) while 805155 is held. 806081 Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 34 (SPELLMOD_MAX_TARGETS), BasePoints 0 + 1 = +1 ($s3), Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST), BasePoints -11 + 1 = -10% ($s2), DurationIndex 32 (6000 ms, $d), StackAmount 3 ($u), both on SpellFamilyFlags[0] 16 = Broad Sweep (Spell.dbc). Broad Sweep 504182 MaxAffectedTargets 8. aura_duration_ms of 806081 on the caster 500 ms after a real Broad Sweep (0 before the learn).",
       "cast_power": 100
+    },
+    {
+      "spell": 704322,
+      "name": "Favor (a killing blow grants a stack)",
+      "kind": "metric_delta",
+      "variant": "kill_stack",
+      "label_suffix": "kill_stack",
+      "quote": "Critical strikes and killing blows now grant you Favor for $707821d,",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707821
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20, DurationIndex 3 = 60000 ms); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp:16-31) accepts a proc on PROC_FLAG_KILL or on a critical hit and casts 707821. Broad Sweep 504182 at the dummy: in the first phase (704322 unknown) at full health, no kill and no stack; the dummy's health is set to 1 for the second phase (after_target_health) and the cast kills it, with 704322 learned: 1 stack of 707821 after 500 ms. A natural critical hit of the killing cast (about 5%) would add a second stack.",
+      "after_target_health": 1,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          707821,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704322,
+      "name": "Favor (the stack lasts 60 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Critical strikes and killing blows now grant you Favor for $707821d,",
+      "trigger_spell": 504182,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 707821
+      },
+      "before_expected": 0,
+      "expected": 60000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704322 Favor Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, trigger 707821 Favor (StackAmount 20, DurationIndex 3 = 60000 ms); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp:16-31) accepts a proc on PROC_FLAG_KILL or on a critical hit and casts 707821. Broad Sweep 504182 at the dummy with every hit forced to a melee critical: aura_duration_ms of 707821 500 ms after the cast, 0 before the learn.",
+      "force_crit": "melee",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          707821,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704322,
+      "name": "Favor (19 stacks: the auto attack adds no 500% hit)",
+      "kind": "metric_delta",
+      "variant": "auto_below",
+      "label_suffix": "auto_below",
+      "quote": "At $707821u stacks,",
+      "trigger_spell": 704322,
+      "gate_spell": 704322,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 712476,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704322 Favor; 707821 StackAmount 20 ($707821u); aura_ascension_guardian_favor_gain (AscensionGuardianFavor.cpp:28-31) accepts an auto attack only at 20 or more stacks and casts 712476 (Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE 499 + 1 = 500%) from it. 19 stacks of 707821 set (harness set_aura, a precondition) and one auto-attack swing at the dummy with 704322 learned: no 712476 damage event (the stack of 20 is the other arm, auto_hit).",
+      "measure_actor": "caster",
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          707821,
+          19,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
