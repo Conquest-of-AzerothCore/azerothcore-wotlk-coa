@@ -18402,6 +18402,169 @@
       "expire_ms": 1000,
       "void_on_cast_failure": true,
       "observe_source": "574364 Effect[1] aura 344 SPELL_AURA_ASCENSION_MOD_ATTACK_POWER_FLAT BasePoints -226 + DieSides 1 = -225 (${-($m2)} = 225; Spell.dbc) on TARGET_UNIT_SRC_AREA_ENEMY, DurationIndex 1 (10000 ms). The dummy carries AP Test 56412 (aura 99, +801 attack power, a precondition fixture by harness set_aura in both phases), so the reading starts above 225 and the floor of 0 cannot hide the reduction (Necromancer Bone Ward 681529, Bloodmage 572412 precedent; the bare dummy's base varies by a few points between runs, which expected_gain absorbs). attack_power is the dummy's total attack power: uncast before reading, then 500 ms after a real Ballad of the Dragonslayer the gain must be -225 (expected_gain, ADR 0380)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 503350,
+      "name": "Advance (stomp attack power term 0.1)",
+      "variant": "stomp_ap_slope",
+      "label_suffix": "stomp_ap_slope",
+      "quote": "After a short delay, you can recast the ability to stomp the ground, dealing ${$m1+0+$AP*0.1} Physical damage to nearby enemies.",
+      "observe_spell": 500673,
+      "cast_spell": 503350,
+      "cast_wait_ms": 5600,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803130,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803130,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            10000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.1,
+        "source": "tooltip ${$m1+0+$AP*0.1} of Advance 503350",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "done_effect": 0,
+        "armor": true
+      },
+      "expected_source": "Advance 503350 stomp (attack power term 0.1): tooltip ${$m1+0+$AP*0.1}. Advance Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE gives Advance Scaler 801160 (aura 107 flat modifier on 500673, SpellFamilyFlags[1] 0x10000) the value $m1; when the 5000 ms aura expires unrecast, aura_ascension_guardian_advance casts the stomp 500673 (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE Physical, TARGET_SRC_CASTER area) at the nearby enemies; spell_bonus_data 500673 ap_bonus 0.1 (rev_20260908_05_guardian_completion.sql). Each trial sets Line Formation 803130 (CasterAuraSpell), casts Advance and waits 5600 ms for the stomp. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 10000 (treatment), so the per-hit difference (0.1 x about 9000 AP, about 900) stands well above the $m1 roll (DieSides 67). Damage-done factor on the spell path (done_effect 0, ADR 1548), dummy armor scaled out (ADR 1539), non-critical hits, spell penetration 823764 in both arms. Closes the stomp's attack power term for rank 1 500170 too (same ${$m1+0+$AP*0.1})."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504182,
+      "quote": "Swing at up to $i enemies in front of you, dealing $s1% Weapon Damage plus ${$m2+0}",
+      "observe_spell": 504182,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Broad Sweep (126% Weapon Damage)",
+      "variant": "weapon_slope",
+      "label_suffix": "weapon_slope",
+      "expected": 0.216,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.216,
+        "source": "tooltip $s1% Weapon Damage: 126% x 2.4 normalized weapon speed / 14 per attack power of Broad Sweep 504182",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Broad Sweep (126% Weapon Damage): 504182 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 125 + 1 = 126% ($s1); Effect[1] SPELL_EFFECT_NORMALIZED_WEAPON_DMG makes the whole spell normalized, so the attack power term uses the normalized speed 2.4 of a one-handed weapon (class file normalized_speed 2.4 of Scimitar 2027): attack power / 14 x 2.4 in the weapon roll, times 1.26. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 1.26 x 2.4 / 14 = 0.216 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical casts. The flat ${$m2+0} part is the intercept, read by the effect_value label of the same clause, not by this slope (Centurion Strike 802738 weapon_slope design). Closes the rank-1 extra Broad Sweep 805150 with it (M-8-1)."
+    },
+    {
+      "spell": 504182,
+      "name": "Broad Sweep (strikes up to 8 enemies in front: the primary and 7 more)",
+      "kind": "fixed_count",
+      "variant": "targets",
+      "label_suffix": "targets",
+      "quote": "Swing at up to $i enemies in front of you, dealing $s1% Weapon Damage plus ${$m2+0}",
+      "expected": 7,
+      "radius": 5.0,
+      "radius_reason": "Broad Sweep 504182 Effect[0..2] TARGET_UNIT_CONE_ENEMY_104 with EffectRadiusIndex 8 (SpellRadius 8: 5 yd), MaxAffectedTargets 8 ($i, Spell.dbc). The dummies stand in a line in front of the caster inside 5 yd (caster layout, the primary first), more of them than the cap, one beyond the radius and one behind the caster; the primary and exactly 7 others take a hit.",
+      "metric": "spell_damage_count",
+      "cast_spell": 504182,
+      "target_rank": 504182,
+      "repeats": 10,
+      "settle_ms": 1600,
+      "cast_power": 100,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "behind_yd": 3.0,
+      "layout": "caster",
+      "observe_source": "504182 MaxAffectedTargets 8 ($i = 8), cone 104 of 5 yd (Spell.dbc), DmgClass 2 (melee: a dummy can dodge or parry a strike, so the judge takes the widest of ten casts, compare.per_cast_count_verdict). StartRecoveryTime 1500 (global cooldown), no own cooldown: casts 1600 ms apart, Energy set before each."
     }
   ],
   "player_observations": [],
