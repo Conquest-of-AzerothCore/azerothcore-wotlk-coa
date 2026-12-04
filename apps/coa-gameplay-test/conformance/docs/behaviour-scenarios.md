@@ -274,6 +274,10 @@ A `hit_ratio` arm's `caster_health_pct` (ADR 1529, provisional) sets the casting
 fixture maximum at the start of every trial, before the arm's auras, so the arms differ by caster health (Annihilation
 504581 with 712294: 80% or 30% against 50%). Both arms set it; it is refused with swings, another casting unit, a
 target health on the caster, or an entry-level `caster_health` or `caster_health_pct` key.
+A `hit_ratio` arm's `cast_power` (ADR 1547, provisional) sets the caster's power, in the observed cast's power type,
+before every observed cast of that arm, so the arms differ by the power the cast reads (Calculated Strike 705341: 705342
+per hit at 100 over 50 Energy, ratio 2). Both arms set it; it is refused in one arm only, beside the entry-level
+`cast_power`, with swings, or below 0. Without it the scenario is unchanged.
 A `hit_ratio` or `crit_rate` entry's `restore_charges: true` (ADR 1533, provisional) restores the player's native
 charges of the trial's cast spell (the harness `restore_charges` action) right before its `reset_cooldown`, for every
 trial cast of both arms, so a spell with charges casts at the global cooldown instead of its recharge (Gore 680944 under

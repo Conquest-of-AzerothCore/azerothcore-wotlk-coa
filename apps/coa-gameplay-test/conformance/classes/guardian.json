@@ -13033,6 +13033,46 @@
       "samples": 5,
       "observe_source": "Mentor M-5-3 T4-5 and M-1-D: \"increased significantly\" has no figure, so the claim is judged as a direction. Tower Formation 800317 is held in both arms (set after the base steps; the aura-apply hook ApplyGuardianFormation, AscensionClassMechanics.cpp:1616-1621 and 253-258, casts 807728 when 92105 is known). The treatment arm learns 92105 before its cast (the aura-apply hook of 92105, AscensionClassMechanics.cpp:1625-1632, reapplies the formation and so 807728); the control arm unlearns it (the aura-remove hook, AscensionClassMechanics.cpp:1670-1676, removes 807728). 807728 is read before each cast: present in treatment, absent in control. The same Physical hit, Pulverize 573292 (SchoolMask 1, Effect[0] SCHOOL_DAMAGE, shield required: the Vanguard shield 17190), in both arms; settle_ms 1100 keeps the next cast after the 1500 ms global cooldown of 573292 (StartRecoveryTime 1500; without it the control cast read SPELL_FAILED_NOT_READY 67 in p06). Observed and not asserted: 807728 Effect[1] aura 10 SPELL_AURA_MOD_THREAT MiscValue 1 (Physical) BasePoints 179 (+180%) in Spell.dbc; the figure is a local value, not an expectation (M-1-D).",
       "settle_ms": 1100
+    },
+    {
+      "spell": 705341,
+      "name": "Calculated Strike (705342 per hit at 100 over 50 Energy)",
+      "kind": "hit_ratio",
+      "variant": "energy",
+      "label_suffix": "energy",
+      "quote": "Your Reprisal, Broad Sweep, and Spear Throw now deal an additional 2% Weapon Damage for each Energy point you have upon casting it.",
+      "expected": 2.0,
+      "observe_spell": 705342,
+      "cast_spell": 805150,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705341
+        ],
+        "cast_power": 50
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705341
+        ],
+        "cast_power": 100
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "AscensionGuardianAbilities.cpp:99-101 reads the caster's Energy in BeforeCast (before Spell::TakePower, Spell.cpp:3960 / 4047) and :202-204 casts 705342 at the Reprisal target with BasePoints0 = 2 x min(Energy, 1000) when 705341 is known and the hit's chain root is Reprisal 800316, Broad Sweep 805150 or Spear Throw 500463; 705342 Effect[0] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE (31). Both arms learn 705341 and cast 805150 (a chain root the handler lists, PowerType 3 Energy, cost 50; Reprisal 800316 costs no Energy, so its set power would not be Energy: p09 refused the fixture); the control arm sets Energy 50 (100% weapon damage), the treatment arm 100 (200%) before every cast (M-5-3 T4-6): the non-critical 705342 per-hit mean ratio is 2. 823764 removes resists in both arms."
     }
   ],
   "player_observations": [],
