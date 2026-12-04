@@ -478,7 +478,6 @@
       "within_ms": 3000
     },
     { "action": "snapshot", "actor": "guardian1", "metric": "spell_damage_count", "spell": 572612, "save_as": "g1_sow_dmg_bc" },
-    { "action": "snapshot", "actor": "necro", "metric": "owned_creature_damage_count", "entry": 503200, "save_as": "bc_melee_0" },
     { "action": "cast", "label": "Necro sends Bone Construct at d1", "actor": "necro", "spell": 500991, "target": "d1" },
     {
       "action": "assert",
@@ -490,13 +489,14 @@
       "equals": 1,
       "within_ms": 10000
     },
+    { "action": "snapshot", "actor": "necro", "metric": "pet_melee_hits", "entry": 503200, "save_as": "bc_melee_after_deconstruct" },
     {
       "action": "assert",
-      "label": "Bone Construct continues regular melee swings",
+      "label": "Bone Construct lands at least 2 additional melee hits after Bone Deconstruct",
       "actor": "necro",
-      "metric": "owned_creature_damage_count",
+      "metric": "pet_melee_hits",
       "entry": 503200,
-      "relative_to": "bc_melee_0",
+      "relative_to": "bc_melee_after_deconstruct",
       "min": 2,
       "within_ms": 10000
     },
