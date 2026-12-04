@@ -13609,6 +13609,44 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 705351,
+      "name": "Warbringer's Manuscript (a critical Pulverize cuts the cooldown of Hero's March by 1 sec)",
+      "kind": "metric_delta",
+      "variant": "crit_cdr",
+      "label_suffix": "crit_cdr",
+      "quote": "Critical strikes now reduce the cooldown of Hero's March by $/1000;573281s1 sec.",
+      "trigger_spell": 573292,
+      "gate_spell": 705351,
+      "target": "dummy",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801774
+      },
+      "before_expected": 119400,
+      "expected": 118400,
+      "expected_gain": -1000,
+      "tolerance": 400,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "705351 Warbringer's Manuscript Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 573281; 573281 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN of 801774 BasePoints -1001 + 1 = -1000 ms ($/1000;573281s1 = 1 sec). Hero's March cast first as a setup cast, then a forced-critical Pulverize 573292 at the dummy; cooldown_ms of 801774 read 500 ms later before and after a real learn of 705351.",
+      "force_crit": "melee",
+      "cast_power": 100,
+      "setup_casts": [
+        801774
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
