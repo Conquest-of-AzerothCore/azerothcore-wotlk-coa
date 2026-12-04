@@ -17945,6 +17945,69 @@
       "parts": 4,
       "void_on_cast_failure": true,
       "expected_source": "562377 Valiance Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT MiscValue 127, BasePoints 4 + 1 = 5% ($s1), DurationIndex 1 = 10000 ms (Spell.dbc), the aura the Standard of Valiance 803936 grants under Field Commander 705320 (the chain is the valiance label). 562377 set on the caster by harness set_aura in the treatment arm; a heal from another source, Flash Heal 10917 cast by the caster on itself: non-critical heal per hit without and with the aura (Necromancer 680388 healing_received design). The aura's own 10 s are judged elsewhere."
+    },
+    {
+      "spell": 707170,
+      "name": "Turn The Blade (the armed striker parried 1.5 s after the cast holds the disarm at 7.2 s and has it ended at 7.9 s after the cast)",
+      "kind": "metric_delta",
+      "variant": "disarm_expiry",
+      "label_suffix": "disarm_expiry",
+      "quote": "Successfully parrying an attack in this way will disarm the enemy's melee weapons for $707722d.",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 707722,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 6150,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "striker",
+      "expiry_wait_ms": 700,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7150,
+          7400
+        ],
+        "expired": [
+          7850,
+          8100
+        ]
+      },
+      "observe_source": "707170 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 707722 and Effect[1] aura 47 SPELL_AURA_MOD_PARRY_PERCENT +100, DurationIndex 27 = 3000 ms; spell_proc 707170 ProcFlags 40, SpellTypeMask 1, 1 charge, so a parried auto attack procs it; 707722 Mechanic 3 (disarm), Effect[0] aura 67 SPELL_AURA_MOD_DISARM, Effect[1] aura 254 SPELL_AURA_MOD_DISARM_OFFHAND, DurationIndex 32 = 6000 ms (Spell.dbc, SpellDuration.dbc), the $707722d of the tooltip; Tower Formation 800317 set by harness set_aura. A disarm needs a weapon on the target (SpellInfo::CheckTarget refuses an unarmed creature with SPELL_FAILED_TARGET_NO_WEAPONS), so the striker is creature 94 Defias Cutpurse, whose creature_equip_template row 1 holds main-hand item 2184; melee_hit_bonus 100 keeps its swings from missing. The striker (BaseAttackTime 2000 ms) starts meleeing the caster in the before phase (creature_attack) and keeps swinging; the caster parries every swing (QA Test caster_avoidance). Its first swing after the cast lands 1524 ms after it in this layout (D-273 probe, melee_attack_taken_last_ms of the parry, the same in 4 runs) and is parried, so the disarm ends about 7.5 s after the cast. Aura 707722 from the caster is read on the striker 7.2 s and 7.9 s after the cast (game time).",
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
