@@ -9014,6 +9014,156 @@
       "ally_arm": {
         "allies": 1
       }
+    },
+    {
+      "spell": 704533,
+      "name": "Minstrel (the haste buff lasts 8 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $704534d.",
+      "trigger_spell": 574340,
+      "gate_spell": 704533,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 704534
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704534 Minstrel DurationIndex 31 = 8000 ms (SpellDuration.dbc), granted by 704533 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on a Ballad (pass 2 minstrel variant). aura_duration_ms of 704534 on the caster 500 ms after a Ballad of the Conqueror, before and after a learn of 704533.",
+      "cast_power": 100
+    },
+    {
+      "spell": 520835,
+      "name": "Champion's Presence (allies cannot benefit again for 5 minutes)",
+      "kind": "metric_delta",
+      "variant": "worn_out",
+      "label_suffix": "worn_out",
+      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+      "trigger_spell": 520835,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804457
+      },
+      "before_expected": 0,
+      "expected": 300000,
+      "tolerance": 3000,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804457 Worn Out DurationIndex 5 = 300000 ms (SpellDuration.dbc). aura_duration_ms of 804457 on a grouped ally 1500 ms after a real Champion's Presence cast (0 before).",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 705352,
+      "name": "Inspiring Presence (the aura lasts 15 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Emanate an aura around you for $560530d,",
+      "trigger_spell": 705352,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 503634
+      },
+      "before_expected": 0,
+      "expected": 15000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705352 Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 503634 (TARGET_UNIT_CASTER_AREA_RAID); 503634 DurationIndex 8 = 15000 ms (SpellDuration.dbc). aura_duration_ms of 503634 on the caster 500 ms after a real cast of Inspiring Presence (0 before).",
+      "cast_in_before": false
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 803956,
+      "name": "Song of Battle (Sound of War attack power term 0.127449)",
+      "variant": "sow_ap_slope",
+      "label_suffix": "sow_ap_slope",
+      "quote": "dealing ${$572612m1+$572612ppl1+$AP*0.127449} Physical damage to all enemies within $572612a1 yds.",
+      "expected": 0.127449,
+      "observe_spell": 572612,
+      "cast_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            92107,
+            1
+          ],
+          [
+            560514,
+            2
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            92107,
+            1
+          ],
+          [
+            560514,
+            2
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.127449,
+        "source": "tooltip ${$572612m1+$572612ppl1+$AP*0.127449} of Song of Battle 803956",
+        "done_factor": true
+      },
+      "expected_source": "Song of Battle 803956 emanates Sound of War 572612; the same 572612 is performed by a Ballad of the Conqueror 574340 at 3 stacks of Tempo (Tempo 92107 and two 560514 stacks set by harness set_aura, the fixture). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 effect 0 at 1000 (control) and 3000 (treatment); the per-hit difference of non-critical 572612 hits at the dummy is 0.127449 x the read attack-power difference x the damage-done factor (Heavy Blow 503125 ap_slope design, ADR 1504); 572612 has SchoolMask 126, so no armor term is read. Spell penetration 823764 in both arms."
     }
   ],
   "player_observations": [],
