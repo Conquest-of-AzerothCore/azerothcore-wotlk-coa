@@ -47,17 +47,24 @@ neither is used as a health target.
 | `lfg_dungeon_template` | none | unknown; nothing shows live ZG in RDF | — |
 | release gate | `StageZulGurub` 4, dist `ReleaseStage` 3: closed by default | config decision | — |
 
-Release Spirit checkpoints (tester, 2026-11-20): a player who releases is revived at the nearest checkpoint whose boss
-is dead, otherwise at the entrance as before. Arlokk's checkpoint is the tester's; Venoxis has none yet.
+Last Checkpoint (tester, 2026-12-04, round 14): the first pull of each boss makes its checkpoint the instance's Last
+Checkpoint, and the client's death window offers the button (SMSG 0x767). Its request (CMSG 0x774) revives a dead
+player there, corpse or ghost, except while an encounter is in progress or for Ironman, Survivalist and Felforged
+characters. With no pull recorded since the instance loaded, the last checkpoint in table order whose boss is dead
+stands in. Release Spirit is refused during an encounter and otherwise takes the stock path to the graveyard. The
+positions are the tester's `.gps` lines; Mar'li and the Edge of Madness keep their round-11 positions because the two
+coordinate lines in their screenshots disagree. Venoxis has none yet.
 
 | boss (id) | checkpoint (x, y, z, o) |
 |---|---|
-| Mar'li (2), Mandokir (6) | -12111.865, -1794.2035, 80.478745, 2.6665816 |
-| Arlokk (3) | -11617.389, -1617.7999, 38.90633, 1.5104696 |
+| Mar'li (2) | -12111.865, -1794.2035, 80.478745, 2.6665816 |
+| Mandokir (6) | -12291.713, -1898.7659, 130.28117, 2.2026312 |
+| Arlokk (3) | -11535.33, -1622.0432, 71.32377, 6.2315106 |
 | Edge of Madness (9) | -11945.865, -1813.931, 52.090435, 0.07633516 |
-| Jeklik (0) | -11940.951, -1549.5022, 39.647, 4.4934187 |
-| Jin'do (7) | -11657.934, -1516.3619, 39.839127, 2.8283699 |
-| Thekal (4) | -11714.241, -1851.3381, 40.527004, 5.9236217 |
+| Jeklik (0) | -12239.856, -1680.64, 129.78143, 6.282186 |
+| Jin'do (7) | -11589.544, -1324.3002, 77.482925, 1.1056631 |
+| Thekal (4) | -11716.114, -1903.292, 54.995417, 1.2230124 |
+| Hakkar (5) | -11791.329, -1555.1622, 19.605633, 4.760431 |
 
 ## 4. Bosses
 
@@ -207,6 +214,7 @@ Left as is unless decided otherwise: quests 580290 and 580295 carry local Path t
 | tester feedback of 2026-11-20, round 11: each boss resets once the 2.5 s boundary check finds it past the line the tester marked across its way out, a straight line through the mark at right angles to the direction from the boss's home to the mark (Jeklik from her cave home; Mar'li's, Venoxis's, Thekal's, Mandokir's and Jin'do's homes are their spawns; the Edge of Madness line runs from the summon spot): Jeklik (-12104.9, -1478.3), Venoxis (-11992.4, -1657.1), Mar'li (-12240.4, -1680.8), Thekal (-11716.1, -1864.6), Mandokir (-12285.6, -1905.0), Jin'do (-11614.6, -1360.5) and Gri'lek (-11939.5, -1843.1); Hazza'rah, Renataki and Wushoolay keep their stock scripts and no line, Arlokk's mark is still awaited, and Hakkar keeps his platform height check | `zg_coa_leash.h`, the seven boss scripts | tester |
 | tester feedback of 2026-11-20, round 11: Release Spirit revives the player at the nearest checkpoint whose boss is dead (§3), exact 3D distance; with no boss dead the player goes to the entrance as before. Mar'li and Mandokir share one spot, so the most recent kill never has to break a tie; Venoxis has no checkpoint yet | `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp` | tester, user decision (nearest) |
 | tester feedback of 2026-12-01, round 13: Mandokir also resets once he leaves a circle of 85 yards (estimated, between the ledge at 54.8 and the north plateau at 101.2) around the Chained Spirit ring (-12219.7, -1945.0), so a pull down the north-east ramp no longer keeps him in the fight; a Shade of Jin'do aims its Seeking Shadow Bolts bar 2118556 at a player carrying the Delusions vision 2118511, otherwise at a random player, never at a pet or guardian (live bolts hit players only); Razzashi Venombrood's Poison Volley 2118914 applies its poison 2118915 to each target it hits, with Heroic, Mythic and Ascended tiers 2118916-2118918 (live log of 2026-08-02; the volley's two effects are dummies, so it hit for nothing) | `zg_coa_leash.h`, `boss_jindo_coa.cpp`, `rev_20261201_00` | tester, live log, dbc |
+| tester feedback of 2026-12-04, round 14: raid rules for every raid and the world boss maps 880-883 and 885-891: battle resurrections 1 up to 15 players, 2 for 16-24 and 3 from 25 (Mandokir 100), shown in the combat resurrection frame (world states 6000/6001) while an encounter is in progress; no free revive when a fight ends; Release Spirit refused during an encounter and otherwise to the graveyard; Last Checkpoint from the client's death window (§3), Hakkar included; while Arlokk is vanished (2118312) no player detection finds her and no player, pet, guardian or area spell reaches her, which reverses the round-6 area hit by user decision | `AscensionBattleResurrection.cpp`, `AscensionRaidEncounter.cpp`, `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp`, `boss_arlokk_coa.cpp` | tester, user decisions |
 
 Normal boss health is unchanged except Gri'lek's and the Heart of Hakkar's. Knockdown 520871 is not added: it is a player ability, and the bosses are immune
 to it in the log.
@@ -370,3 +378,12 @@ to it in the log.
       was already dead.
     - The shades' Seeking Shadow Bolt 2118551 has no visual in any source, live 2118553 included; only the bar's
       missile shows, and only to cursed players, who now are its target. The tester is asked to look again.
+23. Tester feedback of 2026-12-04 (round 14):
+    - Already works, no change: a Witch Hunter's Shadowhound 50124, a Wildwalker Primalist's spirit beast 1188 and a
+      Warlock's Imp 416 see a Shade of Jin'do while their owner carries the Delusions vision 2118511, may attack it
+      and a Sacrificed Troll 14826, and wound the shade. The tester is asked which companion failed and what it did.
+    - Awaiting coordinates: Hakkar's leash. Both leash screenshots cut off the `.gps` line, so his platform height
+      check (Z below 52 or above 57.28) is unchanged until the tester sends the lower stairs' position as text.
+    - Mar'li's and the Edge of Madness checkpoints: the screenshots' two coordinate lines disagree (Mar'li Y -1645.9
+      against -1650.0, Gri'lek X 0.6 yards apart); the tester is asked for the `.gps` text.
+    - World boss maps 885-888 and 891 have no creature spawns, so their raid rules do nothing until content exists.
