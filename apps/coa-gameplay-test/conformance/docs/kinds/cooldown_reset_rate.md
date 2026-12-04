@@ -23,8 +23,8 @@ Pooled cases (ADR 0720): with `parts` N (the behaviour generator's identical cas
 case casts `casts` times and the judge sums the control and treatment hits and resets over every part; `casts` x N
 must reach the band's trials. A control reset in any part alerts, and a missing part leaves the claim unmeasured
 (`compare` runs the pooled judge only when every part ran). The contract states the pooled count and its residual
-failure probability (at most 1%, the Wilson 99% interval). The case limit is the accelerated one hour, so a 1.5 s
-global cooldown trigger holds about 2200 casts per case.
+failure probability (at most 1%, the Wilson 99% interval). The case limit is the accelerated cap (two hours since
+ADR 1552), so a 1.5 s global cooldown trigger holds fewer than 4,760 casts per case.
 
 An optional `dummy_distance` (0 to 100 yd) places the dummy at that distance, for a ranged trigger with a minimum range
 (Witch Hunter: Expulsion of Evil 139778, Shadowblast 680269 at 17.5 yd; claim 8.0, 2 pooled parts).
