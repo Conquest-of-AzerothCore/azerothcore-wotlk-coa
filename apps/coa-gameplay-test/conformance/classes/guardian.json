@@ -13016,6 +13016,133 @@
       "expected": 1.15,
       "expected_gain": 0.575,
       "observe_source": "300542 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER BasePoints 114 + 1 = 115 ($s1). Line Formation 803130 cast for real (Effect[2] aura 31 +15% = 1.15); Daze 38767 (Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -51 + 1 = -50%, DurationIndex 32 = 6000 ms, Mechanic 11) set on the caster by the dummy in each phase. run_speed_rate of the caster before and after a real learn of 300542: 1.15 x 0.5 = 0.575 without the floor, 115% with it."
+    },
+    {
+      "spell": 504144,
+      "name": "Bannerman (with a Banner of Swiftness the first Valiance tick is 150% larger)",
+      "kind": "metric_delta",
+      "variant": "first_tick",
+      "label_suffix": "first_tick",
+      "quote": "While affected by your Banner of Swiftness or Banner of Conquest, the initial damage dealt by your Standard of Valiance now deals $s1% more damage.",
+      "trigger_spell": 803936,
+      "gate_spell": 504144,
+      "target": "dummy",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 800335,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2.5,
+      "expected_gain": 2.5,
+      "phase_auras": [
+        [
+          800704,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "observe_source": "504144 Bannerman Effect[0] BasePoints 149 + 1 = 150 ($s1), turned into SPELL_AURA_DUMMY by the class contract (AscensionClassMechanics.cpp:1207); aura_ascension_guardian_valiance.Tick (AscensionGuardianStandards.cpp:263) adds that percent to the first tick (tick number 1) of the Standard of Valiance 803936 when the owner holds Banner of Swiftness 800704 of its own. The ticks of 800335 on the dummy (non-critical only, the dummy carries Blessed Resilience 33143 = no crit chance taken) read after 4500 ms: the largest over the smallest is the first tick over a later one. Banner of Swiftness 800704 set on the caster by itself.",
+      "same_arm_ratio": {
+        "metric": "spell_damage_min",
+        "fields": {
+          "spell": 800335,
+          "target": "dummy",
+          "critical": false
+        },
+        "ratio": 2.5,
+        "tolerance": 0.05,
+        "least": 1,
+        "source": "504144 BasePoints 149 + 1 = 150 ($s1): the first tick is 100% + 150% = 2.5 times a later tick"
+      }
+    },
+    {
+      "spell": 504144,
+      "name": "Bannerman (without a Banner of Swiftness the first Valiance tick is the same as the others)",
+      "kind": "metric_delta",
+      "variant": "no_banner",
+      "label_suffix": "no_banner",
+      "quote": "While affected by your Banner of Swiftness or Banner of Conquest, the initial damage dealt by your Standard of Valiance now deals $s1% more damage.",
+      "trigger_spell": 803936,
+      "gate_spell": 504144,
+      "target": "dummy",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 800335,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "expected_gain": 1.0,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "observe_source": "504144 Bannerman Effect[0] BasePoints 149 + 1 = 150 ($s1), turned into SPELL_AURA_DUMMY by the class contract (AscensionClassMechanics.cpp:1207); aura_ascension_guardian_valiance.Tick (AscensionGuardianStandards.cpp:263) adds that percent to the first tick (tick number 1) of the Standard of Valiance 803936 when the owner holds Banner of Swiftness 800704 of its own. The ticks of 800335 on the dummy (non-critical only, the dummy carries Blessed Resilience 33143 = no crit chance taken) read after 4500 ms: the largest over the smallest is the first tick over a later one. Control: no banner on the caster.",
+      "same_arm_ratio": {
+        "metric": "spell_damage_min",
+        "fields": {
+          "spell": 800335,
+          "target": "dummy",
+          "critical": false
+        },
+        "ratio": 1.0,
+        "tolerance": 0.05,
+        "least": 1,
+        "source": "no Banner of Swiftness or Conquest: every tick equal"
+      }
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Valiance: healing received +5%, amount of the aura 562377)",
+      "kind": "metric_delta",
+      "variant": "valiance_amount",
+      "label_suffix": "valiance_amount",
+      "quote": "@s:562377:0@",
+      "trigger_spell": 803936,
+      "gate_spell": 705320,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 562377,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705320 Field Commander: the Standard of Valiance 803936 triggers 562377 (RequireFieldCommander). 562377 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 4 + 1 = 5 ($s1). aura_amount of effect 0 of 562377 on the caster after a real cast, before and after a real learn of 705320; the healing itself is not read."
     }
   ],
   "player_observations": [],
