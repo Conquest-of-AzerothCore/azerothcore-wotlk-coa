@@ -12894,6 +12894,128 @@
         "count": 2,
         "dy": 3.0
       }
+    },
+    {
+      "spell": 803830,
+      "name": "Hold the Line (immune to disorient effects)",
+      "kind": "immunity",
+      "variant": "disorient",
+      "label_suffix": "disorient",
+      "quote": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+      "target": "caster",
+      "caster_auras": [
+        803130
+      ],
+      "effects": [
+        {
+          "spell": 2094,
+          "words": "disorient"
+        }
+      ],
+      "observe_source": "803830 Hold the Line Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster (radius index 18): Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 6 (grip), Effect[1] aura 37 SPELL_AURA_EFFECT_IMMUNITY MiscValue 98 (knockback), Effect[2] aura 77 MiscValue 2 (disorient); DurationIndex 8 = 15000 ms; CasterAuraSpell 803130 (Line Formation) set by harness. The DBC states no incapacitate mechanic, so that word of the clause is not measured. The caster, the one unit the area aura certainly covers, is the measured subject. Fixture Blind 2094 (Mechanic 2 disoriented, auras 33 and 5) landed by a real creature cast, as Felsworn 561216 does."
+    },
+    {
+      "spell": 803830,
+      "name": "Hold the Line (immune to grip effects)",
+      "kind": "immunity",
+      "variant": "grip",
+      "label_suffix": "grip",
+      "quote": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+      "target": "caster",
+      "caster_auras": [
+        803130
+      ],
+      "effects": [
+        {
+          "spell": 92578,
+          "words": "grip"
+        }
+      ],
+      "observe_source": "803830 Hold the Line Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster (radius index 18): Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 6 (grip), Effect[1] aura 37 SPELL_AURA_EFFECT_IMMUNITY MiscValue 98 (knockback), Effect[2] aura 77 MiscValue 2 (disorient); DurationIndex 8 = 15000 ms; CasterAuraSpell 803130 (Line Formation) set by harness. The DBC states no incapacitate mechanic, so that word of the clause is not measured. The caster, the one unit the area aura certainly covers, is the measured subject. Fixture Flesh Hook 92578 (Mechanic 6 grip, pull towards and an 8 s aura), as Bramblepatch 806415 does."
+    },
+    {
+      "spell": 803830,
+      "name": "Hold the Line (a grouped ally is immune to knockback, effect 98)",
+      "kind": "metric_delta",
+      "variant": "ally_knockback_98",
+      "label_suffix": "ally_knockback_98",
+      "quote": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+      "trigger_spell": 803830,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "setup_actor_aura": 803130,
+      "strike": {
+        "spell": 13009,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803830
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Hold the Line area aura 803830 absent in control and active on the grouped ally in treatment"
+          }
+        ]
+      },
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 239
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803830 Hold the Line Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster (radius index 18): Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 6 (grip), Effect[1] aura 37 SPELL_AURA_EFFECT_IMMUNITY MiscValue 98 (knockback), Effect[2] aura 77 MiscValue 2 (disorient); DurationIndex 8 = 15000 ms; CasterAuraSpell 803130 (Line Formation) set by harness. The DBC states no incapacitate mechanic, so that word of the clause is not measured. The caster, the one unit the area aura certainly covers, is the measured subject. Single-target knockback 13009 (Effect[0] = 98) from a striker sends SMSG_MOVE_KNOCK_BACK (opcode 239) once in the control and no additional time while the grouped ally holds 803830 (1 -> 1, expected_gain 0), the Bramblepatch 806415 design."
+    },
+    {
+      "spell": 300542,
+      "name": "Press the Line! (Line Formation: movement speed cannot fall below 115%)",
+      "kind": "metric_delta",
+      "variant": "speed_floor",
+      "label_suffix": "speed_floor",
+      "quote": "While Line Formation is active, your movement speed cannot be reduced below $s1%,",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803130,
+      "gate_spell": 300542,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          38767,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.575,
+      "expected": 1.15,
+      "expected_gain": 0.575,
+      "observe_source": "300542 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER BasePoints 114 + 1 = 115 ($s1). Line Formation 803130 cast for real (Effect[2] aura 31 +15% = 1.15); Daze 38767 (Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -51 + 1 = -50%, DurationIndex 32 = 6000 ms, Mechanic 11) set on the caster by the dummy in each phase. run_speed_rate of the caster before and after a real learn of 300542: 1.15 x 0.5 = 0.575 without the floor, 115% with it."
     }
   ],
   "player_observations": [],
