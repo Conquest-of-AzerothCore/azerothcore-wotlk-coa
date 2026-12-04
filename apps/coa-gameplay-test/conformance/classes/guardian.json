@@ -14722,6 +14722,113 @@
         "armor": true
       },
       "expected_source": "Battle Rush (attack power term 0.09996): tooltip ${$m2+0+$AP*0.09996}. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.09996 x the read attack-power difference x the damage-done factor of Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE read on the spell path before every cast (stat_slope done_effect 1, ADR 1548; 501548 is DmgClass 1 with a spell_bonus_data attack-power row, so the default magic probe would carry its own attack-power term), scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 and Assault Formation 803417 (CasterAuraSpell) in both arms. Effect[0] SPELL_EFFECT_CHARGE leaves the caster next to the dummy and SpellRange 95 needs 8 to 25 yd, so the dummy stands 12 yd away and the caster steps 10 yd back along x before every cast (hit_ratio relocate_before_cast, ADR 1549): the first cast from 22 yd, the later ones from about 10 yd plus the contact distance the charge stops at."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 504385,
+      "name": "Guardbreaker (20%: Pulverize resets Ram)",
+      "variant": "proc_rate",
+      "label_suffix": "proc_rate",
+      "quote": "Casting $?s505344[Ballad of the Conqueror][Pulverize] or Ram now has a $h% chance to reset the cooldown of Ram.",
+      "chance_pct": 20,
+      "trigger_spell": 800311,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "cast_wait_ms": 1700,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "spell penetration fixture"
+        }
+      ],
+      "trial": {
+        "metric": "spell_cast_count",
+        "spell": 800311
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 802895
+      },
+      "cycles": 332,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 1,
+      "parts": 6,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "Pulverize 800311 is single target; the 8 streams stand 14.3 yd apart, each stream a caster of its own at its own dummy; the event is that caster's cast of 802895."
+      },
+      "observe_source": "504385 ProcChance 20 ($h), Effect[0] aura 42 PROC_TRIGGER_SPELL 802895 (Spell.dbc); AscensionClassMechanics.cpp:1521-1529 rolls roll_chance_i(20) (GUARDIAN_GUARDBREAKER_CHANCE) on the cast of a Pulverize or Ram rank (or Ballad of the Conqueror with 505344) with no internal cooldown and casts 802895 (SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of the Ram rank 802284). Trial = cast of Pulverize 800311 by the caster, event = cast of 802895 by the caster."
+    },
+    {
+      "spell": 573047,
+      "name": "Show of Force (a landed Ram casts the dispel 520861)",
+      "kind": "metric_delta",
+      "variant": "ram_dispel",
+      "label_suffix": "ram_dispel",
+      "quote": "Dealing damage with Ram now dispels $520861s1 magic effect from the target.",
+      "trigger_spell": 573211,
+      "gate_spell": 573047,
+      "target": "dummy",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520861
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "573047 Show of Force Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 520861 (SpellClassMask[0] 272), 520861 Effect[0] SPELL_EFFECT_DISPEL MiscValue 1 (magic) on the enemy target (Spell.dbc). A real Ram 573211 at the dummy after the learn of 573047: casts of 520861 by the caster 0 before, 1 after.",
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 802188,
+      "name": "Counter Stance (the attacker takes the DBC value, level term included)",
+      "kind": "metric_delta",
+      "variant": "attacker_damage_dbc",
+      "label_suffix": "attacker_damage_dbc",
+      "quote": "When you expend a charge you deal ${$m2+0} damage to attackers",
+      "trigger_spell": 802188,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 803417,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802188,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "armor_reduced_damage",
+        "fields": {
+          "spell": 802188,
+          "target": "dummy"
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.6175,
+      "expected_gain": 0.6175,
+      "tolerance": 0.0105,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "select_dummy": true,
+      "dummy_casts_at_caster": {
+        "spell": 34580,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "observe_source": "802188 Counter Stance Effect[1] aura 43 SPELL_AURA_PROC_TRIGGER_DAMAGE BasePoints 274, DieSides 14, EffectRealPointsPerLevel 10.5 from BaseLevel 28 (Spell.dbc): the DBC value at caster level 60 is 274 + 10.5 x (60 - 28) + a die roll of 1 to 14 = 611 to 624, mean 617.5 (spell_effect_value read 620 in run 2 of p02); the dummy's armor is divided out by reading the damage over armor_reduced_damage of 1000 (CalcArmorReducedDamage player to dummy), so the expected ratio is 0.6175 +- 0.0105 (owner rule: DBC before tooltip text; the tooltip ${$m2+0} = 275 omits the level term). Assault Formation 803417 set by harness; a real cast of 802188, then one strike 34580 by the dummy (hit forced) 200 ms later; spell_damage_total of 802188 on the dummy over the armor-reduced 1000."
     }
   ],
   "player_observations": [],
