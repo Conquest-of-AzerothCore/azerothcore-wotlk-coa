@@ -18739,6 +18739,149 @@
           }
         }
       ]
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (reputation gain +5% on the caster: the gain of the learn is 50.)",
+      "kind": "metric_delta",
+      "variant": "rep_caster",
+      "label_suffix": "rep_caster",
+      "quote": "Increases the reputation gains of your allies within",
+      "trigger_spell": 60235,
+      "gate_spell": 804661,
+      "target": "caster",
+      "metric": "reputation_gain",
+      "fields": {
+        "id": 72
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804661 Heroic Deeds Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_FRIEND (128) with aura 156 SPELL_AURA_MOD_REPUTATION_GAIN BasePoints 4 + 1 = +5% ($s1), radius index 10 (Spell.dbc). The harness reputation_gain metric reads Player::CalculateReputationGain(REPUTATION_SOURCE_SPELL, level, 1000, faction 72 Stormwind), so the aura adds 50 to a base gain of 1000 (the gain is read, not the absolute value, which carries the server reputation rate). on the caster: the gain of the learn is 50."
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (reputation gain +5% on a grouped ally: the area aura reaches the ally standing 5 yd away.)",
+      "kind": "metric_delta",
+      "variant": "rep_ally",
+      "label_suffix": "rep_ally",
+      "quote": "Increases the reputation gains of your allies within",
+      "trigger_spell": 60235,
+      "gate_spell": 804661,
+      "target": "caster",
+      "metric": "reputation_gain",
+      "fields": {
+        "id": 72
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804661 Heroic Deeds Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_FRIEND (128) with aura 156 SPELL_AURA_MOD_REPUTATION_GAIN BasePoints 4 + 1 = +5% ($s1), radius index 10 (Spell.dbc). The harness reputation_gain metric reads Player::CalculateReputationGain(REPUTATION_SOURCE_SPELL, level, 1000, faction 72 Stormwind), so the aura adds 50 to a base gain of 1000 (the gain is read, not the absolute value, which carries the server reputation rate). on a grouped ally: the area aura reaches the ally standing 5 yd away.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5
+      }
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (reputation gain +5% on a grouped ally 28 yd away, inside the 30 yd radius (radius index 10): gain of 50.)",
+      "kind": "metric_delta",
+      "variant": "rep_ally_in",
+      "label_suffix": "rep_ally_in",
+      "quote": "Increases the reputation gains of your allies within",
+      "trigger_spell": 60235,
+      "gate_spell": 804661,
+      "target": "caster",
+      "metric": "reputation_gain",
+      "fields": {
+        "id": 72
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "expected_gain": 50,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804661 Heroic Deeds Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_FRIEND (128) with aura 156 SPELL_AURA_MOD_REPUTATION_GAIN BasePoints 4 + 1 = +5% ($s1), radius index 10 (Spell.dbc). The harness reputation_gain metric reads Player::CalculateReputationGain(REPUTATION_SOURCE_SPELL, level, 1000, faction 72 Stormwind), so the aura adds 50 to a base gain of 1000 (the gain is read, not the absolute value, which carries the server reputation rate). on a grouped ally 28 yd away, inside the 30 yd radius (radius index 10): gain of 50.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 28,
+            "expected": 28,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 28 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 28
+      }
+    },
+    {
+      "spell": 804661,
+      "name": "Heroic Deeds (reputation gain +5% on a grouped ally 33 yd away, outside the 30 yd radius (radius index 10): gain of 0.)",
+      "kind": "metric_delta",
+      "variant": "rep_ally_out",
+      "label_suffix": "rep_ally_out",
+      "quote": "Increases the reputation gains of your allies within",
+      "trigger_spell": 60235,
+      "gate_spell": 804661,
+      "target": "caster",
+      "metric": "reputation_gain",
+      "fields": {
+        "id": 72
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804661 Heroic Deeds Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_FRIEND (128) with aura 156 SPELL_AURA_MOD_REPUTATION_GAIN BasePoints 4 + 1 = +5% ($s1), radius index 10 (Spell.dbc). The harness reputation_gain metric reads Player::CalculateReputationGain(REPUTATION_SOURCE_SPELL, level, 1000, faction 72 Stormwind), so the aura adds 50 to a base gain of 1000 (the gain is read, not the absolute value, which carries the server reputation rate). on a grouped ally 33 yd away, outside the 30 yd radius (radius index 10): gain of 0.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 33,
+            "expected": 33,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 33 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 33
+      }
     }
   ],
   "player_observations": [],
