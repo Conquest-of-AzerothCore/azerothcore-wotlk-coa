@@ -1054,12 +1054,13 @@
     "spell": 500269,
     "clause": "and increasing the damage they take from your Spiked Reinforcement by $s2%.",
     "labels": [
-      "500269 behaviour_metric_delta damage_from_caster"
+      "500269 behaviour_metric_delta damage_from_caster",
+      "500269 behaviour_metric_delta spike_damage_ratio"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08b",
+    "source_prove": "c3/lane-t6/verdicts/p03",
     "dropped_labels": [
       "500269 effect_value e1 #1",
       "500269 aura_amount e1 #1"
@@ -1893,12 +1894,13 @@
     "labels": [
       "520650 behaviour_metric_delta charges",
       "520650 behaviour_metric_delta amount",
-      "520650 behaviour_metric_delta duration"
+      "520650 behaviour_metric_delta duration",
+      "520650 behaviour_metric_delta swing_charges"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12",
+    "source_prove": "c3/lane-t6/verdicts/p01",
     "dropped_labels": [
       "520650 effect_value 520651e0 #0",
       "520650 spell_duration 520651 #1"
@@ -2366,12 +2368,16 @@
     "spell": 582937,
     "clause": "Melee ability critical strikes now cause your next Pulverize within $583027d to be free of cost",
     "labels": [
-      "582937 behaviour_metric_delta crit_grant"
+      "582937 behaviour_metric_delta crit_grant",
+      "582937 cost_gate 800311 crit_free without",
+      "582937 cost_gate 800311 crit_free with",
+      "582937 cost_gate 800311 crit_free held",
+      "582937 cost_gate 800311 crit_free expired"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04",
+    "source_prove": "c3/lane-t6/verdicts/p02",
     "dropped_labels": [
       "582937 spell_duration 583027 #0"
     ],
@@ -2962,12 +2968,13 @@
     "spell": 704535,
     "clause": "The damage increase of Harrowing Melody now affects an additional $s1 Ballad casts",
     "labels": [
-      "704535 behaviour_metric_delta lc_charges"
+      "704535 behaviour_metric_delta lc_charges",
+      "704535 behaviour_metric_delta lc_two_ballads"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p02",
+    "source_prove": "c3/lane-t6/verdicts/p01",
     "dropped_labels": [
       "704535 effect_value e0 #0"
     ],
@@ -3810,12 +3817,13 @@
     "clause": "Lasts for 5 blocks or $803432d.",
     "labels": [
       "706514 behaviour_metric_delta smash_duration",
-      "706514 behaviour_metric_delta smash_charges"
+      "706514 behaviour_metric_delta smash_charges",
+      "706514 behaviour_metric_delta smash_five_blocks"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15",
+    "source_prove": "c3/lane-t6/verdicts/p01",
     "dropped_labels": [
       "706514 spell_duration 803432 #6"
     ],
