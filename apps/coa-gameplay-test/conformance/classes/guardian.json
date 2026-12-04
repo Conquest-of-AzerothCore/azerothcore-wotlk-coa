@@ -13267,6 +13267,78 @@
       "setup_actor_aura": 458,
       "cast_power": 100,
       "cast_in_before": false
+    },
+    {
+      "spell": 524694,
+      "name": "Valiant Warrior (a critical Ram strikes again for 100% of the damage dealt, roll forced)",
+      "kind": "metric_delta",
+      "variant": "strike_again",
+      "label_suffix": "strike_again",
+      "quote": "Critical strikes with Ram now have a $h% chance to strike again for $s1% of the damage dealt.",
+      "trigger_spell": 573211,
+      "gate_spell": 524694,
+      "target": "dummy",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 524091,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "expected_gain": 1.0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "524694 Valiant Warrior Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT triggering 524091 (Spell.dbc) BasePoints 99 + 1 = 100% ($s1); forced_roll 524694 (the proc chance itself is not measured), a forced critical Ram 573211 at the dummy, spell penetration 823764: the damage of 524091 over the damage of the critical Ram hit.",
+      "forced_roll": 524694,
+      "force_crit": "melee",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 573211,
+          "target": "dummy",
+          "critical": true
+        },
+        "ratio": 1.0,
+        "tolerance": 0.02,
+        "least": 1,
+        "source": "524694 Effect[0] BasePoints 99 + 1 = 100 ($s1): the strike again deals $s1% of the damage dealt by the critical Ram"
+      }
+    },
+    {
+      "spell": 705315,
+      "name": "Master of Arms (Turn The Blade holds 2 parry charges)",
+      "kind": "metric_delta",
+      "variant": "ttb_charges",
+      "label_suffix": "ttb_charges",
+      "quote": "Your Turn the Blade now guarantees you to parry 1 additional attack",
+      "trigger_spell": 707170,
+      "gate_spell": 705315,
+      "target": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 707170
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705315 Master of Arms Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 4 (SPELLMOD_CHARGES) BasePoints 0 + 1 = +1 on Turn The Blade 707170 (EffectSpellClassMask 512). Tower Formation 800317 set (CasterAuraSpell of Turn The Blade), a real cast of 707170, aura_charges of 707170 on the caster read 500 ms later before and after a real learn of 705315.",
+      "setup_actor_aura": 800317,
+      "cast_power": 100
     }
   ],
   "player_observations": [],
