@@ -1,0 +1,592 @@
+{
+  "schema": 1,
+  "name": "Guardian: Hero's March 100 ms shared ICD, self-damage exclusion, 2-Guardian isolation, War Drums echo, and Necromancer minion attribution",
+  "contract": [
+    "Hero's March (801774 -> 803524 -> 572612) enforces its live 100 ms shared ICD (Cooldown = 100 on 803524) across both simultaneous multi-target AoE hits and distinct grouped players within 100 ms, resuming after >100 ms.",
+    "Self-damage (Injure Self 19806 under 803524, Hellfire 1949 under Battle Drums 570759) fails the hostile non-self victim check and triggers 0 Sound of War casts.",
+    "A second Guardian holding the first Guardian's 803524 aura receives ally-attributed 572612 procs without triggering the second Guardian's own Sound of War passives (Frontliner 505198, Into The Fray 707904, Pied Piper 552780, Echoes of War 574338, War Drums 587253).",
+    "War Drums (587253) delayed Sound of War still damages enemies without firing Guardian Sound of War passives or bypassing Into The Fray exclusion, while a direct Ballad Sound of War still fires each passive once.",
+    "Grouped Necromancer and Bone Construct (503200) under Hero's March trigger Bone Deconstruct once per construct and never attribute Sound of War damage to the Guardian."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "guardian1",
+      "race": 1,
+      "class": 18,
+      "level": 80,
+      "attack_power": 2000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "guardian2",
+      "race": 1,
+      "class": 18,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "necro",
+      "race": 5,
+      "class": 23,
+      "level": 80,
+      "allow_regeneration": false,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "d1", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 2.0, "dy": 0.0, "stationary": true },
+    { "id": "d2", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 2.5, "dy": 0.4, "stationary": true },
+    { "id": "d3", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 2.5, "dy": -0.4, "stationary": true },
+    { "id": "d4", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 3.0, "dy": 0.6, "stationary": true },
+    { "id": "d5", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 3.0, "dy": -0.6, "stationary": true },
+    { "id": "d6", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 3.5, "dy": 0.0, "stationary": true },
+    { "id": "d7", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 3.5, "dy": 0.8, "stationary": true },
+    { "id": "d8", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 3.5, "dy": -0.8, "stationary": true },
+    { "id": "d9", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 2.3, "dy": 0.8, "stationary": true },
+    { "id": "d10", "owner": "necro", "entry": 36, "level": 80, "health": 10000000, "dx": 2.3, "dy": -0.8, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn settle", "ms": 3000 },
+    { "action": "group", "actor": "guardian1", "target": "guardian2" },
+    { "action": "group", "actor": "guardian1", "target": "necro" },
+    { "action": "learn", "actor": "guardian1", "spell": 801774 },
+    { "action": "learn", "actor": "guardian1", "spell": 803683 },
+    { "action": "learn", "actor": "necro", "spell": 19806 },
+    { "action": "learn", "actor": "necro", "spell": 1949 },
+    { "action": "learn", "actor": "necro", "spell": 1449 },
+    { "action": "learn", "actor": "necro", "spell": 531130 },
+    { "action": "learn", "actor": "necro", "spell": 500991 },
+    { "action": "set_aura", "actor": "necro", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "guardian1", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "guardian2", "spell": 823764, "stacks": 1 },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force 100% Hero's March ally proc chance (5% * 21 = 105%)",
+      "actor": "guardian1",
+      "spell": 803524,
+      "op": 18,
+      "percent": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Guardian1 casts Hero's March",
+      "actor": "guardian1",
+      "spell": 801774
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hero's March 803524 has 100 ms ICD",
+      "actor": "necro",
+      "metric": "spell_proc_cooldown_ms",
+      "spell": 803524,
+      "equals": 100,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "guardian2",
+      "metric": "aura",
+      "spell": 803524,
+      "caster": "guardian1",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "set_health", "actor": "necro", "value": 100000, "maximum": 100000 },
+    { "action": "snapshot", "actor": "necro", "metric": "health", "save_as": "necro_hp_before_self" },
+    { "action": "snapshot", "actor": "necro", "metric": "spell_cast_count", "spell": 572612, "save_as": "necro_sow_0" },
+    { "action": "cast", "actor": "necro", "spell": 19806 },
+    { "action": "wait", "ms": 150 },
+    { "action": "cast", "actor": "necro", "spell": 19806 },
+    { "action": "wait", "ms": 150 },
+    { "action": "cast", "actor": "necro", "spell": 19806 },
+    { "action": "wait", "ms": 150 },
+    { "action": "cast", "actor": "necro", "spell": 19806 },
+    { "action": "wait", "ms": 150 },
+    { "action": "cast", "actor": "necro", "spell": 19806 },
+    { "action": "wait", "ms": 150 },
+    {
+      "action": "assert",
+      "label": "SETUP: Injure Self dealt self-damage to necro",
+      "actor": "necro",
+      "metric": "health",
+      "relative_to": "necro_hp_before_self",
+      "max": -100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: self-damage does not proc Hero's March 803524",
+      "actor": "necro",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "necro_sow_0",
+      "equals": 0
+    },
+    { "action": "reset_cooldown", "actor": "guardian1", "spell": 801774 },
+    {
+      "action": "cast",
+      "label": "Refresh Hero's March beside dummies",
+      "actor": "guardian1",
+      "spell": 801774,
+      "ignore_gcd": true
+    },
+    { "action": "wait", "ms": 500 },
+    { "action": "learn", "actor": "guardian2", "spell": 504782 },
+    { "action": "learn", "actor": "guardian2", "spell": 704525 },
+    { "action": "learn", "actor": "guardian2", "spell": 705350 },
+    { "action": "learn", "actor": "guardian2", "spell": 704539 },
+    { "action": "learn", "actor": "guardian2", "spell": 704524 },
+    { "action": "learn", "actor": "guardian2", "spell": 573292 },
+    { "action": "snapshot", "actor": "necro", "metric": "spell_cast_count", "spell": 572612, "save_as": "necro_sow_icd" },
+    { "action": "snapshot", "actor": "guardian2", "metric": "spell_cast_count", "spell": 572612, "save_as": "g2_sow_icd" },
+    { "action": "snapshot", "actor": "guardian2", "metric": "spell_cast_count", "spell": 505198, "save_as": "g2_frontliner_0" },
+    { "action": "snapshot", "actor": "guardian2", "metric": "spell_cast_count", "spell": 707904, "save_as": "g2_itf_0" },
+    { "action": "snapshot", "actor": "guardian2", "metric": "spell_cast_count", "spell": 552780, "save_as": "g2_pied_0" },
+    { "action": "snapshot", "actor": "guardian2", "metric": "spell_cast_count", "spell": 574338, "save_as": "g2_echoes_0" },
+    { "action": "snapshot", "actor": "guardian2", "metric": "spell_cast_count", "spell": 587253, "save_as": "g2_wardrums_0" },
+    { "action": "snapshot", "actor": "guardian2", "metric": "spell_damage_count", "spell": 573292, "save_as": "g2_pulv_0" },
+    { "action": "set_power", "actor": "guardian2", "power": 3, "value": 100 },
+    {
+      "action": "cast",
+      "label": "Simultaneous 10-target Arcane Explosion procs 803524 once",
+      "actor": "necro",
+      "spell": 1449
+    },
+    {
+      "action": "cast",
+      "label": "Guardian2 Pulverize on next tick (<100 ms) is blocked by shared 100 ms ICD",
+      "actor": "guardian2",
+      "spell": 573292,
+      "target": "d1"
+    },
+    { "action": "wait", "ms": 50 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 10-target AoE produces 1 Sound of War under 100 ms ICD",
+      "actor": "necro",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "necro_sow_icd",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian2 is blocked inside Necro's shared 100 ms ICD",
+      "actor": "guardian2",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "g2_sow_icd",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Guardian2 Pulverize landed inside shared ICD",
+      "actor": "guardian2",
+      "metric": "spell_damage_count",
+      "spell": 573292,
+      "relative_to": "g2_pulv_0",
+      "min": 1
+    },
+    { "action": "wait", "label": "Let 100 ms shared ICD expire", "ms": 250 },
+    { "action": "set_power", "actor": "guardian2", "power": 3, "value": 100 },
+    {
+      "action": "cast",
+      "label": "Guardian2 Pulverize after >100 ms procs Guardian1's 803524",
+      "actor": "guardian2",
+      "spell": 573292,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    { "action": "stop_attack", "actor": "guardian2" },
+    { "action": "wait", "ms": 150 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian2 procs Sound of War once after shared ICD expires",
+      "actor": "guardian2",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "g2_sow_icd",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian1 gets 0 Sound of War damage from allies",
+      "actor": "guardian1",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian2 does not trigger Frontliner from ally 803524",
+      "actor": "guardian2",
+      "metric": "spell_cast_count",
+      "spell": 505198,
+      "relative_to": "g2_frontliner_0",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian2 does not trigger Into The Fray from ally 803524",
+      "actor": "guardian2",
+      "metric": "spell_cast_count",
+      "spell": 707904,
+      "relative_to": "g2_itf_0",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian2 does not trigger Pied Piper from ally 803524",
+      "actor": "guardian2",
+      "metric": "spell_cast_count",
+      "spell": 552780,
+      "relative_to": "g2_pied_0",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian2 does not trigger Echoes of War from ally 803524",
+      "actor": "guardian2",
+      "metric": "spell_cast_count",
+      "spell": 574338,
+      "relative_to": "g2_echoes_0",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian2 does not trigger War Drums from ally 803524",
+      "actor": "guardian2",
+      "metric": "spell_cast_count",
+      "spell": 587253,
+      "relative_to": "g2_wardrums_0",
+      "equals": 0
+    },
+    { "action": "set_aura", "actor": "guardian1", "spell": 801774, "stacks": 0 },
+    { "action": "set_aura", "actor": "guardian1", "spell": 803524, "stacks": 0 },
+    { "action": "wait", "ms": 200 },
+    { "action": "learn", "actor": "guardian1", "spell": 704525 },
+    { "action": "learn", "actor": "guardian1", "spell": 704524 },
+    { "action": "learn", "actor": "guardian1", "spell": 504782 },
+    { "action": "learn", "actor": "guardian1", "spell": 705350 },
+    { "action": "learn", "actor": "guardian1", "spell": 704539 },
+    { "action": "learn", "actor": "guardian1", "spell": 92107 },
+    { "action": "learn", "actor": "guardian1", "spell": 574340 },
+    { "action": "learn", "actor": "guardian1", "spell": 587253 },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_cast_count", "spell": 572612, "save_as": "g1_sow_echo" },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_damage_count", "spell": 572612, "save_as": "g1_sow_dmg_echo" },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_cast_count", "spell": 707904, "save_as": "g1_itf_echo" },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_cast_count", "spell": 505198, "save_as": "g1_front_echo" },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_cast_count", "spell": 552780, "save_as": "g1_pied_echo" },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_cast_count", "spell": 574338, "save_as": "g1_echoes_echo" },
+    {
+      "action": "cast",
+      "label": "War Drums 587253 delayed Sound of War echo",
+      "actor": "guardian1",
+      "spell": 587253,
+      "ignore_gcd": true
+    },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "War Drums 587253 emits 1 delayed Sound of War",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "g1_sow_echo",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "War Drums 587253 delayed Sound of War damages enemies",
+      "actor": "guardian1",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "relative_to": "g1_sow_dmg_echo",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: War Drums 587253 echo does not grant Into The Fray",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 707904,
+      "relative_to": "g1_itf_echo",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: War Drums 587253 echo does not re-trigger Frontliner",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 505198,
+      "relative_to": "g1_front_echo",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: War Drums 587253 echo does not re-trigger Pied Piper",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 552780,
+      "relative_to": "g1_pied_echo",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: War Drums 587253 echo does not re-trigger Echoes of War",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 574338,
+      "relative_to": "g1_echoes_echo",
+      "equals": 0
+    },
+    { "action": "set_aura", "actor": "guardian1", "spell": 560514, "stacks": 2 },
+    { "action": "set_power", "actor": "guardian1", "power": 3, "value": 100 },
+    {
+      "action": "cast",
+      "label": "Positive control: third Tempo Ballad triggers Sound of War passives once",
+      "actor": "guardian1",
+      "spell": 574340,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    { "action": "stop_attack", "actor": "guardian1" },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ballad Sound of War triggers Into The Fray once",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 707904,
+      "relative_to": "g1_itf_echo",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ballad Sound of War triggers Frontliner once",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 505198,
+      "relative_to": "g1_front_echo",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ballad Sound of War triggers Pied Piper once",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 552780,
+      "relative_to": "g1_pied_echo",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ballad Sound of War triggers Echoes of War once",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 574338,
+      "relative_to": "g1_echoes_echo",
+      "equals": 1
+    },
+    { "action": "reset_cooldown", "actor": "guardian1", "spell": 801774 },
+    {
+      "action": "cast",
+      "label": "Guardian1 casts Hero's March for auto-attack and Bone Construct test",
+      "actor": "guardian1",
+      "spell": 801774,
+      "ignore_gcd": true
+    },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_cast_count", "spell": 572612, "save_as": "g1_sow_aa" },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_cast_count", "spell": 707904, "save_as": "g1_itf_aa" },
+    {
+      "action": "attack_until_swings",
+      "label": "Guardian1 swings 5 times under Hero's March with War Drums and Into The Fray learned",
+      "actor": "guardian1",
+      "target": "d1",
+      "swings": 5,
+      "timeout_ms": 15000
+    },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "Guardian1 auto-attacks trigger Sound of War",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "g1_sow_aa",
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hero's March auto-attacks + War Drums never grant Into The Fray",
+      "actor": "guardian1",
+      "metric": "spell_cast_count",
+      "spell": 707904,
+      "relative_to": "g1_itf_aa",
+      "equals": 0
+    },
+    { "action": "reset_cooldown", "actor": "guardian1", "spell": 801774 },
+    {
+      "action": "cast",
+      "label": "Refresh Hero's March for Necromancer Bone Construct phase",
+      "actor": "guardian1",
+      "spell": 801774,
+      "ignore_gcd": true
+    },
+    { "action": "set_power", "actor": "necro", "power": 6, "value": 1000 },
+    { "action": "cast", "label": "Necro animates Bone Construct", "actor": "necro", "spell": 531130 },
+    {
+      "action": "assert",
+      "label": "SETUP: Bone Construct spawned",
+      "actor": "necro",
+      "metric": "owned_creature_count",
+      "entry": 503200,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Bone Construct carries its slow",
+      "actor": "necro",
+      "metric": "owned_creature_count",
+      "entry": 503200,
+      "spell": 531133,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Bone Construct receives Guardian1's Hero's March 803524",
+      "actor": "necro",
+      "metric": "owned_creature_count",
+      "entry": 503200,
+      "spell": 803524,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "snapshot", "actor": "guardian1", "metric": "spell_damage_count", "spell": 572612, "save_as": "g1_sow_dmg_bc" },
+    { "action": "cast", "label": "Necro sends Bone Construct at d1", "actor": "necro", "spell": 500991, "target": "d1" },
+    {
+      "action": "assert",
+      "label": "Bone Deconstruct fires once on Construct's first landed hit",
+      "actor": "necro",
+      "metric": "spell_damage_count",
+      "spell": 531132,
+      "caster_entry": 503200,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    { "action": "snapshot", "actor": "necro", "metric": "pet_melee_hits", "entry": 503200, "save_as": "bc_melee_after_deconstruct" },
+    {
+      "action": "assert",
+      "label": "Bone Construct lands at least 2 additional melee hits after Bone Deconstruct",
+      "actor": "necro",
+      "metric": "pet_melee_hits",
+      "entry": 503200,
+      "relative_to": "bc_melee_after_deconstruct",
+      "min": 2,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bone Deconstruct still only procced once",
+      "actor": "necro",
+      "metric": "spell_damage_count",
+      "spell": 531132,
+      "caster_entry": 503200,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Bone Construct is credited with its own Hero's March Sound of War",
+      "actor": "necro",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "caster_entry": 503200,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Guardian1 receives 0 Sound of War credit from Bone Construct",
+      "actor": "guardian1",
+      "metric": "spell_damage_count",
+      "spell": 572612,
+      "relative_to": "g1_sow_dmg_bc",
+      "equals": 0
+    },
+    { "action": "set_aura", "actor": "guardian1", "spell": 801774, "stacks": 0 },
+    { "action": "set_aura", "actor": "guardian1", "spell": 803524, "stacks": 0 },
+    { "action": "relocate", "actor": "guardian1", "dx": -12.5 },
+    { "action": "relocate", "actor": "guardian1", "dx": -12.5 },
+    { "action": "relocate", "actor": "necro", "dx": -12.5 },
+    { "action": "relocate", "actor": "necro", "dx": -12.5 },
+    { "action": "snapshot", "actor": "necro", "metric": "spell_cast_count", "spell": 572612, "save_as": "necro_sow_drums" },
+    { "action": "snapshot", "actor": "necro", "metric": "spell_damage_count", "spell": 1949, "periodic": true, "target": "necro", "save_as": "hf_self_0" },
+    { "action": "snapshot", "actor": "necro", "metric": "spell_damage_count", "spell": 5857, "target": "d1", "save_as": "hf_d1_0" },
+    {
+      "action": "cast",
+      "label": "Guardian1 drops Battle Drums away from dummies",
+      "actor": "guardian1",
+      "spell": 803683,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Battle Drums 570759 reaches necro",
+      "actor": "necro",
+      "metric": "aura",
+      "spell": 570759,
+      "caster": "guardian1",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "cast", "label": "Necro channels Hellfire self-damage", "actor": "necro", "spell": 1949, "ignore_gcd": true },
+    {
+      "action": "assert",
+      "label": "SETUP: Hellfire deals periodic self-damage ticks",
+      "actor": "necro",
+      "metric": "spell_damage_count",
+      "spell": 1949,
+      "periodic": true,
+      "target": "necro",
+      "relative_to": "hf_self_0",
+      "min": 2,
+      "within_ms": 4000
+    },
+    { "action": "set_moving", "actor": "necro", "enabled": true },
+    { "action": "wait", "ms": 200 },
+    { "action": "set_moving", "actor": "necro", "enabled": false },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hellfire did not hit distant dummy d1",
+      "actor": "necro",
+      "metric": "spell_damage_count",
+      "spell": 5857,
+      "target": "d1",
+      "relative_to": "hf_d1_0",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: self-damage does not proc Battle Drums 570759",
+      "actor": "necro",
+      "metric": "spell_cast_count",
+      "spell": 572612,
+      "relative_to": "necro_sow_drums",
+      "equals": 0
+    }
+  ]
+}
