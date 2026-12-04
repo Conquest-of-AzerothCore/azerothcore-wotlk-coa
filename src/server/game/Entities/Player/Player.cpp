@@ -24,6 +24,7 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "ArenaSeasonMgr.h"
+#include "AscensionBattleResurrectionWorldStates.h"
 #include "AscensionBazaarTokenReserve.h"
 #include "AscensionDisplayPatch.h"
 #include "AscensionPooledVitality.h"
@@ -9587,6 +9588,7 @@ void Player::SendInitWorldStates(uint32 zoneId, uint32 areaId)
         }
     }
 
+    AscensionBattleResurrectionWorldStates::Fill(this, packet);
     sWorldState->FillInitialWorldStates(packet, zoneId, areaId);
     SendDirectMessage(packet.Write());
     SendBGWeekendWorldStates();

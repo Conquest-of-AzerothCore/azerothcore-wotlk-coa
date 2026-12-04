@@ -229,6 +229,8 @@
     "src/server/coa/AscensionQuestScaling.h",
     "src/server/coa/AscensionRacialAbilities.h",
     "src/server/coa/AscensionRaidDamageAuras.cpp",
+    "src/server/coa/AscensionRaidEncounter.cpp",
+    "src/server/coa/AscensionRaidEncounter.h",
     "src/server/coa/AscensionRaidGearData.h",
     "src/server/coa/AscensionRaidMarkers.cpp",
     "src/server/coa/AscensionRaidRelease.cpp",

@@ -1,21 +1,26 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionDungeonRelease.h"
+#include "AscensionRaidEncounter.h"
 #include "Chat.h"
 #include "DataMap.h"
 #include "DBCStores.h"
+#include "GameGraveyard.h"
 #include "Group.h"
 #include "InstanceScript.h"
 #include "LFGMgr.h"
 #include "Map.h"
-#include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "WorldPacket.h"
+#include "WorldSession.h"
 
-#include <algorithm>
+#include <atomic>
 #include <mutex>
+#include <optional>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 namespace
@@ -23,37 +28,23 @@ namespace
 constexpr char const* PENDING_DUNGEON_RELEASE = "ascension_dungeon_release";
 constexpr float RELEASE_RESTORE_PERCENT = 0.5f;
 constexpr uint32 SPELL_CORPSE_RUNNER = 84015;
-constexpr char const* RAID_RELEASE_HOLD = "ascension_raid_release_hold";
 constexpr char const* RAID_RELEASE_REFUSED = "You cannot release your spirit during a boss fight.";
+constexpr char const* ACTIVE_CHECKPOINT = "ascension_raid_active_checkpoint";
+constexpr uint32 GAME_MODE_IRONMAN = 0x0002;
+constexpr uint32 GAME_MODE_SURVIVALIST = 0x0004;
+constexpr uint32 GAME_MODE_FELFORGED = 0x0080;
+constexpr uint32 GAME_MODES_WITHOUT_CHECKPOINT = GAME_MODE_IRONMAN | GAME_MODE_SURVIVALIST | GAME_MODE_FELFORGED;
 
 struct PendingDungeonRelease : DataMap::Base { };
 
-struct RaidReleaseHold : DataMap::Base
-{
-    std::unordered_map<ObjectGuid, std::vector<uint32>> held;
-};
-
 bool InRaidFight(Map* map)
 {
-    if (!map->IsRaid() || map->IsScriptedPrivateInstance())
-        return false;
-    InstanceMap* instanceMap = map->ToInstanceMap();
-    InstanceScript* instance = instanceMap ? instanceMap->GetInstanceScript() : nullptr;
-    return instance && instance->IsEncounterInProgress();
+    return CoARaidEncounterInProgress(map);
 }
 
-void Hold(Player* player)
+bool ReleasesToGraveyard(Player* player)
 {
-    RaidReleaseHold* hold = player->GetMap()->CustomData.GetDefault<RaidReleaseHold>(RAID_RELEASE_HOLD);
-    if (hold->held.count(player->GetGUID()))
-        return;
-
-    std::vector<uint32> fighting;
-    InstanceScript* instance = player->GetMap()->ToInstanceMap()->GetInstanceScript();
-    for (uint32 bossId = 0; bossId < instance->GetEncounterCount(); ++bossId)
-        if (instance->GetBossState(bossId) == IN_PROGRESS)
-            fighting.push_back(bossId);
-    hold->held.emplace(player->GetGUID(), std::move(fighting));
+    return CoAIsRaidRulesMap(player->GetMap()) && sGraveyard->GetClosestGraveyard(player, player->GetTeamId());
 }
 
 std::mutex g_runStartsLock;
@@ -67,6 +58,110 @@ struct ReleaseCheckpoint
 
 std::mutex g_checkpointsLock;
 std::unordered_map<uint32, std::vector<ReleaseCheckpoint>> g_checkpoints;
+
+std::mutex g_worldBossCheckpointsLock;
+std::unordered_map<uint32, Position> g_worldBossCheckpoints;
+
+std::mutex g_checkpointRequestsLock;
+std::unordered_set<uint32> g_checkpointRequests;
+std::atomic<uint32> g_checkpointRequestCount{0};
+
+struct ActiveCheckpoint : DataMap::Base
+{
+    std::optional<Position> position;
+    std::unordered_set<uint32> pulled;
+};
+
+struct LastCheckpoint
+{
+    Position position;
+    bool revives;
+};
+
+std::optional<Position> RegisteredCheckpoint(uint32 mapId, uint32 bossId)
+{
+    std::lock_guard<std::mutex> guard(g_checkpointsLock);
+    auto itr = g_checkpoints.find(mapId);
+    if (itr == g_checkpoints.end())
+        return std::nullopt;
+
+    for (ReleaseCheckpoint const& checkpoint : itr->second)
+        if (checkpoint.bossId == bossId)
+            return checkpoint.position;
+    return std::nullopt;
+}
+
+std::optional<LastCheckpoint> LastCheckpointOf(Map* map)
+{
+    {
+        std::lock_guard<std::mutex> guard(g_worldBossCheckpointsLock);
+        auto itr = g_worldBossCheckpoints.find(map->GetId());
+        if (itr != g_worldBossCheckpoints.end())
+            return LastCheckpoint{ itr->second, false };
+    }
+
+    if (!CoAIsRaidRulesMap(map))
+        return std::nullopt;
+
+    ActiveCheckpoint const* active = map->CustomData.Get<ActiveCheckpoint>(ACTIVE_CHECKPOINT);
+    if (active && active->position)
+        return LastCheckpoint{ *active->position, true };
+    return std::nullopt;
+}
+
+void SendCheckpointsEnabled(Player* player, bool enabled)
+{
+    WorldPacket packet(SMSG_COA_CHECKPOINTS_ENABLED, 1);
+    packet << uint8(enabled ? 1 : 0);
+    player->SendDirectMessage(&packet);
+}
+
+bool PlaysWithoutCheckpoints(Player const* player)
+{
+    std::optional<uint32> const mask = sScriptMgr->OnPlayerGetGameModeMask(player);
+    return mask && (*mask & GAME_MODES_WITHOUT_CHECKPOINT);
+}
+
+bool TakeCheckpointRequest(Player const* player)
+{
+    if (!g_checkpointRequestCount.load(std::memory_order_relaxed))
+        return false;
+
+    std::lock_guard<std::mutex> guard(g_checkpointRequestsLock);
+    if (!g_checkpointRequests.erase(player->GetSession()->GetAccountId()))
+        return false;
+    --g_checkpointRequestCount;
+    return true;
+}
+
+void RespawnAtCheckpoint(Player* player)
+{
+    Map* map = player->FindMap();
+    if (!map || player->IsAlive() || InRaidFight(map))
+        return;
+
+    std::optional<LastCheckpoint> const checkpoint = LastCheckpointOf(map);
+    if (!checkpoint)
+        return;
+
+    Position const& at = checkpoint->position;
+    if (!checkpoint->revives)
+    {
+        if (!player->HasPlayerFlag(PLAYER_FLAGS_GHOST))
+            player->NearTeleportTo(at.GetPositionX(), at.GetPositionY(), at.GetPositionZ(), at.GetOrientation());
+        return;
+    }
+
+    if (PlaysWithoutCheckpoints(player))
+        return;
+
+    player->ResurrectPlayer(RELEASE_RESTORE_PERCENT);
+    if (!player->IsAlive())
+        return;
+
+    player->SpawnCorpseBones();
+    player->NearTeleportTo(at.GetPositionX(), at.GetPositionY(), at.GetPositionZ(), at.GetOrientation());
+}
 
 bool HasStart(lfg::LFGDungeonData const* dungeon, uint32 mapId)
 {
@@ -157,27 +252,15 @@ public:
     ascension_dungeon_release_player()
         : PlayerScript("ascension_dungeon_release_player",
             {PLAYERHOOK_ON_PLAYER_RELEASED_GHOST, PLAYERHOOK_CAN_REPOP_AT_GRAVEYARD, PLAYERHOOK_ON_PLAYER_ENTER_COMBAT,
-                PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_CAN_RELEASE_SPIRIT}) { }
+                PLAYERHOOK_CAN_RELEASE_SPIRIT}) { }
 
     bool OnPlayerCanReleaseSpirit(Player* player) override
     {
         if (!InRaidFight(player->GetMap()))
             return true;
 
-        Hold(player);
         ChatHandler(player->GetSession()).SendNotification(RAID_RELEASE_REFUSED);
         return false;
-    }
-
-    void OnPlayerJustDied(Player* player) override
-    {
-        Map* map = player->GetMap();
-        if (!InRaidFight(map))
-            return;
-
-        if (RaidReleaseHold* hold = map->CustomData.Get<RaidReleaseHold>(RAID_RELEASE_HOLD))
-            hold->held.erase(player->GetGUID());
-        Hold(player);
     }
 
     void OnPlayerReleasedGhost(Player* player) override
@@ -194,7 +277,7 @@ public:
 
         Map* map = player->GetMap();
         if (player->IsAlive() || !map->IsDungeon() || map->IsScriptedPrivateInstance() || !player->m_InstanceValid
-            || InRaidFight(map))
+            || InRaidFight(map) || ReleasesToGraveyard(player))
             return true;
 
         Position start;
@@ -218,59 +301,75 @@ public:
     }
 };
 
-bool AnyoneFighting(Map* map)
+class ascension_last_checkpoint_packets : public ServerScript
 {
-    bool fighting = false;
-    map->DoForAllPlayers([&fighting](Player* player)
+public:
+    ascension_last_checkpoint_packets()
+        : ServerScript("ascension_last_checkpoint_packets", {SERVERHOOK_CAN_PACKET_RECEIVE_EARLY}) { }
+
+    [[nodiscard]] bool CanPacketReceiveEarly(WorldSession* session, WorldPacket const& packet) override
     {
-        if (player->IsAlive() && !player->IsGameMaster() && player->IsInCombat())
-            fighting = true;
-    });
-    return fighting;
-}
+        if (packet.GetOpcode() != CMSG_COA_RESPAWN_AT_CHECKPOINT)
+            return true;
 
-void ResolveHeld(Player* player, std::vector<uint32> const& fighting)
+        if (session)
+        {
+            std::lock_guard<std::mutex> guard(g_checkpointRequestsLock);
+            if (g_checkpointRequests.insert(session->GetAccountId()).second)
+                ++g_checkpointRequestCount;
+        }
+        return false;
+    }
+};
+
+class ascension_last_checkpoint_player : public PlayerScript
 {
-    InstanceScript* instance = player->GetInstanceScript();
-    bool const killed = instance && std::any_of(fighting.begin(), fighting.end(),
-        [instance](uint32 bossId) { return instance->GetBossState(bossId) == DONE; });
+public:
+    ascension_last_checkpoint_player()
+        : PlayerScript("ascension_last_checkpoint_player", {PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_UPDATE_ZONE}) { }
 
-    Position start;
-    bool const moved = !killed && InstanceStart(player, start);
+    void OnPlayerUpdateZone(Player* player, uint32, uint32) override
+    {
+        Map* map = player->FindMap();
+        SendCheckpointsEnabled(player, map && LastCheckpointOf(map));
+    }
 
-    player->ResurrectPlayer(RELEASE_RESTORE_PERCENT);
-    if (!player->IsAlive())
-        return;
+    void OnPlayerUpdate(Player* player, uint32) override
+    {
+        if (TakeCheckpointRequest(player))
+            RespawnAtCheckpoint(player);
+    }
+};
 
-    player->SpawnCorpseBones();
-    if (moved)
-        player->NearTeleportTo(start.GetPositionX(), start.GetPositionY(), start.GetPositionZ(), start.GetOrientation());
-}
+class ascension_last_checkpoint_encounters : public GlobalScript
+{
+public:
+    ascension_last_checkpoint_encounters()
+        : GlobalScript("ascension_last_checkpoint_encounters", {GLOBALHOOK_ON_BEFORE_SET_BOSS_STATE}) { }
+
+    void OnBeforeSetBossState(uint32 bossId, EncounterState newState, EncounterState, Map* instance) override
+    {
+        if (newState != IN_PROGRESS || !CoAIsRaidRulesMap(instance))
+            return;
+
+        std::optional<Position> const position = RegisteredCheckpoint(instance->GetId(), bossId);
+        if (!position)
+            return;
+
+        ActiveCheckpoint* active = instance->CustomData.GetDefault<ActiveCheckpoint>(ACTIVE_CHECKPOINT);
+        if (!active->pulled.insert(bossId).second)
+            return;
+
+        active->position = *position;
+        instance->DoForAllPlayers([](Player* player) { SendCheckpointsEnabled(player, true); });
+    }
+};
 
 class ascension_dungeon_release_map : public AllMapScript
 {
 public:
     ascension_dungeon_release_map()
-        : AllMapScript("ascension_dungeon_release_map", {ALLMAPHOOK_ON_CREATE_MAP, ALLMAPHOOK_ON_MAP_UPDATE}) { }
-
-    void OnMapUpdate(Map* map, uint32) override
-    {
-        if (!map->IsRaid())
-            return;
-
-        RaidReleaseHold* hold = map->CustomData.Get<RaidReleaseHold>(RAID_RELEASE_HOLD);
-        if (!hold || (InRaidFight(map) && AnyoneFighting(map)))
-            return;
-
-        std::unordered_map<ObjectGuid, std::vector<uint32>> held = std::move(hold->held);
-        map->CustomData.Erase(RAID_RELEASE_HOLD);
-        for (auto const& [guid, fighting] : held)
-        {
-            Player* player = ObjectAccessor::GetPlayer(map, guid);
-            if (player && !player->IsAlive() && !player->HasPlayerFlag(PLAYER_FLAGS_GHOST))
-                ResolveHeld(player, fighting);
-        }
-    }
+        : AllMapScript("ascension_dungeon_release_map", {ALLMAPHOOK_ON_CREATE_MAP}) { }
 
     void OnCreateMap(Map* map) override
     {
@@ -294,6 +393,12 @@ void CoAAddDungeonReleaseCheckpoint(uint32 mapId, uint32 bossId, Position const&
     g_checkpoints[mapId].push_back({ bossId, position });
 }
 
+void CoAAddWorldBossCheckpoint(uint32 mapId, Position const& position)
+{
+    std::lock_guard<std::mutex> guard(g_worldBossCheckpointsLock);
+    g_worldBossCheckpoints[mapId] = position;
+}
+
 class ascension_dungeon_last_player : public PlayerScript
 {
 public:
@@ -315,4 +420,7 @@ void AddSC_AscensionDungeonRelease()
     new ascension_dungeon_release_player();
     new ascension_dungeon_release_map();
     new ascension_dungeon_last_player();
+    new ascension_last_checkpoint_packets();
+    new ascension_last_checkpoint_player();
+    new ascension_last_checkpoint_encounters();
 }

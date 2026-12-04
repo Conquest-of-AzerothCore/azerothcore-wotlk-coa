@@ -1507,6 +1507,7 @@ struct Actor
     uint32 lastStableResult = 0;
     uint32 lfgProposalId = 0;
     std::map<uint16, uint32> extensionPackets;
+    std::unordered_map<uint32, uint32> worldStates;
     std::map<uint32, uint32> addonFieldUpdates;
     std::map<uint16, std::vector<std::string>> extensionPayloads;
     std::map<std::pair<uint16, uint32>, std::string> selectedPacketRows;
@@ -1826,6 +1827,26 @@ double QuestPoiCount(Actor const& actor, uint32 questId)
     return -1.0;
 }
 
+void ObserveWorldStates(Actor& actor, WorldPacket const& packet)
+{
+    constexpr std::size_t StatePairSize = 2 * sizeof(uint32);
+    if (packet.GetOpcode() == SMSG_UPDATE_WORLD_STATE && packet.size() >= StatePairSize)
+    {
+        actor.worldStates[packet.read<uint32>(0)] = packet.read<uint32>(sizeof(uint32));
+        return;
+    }
+
+    constexpr std::size_t InitHeaderSize = 3 * sizeof(uint32) + sizeof(uint16);
+    if (packet.GetOpcode() != SMSG_INIT_WORLD_STATES || packet.size() < InitHeaderSize)
+        return;
+
+    actor.worldStates.clear();
+    std::size_t const count = packet.read<uint16>(3 * sizeof(uint32));
+    for (std::size_t index = 0, offset = InitHeaderSize; index < count && offset + StatePairSize <= packet.size();
+        ++index, offset += StatePairSize)
+        actor.worldStates[packet.read<uint32>(offset)] = packet.read<uint32>(offset + sizeof(uint32));
+}
+
 void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
 {
     if (packet.size() >= sizeof(uint32))
@@ -1923,6 +1944,7 @@ std::unordered_map<uint32, uint32> const& NativeCustomAttrRowIds()
 
 void ObservePacket(Actor& actor, WorldPacket const& packet)
 {
+    ObserveWorldStates(actor, packet);
     ObserveExtensionPacket(actor, packet);
     if (packet.GetOpcode() == QuestLogExtended::StateOpcode)
     {
@@ -4273,8 +4295,15 @@ private:
             return unit->IsInCombat();
         if (metric == "can_attack")
         {
+            Player* owner = unit->ToPlayer();
+            Unit* attacker = unit;
+            if (step.get<bool>("pet", false))
+                attacker = owner ? owner->GetGuardianPet() : nullptr;
+            if (auto entry = step.get_optional<uint32>("owned_entry"))
+                attacker = owner ? GetOwnedCreature(owner, *entry) : nullptr;
+            Require(attacker != nullptr, "Attack check needs a present attacker");
             auto spell = step.get_optional<uint32>("spell");
-            return unit->IsValidAttackTarget(GetUnit(step.get<std::string>("target")),
+            return attacker->IsValidAttackTarget(GetUnit(step.get<std::string>("target")),
                 spell ? sSpellMgr->GetSpellInfo(*spell) : nullptr);
         }
         if (metric == "channel_object_entry")
@@ -6295,6 +6324,21 @@ private:
                 return total / MeleeHitSamples;
             }
             Require(info != nullptr, "Unknown spell for scripted damage taken");
+            if (metric == "script_spell_damage_dealt" || metric == "script_periodic_damage_dealt")
+            {
+                Unit* dealer = step.get<bool>("pet", false) ? static_cast<Unit*>(player->GetPet())
+                    : static_cast<Unit*>(player);
+                Require(dealer != nullptr, "Scripted spell damage dealt needs a present pet");
+                if (metric == "script_periodic_damage_dealt")
+                {
+                    uint32 damage = 1000;
+                    sScriptMgr->ModifyPeriodicDamageAurasTick(attacker, dealer, damage, info);
+                    return damage;
+                }
+                int32 damage = 1000;
+                sScriptMgr->ModifySpellDamageTaken(attacker, dealer, damage, info);
+                return damage;
+            }
             if (metric == "script_spell_damage_taken")
             {
                 int32 damage = 1000;
@@ -7870,6 +7914,12 @@ private:
             });
             return selected == known.end() ? 0 : selected->Rank;
         }
+        if (metric == "world_state")
+        {
+            Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            auto const found = actor.worldStates.find(step.get<uint32>("variable"));
+            return found == actor.worldStates.end() ? -1 : int64(found->second);
+        }
         if (metric == "server_packet_u8" || metric == "server_packet_u32" || metric == "server_packet_float")
         {
             Actor const& actor = _actors.at(step.get<std::string>("actor"));
@@ -8290,6 +8340,7 @@ private:
                     transaction->Append("UPDATE characters SET logout_time = logout_time - {} WHERE guid = {}",
                         *offline, player->GetGUID().GetCounter());
                 _relogSave.emplace(CharacterDatabase.AsyncCommitTransaction(transaction));
+                actor.worldStates.clear();
                 _relogging = true;
                 return;
             }
@@ -9705,6 +9756,7 @@ private:
             Actor& actor = _actors.at(step.get<std::string>("actor"));
             std::unique_ptr<WorldSession> previous = std::move(actor.session);
             CreateSession(actor);
+            actor.worldStates.clear();
             previous->SetPlayer(nullptr);
             actor.session->SetPlayer(player);
             player->SetSession(actor.session.get());
