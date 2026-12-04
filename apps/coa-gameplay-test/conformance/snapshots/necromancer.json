@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "2e58af1ea0fccbb18207ea13edff6f0ac49a25e26a51bbb28ad5eef548d09bf5",
+        "manifest.json": "ac747c0e86fa729490a2fb3be5640bd2d0e56124c6e8e1ef80b1332a60bd4f26",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-root-ends.json": "565b202272304c9a89483e2022245f456d6645b9fd6c9f89c593d4560eff86cc",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-root-held.json": "c5914c57831809801bd20bda350cf202c37e074e187dd802347d4b0cbf97f3cd",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-slow-ends.json": "5f2e29ae6f63beca4f43a2b950c7d509164f46ec125c1e7678d4e6d14850b17d",
@@ -988,6 +988,7 @@
         "scenarios/conformance-necromancer-behaviour-504861-metric-delta-mana-burn-no-mana.json": "ed8d554093a547b4d76b6cd19d6099107f9a9379fd0cd1a82650f434bf596bfb",
         "scenarios/conformance-necromancer-behaviour-504866-metric-delta-ghoul-shield.json": "e1a91f7a32237c10fca6e05480cd09e80bd8d99c41ae0457ae8e9d8f60ceddf2",
         "scenarios/conformance-necromancer-behaviour-504866-metric-delta-shield-control.json": "8756c49ea7c3a752427fddfab1e8f2fd4cc7501ab5e231f891a83b558732a861",
+        "scenarios/conformance-necromancer-behaviour-504868-metric-delta-no-skeletal-archer-command.json": "9c2c514a235192e15a35bc6f8d142ed3a3ff46432bc423dbc95bddf3c137282a",
         "scenarios/conformance-necromancer-behaviour-504901-cast-applies-aura.json": "a1874c67960b6a6fa301d7177f2c151f36c90970d23ed497b6f57492c2cad507",
         "scenarios/conformance-necromancer-behaviour-504901-metric-delta-command-pierced.json": "81fe532e7ffde6581d757fc7570b29ea49d4764ec71eb1cd92ae7cf066b0ab46",
         "scenarios/conformance-necromancer-behaviour-504901-metric-delta-life-force.json": "eff80e37e03a3437452a36ae2236f89b695ea51504116a7ca3db204dd25cc1c2",
