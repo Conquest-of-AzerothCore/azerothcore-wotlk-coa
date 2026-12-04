@@ -55,7 +55,9 @@
  *     Seeking Shadow Bolt (2118551 by difficulty) until the shade dies; an
  *     interrupted cast does not stop them. Its cast aims at a cursed player,
  *     otherwise at a random player, never at a pet or guardian (tester,
- *     round 13).
+ *     round 13);
+ *   - the vision's damage bonus against undead also raises the damage of the
+ *     cursed player's pets and guardians (tester, round 14).
  */
 
 #include "CreatureScript.h"
@@ -68,6 +70,7 @@
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include "TemporarySummon.h"
+#include "UnitScript.h"
 #include "../../../src/server/scripts/EasternKingdoms/ZulGurub/zulgurub.h"
 #include "zg_coa_common.h"
 #include "zg_coa_leash.h"
@@ -709,6 +712,47 @@ namespace
                 SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
         }
     };
+
+    class JindoVisionEmpowersCompanions final : public UnitScript
+    {
+    public:
+        JindoVisionEmpowersCompanions()
+            : UnitScript("JindoVisionEmpowersCompanions", true, { UNITHOOK_MODIFY_MELEE_DAMAGE,
+                UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK }) { }
+
+        void ModifyMeleeDamage(Unit* target, Unit* attacker, uint32& damage) override
+        {
+            damage = uint32(std::max(0, Empowered(target, attacker, int32(damage))));
+        }
+
+        void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage,
+            SpellInfo const* /*spellInfo*/) override
+        {
+            damage = Empowered(target, attacker, damage);
+        }
+
+        void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& damage,
+            SpellInfo const* spellInfo) override
+        {
+            if (spellInfo && spellInfo->IsPositive())
+                return;
+            damage = uint32(std::max(0, Empowered(target, attacker, int32(damage))));
+        }
+
+    private:
+        static int32 Empowered(Unit const* target, Unit* attacker, int32 damage)
+        {
+            if (!target || !attacker || damage <= 0)
+                return damage;
+            Player* owner = attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
+            if (!owner || owner == attacker)
+                return damage;
+            AuraEffect const* vision = owner->GetAuraEffect(SPELL_DELUSIONS_VISION, EFFECT_1);
+            if (!vision || !(target->GetCreatureTypeMask() & uint32(vision->GetMiscValue())))
+                return damage;
+            return AddPct(damage, vision->GetAmount());
+        }
+    };
 }
 
 void AddCoaJindoScripts()
@@ -718,4 +762,5 @@ void AddCoaJindoScripts()
     RegisterZulGurubCreatureAI(npc_shade_of_jindo_coa);
     RegisterSpellScript(spell_jindo_coa_healing_stream);
     RegisterSpellScript(spell_jindo_coa_delusions_vision);
+    new JindoVisionEmpowersCompanions();
 }

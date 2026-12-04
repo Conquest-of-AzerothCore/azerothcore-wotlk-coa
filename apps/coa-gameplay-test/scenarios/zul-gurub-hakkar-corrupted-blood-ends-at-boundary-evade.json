@@ -5,9 +5,9 @@
     "Corrupted Blood (2118601-2118604) must leave the players when Hakkar (14834) evades as well as when he dies",
     "(tester feedback round 6, 2026-11-13). His room check left through BossAI::EnterEvadeMode, past his own",
     "evade handler, so a boundary evade kept the blood on the raid. In a fresh Normal instance every High Priest",
-    "is set DONE; Hakkar is summoned in front of the hero on the pyramid stairs, below the 52-yard floor of his",
-    "room, and puts his Normal Corrupted Blood on the hero; the hero pulls him, so his first update in combat",
-    "evades him through the room check."
+    "is set DONE; Hakkar is summoned in front of the hero on the pyramid stairs, below the floor of his room",
+    "(Z 40.2 since round 14, the lower wooden stairs), and puts his Normal Corrupted Blood on the hero; the hero",
+    "pulls him, so his first update in combat evades him through the room check."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -102,10 +102,10 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Hakkar stands below his room's 52-yard floor",
+      "label": "CONTROL: Hakkar stands below his room's 40.2-yard floor",
       "actor": "hakkar",
       "metric": "position_z",
-      "max": 50.0
+      "max": 40.0
     },
     {
       "action": "set_aura",

@@ -56,6 +56,7 @@
 #include "UnitScript.h"
 #include "../../../src/server/scripts/EasternKingdoms/ZulGurub/zulgurub.h"
 #include "zg_coa_common.h"
+#include "zg_coa_leash.h"
 
 #include <algorithm>
 #include <array>
@@ -139,7 +140,10 @@ namespace
 
     struct boss_arlokk_coa : public BossAI
     {
-        boss_arlokk_coa(Creature* creature) : BossAI(creature, DATA_ARLOKK) { }
+        boss_arlokk_coa(Creature* creature) : BossAI(creature, DATA_ARLOKK)
+        {
+            SetBoundary(coa_zg::LeashFor(DATA_ARLOKK));
+        }
 
         void Reset() override
         {

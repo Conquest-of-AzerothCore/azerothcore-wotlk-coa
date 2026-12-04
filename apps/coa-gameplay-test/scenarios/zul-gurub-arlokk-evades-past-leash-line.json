@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Arlokk evades past her leash line",
+  "contract": [
+    "High Priestess Arlokk (14515) had no leash. Round 14 (tester, 2026-12-04) marks it at -11535.33, -1622.0432",
+    "(Z 71.32). The leash is a straight line through that mark, perpendicular to the direction from her home",
+    "(-11561.9, -1627.868) to the mark; the far side is outside her room, so the engine's boundary check evades",
+    "her. In a fresh Normal instance the hero stands 8 yards past the mark along that direction, summons Arlokk",
+    "next to them and pulls her; within two boundary checks (2.5 s each) she evades."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -11527.52,
+      "y": -1620.33,
+      "z": 74.0,
+      "o": 0.0,
+      "ignore_access": true,
+      "label": "The hero stands 8 yards past the leash mark, away from her home"
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer and the drop onto the stairs finish",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub on Normal",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero stands on the stairs by the mark, not in her arena",
+      "actor": "hero",
+      "metric": "position_z",
+      "min": 60.0,
+      "max": 80.0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14515,
+      "as": "arlokk",
+      "distance": 3
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 14515
+    },
+    {
+      "action": "attack",
+      "label": "Pull Arlokk",
+      "actor": "hero",
+      "target": "arlokk"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arlokk fights",
+      "actor": "arlokk",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arlokk evades past her leash line",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "evade",
+      "source_entry": 14515,
+      "min": 1,
+      "within_ms": 6000
+    }
+  ]
+}
