@@ -9429,6 +9429,36 @@
       "void_on_cast_failure": true,
       "observe_source": "803956 Song of Battle DurationIndex 8 = 15000 ms (SpellDuration.dbc). aura_duration_ms of 803956 on the caster 500 ms after a real cast (0 before).",
       "cast_in_before": false
+    },
+    {
+      "spell": 807460,
+      "name": "Knight's Song (does not stack with Defense of the Ancients 705094: the stronger armor holds)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 574340,
+      "gate_spell": 505228,
+      "target": "dummy",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 2543,
+      "expected": 2553,
+      "expected_gain": 10,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "807460 Knight's Song (Effect[0] aura 22 MOD_RESISTANCE MiscValue 1, BasePoints 399 + 1 + 25 per level) and Defense of the Ancients 705094 (BasePoints 389 + 1 + 25 per level, same Effect[0]) are in spell_group 2000200 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST). 705094 is on the caster by phase_auras in both phases; Ballad of the Conqueror with 505228 learned grants 807460. Exclusive highest: armor rises by the difference of the two values, (399+1)-(389+1) = 10, not by the full 400.",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          705094,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
