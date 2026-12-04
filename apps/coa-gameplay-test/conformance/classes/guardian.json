@@ -8422,6 +8422,170 @@
           11000
         ]
       }
+    },
+    {
+      "spell": 300541,
+      "name": "One-Handed Mastery (sword: damage dealt +10%)",
+      "kind": "hit_ratio",
+      "variant": "sword",
+      "label_suffix": "sword",
+      "quote": "Increases your damage dealt by $s1% while a one-handed weapon is equipped.",
+      "expected": 1.1,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300541
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "300541 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 9 + 1 = 10% ($s1), EquippedItemClass 2 subclass mask 41105 (one-handed axe, mace, sword, dagger, fist). Non-critical Ram 573211 hits at the dummy (823764 removes resists in both arms) without and with 300541 learned, wearing the Vanguard scimitar (one-handed): 10% more damage, ratio 1.1."
+    },
+    {
+      "spell": 300541,
+      "name": "One-Handed Mastery (polearm: damage dealt unchanged)",
+      "kind": "hit_ratio",
+      "variant": "polearm",
+      "label_suffix": "polearm",
+      "quote": "Increases your damage dealt by $s1% while a one-handed weapon is equipped.",
+      "expected": 1.0,
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          300541
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "300541 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127 (all schools), BasePoints 9 + 1 = 10% ($s1), EquippedItemClass 2 subclass mask 41105 (one-handed axe, mace, sword, dagger, fist). Non-critical Ram 573211 hits at the dummy (823764 removes resists in both arms) without and with 300541 learned, wearing the Gladiator Polearm set (a polearm, two-handed, with the shield): no bonus, ratio 1.0.",
+      "weapon_set": "Gladiator Polearm"
+    },
+    {
+      "spell": 504531,
+      "name": "Momentum (a melee hit reduces the Chivalry cooldown)",
+      "kind": "metric_delta",
+      "variant": "chivalry_cut",
+      "label_suffix": "chivalry_cut",
+      "quote": "Melee damage dealt now reduces the cooldown of your Chivalry by $/1000;504146s1 sec.",
+      "trigger_spell": 573211,
+      "gate_spell": 504531,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 504149
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "504531 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 504146 (spell_proc ProcFlags 20 = melee auto attack and melee spell hits, SpellPhaseMask 2, Chance 100: rev_20260908_02_guardian_favor.sql). 504146 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165, BasePoints -2001 + 1 = -2000 ms ($/1000;504146s1 = 2 sec), MiscValue 504149 Chivalry (RecoveryTime 120000). Chivalry is cast first (its cooldown runs), then one real Ram 573211 at the dummy: the cooldown-modify packets of Chivalry read 0 without 504531 and 1 with it.",
+      "setup_casts": [
+        504149
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 100
+    },
+    {
+      "spell": 802300,
+      "name": "No Escape (Ram on a rooted enemy cuts the Battle Rush cooldown)",
+      "kind": "metric_delta",
+      "variant": "rooted",
+      "label_suffix": "rooted",
+      "quote": "Ram now reduces the cooldown of your Battle Rush by $/1000;806544s1 sec when used against a rooted enemy.",
+      "trigger_spell": 573211,
+      "gate_spell": 802300,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802197
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802300 Effect[0] aura 4 SPELL_AURA_DUMMY; the effect runs in the class script on a Ram 573211 cast at a rooted target. 806544 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165, BasePoints -10001 + 1 = -10000 ms ($/1000;806544s1 = 10 sec), MiscValue 802197 Battle Rush (RecoveryTime 30000). 802300 is learned from the start; Assault Formation set, a real Battle Rush at the dummy 16 yd away (the 8 yd minimum range counts the combat reaches: 10 yd read TOO_CLOSE) starts its cooldown, a real Net Throw 802304 roots the dummy, then one real Ram: the cooldown-modify packets of Battle Rush read 1.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803417,
+      "setup_casts": [
+        802197,
+        802304
+      ],
+      "setup_wait_ms": 1700,
+      "dummy_distance": 16,
+      "cast_power": 100
+    },
+    {
+      "spell": 802300,
+      "name": "No Escape (Ram on an enemy that is not rooted changes nothing)",
+      "kind": "metric_delta",
+      "variant": "not_rooted",
+      "label_suffix": "not_rooted",
+      "quote": "Ram now reduces the cooldown of your Battle Rush by $/1000;806544s1 sec when used against a rooted enemy.",
+      "trigger_spell": 573211,
+      "gate_spell": 802300,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 802197
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802300 Effect[0] aura 4 SPELL_AURA_DUMMY; the effect runs in the class script on a Ram 573211 cast at a rooted target. 806544 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165, BasePoints -10001 + 1 = -10000 ms ($/1000;806544s1 = 10 sec), MiscValue 802197 Battle Rush (RecoveryTime 30000). 802300 is learned from the start; Assault Formation set, a real Battle Rush at the dummy 16 yd away (the 8 yd minimum range counts the combat reaches: 10 yd read TOO_CLOSE) starts its cooldown, then one real Ram on the dummy that is not rooted: the cooldown-modify packets of Battle Rush read 0.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_actor_aura": 803417,
+      "setup_casts": [
+        802197
+      ],
+      "setup_wait_ms": 1700,
+      "dummy_distance": 16,
+      "cast_power": 100
     }
   ],
   "player_observations": [],
