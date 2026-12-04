@@ -18198,6 +18198,154 @@
         "block": 100
       },
       "observe_source": "802629 Effect[1] triggers 803432 (Spell.dbc); spell_proc 803432 ProcFlags 40, HitMask 8256 (block, full block), Charges 5 (rev_20260908_05_guardian_completion.sql); 803432 Effect[1] aura 42 triggers 712295, which cuts the Brace 800313 cooldown. Treatment: Brace cast (cooldown running), Paragon Smash, then seven blocked Speed Slash 2118233 strikes 300 ms apart (block 100 set by the harness): 5 Brace cooldown modifications, not 7. Control: no Paragon Smash, the same seven blocked strikes, none."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653131,
+      "trigger_spell": 653131,
+      "trigger_target_item": 17190,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "name": "Spiked Reinforcement (the shield enchantment lasts one hour)",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts 1 hour.",
+      "metric": "item_enchantment",
+      "fields": {
+        "item": 17190,
+        "slot": 1
+      },
+      "before_expected": 0,
+      "expected": 1016,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3592000,
+      "expiry_wait_ms": 20000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3589800,
+          3593700
+        ],
+        "expired": [
+          3609800,
+          3613700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "653131 Spiked Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1016, Targets item, cast time 2000 ms (CastingTimeIndex, SpellCastTimes.dbc); the tooltip states 1 hour. A real cast at the worn off-hand shield Ornate Buckler 17190 through trigger_target_item (ADR 1541); item_enchantment reads the temporary enchantment slot 1: 0 before the cast, 1016 3590 s after the enchantment is applied (game time after the cast start 3592000 ms) and 0 at 3610 s, game time stamped. Accelerated only (two-hour cap, ADR 1552)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653277,
+      "trigger_spell": 653277,
+      "trigger_target_item": 17190,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "name": "Weighted Reinforcement (the shield enchantment lasts one hour)",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts 1 hr.",
+      "metric": "item_enchantment",
+      "fields": {
+        "item": 17190,
+        "slot": 1
+      },
+      "before_expected": 0,
+      "expected": 1017,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3593000,
+      "expiry_wait_ms": 20000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3589800,
+          3593700
+        ],
+        "expired": [
+          3609800,
+          3613700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "653277 Weighted Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1017, Targets item, cast time 3000 ms (CastingTimeIndex, SpellCastTimes.dbc); the tooltip states 1 hour. A real cast at the worn off-hand shield Ornate Buckler 17190 through trigger_target_item (ADR 1541); item_enchantment reads the temporary enchantment slot 1: 0 before the cast, 1017 3590 s after the enchantment is applied (game time after the cast start 3593000 ms) and 0 at 3610 s, game time stamped. Accelerated only (two-hour cap, ADR 1552)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653279,
+      "trigger_spell": 653279,
+      "trigger_target_item": 17190,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "name": "Jagged Reinforcement (the shield enchantment lasts one hour)",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts 1 hr.",
+      "metric": "item_enchantment",
+      "fields": {
+        "item": 17190,
+        "slot": 1
+      },
+      "before_expected": 0,
+      "expected": 1015,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3592000,
+      "expiry_wait_ms": 20000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3589800,
+          3593700
+        ],
+        "expired": [
+          3609800,
+          3613700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "653279 Jagged Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1015, Targets item, cast time 2000 ms (CastingTimeIndex, SpellCastTimes.dbc); the tooltip states 1 hour. A real cast at the worn off-hand shield Ornate Buckler 17190 through trigger_target_item (ADR 1541); item_enchantment reads the temporary enchantment slot 1: 0 before the cast, 1015 3590 s after the enchantment is applied (game time after the cast start 3592000 ms) and 0 at 3610 s, game time stamped. Accelerated only (two-hour cap, ADR 1552)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653280,
+      "trigger_spell": 653280,
+      "trigger_target_item": 17190,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "name": "Magic Reinforcement (the shield enchantment lasts one hour)",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Lasts 1 hr.",
+      "metric": "item_enchantment",
+      "fields": {
+        "item": 17190,
+        "slot": 1
+      },
+      "before_expected": 0,
+      "expected": 1019,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3592000,
+      "expiry_wait_ms": 20000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3589800,
+          3593700
+        ],
+        "expired": [
+          3609800,
+          3613700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "653280 Magic Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1019, Targets item, cast time 2000 ms (CastingTimeIndex, SpellCastTimes.dbc); the tooltip states 1 hour. A real cast at the worn off-hand shield Ornate Buckler 17190 through trigger_target_item (ADR 1541); item_enchantment reads the temporary enchantment slot 1: 0 before the cast, 1019 3590 s after the enchantment is applied (game time after the cast start 3592000 ms) and 0 at 3610 s, game time stamped. Accelerated only (two-hour cap, ADR 1552)."
     }
   ],
   "player_observations": [],
