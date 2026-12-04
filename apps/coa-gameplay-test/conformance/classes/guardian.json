@@ -13224,6 +13224,169 @@
       "learn": [
         500168
       ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705352,
+      "name": "Inspiring Presence (additional Holy damage: attack power term 0.28)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "causing allied players within $a yds to deal ${$AP*0.28} additional damage as Holy damage when they deal direct damage.",
+      "expected": 0.28,
+      "observe_spell": 573275,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            503634,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            503634,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.28,
+        "source": "tooltip ${$AP*0.28} of Inspiring Presence 705352",
+        "done_factor": true
+      },
+      "expected_source": "Inspiring Presence 705352: tooltip ${$AP*0.28}; the aura 503634 on the caster (set by harness: the aura the cast puts on allied players) adds 573275 (Holy) on a direct hit (AscensionGuardianEvents.cpp:194, amount = attack power x 0.28 of the aura's caster). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of 573275 after a Ballad of the Conqueror 574340 at the dummy is 0.28 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764.",
+      "cast_spell": 574340
+    },
+    {
+      "spell": 705352,
+      "name": "Inspiring Presence (a grouped ally 98 yd away holds the aura)",
+      "kind": "metric_delta",
+      "variant": "ally_in",
+      "label_suffix": "ally_in",
+      "quote": "causing allied players within $a yds to deal ${$AP*0.28} additional damage as Holy damage when they deal direct damage.",
+      "trigger_spell": 705352,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503634
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705352 Inspiring Presence Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 503634 on TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 12 = SpellRadius 100 yd ($a), MaxAffectedTargets 5 (503634). A real cast, then the grouped ally's aura 503634 read after 800 ms (0 before). The ally stands 98 yd away.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 98,
+            "expected": 98,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 98 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 98
+      },
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 705352,
+      "name": "Inspiring Presence (a grouped ally 106 yd away does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "ally_out",
+      "label_suffix": "ally_out",
+      "quote": "causing allied players within $a yds to deal ${$AP*0.28} additional damage as Holy damage when they deal direct damage.",
+      "trigger_spell": 705352,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503634
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705352 Inspiring Presence Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 503634 on TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 12 = SpellRadius 100 yd ($a), MaxAffectedTargets 5 (503634). A real cast, then the grouped ally's aura 503634 read after 800 ms (0 before). The ally stands 106 yd away (the area search adds the units' reach to the radius: Cavalry Charge took 42 yd in and 44 yd out for 40 yd).",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 106,
+            "expected": 106,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 106 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 106
+      },
+      "cast_power": 100,
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
