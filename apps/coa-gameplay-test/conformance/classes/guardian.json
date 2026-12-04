@@ -9821,6 +9821,64 @@
           8700
         ]
       }
+    },
+    {
+      "spell": 560093,
+      "name": "Bloodletter (every dodged swing reduces the Glorious Arena cooldown)",
+      "kind": "metric_delta",
+      "variant": "dodge_cooldown",
+      "label_suffix": "dodge_cooldown",
+      "quote": "Avoiding an attack now reduces the remaining cooldown of Glorious Arena by $302585s1%.",
+      "trigger_spell": 300983,
+      "gate_spell": 560093,
+      "target": "caster",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 300983
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0.1,
+      "wait_ms": 5000,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "560093 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 302585 (BasePoints 9 + 1 = 10, $302585s1); spell_proc row 560093 ProcFlags 40 (taken melee auto attack, taken melee spell), HitMask 52 (dodge, parry, block), SpellTypeMask 1, Cooldown 1000 ms (rev_20260908_05_guardian_completion.sql:22); aura_ascension_guardian_event (AscensionGuardianEvents.cpp:190-193) takes one tenth of the remaining cooldown of Glorious Arena 300983 (RecoveryTime 60000 ms) with Player::ModifySpellCooldown. A dodged Speed Slash is a spell event without damage (NO_DMG_HEAL), which the row's SpellTypeMask 1 rejects (M-4-4, Unit.cpp:7812-7817), so the avoided attacks here are white swings: a Harvest Golem striker engaged by Light of the Naaru 41394 then meleeing the caster (attack_after), the caster at dodge 100 (QA Test 100% Dodge 10020 and caster_avoidance). Glorious Arena 300983 is cast first (trigger, its cooldown runs); the packets that modify its cooldown are counted per dodged swing (melee_attacks_taken of the striker, victim_state 2): 0 before the learn, 1 per dodge after it.",
+      "disable_regeneration": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          10020,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 1
+      },
+      "caster_avoidance": {
+        "dodge": 100
+      },
+      "ratio_to_metric": {
+        "metric": "melee_attacks_taken",
+        "fields": {
+          "target": "striker",
+          "victim_state": 2
+        },
+        "increments": true
+      }
     }
   ],
   "player_observations": [],
