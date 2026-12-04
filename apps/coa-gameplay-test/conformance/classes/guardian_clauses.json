@@ -2914,8 +2914,13 @@
   {
     "spell": 705320,
     "clause": "Increases the chance for enemies within $a1 yds to be critically struck by $s1% for $d.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705320 behaviour_metric_delta supremacy_crit"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10-t5"
   },
   {
     "spell": 705320,
@@ -4177,9 +4182,16 @@
     "spell": 573292,
     "clause": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.355} Physical damage.",
     "labels": [
+      "573292 behaviour_hit_ratio ap_slope"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "i10-t5",
+    "dropped_labels": [
       "573292 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 800313,
