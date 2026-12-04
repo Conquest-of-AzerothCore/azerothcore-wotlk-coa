@@ -86,6 +86,7 @@ def check_sources():
         'QueueQueryCallback(',
         'ApplyLoadedMemberGadgetLoadout(',
         'ActivateStageCreatureOnDemand(',
+        'ShouldActivateStageCreatureImmediately(',
         'ScheduleStageCreatureActivation(',
         '_queryProcessorMutex',
         '_queuedQueries',
@@ -161,7 +162,10 @@ def check_sources():
     assert 'AdvanceStageCreatureActivation(*run);' in update_fn
 
     add_world = method(mgr_cpp, 'void ManastormMgr::OnCreatureAddWorld(')
+    add_world_norm = normalize(add_world)
     assert add_world.count('run->MarkStageCreatureScaled(') == 3
+    assert 'ShouldActivateStageCreatureImmediately(' in add_world_norm
+    assert 'run->EnqueuePendingActivationCreature(guid); return;' in add_world_norm
 
     on_before_deal = normalize(method(mgr_cpp, 'void ManastormMgr::OnBeforeDealDamage('))
     assert 'ActivateStageCreatureOnDemand(victim, stageMap, *stageRun);' in on_before_deal
@@ -194,6 +198,7 @@ def check_sources():
 
     apply_loadout = normalize(method(mgr_cpp, 'void ManastormMgr::ApplyLoadedMemberGadgetLoadout('))
     assert 'std::unique_lock lock(_runsMutex);' in apply_loadout
+    assert 'if (!loadout || activeRun->HasMemberGadgetLoadout(guid)) return;' in apply_loadout
     assert 'activeRun->HasMember(guid)' in apply_loadout
     assert 'activeRun->SetMemberGadgetLoadout(' in apply_loadout
 
@@ -202,6 +207,7 @@ def check_sources():
     assert 'CHAR_SEL_MANASTORM_LOADOUT' in check_gadget
     assert 'CharacterDatabase.Query(loadoutStatement)' in check_gadget
     assert 'std::unique_lock lock(_runsMutex);' in check_gadget
+    assert 'if (loadout && !run->HasMemberGadgetLoadout(guid))' in check_gadget
     assert 'HasMemberGadgetLoadout(guid)' in check_gadget
     assert 'SetMemberGadgetLoadout(guid, slots);' in check_gadget
 
@@ -217,9 +223,11 @@ def check_sources():
 
 
 def build_cpp_fixture():
+    map_cpp = (ROOT / 'src/server/game/Maps/Map.cpp').read_text(encoding='utf-8')
     run_h = (MODULE / 'ManastormRun.h').read_text(encoding='utf-8')
     mgr_cpp = (MODULE / 'ManastormMgr.cpp').read_text(encoding='utf-8')
 
+    on_create_map_fn = method(map_cpp, 'void Map::OnCreateMap()')
     has_member = method(run_h, 'bool HasMember(')
     set_loadout = method(run_h, 'void SetMemberGadgetLoadout(')
     has_loadout = method(run_h, 'bool HasMemberGadgetLoadout(')
@@ -233,6 +241,7 @@ def build_cpp_fixture():
         '    struct GridAnchor',
         '    bool TryMarkTrashHeartRoll(',
     )
+    const_heart = re.search(r'constexpr uint32 NPC_MANASTORM_HEART = [^;]+;', mgr_cpp).group(0)
     const_grids = re.search(r'constexpr std::size_t STAGE_GRIDS_PER_TICK = [^;]+;', mgr_cpp).group(0)
     const_creatures = re.search(
         r'constexpr std::size_t STAGE_ACTIVATION_CREATURES_PER_TICK = [^;]+;',
@@ -250,6 +259,7 @@ def build_cpp_fixture():
     activate_fn = method(mgr_cpp, 'bool ManastormMgr::ActivateStageCreature(')
     advance_act_fn = method(mgr_cpp, 'void ManastormMgr::AdvanceStageCreatureActivation(')
     activate_on_demand_fn = method(mgr_cpp, 'void ManastormMgr::ActivateStageCreatureOnDemand(')
+    should_act_immed_fn = method(mgr_cpp, 'bool ManastormMgr::ShouldActivateStageCreatureImmediately(')
     schedule_act_fn = method(mgr_cpp, 'void ManastormMgr::ScheduleStageCreatureActivation(')
 
     parts = [
@@ -278,7 +288,6 @@ def build_cpp_fixture():
         'constexpr int CENTER_GRID_ID = MAX_NUMBER_OF_GRIDS / 2;',
         'constexpr float SIZE_OF_GRIDS = 533.33333f;',
         'constexpr float DEFAULT_VISIBILITY_INSTANCE = 170.0f;',
-        'constexpr uint32 NPC_MANASTORM_HEART = 900100;',
         '',
         'struct ObjectGuid',
         '{',
@@ -402,6 +411,8 @@ def build_cpp_fixture():
         '',
         'struct Player : public Unit',
         '{',
+        '    bool inWorld = true;',
+        '    bool IsInWorld() const { return inWorld; }',
         '};',
         '',
         'struct Creature : public Unit',
@@ -413,6 +424,7 @@ def build_cpp_fixture():
         '    bool trigger = false;',
         '    bool pet = false;',
         '    bool controlled = false;',
+        '    bool summon = false;',
         '    uint32 health = 100;',
         '    uint32 maxHealth = 100;',
         '    uint32 scaledCount = 0;',
@@ -425,6 +437,7 @@ def build_cpp_fixture():
         '    bool IsAlive() const { return alive; }',
         '    bool IsTrigger() const { return trigger; }',
         '    bool IsPet() const { return pet; }',
+        '    bool IsSummon() const { return summon; }',
         '    uint32 GetHealth() const { return health; }',
         '    uint32 GetMaxHealth() const { return maxHealth; }',
         '    bool IsWithinDist2d(Player const* other, float dist) const',
@@ -444,12 +457,19 @@ def build_cpp_fixture():
         '',
         'struct Map',
         '{',
+        '    struct PlayerRef',
+        '    {',
+        '        Player* source = nullptr;',
+        '        Player* GetSource() const { return source; }',
+        '    };',
         '    uint32 mapId = 0;',
         '    uint32 instanceId = 0;',
         '    uint8 spawnMode = 0;',
         '    float visibleDistance = DEFAULT_VISIBILITY_INSTANCE;',
         '    bool scriptedPrivate = true;',
         '    bool dungeon = true;',
+        '    uint32 loadAllGridsCount = 0;',
+        '    std::vector<PlayerRef> players;',
         '    std::unordered_set<uint32> loadedGrids;',
         '    std::vector<uint32> loadOrder;',
         '    std::unordered_map<ObjectGuid, Creature*> creatures;',
@@ -460,6 +480,9 @@ def build_cpp_fixture():
         '    float GetVisibilityRange() const { return visibleDistance; }',
         '    bool IsScriptedPrivateInstance() const { return scriptedPrivate; }',
         '    bool IsDungeon() const { return dungeon; }',
+        '    std::vector<PlayerRef> const& GetPlayers() const { return players; }',
+        '    void LoadAllGrids() { ++loadAllGridsCount; }',
+        '    void OnCreateMap();',
         '',
         '    bool IsGridLoaded(float x, float y) const',
         '    {',
@@ -480,6 +503,15 @@ def build_cpp_fixture():
         '        return itr != creatures.end() ? itr->second : nullptr;',
         '    }',
         '};',
+        '',
+        'struct ScriptMgr',
+        '{',
+        '    uint32 onCreateMapCount = 0;',
+        '    void OnCreateMap(Map*) { ++onCreateMapCount; }',
+        '} scriptMgr;',
+        'ScriptMgr* sScriptMgr = &scriptMgr;',
+        '',
+        on_create_map_fn,
         '',
         'struct MapMgr',
         '{',
@@ -518,6 +550,7 @@ def build_cpp_fixture():
         '    uint32 ObjectiveCreatureEntry = 0;',
         '};',
         '',
+        const_heart,
         const_map_strath,
         const_dathrohan,
         const_balnazzar,
@@ -628,6 +661,10 @@ def build_cpp_fixture():
         '    bool ActivateStageCreature(Creature* creature, ManastormRun& run);',
         '    void AdvanceStageCreatureActivation(ManastormRun& run);',
         '    void ActivateStageCreatureOnDemand(Unit* unit, Map* stageMap, ManastormRun& run);',
+        '    bool ShouldActivateStageCreatureImmediately(',
+        '        Creature const* creature,',
+        '        Map const* map,',
+        '        ManastormRun const& run) const;',
         '    void ScheduleStageCreatureActivation(',
         '        Map* map,',
         '        ManastormRun& run,',
@@ -640,10 +677,42 @@ def build_cpp_fixture():
         activate_fn,
         advance_act_fn,
         activate_on_demand_fn,
+        should_act_immed_fn,
         schedule_act_fn,
         '',
         'int main()',
         '{',
+        '    assert(NPC_MANASTORM_HEART == 900025);',
+        '',
+        '    Map ordinaryInst;',
+        '    ordinaryInst.instanceId = 10;',
+        '    ordinaryInst.scriptedPrivate = false;',
+        '    ordinaryInst.dungeon = true;',
+        '    ordinaryInst.OnCreateMap();',
+        '    assert(ordinaryInst.loadAllGridsCount == 1);',
+        '',
+        '    Map privateDungeon;',
+        '    privateDungeon.instanceId = 11;',
+        '    privateDungeon.scriptedPrivate = true;',
+        '    privateDungeon.dungeon = true;',
+        '    privateDungeon.OnCreateMap();',
+        '    assert(privateDungeon.loadAllGridsCount == 0);',
+        '',
+        '    Map privateWorld;',
+        '    privateWorld.instanceId = 12;',
+        '    privateWorld.scriptedPrivate = true;',
+        '    privateWorld.dungeon = false;',
+        '    privateWorld.OnCreateMap();',
+        '    assert(privateWorld.loadAllGridsCount == 0);',
+        '',
+        '    Map openWorld;',
+        '    openWorld.instanceId = 0;',
+        '    openWorld.scriptedPrivate = false;',
+        '    openWorld.dungeon = false;',
+        '    openWorld.OnCreateMap();',
+        '    assert(openWorld.loadAllGridsCount == 0);',
+        '    assert(sScriptMgr->onCreateMapCount == 4);',
+        '',
         '    Map bfd;',
         '    bfd.mapId = 48;',
         '    bfd.instanceId = 101;',
@@ -817,7 +886,13 @@ def build_cpp_fixture():
         '    uint32 const zeroKey = ObjectMgr::Key(91, 0);',
         '    sObjectMgr->creatures[501] = CreatureData{ 2001, 0, 0, -700.0f, -150.0f };',
         '    sObjectMgr->creatures[502] = CreatureData{ 2002, 0, 0, -1300.0f, -150.0f };',
-        '    sObjectMgr->cellsByMapMode[zeroKey][1].creatures = { 501, 502 };',
+        '    sObjectMgr->creatures[503] = CreatureData{ 2003, 0, 0, -710.0f, -150.0f };',
+        '    uint32 const grid501 = Acore::ComputeGridCoord(-700.0f, -150.0f).GetId();',
+        '    uint32 const grid502 = Acore::ComputeGridCoord(-1300.0f, -150.0f).GetId();',
+        '    assert(grid501 == Acore::ComputeGridCoord(-710.0f, -150.0f).GetId());',
+        '    assert(grid501 != grid502);',
+        '    sObjectMgr->cellsByMapMode[zeroKey][grid501].creatures = { 501, 503 };',
+        '    sObjectMgr->cellsByMapMode[zeroKey][grid502].creatures = { 502 };',
         '    ManastormRun zeroRun;',
         '    zeroRun.SetInstanceId(106);',
         '    zeroRun.SetState(ManastormRunState::Preparing);',
@@ -825,7 +900,8 @@ def build_cpp_fixture():
         '    mgr.InitializeStageGridPreload(&zeroObj, zeroRun, GameTele{ -150.0f, -150.0f });',
         '    assert(zeroObj.IsGridLoaded(-150.0f, -150.0f));',
         '    assert(!zeroObj.IsGridLoaded(-700.0f, -150.0f));',
-        '    assert(zeroRun.GetPendingPreloadGridCount() == 1);',
+        '    assert(!zeroObj.IsGridLoaded(-1300.0f, -150.0f));',
+        '    assert(zeroRun.GetPendingPreloadGridCount() == 2);',
         '',
         '    Map ek;',
         '    ek.mapId = 0;',
@@ -892,6 +968,27 @@ def build_cpp_fixture():
         '    assert(schedMobs[1].scaledCount == 1);',
         '    mgr.ActivateStageCreatureOnDemand(&schedMobs[1], &schedMap, schedRun);',
         '    assert(schedMobs[1].scaledCount == 1);',
+        '',
+        '    schedMap.players.push_back(Map::PlayerRef{ &member1 });',
+        '    Creature remoteAdd;',
+        '    remoteAdd.guid = ObjectGuid::Create(200);',
+        '    remoteAdd.posX = 950.0f;',
+        '    assert(!mgr.ShouldActivateStageCreatureImmediately(&remoteAdd, &schedMap, schedRun));',
+        '    Creature nearbyAdd;',
+        '    nearbyAdd.guid = ObjectGuid::Create(201);',
+        '    nearbyAdd.posX = 180.0f;',
+        '    assert(mgr.ShouldActivateStageCreatureImmediately(&nearbyAdd, &schedMap, schedRun));',
+        '    Player offlineNear;',
+        '    offlineNear.map = &schedMap;',
+        '    offlineNear.posX = 950.0f;',
+        '    offlineNear.inWorld = false;',
+        '    schedMap.players.push_back(Map::PlayerRef{ &offlineNear });',
+        '    assert(!mgr.ShouldActivateStageCreatureImmediately(&remoteAdd, &schedMap, schedRun));',
+        '    remoteAdd.summon = true;',
+        '    assert(mgr.ShouldActivateStageCreatureImmediately(&remoteAdd, &schedMap, schedRun));',
+        '    remoteAdd.summon = false;',
+        '    schedRun._objectiveCreatureGuid = remoteAdd.guid;',
+        '    assert(mgr.ShouldActivateStageCreatureImmediately(&remoteAdd, &schedMap, schedRun));',
         '',
         '    ManastormRun actRun;',
         '    actRun.SetInstanceId(101);',
@@ -975,10 +1072,16 @@ def build_cpp_fixture():
 
 
 def compile_and_run(source):
-    compiler = shutil.which(os.environ.get('CXX', 'cl.exe' if os.name == 'nt' else 'c++'))
-    if not compiler and os.name != 'nt':
-        compiler = shutil.which('clang++') or shutil.which('g++')
+    explicit_cxx = os.environ.get('CXX')
+    if explicit_cxx:
+        compiler = shutil.which(explicit_cxx)
+        assert compiler, f'Configured CXX compiler not found: {explicit_cxx}'
+    else:
+        compiler = shutil.which('cl.exe' if os.name == 'nt' else 'c++')
+        if not compiler and os.name != 'nt':
+            compiler = shutil.which('clang++') or shutil.which('g++')
     assert compiler, 'A C++20 compiler is required.'
+    compiler = os.path.abspath(compiler)
     with tempfile.TemporaryDirectory(prefix='manastorm-progressive-prep-') as directory:
         out = Path(directory)
         cpp = out / 'fixture.cpp'

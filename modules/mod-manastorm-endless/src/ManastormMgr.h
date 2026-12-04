@@ -277,6 +277,11 @@ private:
         Map* stageMap,
         ManastormRun& run);
 
+    bool ShouldActivateStageCreatureImmediately(
+        Creature const* creature,
+        Map const* map,
+        ManastormRun const& run) const;
+
     void ScheduleStageCreatureActivation(
         Map* map,
         ManastormRun& run,

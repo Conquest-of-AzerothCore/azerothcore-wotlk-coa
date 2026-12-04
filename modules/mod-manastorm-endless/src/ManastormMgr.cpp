@@ -4383,6 +4383,9 @@ void ManastormMgr::ApplyLoadedMemberGadgetLoadout(
         return;
     }
 
+    if (!loadout || activeRun->HasMemberGadgetLoadout(guid))
+        return;
+
     activeRun->SetMemberGadgetLoadout(
         guid,
         ParseGadgetLoadoutResult(loadout));
@@ -4469,7 +4472,7 @@ SpellCastResult ManastormMgr::CheckGadgetCast(
     if (!run)
         return SPELL_FAILED_NOT_HERE;
 
-    if (!run->HasMemberGadgetLoadout(guid))
+    if (loadout && !run->HasMemberGadgetLoadout(guid))
         run->SetMemberGadgetLoadout(guid, slots);
 
     return run->IsGadgetEquipped(guid, spellId)
@@ -5808,6 +5811,44 @@ void ManastormMgr::ActivateStageCreatureOnDemand(
     }
 
     ActivateStageCreature(unitCreature, run);
+}
+
+bool ManastormMgr::ShouldActivateStageCreatureImmediately(
+    Creature const* creature,
+    Map const* map,
+    ManastormRun const& run) const
+{
+    if (!creature || !map)
+        return false;
+
+    ObjectGuid const objectiveGuid =
+        run.GetObjectiveCreatureGuid();
+
+    if ((!objectiveGuid.IsEmpty() &&
+         creature->GetGUID() == objectiveGuid) ||
+        creature->IsSummon())
+    {
+        return true;
+    }
+
+    float const immediateRange = std::max(
+        STAGE_ACTIVATION_IMMEDIATE_RANGE,
+        map->GetVisibilityRange());
+
+    for (auto const& playerRef : map->GetPlayers())
+    {
+        Player const* stagePlayer = playerRef.GetSource();
+        if (stagePlayer &&
+            stagePlayer->IsInWorld() &&
+            creature->IsWithinDist2d(
+                stagePlayer,
+                immediateRange))
+        {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 void ManastormMgr::ScheduleStageCreatureActivation(
@@ -9205,23 +9246,36 @@ void ManastormMgr::OnCreatureAddWorld(Creature* creature)
         if (newlyRegistered &&
             run->GetState() ==
                 ManastormRunState::Active &&
-            creature->IsAlive() &&
-            run->MarkStageCreatureScaled(guid))
+            creature->IsAlive())
         {
-            uint32 const nativeMaxHealth =
-                creature->GetMaxHealth();
+            if (ShouldActivateStageCreatureImmediately(
+                    creature,
+                    map,
+                    *run))
+            {
+                if (run->MarkStageCreatureScaled(guid))
+                {
+                    uint32 const nativeMaxHealth =
+                        creature->GetMaxHealth();
 
-            double const healthPct =
-                nativeMaxHealth
-                ? double(
-                    creature->GetHealth()) /
-                double(nativeMaxHealth)
-                : 1.0;
+                    double const healthPct =
+                        nativeMaxHealth
+                        ? double(
+                            creature->GetHealth()) /
+                        double(nativeMaxHealth)
+                        : 1.0;
 
-            ApplyCreatureHealthScaling(
-                creature,
-                *run,
-                healthPct);
+                    ApplyCreatureHealthScaling(
+                        creature,
+                        *run,
+                        healthPct);
+                }
+            }
+            else
+            {
+                run->EnqueuePendingActivationCreature(guid);
+                return;
+            }
         }
     }
 
