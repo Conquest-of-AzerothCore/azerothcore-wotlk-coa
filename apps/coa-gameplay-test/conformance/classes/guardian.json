@@ -13125,6 +13125,69 @@
       "expected_source": "Pulverize (attack power term 0.4): spell_bonus_data 573292 ap_bonus 0.4, CoA changelog 69621, rev_20260831_02_local_coa_changelog.sql:27; the tooltip 0.355 is the pre-change text. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value; the per-hit difference of non-critical hits at the dummy is 0.4 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (Spear Throw 572145 ap_slope design). Spell penetration 823764 in both arms."
     },
     {
+      "kind": "hit_ratio",
+      "spell": 573211,
+      "quote": "Ram an enemy with your shield, dealing ${$m1+0+$AP*0.385} Physical damage, scaling with your block value, and reduces the target's Armor by ${$807184m1}% for $807184d, stacking up to $807184u times.",
+      "observe_spell": 573211,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Ram (attack power term 0.42 from the server row)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.42,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.42,
+        "source": "server row spell_bonus_data 573211 ap_bonus 0.42, CoA changelog 69620, rev_20260831_02_local_coa_changelog.sql:18; the tooltip 0.385 is the pre-change text",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Ram (attack power term 0.42): spell_bonus_data 573211 ap_bonus 0.42, CoA changelog 69620, rev_20260831_02_local_coa_changelog.sql:18; the tooltip 0.385 is the pre-change text. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value (held); the per-hit difference of non-critical hits at the dummy is 0.42 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy before every cast (Pulverize 573292 ap_slope design). Spell penetration 823764 in both arms."
+    },
+    {
       "spell": 803895,
       "name": "Guard (the block aura on the caster lasts 5 sec)",
       "kind": "metric_delta",
