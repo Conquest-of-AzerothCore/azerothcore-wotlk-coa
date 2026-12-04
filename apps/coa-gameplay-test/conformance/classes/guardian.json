@@ -8846,6 +8846,41 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 300540,
+      "name": "Veteran of the Third War (a block restores 3% of base health)",
+      "kind": "metric_delta",
+      "variant": "block_heal",
+      "label_suffix": "block_heal",
+      "quote": "You now restore $705382s1% of your base health whenever you block an attack.",
+      "trigger_spell": 60235,
+      "gate_spell": 300540,
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 705382,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 52,
+      "expected_gain": 52,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300540 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 705382; HandleAscensionClassMechanicsBlock (AscensionClassMechanics.cpp:1600-1601) casts 705382 on the caster on a block. 705382 Effect[0] SPELL_EFFECT_ASCENSION_RESTORE_BASE_HEALTH_PCT BasePoints 2 + 1 = 3% ($705382s1) of GetCreateHealth = player_class_stats BaseHP of class 18 level 60 = 1734: 3% = 52. One strike by Speed Slash 2118233 at the caster with block 100 (strike, caster_avoidance), the caster at half of 1000000 health; heal events of 705382 on the caster read before and after a real learn of 300540.",
+      "strike": {
+        "spell": 2118233,
+        "health": 500000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      }
     }
   ],
   "player_observations": [],
