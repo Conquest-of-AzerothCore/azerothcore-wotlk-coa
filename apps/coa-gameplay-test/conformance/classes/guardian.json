@@ -9427,6 +9427,143 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 802738,
+      "quote": "Stab an enemy, dealing $s3% Weapon Damage plus an additional effect based on your weapon.",
+      "observe_spell": 802738,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Centurion Strike (275% Weapon Damage)",
+      "variant": "weapon_slope",
+      "label_suffix": "weapon_slope",
+      "expected": 0.4714285714285714,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.4714285714285714,
+        "source": "tooltip ${$s3}% Weapon Damage: 275% x 2.4 normalized weapon speed / 14 per attack power of Centurion Strike 802738",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Centurion Strike (275% Weapon Damage): tooltip ${$s3}% Weapon Damage: 275% x 2.4 normalized weapon speed / 14 per attack power of 802738. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 0.4714285714285714 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical casts. 802738 Effect[2] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 274 + 1 = 275%; Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG makes the whole spell normalized (SpellEffects.cpp:4690-4696), so the attack power term uses the normalized speed 2.4 of a one-handed weapon (class file normalized_speed 2.4 of Scimitar 2027): attack power / 14 x 2.4 added to the weapon roll."
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (polearm: enemies behind the target are struck too)",
+      "kind": "metric_delta",
+      "variant": "polearm_swipe",
+      "label_suffix": "polearm_swipe",
+      "quote": "Polearm: Swipe the target and enemies behind them an additional time.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802738,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802738 Effect[2] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE; AscensionClassMechanics.cpp:398-440 (AddGuardianCenturionPolearmTargets) adds every unfriendly unit that stands 0 to 5 yd behind the primary target along the line from the caster (depth), within 2.5 yd plus its combat reach to the side, to the targets of the damage effect when the main-hand weapon is a polearm (subclass 6). The primary dummy stands 3 yd in front of the caster. Weapon set Gladiator Polearm (2.9 s polearm 420 and the shield, Polearm Training 802299 learned). One real Centurion Strike at the dummy: the Centurion Strike damage events read 2 on the primary (the strike and the additional swipe; one with the sword, swipe_control), 1 on the dummy 3 yd behind it (6 yd from the caster) and 0 on the one 7 yd behind it (10 yd from the caster, outside the 5 yd depth).",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "weapon_set": "Gladiator Polearm",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 10,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      }
+    },
+    {
+      "spell": 802738,
+      "name": "Centurion Strike (sword: the target is struck once)",
+      "kind": "metric_delta",
+      "variant": "swipe_control",
+      "label_suffix": "swipe_control",
+      "quote": "Polearm: Swipe the target and enemies behind them an additional time.",
+      "trigger_spell": 802738,
+      "gate_spell": 802738,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802738,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802738 Effect[2] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE; AscensionClassMechanics.cpp:398-440 (AddGuardianCenturionPolearmTargets) adds every unfriendly unit that stands 0 to 5 yd behind the primary target along the line from the caster (depth), within 2.5 yd plus its combat reach to the side, to the targets of the damage effect when the main-hand weapon is a polearm (subclass 6). The primary dummy stands 3 yd in front of the caster. Same cast with the Gladiator weapon set (Scimitar 2027): damage events of the Centurion Strike on the primary dummy.",
+      "dummy_distance": 3,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "weapon_set": "Gladiator"
     }
   ],
   "player_observations": [],
