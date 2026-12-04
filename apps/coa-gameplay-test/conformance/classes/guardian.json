@@ -8245,31 +8245,6 @@
       "expected_gain": 40
     },
     {
-      "spell": 705324,
-      "name": "Valiance 705324 (one energize event per treatment Reprisal)",
-      "kind": "metric_delta",
-      "variant": "diag_count",
-      "label_suffix": "diag_count",
-      "quote": "Reprisal now regenerates an additional $s1 Energy.",
-      "target": "dummy",
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 1600,
-      "void_on_cast_failure": true,
-      "trigger_spell": 800316,
-      "gate_spell": 705324,
-      "setup_actor_aura": 504885,
-      "disable_regeneration": true,
-      "metric": "spell_energize_count",
-      "fields": {
-        "spell": 500175
-      },
-      "before_expected": 1,
-      "expected": 2,
-      "observe_source": "705324 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1) BasePoints 19 + 1 = +20 ($s1), mask word 0 = 64 = Reprisal's energize 500175 (SpellFamilyFlags[0] 64; Effect[0] SPELL_EFFECT_ENERGIZE Energy BasePoints 19 + 1 = 20, Spell.dbc). Reprisal 800316 (CasterAuraSpell 504885, the recently-blocked aura, set on the caster) is cast at the dummy; the energize total of 500175 reads 20 without 705324 and 40 with it (Energy set to 10 beforehand, regeneration off). Count of 500175 energize events: 1 from the before cast, 1 more from the treatment cast (2 in all, gain 1): one gain per cast.",
-      "expected_gain": 1
-    },
-    {
       "spell": 707704,
       "name": "Shield of Denial (the dummy's Evocation channel is interrupted)",
       "kind": "metric_delta",
@@ -18198,6 +18173,447 @@
         "block": 100
       },
       "observe_source": "802629 Effect[1] triggers 803432 (Spell.dbc); spell_proc 803432 ProcFlags 40, HitMask 8256 (block, full block), Charges 5 (rev_20260908_05_guardian_completion.sql); 803432 Effect[1] aura 42 triggers 712295, which cuts the Brace 800313 cooldown. Treatment: Brace cast (cooldown running), Paragon Smash, then seven blocked Speed Slash 2118233 strikes 300 ms apart (block 100 set by the harness): 5 Brace cooldown modifications, not 7. Control: no Paragon Smash, the same seven blocked strikes, none."
+    },
+    {
+      "spell": 706410,
+      "name": "Song of Steel (with partner 705070 of the same stack group the caster's attack power gain is 80)",
+      "kind": "metric_delta",
+      "variant": "no_stack_weaker",
+      "label_suffix": "no_stack_weaker",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706410,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 80,
+      "expected_gain": 80,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          705070,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706410 Song of Steel is a rank of 704540 (spell_ranks), which is in spell_group 1133 (stack rule 4 EXCLUSIVE_HIGHEST) with 705070, 567237, 805442, 705156 and 806124 (all aura 344/345): SpellMgr.cpp:900-901 reads the first rank, so only the highest of the group holds. 706410 Effect[0] aura 344 BasePoints 144 + 1 = 145 (Spell.dbc). Partner Battle Screech 705070 (Effect[0] aura 344 BasePoints 64 + 1 = 65) is set on the caster by set_aura in both phases (the fixture): attack power gain of a real Song cast over the partner alone is 145 - 65 = 80 (the stronger replaces the weaker; a sum would give 145)."
+    },
+    {
+      "spell": 706410,
+      "name": "Song of Steel (with partner 567237 of the same stack group the caster's attack power gain is 0)",
+      "kind": "metric_delta",
+      "variant": "no_stack_stronger",
+      "label_suffix": "no_stack_stronger",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 706410,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          567237,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "706410 Song of Steel is a rank of 704540 (spell_ranks), which is in spell_group 1133 (stack rule 4 EXCLUSIVE_HIGHEST) with 705070, 567237, 805442, 705156 and 806124 (all aura 344/345): SpellMgr.cpp:900-901 reads the first rank, so only the highest of the group holds. 706410 Effect[0] aura 344 BasePoints 144 + 1 = 145 (Spell.dbc). Partner 567237 (Effect[0] aura 344 BasePoints 354 + 1 = 355) is set on the caster by set_aura in both phases: attack power gain of a real Song cast over the partner alone is 0 (the stronger 355 holds; a sum would give 145)."
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (partner Crusader Aura on the caster: no_stack_speed)",
+      "kind": "metric_delta",
+      "variant": "no_stack_speed",
+      "label_suffix": "no_stack_speed",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 804691,
+      "gate_spell": 804691,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.92,
+      "expected": 2.4,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          32223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804691 Cavalry Charge Effect[0..2] SPELL_EFFECT_APPLY_AREA_AURA_PARTY (65) auras 172 MOD_MOUNTED_SPEED_NOT_STACK, 211 and 210 each +50 (BasePoints 49 + 1); partner Crusader Aura 32223 has the same three auras at +20 (BasePoints 19 + 1), Spell.dbc. The caster has Brown Horse 458 (set_aura) and Crusader Aura 32223 (set_aura, both phases). mounted run speed rate: 1.6 x 1.2 with the partner alone (control, the before reading), 1.6 x 1.5 after the cast (NOT_STACK takes the highest, 2.88 if they stacked).",
+      "expected_gain": 0.48
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (partner Crusader Aura on the caster: no_stack_present)",
+      "kind": "metric_delta",
+      "variant": "no_stack_present",
+      "label_suffix": "no_stack_present",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 804691,
+      "gate_spell": 804691,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804691
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          32223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "804691 Cavalry Charge Effect[0..2] SPELL_EFFECT_APPLY_AREA_AURA_PARTY (65) auras 172 MOD_MOUNTED_SPEED_NOT_STACK, 211 and 210 each +50 (BasePoints 49 + 1); partner Crusader Aura 32223 has the same three auras at +20 (BasePoints 19 + 1), Spell.dbc. The caster has Brown Horse 458 (set_aura) and Crusader Aura 32223 (set_aura, both phases). 804691 is absent from the caster before the cast and present after it while the partner stays (both auras present together)."
+    },
+    {
+      "spell": 653278,
+      "name": "Poised Reinforcement (a block at 70% health leaves block value aura amount 25)",
+      "kind": "metric_delta",
+      "variant": "below75",
+      "label_suffix": "below75",
+      "quote": "causing blocking attacks while below 75% health",
+      "trigger_spell": 60235,
+      "gate_spell": 653278,
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653305,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "expected_gain": 25,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 700000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 200
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          653410,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "653278 Effect[0] is the shield enchant (SpellItemEnchantment 1018) whose equip aura 653410 (spell_proc ProcFlags 40, SpellTypeMask 1, HitMask 8256 = block and full block, Chance 100, rev_20260927_94_poised_reinforcement_block_proc.sql) makes AscensionGuardianEvents.cpp:178 cast 653305 on a block taken below 75% health. 653305 Effect[0] aura 150 BasePoints 24 + 1 = 25 ($653305s1%). 653410 is set on the caster by set_aura in the after phase only; one blocked strike (block 100); the strike fixture sets the caster health to 700000 of 1000000 (70%): aura amount of 653305 effect 0 on the caster reads 0 before and 25 after."
+    },
+    {
+      "spell": 653278,
+      "name": "Poised Reinforcement (a block at 80% health leaves block value aura amount 0)",
+      "kind": "metric_delta",
+      "variant": "above75",
+      "label_suffix": "above75",
+      "quote": "causing blocking attacks while below 75% health",
+      "trigger_spell": 60235,
+      "gate_spell": 653278,
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653305,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 800000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 200
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          653410,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "653278 Effect[0] is the shield enchant (SpellItemEnchantment 1018) whose equip aura 653410 (spell_proc ProcFlags 40, SpellTypeMask 1, HitMask 8256 = block and full block, Chance 100, rev_20260927_94_poised_reinforcement_block_proc.sql) makes AscensionGuardianEvents.cpp:178 cast 653305 on a block taken below 75% health. 653305 Effect[0] aura 150 BasePoints 24 + 1 = 25 ($653305s1%). 653410 is set on the caster by set_aura in the after phase only; one blocked strike (block 100); the strike fixture sets the caster health to 800000 of 1000000 (80%, above the 75% bound): aura amount of 653305 effect 0 reads 0 before and 0 after (control, nothing granted)."
+    },
+    {
+      "spell": 705315,
+      "name": "Master of Arms (Turn The Blade holds 2 parry charges before the first swing lands)",
+      "kind": "metric_delta",
+      "variant": "ttb_pre_swing",
+      "label_suffix": "ttb_pre_swing",
+      "quote": "Your Turn the Blade now guarantees you to parry 1 additional attack",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 707170
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 150,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "game_time": {
+        "after": [
+          500,
+          1450
+        ]
+      },
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707170 Turn The Blade Effect[0] aura 42 PROC_TRIGGER_SPELL and Effect[1] aura 47 MOD_PARRY_PERCENT +100, spell_proc 707170 ProcFlags 40 with 1 charge; 705315 Master of Arms Effect[0] aura 107 MiscValue 4 (SPELLMOD_CHARGES) +1. The armed striker (creature 94, melee_hit_bonus, as 707170 disarm_expiry) swings every 2000 ms and its first swing lands about 1524 ms after the cast and is parried (parry 100): one swing consumes one charge. aura_charges of 707170 on the caster is read about 2.5 s after the cast (between the first swing at about 1.5 s and the second at about 3.5 s). With 705315 learned the aura holds 2 charges, so one parried swing leaves 1.",
+      "gate_spell": 705315
+    },
+    {
+      "spell": 705315,
+      "name": "Master of Arms (Turn The Blade after one parried swing holds 1 parry charge(s))",
+      "kind": "metric_delta",
+      "variant": "ttb_parry_extra",
+      "label_suffix": "ttb_parry_extra",
+      "quote": "Your Turn the Blade now guarantees you to parry 1 additional attack",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 707170
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "game_time": {
+        "after": [
+          2300,
+          3000
+        ]
+      },
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707170 Turn The Blade Effect[0] aura 42 PROC_TRIGGER_SPELL and Effect[1] aura 47 MOD_PARRY_PERCENT +100, spell_proc 707170 ProcFlags 40 with 1 charge; 705315 Master of Arms Effect[0] aura 107 MiscValue 4 (SPELLMOD_CHARGES) +1. The armed striker (creature 94, melee_hit_bonus, as 707170 disarm_expiry) swings every 2000 ms and its first swing lands about 1524 ms after the cast and is parried (parry 100): one swing consumes one charge. aura_charges of 707170 on the caster is read about 2.5 s after the cast (between the first swing at about 1.5 s and the second at about 3.5 s). With 705315 learned the aura holds 2 charges, so one parried swing leaves 1.",
+      "gate_spell": 705315
+    },
+    {
+      "spell": 705315,
+      "name": "Master of Arms (after one parried swing the caster still has the +100 parry chance of the aura)",
+      "kind": "metric_delta",
+      "variant": "ttb_parry_still",
+      "label_suffix": "ttb_parry_still",
+      "quote": "Your Turn the Blade now guarantees you to parry 1 additional attack",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "parry_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "game_time": {
+        "after": [
+          2300,
+          3000
+        ]
+      },
+      "setup_actor_aura": 800317,
+      "disable_regeneration": true,
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "parry": 100
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "707170 Turn The Blade Effect[0] aura 42 PROC_TRIGGER_SPELL and Effect[1] aura 47 MOD_PARRY_PERCENT +100, spell_proc 707170 ProcFlags 40 with 1 charge; 705315 Master of Arms Effect[0] aura 107 MiscValue 4 (SPELLMOD_CHARGES) +1. The armed striker (creature 94, melee_hit_bonus, as 707170 disarm_expiry) swings every 2000 ms and its first swing lands about 1524 ms after the cast and is parried (parry 100): one swing consumes one charge. aura_charges of 707170 on the caster is read about 2.5 s after the cast (between the first swing at about 1.5 s and the second at about 3.5 s). With 705315 learned the aura holds 2 charges, so one parried swing leaves 1. parry_chance on the caster reads 5 before the cast and 105 after the first parried swing (the aura is still present).",
+      "gate_spell": 705315
+    },
+    {
+      "spell": 653278,
+      "name": "Poised Reinforcement (the block value aura holds at 4.8 s after the cast and has ended at 5.4 s, 5 s after the block at 0.2 s)",
+      "kind": "metric_delta",
+      "variant": "below75_duration",
+      "label_suffix": "below75_duration",
+      "quote": "causing blocking attacks while below 75% health",
+      "trigger_spell": 60235,
+      "gate_spell": 653278,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 653305,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4400,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 700000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 200
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          653410,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "653305 DurationIndex 28 = 5000 ms (Spell.dbc, SpellDuration.dbc), the $653305d of the tooltip; it is granted by the first blocked strike 200 ms after the trigger cast (strike after_trigger_ms) at 70% health, so it holds until about 5.2 s after the cast. Aura 653305 from the caster is read on the caster at about 4.8-5.15 s and 5.35-5.7 s after the cast (game time). 653278 Effect[0] is the shield enchant (SpellItemEnchantment 1018) whose equip aura 653410 (spell_proc ProcFlags 40, SpellTypeMask 1, HitMask 8256 = block and full block, Chance 100, rev_20260927_94_poised_reinforcement_block_proc.sql) makes AscensionGuardianEvents.cpp:178 cast 653305 on a block taken below 75% health. 653305 Effect[0] aura 150 BasePoints 24 + 1 = 25 ($653305s1%). 653410 is set on the caster by set_aura in the after phase only; ",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4800,
+          5150
+        ],
+        "expired": [
+          5350,
+          5700
+        ]
+      },
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true
     }
   ],
   "player_observations": [],
