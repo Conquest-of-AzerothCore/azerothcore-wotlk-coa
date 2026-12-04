@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "name": "Raid checkpoints: Zul'Gurub's Last Checkpoint follows the first pull of each boss",
+  "contract": [
+    "Round 14 (user, 2026-12-04): Ascension's death window offers Last Checkpoint in a raid whose checkpoints are on",
+    "(SMSG 0x767, u8 1); its button sends CMSG 0x774 (u8 1), which revives the player at half health at the",
+    "instance's active checkpoint. The first pull of a boss with a registered checkpoint makes that checkpoint the",
+    "active one and turns the button on for everyone in the instance. Pulling an earlier boss again does not move it",
+    "back. Positions are the tester's .gps screenshots: Jeklik (-12239.856, -1680.64), Jin'do (-11589.544,",
+    "-1324.3002). Leaving the raid turns the button off; coming back turns it on again."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 2
+    },
+    {
+      "id": "partner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "A raid group, so a relog keeps the player inside the raid",
+      "actor": "raider",
+      "target": "partner",
+      "raid": true
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the raider create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "partner",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both players share Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no boss pulled yet, so no Last Checkpoint",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Jeklik's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jeklik's pull turns Last Checkpoint on",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "for every player in the instance",
+      "actor": "raider",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Jeklik's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at Jeklik's checkpoint",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12241.856,
+      "max": -12237.856,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1682.64,
+      "max": -1678.64
+    },
+    {
+      "action": "command",
+      "label": "Jin'do's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 7 1"
+    },
+    {
+      "action": "command",
+      "label": "Jin'do's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 7 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: revived again",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jin'do's pull moved the checkpoint to his",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11591.544,
+      "max": -11587.544,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1326.3,
+      "max": -1322.3
+    },
+    {
+      "action": "command",
+      "label": "Jeklik is pulled again",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 1"
+    },
+    {
+      "action": "command",
+      "label": "and the raid wipes again",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: revived once more",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: pulling an earlier boss again does not move the checkpoint back",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11591.544,
+      "max": -11587.544,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1326.3,
+      "max": -1322.3
+    },
+    {
+      "action": "teleport",
+      "label": "The player leaves the raid",
+      "actor": "partner",
+      "map": 0,
+      "x": -8914.0,
+      "y": -133.0,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside the raid",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: leaving the raid turns Last Checkpoint off",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "and comes back",
+      "actor": "partner",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: back in Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: coming back turns it on again",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "relog",
+      "label": "A relog inside the raid",
+      "actor": "partner"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the relog keeps the player in Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "and Last Checkpoint stays on",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

@@ -13,9 +13,14 @@
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "WorldPacket.h"
+#include "WorldSession.h"
 
+#include <atomic>
 #include <mutex>
+#include <optional>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 namespace
@@ -24,6 +29,11 @@ constexpr char const* PENDING_DUNGEON_RELEASE = "ascension_dungeon_release";
 constexpr float RELEASE_RESTORE_PERCENT = 0.5f;
 constexpr uint32 SPELL_CORPSE_RUNNER = 84015;
 constexpr char const* RAID_RELEASE_REFUSED = "You cannot release your spirit during a boss fight.";
+constexpr char const* ACTIVE_CHECKPOINT = "ascension_raid_active_checkpoint";
+constexpr uint32 GAME_MODE_IRONMAN = 0x0002;
+constexpr uint32 GAME_MODE_SURVIVALIST = 0x0004;
+constexpr uint32 GAME_MODE_FELFORGED = 0x0080;
+constexpr uint32 GAME_MODES_WITHOUT_CHECKPOINT = GAME_MODE_IRONMAN | GAME_MODE_SURVIVALIST | GAME_MODE_FELFORGED;
 
 struct PendingDungeonRelease : DataMap::Base { };
 
@@ -48,6 +58,131 @@ struct ReleaseCheckpoint
 
 std::mutex g_checkpointsLock;
 std::unordered_map<uint32, std::vector<ReleaseCheckpoint>> g_checkpoints;
+
+std::mutex g_worldBossCheckpointsLock;
+std::unordered_map<uint32, Position> g_worldBossCheckpoints;
+
+std::mutex g_checkpointRequestsLock;
+std::unordered_set<uint32> g_checkpointRequests;
+std::atomic<uint32> g_checkpointRequestCount{0};
+
+struct ActiveCheckpoint : DataMap::Base
+{
+    std::optional<Position> position;
+    std::unordered_set<uint32> pulled;
+};
+
+struct LastCheckpoint
+{
+    Position position;
+    bool revives;
+};
+
+std::optional<Position> RegisteredCheckpoint(uint32 mapId, uint32 bossId)
+{
+    std::lock_guard<std::mutex> guard(g_checkpointsLock);
+    auto itr = g_checkpoints.find(mapId);
+    if (itr == g_checkpoints.end())
+        return std::nullopt;
+
+    for (ReleaseCheckpoint const& checkpoint : itr->second)
+        if (checkpoint.bossId == bossId)
+            return checkpoint.position;
+    return std::nullopt;
+}
+
+std::optional<Position> LastDefeatedCheckpoint(Map const* map)
+{
+    InstanceMap const* instanceMap = map->ToInstanceMap();
+    InstanceScript const* instance = instanceMap ? instanceMap->GetInstanceScript() : nullptr;
+    if (!instance)
+        return std::nullopt;
+
+    std::lock_guard<std::mutex> guard(g_checkpointsLock);
+    auto itr = g_checkpoints.find(map->GetId());
+    if (itr == g_checkpoints.end())
+        return std::nullopt;
+
+    for (auto checkpoint = itr->second.rbegin(); checkpoint != itr->second.rend(); ++checkpoint)
+        if (instance->GetBossState(checkpoint->bossId) == DONE)
+            return checkpoint->position;
+    return std::nullopt;
+}
+
+std::optional<LastCheckpoint> LastCheckpointOf(Map* map)
+{
+    {
+        std::lock_guard<std::mutex> guard(g_worldBossCheckpointsLock);
+        auto itr = g_worldBossCheckpoints.find(map->GetId());
+        if (itr != g_worldBossCheckpoints.end())
+            return LastCheckpoint{ itr->second, false };
+    }
+
+    if (!CoAIsRaidRulesMap(map))
+        return std::nullopt;
+
+    ActiveCheckpoint const* active = map->CustomData.Get<ActiveCheckpoint>(ACTIVE_CHECKPOINT);
+    if (active && active->position)
+        return LastCheckpoint{ *active->position, true };
+
+    if (std::optional<Position> defeated = LastDefeatedCheckpoint(map))
+        return LastCheckpoint{ *defeated, true };
+    return std::nullopt;
+}
+
+void SendCheckpointsEnabled(Player* player, bool enabled)
+{
+    WorldPacket packet(SMSG_COA_CHECKPOINTS_ENABLED, 1);
+    packet << uint8(enabled ? 1 : 0);
+    player->SendDirectMessage(&packet);
+}
+
+bool PlaysWithoutCheckpoints(Player const* player)
+{
+    std::optional<uint32> const mask = sScriptMgr->OnPlayerGetGameModeMask(player);
+    return mask && (*mask & GAME_MODES_WITHOUT_CHECKPOINT);
+}
+
+bool TakeCheckpointRequest(Player const* player)
+{
+    if (!g_checkpointRequestCount.load(std::memory_order_relaxed))
+        return false;
+
+    std::lock_guard<std::mutex> guard(g_checkpointRequestsLock);
+    if (!g_checkpointRequests.erase(player->GetSession()->GetAccountId()))
+        return false;
+    --g_checkpointRequestCount;
+    return true;
+}
+
+void RespawnAtCheckpoint(Player* player)
+{
+    Map* map = player->FindMap();
+    if (!map || player->IsAlive() || InRaidFight(map))
+        return;
+
+    std::optional<LastCheckpoint> const checkpoint = LastCheckpointOf(map);
+    if (!checkpoint)
+        return;
+
+    Position const& at = checkpoint->position;
+    if (!checkpoint->revives)
+    {
+        if (!player->HasPlayerFlag(PLAYER_FLAGS_GHOST))
+            player->NearTeleportTo(at.GetPositionX(), at.GetPositionY(), at.GetPositionZ(), at.GetOrientation());
+        return;
+    }
+
+    if (PlaysWithoutCheckpoints(player))
+        return;
+
+    player->ResurrectPlayer(RELEASE_RESTORE_PERCENT);
+    if (!player->IsAlive())
+        return;
+
+    player->SpawnCorpseBones();
+    player->NearTeleportTo(at.GetPositionX(), at.GetPositionY(), at.GetPositionZ(), at.GetOrientation());
+}
 
 bool HasStart(lfg::LFGDungeonData const* dungeon, uint32 mapId)
 {
@@ -187,6 +322,70 @@ public:
     }
 };
 
+class ascension_last_checkpoint_packets : public ServerScript
+{
+public:
+    ascension_last_checkpoint_packets()
+        : ServerScript("ascension_last_checkpoint_packets", {SERVERHOOK_CAN_PACKET_RECEIVE_EARLY}) { }
+
+    [[nodiscard]] bool CanPacketReceiveEarly(WorldSession* session, WorldPacket const& packet) override
+    {
+        if (packet.GetOpcode() != CMSG_COA_RESPAWN_AT_CHECKPOINT)
+            return true;
+
+        if (session)
+        {
+            std::lock_guard<std::mutex> guard(g_checkpointRequestsLock);
+            if (g_checkpointRequests.insert(session->GetAccountId()).second)
+                ++g_checkpointRequestCount;
+        }
+        return false;
+    }
+};
+
+class ascension_last_checkpoint_player : public PlayerScript
+{
+public:
+    ascension_last_checkpoint_player()
+        : PlayerScript("ascension_last_checkpoint_player", {PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_UPDATE_ZONE}) { }
+
+    void OnPlayerUpdateZone(Player* player, uint32, uint32) override
+    {
+        Map* map = player->FindMap();
+        SendCheckpointsEnabled(player, map && LastCheckpointOf(map));
+    }
+
+    void OnPlayerUpdate(Player* player, uint32) override
+    {
+        if (TakeCheckpointRequest(player))
+            RespawnAtCheckpoint(player);
+    }
+};
+
+class ascension_last_checkpoint_encounters : public GlobalScript
+{
+public:
+    ascension_last_checkpoint_encounters()
+        : GlobalScript("ascension_last_checkpoint_encounters", {GLOBALHOOK_ON_BEFORE_SET_BOSS_STATE}) { }
+
+    void OnBeforeSetBossState(uint32 bossId, EncounterState newState, EncounterState, Map* instance) override
+    {
+        if (newState != IN_PROGRESS || !CoAIsRaidRulesMap(instance))
+            return;
+
+        std::optional<Position> const position = RegisteredCheckpoint(instance->GetId(), bossId);
+        if (!position)
+            return;
+
+        ActiveCheckpoint* active = instance->CustomData.GetDefault<ActiveCheckpoint>(ACTIVE_CHECKPOINT);
+        if (!active->pulled.insert(bossId).second)
+            return;
+
+        active->position = *position;
+        instance->DoForAllPlayers([](Player* player) { SendCheckpointsEnabled(player, true); });
+    }
+};
+
 class ascension_dungeon_release_map : public AllMapScript
 {
 public:
@@ -215,6 +414,12 @@ void CoAAddDungeonReleaseCheckpoint(uint32 mapId, uint32 bossId, Position const&
     g_checkpoints[mapId].push_back({ bossId, position });
 }
 
+void CoAAddWorldBossCheckpoint(uint32 mapId, Position const& position)
+{
+    std::lock_guard<std::mutex> guard(g_worldBossCheckpointsLock);
+    g_worldBossCheckpoints[mapId] = position;
+}
+
 class ascension_dungeon_last_player : public PlayerScript
 {
 public:
@@ -236,4 +441,7 @@ void AddSC_AscensionDungeonRelease()
     new ascension_dungeon_release_player();
     new ascension_dungeon_release_map();
     new ascension_dungeon_last_player();
+    new ascension_last_checkpoint_packets();
+    new ascension_last_checkpoint_player();
+    new ascension_last_checkpoint_encounters();
 }
