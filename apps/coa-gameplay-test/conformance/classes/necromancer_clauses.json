@@ -6136,10 +6136,11 @@
     "labels": [
       "500329 script_hit 707598 command_damage",
       "504859 script_hit 822074 command_damage",
-      "531130 script_hit 531132 damage"
+      "531130 script_hit 531132 damage",
+      "504868 behaviour_metric_delta no_skeletal_archer_command"
     ],
     "kind": "claim",
-    "reason": "Cycle 6 (author X): status 1 on the counted pair 20261113-173406 / -173449 (build d623fcbe5a1e, worldserver at 019887b267, 2 runs, control arm in each entry, no flips): its three Command hit labels ok in both runs; the 531130 one now runs 10 trials (see the Bone Construct row). G-11 searched: server DBC set and class code read; MCP not queried (unavailable); sidekick matches the text; coa-obtainable: not in the live capture; logs: nothing found by id."
+    "reason": "Cycle 6 (author X): status 1 on the counted pair 20261113-173406 / -173449 (build d623fcbe5a1e, worldserver at 019887b267, 2 runs, control arm in each entry, no flips): its three Command hit labels ok in both runs; the 531130 one now runs 10 trials (see the Bone Construct row). G-11 searched: server DBC set and class code read; MCP not queried (unavailable); sidekick matches the text; coa-obtainable: not in the live capture; logs: nothing found by id. Scope arm added for #14830 (504868 behaviour_metric_delta no_skeletal_archer_command): Skeletal Archers 50076 summoned by Animate: Skeletal Archer 805040 cast zero 801516 on Command: Undead 504868 (live logs: 0 events of 801516/504319 across 186 logs; 454 casts of 805040, 28,032 casts of Skeletal Arrow 800609)."
   },
   {
     "spell": 562028,
