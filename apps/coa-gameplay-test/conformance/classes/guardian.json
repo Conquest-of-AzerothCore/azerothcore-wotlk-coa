@@ -13134,6 +13134,12 @@
       "void_on_cast_failure": true,
       "trials": 40,
       "name": "Ram (attack power term 0.42 from the server row)",
+      "target_auras": [
+        [
+          807184,
+          5
+        ]
+      ],
       "variant": "ap_slope",
       "label_suffix": "ap_slope",
       "expected": 0.42,
@@ -13185,7 +13191,7 @@
         "done_factor": true,
         "armor": true
       },
-      "expected_source": "Ram (attack power term 0.42): spell_bonus_data 573211 ap_bonus 0.42, CoA changelog 69620, rev_20260831_02_local_coa_changelog.sql:18; the tooltip 0.385 is the pre-change text. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value (held); the per-hit difference of non-critical hits at the dummy is 0.42 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy before every cast (Pulverize 573292 ap_slope design). Spell penetration 823764 in both arms."
+      "expected_source": "Ram (attack power term 0.42): spell_bonus_data 573211 ap_bonus 0.42, CoA changelog 69620, rev_20260831_02_local_coa_changelog.sql:18; the tooltip 0.385 is the pre-change text. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value (held), the dummy holding its own armor debuff 807184 at its 5 stack maximum before every cast so that its armor reads the same in every trial; the per-hit difference of non-critical hits at the dummy is 0.42 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy before every cast (Pulverize 573292 ap_slope design). Spell penetration 823764 in both arms."
     },
     {
       "spell": 803895,
