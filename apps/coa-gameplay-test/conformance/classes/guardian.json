@@ -13277,23 +13277,6 @@
       "observe_source": "501548 Battle Rush Effect[2] SPELL_EFFECT_APPLY_AURA aura 12 SPELL_AURA_MOD_STUN at the enemy target, DurationIndex 36 = SpellDuration.dbc 1000 ms (the tooltip's $d); CasterAuraSpell 803417 (Assault Formation) set by harness; the charge needs the 8 to 25 yd range of range index 95, so the dummy stands 15 yd away. The aura on the dummy is read at the DBC end and after it."
     },
     {
-      "kind": "cast_applies_aura",
-      "spell": 803895,
-      "name": "Guard 803895 (the block aura on the caster lasts 5 sec)",
-      "variant": "duration",
-      "label_suffix": "duration",
-      "quote": "Lasts $d.",
-      "expected_ms": 5000,
-      "applied_aura": 803895,
-      "target": "caster",
-      "cast_spell": 803895,
-      "cast_target": "ally",
-      "caster_auras": [
-        800317
-      ],
-      "observe_source": "803895 Guard Effect[2] SPELL_EFFECT_APPLY_AURA aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE at the caster, DurationIndex 28 = SpellDuration.dbc 5000 ms (the tooltip's $d); CasterAuraSpell 800317 (Tower Formation) set by harness; cast at the grouped ally. The aura on the caster is read at the DBC end and after it."
-    },
-    {
       "kind": "hit_ratio",
       "spell": 573292,
       "quote": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.4} Physical damage.",
@@ -16181,6 +16164,969 @@
       "dummy_distance": 40,
       "destination_unit": "dummy",
       "cast_power": 100
+    },
+    {
+      "spell": 503350,
+      "name": "Advance (the aura holds at 4.7 s and has ended at 5.3 s)",
+      "kind": "metric_delta",
+      "variant": "advance_expiry",
+      "label_suffix": "advance_expiry",
+      "quote": "grants immunity to movement impairing effects, and prevents you from stopping for $d.",
+      "trigger_spell": 503350,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503350,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4950
+        ],
+        "expired": [
+          5200,
+          5550
+        ]
+      },
+      "observe_source": "503350 Advance Effect[1] aura 241 SPELL_AURA_FORCE_MOVE_FORWARD and Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED on TARGET_UNIT_CASTER, DurationIndex 28 = 5000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 803130 (Line Formation) set by harness set_aura. Aura 503350 from the caster is read on the caster 4.7 s and 5.3 s after the cast (game time).",
+      "setup_actor_aura": 803130
+    },
+    {
+      "spell": 504910,
+      "name": "Heroic Resolve (the aura holds at 4.7 s and has ended at 5.3 s)",
+      "kind": "metric_delta",
+      "variant": "heroic_expiry",
+      "label_suffix": "heroic_expiry",
+      "quote": "Lasts $d.",
+      "trigger_spell": 504910,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 504910,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4950
+        ],
+        "expired": [
+          5200,
+          5550
+        ]
+      },
+      "observe_source": "504910 Heroic Resolve Effect[1] aura 51 SPELL_AURA_MOD_BLOCK_PERCENT and Effect[2] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE on TARGET_UNIT_CASTER, DurationIndex 28 = 5000 ms (Spell.dbc, SpellDuration.dbc). Aura 504910 from the caster is read on the caster 4.7 s and 5.3 s after the cast (game time)."
+    },
+    {
+      "spell": 800313,
+      "name": "Brace (the aura holds at 9.7 s and has ended at 10.3 s)",
+      "kind": "metric_delta",
+      "variant": "brace_stun_expiry",
+      "label_suffix": "brace_stun_expiry",
+      "quote": "and gaining immunity to stun effects for $d.",
+      "trigger_spell": 800313,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800313,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9600,
+          9950
+        ],
+        "expired": [
+          10200,
+          10550
+        ]
+      },
+      "observe_source": "800313 Brace Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN -50 and Effect[1] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 12 (stun), DurationIndex 1 = 10000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 800317 (Tower Formation) set by harness set_aura. Aura 800313 from the caster is read on the caster 9.7 s and 10.3 s after the cast (game time).",
+      "setup_actor_aura": 800317
+    },
+    {
+      "spell": 801219,
+      "name": "Press the Attack (the aura holds at 4.7 s and has ended at 5.3 s)",
+      "kind": "metric_delta",
+      "variant": "press_expiry",
+      "label_suffix": "press_expiry",
+      "quote": "Lasts $d.",
+      "trigger_spell": 801219,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 801219,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4950
+        ],
+        "expired": [
+          5200,
+          5550
+        ]
+      },
+      "observe_source": "801219 Press the Attack Effect[0] aura 51 SPELL_AURA_MOD_BLOCK_PERCENT, Effect[1] aura 263 SPELL_AURA_ALLOW_ONLY_ABILITY and Effect[2] aura 23 periodic trigger of 801218 on the caster, DurationIndex 28 = 5000 ms (Spell.dbc, SpellDuration.dbc). Aura 801219 from the caster is read on the caster 4.7 s and 5.3 s after the cast (game time).",
+      "disable_regeneration": true
+    },
+    {
+      "spell": 802188,
+      "name": "Counter Stance (the aura holds at 14.7 s and has ended at 15.3 s)",
+      "kind": "metric_delta",
+      "variant": "counter_expiry",
+      "label_suffix": "counter_expiry",
+      "quote": "Lasts for 5 attacks or $d.",
+      "trigger_spell": 802188,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 802188,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14600,
+          14950
+        ],
+        "expired": [
+          15200,
+          15550
+        ]
+      },
+      "observe_source": "802188 Counter Stance Effect[0] aura 47 SPELL_AURA_MOD_PARRY_PERCENT, Effect[1] aura 43 SPELL_AURA_PROC_TRIGGER_DAMAGE, Effect[2] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL, DurationIndex 8 = 15000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 803417 (Assault Formation) set by harness set_aura. No attack is made, so the 5 charges are not spent. Aura 802188 from the caster is read on the caster 14.7 s and 15.3 s after the cast (game time).",
+      "setup_actor_aura": 803417,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 802198,
+      "name": "Shrug It Off (the immunity holds at 2.7 s and has ended at 3.3 s)",
+      "kind": "metric_delta",
+      "variant": "shrug_expiry",
+      "label_suffix": "shrug_expiry",
+      "quote": "Instantly escape the effects of any root or slow and become immune to movement slowing effects for $d.",
+      "trigger_spell": 802198,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 802198,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          2600,
+          2950
+        ],
+        "expired": [
+          3200,
+          3550
+        ]
+      },
+      "observe_source": "802198 Shrug It Off Effect[2] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 11 (slow) on the caster, DurationIndex 27 = 3000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 803130 (Line Formation) set by harness set_aura. Aura 802198 from the caster is read on the caster 2.7 s and 3.3 s after the cast (game time).",
+      "setup_actor_aura": 803130
+    },
+    {
+      "spell": 707170,
+      "name": "Turn The Blade (the parry window holds at 2.7 s and has ended at 3.3 s)",
+      "kind": "metric_delta",
+      "variant": "ttb_window_expiry",
+      "label_suffix": "ttb_window_expiry",
+      "quote": "Parry the next attack against you within $d.",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 707170,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          2600,
+          2950
+        ],
+        "expired": [
+          3200,
+          3550
+        ]
+      },
+      "observe_source": "707170 Turn The Blade Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 707722 and Effect[1] aura 47 SPELL_AURA_MOD_PARRY_PERCENT on the caster, DurationIndex 27 = 3000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 800317 (Tower Formation) set by harness set_aura. No attack is made, so the parry charge is not spent. Aura 707170 from the caster is read on the caster 2.7 s and 3.3 s after the cast (game time).",
+      "setup_actor_aura": 800317
+    },
+    {
+      "spell": 705352,
+      "name": "Inspiring Presence (the aura holds at 14.7 s and has ended at 15.3 s)",
+      "kind": "metric_delta",
+      "variant": "inspiring_expiry",
+      "label_suffix": "inspiring_expiry",
+      "quote": "Emanate an aura around you for $560530d,",
+      "trigger_spell": 705352,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503634,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14600,
+          14950
+        ],
+        "expired": [
+          15200,
+          15550
+        ]
+      },
+      "observe_source": "705352 Inspiring Presence Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 503634 (TARGET_UNIT_CASTER_AREA_RAID); 503634 DurationIndex 8 = 15000 ms (Spell.dbc, SpellDuration.dbc), the $560530d of the tooltip (560530 DurationIndex 8). Aura 503634 from the caster is read on the caster 14.7 s and 15.3 s after the cast (game time)."
+    },
+    {
+      "spell": 705352,
+      "name": "Inspiring Presence (Exhaustion holds at 59.7 s and has ended at 60.3 s)",
+      "kind": "metric_delta",
+      "variant": "exhaustion_expiry",
+      "label_suffix": "exhaustion_expiry",
+      "quote": "Applies Exhaustion, preventing you from benefiting from similar effects for $573255d.",
+      "trigger_spell": 705352,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 573255
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 59700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          59600,
+          59950
+        ],
+        "expired": [
+          60200,
+          60550
+        ]
+      },
+      "observe_source": "705352 Inspiring Presence description: Applies Exhaustion 573255, DurationIndex 3 = 60000 ms (Spell.dbc, SpellDuration.dbc); 705352 ExcludeCasterAuraSpell 573255. Aura 573255 is read on the caster 59.7 s and 60.3 s after a real cast (game time)."
+    },
+    {
+      "spell": 803956,
+      "name": "Song of Battle (the aura holds at 14.7 s and has ended at 15.3 s)",
+      "kind": "metric_delta",
+      "variant": "song_expiry",
+      "label_suffix": "song_expiry",
+      "quote": "Lasts $d.",
+      "trigger_spell": 803956,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 803956,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14600,
+          14950
+        ],
+        "expired": [
+          15200,
+          15550
+        ]
+      },
+      "observe_source": "803956 Song of Battle Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 572612 (Amplitude 1500), DurationIndex 8 = 15000 ms (Spell.dbc, SpellDuration.dbc). Aura 803956 from the caster is read on the caster 14.7 s and 15.3 s after the cast (game time); the 4 s stun of 572329 at its end is a different clause."
+    },
+    {
+      "spell": 803895,
+      "name": "Guard (the aura on the caster holds at 4.7 s and has ended at 5.3 s)",
+      "kind": "metric_delta",
+      "variant": "guard_expiry",
+      "label_suffix": "guard_expiry",
+      "quote": "Lasts $d.",
+      "trigger_spell": 803895,
+      "target": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803895,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4950
+        ],
+        "expired": [
+          5200,
+          5550
+        ]
+      },
+      "observe_source": "803895 Guard Effect[2] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE on the caster, DurationIndex 28 = 5000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 800317 (Tower Formation) set by harness set_aura; Guard is a charge with range index 95 (8 to 25 yd), so the grouped ally stands 12 yd away and the caster is moved back before the cast (the earlier cast_applies_aura entry cast from beside the ally and failed with TOO_CLOSE, 128). Aura 803895 from the caster is read on the caster 4.7 s and 5.3 s after the cast (game time).",
+      "setup_actor_aura": 800317,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "relocate_before_trigger": {
+        "dx": -12
+      }
+    },
+    {
+      "spell": 705315,
+      "name": "Master of Arms (Turn The Blade's window holds at 3.7 s and has ended at 4.3 s, 1 s past its 3 s)",
+      "kind": "metric_delta",
+      "variant": "ttb_extended",
+      "label_suffix": "ttb_extended",
+      "quote": "and the duration of its parry window is increased by $/1000;s2 sec.",
+      "trigger_spell": 707170,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 707170,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          3600,
+          3950
+        ],
+        "expired": [
+          4200,
+          4550
+        ]
+      },
+      "observe_source": "705315 Master of Arms Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s2 = 1 sec) on Turn The Blade 707170 (EffectSpellClassMask 512); 707170 DurationIndex 27 = 3000 ms, so the stated end is 4000 ms. Tower Formation 800317 set by harness set_aura; a real learn of 705315 then a real cast of 707170. Aura 707170 from the caster is read on the caster 3.7 s and 4.3 s after the cast (game time); without the learn it ends at 3.0 s.",
+      "gate_spell": 705315,
+      "setup_actor_aura": 800317
+    },
+    {
+      "spell": 706806,
+      "name": "Resolve (Raise Shield holds at 4.7 s and has ended at 5.3 s, 1 s past its 4 s)",
+      "kind": "metric_delta",
+      "variant": "raise_shield_extended",
+      "label_suffix": "raise_shield_extended",
+      "quote": "Increases the duration of your Raise Shield by $/1000;s1 sec.",
+      "trigger_spell": 500168,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 500168,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4950
+        ],
+        "expired": [
+          5200,
+          5550
+        ]
+      },
+      "observe_source": "706806 Resolve Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 1 (SPELLMOD_DURATION) BasePoints 999 + 1 = +1000 ms ($/1000;s1 = 1 sec) on Raise Shield 500168 (DurationIndex 35 = 4000 ms), so the stated end is 5000 ms. Tower Formation 800317 set by harness set_aura; a real learn of 706806 then a real cast of 500168. Aura 500168 from the caster is read on the caster 4.7 s and 5.3 s after the cast (game time); without the learn it ends at 4.0 s.",
+      "gate_spell": 706806,
+      "setup_actor_aura": 800317
+    },
+    {
+      "spell": 500257,
+      "name": "Shield Challenge (the taunt holds at 2.7 s and has ended at 3.3 s)",
+      "kind": "metric_delta",
+      "variant": "challenge_expiry",
+      "label_suffix": "challenge_expiry",
+      "quote": "Raise your shield in challenge at your target, taunting them for $d.",
+      "trigger_spell": 500257,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 500257,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          2600,
+          2950
+        ],
+        "expired": [
+          3200,
+          3550
+        ]
+      },
+      "observe_source": "500257 Shield Challenge Effect[1] aura 11 SPELL_AURA_MOD_TAUNT on TARGET_UNIT_TARGET_ENEMY, DurationIndex 27 = 3000 ms (Spell.dbc, SpellDuration.dbc); CasterAuraSpell 800317 (Tower Formation) set by harness set_aura. Aura 500257 from the caster is read on the dummy 2.7 s and 3.3 s after the cast (game time).",
+      "setup_actor_aura": 800317,
+      "dummy_distance": 3,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704533,
+      "name": "Minstrel (the haste aura holds at 7.7 s and has ended at 8.3 s)",
+      "kind": "metric_delta",
+      "variant": "minstrel_expiry",
+      "label_suffix": "minstrel_expiry",
+      "quote": "for $704534d.",
+      "trigger_spell": 574340,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 704534,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7600,
+          7950
+        ],
+        "expired": [
+          8200,
+          8550
+        ]
+      },
+      "observe_source": "704533 Minstrel Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 704534 on a Ballad; 704534 DurationIndex 31 = 8000 ms (Spell.dbc, SpellDuration.dbc), the $704534d of the tooltip. A real Ballad of the Conqueror 574340 is cast at the dummy after a real learn of 704533; aura 704534 from the caster is read on the caster 7.7 s and 8.3 s after it (game time).",
+      "gate_spell": 704533,
+      "dummy_distance": 3
+    },
+    {
+      "spell": 705346,
+      "name": "Forceful Impact (Brace holds at 10.7 s and has ended at 11.3 s after its cast: 10 s plus the 1 s extension)",
+      "kind": "metric_delta",
+      "variant": "brace_extended",
+      "label_suffix": "brace_extended",
+      "quote": "Casting Raise Shield and Heavy Blow now extends the duration of your Brace by $/1000;705347s1 sec.",
+      "trigger_spell": 500168,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800313,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 700,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7500,
+          7850
+        ],
+        "expired": [
+          8200,
+          8550
+        ]
+      },
+      "observe_source": "705346 Effect[1] aura 42 PROC_TRIGGER_SPELL 705347; 705347 Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION BasePoints 999 + 1 = 1000 ms on Brace 800313 (DurationIndex 1 = 10000 ms), so the stated end is 11000 ms after the Brace cast. Brace is cast for real under Tower Formation 800317 (set by harness), a real learn of 705346, Raise Shield 500168 is cast 3000 ms after Brace. Aura 800313 from the caster is read on the caster 10.7 s and 11.3 s after the Brace cast (7.6 s and 8.3 s after the Raise Shield cast, game time); unextended it ends at 10.0 s.",
+      "gate_spell": 705346,
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 3000,
+      "disable_regeneration": true
+    },
+    {
+      "spell": 705346,
+      "name": "Forceful Impact (Brace cast then Raise Shield at once: it has ended 10.5 s after the Raise Shield, not 11 s)",
+      "kind": "metric_delta",
+      "variant": "brace_capped",
+      "label_suffix": "brace_capped",
+      "quote": "@ext:Brace cannot be extended beyond it's maximum duration.:ext@",
+      "trigger_spell": 500168,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 800313,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "expiry_wait_ms": 1100,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9300,
+          9650
+        ],
+        "expired": [
+          10400,
+          10750
+        ]
+      },
+      "observe_source": "705347 Effect[0] 177 SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION BasePoints 999 + 1 = 1000 ms on Brace 800313 (DurationIndex 1 = 10000 ms); the tooltip says Brace cannot be extended beyond its maximum duration. Brace is cast for real under Tower Formation 800317 (set by harness), then Raise Shield 500168 at once after a real learn of 705346; Brace already holds its full 10000 ms, so the extension must change nothing. Aura 800313 from the caster is read on the caster 9.4 s and 10.5 s after the Raise Shield cast (game time): present at 9.4 s, and gone at 10.5 s, while an uncapped extension would hold it to about 11 s.",
+      "gate_spell": 705346,
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "disable_regeneration": true
+    },
+    {
+      "spell": 520835,
+      "name": "Champion's Presence (Worn Out holds on the ally at 299.7 s and has ended at 300.3 s)",
+      "kind": "metric_delta",
+      "variant": "worn_out_expiry",
+      "label_suffix": "worn_out_expiry",
+      "quote": "After being affected by this spell, allies cannot benefit from similar effects for $804457d.",
+      "trigger_spell": 520835,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 804457
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 299700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "ally",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          299500,
+          300100
+        ],
+        "expired": [
+          300100,
+          300750
+        ]
+      },
+      "observe_source": "520835 Champion's Presence Effect[2] SPELL_EFFECT_TRIGGER_SPELL of 804457 (TARGET_UNIT_CASTER_AREA_RAID); 804457 Worn Out DurationIndex 5 = 300000 ms (Spell.dbc, SpellDuration.dbc), the $804457d of the tooltip. Aura 804457 is read on the grouped ally 299.7 s and 300.3 s after a real cast (game time).",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 501548,
+      "name": "Battle Rush (the dummy is stunned at 0.7 s and free at 1.3 s after the cast)",
+      "kind": "metric_delta",
+      "variant": "stun_expiry",
+      "label_suffix": "stun_expiry",
+      "quote": "and stunning them for $d.",
+      "trigger_spell": 501548,
+      "target": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "dummy",
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          600,
+          950
+        ],
+        "expired": [
+          1200,
+          1550
+        ]
+      },
+      "observe_source": "501548 Battle Rush Effect[2] aura 12 SPELL_AURA_MOD_STUN at the enemy target (EffectMechanic 12), DurationIndex 36 = 1000 ms (Spell.dbc, SpellDuration.dbc), the $d of the tooltip; Effect[0] SPELL_EFFECT_CHARGE needs the 8 to 25 yd range, so the dummy stands 15 yd away; CasterAuraSpell 803417 (Assault Formation) set by harness set_aura. unit state stunned is read on the dummy 0.7 s and 1.3 s after the cast (game time); the stun starts on the cast and has ended by about 1.0 s.",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 15,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 704420,
+      "name": "Voice of an Angel (the cooldown of Hero's March is cleared: at least one clear event, none without the cast)",
+      "kind": "metric_delta",
+      "variant": "reset_march_event",
+      "label_suffix": "reset_march_event",
+      "quote": "Sing a beautiful song, instantly resetting the cooldown of Liberation, Harrowing Melody, and Hero's March.",
+      "trigger_spell": 704420,
+      "target": "caster",
+      "metric": "client_cooldown_clears",
+      "fields": {
+        "spell": 801774
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704420 Voice of an Angel Effect[0..2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN with MiscValue 801774 / 803963 / 572821 and MiscValueB 1 on the caster (Spell.dbc). Hero's March 801774 is cast for real first in both phases (its cooldown runs), Voice of an Angel is cast in the after phase only: client_cooldown_clears counts a clear of 801774 that arrives while the client cooldown still runs (SMSG_CLEAR_COOLDOWN). Control phase (no cast of 704420): 0 clears; treatment: at least 1 (the server sends more than one clear packet for one reset).",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        801774
+      ],
+      "after_at_least": 1
+    },
+    {
+      "spell": 704420,
+      "name": "Voice of an Angel (the cooldown of Liberation is cleared: at least one clear event, none without the cast)",
+      "kind": "metric_delta",
+      "variant": "reset_liberation_event",
+      "label_suffix": "reset_liberation_event",
+      "quote": "Sing a beautiful song, instantly resetting the cooldown of Liberation, Harrowing Melody, and Hero's March.",
+      "trigger_spell": 704420,
+      "target": "caster",
+      "metric": "client_cooldown_clears",
+      "fields": {
+        "spell": 803963
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704420 Voice of an Angel Effect[0..2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN with MiscValue 801774 / 803963 / 572821 and MiscValueB 1 on the caster (Spell.dbc). Liberation 803963 is cast for real first in both phases (its cooldown runs), Voice of an Angel is cast in the after phase only: client_cooldown_clears counts a clear of 803963 that arrives while the client cooldown still runs (SMSG_CLEAR_COOLDOWN). Control phase (no cast of 704420): 0 clears; treatment: at least 1 (the server sends more than one clear packet for one reset).",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        803963
+      ],
+      "setup_wait_ms": 1600,
+      "after_at_least": 1
+    },
+    {
+      "spell": 704420,
+      "name": "Voice of an Angel (the cooldown of Harrowing Melody is cleared: at least one clear event, none without the cast)",
+      "kind": "metric_delta",
+      "variant": "reset_melody_event",
+      "label_suffix": "reset_melody_event",
+      "quote": "Sing a beautiful song, instantly resetting the cooldown of Liberation, Harrowing Melody, and Hero's March.",
+      "trigger_spell": 704420,
+      "target": "caster",
+      "metric": "client_cooldown_clears",
+      "fields": {
+        "spell": 572821
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704420 Voice of an Angel Effect[0..2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN with MiscValue 801774 / 803963 / 572821 and MiscValueB 1 on the caster (Spell.dbc). Harrowing Melody 572821 is cast for real first in both phases (its cooldown runs), Voice of an Angel is cast in the after phase only: client_cooldown_clears counts a clear of 572821 that arrives while the client cooldown still runs (SMSG_CLEAR_COOLDOWN). Control phase (no cast of 704420): 0 clears; treatment: at least 1 (the server sends more than one clear packet for one reset).",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        572821
+      ],
+      "setup_actor_aura": 803130,
+      "after_at_least": 1
+    },
+    {
+      "spell": 705351,
+      "name": "Warbringer's Manuscript (a critical Pulverize sends one cooldown cut of Hero's March, none without the talent)",
+      "kind": "metric_delta",
+      "variant": "crit_cdr_event",
+      "label_suffix": "crit_cdr_event",
+      "quote": "Critical strikes now reduce the cooldown of Hero's March by $/1000;573281s1 sec.",
+      "trigger_spell": 573292,
+      "gate_spell": 705351,
+      "target": "dummy",
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 801774
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "705351 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 573281; 573281 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165 BasePoints -1001 + 1 = -1000 ms on 801774 Hero's March ($/1000;573281s1 = 1 sec). Hero's March is cast first (its cooldown runs), then a forced-critical Pulverize 573292 at the dummy; spell_cooldown_modify_count counts the cooldown-modify packets of Hero's March over the window: 0 without 705351 (no learn), 1 with it.",
+      "force_crit": "melee",
+      "cast_power": 100,
+      "setup_casts": [
+        801774
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon Smash (a block sends one cooldown cut of Brace, none without the Smash aura)",
+      "variant": "smash_brace_event",
+      "label_suffix": "smash_brace_event",
+      "quote": "@s:802629:0@",
+      "trigger_spell": 60235,
+      "gate_spell": 706514,
+      "target": "caster",
+      "setup_actor_aura": 800317,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "after_auras": [
+        [
+          803432,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 800313
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "observe_source": "706514 Paragon / 803432 Effect: a block with Paragon Smash 802629 up casts 712295 (AscensionGuardianEvents.cpp case 803432), SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN on Brace 800313 ($/1000;712295s1 = 2 sec). Brace is cast first (its cooldown runs), Tower Formation 800317 set, the aura 803432 is set in the after phase, one striker swing is blocked (block 100): spell_cooldown_modify_count counts the cooldown-modify packets of Brace: 0 before and 1 after."
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (mounted speed does not stack with a second copy)",
+      "kind": "source_stack",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "metrics": [
+        "run_speed_rate",
+        "flight_speed_rate"
+      ],
+      "caster_auras": [
+        458
+      ],
+      "observe_source": "804691's three effects (raid area auras, 40 yd) are SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK (172), SPELL_AURA_MOD_FLIGHT_SPEED_MOUNTED_NOT_STACKING (211) and SPELL_AURA_MOD_FLIGHT_SPEED_NOT_STACKING (210), each +50 (BasePoints 49 + 1, Spell.dbc). The caster and a grouped ally, both on Brown Horse 458, each cast 804691 (the cast_auras mount first), so the caster carries two copies, its own and the ally's; Unit::UpdateSpeed takes the highest NOT_STACK amount. Run and flight speed rates are read with no source, the own copy and both copies; each must read the same with both as with one."
     }
   ],
   "player_observations": [],

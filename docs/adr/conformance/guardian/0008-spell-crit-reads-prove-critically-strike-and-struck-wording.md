@@ -1,4 +1,4 @@
-# 0005. Spell crit reads prove "critically strike" and "critically struck" wording
+# 0008. Spell crit reads prove "critically strike" and "critically struck" wording
 
 - Status: accepted (mentor M-7-1b, 2026-12-04)
 - Date: 2026-12-04
