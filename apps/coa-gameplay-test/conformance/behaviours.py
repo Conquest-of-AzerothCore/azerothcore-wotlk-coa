@@ -7773,6 +7773,7 @@ class HitRatioSpec:
     read_target: str | None = None
     stat_slope: dict | None = None
     restore_charges: bool = False
+    relocate_before_cast: float | None = None
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -8049,6 +8050,8 @@ def hit_ratio_steps(records: Records, spec: HitRatioSpec, swing_ms: int = 0) -> 
                     steps.append(measurement(hit_ratio_stat_slope.label(versus_prefix, name, read, trial),
                                              hit_ratio_stat_slope.read_actor(read, CASTER, spec.target),
                                              metric, **read_fields))
+            if spec.relocate_before_cast is not None:
+                steps.append({'action': 'relocate', 'actor': CASTER, 'dx': spec.relocate_before_cast})
             steps += healed + hit_ratio_cast(records, spec.cast_spell or spec.observe_spell, spec.caster, spec.target,
                                              arm_cast_power(spec, arm), after_required=arm, preceding=steps,
                                              restore_charges=spec.restore_charges)
@@ -8127,6 +8130,10 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
     if spec.restore_charges and (spec.swing_hand is not None or spec.caster != CASTER):
         raise ValueError(f'{spec.spell} hit_ratio restore_charges restores the player\'s charges of its trial cast, '
                          f'with no swings')
+    if spec.relocate_before_cast is not None and (spec.swing_hand is not None or spec.caster != CASTER
+                                                  or spec.target != TARGET or spec.second_hit_expected is not None):
+        raise ValueError(f'{spec.spell} hit_ratio relocate_before_cast moves the player before each observed cast at '
+                         f'the dummy, with no swings and no second cast')
     if (spec.expected_token or spec.scale_auras) and spec.swing_hand is None:
         raise ValueError(f'{spec.spell} hit_ratio judges a flat expected_token on swings only')
     if spec.scale_auras and not spec.expected_token:
@@ -8150,6 +8157,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                                 int(slope_records.field('Spell', spec.observe_spell, 'DmgClass')))
         hit_ratio_stat_slope.check_armor(spec.spell, spec.stat_slope, spec.observe_spell,
                                          int(slope_records.field('Spell', spec.observe_spell, 'SchoolMask')))
+        if hit_ratio_stat_slope.spell_path(spec.stat_slope):
+            effect = spec.stat_slope[hit_ratio_stat_slope.DONE_EFFECT]
+            hit_ratio_stat_slope.check_done_effect(
+                spec.spell, spec.stat_slope, spec.observe_spell,
+                int(slope_records.field('Spell', spec.observe_spell, f'Effect[{effect}]')))
     if spec.mean_ratio is not None and (spec.swing_hand is not None or spec.rate or spec.versus is not None
                                         or spec.expected_token or spec.stated is not None):
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_mean_ratio.NAME} compares plain per-hit means: no swings, '
@@ -8325,6 +8337,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         scenario['contract'] += arm_lead_contract(records, spec, (spec.cast_spell or spec.observe_spell,))
     if spec.restore_charges:
         scenario['contract'] += restore_charges_contract(spec.cast_spell or spec.observe_spell)
+    if spec.relocate_before_cast is not None:
+        scenario['contract'] += (f'; right before every observed cast of {spec.cast_spell or spec.observe_spell} the '
+                                 f'caster is moved {spec.relocate_before_cast:g} yd along x from where it stands, '
+                                 f'facing unchanged (the dummy stands on +x), so a charge among the earlier casts does '
+                                 f'not leave the caster too close for the next one')
     if spec.expected_token:
         delta = hit_ratio_level_value(records, class_file, spec)
         scenario['contract'] += (f'; the treatment arm\'s non-critical, non-glancing swings must exceed the control '
@@ -8559,7 +8576,18 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         hit_ratio_mean_ratio.parse(entry.get(hit_ratio_mean_ratio.NAME)),
                         None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']),
                         entry.get('read_target'), hit_ratio_stat_slope.parse(entry.get(hit_ratio_stat_slope.NAME)),
-                        hit_ratio_restore_charges(entry))
+                        hit_ratio_restore_charges(entry), hit_ratio_relocate_before_cast(entry))
+
+
+def hit_ratio_relocate_before_cast(entry: dict) -> float | None:
+    raw = entry.get('relocate_before_cast')
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != {'dx'} or isinstance(raw['dx'], bool) \
+            or not isinstance(raw['dx'], (int, float)) or not 0 < abs(raw['dx']) <= RELOCATE_STEP_LIMIT_YD:
+        raise ValueError(f'{entry["spell"]} hit_ratio relocate_before_cast is {{"dx": yards}}, nonzero and at most '
+                         f'{RELOCATE_STEP_LIMIT_YD:g} yd (one relocate step), not {raw!r}')
+    return float(raw['dx'])
 
 
 def hit_ratio_band_points(entry: dict) -> float | None:

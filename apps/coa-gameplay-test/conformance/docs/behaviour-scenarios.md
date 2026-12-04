@@ -283,6 +283,13 @@ charges of the trial's cast spell (the harness `restore_charges` action) right b
 trial cast of both arms, so a spell with charges casts at the global cooldown instead of its recharge (Gore 680944 under
 Consuming Blade 707388). It is refused unless `true` or `false`, with swings, or with a casting unit other than the
 player; the harness refuses a spell without native charges.
+A `hit_ratio` entry's `relocate_before_cast: {"dx": yards}` (ADR 1549, provisional; nonzero, at most 20, one harness
+`relocate` step) moves the player that many yards along x from where it stands, facing unchanged, right before every
+observed cast of both arms (the `cost_gate` `relocate_before_attempt` of ADR 1278), so a charge that leaves the caster
+next to the dummy does not make the next cast `SPELL_FAILED_TOO_CLOSE`. It is refused with swings, a second cast, a
+casting unit other than the player or a target other than the dummy. Without it the scenario is unchanged. Battle Rush
+501548 `ap_slope` (SpellRange 95, 8 to 25 yd): dummy 12 yd away, `dx` -10, so the first cast is from 22 yd and every
+later one from about 10 yd plus the charge's contact distance.
 A `metric_delta` entry's `player_ratings` (ADR 0363) sets class file ratings to other values for its scenario
 (Necromancy 804360: melee hit rating 0, so the Ghouls' swings are dodged and parried).
 `after_at_most` (with `after_at_least`) and [`player_spell_power`](metric_delta_options/player_spell_power.md)
@@ -1420,6 +1427,19 @@ armor and level at the class file's caster level (recorded as `caster_level` in 
 mitigation is then not taken for a smaller coefficient. Absent, nothing is read and the model is unchanged. Guardian
 Heavy Blow 503125 and Hammer of the Law 707713 `ap_slope`: dummy armor 528 at level 60, factor 0.912409; coefficients
 0.37 and 1 from the tooltips.
+
+`done_effect: 0 to 2` (ADR 1548, provisional; needs `done_factor: true`) reads the done factor on the spell path of a
+`SPELL_EFFECT_SCHOOL_DAMAGE` effect, whatever the DmgClass: before every observed cast `spell_damage_done` of the
+observed spell's Effect[`done_effect`] at its target is read at base 1000 and at base 2000 (`... stat_slope done_probe
+<trial>`, `done_probe_doubled`), and the factor is their difference over 1000. The difference cancels the probe's own
+attack and spell power terms and flat modifiers and keeps every percent done modifier on that path (aura 79 on a
+Physical spell, which `MeleeDamageBonusDone` skips, `SPELLMOD_DAMAGE` percent, the CoA victim modifiers). Each probe
+must read one value per arm; the two arms' differences may differ by one point of truncation (more is `unmeasured`),
+and their mean is used. Refused when Effect[`done_effect`] is not `SPELL_EFFECT_SCHOOL_DAMAGE`. Absent, the default
+probes above are read and the scenario and model are unchanged. Guardian `ap_slope`: Shield of Denial 707704 (Effect[1],
+factor 0.9 under Tower Formation 800317, coefficient 0.33), Harrowing Melody 572821 (Effect[1], Magic, factor 1;
+its 0.42 attack-power term no longer moves the probe between the arms), Spear Throw 572145 and Hammer of the Law
+707713 (Effect[0], factor 1).
 
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and

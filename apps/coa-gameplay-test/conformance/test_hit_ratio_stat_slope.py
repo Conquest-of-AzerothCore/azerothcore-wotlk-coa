@@ -338,5 +338,101 @@ class ArmorSlopeJudgeTests(unittest.TestCase):
         self.assertIn('the held target_armor differs', verdict.explanation)
 
 
+SHIELD_OF_DENIAL, HARROWING_MELODY = 707704, 572821
+TOWER_FORMATION_FACTOR = 900.0
+
+
+def spell_path_entry(spell: int) -> dict:
+    return next(item for item in load_class_file(GUARDIAN)['behaviours']
+                if item.get('kind') == 'hit_ratio' and item['spell'] == spell and item.get('variant') == 'ap_slope')
+
+
+def spell_path_runs(slope: float, points=(TOWER_FORMATION_FACTOR, TOWER_FORMATION_FACTOR), coefficient: float = 0.33):
+    raw = {'stat': 'attack_power', 'coefficient': coefficient, 'source': 'seeded', 'done_factor': True,
+           'done_effect': 1}
+    option = hit_ratio_stat_slope.model(hit_ratio_stat_slope.parse(raw), 'label', TRIALS, 2)
+    reads = {arm: [(f'{arm} {mark} total', f'{arm} {mark} count') for mark in ('start', *range(1, TRIALS + 1))]
+             for arm in hit_ratio_stat_slope.ARMS}
+    values, total, count = {}, 0.0, 0.0
+    for arm, power, done in zip(hit_ratio_stat_slope.ARMS, (1000.0, 3000.0), points):
+        marks = reads[arm]
+        values[marks[0][0]], values[marks[0][1]] = total, count
+        own_term = 0.33 * power * done / 1000
+        for trial, ((total_label, count_label), roll) in enumerate(zip(marks[1:], rolls(TRIALS)), start=1):
+            total, count = total + (roll + slope * power) * done / 1000, count + 1
+            values[total_label], values[count_label] = total, count
+            arm_reads = option['reads'][arm]
+            values[arm_reads['attack_power'][trial - 1]] = power
+            values[arm_reads[hit_ratio_stat_slope.DONE_LOW][trial - 1]] = float(int(1000 * done / 1000 + own_term))
+            values[arm_reads[hit_ratio_stat_slope.DONE_HIGH][trial - 1]] = float(int(2000 * done / 1000 + own_term))
+    model = {'kind': 'hit_ratio', 'reads': reads, 'expected': coefficient, 'expected_bonus': -65.0, 'trials': TRIALS,
+             'trial_limit': 111, 'minimum_hits': 1, 'metric': 'spell_damage_total',
+             hit_ratio_stat_slope.NAME: option}
+    base = Verdict('label', 'alert', None, None, None, None, '', 'fake-key', SHIELD_OF_DENIAL, SHIELD_OF_DENIAL,
+                   BEHAVIOUR_HIT_RATIO)
+    return behaviour_hit_ratio_verdict(base, [FakeRun(values)], model)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SpellPathDoneFactorScenarioTests(unittest.TestCase):
+    def test_both_spell_path_probes_of_the_damage_effect_are_read_before_every_cast(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(GUARDIAN), spell_path_entry(SHIELD_OF_DENIAL))
+        steps = scenario['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast'
+                 and step['spell'] == SHIELD_OF_DENIAL]
+        for read, base in hit_ratio_stat_slope.SPELL_PATH_BASES.items():
+            probes = [index for index, step in enumerate(steps) if step['action'] == 'assert'
+                      and step['label'].endswith(tuple(f' {read} {trial}' for trial in range(1, TRIALS + 1)))]
+            self.assertEqual(len(probes), len(casts))
+            self.assertTrue(all(probe < cast for probe, cast in zip(probes, casts)))
+            self.assertEqual({(steps[index]['metric'], steps[index]['base'], steps[index]['effect'],
+                               steps[index]['spell'], steps[index]['target']) for index in probes},
+                             {(hit_ratio_stat_slope.MAGIC_DONE_METRIC, base, 1, SHIELD_OF_DENIAL, 'dummy')})
+        self.assertFalse([step for step in steps if step.get('metric') == hit_ratio_stat_slope.DONE_METRIC])
+        option = expectation.model[hit_ratio_stat_slope.NAME]
+        self.assertEqual((option['done_effect'], option['done_metric']), (1, hit_ratio_stat_slope.MAGIC_DONE_METRIC))
+        self.assertIn('spell_damage_done of a 2000 probe minus a 1000 probe', scenario['contract'])
+
+    def test_the_magic_entry_reads_the_spell_path_without_armor(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(GUARDIAN), spell_path_entry(HARROWING_MELODY))
+        self.assertNotIn(hit_ratio_stat_slope.DONE_FACTOR, expectation.model[hit_ratio_stat_slope.NAME]['reads']
+                         ['control'])
+        self.assertFalse([step for step in scenario['steps'] if 'target_armor' in step.get('label', '')])
+
+    def test_the_spell_path_is_refused_outside_its_shape(self):
+        raw = {'stat': 'attack_power', 'coefficient': 0.33, 'source': 's', 'done_factor': True}
+        for effect in (True, 3, -1, '1', 1.0):
+            with self.subTest(effect=effect), self.assertRaises(ValueError):
+                hit_ratio_stat_slope.parse({**raw, 'done_effect': effect})
+        with self.assertRaises(ValueError):
+            hit_ratio_stat_slope.parse({**raw, 'done_factor': False, 'done_effect': 1})
+        entry = spell_path_entry(SHIELD_OF_DENIAL)
+        with self.assertRaisesRegex(ValueError, 'SPELL_EFFECT_SCHOOL_DAMAGE'):
+            behaviour_scenario(load_class_file(GUARDIAN), {**entry, hit_ratio_stat_slope.NAME: {
+                **entry[hit_ratio_stat_slope.NAME], 'done_effect': 0}})
+
+
+class SpellPathDoneFactorJudgeTests(unittest.TestCase):
+    def test_the_probe_difference_cancels_the_spells_own_attack_power_term(self):
+        verdict = spell_path_runs(0.33)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertAlmostEqual(verdict.expected, 0.33 * 2000 * 0.9)
+        self.assertIn('damage-done factor 0.9 (spell_damage_done Effect[1] 2000 - 1000 probes: control 2097 - 1197; '
+                      'treatment 2691 - 1791, of 1000)', verdict.explanation)
+
+    def test_mutant_coefficients_alert(self):
+        for slope in (0.297, 0.0, 0.40):
+            with self.subTest(slope=slope):
+                self.assertEqual(spell_path_runs(slope).status, 'alert')
+
+    def test_one_point_of_truncation_between_the_arms_is_judged(self):
+        self.assertEqual(spell_path_runs(0.33, points=(900.0, 901.0)).status, 'ok')
+
+    def test_a_done_factor_that_moves_between_the_arms_is_not_judged(self):
+        verdict = spell_path_runs(0.33, points=(900.0, 1000.0))
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('the held done_factor differs', verdict.explanation)
+
+
 if __name__ == '__main__':
     unittest.main()
