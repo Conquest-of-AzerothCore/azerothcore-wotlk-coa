@@ -5072,9 +5072,16 @@
     "clause": "In addition, allies within $803524a1 yds of you have a $803524h% chance to trigger a Sound of War on any damage dealt.",
     "labels": [
       "801774 effect_radius 803524e0 #2",
+      "801774 behaviour_metric_delta ally_sow_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-t8 p03",
+    "dropped_labels": [
       "801774 effect_value #3"
     ],
-    "kind": "claim"
+    "reason": "flat_chance_rate with the ally option (ADR 1558, provisional): 8 streams, each a Guardian caster and a same-class ally at its place; the caster casts Hero's March 801774 (803524 raid aura, ProcChance 5) and the ally swings at its own dummy from 1000 to 14500 ms after each cast, before the 15000 ms expiry that removes 803524. Ungrouped control 0 events; grouped treatment 6144 trials per run (flip-proof size 4706), rate inside the 3-7% band with 5% in the 99% interval, ok x2. The behaviour label measures the 5% chance the dropped data label could not read (unmodelled chance_pct token); the 10 yd radius stays a data label (ok, SpellRadius 13)."
   },
   {
     "spell": 801774,
