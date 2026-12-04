@@ -13968,6 +13968,584 @@
         },
         "increments": true
       }
+    },
+    {
+      "spell": 803830,
+      "name": "Hold the Line (immune to disorient effects)",
+      "kind": "immunity",
+      "variant": "disorient",
+      "label_suffix": "disorient",
+      "quote": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+      "target": "caster",
+      "caster_auras": [
+        803130
+      ],
+      "effects": [
+        {
+          "spell": 2094,
+          "words": "disorient"
+        }
+      ],
+      "observe_source": "803830 Hold the Line Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster (radius index 18): Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 6 (grip), Effect[1] aura 37 SPELL_AURA_EFFECT_IMMUNITY MiscValue 98 (knockback), Effect[2] aura 77 MiscValue 2 (disorient); DurationIndex 8 = 15000 ms; CasterAuraSpell 803130 (Line Formation) set by harness. The DBC states no incapacitate mechanic, so that word of the clause is not measured. The caster, the one unit the area aura certainly covers, is the measured subject. Fixture Blind 2094 (Mechanic 2 disoriented, auras 33 and 5) landed by a real creature cast, as Felsworn 561216 does."
+    },
+    {
+      "spell": 803830,
+      "name": "Hold the Line (immune to grip effects)",
+      "kind": "immunity",
+      "variant": "grip",
+      "label_suffix": "grip",
+      "quote": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+      "target": "caster",
+      "caster_auras": [
+        803130
+      ],
+      "effects": [
+        {
+          "spell": 92578,
+          "words": "grip"
+        }
+      ],
+      "observe_source": "803830 Hold the Line Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster (radius index 18): Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 6 (grip), Effect[1] aura 37 SPELL_AURA_EFFECT_IMMUNITY MiscValue 98 (knockback), Effect[2] aura 77 MiscValue 2 (disorient); DurationIndex 8 = 15000 ms; CasterAuraSpell 803130 (Line Formation) set by harness. The DBC states no incapacitate mechanic, so that word of the clause is not measured. The caster, the one unit the area aura certainly covers, is the measured subject. Fixture Flesh Hook 92578 (Mechanic 6 grip, pull towards and an 8 s aura), as Bramblepatch 806415 does."
+    },
+    {
+      "spell": 803830,
+      "name": "Hold the Line (a grouped ally is immune to knockback, effect 98)",
+      "kind": "metric_delta",
+      "variant": "ally_knockback_98",
+      "label_suffix": "ally_knockback_98",
+      "quote": "Command nearby allies to hold the line, making them immune to incapacitate, disorient, knockback, and grip effects for $d.",
+      "trigger_spell": 803830,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "setup_actor_aura": 803130,
+      "strike": {
+        "spell": 13009,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 400,
+        "after_trigger_ms": 500
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803830
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Hold the Line area aura 803830 absent in control and active on the grouped ally in treatment"
+          }
+        ]
+      },
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 239
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803830 Hold the Line Effects 0-2 SPELL_EFFECT_APPLY_AREA_AURA_RAID on the caster (radius index 18): Effect[0] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 6 (grip), Effect[1] aura 37 SPELL_AURA_EFFECT_IMMUNITY MiscValue 98 (knockback), Effect[2] aura 77 MiscValue 2 (disorient); DurationIndex 8 = 15000 ms; CasterAuraSpell 803130 (Line Formation) set by harness. The DBC states no incapacitate mechanic, so that word of the clause is not measured. The caster, the one unit the area aura certainly covers, is the measured subject. Single-target knockback 13009 (Effect[0] = 98) from a striker sends SMSG_MOVE_KNOCK_BACK (opcode 239) once in the control and no additional time while the grouped ally holds 803830 (1 -> 1, expected_gain 0), the Bramblepatch 806415 design."
+    },
+    {
+      "spell": 300542,
+      "name": "Press the Line! (Line Formation: movement speed cannot fall below 115%)",
+      "kind": "metric_delta",
+      "variant": "speed_floor",
+      "label_suffix": "speed_floor",
+      "quote": "While Line Formation is active, your movement speed cannot be reduced below $s1%,",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0.005,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "trigger_spell": 803130,
+      "gate_spell": 300542,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          38767,
+          1,
+          "caster",
+          "dummy"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.575,
+      "expected": 1.15,
+      "expected_gain": 0.575,
+      "observe_source": "300542 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER BasePoints 114 + 1 = 115 ($s1). Line Formation 803130 cast for real (Effect[2] aura 31 +15% = 1.15); Daze 38767 (Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -51 + 1 = -50%, DurationIndex 32 = 6000 ms, Mechanic 11) set on the caster by the dummy in each phase. run_speed_rate of the caster before and after a real learn of 300542: 1.15 x 0.5 = 0.575 without the floor, 115% with it."
+    },
+    {
+      "spell": 504144,
+      "name": "Bannerman (with a Banner of Swiftness the first Valiance tick is 150% larger)",
+      "kind": "metric_delta",
+      "variant": "first_tick",
+      "label_suffix": "first_tick",
+      "quote": "While affected by your Banner of Swiftness or Banner of Conquest, the initial damage dealt by your Standard of Valiance now deals $s1% more damage.",
+      "trigger_spell": 803936,
+      "gate_spell": 504144,
+      "target": "dummy",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 800335,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2.5,
+      "expected_gain": 2.5,
+      "phase_auras": [
+        [
+          800704,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "observe_source": "504144 Bannerman Effect[0] BasePoints 149 + 1 = 150 ($s1), turned into SPELL_AURA_DUMMY by the class contract (AscensionClassMechanics.cpp:1207); aura_ascension_guardian_valiance.Tick (AscensionGuardianStandards.cpp:263) adds that percent to the first tick (tick number 1) of the Standard of Valiance 803936 when the owner holds Banner of Swiftness 800704 of its own. The ticks of 800335 on the dummy (non-critical only, the dummy carries Blessed Resilience 33143 = no crit chance taken) read after 4500 ms: the largest over the smallest is the first tick over a later one. Banner of Swiftness 800704 set on the caster by itself.",
+      "same_arm_ratio": {
+        "metric": "spell_damage_min",
+        "fields": {
+          "spell": 800335,
+          "target": "dummy",
+          "critical": false
+        },
+        "ratio": 2.5,
+        "tolerance": 0.05,
+        "least": 1,
+        "source": "504144 BasePoints 149 + 1 = 150 ($s1): the first tick is 100% + 150% = 2.5 times a later tick"
+      }
+    },
+    {
+      "spell": 504144,
+      "name": "Bannerman (without a Banner of Swiftness the first Valiance tick is the same as the others)",
+      "kind": "metric_delta",
+      "variant": "no_banner",
+      "label_suffix": "no_banner",
+      "quote": "While affected by your Banner of Swiftness or Banner of Conquest, the initial damage dealt by your Standard of Valiance now deals $s1% more damage.",
+      "trigger_spell": 803936,
+      "gate_spell": 504144,
+      "target": "dummy",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 800335,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 1.0,
+      "expected_gain": 1.0,
+      "phase_auras": [
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "observe_source": "504144 Bannerman Effect[0] BasePoints 149 + 1 = 150 ($s1), turned into SPELL_AURA_DUMMY by the class contract (AscensionClassMechanics.cpp:1207); aura_ascension_guardian_valiance.Tick (AscensionGuardianStandards.cpp:263) adds that percent to the first tick (tick number 1) of the Standard of Valiance 803936 when the owner holds Banner of Swiftness 800704 of its own. The ticks of 800335 on the dummy (non-critical only, the dummy carries Blessed Resilience 33143 = no crit chance taken) read after 4500 ms: the largest over the smallest is the first tick over a later one. Control: no banner on the caster.",
+      "same_arm_ratio": {
+        "metric": "spell_damage_min",
+        "fields": {
+          "spell": 800335,
+          "target": "dummy",
+          "critical": false
+        },
+        "ratio": 1.0,
+        "tolerance": 0.05,
+        "least": 1,
+        "source": "no Banner of Swiftness or Conquest: every tick equal"
+      }
+    },
+    {
+      "spell": 705320,
+      "name": "Field Commander (Standard of Valiance: healing received +5%, amount of the aura 562377)",
+      "kind": "metric_delta",
+      "variant": "valiance_amount",
+      "label_suffix": "valiance_amount",
+      "quote": "@s:562377:0@",
+      "trigger_spell": 803936,
+      "gate_spell": 705320,
+      "target": "caster",
+      "cast_power": 100,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 562377,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "705320 Field Commander: the Standard of Valiance 803936 triggers 562377 (RequireFieldCommander). 562377 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 319 SPELL_AURA_ASCENSION_MOD_HEALING_RECEIVED_PCT BasePoints 4 + 1 = 5 ($s1). aura_amount of effect 0 of 562377 on the caster after a real cast, before and after a real learn of 705320; the healing itself is not read."
+    },
+    {
+      "spell": 803895,
+      "name": "Guard (critical block aura on the caster: 100% critical block chance)",
+      "kind": "metric_delta",
+      "variant": "crit_block_amount",
+      "label_suffix": "crit_block_amount",
+      "quote": "Rush towards an ally, intercepting the next melee attack made against them and causing you to critically block the next attack against you.",
+      "trigger_spell": 803895,
+      "target": "ally",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803895
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "803895 Effect[1] aura 111 SPELL_AURA_ADD_CASTER_HIT_TRIGGER on the grouped ally: the intercepting aura is present after the cast"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803895,
+        "effect": 2
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803895 Guard Effect[1] aura 111 SPELL_AURA_ADD_CASTER_HIT_TRIGGER at the ally (the intercepted melee attack) and Effect[2] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE BasePoints 99 + 1 = 100% at the caster (the critical block). Tower Formation 800317 set, a real Guard at the grouped ally 12 yd away: aura_amount of effect 2 on the caster 0 -> 100 and the ally holds 803895. The intercepted hit and the critical block themselves are not struck."
+    },
+    {
+      "spell": 801219,
+      "name": "Press the Attack (other abilities are refused while it is active)",
+      "kind": "metric_delta",
+      "variant": "only_ability",
+      "label_suffix": "only_ability",
+      "quote": "@ext:You cannot use other abilities while Press the Attack is active.:ext@",
+      "trigger_spell": 801219,
+      "target": "caster",
+      "cast_in_before": false,
+      "learn": [
+        500168
+      ],
+      "post_trigger_casts": {
+        "spell": 500168,
+        "count": 1,
+        "gap_ms": 1600
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500168
+      },
+      "before_expected": 0,
+      "expected": 105,
+      "expected_gain": 105,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "801219 Press the Attack Effect[1] aura 263 SPELL_AURA_ALLOW_ONLY_ABILITY (Spell.dbc); Spell::CheckCast (Spell.cpp:5848) refuses every spell that is not an ignore-aurastate triggered cast or a next-melee-swing spell with SPELL_FAILED_SPELL_IN_PROGRESS (105, SharedDefines.h) while the player flag is set. A real Press the Attack, then a real self-cast of Raise Shield 500168 1600 ms later (after the global cooldown): cast_failure of 500168 0 (not attempted) before and 105 after."
+    },
+    {
+      "spell": 801219,
+      "name": "Press the Attack (control: Raise Shield is accepted without Press the Attack)",
+      "kind": "metric_delta",
+      "variant": "only_ability_control",
+      "label_suffix": "only_ability_control",
+      "quote": "@ext:You cannot use other abilities while Press the Attack is active.:ext@",
+      "trigger_spell": 500168,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500168
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "Control of only_ability: the same self-cast of Raise Shield 500168, learned and cast for real without a Press the Attack in force, is accepted (cast_failure 0), so the 105 of only_ability comes from aura 263 and not from the fixture.",
+      "learn": [
+        500168
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705352,
+      "name": "Inspiring Presence (additional Holy damage: attack power term 0.28)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "causing allied players within $a yds to deal ${$AP*0.28} additional damage as Holy damage when they deal direct damage.",
+      "expected": 0.28,
+      "observe_spell": 573275,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            503634,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            503634,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.28,
+        "source": "tooltip ${$AP*0.28} of Inspiring Presence 705352",
+        "done_factor": true
+      },
+      "expected_source": "Inspiring Presence 705352: tooltip ${$AP*0.28}; the aura 503634 on the caster (set by harness: the aura the cast puts on allied players) adds 573275 (Holy) on a direct hit (AscensionGuardianEvents.cpp:194, amount = attack power x 0.28 of the aura's caster). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of 573275 after a Ballad of the Conqueror 574340 at the dummy is 0.28 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764.",
+      "cast_spell": 574340
+    },
+    {
+      "spell": 705352,
+      "name": "Inspiring Presence (a grouped ally 98 yd away holds the aura)",
+      "kind": "metric_delta",
+      "variant": "ally_in",
+      "label_suffix": "ally_in",
+      "quote": "causing allied players within $a yds to deal ${$AP*0.28} additional damage as Holy damage when they deal direct damage.",
+      "trigger_spell": 705352,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503634
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705352 Inspiring Presence Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 503634 on TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 12 = SpellRadius 100 yd ($a), MaxAffectedTargets 5 (503634). A real cast, then the grouped ally's aura 503634 read after 800 ms (0 before). The ally stands 98 yd away.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 98,
+            "expected": 98,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 98 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 98
+      },
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 705352,
+      "name": "Inspiring Presence (a grouped ally 106 yd away does not hold the aura)",
+      "kind": "metric_delta",
+      "variant": "ally_out",
+      "label_suffix": "ally_out",
+      "quote": "causing allied players within $a yds to deal ${$AP*0.28} additional damage as Holy damage when they deal direct damage.",
+      "trigger_spell": 705352,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 503634
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705352 Inspiring Presence Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE of 503634 on TARGET_UNIT_CASTER_AREA_RAID, EffectRadiusIndex 12 = SpellRadius 100 yd ($a), MaxAffectedTargets 5 (503634). A real cast, then the grouped ally's aura 503634 read after 800 ms (0 before). The ally stands 106 yd away (the area search adds the units' reach to the radius: Cavalry Charge took 42 yd in and 44 yd out for 40 yd).",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 106,
+            "expected": 106,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 106 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 106
+      },
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 704539,
+      "name": "Echoes of War (the next direct damage echoes 15% of itself as Magic damage)",
+      "kind": "metric_delta",
+      "variant": "echo_ratio",
+      "label_suffix": "echo_ratio",
+      "quote": "@s:801778:0@",
+      "trigger_spell": 574340,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "learn": [
+        574340
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801778,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          33143,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 575831,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "expected_gain": 0.15,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 574340,
+          "target": "dummy"
+        },
+        "ratio": 0.15,
+        "tolerance": 0.01,
+        "least": 1,
+        "source": "704539 / 801778 Effect[0] BasePoints 14 + 1 = 15 ($s1): the echo is 15% of the damage of the direct spell that carries it"
+      },
+      "observe_source": "801778 Echoes of War Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT BasePoints 14 + 1 = 15% ($s1) triggering 575831 (Spell.dbc). The aura set on the caster by harness (its usual holder is an ally), a real Ballad of the Conqueror 574340 at the dummy (carrying Blessed Resilience 33143: no crit chance taken; spell penetration 823764 on the caster): damage of 575831 on the dummy over the damage of 574340."
     }
   ],
   "player_observations": [],
