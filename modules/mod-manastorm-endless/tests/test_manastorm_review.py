@@ -337,6 +337,22 @@ struct ManastormMgr {
     static ManastormMgr& Instance() { static ManastormMgr manager; return manager; }
     ManastormRun const* GetRunFor(Player const*) const { return run; }
     bool IsPlayerInUsableEndlessStage(Player const*) const { return run != nullptr; }
+    SpellCastResult CheckGadgetCast(Player* player, uint32 spellId, bool isLoadoutGadget) const {
+        if (!player || !run)
+            return SPELL_FAILED_NOT_HERE;
+        if (run->GetState() != ManastormRunState::Preparing &&
+            run->GetState() != ManastormRunState::Active &&
+            run->GetState() != ManastormRunState::StageComplete)
+            return SPELL_FAILED_NOT_HERE;
+        if (player->GetMapId() != run->GetSegment().MapId ||
+            player->GetInstanceId() != run->GetInstanceId())
+            return SPELL_FAILED_NOT_HERE;
+        if (!isLoadoutGadget)
+            return SPELL_CAST_OK;
+        return run->IsGadgetEquipped(player->GetGUID().GetCounter(), spellId)
+            ? SPELL_CAST_OK
+            : SPELL_FAILED_NOT_READY;
+    }
 };
 struct AllSpellScript {
     virtual ~AllSpellScript() = default;
