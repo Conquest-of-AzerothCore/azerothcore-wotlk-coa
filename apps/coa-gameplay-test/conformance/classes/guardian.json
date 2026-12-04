@@ -18932,6 +18932,46 @@
         "block": 100
       },
       "disable_regeneration": true
+    },
+    {
+      "spell": 704525,
+      "name": "Into The Fray (the first swing after the Sound of War performs two attacks)",
+      "kind": "metric_delta",
+      "variant": "extra_attack_swing",
+      "label_suffix": "extra_attack_swing",
+      "quote": "Triggering a Sound of War now grants you an additional auto attack on your next swing.",
+      "trigger_spell": 574340,
+      "gate_spell": 704525,
+      "target": "dummy",
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          92107,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          560514,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "melee_attack_count",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 3,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "704525 Into The Fray: a 572612 cast made without Hero's March / Song of Battle / Battle Drums casts 707904 on the caster (AscensionGuardianResources.cpp:108-110); 707904 Effect[0] SPELL_EFFECT_ADD_EXTRA_ATTACKS. After the Ballad the caster melees the dummy for 1500 ms (one swing of the 2300 ms reference weapon, hit and expertise 10000): its melee_attack_count reads 1 attack in the phase without the talent and, cumulatively, 3 after the talent phase, so the phase performed 2 attacks: the swing and the extra attack of 707904.",
+      "after_trigger_swings": {
+        "ms": 1500,
+        "min_swings": 1
+      }
     }
   ],
   "player_observations": [],
