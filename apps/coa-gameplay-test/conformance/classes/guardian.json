@@ -9019,6 +9019,160 @@
       "void_on_cast_failure": true,
       "measure_actor": "dummy",
       "observe_source": "705379 Bring Down The Hammer (a Heavy Blow modifier: AscensionGuardianEvents.cpp case 705379 accepts HeavyBlow(spell) or spell == 802629) adds the bleed 705380 to the damage of Heavy Blow; Paragon Smash 802629 (Paragon Smash 707138 set by harness) cast at the dummy: 705380 absent before 705379 is learned, present after it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524932,
+      "trigger_spell": 60235,
+      "gate_spell": 524932,
+      "forced_roll": 524932,
+      "target": "dummy",
+      "attack_swings": 6,
+      "wait_ms": 600,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "name": "Valorous Strikes (a proc applies 572714 to the target)",
+      "variant": "strike_debuff",
+      "label_suffix": "strike_debuff",
+      "quote": "and reduce your target's chance to hit by $572714s1% for $572714d.",
+      "metric": "aura",
+      "fields": {
+        "spell": 572714,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "observe_source": "524932 Valorous Strikes Effect[1] aura 42 PROC_TRIGGER_SPELL 572714 (Spell.dbc, ProcChance 20); 572714 Effect[0] aura 54 MOD_HIT_CHANCE BasePoints -4 + 1 = -3 at TARGET_UNIT_TARGET_ENEMY, Effect[1] 19 SPELL_EFFECT_ADD_EXTRA_ATTACKS, DurationIndex 8 = 15000 ms. forced_roll 524932 (SPELLMOD_CHANCE_OF_SUCCESS +1000% on the talent, removed at the end) makes every auto attack proc, so the 20% chance itself is not measured; the effect of a proc is. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524932,
+      "trigger_spell": 60235,
+      "gate_spell": 524932,
+      "forced_roll": 524932,
+      "target": "dummy",
+      "attack_swings": 6,
+      "wait_ms": 600,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "name": "Valorous Strikes (572714 reduces the target's chance to hit by 3%)",
+      "variant": "strike_debuff_amount",
+      "label_suffix": "strike_debuff_amount",
+      "quote": "and reduce your target's chance to hit by $572714s1% for $572714d.",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 572714,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": -3,
+      "expected_gain": -3,
+      "tolerance": 0,
+      "observe_source": "524932 Valorous Strikes Effect[1] aura 42 PROC_TRIGGER_SPELL 572714 (Spell.dbc, ProcChance 20); 572714 Effect[0] aura 54 MOD_HIT_CHANCE BasePoints -4 + 1 = -3 at TARGET_UNIT_TARGET_ENEMY, Effect[1] 19 SPELL_EFFECT_ADD_EXTRA_ATTACKS, DurationIndex 8 = 15000 ms. forced_roll 524932 (SPELLMOD_CHANCE_OF_SUCCESS +1000% on the talent, removed at the end) makes every auto attack proc, so the 20% chance itself is not measured; the effect of a proc is. "
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 524932,
+      "trigger_spell": 60235,
+      "gate_spell": 524932,
+      "forced_roll": 524932,
+      "target": "dummy",
+      "attack_swings": 6,
+      "wait_ms": 600,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "name": "Valorous Strikes (572714 lasts 15 sec)",
+      "variant": "strike_debuff_duration",
+      "label_suffix": "strike_debuff_duration",
+      "quote": "and reduce your target's chance to hit by $572714s1% for $572714d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 572714,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 13800,
+      "expected_gain": 13800,
+      "tolerance": 1500,
+      "observe_source": "524932 Valorous Strikes Effect[1] aura 42 PROC_TRIGGER_SPELL 572714 (Spell.dbc, ProcChance 20); 572714 Effect[0] aura 54 MOD_HIT_CHANCE BasePoints -4 + 1 = -3 at TARGET_UNIT_TARGET_ENEMY, Effect[1] 19 SPELL_EFFECT_ADD_EXTRA_ATTACKS, DurationIndex 8 = 15000 ms. forced_roll 524932 (SPELLMOD_CHANCE_OF_SUCCESS +1000% on the talent, removed at the end) makes every auto attack proc, so the 20% chance itself is not measured; the effect of a proc is. Read within one 2300 ms swing of the last proc: 15000 less up to 2300 ms."
+    },
+    {
+      "spell": 503837,
+      "kind": "taken_hit",
+      "judge": "damage_ratio",
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "quote": "Allies within $a1 yds now take $s1% less Magic damage from area of effect attacks.",
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            503837
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            503837
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 503837,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "name": "Unscuffable (area Magic damage taken -10%)",
+      "variant": "aoe",
+      "label_suffix": "aoe",
+      "expected": 0.9,
+      "strike_spell": 101350,
+      "observe_source": "503837 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 229 SPELL_AURA_MOD_AOE_DAMAGE_AVOIDANCE MiscValue 126 (Magic) BasePoints -11 + 1 = -10 ($s1), RadiusIndex 10 = 30 yd (Spell.dbc), the caster inside its own area. Holy Nova 101350 (2000 Holy, an area strike around the striker): 1800 vs 2000 = 0.90."
+    },
+    {
+      "spell": 503837,
+      "kind": "taken_hit",
+      "judge": "damage_ratio",
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "quote": "Allies within $a1 yds now take $s1% less Magic damage from area of effect attacks.",
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            503837
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            503837
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 503837,
+              "equals": 1
+            }
+          ]
+        }
+      ],
+      "name": "Unscuffable (a single-target Magic hit is not reduced)",
+      "variant": "single",
+      "label_suffix": "single",
+      "expected": 1.0,
+      "strike_spell": 41394,
+      "observe_source": "Control of aoe: Light of the Naaru 41394 (1100 Holy, single target) is not an area of effect attack: 1100 with and without 503837."
     }
   ],
   "player_observations": [],
