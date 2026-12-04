@@ -8881,6 +8881,139 @@
       "caster_avoidance": {
         "block": 100
       }
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums (three drums are placed)",
+      "kind": "metric_delta",
+      "variant": "drums",
+      "label_suffix": "drums",
+      "quote": "Place down 3 Battle Drums around you for $d.",
+      "trigger_spell": 803683,
+      "target": "caster",
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 9000117
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Owned Battle Drum objects 1500 ms after the cast (0 before).",
+      "cast_in_before": false,
+      "cast_power": 100
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums (critical strike chance +10% for an ally at the drums)",
+      "kind": "metric_delta",
+      "variant": "ally_crit",
+      "label_suffix": "ally_crit",
+      "quote": "Allies within $570759a1 yards of the drums have their critical strike chance,",
+      "trigger_spell": 803683,
+      "target": "caster",
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "before_expected": 5.2131,
+      "expected": 15.2131,
+      "expected_gain": 10.0,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Refreshed melee crit chance read on a grouped ally at the shared spawn, within the drum radius.",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums (melee haste +10% for an ally at the drums)",
+      "kind": "metric_delta",
+      "variant": "ally_haste",
+      "label_suffix": "ally_haste",
+      "quote": "haste, damage, and healing done increased by $570759s1%",
+      "trigger_spell": 803683,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2200,
+      "expected": 2000.0,
+      "expected_gain": -200.0,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Ally main-hand attack time (2200 ms, pass 2 reference) divided by 1.10.",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums (the ally's buff holds 5 charges)",
+      "kind": "metric_delta",
+      "variant": "ally_charges",
+      "label_suffix": "ally_charges",
+      "quote": "and their damage dealt will trigger a Sound of War for their next 5 instances of damage or $570759d.",
+      "trigger_spell": 803683,
+      "target": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 570759
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. aura_charges of 570759 on a grouped ally after the cast (ProcCharges 5).",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums (the ally's buff lasts 30 s)",
+      "kind": "metric_delta",
+      "variant": "ally_duration",
+      "label_suffix": "ally_duration",
+      "quote": "and their damage dealt will trigger a Sound of War for their next 5 instances of damage or $570759d.",
+      "trigger_spell": 803683,
+      "target": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 570759
+      },
+      "before_expected": 0,
+      "expected": 30000,
+      "tolerance": 2500,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. aura_duration_ms of 570759 on a grouped ally 1500 ms after the cast (DurationIndex 9 = 30000 ms).",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      }
     }
   ],
   "player_observations": [],
