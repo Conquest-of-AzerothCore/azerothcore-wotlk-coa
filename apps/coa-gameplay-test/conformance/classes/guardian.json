@@ -18814,6 +18814,381 @@
         "casts_wait_ms": 1100
       },
       "expected_source": "Footman's Call 705376 applies 707662 on learn (AscensionGuardianCompletion.cpp:169-170): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) on Pulverize, BasePoints 14 + DieSides 1 = 15 ($707662m1), whose amount the class script sets to 15 + int(ShieldValue x 0.3) and refreshes every 1000 ms (DynamicAmount 707662). At zero block value the whole bonus is the stated flat part. QA Test +100 Block Value 10037 (aura 158) and QA Test +1000 Melee and Ranged AP 10031 (aura 99) are set with effect 0 at -100000 in both arms, so Player::GetShieldBlockValue and the total attack power read 0 (both clamp at 0): Pulverize 573292 Effect[0] SCHOOL_DAMAGE BasePoints 438 + DieSides 1 = 439, no attack power term at AP 0; with 705376 learned 439 + 15 = 454. Every percent modifier and the armor multiply both arms alike: ratio 454 / 439 = 1.034169 (+3.42%). band_points 0.5: the G-19 band of 15 (14.25 to 15.75) is below one point of integer truncation of a ~400 hit, so the band is 0.5 points of the ratio, +-2.2 of the flat amount (a flat of 0 reads +0%, the bonus at the shield's block value far more). Non-critical hits, spell penetration 823764 in both arms. Both arms wait 1100 ms after their auras (casts_wait_ms, ADR 1555), one 707662 refresh after the block value reaches 0, before every observed cast."
+    },
+    {
+      "spell": 801219,
+      "name": "Press the Attack (drains 10 Energy every 0.5 sec: 100 -> 70 after 1.75 s)",
+      "kind": "metric_delta",
+      "variant": "drain",
+      "label_suffix": "drain",
+      "quote": "Raise your shield and press the attack, dealing $704157s2% Weapon Damage plus ${$704157m1+$704157ppl1} to enemies in front of you and draining $801218s2 Energy every $t3 sec.",
+      "trigger_spell": 801219,
+      "target": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 100,
+      "expected": 70,
+      "expected_gain": -30,
+      "tolerance": 0,
+      "wait_ms": 1750,
+      "expire_ms": 500,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          1650,
+          1950
+        ]
+      },
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "observe_source": "801219 Press the Attack Effect[2] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 500 ms ($t3 = 0.5 sec), triggers 801218 on the caster; 801218 Effect[1] SPELL_EFFECT_POWER_BURN MiscValue 3 (Energy) BasePoints 9 + DieSides 1 = 10 ($801218s2) (Spell.dbc). Energy 100 set before the cast, regeneration off: ticks at 500, 1000 and 1500 ms burn 30, so the caster reads 70 at 1750 ms (game time 1650 to 1950 ms after the cast, between the third and fourth tick); a 1 s period would read 90, a 0.25 s period 40."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 801219,
+      "name": "Press the Attack (75% Weapon Damage per pulse of 704157)",
+      "variant": "weapon_slope",
+      "label_suffix": "weapon_slope",
+      "quote": "Raise your shield and press the attack, dealing $704157s2% Weapon Damage plus ${$704157m1+$704157ppl1} to enemies in front of you and draining $801218s2 Energy every $t3 sec.",
+      "expected": 0.12857142857142856,
+      "observe_spell": 704157,
+      "cast_spell": 801219,
+      "cast_wait_ms": 5600,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.12857142857142856,
+        "source": "tooltip $704157s2% Weapon Damage of Press the Attack 801219: 704157 Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 74 + 1 = 75%, Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG makes the hit normalized (2.4 for a one-handed weapon): 0.75 x 2.4 / 14 per attack power",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Press the Attack 801219: Effect[2] periodic trigger every 500 ms of 801218, which triggers 801220 (Effect[0] TRIGGER_SPELL 801220), which triggers 704157 in a cone in front of the caster (Spell.dbc). 704157 Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 74 + 1 = 75% ($704157s2), Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, so the attack power term uses the normalized speed 2.4 of a one-handed weapon (class file normalized_speed 2.4 of Scimitar 2027): attack power / 14 x 2.4 x 0.75 = 0.128571 per attack power. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of 704157 at the dummy is the attack-power term alone, times the damage-done factor read before every cast and the armor reduction read at the dummy (ADR 1539). One cast of 801219 per trial (5000 ms, DurationIndex 28), 5600 ms apart so the channel and its only-ability aura have ended. Spell penetration 823764 in both arms, non-critical hits. The flat ${$704157m1+$704157ppl1} part is the intercept, read by the effect_value labels of the same clause (Reprisal 802744 and Broad Sweep 504182 weapon_slope design)."
+    },
+    {
+      "spell": 802188,
+      "kind": "metric_delta",
+      "trigger_spell": 802188,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 803417,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "select_dummy": true,
+      "dummy_casts_at_caster": {
+        "spell": 34580,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "name": "Counter Stance (heal at zero attack power: 366)",
+      "variant": "heal_zero_ap",
+      "label_suffix": "heal_zero_ap",
+      "quote": "and heal for ${$501535m1+$501535ppl1+$AP*1} health.",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 501535,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 366,
+      "expected_gain": 366,
+      "tolerance": 1,
+      "phase_auras": [
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          10031,
+          0,
+          -100000
+        ],
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Counter Stance 802188 Effect[2] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 501535 on an incoming hit (AscensionGuardianEvents.cpp:98-100 CheckProc, default proc action); 501535 Effect[0] SPELL_EFFECT_HEAL on the caster, BasePoints 238 + DieSides 1, EffectRealPointsPerLevel 6.35 from BaseLevel/SpellLevel 40 (Spell.dbc): at caster level 60, 239 + int32(20 x 6.35) = 366 ($501535m1+$501535ppl1); spell_bonus_data 501535 ap_bonus 1.0 (rev_20260908_01_guardian_coefficients.sql:50) gives the $AP*1 term. Assault Formation 803417 set by harness (the CasterAuraSpell); a real cast of 802188, then one strike 34580 by the dummy (hit forced) 200 ms later, as the 802188 attacker_damage_dbc entry (claim 336). Thundering Strikes 16255 Effect[0] SPELL_AURA_MOD_CRIT_PCT set to -100 removes heal crits. spell_heal_total of 501535 (raw heal, overheal included) on the caster, 0 before the cast. QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to -100000: the total attack power clamps at 0 (as the 705376 flat_at_zero_block entry), so the heal is the level-scaled base alone: 366, tolerance 1 for the float of 20 x 6.35."
+    },
+    {
+      "spell": 802188,
+      "kind": "metric_delta",
+      "trigger_spell": 802188,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_actor_aura": 803417,
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "select_dummy": true,
+      "dummy_casts_at_caster": {
+        "spell": 34580,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "name": "Counter Stance (heal at 10408 attack power: 366 + 10408)",
+      "variant": "heal_ap_term",
+      "label_suffix": "heal_ap_term",
+      "quote": "and heal for ${$501535m1+$501535ppl1+$AP*1} health.",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 501535,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10774,
+      "expected_gain": 10774,
+      "tolerance": 1,
+      "phase_auras": [
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          10031,
+          0,
+          10000
+        ],
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "observe_source": "Counter Stance 802188 Effect[2] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 501535 on an incoming hit (AscensionGuardianEvents.cpp:98-100 CheckProc, default proc action); 501535 Effect[0] SPELL_EFFECT_HEAL on the caster, BasePoints 238 + DieSides 1, EffectRealPointsPerLevel 6.35 from BaseLevel/SpellLevel 40 (Spell.dbc): at caster level 60, 239 + int32(20 x 6.35) = 366 ($501535m1+$501535ppl1); spell_bonus_data 501535 ap_bonus 1.0 (rev_20260908_01_guardian_coefficients.sql:50) gives the $AP*1 term. Assault Formation 803417 set by harness (the CasterAuraSpell); a real cast of 802188, then one strike 34580 by the dummy (hit forced) 200 ms later, as the 802188 attacker_damage_dbc entry (claim 336). Thundering Strikes 16255 Effect[0] SPELL_AURA_MOD_CRIT_PCT set to -100 removes heal crits. spell_heal_total of 501535 (raw heal, overheal included) on the caster, 0 before the cast. QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 10000: the Guardian caster reads attack power 408 without it and 10408 with it (stat_slope reads of 653131 spike_ap_slope, prove p09), so the heal is 366 + 10408 x 1.0 = 10774; against heal_zero_ap the difference 10408 is the attack power term with coefficient 1.0."
+    },
+    {
+      "trigger_spell": 802870,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "quote": "plus an additional ${($802874d*1000/$802874T3)*($802874m3+$802874ppl3+$AP*0.2575)} over $802874d, ignoring Armor and knocking them into the air.",
+      "before_expected": 0,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 802870,
+      "name": "Grand Entrance (periodic total at zero attack power: 3 x 203)",
+      "kind": "metric_delta",
+      "variant": "periodic_zero_ap",
+      "label_suffix": "periodic_zero_ap",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          10031,
+          0,
+          -100000
+        ],
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802874,
+        "target": "dummy",
+        "periodic": true
+      },
+      "expected": 609,
+      "expected_gain": 609,
+      "tolerance": 1,
+      "observe_source": "802870 Grand Entrance lands and casts 802874 at the destination (AscensionGuardianAbilities.cpp:70-75); 802874 Effect[2] aura 3 SPELL_AURA_PERIODIC_DAMAGE BasePoints 202 + DieSides 1, EffectRealPointsPerLevel 0.75 from BaseLevel/SpellLevel 59 (at caster level 60, 202 + int32(1 x 0.75) + 1 = 203), EffectAmplitude 2000 ms ($802874T3), DurationIndex 32 = 6000 ms ($802874d) (Spell.dbc, SpellDuration.dbc): 3 ticks. spell_bonus_data 802874 ap_dot_bonus 0.2575 (rev_20260908_05_guardian_completion.sql:279) adds int32(0.2575 x attack power) to each tick (Unit::SpellDamageBonusDone, DOT); the class script sets SPELL_ATTR0_CU_IGNORE_ARMOR on 802874 (AscensionGuardianCompletion.cpp:323-325). A real cast of 802870 at the dummy (as landing_3000); the periodic damage of 802874 (periodic true, so the landing hit of Effect[0] is not counted) on the dummy read 10000 ms after the cast, after the 1600 ms delayed leap, the landing and the three ticks. Thundering Strikes 16255 Effect[0] SPELL_AURA_MOD_CRIT_PCT set to -100 removes crits; spell penetration 823764. QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to -100000: the total attack power clamps at 0, so the total is the base alone: (6000 / 2000) x 203 = 609, tolerance 1."
+    },
+    {
+      "trigger_spell": 802870,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "quote": "plus an additional ${($802874d*1000/$802874T3)*($802874m3+$802874ppl3+$AP*0.2575)} over $802874d, ignoring Armor and knocking them into the air.",
+      "before_expected": 0,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 802870,
+      "name": "Grand Entrance (periodic total at 10408 attack power: 3 x (203 + 2680))",
+      "kind": "metric_delta",
+      "variant": "periodic_ap_term",
+      "label_suffix": "periodic_ap_term",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          10031,
+          0,
+          10000
+        ],
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 802874,
+        "target": "dummy",
+        "periodic": true
+      },
+      "expected": 8649,
+      "expected_gain": 8649,
+      "tolerance": 3,
+      "observe_source": "802870 Grand Entrance lands and casts 802874 at the destination (AscensionGuardianAbilities.cpp:70-75); 802874 Effect[2] aura 3 SPELL_AURA_PERIODIC_DAMAGE BasePoints 202 + DieSides 1, EffectRealPointsPerLevel 0.75 from BaseLevel/SpellLevel 59 (at caster level 60, 202 + int32(1 x 0.75) + 1 = 203), EffectAmplitude 2000 ms ($802874T3), DurationIndex 32 = 6000 ms ($802874d) (Spell.dbc, SpellDuration.dbc): 3 ticks. spell_bonus_data 802874 ap_dot_bonus 0.2575 (rev_20260908_05_guardian_completion.sql:279) adds int32(0.2575 x attack power) to each tick (Unit::SpellDamageBonusDone, DOT); the class script sets SPELL_ATTR0_CU_IGNORE_ARMOR on 802874 (AscensionGuardianCompletion.cpp:323-325). A real cast of 802870 at the dummy (as landing_3000); the periodic damage of 802874 (periodic true, so the landing hit of Effect[0] is not counted) on the dummy read 10000 ms after the cast, after the 1600 ms delayed leap, the landing and the three ticks. Thundering Strikes 16255 Effect[0] SPELL_AURA_MOD_CRIT_PCT set to -100 removes crits; spell penetration 823764. QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 10000: the Guardian caster reads attack power 408 without it and 10408 with it (stat_slope reads of 653131 spike_ap_slope, prove p09), so each tick is 203 + int32(0.2575 x 10408) = 203 + 2680 = 2883 and the total 3 x 2883 = 8649 (tolerance 3, one point per tick); against periodic_zero_ap the difference 8040 = 3 x 0.2575 x 10408 is the attack power term."
+    },
+    {
+      "trigger_spell": 802870,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "quote": "plus an additional ${($802874d*1000/$802874T3)*($802874m3+$802874ppl3+$AP*0.2575)} over $802874d, ignoring Armor and knocking them into the air.",
+      "before_expected": 0,
+      "wait_ms": 10000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 802870,
+      "name": "Grand Entrance (three periodic ticks over 6 sec)",
+      "kind": "metric_delta",
+      "variant": "periodic_ticks",
+      "label_suffix": "periodic_ticks",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802874,
+        "target": "dummy",
+        "periodic": true
+      },
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "observe_source": "802870 Grand Entrance lands and casts 802874 at the destination (AscensionGuardianAbilities.cpp:70-75); 802874 Effect[2] aura 3 SPELL_AURA_PERIODIC_DAMAGE BasePoints 202 + DieSides 1, EffectRealPointsPerLevel 0.75 from BaseLevel/SpellLevel 59 (at caster level 60, 202 + int32(1 x 0.75) + 1 = 203), EffectAmplitude 2000 ms ($802874T3), DurationIndex 32 = 6000 ms ($802874d) (Spell.dbc, SpellDuration.dbc): 3 ticks. spell_bonus_data 802874 ap_dot_bonus 0.2575 (rev_20260908_05_guardian_completion.sql:279) adds int32(0.2575 x attack power) to each tick (Unit::SpellDamageBonusDone, DOT); the class script sets SPELL_ATTR0_CU_IGNORE_ARMOR on 802874 (AscensionGuardianCompletion.cpp:323-325). A real cast of 802870 at the dummy (as landing_3000); the periodic damage of 802874 (periodic true, so the landing hit of Effect[0] is not counted) on the dummy read 10000 ms after the cast, after the 1600 ms delayed leap, the landing and the three ticks. Thundering Strikes 16255 Effect[0] SPELL_AURA_MOD_CRIT_PCT set to -100 removes crits; spell penetration 823764. The count of periodic 802874 hits on the dummy: 6000 / 2000 = 3 ticks ($802874d*1000/$802874T3)."
     }
   ],
   "player_observations": [],
