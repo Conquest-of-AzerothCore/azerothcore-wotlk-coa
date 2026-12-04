@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "name": "Ranger: Dream Flowers, Petalkeeper and Red Dream reject triggered spell procs",
+  "contract": [
+    "Dream Flowers 92117, Petalkeeper 520925 and Red Dream 521451 must clear PROC_ATTR_TRIGGERED_CAN_PROC",
+    "(AttributesMask & ~2): critical or normal triggered damage (Body of Lightning 800406 from Serpent",
+    "Sting 1978 periodic ticks) must not spawn Dream Flower 454239, stack Petals 521220 on Red Flower",
+    "454240, or trigger Red Dream heal 521643. Direct Ranger casts (critical Quick Shot 572732) must",
+    "still proc all three."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 80,
+      "ranged_hit_rating": 10000,
+      "ranged_crit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "spell_crit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "ranger",
+      "entry": 36,
+      "level": 80,
+      "distance": 15,
+      "health": 5000000,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn settle", "ms": 3000 },
+    { "action": "add_item", "actor": "ranger", "item": 2534 },
+    { "action": "equip", "actor": "ranger", "item": 2534, "slot": 15 },
+    { "action": "add_item", "actor": "ranger", "item": 2534 },
+    { "action": "equip", "actor": "ranger", "item": 2534, "slot": 16 },
+    { "action": "add_item", "actor": "ranger", "item": 3027 },
+    { "action": "equip", "actor": "ranger", "item": 3027, "slot": 17 },
+    { "action": "learn", "actor": "ranger", "spell": 92117 },
+    { "action": "learn", "actor": "ranger", "spell": 520925 },
+    { "action": "learn", "actor": "ranger", "spell": 521451 },
+    { "action": "learn", "actor": "ranger", "spell": 806448 },
+    { "action": "learn", "actor": "ranger", "spell": 1978 },
+    { "action": "learn", "actor": "ranger", "spell": 500041 },
+    { "action": "learn", "actor": "ranger", "spell": 572732 },
+    {
+      "action": "set_aura",
+      "label": "Prevent Woodland Arrow from critting during red flower setup",
+      "actor": "ranger",
+      "target": "d1",
+      "spell": 33143,
+      "stacks": 1
+    },
+    { "action": "set_aura", "actor": "ranger", "spell": 804329, "stacks": 1 },
+    { "action": "set_power", "actor": "ranger", "power": 2, "value": 100 },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_damage_count", "spell": 806448, "save_as": "wa_before" },
+    { "action": "cast", "actor": "ranger", "spell": 806448, "target": "d1" },
+    {
+      "action": "assert",
+      "label": "Non-crit Woodland Arrow 806448 lands before removing 33143",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 806448,
+      "relative_to": "wa_before",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Red Flower 454240 is summoned for Petalkeeper control",
+      "actor": "ranger",
+      "metric": "owned_creature_count",
+      "entry": 454240,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "owned_creature_count",
+      "entry": 454240,
+      "spell": 521220,
+      "equals": 0
+    },
+    { "action": "set_aura", "actor": "ranger", "target": "d1", "spell": 33143, "stacks": 0 },
+    { "action": "set_aura", "actor": "ranger", "spell": 803102, "stacks": 80 },
+    { "action": "set_aura", "actor": "ranger", "spell": 681126, "stacks": 1 },
+    { "action": "set_aura", "actor": "ranger", "spell": 500041, "stacks": 1 },
+    { "action": "set_aura", "actor": "ranger", "spell": 521451, "stacks": 1 },
+    { "action": "set_health", "actor": "ranger", "value": 10000, "maximum": 100000 },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_damage_count", "spell": 800406, "critical": true, "save_as": "bol_crit_before" },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_cast_count", "spell": 561005, "save_as": "gf_cast_before" },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_cast_count", "spell": 521220, "save_as": "petals_cast_before" },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_cast_count", "spell": 521643, "save_as": "rd_cast_before" },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_heal_count", "spell": 521643, "save_as": "rd_heal_before" },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_heal_total", "spell": 521643, "save_as": "rd_heal_total_before" },
+    { "action": "cast", "actor": "ranger", "spell": 1978, "target": "d1" },
+    {
+      "action": "assert",
+      "label": "Triggered Body of Lightning 800406 lands critically from Serpent Sting tick",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "critical": true,
+      "relative_to": "bol_crit_before",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Triggered critical 800406 does not cast Dream Flower 561005",
+      "actor": "ranger",
+      "metric": "spell_cast_count",
+      "spell": 561005,
+      "relative_to": "gf_cast_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "owned_creature_count",
+      "entry": 454239,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Triggered critical 800406 does not cast Petals 521220",
+      "actor": "ranger",
+      "metric": "spell_cast_count",
+      "spell": 521220,
+      "relative_to": "petals_cast_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "owned_creature_count",
+      "entry": 454240,
+      "spell": 521220,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Triggered 800406 does not cast Red Dream heal 521643",
+      "actor": "ranger",
+      "metric": "spell_cast_count",
+      "spell": 521643,
+      "relative_to": "rd_cast_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "spell_heal_count",
+      "spell": 521643,
+      "relative_to": "rd_heal_before",
+      "equals": 0
+    },
+    { "action": "set_aura", "actor": "ranger", "spell": 500041, "stacks": 0 },
+    { "action": "set_aura", "actor": "ranger", "spell": 521451, "stacks": 0 },
+    { "action": "set_aura", "actor": "ranger", "spell": 521451, "stacks": 1 },
+    { "action": "set_power", "actor": "ranger", "power": 2, "value": 100 },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_damage_count", "spell": 572732, "critical": true, "save_as": "qs_before" },
+    { "action": "snapshot", "actor": "ranger", "metric": "spell_damage_total", "spell": 572732, "save_as": "qs_dmg_before" },
+    { "action": "wait", "label": "Ensure Dream Flowers 1000 ms ICD is ready", "ms": 1100 },
+    { "action": "cast", "actor": "ranger", "spell": 572732, "target": "d1" },
+    {
+      "action": "assert",
+      "label": "Positive control: Quick Shot lands critically",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 572732,
+      "critical": true,
+      "relative_to": "qs_before",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "spell_damage_total",
+      "spell": 572732,
+      "relative_to": "qs_dmg_before",
+      "save_as": "qs_dmg_after"
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "spell_cast_count",
+      "spell": 561005,
+      "relative_to": "gf_cast_before",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "owned_creature_count",
+      "entry": 454239,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "spell_cast_count",
+      "spell": 521220,
+      "relative_to": "petals_cast_before",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "owned_creature_count",
+      "entry": 454240,
+      "spell": 521220,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "spell_cast_count",
+      "spell": 521643,
+      "relative_to": "rd_cast_before",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "spell_heal_count",
+      "spell": 521643,
+      "relative_to": "rd_heal_before",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Positive control: Red Dream heal matches ~10% of Quick Shot damage",
+      "actor": "ranger",
+      "metric": "spell_heal_total",
+      "spell": 521643,
+      "relative_to": "rd_heal_total_before",
+      "ratio_to": "qs_dmg_after",
+      "min": 0.08,
+      "max": 0.12
+    }
+  ]
+}
