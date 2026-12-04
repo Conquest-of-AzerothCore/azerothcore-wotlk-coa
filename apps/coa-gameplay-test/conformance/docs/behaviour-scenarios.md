@@ -1421,6 +1421,19 @@ mitigation is then not taken for a smaller coefficient. Absent, nothing is read 
 Heavy Blow 503125 and Hammer of the Law 707713 `ap_slope`: dummy armor 528 at level 60, factor 0.912409; coefficients
 0.37 and 1 from the tooltips.
 
+`done_effect: 0 to 2` (ADR 1548, provisional; needs `done_factor: true`) reads the done factor on the spell path of a
+`SPELL_EFFECT_SCHOOL_DAMAGE` effect, whatever the DmgClass: before every observed cast `spell_damage_done` of the
+observed spell's Effect[`done_effect`] at its target is read at base 1000 and at base 2000 (`... stat_slope done_probe
+<trial>`, `done_probe_doubled`), and the factor is their difference over 1000. The difference cancels the probe's own
+attack and spell power terms and flat modifiers and keeps every percent done modifier on that path (aura 79 on a
+Physical spell, which `MeleeDamageBonusDone` skips, `SPELLMOD_DAMAGE` percent, the CoA victim modifiers). Each probe
+must read one value per arm; the two arms' differences may differ by one point of truncation (more is `unmeasured`),
+and their mean is used. Refused when Effect[`done_effect`] is not `SPELL_EFFECT_SCHOOL_DAMAGE`. Absent, the default
+probes above are read and the scenario and model are unchanged. Guardian `ap_slope`: Shield of Denial 707704 (Effect[1],
+factor 0.9 under Tower Formation 800317, coefficient 0.33), Harrowing Melody 572821 (Effect[1], Magic, factor 1;
+its 0.42 attack-power term no longer moves the probe between the arms), Spear Throw 572145 and Hammer of the Law
+707713 (Effect[0], factor 1).
+
 `avoided_grant` (ADR 1285; `hit_ratio_avoided.py`) earns the treatment aura by the real dodge route instead of
 setting it: `{"proc_aura", "striker_entry", "strikers", "striker_auras", "swing_ms", "grant_ms", "lead_ms"}`, `grant_ms` and
 `lead_ms` whole numbers of `swing_ms`. The strikers of `proc_avoided` swing at the caster in both arms with the caster's dodge at 100%

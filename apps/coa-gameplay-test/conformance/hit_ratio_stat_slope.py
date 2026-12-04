@@ -4,7 +4,7 @@ NAME = 'stat_slope'
 ARMS = ('control', 'treatment')
 STATS = ('attack_power', 'block_value', 'spell_power')
 SPELL_POWER = 'spell_power'
-KEYS = {'stat', 'coefficient', 'source', 'held', 'done_factor', 'school', 'armor'}
+KEYS = {'stat', 'coefficient', 'source', 'held', 'done_factor', 'done_effect', 'school', 'armor'}
 ARMOR = 'armor'
 TARGET_ARMOR = 'target_armor'
 TARGET_LEVEL = 'target_level'
@@ -17,6 +17,13 @@ DONE_PROBE = 1000.0
 WEAPON_DAMAGE_CLASSES = (2, 3)
 MAGIC_DAMAGE_CLASSES = (0, 1)
 SCHOOLS = range(1, 7)
+DONE_EFFECT = 'done_effect'
+DONE_LOW = 'done_probe'
+DONE_HIGH = 'done_probe_doubled'
+SPELL_PATH_BASES = {DONE_LOW: 1000, DONE_HIGH: 2000}
+SPELL_PATH_TRUNCATION = 1.0
+EFFECTS = range(3)
+SPELL_EFFECT_SCHOOL_DAMAGE = 2
 
 
 def parse(raw) -> dict | None:
@@ -28,10 +35,12 @@ def parse(raw) -> dict | None:
             or not isinstance(raw['source'], str) or not raw['source'].strip() \
             or not isinstance(held, list) or any(stat not in STATS or stat == raw['stat'] for stat in held) \
             or len(set(held)) != len(held) or type(raw.get(DONE_FACTOR, False)) is not bool \
-            or type(raw.get(ARMOR, False)) is not bool:
+            or type(raw.get(ARMOR, False)) is not bool or DONE_EFFECT in raw and (
+                type(raw[DONE_EFFECT]) is not int or raw[DONE_EFFECT] not in EFFECTS or raw.get(DONE_FACTOR) is not True):
         raise ValueError(f'hit_ratio {NAME} is {{"stat": one of {STATS}, "coefficient": above 0, "source": where the '
                          f'coefficient comes from, "held"?: other stats of {STATS} that must read the same in both '
-                         f'arms, "{DONE_FACTOR}"?: bool, "school"?: the spell school 1 to 6 of a {SPELL_POWER} '
+                         f'arms, "{DONE_FACTOR}"?: bool, "{DONE_EFFECT}"?: the damage effect index 0 to 2 of a '
+                         f'{DONE_FACTOR} read on the spell path, "school"?: the spell school 1 to 6 of a {SPELL_POWER} '
                          f'read, "{ARMOR}"?: bool}}, not {raw!r}')
     reads_spell_power = SPELL_POWER in (raw['stat'], *held)
     school = raw.get('school')
@@ -41,6 +50,7 @@ def parse(raw) -> dict | None:
                          f'{school!r}')
     parsed = {'stat': raw['stat'], 'coefficient': float(raw['coefficient']), 'source': raw['source'],
               'held': list(held), DONE_FACTOR: bool(raw.get(DONE_FACTOR, False)),
+              **({DONE_EFFECT: raw[DONE_EFFECT]} if DONE_EFFECT in raw else {}),
               **({ARMOR: True} if raw.get(ARMOR) else {})}
     return {**parsed, 'school': school} if reads_spell_power else parsed
 
@@ -51,14 +61,31 @@ def check_damage_class(spell: int, option: dict, observed: int, damage_class: in
                          f'ranged spell, not of {observed} (DmgClass {damage_class})')
 
 
+def check_done_effect(spell: int, option: dict, observed: int, effect_kind: int | None) -> None:
+    if spell_path(option) and effect_kind != SPELL_EFFECT_SCHOOL_DAMAGE:
+        raise ValueError(f'{spell} hit_ratio {NAME} {DONE_EFFECT} probes Unit::SpellDamageBonusDone for a '
+                         f'SPELL_EFFECT_SCHOOL_DAMAGE effect, not {observed} Effect[{option[DONE_EFFECT]}] '
+                         f'{effect_kind}')
+
+
 def check_armor(spell: int, option: dict, observed: int, school_mask: int) -> None:
     if option.get(ARMOR) and school_mask != PHYSICAL_SCHOOL_MASK:
         raise ValueError(f'{spell} hit_ratio {NAME} {ARMOR} scales the slope by the target\'s armor reduction, which '
                          f'only a Physical hit takes, not {observed} (SchoolMask {school_mask})')
 
 
-def done_metric(damage_class: int | None) -> str:
-    return MAGIC_DONE_METRIC if damage_class in MAGIC_DAMAGE_CLASSES else DONE_METRIC
+def spell_path(option: dict) -> bool:
+    return DONE_EFFECT in option
+
+
+def done_metric(damage_class: int | None, option: dict | None = None) -> str:
+    return MAGIC_DONE_METRIC if damage_class in MAGIC_DAMAGE_CLASSES or option and spell_path(option) else DONE_METRIC
+
+
+def done_reads(option: dict) -> list[str]:
+    if not option[DONE_FACTOR]:
+        return []
+    return list(SPELL_PATH_BASES) if spell_path(option) else [DONE_FACTOR]
 
 
 def check(spell: int, option: dict, expected: float, refused: dict) -> None:
@@ -80,13 +107,12 @@ def stats(option: dict) -> list[str]:
 
 
 def held_reads(option: dict) -> list[str]:
-    return [*option['held'], *([DONE_FACTOR] if option[DONE_FACTOR] else []),
+    return [*option['held'], *([DONE_FACTOR] if option[DONE_FACTOR] and not spell_path(option) else []),
             *(ARMOR_READS if option.get(ARMOR) else ())]
 
 
 def reads(option: dict) -> list[str]:
-    return [*stats(option), *([DONE_FACTOR] if option[DONE_FACTOR] else []),
-            *(ARMOR_READS if option.get(ARMOR) else ())]
+    return [*stats(option), *done_reads(option), *(ARMOR_READS if option.get(ARMOR) else ())]
 
 
 def read_actor(read: str, caster: str, target: str) -> str:
@@ -97,6 +123,9 @@ def read_step(option: dict, read: str, observed: int, target: str,
               damage_class: int | None = None) -> tuple[str, dict]:
     if read == DONE_FACTOR:
         return done_metric(damage_class), {'spell': observed, 'target': target}
+    if read in SPELL_PATH_BASES:
+        return MAGIC_DONE_METRIC, {'spell': observed, 'target': target, 'base': SPELL_PATH_BASES[read],
+                                   'effect': option[DONE_EFFECT]}
     if read == TARGET_ARMOR:
         return 'armor', {}
     if read == TARGET_LEVEL:
@@ -106,7 +135,8 @@ def read_step(option: dict, read: str, observed: int, target: str,
 
 def model(option: dict, prefix: str, trials: int, damage_class: int | None = None,
           caster_level: int | None = None) -> dict:
-    magic = {'done_metric': MAGIC_DONE_METRIC} if option[DONE_FACTOR] and damage_class in MAGIC_DAMAGE_CLASSES else {}
+    magic = ({'done_metric': MAGIC_DONE_METRIC}
+             if option[DONE_FACTOR] and done_metric(damage_class, option) == MAGIC_DONE_METRIC else {})
     if option.get(ARMOR) and caster_level is None:
         raise ValueError(f'hit_ratio {NAME} {ARMOR} needs the caster level of the armor reduction')
     level = {'caster_level': caster_level} if option.get(ARMOR) else {}
@@ -122,6 +152,13 @@ def contract(option: dict, caster: str, damage_class: int | None = None) -> str:
     done = (f', times the damage-done factor {done_metric(damage_class)} of a {DONE_PROBE:g} probe of the observed '
             f'spell at its target over {DONE_PROBE:g} ({probed}), read before '
             f'every observed cast and the same in both arms' if option[DONE_FACTOR] else '')
+    if spell_path(option):
+        low, high = SPELL_PATH_BASES.values()
+        done = (f', times the damage-done factor of the observed spell\'s Effect[{option[DONE_EFFECT]}] at its '
+                f'target: {MAGIC_DONE_METRIC} of a {high} probe minus a {low} probe, over {high - low} '
+                f'(Unit::SpellDamageBonusDone, the path of SPELL_EFFECT_SCHOOL_DAMAGE; the attack and spell power '
+                f'terms and flat modifiers cancel), read before every observed cast and the same in both arms within '
+                f'{SPELL_PATH_TRUNCATION:g} point of truncation')
     armor = (', times one minus the armor reduction of the target\'s armor and level, read before every observed '
              'cast and the same in both arms (a Physical hit\'s armor mitigation)' if option.get(ARMOR) else '')
     return (f'; the {caster}\'s {option["stat"]} is read before every observed cast and must hold one value per arm; '
@@ -149,6 +186,11 @@ def arm_values(runs, option: dict) -> dict | str:
         if found[('control', stat)] != found[('treatment', stat)]:
             return (f'the held {stat} differs between the arms: {found[("control", stat)]:g} against '
                     f'{found[("treatment", stat)]:g}')
+    if spell_path(option):
+        points = {arm: found[(arm, DONE_HIGH)] - found[(arm, DONE_LOW)] for arm in ARMS}
+        if abs(points['control'] - points['treatment']) > SPELL_PATH_TRUNCATION:
+            return (f'the held {DONE_FACTOR} differs between the arms: {points["control"]:g} against '
+                    f'{points["treatment"]:g} points per {DONE_PROBE:g}')
     if found[('treatment', option['stat'])] == found[('control', option['stat'])]:
         return f'the arms read the same {option["stat"]} {found[("control", option["stat"])]:g}'
     return found
@@ -161,8 +203,14 @@ def armor_factor(option: dict, found: dict) -> float:
                                  int(found[('control', TARGET_LEVEL)]))
 
 
+def done_points(option: dict, found: dict) -> float:
+    if spell_path(option):
+        return sum(found[(arm, DONE_HIGH)] - found[(arm, DONE_LOW)] for arm in ARMS) / len(ARMS)
+    return found[('control', DONE_FACTOR)]
+
+
 def factor(option: dict, found: dict) -> float:
-    return (found[('control', DONE_FACTOR)] / DONE_PROBE if option[DONE_FACTOR] else 1.0) * armor_factor(option, found)
+    return (done_points(option, found) / DONE_PROBE if option[DONE_FACTOR] else 1.0) * armor_factor(option, found)
 
 
 def expected_delta(option: dict, found: dict) -> float:
@@ -178,7 +226,12 @@ def text(option: dict, found: dict, bonus) -> str:
     held = ''.join(f', {name} {found[("control", name)]:g} in both arms' for name in option['held'])
     done = (f', damage-done factor {scale / armor_factor(option, found):g} ({option.get("done_metric", DONE_METRIC)} '
             f'{found[("control", DONE_FACTOR)]:g} of {DONE_PROBE:g}) '
-            f'in both arms' if option[DONE_FACTOR] else '')
+            f'in both arms' if option[DONE_FACTOR] and not spell_path(option) else '')
+    if spell_path(option):
+        probes = '; '.join(f'{arm} {found[(arm, DONE_HIGH)]:g} - {found[(arm, DONE_LOW)]:g}' for arm in ARMS)
+        done = (f', damage-done factor {scale / armor_factor(option, found):g} ({MAGIC_DONE_METRIC} Effect'
+                f'[{option[DONE_EFFECT]}] {SPELL_PATH_BASES[DONE_HIGH]} - {SPELL_PATH_BASES[DONE_LOW]} probes: '
+                f'{probes}, of {DONE_PROBE:g})')
     armor = (f', armor factor {armor_factor(option, found):.6g} (target armor {found[("control", TARGET_ARMOR)]:g} at '
              f'level {found[("control", TARGET_LEVEL)]:g}, caster level {option["caster_level"]}) in both arms'
              if option.get(ARMOR) else '')

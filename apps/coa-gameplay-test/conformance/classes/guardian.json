@@ -6982,9 +6982,10 @@
           "block_value"
         ],
         "done_factor": true,
+        "done_effect": 0,
         "armor": true
       },
-      "expected_source": "Hammer of the Law (attack power term 1.0): tooltip ${$m1+0+$AP*1} of Hammer of the Law 707713. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the shield's block value is the same in both arms, so the per-hit difference is the attack-power term alone: 1.0 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764 in both arms, non-critical hits only (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). The dummy's armor (528 at level 60, read before every cast) mitigates a Physical hit: stat_slope armor (ADR 1539) scales the stated difference by 1 - armor reduction at the caster's level 60 (528 / (528 + 5500) = 0.0876), so the judged coefficient stays the tooltip's."
+      "expected_source": "Hammer of the Law (attack power term 1.0): tooltip ${$m1+0+$AP*1} of Hammer of the Law 707713. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the shield's block value is the same in both arms, so the per-hit difference is the attack-power term alone: 1.0 x the read attack-power difference x the damage-done factor read before every cast. Spell penetration 823764 in both arms, non-critical hits only (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). The dummy's armor (528 at level 60, read before every cast) mitigates a Physical hit: stat_slope armor (ADR 1539) scales the stated difference by 1 - armor reduction at the caster's level 60 (528 / (528 + 5500) = 0.0876), so the judged coefficient stays the tooltip's. The damage-done factor is read on the spell path (stat_slope done_effect 0, ADR 1548): spell_damage_done of Effect[0] at a 2000 probe minus a 1000 probe, over 1000, the Unit::SpellDamageBonusDone path its SPELL_EFFECT_SCHOOL_DAMAGE takes."
     },
     {
       "kind": "hit_ratio",
@@ -10479,9 +10480,10 @@
           "block_value"
         ],
         "done_factor": true,
+        "done_effect": 0,
         "armor": true
       },
-      "expected_source": "Spear Throw (attack power term 0.665): tooltip ${$m1+0+$AP*0.665} of 572145. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 0.665 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical hits only. Assault Formation 803417 on the caster (Spear Throw's CasterAuraSpell) in both arms; the dummy 14 yd away (8 yd minimum range counts the combat reaches).",
+      "expected_source": "Spear Throw (attack power term 0.665): tooltip ${$m1+0+$AP*0.665} of 572145. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 0.665 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical hits only. Assault Formation 803417 on the caster (Spear Throw's CasterAuraSpell) in both arms; the dummy 14 yd away (8 yd minimum range counts the combat reaches). The damage-done factor is read on the spell path (stat_slope done_effect 0, ADR 1548): spell_damage_done of Effect[0] at a 2000 probe minus a 1000 probe, over 1000, the Unit::SpellDamageBonusDone path its SPELL_EFFECT_SCHOOL_DAMAGE takes.",
       "dummy_distance": 14
     },
     {
@@ -13263,9 +13265,10 @@
           "block_value"
         ],
         "done_factor": true,
+        "done_effect": 1,
         "armor": true
       },
-      "expected_source": "Shield of Denial (attack power term 0.33): tooltip ${$m2+0+$AP*.33}. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value; the per-hit difference of non-critical hits at the dummy is 0.33 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (Spear Throw 572145 ap_slope design). Spell penetration 823764 in both arms.",
+      "expected_source": "Shield of Denial (attack power term 0.33): tooltip ${$m2+0+$AP*.33}. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value; the per-hit difference of non-critical hits at the dummy is 0.33 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (Spear Throw 572145 ap_slope design). Spell penetration 823764 in both arms. The damage-done factor is read on the spell path (stat_slope done_effect 1, ADR 1548): spell_damage_done of Effect[1] at a 2000 probe minus a 1000 probe, over 1000, the Unit::SpellDamageBonusDone path its SPELL_EFFECT_SCHOOL_DAMAGE takes, so Tower Formation 800317's aura 79 (-10%) that MeleeDamageBonusDone skips for a Physical spell is counted.",
       "dummy_distance": 14
     },
     {
@@ -13968,6 +13971,77 @@
         },
         "increments": true
       }
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 572821,
+      "name": "Harrowing Melody (attack power term 0.42)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "Play a harrowing melody, dealing ${$m2+0+$AP*.42} Magic damage",
+      "expected": 0.42,
+      "observe_spell": 572821,
+      "learn": [
+        572821
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803130,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803130,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.42,
+        "source": "tooltip ${$m2+0+$AP*.42} of Harrowing Melody 572821",
+        "done_factor": true,
+        "done_effect": 1
+      },
+      "expected_source": "Harrowing Melody (attack power term 0.42): tooltip ${$m2+0+$AP*.42}. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.42 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms. The damage-done factor is read on the spell path (stat_slope done_effect 1, ADR 1548): spell_damage_done of Effect[1] at a 2000 probe minus a 1000 probe, over 1000, the Unit::SpellDamageBonusDone path its SPELL_EFFECT_SCHOOL_DAMAGE takes, so the probe's own 0.42 attack-power term cancels instead of differing between the arms."
     }
   ],
   "player_observations": [],

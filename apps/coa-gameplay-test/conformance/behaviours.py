@@ -8150,6 +8150,11 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
                                                 int(slope_records.field('Spell', spec.observe_spell, 'DmgClass')))
         hit_ratio_stat_slope.check_armor(spec.spell, spec.stat_slope, spec.observe_spell,
                                          int(slope_records.field('Spell', spec.observe_spell, 'SchoolMask')))
+        if hit_ratio_stat_slope.spell_path(spec.stat_slope):
+            effect = spec.stat_slope[hit_ratio_stat_slope.DONE_EFFECT]
+            hit_ratio_stat_slope.check_done_effect(
+                spec.spell, spec.stat_slope, spec.observe_spell,
+                int(slope_records.field('Spell', spec.observe_spell, f'Effect[{effect}]')))
     if spec.mean_ratio is not None and (spec.swing_hand is not None or spec.rate or spec.versus is not None
                                         or spec.expected_token or spec.stated is not None):
         raise ValueError(f'{spec.spell} hit_ratio {hit_ratio_mean_ratio.NAME} compares plain per-hit means: no swings, '
