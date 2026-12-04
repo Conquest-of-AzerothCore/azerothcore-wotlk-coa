@@ -49,6 +49,11 @@ Player const* OwnerPlayer(Unit const* unit)
     return unit ? unit->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
 }
 
+bool ControlledByCreature(Player const* player)
+{
+    return player->IsCharmed() && !player->GetCharmerGUID().IsPlayer();
+}
+
 bool InPvPRuleset(Player const* player)
 {
     return player->HasAura(SPELL_HIGH_RISK) || (player->HasAura(SPELL_WAR_MODE) && !player->HasAura(SPELL_PVE));
@@ -74,7 +79,8 @@ bool PvPBlocked(Unit const* attacker, Unit const* target)
 {
     Player const* attackerPlayer = OwnerPlayer(attacker);
     Player const* targetPlayer = OwnerPlayer(target);
-    if (!attackerPlayer || !targetPlayer || attackerPlayer == targetPlayer || Dueling(attackerPlayer, targetPlayer))
+    if (!attackerPlayer || !targetPlayer || attackerPlayer == targetPlayer || Dueling(attackerPlayer, targetPlayer)
+        || ControlledByCreature(attackerPlayer) || ControlledByCreature(targetPlayer))
         return false;
     return IsPveProtected(attackerPlayer) || IsPveProtected(targetPlayer);
 }
@@ -93,7 +99,7 @@ bool HostileTickBlocked(AuraApplication const* aurApp, Unit const* caster)
 
     Player const* targetPlayer = OwnerPlayer(target);
     ObjectGuid const source = AscensionAuraController::Source(aurApp->GetBase(), caster);
-    if (!targetPlayer || source.IsEmpty() || source == targetPlayer->GetGUID())
+    if (!targetPlayer || source.IsEmpty() || source == targetPlayer->GetGUID() || ControlledByCreature(targetPlayer))
         return false;
     return IsPveProtected(targetPlayer) || SourceProtected(source);
 }
@@ -142,7 +148,7 @@ void SyncTerritoryPvP(Player* player)
 
     if (!player->pvpInfo.IsHostile && player->IsPvP() && !player->HasPlayerFlag(PLAYER_FLAGS_IN_PVP))
         player->UpdatePvP(false);
-    if (IsPveProtected(player))
+    if (IsPveProtected(player) && !ControlledByCreature(player))
         AscensionInvalidAttacks::Stop(player);
 }
 

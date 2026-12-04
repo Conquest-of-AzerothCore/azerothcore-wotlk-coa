@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "name": "PvE Mode: a player mind-controlled by an NPC can attack and be attacked as normal",
+  "contract": [
+    "The PR author's ruling (2026-12-04): a PvE Mode player mind-controlled by an NPC behaves as normal, so their",
+    "group can attack and crowd-control them and they can attack their group; PvE protection returns once the control",
+    "ends. In Winterspring (neutral zone, no FFA, no town) two grouped level 20 PvE Mode Humans stand next to an",
+    "unowned Mortar Team Advanced Target Dummy (12385). Before the control the friend cannot attack the other player.",
+    "The dummy casts Dominate Mind 20740 (Spell.dbc: charm aura on a humanoid enemy up to level 25 for 15 s) on one",
+    "of them. While charmed, each can attack the other and the friend's Hamstring 1715 lands on the charmed player.",
+    "The friend has 2000 melee hit and expertise rating, so Hamstring cannot miss, be dodged or parried. Once the",
+    "15 s charm ends, the friend can no longer attack the formerly charmed player."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 1, "x": 6387.91, "y": -2862.41, "z": 608.648, "o": 0 },
+  "players": [
+    { "id": "charmed", "race": 1, "class": 1, "level": 20 },
+    {
+      "id": "friend", "race": 1, "class": 1, "level": 20, "melee_hit_rating": 2000, "expertise_rating": 2000
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "set_aura", "actor": "charmed", "spell": 9931032, "stacks": 1 },
+    { "action": "set_aura", "actor": "charmed", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "charmed", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "friend", "spell": 9931032, "stacks": 1 },
+    { "action": "set_aura", "actor": "friend", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "friend", "spell": 1004019, "stacks": 0 },
+    { "action": "group", "label": "The friend joins the other player's group", "actor": "charmed", "target": "friend" },
+    { "action": "set_health", "actor": "charmed", "value": 1000000, "maximum": 1000000 },
+    { "action": "set_health", "actor": "friend", "value": 1000000, "maximum": 1000000 },
+    {
+      "action": "summon", "label": "A hostile dummy stands next to them", "actor": "charmed", "as": "dummy",
+      "entry": 12385, "distance": 5, "unowned": true
+    },
+    {
+      "action": "assert", "label": "CONTROL: before the mind control the friend cannot attack the PvE Mode player",
+      "actor": "friend", "metric": "can_attack", "target": "charmed", "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "cast", "label": "The dummy casts Dominate Mind", "actor": "dummy", "spell": 20740,
+      "target": "charmed"
+    },
+    {
+      "action": "assert", "label": "SETUP: the PvE Mode player is mind-controlled by the dummy",
+      "actor": "charmed", "metric": "charmed", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the friend can attack the mind-controlled player",
+      "actor": "friend", "metric": "can_attack", "target": "charmed", "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the mind-controlled player can attack the friend",
+      "actor": "charmed", "metric": "can_attack", "target": "friend", "equals": 1
+    },
+    { "action": "learn", "actor": "friend", "spell": 1715 },
+    { "action": "set_power", "actor": "friend", "power": 1, "value": 1000 },
+    {
+      "action": "cast", "label": "The friend Hamstrings the mind-controlled player", "actor": "friend",
+      "spell": 1715, "target": "charmed"
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Hamstring lands on the mind-controlled player",
+      "actor": "charmed", "metric": "aura", "spell": 1715, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "SETUP: the 15 s mind control ends",
+      "actor": "charmed", "metric": "charmed", "equals": 0, "within_ms": 20000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: protection returns once the mind control ends",
+      "actor": "friend", "metric": "can_attack", "target": "charmed", "equals": 0, "within_ms": 2000
+    }
+  ]
+}
