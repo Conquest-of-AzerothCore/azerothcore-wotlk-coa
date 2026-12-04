@@ -4269,7 +4269,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with aura 800317 (Tower Formation) present and casts 707140. Raise Shield 500168 requires Tower Formation (caster_aura_gate entry). Tower Formation 800317 then Raise Shield 500168 cast for real, one blocked strike: 707140 present.",
+      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with Raise Shield 500168 present and casts 707140. Raise Shield 500168 requires Tower Formation 800317 (caster_aura_gate entry). Tower Formation 800317 then Raise Shield 500168 cast for real, one blocked strike: 707140 present.",
       "strike": {
         "spell": 2118233,
         "health": 1000000,
@@ -4291,7 +4291,7 @@
     {
       "kind": "metric_delta",
       "spell": 707137,
-      "name": "Resilient 707137 (block with Tower Formation only, Raise Shield not cast)",
+      "name": "Resilient 707137 (block without Tower Formation or Raise Shield)",
       "variant": "block_no_raise",
       "label_suffix": "block_no_raise",
       "quote": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
@@ -4309,7 +4309,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with aura 800317 (Tower Formation) present and casts 707140. Raise Shield 500168 requires Tower Formation (caster_aura_gate entry). Tower Formation only (Raise Shield not cast), one blocked strike: the tooltip says 0 (Raise Shield not active); the code checks only 800317.",
+      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with Raise Shield 500168 present and casts 707140. Raise Shield 500168 requires Tower Formation 800317 (caster_aura_gate entry). Neither cast, one blocked strike: 0 (Raise Shield not active).",
       "strike": {
         "spell": 2118233,
         "health": 1000000,
@@ -4321,6 +4321,45 @@
       "caster_avoidance": {
         "block": 100
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707137,
+      "name": "Resilient 707137 (block with Tower Formation up, Raise Shield not cast)",
+      "variant": "block_tower_only",
+      "label_suffix": "block_tower_only",
+      "quote": "Blocking an attack while Raise Shield is active now increases your maximum health by ${$707140m1+$707140ppl1+$STA*.1+$AP*.11} for $707140d.",
+      "trigger_spell": 60235,
+      "gate_spell": 707137,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707140,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707137 Effect[0] aura 42 trigger 707140 (Spell.dbc); AscensionGuardianEvents.cpp case 707137 takes a block with Raise Shield 500168 present and casts 707140. Raise Shield 500168 requires Tower Formation 800317 (caster_aura_gate entry). Tower Formation 800317 cast for real, Raise Shield not cast, one blocked Speed Slash 2118233: 0 (Raise Shield not active).",
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800
     },
     {
       "kind": "cast_applies_aura",

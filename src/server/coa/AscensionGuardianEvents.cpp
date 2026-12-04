@@ -80,7 +80,7 @@ class aura_ascension_guardian_event : public AuraScript
             case 653410:
                 return block && owner->HealthBelowPct(75);
             case 707137:
-                return block && owner->HasAura(800317);
+                return block && owner->HasAura(500168);
             case 804383:
                 return block || (outgoing && Direct(event));
             case 300927:
