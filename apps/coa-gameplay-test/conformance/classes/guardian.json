@@ -8586,6 +8586,341 @@
       "setup_wait_ms": 1700,
       "dummy_distance": 16,
       "cast_power": 100
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 572145,
+      "quote": "Throw a massive spear at an enemy, dealing ${$m1+0+$AP*0.665} Physical damage,",
+      "observe_spell": 572145,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Spear Throw (attack power term 0.665)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.665,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803417,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803417,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.665,
+        "source": "tooltip ${$m1+0+$AP*0.665} of Spear Throw 572145",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Spear Throw (attack power term 0.665): tooltip ${$m1+0+$AP*0.665} of 572145. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 0.665 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical hits only. Assault Formation 803417 on the caster (Spear Throw's CasterAuraSpell) in both arms; the dummy 14 yd away (8 yd minimum range counts the combat reaches).",
+      "dummy_distance": 14
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 500258,
+      "quote": "Give the final verdict to your target, dealing ${$m1+0+$AP*1} Physical damage",
+      "observe_spell": 500258,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Final Verdict (attack power term 1.0)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ],
+        "target_health_pct": 30
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 1.0,
+        "source": "tooltip ${$m1+0+$AP*1} of Final Verdict 500258",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Final Verdict (attack power term 1.0): tooltip ${$m1+0+$AP*1} of 500258. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER set to 1000 (control) and 3000 (treatment); the per-hit difference is the attack-power term alone: 1.0 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 in both arms, non-critical hits only. The dummy is held at 30% health in both arms (TargetAuraState 13, below 35%; the 50000000 health is not killed)."
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (a stack every 2 s in combat)",
+      "kind": "metric_delta",
+      "variant": "tick",
+      "label_suffix": "tick",
+      "quote": "While in combat, every $t1 sec,",
+      "trigger_spell": 573211,
+      "gate_spell": 504139,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504145,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504139 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 504145, EffectAmplitude 2000 ($t1); aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp Tick) removes 504145 and blocks the trigger while the caster is out of combat. 504145 StackAmount 15 ($504145u). 504139 learned from the start; a real Ram at the dummy puts the caster in combat; the stacks of 504145 read 4500 ms later: two ticks (2000 and 4000 ms after the learn) = 2.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (no stacks out of combat)",
+      "kind": "metric_delta",
+      "variant": "tick_control",
+      "label_suffix": "tick_control",
+      "quote": "While in combat, every $t1 sec,",
+      "trigger_spell": 60235,
+      "gate_spell": 504139,
+      "target": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504145,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504139 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 504145, EffectAmplitude 2000 ($t1); aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp Tick) removes 504145 and blocks the trigger while the caster is out of combat. 504145 StackAmount 15 ($504145u). Same wait with no combat (no cast at the dummy): no tick adds a stack.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (stacks up to 15)",
+      "kind": "metric_delta",
+      "variant": "cap",
+      "label_suffix": "cap",
+      "quote": "stacking up to $504145u times.",
+      "trigger_spell": 573211,
+      "gate_spell": 504139,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504145,
+        "caster": "caster"
+      },
+      "before_expected": 14,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504139 Effect[0] aura 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL of 504145, EffectAmplitude 2000 ($t1); aura_ascension_guardian_lifecycle (AscensionGuardianCompletion.cpp Tick) removes 504145 and blocks the trigger while the caster is out of combat. 504145 StackAmount 15 ($504145u). 14 stacks are set on the caster (harness set_aura) in the combat the Ram starts; the next tick (2000 ms) makes 15 and the following one (4000 ms) adds nothing: 15 at 4500 ms.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "phase_auras": [
+        [
+          504145,
+          14,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (ten stacks: Spear Throw costs 10 more Energy, 55 -> 65)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "increase the range and Energy cost of your next Spear Throw by $504145s1",
+      "trigger_spell": 572145,
+      "target": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 45,
+      "expected": 35,
+      "expected_gain": -10,
+      "tolerance": 1,
+      "wait_ms": 300,
+      "expire_ms": 1700,
+      "void_on_cast_failure": true,
+      "observe_source": "504145 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints 0 + 1 = +1 Energy per stack, Effect[1] aura 107 MiscValue 5 (SPELLMOD_RANGE) +1 yd per stack, Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 2 + 1 = +3% damage per stack, all on EffectSpellClassMask word 0 262144 = SpellFamilyFlags[0] of Spear Throw 572145 (Spell.dbc; ProcCharges 1 set in AscensionGuardianCompletion.cpp). Assault Formation 803417 set, 10 stacks of 504145 set after the first read (harness set_aura, the state the passive generates), Energy 100 before each cast, regeneration off: a real Spear Throw at the dummy leaves 45 without the stacks and 35 with them.",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 14,
+      "disable_regeneration": true,
+      "cast_power": 100,
+      "after_auras": [
+        [
+          504145,
+          10,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 504139,
+      "name": "No Retreating! (ten stacks: Spear Throw reaches 10 yd farther)",
+      "kind": "metric_delta",
+      "variant": "range",
+      "label_suffix": "range",
+      "quote": "increase the range and Energy cost of your next Spear Throw by $504145s1",
+      "trigger_spell": 572145,
+      "target": "dummy",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 572145
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "504145 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints 0 + 1 = +1 Energy per stack, Effect[1] aura 107 MiscValue 5 (SPELLMOD_RANGE) +1 yd per stack, Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 2 + 1 = +3% damage per stack, all on EffectSpellClassMask word 0 262144 = SpellFamilyFlags[0] of Spear Throw 572145 (Spell.dbc; ProcCharges 1 set in AscensionGuardianCompletion.cpp). Assault Formation 803417 set, the dummy 33 yd away (Spear Throw range 25 yd plus the combat reaches): the cast is refused SPELL_FAILED_OUT_OF_RANGE 97 without the stacks and goes through (0) with 10 stacks of 504145 set after the first read.",
+      "setup_actor_aura": 803417,
+      "dummy_distance": 33,
+      "cast_power": 100,
+      "after_auras": [
+        [
+          504145,
+          10,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 504139,
+      "quote": "and its damage dealt by $504145s3%,",
+      "observe_spell": 572145,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 90,
+      "name": "No Retreating! (ten stacks: Spear Throw damage +30%)",
+      "variant": "damage",
+      "label_suffix": "damage",
+      "expected": 1.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803417,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            803417,
+            1
+          ],
+          [
+            504145,
+            10
+          ]
+        ]
+      },
+      "dummy_distance": 14,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "expected_source": "504145 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints 0 + 1 = +1 Energy per stack, Effect[1] aura 107 MiscValue 5 (SPELLMOD_RANGE) +1 yd per stack, Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER BasePoints 2 + 1 = +3% damage per stack, all on EffectSpellClassMask word 0 262144 = SpellFamilyFlags[0] of Spear Throw 572145 (Spell.dbc; ProcCharges 1 set in AscensionGuardianCompletion.cpp). Non-critical Spear Throw hits at the dummy with the attack power fixture 20000 (the attack-power term dominates every hit, so the weapon roll adds little spread) without and with 10 stacks of 504145 set on the caster before every trial: 10 x 3% = +30%, ratio 1.3."
     }
   ],
   "player_observations": [],
