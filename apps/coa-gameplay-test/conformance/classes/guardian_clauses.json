@@ -1566,13 +1566,14 @@
     "spell": 504383,
     "clause": "and increases its critical strike chance by $s2%.",
     "labels": [
-      "504383 effect_value e1 #1"
+      "504383 behaviour_metric_delta ram_crit",
+      "504383 behaviour_metric_delta ram_crit_other"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f3-with-honor",
-    "reason": "Owner ruling Q-gd-1 C (2026-12-04), Guardian ADR 0007: the server follows Spell.dbc Effect[1] BasePoints 24 (+25 Ram critical chance); the -26 rewrite in AscensionGuardianResources.cpp is removed. effect_value e1 #1 measured 25.0 = expected 25.0, and the passive deltas e1 spell_done_crit_chance 573211 and 802285 +25 ok, in both runs (generate --spell 504383, compare per run). Scenario guardian-with-honor-ram-crit-8474 updated to +25, passed x2.",
+    "source_prove": "c3/lot-f/verdicts/p03",
+    "reason": "spell_done_crit_chance_scripted of Ram 573211 at the dummy before and after a real learn of 504383: 0 then +25 (Spell.dbc Effect[1] BasePoints 24 + 1, owner ruling Q-gd-1 C), with the zero-gain control on Ballad of the Conqueror 574340 (0 then 0), ok x2 (p03).",
     "dbc_clause": "and its critical strike chance by $s2%.",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1583,7 +1584,10 @@
       "ruling": "decisions.md C-44",
       "spell": 504383,
       "dbc_differs": "Description[enUS]"
-    }
+    },
+    "dropped_labels": [
+      "504383 effect_value e1 #1"
+    ]
   },
   {
     "spell": 504385,
@@ -1862,9 +1866,9 @@
       "505228 behaviour_metric_delta ally_armor"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p06",
+    "source_prove": "c3/lot-f/verdicts/p02",
     "dbc_clause": "and raid members by ${$m1+0}.",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1875,7 +1879,9 @@
       "ruling": "decisions.md C-44",
       "spell": 807460,
       "dbc_differs": "Description[enUS]"
-    }
+    },
+    "promise_of": "Emanate an aura for $d that increases the Armor of party",
+    "reason": "Ledger field promise_of (the Armor clause of 505228, m7 1a): ally_armor reads the grouped ally's armor, 207 then 1357 (+1150 = 400 + 25 x 30), ok x2 (p02)."
   },
   {
     "spell": 505228,
@@ -3135,12 +3141,16 @@
     "clause": "Does not stack with similar effects.",
     "labels": [
       "706410 behaviour_metric_delta no_stack_weaker",
-      "706410 behaviour_metric_delta no_stack_stronger"
+      "706410 behaviour_metric_delta no_stack_stronger",
+      "706410 behaviour_metric_delta no_stack_weaker_sp",
+      "706410 behaviour_metric_delta no_stack_stronger_sp"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "c3/lot-f/verdicts/p01",
+    "promise_of": "Boost the morale of party and raid members, increasing their attack or spell power by $s1 for $d.",
+    "reason": "Spell power twins no_stack_weaker_sp / no_stack_stronger_sp of the attack power entries (partners 705070 and 567237 carry Effect[1] aura 345 with the same BasePoints as Effect[0]): Shadow spell power gain 80 with the weaker partner, 0 with the stronger, plus promise_of the earlier attack-or-spell-power clause, ok x2 (p01)."
   },
   {
     "spell": 705315,
@@ -4076,13 +4086,13 @@
       "spell": 706805,
       "dbc_differs": "no field differs from Spell.dbc"
     },
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p20",
+    "source_prove": "c3/lot-f/verdicts/p02",
     "dropped_labels": [
       "706805 effect_value 500602e1 #3"
     ],
-    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
+    "reason": "Expiry pair on the disarm 13534 from the dummy: held about 6600 ms after the cast and gone about 7400 ms after it (reduced 10000 x 0.70 = 7000 ms; 15% or 45% off fails one side), the before phase holds the unreduced aura; ok x2 (p02). The aura_duration_ms readback is replaced."
   },
   {
     "spell": 706805,
@@ -5927,14 +5937,14 @@
       "803130 behaviour_metric_delta root_reduced"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p20",
+    "source_prove": "c3/lot-f/verdicts/p02",
     "dropped_labels": [
       "803130 effect_value e0 #1",
       "803130 aura_amount e0 #1"
     ],
-    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
+    "reason": "Expiry pair on the root 122 from the dummy: held about 5600 ms after the cast and gone about 6300 ms after it (reduced 8000 x 0.75 = 6000 ms), the before phase holds the unreduced aura; ok x2 (p02). The aura_duration_ms readback is replaced."
   },
   {
     "spell": 803134,
