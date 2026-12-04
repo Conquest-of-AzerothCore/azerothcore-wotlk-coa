@@ -6270,6 +6270,8 @@ private:
                 sScriptMgr->ModifyMeleeDamage(attacker, dealer, damage);
                 return damage;
             }
+            if (metric == "script_damage_dealt")
+                return sScriptMgr->DealDamage(player, attacker, 1000, DIRECT_DAMAGE, nullptr);
             if (metric == "script_melee_damage_taken")
             {
                 uint32 damage = 1000;
