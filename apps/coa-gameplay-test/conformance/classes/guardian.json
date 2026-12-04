@@ -8351,6 +8351,130 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 574340,
+      "name": "Ballad of the Conqueror (attack power term 0.29988)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "Play the Ballad of the Conqueror, instantly dealing ${$m1+0+$AP*0.29988} Magic damage to an enemy, ignoring resistances.",
+      "expected": 0.29988,
+      "observe_spell": 574340,
+      "learn": [
+        574340
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.29988,
+        "source": "tooltip ${$m1+0+$AP*0.29988} of Ballad of the Conqueror 574340",
+        "done_factor": true
+      },
+      "expected_source": "Ballad of the Conqueror (attack power term 0.29988): tooltip ${$m1+0+$AP*0.29988}. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.29988 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 574364,
+      "name": "Ballad of the Dragonslayer (attack power term 0.179928)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "Play the Ballad of the Dragonslayer, instantly dealing ${$m1+0+$AP*0.179928} Magic damage to all nearby enemies,",
+      "expected": 0.179928,
+      "observe_spell": 574364,
+      "learn": [
+        574364
+      ],
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 12,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.179928,
+        "source": "tooltip ${$m1+0+$AP*0.179928} of Ballad of the Dragonslayer 574364",
+        "done_factor": true
+      },
+      "expected_source": "Ballad of the Dragonslayer (attack power term 0.179928): tooltip ${$m1+0+$AP*0.179928}. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.179928 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms."
     }
   ],
   "player_observations": [],
