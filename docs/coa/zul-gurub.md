@@ -58,10 +58,10 @@ is the later Altar of Hir'eek screenshot. Venoxis has none yet.
 
 | boss (id) | checkpoint (x, y, z, o) |
 |---|---|
-| Mar'li (2) | -12314.134, -1649.9927, 130.26102, 1.57146 |
+| Mar'li (2) | -12314.134, -1649.9927, 130.26102, 1.0714598 |
 | Mandokir (6) | -12291.713, -1898.7659, 130.28117, 2.2026312 |
 | Arlokk (3) | -11535.33, -1622.0432, 71.32377, 6.2315106 |
-| Edge of Madness (9) | -11938.061, -1841.0674, 56.7112, 2.3741 |
+| Edge of Madness (9) | -11938.061, -1841.0674, 56.711193, 2.774149 |
 | Jeklik (0) | -12092.36, -1477.7301, 123.008354, 3.0606945 |
 | Jin'do (7) | -11589.544, -1324.3002, 77.482925, 1.1056631 |
 | Thekal (4) | -11716.114, -1903.292, 54.995417, 1.2230124 |
@@ -388,6 +388,6 @@ to it in the log.
       screenshots set a boundary. Jeklik has two: the first (-12239.66, -1680.64, Z 129.78) lies about 300 yards south
       of her cave home, beside Mar'li's, and the one labelled "Jeklik Checkpoint if you wipe" is on the Altar of
       Hir'eek path (-12092.36, -1477.7301, Z 123.008354); the latter is used.
-    - Mar'li's and Gri'lek's coordinates are blurred in the screenshots; their X and Y agree with the ZoneX/ZoneY lines
-      within 0.2 yards (WorldMapArea 793), and Z and the orientation are rounded to the legible digits.
+    - Mar'li's and Gri'lek's first screenshots were blurred, and their orientations were misread (1.57146 and
+      2.3741); the tester's sharper screenshots give 1.0714598 and 2.774149, and Gri'lek's Z 56.711193.
     - World boss maps 885-888 and 891 have no creature spawns, so their raid rules do nothing until content exists.

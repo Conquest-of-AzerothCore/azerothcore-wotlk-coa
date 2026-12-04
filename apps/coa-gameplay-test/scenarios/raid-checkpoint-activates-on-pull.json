@@ -7,9 +7,9 @@
     "instance's active checkpoint. The first pull of a boss with a registered checkpoint makes that checkpoint the",
     "active one, whether the raid then kills the boss or wipes, and turns the button on for everyone in the instance.",
     "Pulling an earlier boss again does not move it back. Positions are the tester's .gps screenshots: Jeklik",
-    "(-12092.36, -1477.7301), Jin'do (-11589.544, -1324.3002), Mar'li (-12314.134, -1649.9927, Z 130.26) and the",
-    "Edge of Madness (-11938.061, -1841.0674, Z 56.71). Leaving the raid turns the button off; coming back turns it",
-    "on again."
+    "(-12092.36, -1477.7301), Jin'do (-11589.544, -1324.3002), Mar'li (-12314.134, -1649.9927, Z 130.26, O 1.07)",
+    "and the Edge of Madness (-11938.061, -1841.0674, Z 56.71, O 2.77). Leaving the raid turns the button off; coming",
+    "back turns it on again."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -329,6 +329,14 @@
       "max": 132.261
     },
     {
+      "action": "assert",
+      "label": "DISCRIMINATING: facing the tester's Mar'li orientation",
+      "actor": "partner",
+      "metric": "position_o",
+      "min": 1.0215,
+      "max": 1.1215
+    },
+    {
       "action": "command",
       "label": "The Edge of Madness's fight starts for the first time",
       "actor": "raider",
@@ -387,6 +395,14 @@
       "metric": "position_z",
       "min": 54.711,
       "max": 58.711
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: facing the tester's Edge of Madness orientation",
+      "actor": "partner",
+      "metric": "position_o",
+      "min": 2.7241,
+      "max": 2.8241
     },
     {
       "action": "teleport",
