@@ -159,7 +159,8 @@ class aura_ascension_barbarian_event : public AuraScript
         Unit* other = event.GetActionTarget();
         if (ale)
             return outgoing && Direct(event) &&
-                (event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK) && other != owner;
+                (event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK) &&
+                GetCaster() && other && other != owner && other->IsAlive();
         switch (id)
         {
             case 707389: return outgoing && Direct(event) && critical && Family(info, 0, 1024);
@@ -328,7 +329,7 @@ class aura_ascension_barbarian_event : public AuraScript
             case 573224:
             case 573225:
             case 573077:
-                if (Unit* caster = GetCaster())
+                if (Unit* caster = GetCaster(); caster && other && other->IsAlive())
                 {
                     uint32 child = GetSpellInfo()->Effects[EFFECT_0].TriggerSpell;
                     SpellInfo const* helper = sSpellMgr->GetSpellInfo(child);
@@ -336,7 +337,7 @@ class aura_ascension_barbarian_event : public AuraScript
                         helper ? helper->Effects[EFFECT_0].CalcValue(caster) : 0;
                     int32 value = base + int32(caster->GetTotalAttackPowerValue(BASE_ATTACK) * 0.2f);
                     owner->CastCustomSpell(805785, SPELLVALUE_BASE_POINT0, value, other,
-                        TRIGGERED_FULL_MASK, nullptr, GetEffect(EFFECT_0), caster->GetGUID());
+                        TRIGGERED_FULL_MASK, nullptr, GetEffect(EFFECT_0), owner->GetGUID());
                 }
                 break;
             default: break;

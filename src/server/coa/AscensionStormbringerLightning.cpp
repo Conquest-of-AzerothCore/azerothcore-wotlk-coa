@@ -27,7 +27,9 @@ enum StormbringerLightningSpells : uint32
     SPELL_CALL_LIGHTNING = 500040,
     SPELL_ELECTROCUTE_FIRST_RANK = 801844,
     SPELL_VOLT_FIRST_RANK = 500928,
-    SPELL_VOLT_HIGH_VOLTAGE = 500936
+    SPELL_VOLT_HIGH_VOLTAGE = 500936,
+    SPELL_BODY_OF_LIGHTNING = 500041,
+    SPELL_BODY_OF_LIGHTNING_DAMAGE = 800406
 };
 
 class stormbringer_lightning_procs : public AllSpellScript
@@ -140,10 +142,44 @@ class spell_ascension_eye_of_the_storm_pulse : public SpellScript
         OnCast += SpellCastFn(spell_ascension_eye_of_the_storm_pulse::ClearDeadAnchor);
     }
 };
+
+class aura_ascension_body_of_lightning : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_body_of_lightning);
+
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({SPELL_BODY_OF_LIGHTNING_DAMAGE});
+    }
+
+    bool CheckProc(ProcEventInfo& eventInfo)
+    {
+        Unit* ally = GetTarget();
+        Unit* victim = ally == eventInfo.GetActor() ? eventInfo.GetActionTarget() : eventInfo.GetActor();
+        return ally && victim && victim != ally && victim->IsAlive();
+    }
+
+    void HandleProc(AuraEffect const* aurEff, ProcEventInfo& eventInfo)
+    {
+        PreventDefaultAction();
+        Unit* ally = GetTarget();
+        Unit* victim = ally == eventInfo.GetActor() ? eventInfo.GetActionTarget() : eventInfo.GetActor();
+        if (ally && victim && victim != ally && victim->IsAlive())
+            ally->CastSpell(victim, SPELL_BODY_OF_LIGHTNING_DAMAGE, true, nullptr, aurEff, ally->GetGUID());
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_body_of_lightning::CheckProc);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_body_of_lightning::HandleProc, EFFECT_0,
+            SPELL_AURA_PROC_TRIGGER_SPELL);
+    }
+};
 }
 
 void AddSC_AscensionStormbringerLightning()
 {
     new stormbringer_lightning_procs();
     RegisterSpellScript(spell_ascension_eye_of_the_storm_pulse);
+    RegisterSpellScript(aura_ascension_body_of_lightning);
 }

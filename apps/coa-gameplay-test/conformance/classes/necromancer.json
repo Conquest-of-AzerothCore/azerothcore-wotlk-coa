@@ -3481,6 +3481,32 @@
     {"spell": 805040, "name": "Animate: Skeletal Archer (archers last)", "kind": "metric_delta", "variant": "archers_last", "label_suffix": "archers_last", "quote": "to aid you in combat for $500330d.", "expected": 3, "before_expected": 0, "trigger_spell": 805040, "target": "caster", "cast_in_before": false, "expire_ms": 500, "wait_ms": 14500, "metric": "owned_creature_count", "fields": {"entry": 50076}, "observe_source": "Animate: Skeletal Archer 805040 (instant, RecoveryTime 30000) Effect[0] 64 triggers 500330: SUMMON 50076, BasePoints 2 + 1 = 3 (${$500330m1}), DurationIndex 8 (15000 ms, $500330d). Owned living 50076 counted 14500 ms after a real cast: still 3; before (control, no cast): 0."},
     {"spell": 805040, "name": "Animate: Skeletal Archer (archers end)", "kind": "metric_delta", "variant": "archers_end", "label_suffix": "archers_end", "quote": "to aid you in combat for $500330d.", "expected": 0, "before_expected": 0, "trigger_spell": 805040, "target": "caster", "cast_in_before": false, "expire_ms": 500, "wait_ms": 15500, "metric": "owned_creature_count", "fields": {"entry": 50076}, "observe_source": "Animate: Skeletal Archer 805040 (instant, RecoveryTime 30000) Effect[0] 64 triggers 500330: SUMMON 50076, BasePoints 2 + 1 = 3 (${$500330m1}), DurationIndex 8 (15000 ms, $500330d). Owned living 50076 counted 15500 ms after a real cast: 0 (gone); with archers_last the end lies in (14500, 15500] ms, 15 sec; before (control, no cast): 0."},
     {
+      "spell": 504868,
+      "name": "Command: Undead (no Skeletal Archer command cast)",
+      "kind": "metric_delta",
+      "variant": "no_skeletal_archer_command",
+      "label_suffix": "no_skeletal_archer_command",
+      "quote": "Refer to individual Raise spells for their Command effect.",
+      "expected": 0,
+      "before_expected": 0,
+      "trigger_spell": 504868,
+      "target": "dummy",
+      "setup_casts": [
+        805040
+      ],
+      "setup_target": "caster",
+      "setup_only_after": true,
+      "setup_wait_ms": 1600,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 801516,
+        "entry": 50076
+      },
+      "observe_source": "Scope arm (issue #14830): Command: Undead 504868 reads 'Refer to individual Raise spells for their Command effect.' Animate: Skeletal Archer 805040 ('Animate 3 Skeletal Archers to aid you in combat for 15 sec.') has no Command clause; Command: Skeletal Archers 504319 and Command: Skeletal Archer 801516 are unobtainable (coa-obtainable: NOT FOUND) and have 0 events across all 186 live Ascension combat logs (454 casts of 805040, 28,032 casts of Skeletal Arrow 800609, 30,413 hits of Command: Skeletal Warriors 570042). Control phase casts 504868 at the dummy without Archers (0); treatment phase casts Animate: Skeletal Archer 805040 at the caster (1600 ms settle past GCD) and then Command: Undead 504868 at the dummy, reading 801516 SMSG_SPELL_GO from entry 50076 2000 ms later: expected 0 in both phases."
+    },
+    {
       "spell": 704713,
       "name": "Lich Commander (Command cost)",
       "kind": "cost_gate",

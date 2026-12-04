@@ -1,0 +1,642 @@
+{
+  "schema": 1,
+  "name": "Mythic dungeon loot, missing boss templates, and Edrim Skysong missing items",
+  "contract": [
+    "Verifies the SQL fixes in rev_20261204_10_mythic_dungeon_loot_and_edrim.sql: Stockade Mythic bosses (201663, 201696, 201717), Bazzalan (111519, 211519), Maraudos (113739, 213739), Gahz'rilla (107273, 207273), Veng (213738), and the 7 dungeon rare/mini-bosses all carry rare+ gear drops in creature_loot_template; live Mythic kills in Stockade, Ragefire Chasm, Maraudon, and Zul'Farrak drop one Mythic item (item level 64); and Edrim Skysong (416000) sells the added Vaults/Road, Gordok Tribute, Shared Loot, and Sever Mythic items at the expected slot ExtendedCosts."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "myth",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "buyer",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "edrim",
+      "owner": "buyer",
+      "entry": 416000,
+      "distance": 2,
+      "faction": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Dextren Ward (201663) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 201663,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Targorr the Dread (201696) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 201696,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Hamhock (201717) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 201717,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Bazzalan (111519) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 111519,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Bazzalan (211519) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 211519,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Captain Midwinter (203872) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 203872,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Brightwing (205912) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 205912,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Roogug (206168) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 206168,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Lorgus Jett (212902) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 212902,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Spawn of Hakkar (205708) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 205708,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Ruuzlu (207797) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 207797,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Sandarr Dunereaver (210080) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 210080,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Veng (213738) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 213738,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Maraudos (113739) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 113739,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Maraudos (213739) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 213739,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Gahz'rilla (107273) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 107273,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Gahz'rilla (207273) drops rare+ gear",
+      "actor": "myth",
+      "metric": "creature_loot_quality_rate",
+      "entry": 207273,
+      "min": 95,
+      "max": 100
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "buyer",
+      "target": "edrim",
+      "label": "Speak to Edrim Skysong"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "buyer",
+      "option": 3,
+      "label": "Purchase Items"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "buyer",
+      "option": 0,
+      "label": "Open Head list"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vaults/Road Withered Faith Cowl (277945) is on Edrim Head list",
+      "actor": "buyer",
+      "metric": "vendor_extended_cost",
+      "item": 277945,
+      "equals": 11105,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Gordok Tribute Scarab Plate Helm (248273) is on Edrim Head list",
+      "actor": "buyer",
+      "metric": "vendor_extended_cost",
+      "item": 248273,
+      "equals": 11105,
+      "within_ms": 3000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "buyer",
+      "target": "edrim",
+      "label": "Speak to Edrim Skysong for Rings"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "buyer",
+      "option": 3,
+      "label": "Purchase Items"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "buyer",
+      "option": 14,
+      "label": "Open Rings list"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Gordok Tribute Tarnished Elven Ring (248467) is on Edrim Rings list",
+      "actor": "buyer",
+      "metric": "vendor_extended_cost",
+      "item": 248467,
+      "equals": 11095,
+      "within_ms": 3000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "buyer",
+      "target": "edrim",
+      "label": "Speak to Edrim Skysong for Gloves"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "buyer",
+      "option": 3,
+      "label": "Purchase Items"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "buyer",
+      "option": 10,
+      "label": "Open Gloves list"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Shared Loot The Frozen Clutch (1623170) is on Edrim Gloves list",
+      "actor": "buyer",
+      "metric": "vendor_extended_cost",
+      "item": 1623170,
+      "equals": 11085,
+      "within_ms": 3000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "buyer",
+      "target": "edrim",
+      "label": "Speak to Edrim Skysong for Two-Hand"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "buyer",
+      "option": 3,
+      "label": "Purchase Items"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "buyer",
+      "option": 7,
+      "label": "Open Two-Hand list"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sever's The Axe of Severing (1623171) is on Edrim Two-Hand list",
+      "actor": "buyer",
+      "metric": "vendor_extended_cost",
+      "item": 1623171,
+      "equals": 11240,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "myth",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "myth",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "myth",
+      "map": 34,
+      "x": 54.23,
+      "y": 0.28,
+      "z": -18.34,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Stormwind Stockade on Mythic",
+      "actor": "myth",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "myth",
+      "entry": 1663,
+      "as": "dextren",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dextren Ward uses Mythic template 201663",
+      "actor": "myth",
+      "metric": "nearby_creature_template",
+      "entry": 1663,
+      "equals": 201663
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "myth",
+      "entry": 1663,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "dextren",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "myth",
+      "target": "dextren"
+    },
+    {
+      "action": "assert",
+      "label": "Dextren Ward (Mythic) drops one Epic item",
+      "actor": "myth",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dextren Ward (Mythic) drops ilvl 64-70 gear",
+      "actor": "myth",
+      "metric": "loot_gear_item_level",
+      "min": 64,
+      "max": 70
+    },
+    {
+      "action": "close_loot",
+      "actor": "myth"
+    },
+    {
+      "action": "teleport",
+      "actor": "myth",
+      "map": 389,
+      "x": 3.81,
+      "y": -14.82,
+      "z": -17.84,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ragefire Chasm on Mythic",
+      "actor": "myth",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "myth",
+      "entry": 11519,
+      "as": "bazzalan",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Bazzalan uses Mythic template 211519",
+      "actor": "myth",
+      "metric": "nearby_creature_template",
+      "entry": 11519,
+      "equals": 211519
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "myth",
+      "entry": 11519,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "bazzalan",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "myth",
+      "target": "bazzalan"
+    },
+    {
+      "action": "assert",
+      "label": "Bazzalan (Mythic) drops one Epic item",
+      "actor": "myth",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bazzalan (Mythic) drops ilvl 64-70 gear",
+      "actor": "myth",
+      "metric": "loot_gear_item_level",
+      "min": 64,
+      "max": 70
+    },
+    {
+      "action": "close_loot",
+      "actor": "myth"
+    },
+    {
+      "action": "teleport",
+      "actor": "myth",
+      "map": 349,
+      "x": 1019.69,
+      "y": -458.31,
+      "z": -43.43,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Maraudon on Mythic",
+      "actor": "myth",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "myth",
+      "entry": 13739,
+      "as": "maraudos",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Maraudos uses Mythic template 213739",
+      "actor": "myth",
+      "metric": "nearby_creature_template",
+      "entry": 13739,
+      "equals": 213739
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "myth",
+      "entry": 13739,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "maraudos",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "myth",
+      "target": "maraudos"
+    },
+    {
+      "action": "assert",
+      "label": "Maraudos (Mythic) drops one Epic item",
+      "actor": "myth",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Maraudos (Mythic) drops ilvl 64-70 gear",
+      "actor": "myth",
+      "metric": "loot_gear_item_level",
+      "min": 64,
+      "max": 70
+    },
+    {
+      "action": "close_loot",
+      "actor": "myth"
+    },
+    {
+      "action": "teleport",
+      "actor": "myth",
+      "map": 209,
+      "x": 1690.91,
+      "y": 1216.6,
+      "z": 8.88,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Zul'Farrak on Mythic",
+      "actor": "myth",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "summon",
+      "actor": "myth",
+      "entry": 7273,
+      "as": "gahzrilla",
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Gahz'rilla uses Mythic template 207273",
+      "actor": "myth",
+      "metric": "nearby_creature_template",
+      "entry": 7273,
+      "equals": 207273
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "myth",
+      "entry": 7273,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "gahzrilla",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "myth",
+      "target": "gahzrilla"
+    },
+    {
+      "action": "assert",
+      "label": "Gahz'rilla (Mythic) drops one Epic item",
+      "actor": "myth",
+      "metric": "loot_count",
+      "quality": 4,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Gahz'rilla (Mythic) drops ilvl 64 gear",
+      "actor": "myth",
+      "metric": "loot_gear_item_level",
+      "min": 64,
+      "max": 64
+    },
+    {
+      "action": "close_loot",
+      "actor": "myth"
+    }
+  ]
+}

@@ -392,7 +392,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == PotionThistle || id == SplashThistle || id == ConcoctionsBuff || id == Devotion || id == BottleLink)
         dummy(EFFECT_0);
-    if (id == ThistleHeal || id == FrenzyHeal || id == ConcoctionsHeal)
+    if (id == FrenzyHeal || id == ConcoctionsHeal)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_HEAL;
         info->Effects[EFFECT_0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);

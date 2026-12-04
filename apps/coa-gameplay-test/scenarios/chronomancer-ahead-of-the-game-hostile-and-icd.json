@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Ahead of the Game requires hostile damage targets and 500 ms ICD",
+  "contract": [
+    "Ahead of the Game 560948 enforces a 500 ms Cooldown while preserving PROC_ATTR_TRIGGERED_CAN_PROC and",
+    "requires a hostile non-self victim on damage events. Hellfire 1949 periodic self-damage fails the",
+    "hostile check; triggered Gravity Bomb 801282 (Chaos Omen 706063) hitting three clustered dummies at",
+    "once is capped by the 500 ms ICD to one 592009 proc; a self Epoch 504575 heal after 700 ms procs a",
+    "second stack; and pure triggered heal Infinite Shield 520458 (from self-damage 19806, itself",
+    "rejected by victim != owner) proves PROC_ATTR_TRIGGERED_CAN_PROC remains active on 560948."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 80,
+      "dx": 15.0,
+      "dy": 0.0,
+      "health": 5000000,
+      "stationary": true
+    },
+    {
+      "id": "d2",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 80,
+      "dx": 16.0,
+      "dy": 0.0,
+      "health": 5000000,
+      "stationary": true
+    },
+    {
+      "id": "d3",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 80,
+      "dx": 17.0,
+      "dy": 0.0,
+      "health": 5000000,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn settle", "ms": 3000 },
+    { "action": "learn", "actor": "chrono", "spell": 560948 },
+    { "action": "learn", "actor": "chrono", "spell": 1949 },
+    { "action": "learn", "actor": "chrono", "spell": 501820 },
+    { "action": "learn", "actor": "chrono", "spell": 504575 },
+    { "action": "assert", "actor": "chrono", "metric": "spell_proc_cooldown_ms", "spell": 560948, "equals": 500 },
+    { "action": "snapshot", "actor": "chrono", "metric": "spell_cast_count", "spell": 592009, "save_as": "aotg_cast_before" },
+    { "action": "snapshot", "actor": "chrono", "metric": "spell_damage_count", "spell": 1949, "periodic": true, "target": "chrono", "save_as": "hf_self_before" },
+    { "action": "snapshot", "actor": "chrono", "metric": "spell_damage_count", "spell": 5857, "target": "d1", "save_as": "hf_d1_before" },
+    { "action": "cast", "actor": "chrono", "spell": 1949 },
+    {
+      "action": "assert",
+      "label": "Hellfire deals periodic self-damage without hitting distant dummies",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 1949,
+      "periodic": true,
+      "target": "chrono",
+      "relative_to": "hf_self_before",
+      "min": 2,
+      "within_ms": 4000
+    },
+    { "action": "set_moving", "label": "Interrupt Hellfire channel", "actor": "chrono", "enabled": true },
+    { "action": "wait", "ms": 200 },
+    { "action": "set_moving", "actor": "chrono", "enabled": false },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 5857,
+      "target": "d1",
+      "relative_to": "hf_d1_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Self-damage from Hellfire does not proc Ahead of the Game",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 592009,
+      "relative_to": "aotg_cast_before",
+      "equals": 0
+    },
+    { "action": "assert", "actor": "chrono", "metric": "aura_stacks", "spell": 592009, "equals": 0 },
+    { "action": "set_power", "actor": "chrono", "power": 0, "value": 2000 },
+    { "action": "set_aura", "actor": "chrono", "spell": 706063, "stacks": 1 },
+    { "action": "snapshot", "actor": "chrono", "metric": "spell_damage_count", "spell": 801282, "save_as": "gb_before" },
+    { "action": "cast", "actor": "chrono", "spell": 501820, "target": "d1" },
+    {
+      "action": "assert",
+      "label": "Triggered Gravity Bomb explosion hits all three clustered dummies",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 801282,
+      "relative_to": "gb_before",
+      "equals": 3,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "500 ms ICD limits three simultaneous triggered hits to one Ahead of the Game stack",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 592009,
+      "relative_to": "aotg_cast_before",
+      "equals": 1
+    },
+    { "action": "assert", "actor": "chrono", "metric": "aura_stacks", "spell": 592009, "equals": 1 },
+    { "action": "wait", "label": "Clear 500 ms ICD before 1000 ms while preserving 592009", "ms": 700 },
+    { "action": "set_power", "actor": "chrono", "power": 0, "value": 2000 },
+    { "action": "set_health", "actor": "chrono", "value": 20000, "maximum": 100000 },
+    { "action": "snapshot", "actor": "chrono", "metric": "spell_heal_count", "spell": 504575, "save_as": "epoch_before" },
+    { "action": "cast", "actor": "chrono", "spell": 504575, "target": "chrono" },
+    {
+      "action": "assert",
+      "label": "Positive control: self Epoch heal procs Ahead of the Game right after 700 ms (> 500 ms ICD)",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "relative_to": "epoch_before",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 592009,
+      "relative_to": "aotg_cast_before",
+      "equals": 2
+    },
+    { "action": "assert", "actor": "chrono", "metric": "aura_stacks", "spell": 592009, "equals": 2 },
+    { "action": "learn", "actor": "chrono", "spell": 520457 },
+    { "action": "learn", "actor": "chrono", "spell": 19806 },
+    { "action": "set_power", "actor": "chrono", "power": 0, "value": 2000 },
+    { "action": "cast", "actor": "chrono", "spell": 520457 },
+    { "action": "assert", "actor": "chrono", "metric": "aura", "spell": 520457, "equals": 1, "within_ms": 2000 },
+    { "action": "wait", "label": "Clear GCD and ICD", "ms": 1600 },
+    { "action": "set_health", "actor": "chrono", "value": 20000, "maximum": 100000 },
+    { "action": "snapshot", "actor": "chrono", "metric": "spell_heal_count", "spell": 520458, "save_as": "is_before" },
+    { "action": "cast", "actor": "chrono", "spell": 19806 },
+    {
+      "action": "assert",
+      "label": "Pure triggered heal Infinite Shield 520458 fires without non-triggered ticks",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 520458,
+      "relative_to": "is_before",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Triggered 520458 procs Ahead of the Game via preserved PROC_ATTR_TRIGGERED_CAN_PROC",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 592009,
+      "relative_to": "aotg_cast_before",
+      "equals": 3
+    },
+    { "action": "assert", "actor": "chrono", "metric": "aura_stacks", "spell": 592009, "equals": 3 }
+  ]
+}
