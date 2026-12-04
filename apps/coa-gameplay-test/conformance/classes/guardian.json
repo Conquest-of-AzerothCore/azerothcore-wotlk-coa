@@ -9934,6 +9934,49 @@
           "caster"
         ]
       ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653277,
+      "trigger_spell": 653277,
+      "trigger_target_item": 17190,
+      "cast_in_before": false,
+      "target": "caster",
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "name": "Weighted Reinforcement (temporary enchant on the shield)",
+      "variant": "shield_enchant",
+      "label_suffix": "shield_enchant",
+      "quote": "Reinforce your shield with heavy alloys,",
+      "metric": "item_enchantment",
+      "fields": {
+        "item": 17190,
+        "slot": 1
+      },
+      "before_expected": 0,
+      "expected": 1017,
+      "tolerance": 0,
+      "observe_source": "653277 Weighted Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1017, Targets 16 (item), CastingTimeIndex 14 (3000 ms) (Spell.dbc). A real cast at the worn off-hand shield Ornate Buckler 17190 (Vanguard weapon set) through trigger_target_item (ADR 1541); the before phase does not cast. item_enchantment reads the shield's temporary enchantment slot 1 (TEMP_ENCHANTMENT_SLOT): 0 before, 1017 after."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653277,
+      "trigger_spell": 653277,
+      "trigger_target_item": 17190,
+      "cast_in_before": false,
+      "target": "caster",
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "name": "Weighted Reinforcement (attack power from the shield enchant)",
+      "variant": "ap_pct",
+      "label_suffix": "ap_pct",
+      "quote": "Reinforce your shield with heavy alloys, increasing your attack power by $653409s1%,",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 408,
+      "expected": 448.8,
+      "tolerance": 1.5,
+      "observe_source": "653277 Weighted Reinforcement: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1017, Targets 16 (item), CastingTimeIndex 14 (3000 ms) (Spell.dbc). A real cast at the worn off-hand shield Ornate Buckler 17190 (Vanguard weapon set) through trigger_target_item (ADR 1541); the before phase does not cast. 653409 Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT BasePoints 9 + 1 = 10% ($653409s1) (Spell.dbc), reached through the enchant 1017 on the worn shield; the caster's attack power 408 before, 408 x 1.10 = 448.8 after."
     }
   ],
   "player_observations": [],
