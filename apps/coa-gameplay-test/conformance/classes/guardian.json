@@ -12903,6 +12903,370 @@
       "void_on_cast_failure": true,
       "observe_source": "705320 Field Commander: the Standard of Recovery 500260 triggers 562374 on enemies in radius index 23 (Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints -16 + 1 = -15% = $s1). The stock aura applies -15 as an attack time of 2000 x 1.15 = 2300 ms (ApplyAttackTimePercentMod with a negative amount multiplies by 1 + 15/100). The dummy's main-hand attack time read before and after.",
       "measure_actor": "dummy"
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 501548,
+      "name": "Battle Rush 501548 (the stun lasts 1 sec)",
+      "variant": "stun_duration",
+      "label_suffix": "stun_duration",
+      "quote": "and stunning them for $d.",
+      "expected_ms": 1000,
+      "applied_aura": 501548,
+      "target": "dummy",
+      "cast_spell": 501548,
+      "cast_target": "dummy",
+      "caster_auras": [
+        803417
+      ],
+      "dummy_distance": 15,
+      "observe_source": "501548 Battle Rush Effect[2] SPELL_EFFECT_APPLY_AURA aura 12 SPELL_AURA_MOD_STUN at the enemy target, DurationIndex 36 = SpellDuration.dbc 1000 ms (the tooltip's $d); CasterAuraSpell 803417 (Assault Formation) set by harness; the charge needs the 8 to 25 yd range of range index 95, so the dummy stands 15 yd away. The aura on the dummy is read at the DBC end and after it."
+    },
+    {
+      "kind": "cast_applies_aura",
+      "spell": 803895,
+      "name": "Guard 803895 (the block aura on the caster lasts 5 sec)",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "expected_ms": 5000,
+      "applied_aura": 803895,
+      "target": "caster",
+      "cast_spell": 803895,
+      "cast_target": "ally",
+      "caster_auras": [
+        800317
+      ],
+      "observe_source": "803895 Guard Effect[2] SPELL_EFFECT_APPLY_AURA aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE at the caster, DurationIndex 28 = SpellDuration.dbc 5000 ms (the tooltip's $d); CasterAuraSpell 800317 (Tower Formation) set by harness; cast at the grouped ally. The aura on the caster is read at the DBC end and after it."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 707704,
+      "quote": "dealing ${$m2+0+$AP*.33} Physical damage",
+      "observe_spell": 707704,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Shield of Denial (attack power term 0.33)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.33,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            800317,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            800317,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.33,
+        "source": "tooltip ${$m2+0+$AP*.33} of Shield of Denial 707704",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Shield of Denial (attack power term 0.33): tooltip ${$m2+0+$AP*.33}. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value; the per-hit difference of non-critical hits at the dummy is 0.33 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (Spear Throw 572145 ap_slope design). Spell penetration 823764 in both arms.",
+      "dummy_distance": 14
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 573292,
+      "quote": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.355} Physical damage.",
+      "observe_spell": 573292,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Pulverize (attack power term 0.355)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.355,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.355,
+        "source": "tooltip ${$m1+0+$AP*0.355} of Pulverize 573292",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "armor": true
+      },
+      "expected_source": "Pulverize (attack power term 0.355): tooltip ${$m1+0+$AP*0.355}. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment) at one block value; the per-hit difference of non-critical hits at the dummy is 0.355 x the read attack-power difference x the damage-done factor read before every cast, scaled by the armor reduction read at the dummy (Spear Throw 572145 ap_slope design). Spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 803895,
+      "name": "Guard (the block aura on the caster lasts 5 sec)",
+      "kind": "metric_delta",
+      "variant": "guard_duration",
+      "label_suffix": "guard_duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 803895,
+      "gate_spell": 803895,
+      "target": "ally",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803895
+      },
+      "before_expected": 0,
+      "expected": 4700,
+      "expected_gain": 4700,
+      "tolerance": 400,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803895 Guard Effect[2] aura 253 SPELL_AURA_MOD_BLOCK_CRIT_CHANCE at the caster, DurationIndex 28 = SpellDuration.dbc 5000 ms (the tooltip's $d). Tower Formation 800317 set (Guard's CasterAuraSpell), a real Guard at the grouped ally 12 yd away (the charge needs 8 to 25 yd), aura_duration_ms of 803895 on the caster read 300 ms after the cast: 5000 - 300.",
+      "measure_actor": "caster",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 12
+      },
+      "relocate_before_trigger": {
+        "dx": -12
+      },
+      "setup_actor_aura": 800317,
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 804723,
+      "name": "Call To Arms (a summon request reaches the grouped ally)",
+      "kind": "metric_delta",
+      "variant": "summon_pending",
+      "label_suffix": "summon_pending",
+      "quote": "Summon a party or raid member to your location.",
+      "trigger_spell": 804723,
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "summon_pending",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_in_before": false,
+      "observe_source": "Call To Arms 804723 (CastingTimeIndex 6 = 5000 ms) Effect[0] SPELL_EFFECT_SUMMON_PLAYER on a party or raid member: the pending summon of the grouped ally reads 0 before the cast and 1 once the cast has ended (the Knight of Xoroth Drag Through Hell 804773 design).",
+      "select_ally": "ally"
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (mounted movement speed of the caster)",
+      "kind": "metric_delta",
+      "variant": "speed_caster",
+      "label_suffix": "speed_caster",
+      "quote": "Increases mounted movement speed of all party and raid members within $a1 yds by $s1% for $d.",
+      "trigger_spell": 804691,
+      "gate_spell": 804691,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.6,
+      "expected": 2.4,
+      "expected_gain": 0.7999999999999998,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804691 Cavalry Charge Effect[0] aura 172 SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK BasePoints 49 + 1 = 50 ($s1), radius index 23 = 40 yd ($a1), MaxAffectedTargets 5, DurationIndex 1 = 10000 ms. The mounted unit has the generic ground mount aura 458 (Brown Horse) set by harness; run_speed_rate read before and after a real Cavalry Charge.",
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (mounted movement speed of a grouped ally inside 40 yd)",
+      "kind": "metric_delta",
+      "variant": "speed_ally_in",
+      "label_suffix": "speed_ally_in",
+      "quote": "Increases mounted movement speed of all party and raid members within $a1 yds by $s1% for $d.",
+      "trigger_spell": 804691,
+      "gate_spell": 804691,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.6,
+      "expected": 2.4,
+      "expected_gain": 0.7999999999999998,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804691 Cavalry Charge Effect[0] aura 172 SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK BasePoints 49 + 1 = 50 ($s1), radius index 23 = 40 yd ($a1), MaxAffectedTargets 5, DurationIndex 1 = 10000 ms. The mounted unit has the generic ground mount aura 458 (Brown Horse) set by harness; run_speed_rate read before and after a real Cavalry Charge. The ally stands 38 yd away.",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            458,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 38,
+            "expected": 38,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 38 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 38
+      },
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "cast_in_before": false
+    },
+    {
+      "spell": 804691,
+      "name": "Cavalry Charge (mounted movement speed of a grouped ally outside 40 yd)",
+      "kind": "metric_delta",
+      "variant": "speed_ally_out",
+      "label_suffix": "speed_ally_out",
+      "quote": "Increases mounted movement speed of all party and raid members within $a1 yds by $s1% for $d.",
+      "trigger_spell": 804691,
+      "gate_spell": 804691,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.6,
+      "expected": 1.6,
+      "expected_gain": 0.0,
+      "tolerance": 0.01,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804691 Cavalry Charge Effect[0] aura 172 SPELL_AURA_MOD_MOUNTED_SPEED_NOT_STACK BasePoints 49 + 1 = 50 ($s1), radius index 23 = 40 yd ($a1), MaxAffectedTargets 5, DurationIndex 1 = 10000 ms. The mounted unit has the generic ground mount aura 458 (Brown Horse) set by harness; run_speed_rate read before and after a real Cavalry Charge. The ally stands 45 yd away (probes: an ally at 41 and 42 yd receives the aura, at 44, 46, 50, 60, 75 and 90 yd does not: the area search adds the units' bounding reach to the 40 yd radius, as Fearless 505199 showed for 10 yd).",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            458,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 45,
+            "expected": 45,
+            "tolerance": 1,
+            "source": "ally_offsets moves the ally 45 yd along x from the caster"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 45
+      },
+      "setup_actor_aura": 458,
+      "cast_power": 100,
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
