@@ -8620,6 +8620,21 @@
       "void_on_cast_failure": true,
       "observe_source": "503631 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -30001 + 1 = -30000 ms ($/1000;s1 = 30 s), EffectSpellClassMask[1] 8388608 = SpellFamilyFlags[1] of Cavalry Charge 804691 (RecoveryTime 90000). Remaining cooldown read 500 ms after a real cast, before and after a learn.",
       "cast_power": 100
+    },
+    {
+      "spell": 504159,
+      "name": "Spirit of Battle (group stack cap with Clear Skies 500069)",
+      "kind": "group_stack_cap",
+      "variant": "group_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 500069,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.01,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "observe_source": "data/sql/updates/pending_db_world/rev_20260908_05_guardian_completion.sql:365-377 spell_group 2000183 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT; SpellMgr.cpp aura 333) groups Spirit of Battle 504159 (+1%, Effect[0] aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT) with Clear Skies 500069 (+1%, Effect[0] aura 333). spell_hit_chance is read baseline, after learning 504159 alone (+1.0) and after also learning 500069 (stays +1.0, not +2.0; relation additive, tolerance 0.01). 500069 is learned as fixture only (same entry shape as Blood Mage Invigorated Flesh 704632)."
     }
   ],
   "player_observations": [],
