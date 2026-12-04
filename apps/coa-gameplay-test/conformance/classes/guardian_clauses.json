@@ -1998,9 +1998,16 @@
     "spell": 524932,
     "clause": "Auto attacks now have a $h% chance to strike an additional time",
     "labels": [
+      "524932 proc_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lot-d122/verdicts/f5p1",
+    "dropped_labels": [
       "524932 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The proc_rate label reads the same $h the dropped data label read from the DBC (802295 row precedent); the extra swing no longer rolls the proc (owner Q-gd-12 B, ADR conformance/guardian/0010)."
   },
   {
     "spell": 524932,
