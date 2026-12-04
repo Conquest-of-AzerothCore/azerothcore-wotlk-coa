@@ -5563,7 +5563,9 @@ private:
         }
         if (metric == "spawn_respawn_remaining")
         {
-            time_t const respawn = player->GetMap()->GetCreatureRespawnTime(step.get<uint32>("spawn"));
+            SpawnObjectType const type = step.get<std::string>("spawn_type", "creature") == "gameobject"
+                ? SPAWN_TYPE_GAMEOBJECT : SPAWN_TYPE_CREATURE;
+            time_t const respawn = player->GetMap()->GetRespawnTime(type, step.get<uint32>("spawn"));
             return std::max<time_t>(0, respawn - GameTime::GetGameTime().count());
         }
         if (metric == "nearest_creature_distance")

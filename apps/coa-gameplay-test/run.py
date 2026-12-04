@@ -592,6 +592,10 @@ def validate_placement_metric(step, where, player_ids):
         require(step['actor'] in player_ids, f'{where}: spawn placement metric needs a player')
         number(step.get('guid'), f'{where}.guid', 1, 2**32 - 1, True)
         require(step.get('spawn_type') in SPAWN_TYPES, f'{where}: spawn_type must be creature or gameobject')
+    elif metric == 'spawn_respawn_remaining':
+        require('guid' not in step, f'{where}: guid only applies to spawn placement metrics')
+        require(step.get('spawn_type', 'creature') in SPAWN_TYPES,
+                f'{where}: spawn_type must be creature or gameobject')
     else:
         require(not {'guid', 'spawn_type'} & step.keys(), f'{where}: guid and spawn_type only apply to spawn metrics')
     if metric in POINT_PLACEMENT_METRICS:
