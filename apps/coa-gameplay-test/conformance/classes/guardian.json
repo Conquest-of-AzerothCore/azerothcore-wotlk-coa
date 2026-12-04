@@ -8165,6 +8165,192 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "704526 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN) BasePoints -60001 + 1 = -60000 ms ($/1000;s1 = 60 s), EffectSpellClassMask[0] 4194304 = SpellFamilyFlags of Hero's March 801774 (RecoveryTime 120000). Remaining cooldown read 500 ms after a real cast, before and after a learn."
+    },
+    {
+      "spell": 704420,
+      "name": "Voice of an Angel (resets the cooldown of Hero's March)",
+      "kind": "metric_delta",
+      "variant": "reset_march",
+      "label_suffix": "reset_march",
+      "quote": "Sing a beautiful song, instantly resetting the cooldown of Liberation, Harrowing Melody, and Hero's March.",
+      "trigger_spell": 704420,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801774
+      },
+      "before_expected": 119500,
+      "expected": 0,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704420 Voice of an Angel Effect[0..2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN with MiscValue 801774 and MiscValueB 1 on the caster (Spell.dbc). Hero's March is cast for real in both phases (setup cast), then Voice of an Angel is cast in the after phase only: the remaining cooldown reads about 120000 ms in the uncast before phase and 0 after the cast. ",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        801774
+      ]
+    },
+    {
+      "spell": 704420,
+      "name": "Voice of an Angel (resets the cooldown of Liberation)",
+      "kind": "metric_delta",
+      "variant": "reset_liberation",
+      "label_suffix": "reset_liberation",
+      "quote": "Sing a beautiful song, instantly resetting the cooldown of Liberation, Harrowing Melody, and Hero's March.",
+      "trigger_spell": 704420,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803963
+      },
+      "before_expected": 119500,
+      "expected": 0,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704420 Voice of an Angel Effect[0..2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN with MiscValue 803963 and MiscValueB 1 on the caster (Spell.dbc). Liberation is cast for real in both phases (setup cast), then Voice of an Angel is cast in the after phase only: the remaining cooldown reads about 120000 ms in the uncast before phase and 0 after the cast. ",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        803963
+      ],
+      "setup_wait_ms": 1600
+    },
+    {
+      "spell": 704420,
+      "name": "Voice of an Angel (resets the cooldown of Harrowing Melody)",
+      "kind": "metric_delta",
+      "variant": "reset_melody",
+      "label_suffix": "reset_melody",
+      "quote": "Sing a beautiful song, instantly resetting the cooldown of Liberation, Harrowing Melody, and Hero's March.",
+      "trigger_spell": 704420,
+      "target": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 572821
+      },
+      "before_expected": 24500,
+      "expected": 0,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704420 Voice of an Angel Effect[0..2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN with MiscValue 572821 and MiscValueB 1 on the caster (Spell.dbc). Harrowing Melody is cast for real in both phases (setup cast), then Voice of an Angel is cast in the after phase only: the remaining cooldown reads about 120000 ms in the uncast before phase and 0 after the cast. ",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        572821
+      ],
+      "setup_actor_aura": 803130
+    },
+    {
+      "spell": 704535,
+      "name": "Legion Commander (Harrowing Taste holds 2 more charges)",
+      "kind": "metric_delta",
+      "variant": "lc_charges",
+      "label_suffix": "lc_charges",
+      "quote": "The damage increase of Harrowing Melody now affects an additional $s1 Ballad casts",
+      "trigger_spell": 572821,
+      "gate_spell": 704535,
+      "target": "caster",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 572820
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "704535 Legion Commander Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 4 BasePoints 1 + 1 on SpellClassMask 2147483648 = SpellFamilyFlags[0] of Harrowing Taste 572820 (the aura Harrowing Melody 572821 Effect[2] triggers on the caster). MiscValue 4 = SPELLMOD_CHARGES. Harrowing Melody is cast for real at the caster with Line Formation 803130 set (the gate fixture) before and after a learn of 704535; the aura 572820 is read 500 ms later, expire_ms outlasts its 10 s duration between the phases.",
+      "setup_actor_aura": 803130
+    },
+    {
+      "spell": 704535,
+      "name": "Legion Commander (the next Ballad is a guaranteed critical strike)",
+      "kind": "metric_delta",
+      "variant": "lc_crit",
+      "label_suffix": "lc_crit",
+      "quote": "and guarantees them to critically strike and deal $s3% more damage.",
+      "trigger_spell": 572821,
+      "gate_spell": 704535,
+      "target": "dummy",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 574340,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "704535 Legion Commander Effect[2] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 12 BasePoints 99 + 1 on SpellClassMask 2147483648 = SpellFamilyFlags[0] of Harrowing Taste 572820 (the aura Harrowing Melody 572821 Effect[2] triggers on the caster). Harrowing Taste Effect[2] is aura 107 MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) on the Ballads, base 0 (BasePoints -1 + 1): Effect2 + 100 raises it to +100%. Player::SpellDoneCritChance of Ballad of the Conqueror 574340 at the dummy after a real Harrowing Melody. Harrowing Melody is cast for real at the caster with Line Formation 803130 set (the gate fixture) before and after a learn of 704535; the aura 572820 is read 500 ms later, expire_ms outlasts its 10 s duration between the phases.",
+      "setup_actor_aura": 803130
+    },
+    {
+      "spell": 704535,
+      "name": "Legion Commander (the next Ballad deals 100% more damage)",
+      "kind": "metric_delta",
+      "variant": "lc_damage",
+      "label_suffix": "lc_damage",
+      "quote": "and guarantees them to critically strike and deal $s3% more damage.",
+      "trigger_spell": 572821,
+      "gate_spell": 704535,
+      "target": "caster",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 572820,
+        "effect": 1
+      },
+      "before_expected": 50,
+      "expected": 150,
+      "expected_gain": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "observe_source": "704535 Legion Commander Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 23 BasePoints 99 + 1 on SpellClassMask 2147483648 = SpellFamilyFlags[0] of Harrowing Taste 572820 (the aura Harrowing Melody 572821 Effect[2] triggers on the caster). Harrowing Taste Effect[1] is aura 108 SPELL_AURA_ADD_PCT_MODIFIER on the Ballads, BasePoints 49 + 1 = 50% ($572820s2): Effect3 + 100 makes 150%. Harrowing Melody is cast for real at the caster with Line Formation 803130 set (the gate fixture) before and after a learn of 704535; the aura 572820 is read 500 ms later, expire_ms outlasts its 10 s duration between the phases.",
+      "setup_actor_aura": 803130
+    },
+    {
+      "spell": 572821,
+      "name": "Harrowing Melody (the next Ballad costs no Energy)",
+      "kind": "metric_delta",
+      "variant": "free_ballad",
+      "label_suffix": "free_ballad",
+      "quote": "In addition, your next Ballad within $572820d is free of cost",
+      "trigger_spell": 574340,
+      "target": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 60,
+      "expected": 100,
+      "expected_gain": 40,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "observe_source": "572820 Harrowing Taste Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints -101 + 1 = -100% on the Ballads (SpellClassMask[2] 4104; Spell.dbc). Energy 100 set before each cast, regeneration off: Ballad of the Conqueror 574340 (40 Energy) leaves 60 without the aura and 100 with 572820 set on the caster (after phase only, the Melody's own trigger being proven by the gate).",
+      "cast_power": 100,
+      "disable_regeneration": true,
+      "after_auras": [
+        [
+          572820,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
