@@ -508,6 +508,22 @@ class EvidenceStatusTest(unittest.TestCase):
         self.assertEqual(evidence_of([unpromised], learned)[0], [DATA])
         self.assertEqual(evidence_of([promised], [judged(label, BEHAVIOUR_METRIC_DELTA, 'stunned')])[0], [DATA])
 
+    def test_a_ground_effect_count_is_a_state_that_a_ring_beneath_you_promises(self):
+        label = '300983 behaviour_metric_delta ring_held'
+        metric = 'dynamic_object_count'
+        self.assertEqual(METRIC_EVIDENCE[metric], STATE)
+        promised = claim('Create a $a1 yd ring beneath you for $d.', label)
+        unpromised = claim('Increases your armor by 285.', label)
+        own_cast = [judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=OWN_CAST_CONTRAST)]
+        self.assertEqual(evidence_of([promised], own_cast)[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([unpromised], own_cast)[0], [DATA])
+        self.assertEqual(evidence_of([promised], [judged(label, BEHAVIOUR_METRIC_DELTA, metric)])[0], [DATA])
+        alerted = [judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=OWN_CAST_CONTRAST, status='alert')]
+        self.assertEqual(evidence_of([promised], alerted)[0], [UNPROVEN])
+        unclassed = {key: kind for key, kind in METRIC_EVIDENCE.items() if key != metric}
+        with mock.patch.dict(METRIC_EVIDENCE, unclassed, clear=True), self.assertRaises(EvidenceError):
+            evidence_of([promised], own_cast)
+
     def test_a_spell_replacement_read_is_a_state_that_the_last_tonic_promises(self):
         label = '1 behaviour_metric_delta last_witchblood'
         metric = 'temporary_spell_replacement'

@@ -12855,6 +12855,68 @@
         "count": 2,
         "dy": 3.0
       }
+    },
+    {
+      "spell": 300983,
+      "kind": "metric_delta",
+      "quote": "Create a $a1 yd ring beneath you for $d.",
+      "trigger_spell": 300983,
+      "gate_spell": 300983,
+      "target": "caster",
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 300983
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA (27), DurationIndex 8 = 15000 ms ($d). A real cast at the caster (learned from the start); dynamic_object_count {spell 300983} counts the caster's live ground effects of 300983 (CoAGameplayTest.cpp dynamic_object_count). Bracket of the 15000 ms ring: present at 14300..14800 ms, gone at 15300..15800 ms game time after the cast (two entries, gap G3-3, M-5-3 T4-2).",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "name": "Glorious Arena (ring held 14.3 s after the cast)",
+      "variant": "ring_held",
+      "label_suffix": "ring_held",
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14300,
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ]
+      }
+    },
+    {
+      "spell": 300983,
+      "kind": "metric_delta",
+      "quote": "Create a $a1 yd ring beneath you for $d.",
+      "trigger_spell": 300983,
+      "gate_spell": 300983,
+      "target": "caster",
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 300983
+      },
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300983 Glorious Arena Effect[0] SPELL_EFFECT_PERSISTENT_AREA_AURA (27), DurationIndex 8 = 15000 ms ($d). A real cast at the caster (learned from the start); dynamic_object_count {spell 300983} counts the caster's live ground effects of 300983 (CoAGameplayTest.cpp dynamic_object_count). Bracket of the 15000 ms ring: present at 14300..14800 ms, gone at 15300..15800 ms game time after the cast (two entries, gap G3-3, M-5-3 T4-2).",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 100,
+      "name": "Glorious Arena (ring gone after 15 sec)",
+      "variant": "ring_gone",
+      "label_suffix": "ring_gone",
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15300,
+      "game_time": {
+        "after": [
+          15300,
+          15800
+        ]
+      }
     }
   ],
   "player_observations": [],
