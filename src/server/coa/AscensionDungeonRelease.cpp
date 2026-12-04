@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionDungeonRelease.h"
+#include "AscensionRaidEncounter.h"
 #include "Chat.h"
 #include "DataMap.h"
 #include "DBCStores.h"
@@ -35,21 +36,20 @@ struct RaidReleaseHold : DataMap::Base
 
 bool InRaidFight(Map* map)
 {
-    if (!map->IsRaid() || map->IsScriptedPrivateInstance())
-        return false;
-    InstanceMap* instanceMap = map->ToInstanceMap();
-    InstanceScript* instance = instanceMap ? instanceMap->GetInstanceScript() : nullptr;
-    return instance && instance->IsEncounterInProgress();
+    return CoARaidEncounterInProgress(map);
 }
 
 void Hold(Player* player)
 {
+    InstanceScript* instance = player->GetInstanceScript();
+    if (!instance)
+        return;
+
     RaidReleaseHold* hold = player->GetMap()->CustomData.GetDefault<RaidReleaseHold>(RAID_RELEASE_HOLD);
     if (hold->held.count(player->GetGUID()))
         return;
 
     std::vector<uint32> fighting;
-    InstanceScript* instance = player->GetMap()->ToInstanceMap()->GetInstanceScript();
     for (uint32 bossId = 0; bossId < instance->GetEncounterCount(); ++bossId)
         if (instance->GetBossState(bossId) == IN_PROGRESS)
             fighting.push_back(bossId);

@@ -56,6 +56,7 @@ private:
 };
 
 void StartMythicPlusRun(Map* map);
+void StartEncounter(Map* map, std::uint32_t bossId);
 }
 
 #endif

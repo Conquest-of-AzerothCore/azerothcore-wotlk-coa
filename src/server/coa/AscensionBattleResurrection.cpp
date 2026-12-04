@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionBattleResurrection.h"
+#include "AscensionRaidEncounter.h"
 #include "Chat.h"
 #include "DataMap.h"
 #include "InstanceScript.h"
@@ -57,9 +58,7 @@ InstanceBudget* ActiveBudget(Unit const* caster)
     if (!state || state->mythicPlus)
         return state;
 
-    InstanceMap* instanceMap = map->ToInstanceMap();
-    InstanceScript* instance = instanceMap ? instanceMap->GetInstanceScript() : nullptr;
-    return instance && instance->IsEncounterInProgress() ? state : nullptr;
+    return CoARaidEncounterInProgress(map) ? state : nullptr;
 }
 
 class AscensionBattleResurrectionEncounters final : public GlobalScript
@@ -70,17 +69,11 @@ public:
 
     void OnBeforeSetBossState(uint32 bossId, EncounterState newState, EncounterState oldState, Map* instance) override
     {
-        if (newState != IN_PROGRESS || oldState == IN_PROGRESS || !instance->IsRaid())
+        if (newState != IN_PROGRESS || oldState == IN_PROGRESS || !CoAIsRaidRulesMap(instance)
+            || CoARaidEncounterInProgress(instance))
             return;
 
-        InstanceMap* instanceMap = instance->ToInstanceMap();
-        InstanceScript* script = instanceMap ? instanceMap->GetInstanceScript() : nullptr;
-        if (script && script->IsEncounterInProgress())
-            return;
-
-        InstanceBudget* state = instance->CustomData.GetDefault<InstanceBudget>(BudgetKey);
-        if (!state->mythicPlus)
-            state->budget.Start(EncounterCharges(instance->GetId(), bossId, instance->GetPlayersCountExceptGMs()));
+        StartEncounter(instance, bossId);
     }
 };
 
@@ -140,6 +133,13 @@ void Ascension::BattleResurrection::StartMythicPlusRun(Map* map)
     InstanceBudget* state = map->CustomData.GetDefault<InstanceBudget>(BudgetKey);
     state->mythicPlus = true;
     state->budget.Start(MythicPlusCharges);
+}
+
+void Ascension::BattleResurrection::StartEncounter(Map* map, uint32 bossId)
+{
+    InstanceBudget* state = map->CustomData.GetDefault<InstanceBudget>(BudgetKey);
+    if (!state->mythicPlus)
+        state->budget.Start(EncounterCharges(map->GetId(), bossId, map->GetPlayersCountExceptGMs()));
 }
 
 void AddSC_AscensionBattleResurrection()
