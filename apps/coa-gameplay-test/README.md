@@ -991,6 +991,8 @@ on the actor before armor: the weapon roll with the melee range hooks, the done 
 damage hooks, as `Unit::CalculateMeleeDamage` applies them.
 `script_melee_damage_dealt` requires `target` as the victim and returns 1000 after the registered melee damage hooks
 with the actor as the attacker, or `pet: true` to run the hooks with the actor's current pet as the attacker instead.
+`script_spell_damage_dealt` and `script_periodic_damage_dealt` do the same for a `spell`'s direct damage and periodic
+tick through the registered spell damage-taken and periodic damage hooks.
 `script_damage_dealt` requires `target` as the victim and returns 1000 direct damage after the registered
 `Unit::DealDamage` hooks (`ScriptMgr::DealDamage`) with the actor as the attacker.
 `set_health` also accepts a creature actor, or `pet: true` with a player actor to set its current pet's health.
@@ -1232,6 +1234,8 @@ holds for `power` 0..6, scripts included (reads only, ADR 0529).
 Intellect, Spirit) and requires it to be present (a read only, ADR 0480).
 `owned_creature_aura_max_duration_ms` reads the maximum duration of the aura `spell` on the same creature (0 when
 absent; a read only, ADR 0484).
+`owned_creature_aura_type_count` counts the active aura effects of `aura_type` (1 to 366) on the same creature,
+so a partly immune application (an aura whose `aura_type` effect was blocked) reads 0 (a read only, ADR 1535).
 `owned_creature_applied_aura_count` reads how many aura applications the same creature holds (any caster) and
 lists them in the step record as `auras`: `spell`, `caster` (GUID), `caster_entry`, `stacks` and `duration_ms` of
 each (a read only, ADR 0652).

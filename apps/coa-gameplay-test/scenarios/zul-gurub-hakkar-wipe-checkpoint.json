@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Hakkar wipe respawns the raid at the foot of his stairs",
+  "contract": [
+    "Round 14 (tester, 2026-12-04): Hakkar has no respawn location for wipes. The tester's .gps screenshot puts",
+    "it at the foot of the stairs to his altar (-11791.329, -1555.1622, 19.605633, o 4.760431). After Jin'do's",
+    "pull, a Hakkar pull and wipe must move Last Checkpoint (CMSG 0x774) from Jin'do's checkpoint to Hakkar's."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 2
+    },
+    {
+      "id": "partner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "One raid shares one Zul'Gurub instance",
+      "actor": "raider",
+      "target": "partner",
+      "raid": true
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the raider create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "partner",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both players share Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 8000
+    },
+    {
+      "action": "command",
+      "label": "Jin'do's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 7 1"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Jin'do's pull turns Last Checkpoint on",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Jin'do's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 7 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the checkpoint is Jin'do's",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11591.544,
+      "max": -11587.544,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1326.3002,
+      "max": -1322.3002
+    },
+    {
+      "action": "command",
+      "label": "Hakkar's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 5 1"
+    },
+    {
+      "action": "command",
+      "label": "Hakkar's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 5 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hakkar's pull moves the checkpoint to the foot of his stairs",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11793.329,
+      "max": -11789.329,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1557.1622,
+      "max": -1553.1622
+    },
+    {
+      "action": "assert",
+      "label": "at the tester's height",
+      "actor": "partner",
+      "metric": "position_z",
+      "min": 17.6,
+      "max": 21.6
+    }
+  ]
+}

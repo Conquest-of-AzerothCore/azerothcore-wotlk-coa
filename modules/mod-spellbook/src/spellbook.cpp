@@ -247,6 +247,33 @@ namespace
             sSpellMgr->GetFirstSpellInChain(spellId) == 800792;
     }
 
+    /// Whether a held Witch Doctor ladder is shown to the client under a temporary
+    /// replacement (Shadowhunting's Malefic Arrow over Malefic Wrath). The client's spellbook
+    /// then lacks the held ranks and would redraw their rows as learnable.
+    bool HeldUnderTemporaryReplacement(Player* player, uint32 spellId)
+    {
+        if (!player || player->getClass() != CLASS_WITCH_DOCTOR || !HasRankOrBetter(player, spellId))
+            return false;
+
+        if (player->GetTemporarySpellReplacement(spellId) != spellId)
+            return true;
+
+        for (SpellInfo const* rank = sSpellMgr->GetSpellInfo(sSpellMgr->GetFirstSpellInChain(spellId)); rank;
+             rank = rank->GetNextRankSpell())
+            if (player->HasSpell(rank->Id) && player->GetTemporarySpellReplacement(rank->Id) != rank->Id)
+                return true;
+
+        return false;
+    }
+
+    /// The prerequisite as the client's spellbook holds it.
+    uint32 ClientRequiredAbility(Player* player, uint32 requiredAbility)
+    {
+        if (!requiredAbility || player->getClass() != CLASS_WITCH_DOCTOR)
+            return requiredAbility;
+        return player->GetTemporarySpellReplacement(requiredAbility);
+    }
+
     bool CanLearnTalentReplacement(Player* player, uint32 spellId)
     {
         if (player->getClass() == CLASS_PYROMANCER &&
@@ -311,6 +338,9 @@ namespace
             // A spell a talent currently replaces is held under its replacement, which the
             // client's own spellbook shows instead, so it would draw the row as learnable.
             if (windowView && AscensionTrainerProficiency::ReplacedByTalent(player, spellId))
+                return;
+
+            if (windowView && HeldUnderTemporaryReplacement(player, spellId))
                 return;
 
             if (windowView && !CanLearnTalentReplacement(player, spellId))
@@ -541,7 +571,7 @@ namespace
             data << uint8(row.RequiredLevel);
             data << int32(row.SkillLine);
             data << int32(0);                // no skill value requirement, see above
-            data << uint32(row.RequiredAbility) << uint32(0) << uint32(0);
+            data << uint32(ClientRequiredAbility(player, row.RequiredAbility)) << uint32(0) << uint32(0);
         }
 
         data << std::string(GREETING);

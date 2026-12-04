@@ -6,6 +6,8 @@
 #include "Mail.h"
 #include "Random.h"
 #include "AllCreatureScript.h"
+#include "Pet.h"
+#include "PetScript.h"
 #include "AccountScript.h"
 #include "AscensionPersonalBank.h"
 #include "AscensionHighRisk.h"
@@ -4609,6 +4611,21 @@ namespace CoAChallenges
         }
     };
 
+    void ApplyActiveChallengeSpellsToSummon(Creature* creature)
+    {
+        if (!creature)
+            return;
+
+        Player* owner = GetPlayerOwner(creature);
+        if (!owner)
+            return;
+
+        if (!owner->IsFriendlyTo(creature))
+            return;
+
+        ApplyActiveChallengeSpellsToCreature(owner, creature);
+    }
+
     class CoAChallengesAllCreature : public AllCreatureScript
     {
     public:
@@ -4616,17 +4633,18 @@ namespace CoAChallenges
 
         void OnCreatureAddWorld(Creature* creature) override
         {
-            if (!creature)
-                return;
+            ApplyActiveChallengeSpellsToSummon(creature);
+        }
+    };
 
-            Player* owner = GetPlayerOwner(creature);
-            if (!owner)
-                return;
+    class CoAChallengesPet : public PetScript
+    {
+    public:
+        CoAChallengesPet() : PetScript("CoAChallengesPet", {PETHOOK_ON_PET_ADD_TO_WORLD}) { }
 
-            if (!owner->IsFriendlyTo(creature))
-                return;
-
-            ApplyActiveChallengeSpellsToCreature(owner, creature);
+        void OnPetAddToWorld(Pet* pet) override
+        {
+            ApplyActiveChallengeSpellsToSummon(pet);
         }
     };
 
@@ -4652,5 +4670,6 @@ void Addmod_coa_challengesScripts()
     new CoAChallenges::CoAChallengesGroup();
     new CoAChallenges::CoAChallengesSpells();
     new CoAChallenges::CoAChallengesAllCreature();
+    new CoAChallenges::CoAChallengesPet();
     new CoAChallenges::CoAChallengesAccount();
 }

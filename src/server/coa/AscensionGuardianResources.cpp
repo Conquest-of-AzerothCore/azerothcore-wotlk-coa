@@ -9,6 +9,8 @@
 
 namespace
 {
+thread_local uint32 WarDrumsEchoDepth = 0;
+
 bool IsGuardianBalladCast(uint32 id)
 {
     return id == 801776 || id == 801772 || (id >= 501066 && id <= 501074) ||
@@ -105,10 +107,12 @@ void HandleAscensionGuardianResourceCast(Spell* spell)
     uint32 id = spell->GetSpellInfo()->Id;
     if (id == 572612)
     {
+        SpellInfo const* source = spell->GetTriggeredByAuraSpellInfo();
+        if (WarDrumsEchoDepth || (source && source->Id == 803524))
+            return;
         if (player->HasAura(504782))
             player->CastSpell(player, 505198, true);
-        SpellInfo const* source = spell->GetTriggeredByAuraSpellInfo();
-        if (player->HasAura(704525) && (!source || (source->Id != 801774 && source->Id != 803524 &&
+        if (player->HasAura(704525) && (!source || (source->Id != 801774 &&
             source->Id != 803956 && source->Id != 570759)))
             player->CastSpell(player, 707904, true);
         if (player->HasAura(705350))
@@ -178,4 +182,14 @@ void RemoveAscensionGuardianResourceTalent(Player* player, std::uint32_t id)
         default:
             break;
     }
+}
+
+ScopedAscensionGuardianWarDrumsEcho::ScopedAscensionGuardianWarDrumsEcho()
+{
+    ++WarDrumsEchoDepth;
+}
+
+ScopedAscensionGuardianWarDrumsEcho::~ScopedAscensionGuardianWarDrumsEcho()
+{
+    --WarDrumsEchoDepth;
 }
