@@ -3962,12 +3962,29 @@
   },
   {
     "spell": 706636,
-    "clause": "Allies within $a1 yds of you now gain $s1% chance to resist curses.",
+    "clause": "Allies within $a1 yds of you now gain $s1% chance to resist diseases.",
     "labels": [
       "706636 effect_radius e0 #0",
-      "706636 effect_value e0 #1"
+      "706636 effect_value e0 #1",
+      "706636 behaviour_taken_hit disease_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "Allies within $a1 yds of you now gain $s1% chance to resist curses.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_43_guardian_little_drummer_text.sql",
+      "commit": null,
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-51 (Q-gd-11 A)",
+      "spell": 706636,
+      "dbc_differs": "Description[enUS]"
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "integ/i18-verdicts/prove-a",
+    "dropped_labels": [],
+    "reason": "Owner ruling Q-gd-11 A (C-51): the tooltip names diseases like the installed DBC (aura 178 MiscValue 3); the server is unchanged. disease_resist (strike 8014, 20000 trials per arm) measured +19.55 and +20.005 points against 20, ok x2."
   },
   {
     "spell": 706637,
