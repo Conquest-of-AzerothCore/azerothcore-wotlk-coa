@@ -25,6 +25,7 @@
 #include "Logging/Log.h"
 #include "ObjectMgr.h"
 #include "Player.h"
+#include "RaceMgr.h"
 #include "ScriptMgr.h"
 #include "UpdateTime.h"
 #include "World.h"
@@ -87,6 +88,22 @@ AuctionHouseObject* AuctionHouseMgr::GetAuctionsMapByHouseId(AuctionHouseId auct
     }
 
     return &_neutralAuctions;
+}
+
+bool AuctionHouseMgr::HasAuctionsBlockingFactionChange(ObjectGuid playerGuid, uint8 race)
+{
+    if (sWorld->getBoolConfig(CONFIG_ALLOW_TWO_SIDE_INTERACTION_AUCTION))
+        return false;
+
+    AuctionHouseObject* factionAuctions =
+        ((1 << (race - 1)) & sRaceMgr->GetAllianceRaceMask()) ? &_allianceAuctions : &_hordeAuctions;
+
+    for (AuctionHouseObject* auctionHouse : { &_neutralAuctions, factionAuctions })
+        for (auto const& [auctionId, auction] : auctionHouse->GetAuctions())
+            if (auction && (auction->owner == playerGuid || auction->bidder == playerGuid))
+                return true;
+
+    return false;
 }
 
 uint32 AuctionHouseMgr::GetAuctionDeposit(AuctionHouseEntry const* entry, uint32 time, Item* pItem, uint32 count)

@@ -2123,26 +2123,7 @@ void WorldSession::HandleCharFactionOrRaceChangeCallback(std::shared_ptr<Charact
         }
 
         // check auctions, current packet is processed single-threaded way, so not a problem
-        bool has_auctions = false;
-
-        for (uint8 i = 0; i < 2; ++i) // check both neutral and faction-specific AH
-        {
-            AuctionHouseObject* auctionHouse = sAuctionMgr->GetAuctionsMap(i == 0 ? 0 : (((1 << (playerData->Race - 1)) & sRaceMgr->GetAllianceRaceMask()) ? 12 : 29));
-
-            for (auto const& [auID, Aentry] : auctionHouse->GetAuctions())
-            {
-                if (Aentry && (Aentry->owner == factionChangeInfo->Guid || Aentry->bidder == factionChangeInfo->Guid))
-                {
-                    has_auctions = true;
-                    break;
-                }
-            }
-
-            if (has_auctions)
-                break;
-        }
-
-        if (has_auctions)
+        if (sAuctionMgr->HasAuctionsBlockingFactionChange(factionChangeInfo->Guid, playerData->Race))
         {
             SendCharFactionChange(CHAR_CREATE_ERROR, factionChangeInfo.get());
             return;
