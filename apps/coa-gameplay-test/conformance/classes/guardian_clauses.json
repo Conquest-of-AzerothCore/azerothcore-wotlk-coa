@@ -1490,9 +1490,16 @@
     "spell": 504385,
     "clause": "Casting $?s505344[Ballad of the Conqueror][Pulverize] or Ram now has a $h% chance to reset the cooldown of Ram.",
     "labels": [
+      "504385 behaviour_metric_delta proc_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
       "504385 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 504503,
@@ -2086,9 +2093,16 @@
     "spell": 573047,
     "clause": "Dealing damage with Ram now dispels $520861s1 magic effect from the target.",
     "labels": [
+      "573047 behaviour_metric_delta ram_dispel"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
       "573047 effect_value 520861e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 574339,
@@ -4654,8 +4668,7 @@
     "spell": 802188,
     "clause": "When you expend a charge you deal ${$m2+0} damage to attackers",
     "labels": [
-      "802188 effect_value e1 #1",
-      "802188 aura_amount e1 #1"
+      "802188 behaviour_metric_delta attacker_damage_dbc"
     ],
     "kind": "claim",
     "text_source": {
@@ -4667,7 +4680,15 @@
       "ruling": null,
       "spell": 802188,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03",
+    "dropped_labels": [
+      "802188 effect_value e1 #1",
+      "802188 aura_amount e1 #1"
+    ],
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 802188,
