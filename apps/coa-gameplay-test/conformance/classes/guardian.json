@@ -9218,6 +9218,135 @@
         504182
       ],
       "measure_actor": "caster"
+    },
+    {
+      "spell": 520650,
+      "name": "Reverberations (Ram grants 3 charges)",
+      "kind": "metric_delta",
+      "variant": "charges",
+      "label_suffix": "charges",
+      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+      "trigger_spell": 573211,
+      "gate_spell": 520650,
+      "target": "dummy",
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 520651
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "520650 Reverberations Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 520651 on a Ram; 520651 (spell_proc Charges 3, ProcFlags 20) Effect[0] aura 43 SPELL_AURA_PROC_TRIGGER_DAMAGE BasePoints 29 + 1, RealPointsPerLevel 1.5 over BaseLevel 31, DurationIndex 1 = 10000 ms, plus 0.1 x attack power added by guardian_scaling (AscensionGuardianCompletion.cpp, id 520651). Ram 573211 cast at the dummy (Energy 100). aura_charges of 520651 on the caster 500 ms after the Ram, before and after a learn of 520650.",
+      "cast_power": 100
+    },
+    {
+      "spell": 520650,
+      "name": "Reverberations (the extra damage amount)",
+      "kind": "metric_delta",
+      "variant": "amount",
+      "label_suffix": "amount",
+      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+      "trigger_spell": 573211,
+      "gate_spell": 520650,
+      "target": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520651,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 114,
+      "expected_gain": 114,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "520650 Reverberations Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 520651 on a Ram; 520651 (spell_proc Charges 3, ProcFlags 20) Effect[0] aura 43 SPELL_AURA_PROC_TRIGGER_DAMAGE BasePoints 29 + 1, RealPointsPerLevel 1.5 over BaseLevel 31, DurationIndex 1 = 10000 ms, plus 0.1 x attack power added by guardian_scaling (AscensionGuardianCompletion.cpp, id 520651). Ram 573211 cast at the dummy (Energy 100). aura_amount: 29 + 1.5 x 29 levels + 1 (die side) = 73.5 plus 0.1 x the reference attack power 408 (40.8) = 114.3, read as 114, within 2.",
+      "cast_power": 100
+    },
+    {
+      "spell": 520650,
+      "name": "Reverberations (the buff lasts 10 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+      "trigger_spell": 573211,
+      "gate_spell": 520650,
+      "target": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 520651
+      },
+      "before_expected": 0,
+      "expected": 10000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "520650 Reverberations Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 520651 on a Ram; 520651 (spell_proc Charges 3, ProcFlags 20) Effect[0] aura 43 SPELL_AURA_PROC_TRIGGER_DAMAGE BasePoints 29 + 1, RealPointsPerLevel 1.5 over BaseLevel 31, DurationIndex 1 = 10000 ms, plus 0.1 x attack power added by guardian_scaling (AscensionGuardianCompletion.cpp, id 520651). Ram 573211 cast at the dummy (Energy 100). aura_duration_ms of 520651 500 ms after the Ram.",
+      "cast_power": 100
+    },
+    {
+      "spell": 804047,
+      "name": "Elegant Combat (a Ballad proc grants the Ram buff)",
+      "kind": "metric_delta",
+      "variant": "proc",
+      "label_suffix": "proc",
+      "quote": "Casting a Ballad has a $h% chance to remove the cost of the next Ram",
+      "trigger_spell": 574340,
+      "gate_spell": 804047,
+      "target": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 524615
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "804047 Elegant Combat Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 524615 on a Ballad (ProcChance 20, forced by forced_roll 804047: a +1000% chance-of-success mutant); 524615 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints -101 + 1 = -100% and Effect[1] aura 107 MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 9 + 1 = +10%, both on SpellClassMask[1] 128 = Ram, DurationIndex 8 = 15000 ms. 524615 on the caster 500 ms after a Ballad of the Conqueror (0 before the learn).",
+      "cast_power": 100,
+      "forced_roll": 804047
+    },
+    {
+      "spell": 804047,
+      "name": "Elegant Combat (the next Ram costs no Energy)",
+      "kind": "metric_delta",
+      "variant": "ram_free",
+      "label_suffix": "ram_free",
+      "quote": "Casting a Ballad has a $h% chance to remove the cost of the next Ram",
+      "trigger_spell": 573211,
+      "target": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 70,
+      "expected": 100,
+      "expected_gain": 30,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "804047 Elegant Combat Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 524615 on a Ballad (ProcChance 20, forced by forced_roll 804047: a +1000% chance-of-success mutant); 524615 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 14 (SPELLMOD_COST) BasePoints -101 + 1 = -100% and Effect[1] aura 107 MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 9 + 1 = +10%, both on SpellClassMask[1] 128 = Ram, DurationIndex 8 = 15000 ms. Energy 100 set before each cast, regeneration off: Ram (30 Energy) leaves 70 without 524615 and 100 with it set (after phase).",
+      "disable_regeneration": true,
+      "cast_power": 100,
+      "after_auras": [
+        [
+          524615,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
