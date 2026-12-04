@@ -18614,6 +18614,88 @@
       "measure_actor": "caster",
       "gate_timing": "start",
       "trigger_only_after": true
+    },
+    {
+      "spell": 803130,
+      "name": "Line Formation (a root of 8 s is applied for 6 s: remaining duration 7000 before and 4900 after, read about 1 s after each cast)",
+      "kind": "metric_delta",
+      "variant": "root_reduced",
+      "label_suffix": "root_reduced",
+      "quote": "and reduces the duration of movement impairing effects on you by ${-($m1)}%.",
+      "trigger_spell": 803130,
+      "gate_spell": 803130,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 122,
+        "caster": "dummy"
+      },
+      "before_expected": 7000,
+      "expected": 4900,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 28000,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "select_dummy": true,
+      "cast_power": 100,
+      "game_time": {
+        "after": [
+          1350,
+          1550
+        ]
+      },
+      "dummy_casts_at_caster": {
+        "spell": 122,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 300,
+        "hit": true
+      },
+      "observe_source": "803130 Line Formation Effect[0] SPELL_AURA_MECHANIC_DURATION_MOD (232) MiscValue 7 (root) BasePoints -26 (the tooltip reads 25: reduces by 25%), DurationIndex 21 = infinite. Frost Nova 122 (Effect[1] aura 26 SPELL_AURA_MOD_ROOT, EffectMechanic 7, DurationIndex 31 = 8000 ms, Spell.dbc/SpellDuration.dbc) is cast once by the dummy at the caster (an ordinary cast, hit 100) in both phases (the before phase is the unreduced control; the 28 s between the phases outlasts the diminishing-returns reset), 300 ms after the trigger cast; the aura 122 from the dummy is read on the caster at the end of the reduced duration. The remaining duration of the root is read about 1000 ms (before) and 1100 ms (after) after the dummy cast: unreduced 8000 - 1000 = 7000, reduced 8000 x (1 - 25/100) - 1100 = 4900, each within 150."
+    },
+    {
+      "spell": 706805,
+      "name": "Standard of Might (a disarm of 10 s is applied for 7 s: remaining duration 9000 before and 5900 after, read about 1 s after each cast)",
+      "kind": "metric_delta",
+      "variant": "disarm_reduced",
+      "label_suffix": "disarm_reduced",
+      "quote": "and reducing the duration of disarm effects against them by $500602s2%.",
+      "trigger_spell": 706805,
+      "gate_spell": 706805,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 13534,
+        "caster": "dummy"
+      },
+      "before_expected": 9000,
+      "expected": 5900,
+      "tolerance": 150,
+      "wait_ms": 100,
+      "expire_ms": 28000,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "select_dummy": true,
+      "cast_power": 100,
+      "game_time": {
+        "after": [
+          3050,
+          3250
+        ]
+      },
+      "dummy_casts_at_caster": {
+        "spell": 13534,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 2000,
+        "hit": true
+      },
+      "observe_source": "706805 Standard of Might summons the Standard whose field aura 500602 (APPLY_AREA_AURA_FRIEND, radius index 217) holds on the caster; 500602 Effect[1] SPELL_AURA_MECHANIC_DURATION_MOD (232) MiscValue 3 (disarm) BasePoints -31 (the tooltip $500602s2 reads 30: reduces by 30%). Disarm 13534 (Mechanic 3, Effect[0] aura 67, DmgClass 0, DurationIndex 1 = 10000 ms, Spell.dbc/SpellDuration.dbc) is cast once by the dummy at the armed caster (an ordinary cast, hit 100) in both phases (the before phase is the unreduced control; the 28 s between the phases outlasts the diminishing-returns reset), 2000 ms after the trigger cast (the field aura is held from about 1.5 s); the aura 676 from the dummy is read on the caster at the end of the reduced duration. The remaining duration of the disarm is read about 1000 ms (before) and 1100 ms (after) after the dummy cast: unreduced 10000 - 1000 = 9000, reduced 10000 x (1 - 30/100) - 1100 = 5900, each within 150."
     }
   ],
   "player_observations": [],
