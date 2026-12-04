@@ -18972,6 +18972,126 @@
         "ms": 1500,
         "min_swings": 1
       }
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums (six instances of damage dealt by the caster trigger five Sounds of War)",
+      "kind": "metric_delta",
+      "variant": "next_five",
+      "label_suffix": "next_five",
+      "quote": "and their damage dealt will trigger a Sound of War for their next 5 instances",
+      "trigger_spell": 803683,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 100,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92559
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 500
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        }
+      ],
+      "observe_source": "803683 Battle Drums: three Battle Drum objects (AscensionGuardianDrums.cpp) cast 570759 on friendly player-controlled units within its radius index 32 = 12 yd; they apply it again only when the aura has 15000 ms or less left, at most once a second per unit. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. Six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the Drums for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s, before any re-application (the aura is consumed at the fifth and the drums may cast it again 1000 ms after the first application). The cast count of 572612 by the caster reads 0 before and 5 after the six instances: the sixth triggers none."
+    },
+    {
+      "spell": 803683,
+      "name": "Battle Drums control (the same six instances of damage without the Drums trigger no Sound of War)",
+      "kind": "metric_delta",
+      "variant": "next_five_control",
+      "label_suffix": "next_five_control",
+      "quote": "and their damage dealt will trigger a Sound of War for their next 5 instances",
+      "trigger_spell": 60235,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 572612
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        92559
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 500
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        },
+        {
+          "spell": 92559,
+          "target": "dummy",
+          "delay_ms": 100
+        }
+      ],
+      "observe_source": "803683 Battle Drums: three Battle Drum objects (AscensionGuardianDrums.cpp) cast 570759 on friendly player-controlled units within its radius index 32 = 12 yd; they apply it again only when the aura has 15000 ms or less left, at most once a second per unit. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. Six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the Drums for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s, before any re-application (the aura is consumed at the fifth and the drums may cast it again 1000 ms after the first application). The cast count of 572612 by the caster reads 0 before and 0 after the same six instances without Battle Drums (60235 is the trigger, 803683 is never cast).",
+      "gate_spell": 803683
     }
   ],
   "player_observations": [],
