@@ -9164,6 +9164,60 @@
         "done_factor": true
       },
       "expected_source": "Song of Battle 803956 emanates Sound of War 572612; the same 572612 is performed by a Ballad of the Conqueror 574340 at 3 stacks of Tempo (Tempo 92107 and two 560514 stacks set by harness set_aura, the fixture). Two attack powers: QA Test +1000 Melee and Ranged AP 10031 effect 0 at 1000 (control) and 3000 (treatment); the per-hit difference of non-critical 572612 hits at the dummy is 0.127449 x the read attack-power difference x the damage-done factor (Heavy Blow 503125 ap_slope design, ADR 1504); 572612 has SchoolMask 126, so no armor term is read. Spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 505344,
+      "name": "Inspiring Leader (Pulverize becomes Ballad of the Conqueror)",
+      "kind": "metric_delta",
+      "variant": "pulverize_ballad",
+      "label_suffix": "pulverize_ballad",
+      "quote": "You pledge to inspire your allies in the midst of battle, transforming your Pulverize and your Broad Sweep into Ballads.",
+      "trigger_spell": 60235,
+      "gate_spell": 505344,
+      "target": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 573292
+      },
+      "before_expected": 573292,
+      "expected": 574340,
+      "expected_gain": 1048,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "505344 Inspiring Leader (the aura is the replacement flag): AscensionGuardianTalents.cpp Synchronize sets the temporary spell replacement of a known Pulverize rank to the best Conqueror rank at the player's level and of a Broad Sweep rank (chain 805150) to the best Dragonslayer rank while 505344 is held (BestBallad: the highest rank whose SpellLevel is at most the level, 574340 and 574364 at level 60). Player::GetTemporarySpellReplacement of Pulverize 573292 read before and after a real learn of 505344 (the spell itself while nothing replaces it). ",
+      "learn": [
+        573292
+      ],
+      "measure_actor": "caster"
+    },
+    {
+      "spell": 505344,
+      "name": "Inspiring Leader (Broad Sweep becomes Ballad of the Dragonslayer)",
+      "kind": "metric_delta",
+      "variant": "sweep_ballad",
+      "label_suffix": "sweep_ballad",
+      "quote": "You pledge to inspire your allies in the midst of battle, transforming your Pulverize and your Broad Sweep into Ballads.",
+      "trigger_spell": 60235,
+      "gate_spell": 505344,
+      "target": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 504182
+      },
+      "before_expected": 504182,
+      "expected": 574364,
+      "expected_gain": 70182,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "505344 Inspiring Leader (the aura is the replacement flag): AscensionGuardianTalents.cpp Synchronize sets the temporary spell replacement of a known Pulverize rank to the best Conqueror rank at the player's level and of a Broad Sweep rank (chain 805150) to the best Dragonslayer rank while 505344 is held (BestBallad: the highest rank whose SpellLevel is at most the level, 574340 and 574364 at level 60). Player::GetTemporarySpellReplacement of Broad Sweep 504182 read before and after a real learn of 505344 (the spell itself while nothing replaces it). ",
+      "learn": [
+        504182
+      ],
+      "measure_actor": "caster"
     }
   ],
   "player_observations": [],
