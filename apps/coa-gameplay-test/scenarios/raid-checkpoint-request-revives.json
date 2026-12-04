@@ -252,17 +252,6 @@
       ]
     },
     {
-      "action": "client_packet",
-      "label": "pressed twice",
-      "actor": "partner",
-      "opcode": 1908,
-      "fields": [
-        {
-          "u8": 1
-        }
-      ]
-    },
-    {
       "action": "assert",
       "label": "CONTROL: after the wipe the request revives",
       "actor": "partner",
@@ -295,6 +284,17 @@
       "x": -12087.36,
       "y": -1477.73,
       "z": 123.01
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint pressed again by the revived player, away from the checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
     },
     {
       "action": "wait",

@@ -9756,6 +9756,7 @@ private:
             Actor& actor = _actors.at(step.get<std::string>("actor"));
             std::unique_ptr<WorldSession> previous = std::move(actor.session);
             CreateSession(actor);
+            actor.worldStates.clear();
             previous->SetPlayer(nullptr);
             actor.session->SetPlayer(player);
             player->SetSession(actor.session.get());
