@@ -9268,6 +9268,46 @@
       "expire_ms": 2500,
       "void_on_cast_failure": true,
       "observe_source": "803126 Wreck Formation Effect[0] aura 42 PROC_TRIGGER_SPELL 803127 (Spell.dbc, ProcFlags 4, ProcChance 50); 803127 Effect[0] 195 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of 704418, the first rank of Hammer of the Law (CategoryRecoveryTime 40000 ms; every known rank is reset, SpellEffects.cpp ModifyAscensionCooldown). forced_roll 803126 makes the proc certain, so the 50% chance itself is not measured; the reset is. Hammer of the Law is cast for real, then a forced-critical Ram 573211: its remaining cooldown is about 39000 ms without the talent and 0 with it."
+    },
+    {
+      "kind": "flat_chance_rate",
+      "spell": 803134,
+      "name": "King's Guard (10%: Pulverize resets Raise Shield)",
+      "variant": "proc_rate",
+      "label_suffix": "proc_rate",
+      "quote": "Your Pulverize and Ram now have a $h% chance to reset the cooldown of Raise Shield.",
+      "chance_pct": 10,
+      "trigger_spell": 800311,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 100,
+      "cast_wait_ms": 1700,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "spell penetration fixture"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 800311,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 520284
+      },
+      "cycles": 64,
+      "unlearned_cycles": 2,
+      "trials_per_cycle": 3,
+      "parts": 6,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "Pulverize 800311 is single target; the 8 streams stand 14.3 yd apart, each stream a caster of its own at its own dummy; the event is that caster's cast of 520284."
+      },
+      "observe_source": "803134 ProcChance 10 ($h), Effect[0] aura 42 PROC_TRIGGER_SPELL 520284 (Spell.dbc); AscensionClassMechanics.cpp:353-362 rolls roll_chance_i(10) on a Pulverize or Ram hit with a 1000 ms internal cooldown and casts 520284 (reset of Raise Shield)."
     }
   ],
   "player_observations": [],
