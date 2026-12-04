@@ -8282,6 +8282,54 @@
       "observe_source": "801774 Hero's March Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL of 572612 (ProcChance 100) and Effect[1] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15% ($s2), DurationIndex 8 = 15000 ms; the 801774 proc on an auto attack casts 572612 (AscensionGuardianEvents.cpp:204-207). Into The Fray 704525 is held by harness set_aura in both phases (a Sound of War triggered by 801774 must not cast the extra attack grant 707904: AscensionGuardianResources.cpp:108-110 excludes sources 801774, 803524, 803956 and 570759). The same swings make Sound of War casts (the sow_swings variant, at least 5 in the same layout); the cast count of 707904 reads 0 in both phases."
     },
     {
+      "kind": "flat_chance_rate",
+      "spell": 801774,
+      "name": "Hero's March (allies' Sound of War chance)",
+      "variant": "ally_sow_rate",
+      "label_suffix": "ally_sow_rate",
+      "quote": "In addition, allies within $803524a1 yds of you have a $803524h% chance to trigger a Sound of War on any damage dealt.",
+      "chance_pct": 5,
+      "talents": [],
+      "trigger_spell": 801774,
+      "trigger_target": "caster",
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 1000
+        },
+        {
+          "do": "ally_attack",
+          "wait_ms": 13500
+        },
+        {
+          "do": "wait",
+          "wait_ms": 1000
+        }
+      ],
+      "trial": {
+        "metric": "melee_damage_count",
+        "actor": "ally"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 572612,
+        "actor": "ally"
+      },
+      "ally": {
+        "source": "803524 Hero's March Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (radius index 13 = 10 yd) aura 42 PROC_TRIGGER_SPELL 572612, ProcChance 5 ($803524h; the spell_proc Chance 0 falls back to it); AscensionGuardianCompletion.cpp:167-168 casts 803524 on the caster when 801774 applies and :196 removes it when 801774 goes; AscensionGuardianEvents.cpp:106-108 rolls only for an owner other than the aura's caster, on its own damage dealt other than Sound of War 572612 and 575831, then casts 572612 on itself (:221-224): the trials are a grouped ally's damaging swings and the events that ally's casts of 572612."
+      },
+      "cycles": 32,
+      "unlearned_cycles": 1,
+      "trials_per_cycle": 5,
+      "parts": 4,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 10,
+        "source": "803524 reaches group members within 10 yd of the caster (SpellRadius 13) and each ally is grouped only with its own stream's caster; Sound of War 572612 hits enemies within 8 yd of the ally (SpellRadius 14), which stands at its own caster 3 yd from its own dummy, 14.29 yd from the next dummy; Hero's March 801774 targets the caster only."
+      },
+      "observe_source": "801774 Hero's March tooltip: allies within $803524a1 = 10 yd (803524 EffectRadiusIndex[0] 13, SpellRadius 10 yd) have a $803524h = 5% chance (803524 ProcChance 5, Spell.dbc) to trigger a Sound of War 572612 on any damage dealt. 801774 DurationIndex 8 = 15000 ms and 803524 leaves with it (AscensionGuardianCompletion.cpp:196, so its own DurationIndex 18 = 20000 ms never runs out): each 15500 ms cycle casts 801774 on a fresh aura, the allies swing from 1000 ms to 14500 ms after the cast (6 swings of the 2300 ms main hand, the last at 12500 ms) and the cycle waits past the 15000 ms expiry before the next cast. A first pair (p01) swung until 18500 ms: 7680 trials, rates 0.0460 and 0.0424, as 7 of the 8 swings per cycle inside the aura predict (0.04375). Live logs (coa-history spell 572612 --by-source) show Sound of War damage from non-Guardian players and minions, the ally mechanism; the rate is not readable there. Trials: the ally's damaging melee swings (melee_damage_count); events: the ally's casts of 572612."
+    },
+    {
       "spell": 803956,
       "name": "Song of Battle (does not work with Into The Fray)",
       "kind": "metric_delta",
