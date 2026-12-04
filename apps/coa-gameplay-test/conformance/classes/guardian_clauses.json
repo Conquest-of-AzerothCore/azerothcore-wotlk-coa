@@ -319,7 +319,9 @@
     "spell": 300927,
     "clause": "Raise your shield and reflect the next harmful spell cast on you within $d.",
     "labels": [
-      "300927 behaviour_metric_delta reflect_damage"
+      "300927 behaviour_metric_delta reflect_damage",
+      "300927 behaviour_metric_delta reflect_consumed",
+      "300927 behaviour_metric_delta reflect_next"
     ],
     "kind": "claim",
     "text_source": {
@@ -334,7 +336,8 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "f02",
+    "reason": "F2-c, Guardian ADR 0006 (proposed; owner Q-gd-7 A for the SQL): spell_proc 300927 SpellTypeMask 5 and the case 300927 reflect branch no longer needs a spell info (the ReflectEvent proc has none, Unit.cpp:500-512). reflect_consumed 0 after the reflected hit, reflect_next 98900 (second hit lands), reflect_damage control unchanged; ok x2 in pair f02. SQL-only pair f01 still read 1 and 100000 (alert x2). The Check() change awaits the mentor's confirmation (section 7 item 5)."
   },
   {
     "spell": 300927,
@@ -1476,15 +1479,40 @@
     "labels": [
       "504383 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 504383,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 504383,
-    "clause": "and its critical strike chance by $s2%.",
+    "clause": "and increases its critical strike chance by $s2%.",
     "labels": [
       "504383 effect_value e1 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3-with-honor",
+    "reason": "Owner ruling Q-gd-1 C (2026-12-04), Guardian ADR 0007: the server follows Spell.dbc Effect[1] BasePoints 24 (+25 Ram critical chance); the -26 rewrite in AscensionGuardianResources.cpp is removed. effect_value e1 #1 measured 25.0 = expected 25.0, and the passive deltas e1 spell_done_crit_chance 573211 and 802285 +25 ok, in both runs (generate --spell 504383, compare per run). Scenario guardian-with-honor-ram-crit-8474 updated to +25, passed x2.",
+    "dbc_clause": "and its critical strike chance by $s2%.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 504383,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 504385,
@@ -1677,7 +1705,8 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p09",
-    "note": "status 5 held for owner question Q-gd-1 (sign of 525043); behaviour = aura presence only"
+    "note": "status 5 held for owner question Q-gd-1 (sign of 525043); behaviour = aura presence only",
+    "reason": "Owner ruling Q-gd-1 C (2026-12-04), Guardian ADR 0007: You Shall Not Fall! keeps the text sign, +20% (AscensionGuardianCompletion.cpp sets both 525043 effects to 19 + 1); no server change. Behaviour unchanged (aura presence, source_prove p09)."
   },
   {
     "spell": 505201,
@@ -1749,14 +1778,25 @@
   },
   {
     "spell": 505228,
-    "clause": "and raid members by ${$m1+0}.",
+    "clause": "and raid members by $s1.",
     "labels": [
       "505228 behaviour_metric_delta ally_armor"
     ],
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p06"
+    "source_prove": "p06",
+    "dbc_clause": "and raid members by ${$m1+0}.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 807460,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 505228,
@@ -1783,7 +1823,7 @@
   },
   {
     "spell": 520650,
-    "clause": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+    "clause": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651s1+$AP*0.1} Magic damage for $520651d.",
     "labels": [
       "520650 behaviour_metric_delta charges",
       "520650 behaviour_metric_delta amount",
@@ -1797,7 +1837,18 @@
       "520650 effect_value 520651e0 #0",
       "520650 spell_duration 520651 #1"
     ],
-    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3).",
+    "dbc_clause": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651m1+$AP*0.1} Magic damage for $520651d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 520650,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 520835,
@@ -4207,7 +4258,7 @@
   },
   {
     "spell": 573292,
-    "clause": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.355} Physical damage.",
+    "clause": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.4} Physical damage.",
     "labels": [
       "573292 behaviour_hit_ratio ap_slope"
     ],
@@ -4218,7 +4269,18 @@
     "dropped_labels": [
       "573292 effect_value e0 #0"
     ],
-    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3).",
+    "dbc_clause": "Slam an enemy with your shield, dealing ${$m1+0+$AP*0.355} Physical damage.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 573292,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 800313,
@@ -4910,11 +4972,28 @@
   },
   {
     "spell": 573211,
-    "clause": "Ram an enemy with your shield, dealing ${$m1+0+$AP*0.385} Physical damage,",
+    "clause": "Ram an enemy with your shield, dealing ${$m1+0+$AP*0.42} Physical damage,",
     "labels": [
+      "573211 behaviour_hit_ratio ap_slope"
+    ],
+    "kind": "claim",
+    "dbc_clause": "Ram an enemy with your shield, dealing ${$m1+0+$AP*0.385} Physical damage,",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 573211,
+      "dbc_differs": "Description[enUS]"
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
       "573211 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lane X1)."
   },
   {
     "spell": 573211,
@@ -4925,7 +5004,16 @@
       "573211 behaviour_metric_delta block_value_control"
     ],
     "kind": "claim",
-    "text_source": null,
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 573211,
+      "dbc_differs": "Description[enUS]"
+    },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p03",
@@ -4939,7 +5027,17 @@
     "labels": [
       "573211 max_stacks 807184 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 573211,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 802738,
@@ -5664,11 +5762,21 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p13"
+    "source_prove": "p13",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 803956,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 803956,
-    "clause": "dealing ${$572612m1+$572612ppl1+$AP*0.127449} Physical damage to all enemies within $572612a1 yds.",
+    "clause": "dealing ${$572612m1+$572612ppl1+$AP*0.127449} Magic damage to all enemies within $572612a1 yds.",
     "labels": [
       "803956 behaviour_hit_ratio sow_ap_slope"
     ],
@@ -5680,7 +5788,18 @@
       "803956 effect_value 572612e0 #1",
       "803956 effect_radius 572612e0 #2"
     ],
-    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3).",
+    "dbc_clause": "dealing ${$572612m1+$572612ppl1+$AP*0.127449} Physical damage to all enemies within $572612a1 yds.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 803956,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 803956,
@@ -5696,7 +5815,17 @@
     "dropped_labels": [
       "803956 aura_duration_ms #3"
     ],
-    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 803956,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 803956,
@@ -5707,7 +5836,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p13"
+    "source_prove": "p13",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 803956,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 803956,
@@ -5718,7 +5857,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p13"
+    "source_prove": "p13",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261204_00_guardian_client_text_alignment.sql",
+      "commit": "895a4fbd9e",
+      "pr": 14813,
+      "basis": "owner_ruling",
+      "ruling": "decisions.md C-44",
+      "spell": 803956,
+      "dbc_differs": "Description[enUS]"
+    }
   },
   {
     "spell": 803963,
@@ -5851,8 +6000,16 @@
   {
     "spell": 804383,
     "clause": "Whenever you are hit by a spell, you lose 1 stack of this effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804383 behaviour_metric_delta spell_hit_loses_stack",
+      "804383 behaviour_hit_ratio spell_hit_stack",
+      "804383 behaviour_metric_delta white_swing_keeps_stacks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f02",
+    "reason": "F2-b, Guardian ADR 0005 (owner Q-gd-7 A): spell_proc 804383 ProcFlags 139308 (taken magic/none-class negative added) and case 804383 removes one 804384 stack on a non-periodic spell hit with damage or absorb. spell_hit_loses_stack 5 -> 4, spell_hit_stack mean 0.86 (untriggered strikes; the row keeps AttributesMask 0), control white_swing_keeps_stacks 10 -> 10; ok x2 in lane F3 pair f02."
   },
   {
     "spell": 804661,

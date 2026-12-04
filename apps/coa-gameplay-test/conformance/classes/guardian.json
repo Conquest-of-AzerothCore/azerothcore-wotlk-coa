@@ -12171,7 +12171,7 @@
       "name": "Vanguard 804383 (a spell hit removes one stack)",
       "variant": "spell_hit_loses_stack",
       "label_suffix": "spell_hit_loses_stack",
-      "quote": "@s:804384:0@",
+      "quote": "Whenever you are hit by a spell, you lose 1 stack of this effect.",
       "phase_auras": [
         [
           804384,
@@ -12199,7 +12199,7 @@
       "label_suffix": "spell_hit_stack",
       "judge": "damage_ratio",
       "expected": 0.86,
-      "quote": "@s:804384:0@",
+      "quote": "Whenever you are hit by a spell, you lose 1 stack of this effect.",
       "strike_spell": 41394,
       "striker_untriggered": true,
       "learn": [
@@ -12246,7 +12246,7 @@
       "name": "Vanguard 804383 (white swings taken keep the stacks)",
       "variant": "white_swing_keeps_stacks",
       "label_suffix": "white_swing_keeps_stacks",
-      "quote": "@s:804384:0@",
+      "quote": "Whenever you are hit by a spell, you lose 1 stack of this effect.",
       "phase_auras": [
         [
           804384,
@@ -13359,7 +13359,7 @@
     {
       "kind": "hit_ratio",
       "spell": 573211,
-      "quote": "Ram an enemy with your shield, dealing ${$m1+0+$AP*0.42} Physical damage, scaling with your block value, and reduces the target's Armor by ${$807184m1}% for $807184d, stacking up to $807184u times.",
+      "quote": "Ram an enemy with your shield, dealing ${$m1+0+$AP*0.42} Physical damage,",
       "observe_spell": 573211,
       "cast_power": 100,
       "critical": false,

@@ -1,8 +1,8 @@
 # 0006. Reflective Shield ends on its first reflect
 
-- Status: proposed (mentor M-5-1 F2-c; owner Q-gd-7 A, SQL authorized, 2026-12-04). The mentor's plan kept the
-  script's Check() unchanged; the trace found a second blocker there (Context), so this change waits for the mentor's
-  confirmation (class-conformance section 7, item 5).
+- Status: accepted (mentor M-5-1 F2-c; owner Q-gd-7 A, SQL authorized, 2026-12-04). The mentor's plan kept the
+  script's Check() unchanged; the trace found a second blocker there (Context). The controller accepted the Check()
+  change (C-46).
 - Date: 2026-12-04
 
 ## Context
