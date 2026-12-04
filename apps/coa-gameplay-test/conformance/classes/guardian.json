@@ -8245,6 +8245,31 @@
       "expected_gain": 40
     },
     {
+      "spell": 705324,
+      "name": "Valiance 705324 (one energize event per treatment Reprisal)",
+      "kind": "metric_delta",
+      "variant": "diag_count",
+      "label_suffix": "diag_count",
+      "quote": "Reprisal now regenerates an additional $s1 Energy.",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "trigger_spell": 800316,
+      "gate_spell": 705324,
+      "setup_actor_aura": 504885,
+      "disable_regeneration": true,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 500175
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "705324 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1) BasePoints 19 + 1 = +20 ($s1), mask word 0 = 64 = Reprisal's energize 500175 (SpellFamilyFlags[0] 64; Effect[0] SPELL_EFFECT_ENERGIZE Energy BasePoints 19 + 1 = 20, Spell.dbc). Reprisal 800316 (CasterAuraSpell 504885, the recently-blocked aura, set on the caster) is cast at the dummy; the energize total of 500175 reads 20 without 705324 and 40 with it (Energy set to 10 beforehand, regeneration off). Count of 500175 energize events: 1 from the before cast, 1 more from the treatment cast (2 in all, gain 1): one gain per cast.",
+      "expected_gain": 1
+    },
+    {
       "spell": 707704,
       "name": "Shield of Denial (the dummy's Evocation channel is interrupted)",
       "kind": "metric_delta",
