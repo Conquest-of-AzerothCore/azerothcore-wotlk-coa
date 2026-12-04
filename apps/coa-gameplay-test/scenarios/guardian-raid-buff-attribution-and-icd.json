@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Guardian: Inspiring Presence (attribution + 1s ICD), Hero's March and Battle Drums (attribution + no triggered procs)",
-  "contract": "Inspiring Presence (503634 -> 573275) must credit the attacking ally and enforce its live 1,000 ms ICD. Hero's March (803524 -> 572612) and Battle Drums (570759 -> 572612) must credit the attacking ally (not the Guardian) and block triggered direct procs (Body of Lightning 800406) from firing Sound of War 572612.",
+  "contract": "Inspiring Presence (503634 -> 573275) must credit the attacking ally and enforce its live 1,000 ms ICD. Hero's March (803524 -> 572612) must credit the attacking ally (not the Guardian). Battle Drums (570759 -> 572612) must credit the attacking ally (not the Guardian) and block triggered direct procs (Body of Lightning 800406) from firing Sound of War 572612.",
   "timeout_ms": 90000,
   "location": {
     "map": 0,

@@ -92,7 +92,8 @@ class aura_ascension_guardian_event : public AuraScript
             case 560093:
                 return !outgoing;
             case 503634:
-                return outgoing && Direct(event) && spell != 573275 &&
+                return outgoing && Direct(event) && spell != 573275 && GetCaster() &&
+                    event.GetActionTarget() && event.GetActionTarget() != owner && event.GetActionTarget()->IsAlive() &&
                     (!event.GetProcSpell() || !event.GetProcSpell()->IsTriggered());
             case 803524:
                 return outgoing && owner != GetCaster() && event.GetDamageInfo() &&

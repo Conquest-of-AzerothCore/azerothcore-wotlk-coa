@@ -152,6 +152,13 @@ class aura_ascension_body_of_lightning : public AuraScript
         return ValidateSpellInfo({SPELL_BODY_OF_LIGHTNING_DAMAGE});
     }
 
+    bool CheckProc(ProcEventInfo& eventInfo)
+    {
+        Unit* ally = GetTarget();
+        Unit* victim = ally == eventInfo.GetActor() ? eventInfo.GetActionTarget() : eventInfo.GetActor();
+        return ally && victim && victim != ally && victim->IsAlive();
+    }
+
     void HandleProc(AuraEffect const* aurEff, ProcEventInfo& eventInfo)
     {
         PreventDefaultAction();
@@ -163,6 +170,7 @@ class aura_ascension_body_of_lightning : public AuraScript
 
     void Register() override
     {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_body_of_lightning::CheckProc);
         OnEffectProc += AuraEffectProcFn(aura_ascension_body_of_lightning::HandleProc, EFFECT_0,
             SPELL_AURA_PROC_TRIGGER_SPELL);
     }
