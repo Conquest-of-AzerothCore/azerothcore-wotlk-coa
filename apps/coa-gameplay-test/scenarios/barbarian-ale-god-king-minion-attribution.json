@@ -76,7 +76,6 @@
     },
     { "action": "set_aura", "actor": "barbarian", "spell": 805813, "stacks": 10 },
     { "action": "set_aura", "actor": "barbarian", "spell": 805814, "stacks": 1 },
-    { "action": "snapshot", "actor": "barbarian", "metric": "attack_power", "save_as": "barb_ap" },
     {
       "action": "snapshot",
       "actor": "barbarian",
