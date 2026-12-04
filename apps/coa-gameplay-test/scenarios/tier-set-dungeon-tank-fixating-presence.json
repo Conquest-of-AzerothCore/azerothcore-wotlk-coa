@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "name": "Cadaverous and Deathbone 6-piece fixate an idle mob the wearer attacks",
+  "contract": [
+    "Cadaverous 823725 and Deathbone 823743 6-piece read 'Attacking a mob that is not in combat forces it to attack",
+    "you for 10 sec, increasing its damage taken by 10%. This effect also silences it for 2 sec.' Nothing applied",
+    "its Proxy Dummy 823760 (Mythical Scarring 823757, Silencing Presence 823758, Fixate 823759). The proxy carries",
+    "SPELL_ATTR1_ONLY_PEACEFUL_TARGETS, so it fails once the mob is engaged; unit_ascension_tier_set_dungeon_bonuses",
+    "casts the three payloads directly when an idle creature enters combat with the wearer while it is the",
+    "wearer's attack victim or selected target. A Mage melee-attacks an idle dummy without",
+    "the bonus (CONTROL: no Mythical Scarring), then one with 823725 and one with 823743 on: each gains Mythical",
+    "Scarring and Fixate. Before the repair neither dummy gains them, so the discriminating checks fail."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "m",
+      "race": 1,
+      "class": 8,
+      "level": 80
+    }
+  ],
+  "creatures": [
+    {
+      "id": "control",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "cadaverous",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "deathbone",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI settle", "ms": 4000},
+    {"action": "assert", "label": "SETUP: the control dummy is idle", "actor": "control", "metric": "combat",
+      "equals": 0},
+    {"action": "attack", "label": "Melee the idle control dummy without the bonus", "actor": "m",
+      "target": "control"},
+    {"action": "assert", "label": "SETUP: the control dummy entered combat", "actor": "control", "metric": "combat",
+      "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "CONTROL: no Mythical Scarring without the bonus", "actor": "control",
+      "metric": "aura", "spell": 823757, "equals": 0},
+    {"action": "stop_attack", "actor": "m"},
+    {"action": "set_aura", "label": "Cadaverous 6-piece bonus", "actor": "m", "spell": 823725, "stacks": 1},
+    {"action": "assert", "label": "SETUP: the dummy is idle", "actor": "cadaverous", "metric": "combat",
+      "equals": 0},
+    {"action": "attack", "label": "Melee the idle Cadaverous dummy", "actor": "m", "target": "cadaverous"},
+    {"action": "assert", "label": "DISCRIMINATING: the attacked mob takes Mythical Scarring", "actor": "cadaverous",
+      "metric": "aura", "spell": 823757, "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "DISCRIMINATING: the attacked mob is fixated on the wearer", "actor": "cadaverous",
+      "metric": "aura", "spell": 823759, "equals": 1},
+    {"action": "stop_attack", "actor": "m"},
+    {"action": "set_aura", "label": "Swap to the Deathbone 6-piece bonus", "actor": "m", "spell": 823725,
+      "stacks": 0},
+    {"action": "set_aura", "label": "Deathbone 6-piece bonus", "actor": "m", "spell": 823743, "stacks": 1},
+    {"action": "assert", "label": "SETUP: the dummy is idle", "actor": "deathbone", "metric": "combat",
+      "equals": 0},
+    {"action": "attack", "label": "Melee the idle Deathbone dummy", "actor": "m", "target": "deathbone"},
+    {"action": "assert", "label": "DISCRIMINATING: Deathbone applies Mythical Scarring", "actor": "deathbone",
+      "metric": "aura", "spell": 823757, "equals": 1, "within_ms": 5000}
+  ]
+}

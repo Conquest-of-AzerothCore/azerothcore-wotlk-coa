@@ -446,6 +446,7 @@ void AddSC_AscensionBloodmageVitality();
 void AddSC_AscensionTankStanceCritReduction();
 void AddSC_AscensionBattleResurrection();
 void AddSC_AscensionBloodmageProcs();
+void AddSC_AscensionTierSetDungeonBonuses();
 void AddSC_AscensionTierSetHarvest();
 void AddSC_AscensionNinjasFocus();
 void AddSC_AscensionReaperReflexes();
@@ -762,6 +763,7 @@ void AddCoAScripts()
     AddSC_AscensionTankStanceCritReduction();
     AddSC_AscensionBattleResurrection();
     AddSC_AscensionBloodmageProcs();
+    AddSC_AscensionTierSetDungeonBonuses();
     AddSC_AscensionTierSetHarvest();
     AddSC_AscensionNinjasFocus();
     AddSC_AscensionReaperReflexes();

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "name": "Devout and Wildheart 6-piece shield the party when the wearer is stunned",
+  "contract": [
+    "Devout 823712 and Wildheart 823720 6-piece read 'Increases healing done by 5%. Being affected by any effect",
+    "that would prevent you from casting spell triggers an absorb shield on your party. This effect has 30 second",
+    "cooldown and removes the healing done benefit while on cooldown.' The 1 s periodic of effect 1 natively keeps",
+    "Nurturing Intent 823755 up, but nothing cast Mythical Protector 823707 (party absorb) and Depleted Soul 823756",
+    "(30 s cooldown that removes 823755), and the periodic kept refreshing 823755 during it.",
+    "unit_ascension_tier_set_dungeon_bonuses now casts both when a negative stun, fear, confuse, silence,",
+    "pacify-silence, charm or possess aura lands on the wearer outside the cooldown, and",
+    "aura_ascension_tier_set_nurturing_intent skips the periodic while Depleted Soul is up. A Priest with 823712",
+    "has Nurturing Intent and no shield (CONTROL), is stunned with Hammer of Justice 853, and gains the shield and",
+    "Depleted Soul while Nurturing Intent drops and stays off; Wildheart's 823720 shields the same way. Before the",
+    "repair the stun applies no shield and Nurturing Intent stays, so the discriminating checks fail."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 5,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the player settle", "ms": 2000},
+    {"action": "set_aura", "label": "Devout 6-piece bonus", "actor": "p", "spell": 823712, "stacks": 1},
+    {"action": "assert", "label": "SETUP: Nurturing Intent is kept up", "actor": "p", "metric": "aura",
+      "spell": 823755, "equals": 1, "within_ms": 2500},
+    {"action": "assert", "label": "CONTROL: no shield before any crowd control", "actor": "p", "metric": "aura",
+      "spell": 823707, "equals": 0},
+    {"action": "set_aura", "label": "Stun the wearer (Hammer of Justice)", "actor": "p", "spell": 853, "stacks": 1},
+    {"action": "assert", "label": "SETUP: the wearer is stunned", "actor": "p", "metric": "aura", "spell": 853,
+      "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING: the stun shields the party", "actor": "p", "metric": "aura",
+      "spell": 823707, "equals": 1, "within_ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: the 30 s cooldown starts", "actor": "p", "metric": "aura",
+      "spell": 823756, "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING: Nurturing Intent is removed", "actor": "p", "metric": "aura",
+      "spell": 823755, "equals": 0, "within_ms": 1000},
+    {"action": "wait", "label": "Let several periodic ticks pass", "ms": 3000},
+    {"action": "assert", "label": "DISCRIMINATING: Nurturing Intent stays off during the cooldown", "actor": "p",
+      "metric": "aura", "spell": 823755, "equals": 0},
+    {"action": "set_aura", "label": "Clear the Devout state", "actor": "p", "spell": 823712, "stacks": 0},
+    {"action": "set_aura", "label": "Clear the cooldown", "actor": "p", "spell": 823756, "stacks": 0},
+    {"action": "set_aura", "label": "Clear the shield", "actor": "p", "spell": 823707, "stacks": 0},
+    {"action": "set_aura", "label": "Clear the stun", "actor": "p", "spell": 853, "stacks": 0},
+    {"action": "set_aura", "label": "Wildheart 6-piece bonus", "actor": "p", "spell": 823720, "stacks": 1},
+    {"action": "set_aura", "label": "Stun the wearer again", "actor": "p", "spell": 853, "stacks": 1},
+    {"action": "assert", "label": "DISCRIMINATING: Wildheart shields the party", "actor": "p", "metric": "aura",
+      "spell": 823707, "equals": 1, "within_ms": 1000}
+  ]
+}
