@@ -18008,6 +18008,196 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 582937,
+      "name": "Valiant Knight (a critical melee ability makes the next Pulverize free of cost)",
+      "kind": "cost_gate",
+      "variant": "crit_free",
+      "label_suffix": "crit_free",
+      "quote": "Melee ability critical strikes now cause your next Pulverize within $583027d to be free of cost",
+      "gated_spell": 800311,
+      "resource": "power",
+      "reduction": 45,
+      "target": "dummy",
+      "setup_casts": [
+        [
+          573211,
+          "dummy"
+        ]
+      ],
+      "force_crit": "melee",
+      "aura_duration_ms": 6000,
+      "observe_source": "582937 Effect[0] aura 42 PROC_TRIGGER_SPELL of 583027 (Spell.dbc); spell_proc 582937 ProcFlags 16 (done melee-class spell), HitMask 2 (critical) (rev_20260908_02_guardian_favor.sql); 583027 Effect[0] aura 108 SPELLMOD_COST -101% on the Pulverize class mask, DurationIndex 32 (6000 ms), ProcCharges 1 (AscensionGuardianResources.cpp:51-54); Pulverize 800311 costs 45 Energy. A forced-critical Ram 573211 at the dummy (melee crit rating forced), then Pulverize at 0 Energy: refused without 582937, through with it, through 300 ms before and refused 300 ms after the 6000 ms end."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500269,
+      "name": "Unyielding Stand (the taunted striker takes twice the Spiked Reinforcement damage)",
+      "variant": "spike_damage_ratio",
+      "label_suffix": "spike_damage_ratio",
+      "quote": "and increasing the damage they take from your Spiked Reinforcement by $s2%.",
+      "trigger_spell": 500269,
+      "target": "caster",
+      "cast_power": 100,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          800317,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653386,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 25,
+        "wait_ms": 150,
+        "after_trigger_ms": 200
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 803131,
+        "target": "striker"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "expected_ratio": 2,
+      "tolerance": 0.1,
+      "wait_ms": 300,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "observe_source": "500269 Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 99 + 1 = 100 ($s2) on enemies within radius index 13 (TARGET_SRC_CASTER), DurationIndex 28; 653386 aura 42 PROC_TRIGGER_SPELL, spell_proc ProcFlags 40, HitMask 8256 (block, full block), Chance 30 (rev_20260908_05_guardian_completion.sql), AscensionGuardianEvents.cpp:177 casts Spiked Reinforcement 803131 at the attacker; 803131 SPELL_ATTR2_CANT_CRIT, Effect[0] school damage. 653386 (the shield enchant's proc aura), Tower Formation 800317 and 823764 are set in both phases; 25 blocked Speed Slash strikes (block 100) 150 ms apart after the trigger time, without and with a real Unyielding Stand: the largest 803131 hit on the striker doubles."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520650,
+      "name": "Reverberations (three melee attacks after Ram deal the extra damage)",
+      "variant": "swing_charges",
+      "label_suffix": "swing_charges",
+      "quote": "Casting Ram now causes your next 3 melee attacks to deal an additional ${$520651s1+$AP*0.1} Magic damage for $520651d.",
+      "trigger_spell": 573211,
+      "gate_spell": 520650,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520651
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "after_trigger_swings": {
+        "ms": 11500,
+        "min_swings": 4
+      },
+      "observe_source": "520650 Effect[0] aura 42 PROC_TRIGGER_SPELL (Spell.dbc); AscensionGuardianAbilities.cpp:147-148 casts 520651 after Ram when 520650 is known; spell_proc 520651 (rev_20260908_05_guardian_completion.sql) ProcFlags 20 (done melee auto attack, done melee-class spell), HitMask 9283 (hit, crit, block, absorb, full block), Charges 3; 520651 Effect[0] aura 43 PROC_TRIGGER_DAMAGE, DurationIndex 1 (10000 ms). After Ram 573211 the caster melees the dummy for 11500 ms (5 swings of the 2300 ms reference weapon, hit and expertise 10000, so none avoided): 3 Reverberations 520651 damage events with the passive, none without."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 704535,
+      "name": "Legion Commander (Harrowing Melody holds through two Ballads)",
+      "variant": "lc_two_ballads",
+      "label_suffix": "lc_two_ballads",
+      "quote": "The damage increase of Harrowing Melody now affects an additional $s1 Ballad casts",
+      "trigger_spell": 572821,
+      "gate_spell": 704535,
+      "target": "dummy",
+      "setup_actor_aura": 803130,
+      "learn": [
+        574340
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 572820,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 11000,
+      "void_on_cast_failure": true,
+      "cast_power": 100,
+      "after_trigger_casts": [
+        {
+          "spell": 574340,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 574340,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true
+        }
+      ],
+      "observe_source": "572821 Effect[2] triggers Harrowing Taste 572820 (Spell.dbc), ProcCharges 1 (AscensionGuardianResources.cpp:51-54), an aura 108 spell modifier on SpellClassMask[2] 4104, which Ballad of the Conqueror 574340 (SpellFamilyFlags[2] 4096) matches; 704535 Effect[0] aura 107 SPELLMOD_CHARGES (MiscValue 4) +2 on 572820. Harrowing Melody, then two Ballads 1700 ms apart in both phases: 572820 is gone after the first Ballad without the passive and still held after the second with it (3 charges)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706514,
+      "name": "Paragon Smash (only five blocks cut Brace)",
+      "variant": "smash_five_blocks",
+      "label_suffix": "smash_five_blocks",
+      "quote": "@s:802629:0@",
+      "trigger_spell": 802629,
+      "gate_spell": 706514,
+      "target": "dummy",
+      "cast_in_before": false,
+      "setup_actor_aura": 707138,
+      "setup_casts": [
+        800313
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "metric": "spell_cooldown_modify_count",
+      "fields": {
+        "spell": 800313
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 7,
+        "wait_ms": 300,
+        "after_trigger_ms": 300
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "observe_source": "802629 Effect[1] triggers 803432 (Spell.dbc); spell_proc 803432 ProcFlags 40, HitMask 8256 (block, full block), Charges 5 (rev_20260908_05_guardian_completion.sql); 803432 Effect[1] aura 42 triggers 712295, which cuts the Brace 800313 cooldown. Treatment: Brace cast (cooldown running), Paragon Smash, then seven blocked Speed Slash 2118233 strikes 300 ms apart (block 100 set by the harness): 5 Brace cooldown modifications, not 7. Control: no Paragon Smash, the same seven blocked strikes, none."
     }
   ],
   "player_observations": [],

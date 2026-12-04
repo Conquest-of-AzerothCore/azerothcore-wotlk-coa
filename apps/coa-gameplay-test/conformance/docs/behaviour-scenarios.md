@@ -1253,6 +1253,11 @@ gives the caster's player fixture the forced crit rating of `metric_delta`'s `fo
 every arm, so an after cast whose crit feeds the cut strikes critically; the steps and the judge are unchanged.
 Venomancer Protogenesis 707620: one critical Venom Fang brings Protogenesis 504404 (9 stacks set by `cast_auras`) to
 its cap, and the consumption cuts Expulsion 807598 by 3000 ms.
+A power gate opened by `setup_casts` takes `force_crit` too (ADR 1551, provisional), so a setup cast whose crit grants
+the reduction strikes critically; it is refused there with `after_casts`, `next_arm`, `unset_arm` or `charges`, since
+the forced crit of the gated cast itself could grant the reduction again. Guardian Valiant Knight 582937 `crit_free`:
+a forced-critical Ram 573211, then Pulverize 800311 at 0 Energy, refused without the passive, through with it, through
+300 ms before and refused 300 ms after the 6000 ms of Valiant Knight 583027.
 
 `target_auras` (`[[aura, stacks], ...]`, positive whole numbers, dummy target only, ADR 1395) has the dummy set those
 auras on itself (`set_aura` with the dummy as target and no `caster`, as `absorb_pierce_ratio`'s `target_auras`) right
@@ -2752,6 +2757,8 @@ Options with a module:
   trial, an aura set on them in one arm, read per attempt and judged by its own verdict (ADR 0997)
 - [`after_trigger_strike`](metric_delta_options/after_trigger_strike.md): a strike at the caster after the treatment
   cast only, the fourth named point `after_trigger_steps` (ADR 0606)
+- [`after_trigger_swings`](metric_delta_options/after_trigger_swings.md): the caster melees the dummy for a set time
+  after the trigger cast of both phases, a phase with fewer swings than stated unmeasured (ADR 1550, provisional)
 - [`strike_landed`](metric_delta_options/strike_landed.md): the strike's damage logs read after the after reading, no
   landed strike is unmeasured, the fifth named point `verdict` (ADR 0625)
 - [`owned_damage_landed`](metric_delta_options/owned_damage_landed.md): the damage the caster's creatures of one entry

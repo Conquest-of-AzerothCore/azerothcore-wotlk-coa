@@ -5087,8 +5087,8 @@ def cost_gate_scenario(class_file: dict, spec: CostGateSpec) -> tuple[dict, list
                        f'priming cast, in every arm except {spec.spell} itself, which only the arms with it cast and '
                        f'learn.' if spec.after_casts else '')
                     + (f' The caster holds {FORCED_CRIT_RATING} {FORCE_CRIT_RATINGS[spec.force_crit]} in every arm, '
-                       f'so every after cast strikes critically (a forced-crit fixture).'
-                       if spec.force_crit is not None else '')
+                       f'so every {"setup" if spec.resource == "power" else "after"} cast strikes critically (a '
+                       f'forced-crit fixture).' if spec.force_crit is not None else '')
                     + (f' This scenario runs the {spec.only_arm} arm alone, so no other arm leaves an aura or a cooldown '
                        f'behind.' if spec.only_arm else '')
                     + (f' Before the priming cast of {spec.gated_spell}, the auras {[aura for aura, _ in spec.priming_reads]} '
@@ -5183,10 +5183,13 @@ def cost_gate_force_crit(entry: dict) -> str | None:
     raw = entry.get('force_crit')
     if raw is None:
         return None
-    if raw not in FORCE_CRIT_RATINGS or entry.get('resource') != 'cooldown' or not entry.get('after_casts') \
-            or entry.get('resets'):
+    cooldown_gate = entry.get('resource') == 'cooldown' and entry.get('after_casts') and not entry.get('resets')
+    power_gate = (entry.get('resource') == 'power' and entry.get('setup_casts') and not entry.get('after_casts')
+                  and not entry.get('next_arm') and not entry.get('unset_arm') and entry.get('charges') is None)
+    if raw not in FORCE_CRIT_RATINGS or not (cooldown_gate or power_gate):
         raise ValueError(f'{entry["spell"]} cost_gate force_crit is one of {sorted(FORCE_CRIT_RATINGS)} on a cooldown '
-                         f'gate cut by after_casts, with no reset, not {raw!r}')
+                         f'gate cut by after_casts, with no reset, or on a power gate opened by setup_casts, with no '
+                         f'after_casts, next, unset or charge arms, not {raw!r}')
     return raw
 
 
