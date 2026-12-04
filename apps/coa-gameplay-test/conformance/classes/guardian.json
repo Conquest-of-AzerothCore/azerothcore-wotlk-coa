@@ -317,6 +317,55 @@
           "minus_events": "extra_attacks"
         }
       ]
+    },
+    {
+      "aura": 704524,
+      "name": "War Drums (a Sound of War echoes)",
+      "tooltip": "In addition, performing a Sound of War now has a $587252h% chance to echo, striking an additional time after $/1000;587253S1 sec. Can only occur once per sec.",
+      "chance_token": "$587252h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 574340
+      },
+      "attempt_auras": [
+        {
+          "spell": 92107,
+          "stacks": 1,
+          "source": "Tempo 92107, the passive whose third Ballad performs the Sound of War 572611 (AscensionGuardianResources.cpp:134-143)"
+        },
+        {
+          "spell": 560514,
+          "stacks": 2,
+          "source": "two Tempo stacks 560514 before every Ballad, so each Ballad is the third and performs one Sound of War (lot R2 War Drums design)"
+        }
+      ],
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger_text": "performing a Sound of War",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 587253,
+      "events_per_proc": 1,
+      "proc_spell_source": "AscensionGuardianResources.cpp:113-117 casts 587253 War Drums on a successful roll; 587253 Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED BasePoints 499 (500 ms) triggers the echoed Sound of War 572612 (Spell.dbc). Each cast of 587253 by the caster is one proc.",
+      "handler": "AscensionGuardianResources.cpp:101-117: on each Sound of War 572612 the hook rolls roll_chance_i(40) when 704524 is held and off its spell cooldown, then AddSpellCooldown(704524, 0, 1000) and casts 587253. 587252 ProcChance 40 is the tooltip's $587252h; 704524 has ProcFlags 0 and no spell_proc row, so its own Effect[0] never procs. The echoed 572612 lands 500 ms after its 587253, inside the 1000 ms cooldown, so it cannot echo again; Ballads are cast at least 1500 ms apart (internal_cooldown_ms 1000), so the cooldown never eats a roll of a trial. Spell hit rating 10000 (class file) keeps every Ballad landing, so each trial (a Ballad damage event) is one Sound of War.",
+      "dbc": {
+        "704524": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "587252": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "704524": {},
+        "587252": {}
+      },
+      "internal_cooldown_ms": 1000
     }
   ],
   "triggers": [],
