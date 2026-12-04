@@ -88,15 +88,12 @@ Map::Map(uint32 id, uint32 InstanceId, uint8 SpawnMode, Map* _parent) :
 // Hook called after map is created AND after added to map list
 void Map::OnCreateMap()
 {
-    // Ordinary instances keep their historical eager grid loading. A scripted
-    // private copy of a world map loads grids lazily around its members; eager
-    // loading an entire continent would be wasteful and is not required for
-    // DB creature/gameobject fidelity.
-    if (GetInstanceId() &&
-        !(IsScriptedPrivateInstance() && !IsDungeon()))
-    {
+    // Ordinary instances keep their historical eager grid loading. Scripted
+    // private instances (both world maps and dungeons) load grids lazily or
+    // progressively under controller ownership instead of stalling map creation
+    // with a full-map LoadAllGrids() sweep.
+    if (GetInstanceId() && !IsScriptedPrivateInstance())
         LoadAllGrids();
-    }
 
     sScriptMgr->OnCreateMap(this);
 }

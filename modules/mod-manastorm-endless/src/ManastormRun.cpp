@@ -136,6 +136,8 @@ void ManastormRun::PrepareNextStage(
     ResetPreparationProtection();
     _objectiveCreatureGuid.Clear();
     _stageCreatureGuids.clear();
+    ClearStageGridPreload();
+    ClearStageActivationState();
     _trashHeartRolls.clear();
 
     _treasureTrashKills = 0;

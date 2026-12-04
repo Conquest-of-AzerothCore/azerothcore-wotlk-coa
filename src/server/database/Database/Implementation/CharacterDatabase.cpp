@@ -957,7 +957,9 @@ void CharacterDatabaseConnection::DoPrepareStatements()
     PrepareStatement(CHAR_SEL_MANASTORM_BONUS, "SELECT mode, pity, caches FROM ascension_manastorm_bonus WHERE guid = ? UNION ALL SELECT 255, 0, 0", CONNECTION_SYNCH);
     PrepareStatement(CHAR_REP_MANASTORM_BONUS, "REPLACE INTO ascension_manastorm_bonus (guid, mode, pity, caches) VALUES (?, ?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(CHAR_DEL_MANASTORM_BONUS, "DELETE FROM ascension_manastorm_bonus WHERE guid = ?", CONNECTION_ASYNC);
-    PrepareStatement(CHAR_SEL_MANASTORM_LOADOUT, "SELECT slot, spell FROM ascension_manastorm_loadout WHERE guid = ? UNION ALL SELECT 255, 0", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_SEL_MANASTORM_LOADOUT,
+        "SELECT slot, spell FROM ascension_manastorm_loadout WHERE guid = ? UNION ALL SELECT 255, 0",
+        CONNECTION_BOTH);
     PrepareStatement(CHAR_REP_MANASTORM_LOADOUT, "REPLACE INTO ascension_manastorm_loadout (guid, slot, spell) VALUES (?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(CHAR_DEL_MANASTORM_LOADOUT, "DELETE FROM ascension_manastorm_loadout WHERE guid = ?", CONNECTION_ASYNC);
     // Mixing unsigned BIGINT with signed zero can yield DECIMAL; Field::Get<uint64>() needs binary BIGINT.
