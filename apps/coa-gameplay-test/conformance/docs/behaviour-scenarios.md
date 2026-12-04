@@ -283,6 +283,13 @@ charges of the trial's cast spell (the harness `restore_charges` action) right b
 trial cast of both arms, so a spell with charges casts at the global cooldown instead of its recharge (Gore 680944 under
 Consuming Blade 707388). It is refused unless `true` or `false`, with swings, or with a casting unit other than the
 player; the harness refuses a spell without native charges.
+A `hit_ratio` entry's `relocate_before_cast: {"dx": yards}` (ADR 1549, provisional; nonzero, at most 20, one harness
+`relocate` step) moves the player that many yards along x from where it stands, facing unchanged, right before every
+observed cast of both arms (the `cost_gate` `relocate_before_attempt` of ADR 1278), so a charge that leaves the caster
+next to the dummy does not make the next cast `SPELL_FAILED_TOO_CLOSE`. It is refused with swings, a second cast, a
+casting unit other than the player or a target other than the dummy. Without it the scenario is unchanged. Battle Rush
+501548 `ap_slope` (SpellRange 95, 8 to 25 yd): dummy 12 yd away, `dx` -10, so the first cast is from 22 yd and every
+later one from about 10 yd plus the charge's contact distance.
 A `metric_delta` entry's `player_ratings` (ADR 0363) sets class file ratings to other values for its scenario
 (Necromancy 804360: melee hit rating 0, so the Ghouls' swings are dodged and parried).
 `after_at_most` (with `after_at_least`) and [`player_spell_power`](metric_delta_options/player_spell_power.md)

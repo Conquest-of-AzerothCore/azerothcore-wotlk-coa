@@ -14042,6 +14042,82 @@
         "done_effect": 1
       },
       "expected_source": "Harrowing Melody (attack power term 0.42): tooltip ${$m2+0+$AP*.42}. Two attack powers: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.42 x the read attack-power difference x the damage-done factor read before every cast (Knight of Xoroth Shieldgore 301302 ap_slope design, ADR 1504). Spell penetration 823764 in both arms. The damage-done factor is read on the spell path (stat_slope done_effect 1, ADR 1548): spell_damage_done of Effect[1] at a 2000 probe minus a 1000 probe, over 1000, the Unit::SpellDamageBonusDone path its SPELL_EFFECT_SCHOOL_DAMAGE takes, so the probe's own 0.42 attack-power term cancels instead of differing between the arms."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 501548,
+      "quote": "Charge an enemy, dealing ${$m2+0+$AP*0.09996} Physical damage",
+      "observe_spell": 501548,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 40,
+      "name": "Battle Rush (attack power term 0.09996)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.09996,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803417,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            803417,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "dummy_distance": 12,
+      "relocate_before_cast": {
+        "dx": -10
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.09996,
+        "source": "tooltip ${$m2+0+$AP*0.09996} of Battle Rush 501548",
+        "held": [
+          "block_value"
+        ],
+        "done_factor": true,
+        "done_effect": 1,
+        "armor": true
+      },
+      "expected_source": "Battle Rush (attack power term 0.09996): tooltip ${$m2+0+$AP*0.09996}. Two attack powers at one block value: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment); the per-hit difference of non-critical hits at the dummy is 0.09996 x the read attack-power difference x the damage-done factor of Effect[1] SPELL_EFFECT_SCHOOL_DAMAGE read on the spell path before every cast (stat_slope done_effect 1, ADR 1548; 501548 is DmgClass 1 with a spell_bonus_data attack-power row, so the default magic probe would carry its own attack-power term), scaled by the armor reduction read at the dummy (stat_slope armor, ADR 1539). Spell penetration 823764 and Assault Formation 803417 (CasterAuraSpell) in both arms. Effect[0] SPELL_EFFECT_CHARGE leaves the caster next to the dummy and SpellRange 95 needs 8 to 25 yd, so the dummy stands 12 yd away and the caster steps 10 yd back along x before every cast (hit_ratio relocate_before_cast, ADR 1549): the first cast from 22 yd, the later ones from about 10 yd plus the contact distance the charge stops at."
     }
   ],
   "player_observations": [],
