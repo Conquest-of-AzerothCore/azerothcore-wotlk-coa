@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "name": "Tinker: Nanobot Swarm attributes periodic AoE damage to buffed ally with Tinker's spell power",
+  "contract": "Nanobot Swarm (801709 -> 573054) must attribute its periodic AoE damage to the buffed ally (not the Tinker) while still scaling effect 0 with the Tinker's 0.171 x Arcane SP.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "spell_power": 2000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "tinker",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 801709
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 801709,
+      "caster": "tinker",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "ms": 4800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Nanobot Swarm damage is credited to buffed ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "target": "d1",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Tinker SP bonus (0.171 * 2000 = 342) still scales ally's tick",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 573054,
+      "target": "d1",
+      "min": 250
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Tinker receives 0 damage credit from Nanobot Swarm",
+      "actor": "tinker",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "equals": 0
+    }
+  ]
+}

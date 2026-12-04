@@ -124,7 +124,7 @@ class aura_ascension_guardian_event : public AuraScript
         {
             Unit* target = self ? owner : other;
             if (target && target->IsAlive())
-                owner->CastSpell(target, id, true, nullptr, effect);
+                owner->CastSpell(target, id, true, nullptr, effect, owner->GetGUID());
         };
         switch (GetId())
         {
@@ -197,7 +197,7 @@ class aura_ascension_guardian_event : public AuraScript
                     int32 amount = int32(source->GetTotalAttackPowerValue(BASE_ATTACK) * 0.28f);
                     if (other && other->IsAlive())
                         owner->CastCustomSpell(573275, SPELLVALUE_BASE_POINT0, amount, other,
-                            TRIGGERED_FULL_MASK, nullptr, effect, source->GetGUID());
+                            TRIGGERED_FULL_MASK, nullptr, effect, owner->GetGUID());
                 }
                 break;
             case 524932: cast(572714, false); break;
