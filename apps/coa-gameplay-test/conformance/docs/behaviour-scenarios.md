@@ -1725,10 +1725,10 @@ with a Scattered Star 804378, so its 8 s entry sets `[[804378, 1]]`.
 A clause whose ledger entry lists the `behaviour_expiry` label is behaviour-proven by it; an `unmeasured` or `alert`
 pair leaves the clause unproven.
 
-An expiry scenario may wait up to one hour of game time (`hits.MAX_ACCELERATED_SCENARIO_MS`, ADR 0139), and
+An expiry scenario may wait up to two hours of game time (`hits.MAX_ACCELERATED_SCENARIO_MS`, ADRs 0139 and 1552), and
 `generate` validates every scenario for the accelerated clock. An end past the real-pace cap, such as Righteous
-Custodian's 30 minutes, therefore runs only through the default accelerated gameplay stage; its pair (1755 s and
-1845 s after the cast) took about 9 s of real time.
+Custodian's 30 minutes, therefore runs only through the default accelerated gameplay stage; its pair (1755 s and 1845 s
+after the cast) took about 9 s of real time.
 
 ### Taken-hit scenarios (`behaviour_taken_hit`, `kind: "taken_hit"`)
 
