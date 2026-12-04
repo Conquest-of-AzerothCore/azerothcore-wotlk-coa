@@ -38,7 +38,6 @@
 #include "ObjectMgr.h"
 #include "PoolMgr.h"
 #include "RBAC.h"
-#include "RaceMgr.h"
 #include "ScriptMgr.h"
 #include "Transport.h"
 #include "Warden.h"
@@ -1940,28 +1939,8 @@ public:
             else
                 handler->PSendSysMessage(LANG_DEBUG_FACTIONCHANGE_MAIL_OK);
 
-            // Auction check - mirrors CharacterHandler.cpp logic
-            // AH faction IDs: 0 = neutral, 12 = alliance, 29 = horde
-            bool hasAuctions = false;
-            for (uint8 i = 0; i < 2; ++i)
-            {
-                AuctionHouseObject* auctionHouse = sAuctionMgr->GetAuctionsMap(
-                    i == 0 ? 0 : (((1 << (playerData->Race - 1)) & sRaceMgr->GetAllianceRaceMask()) ? 12 : 29));
-
-                for (auto const& [auID, Aentry] : auctionHouse->GetAuctions())
-                {
-                    if (Aentry && (Aentry->owner == guid || Aentry->bidder == guid))
-                    {
-                        hasAuctions = true;
-                        break;
-                    }
-                }
-
-                if (hasAuctions)
-                    break;
-            }
-
-            if (hasAuctions)
+            // Auction check - same check as CharacterHandler.cpp
+            if (sAuctionMgr->HasAuctionsBlockingFactionChange(guid, playerData->Race))
                 handler->PSendSysMessage(LANG_DEBUG_FACTIONCHANGE_AUCTION_FAIL);
             else
                 handler->PSendSysMessage(LANG_DEBUG_FACTIONCHANGE_AUCTION_OK);

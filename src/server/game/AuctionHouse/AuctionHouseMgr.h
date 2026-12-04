@@ -174,6 +174,7 @@ public:
 
     AuctionHouseObject* GetAuctionsMap(uint32 factionTemplateId);
     AuctionHouseObject* GetAuctionsMapByHouseId(AuctionHouseId auctionHouseId);
+    bool HasAuctionsBlockingFactionChange(ObjectGuid playerGuid, uint8 race);
 
     Item* GetAItem(ObjectGuid itemGuid)
     {

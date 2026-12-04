@@ -812,9 +812,10 @@ Bloodforged.BlueMaxItemLevelByStage = "60 60 60 60 60 60 60 60 60"
 Bloodforged.EpicMaxItemLevelByStage = "61 61 64 65 70 70 70 70 70"
 
 #    Bloodforged.Level60EndgameZonesOnly
-#        Description: Bloodforged items that require level 60 drop only in Western Plaguelands,
-#                     Eastern Plaguelands, Burning Steppes, Blasted Lands, Azshara, Winterspring,
-#                     Un'Goro Crater and Silithus.
+#        Description: Bloodforged items that require level 60 or have item level 57 or higher, and
+#                     all Bloodforged gear drops for level 60 players, drop only in Western
+#                     Plaguelands, Eastern Plaguelands, Burning Steppes, Blasted Lands, Azshara,
+#                     Winterspring, Un'Goro Crater and Silithus.
 #        Default:     1 - (Enabled)
 #                     0 - (Disabled)
 
