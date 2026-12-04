@@ -1344,6 +1344,15 @@ class ContrastProofTest(unittest.TestCase):
         self.assertEqual(self.evidence(crit, 'spell_taken_crit_chance', contrast=CONDITION_CONTRAST), [DATA])
         self.assertEqual(self.evidence(crit, 'spell_taken_crit_chance'), [DATA])
 
+    def test_a_crit_read_proves_a_critically_strike_or_struck_wording(self):
+        cases = {'spell_done_crit_chance': 'and guarantees them to critically strike and deal $s3% more damage.',
+                 'spell_taken_crit_chance': 'Increases the chance for enemies to be critically struck by $s1%.'}
+        for metric, text in cases.items():
+            with self.subTest(metric=metric):
+                self.assertEqual(self.evidence(text, metric, contrast=LEARNED_CONTRAST), [BEHAVIOUR])
+                self.assertEqual(self.evidence(text, metric, contrast=CONDITION_CONTRAST), [DATA])
+                self.assertEqual(self.evidence(text, metric), [DATA])
+
     def test_a_taken_crit_read_does_not_prove_a_claim_that_does_not_promise_crit(self):
         damage = 'Increases the damage of Damnation against Undead and Demons by $s1%.'
         self.assertEqual(self.evidence(damage, 'spell_taken_crit_chance', contrast=LEARNED_CONTRAST), [DATA])
