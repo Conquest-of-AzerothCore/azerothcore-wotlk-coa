@@ -409,6 +409,49 @@
         }
       },
       "internal_cooldown_ms": 5000
+    },
+    {
+      "aura": 524932,
+      "name": "Valorous Strikes (auto attacks)",
+      "tooltip": "Auto attacks now have a $h% chance to strike an additional time",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "attack"
+      },
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger_text": "Auto attacks",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 572714,
+      "events_per_proc": 1,
+      "proc_spell_source": "524932 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 572714 (Valorous Strikes), whose Effect[1] is SPELL_EFFECT_ADD_EXTRA_ATTACKS with BasePoints 0 (+1 = 1 extra attack); Spell.dbc. The class script casts 572714 at the struck target on each proc, so each cast of 572714 by the caster is one proc.",
+      "handler": "spell_proc row rev_20260908_05_guardian_completion.sql:27 (SpellId 524932, ProcFlags 4 = DONE_MELEE_AUTO_ATTACK, HitMask 9283, Chance 20) set to Chance 0 by rev_20260919_20_coa_proc_chance_parity.sql:16, so the DBC ProcChance 20 = $h applies; aura_ascension_guardian_event CheckProc accepts an outgoing direct hit unless the swing is the extra attack 572714 granted (GetLastExtraAttackSpell, ADR conformance/guardian/0010) and Proc casts 572714. Gladiator weapon set: one-hand scimitar and shield, the main hand rolls.",
+      "dbc": {
+        "524932": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "524932": {
+          "ProcFlags": 4,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "trial_readings": [
+        {
+          "name": "primary swings",
+          "meaning": "the triggering swings less the extra attack each proc grants (572714 SPELL_EFFECT_ADD_EXTRA_ATTACKS BasePoints 0 + DieSides 1, read from the DBC): the extra swing does not roll the proc (owner Q-gd-12 B, ADR conformance/guardian/0010), as Upper Hand 802295 on the same engine path.",
+          "minus_events": "extra_attacks"
+        }
+      ]
     }
   ],
   "triggers": [],
