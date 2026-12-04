@@ -306,8 +306,14 @@
   {
     "spell": 300860,
     "clause": "up to a maximum of 20%.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300860 behaviour_metric_delta cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p03",
+    "promise_of": "Increases your melee haste by 1% for each ally within $a1 yds,"
   },
   {
     "spell": 300927,
@@ -682,7 +688,8 @@
     "spell": 503350,
     "clause": "After a short delay, you can recast the ability to stomp the ground, dealing ${$m1+0+$AP*0.1} Physical damage to nearby enemies.",
     "labels": [
-      "503350 effect_value e0 #2"
+      "503350 effect_value e0 #2",
+      "503350 behaviour_hit_ratio stomp_ap_slope"
     ],
     "kind": "claim",
     "text_source": {
@@ -694,7 +701,10 @@
       "ruling": null,
       "spell": 503350,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p07"
   },
   {
     "spell": 503350,
@@ -2281,12 +2291,13 @@
     "clause": "ignoring resistances, and reducing their attack power by ${-($m2)} for $d.",
     "labels": [
       "574364 behaviour_metric_delta ap_debuff",
-      "574364 behaviour_metric_delta ap_debuff_duration"
+      "574364 behaviour_metric_delta ap_debuff_duration",
+      "574364 behaviour_metric_delta ap_drop"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04",
+    "source_prove": "c3/lane-t7/verdicts/p05",
     "dropped_labels": [
       "574364 effect_value e1 #1",
       "574364 aura_amount e1 #1",
@@ -2407,15 +2418,27 @@
     "spell": 653131,
     "clause": "Reinforce your shield with spikes, causing your blocks to deal ${$803131m1+$803131ppl1+$AP*0.06+$STA*0.0375} High Threat Physical damage to the attacker.",
     "labels": [
-      "653131 effect_value 803131e0 #0"
+      "653131 effect_value 803131e0 #0",
+      "653131 behaviour_hit_ratio spike_ap_slope",
+      "653131 behaviour_hit_ratio spike_sta_slope",
+      "653131 behaviour_metric_delta spike_blocks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p09"
   },
   {
     "spell": 653131,
     "clause": "Lasts 1 hour.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653131 behaviour_metric_delta lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p02",
+    "promise_of": "Reinforce your shield with spikes, causing your blocks to deal ${$803131m1+$803131ppl1+$AP*0.06+$STA*0.0375} High Threat Physical damage to the attacker."
   },
   {
     "spell": 653277,
@@ -2451,17 +2474,32 @@
   {
     "spell": 653277,
     "clause": "Lasts 1 hr.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653277 behaviour_metric_delta lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p02",
+    "promise_of": "Reinforce your shield with heavy alloys, increasing your attack power by $653409s1%,"
   },
   {
     "spell": 653278,
     "clause": "Reinforce your shield with magic, causing blocking attacks while below 75% health to grant you $653305s1% increased block value for $653305d.",
     "labels": [
+      "653278 behaviour_metric_delta below75",
+      "653278 behaviour_metric_delta above75",
+      "653278 behaviour_metric_delta below75_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14",
+    "dropped_labels": [
       "653278 effect_value 653305e0 #0",
       "653278 spell_duration 653305 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 653279,
@@ -2482,15 +2520,27 @@
     "spell": 653279,
     "clause": "and giving your blocks a $653281h% chance to guarantee your next attack to critically strike.",
     "labels": [
-      "653279 effect_value #1"
+      "653281 proc_rate blocked"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p18",
+    "dropped_labels": [
+      "653279 effect_value #1"
+    ]
   },
   {
     "spell": 653279,
     "clause": "Lasts 1 hr.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653279 behaviour_metric_delta lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p02",
+    "promise_of": "Reinforce your shield with razor edges, increasing your critical damage by $653281s2%"
   },
   {
     "spell": 653279,
@@ -2551,8 +2601,14 @@
   {
     "spell": 653280,
     "clause": "Lasts 1 hr.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653280 behaviour_metric_delta lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p02",
+    "promise_of": "Reinforce your shield with arcane alloys, reducing your Magic damage taken by $653304s1%,"
   },
   {
     "spell": 680280,
@@ -2893,34 +2949,53 @@
     "spell": 704524,
     "clause": "In addition, performing a Sound of War now has a $587252h% chance to echo,",
     "labels": [
-      "704524 effect_value #1"
+      "704524 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p15",
+    "dropped_labels": [
+      "704524 effect_value #1"
+    ]
   },
   {
     "spell": 704524,
     "clause": "striking an additional time after $/1000;587253S1 sec.",
     "labels": [
+      "704524 behaviour_metric_delta echo_delay"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35",
+    "dropped_labels": [
       "704524 effect_value 587253e0 #2"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 704524,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704524 behaviour_metric_delta echo_cooldown"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35"
   },
   {
     "spell": 704525,
     "clause": "Triggering a Sound of War now grants you an additional auto attack on your next swing.",
     "labels": [
-      "704525 behaviour_metric_delta extra_attack"
+      "704525 behaviour_metric_delta extra_attack",
+      "704525 behaviour_metric_delta extra_attack_swing"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p03"
+    "source_prove": "p29"
   },
   {
     "spell": 704526,
@@ -3051,19 +3126,28 @@
   {
     "spell": 706410,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706410 behaviour_metric_delta no_stack_weaker",
+      "706410 behaviour_metric_delta no_stack_stronger"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 705315,
     "clause": "Your Turn the Blade now guarantees you to parry 1 additional attack",
     "labels": [
-      "705315 behaviour_metric_delta ttb_charges"
+      "705315 behaviour_metric_delta ttb_charges",
+      "705315 behaviour_metric_delta ttb_parry_extra",
+      "705315 behaviour_metric_delta ttb_pre_swing",
+      "705315 behaviour_metric_delta ttb_parry_still"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "p12"
   },
   {
     "spell": 705315,
@@ -3635,15 +3719,17 @@
     "spell": 705376,
     "clause": "Damage dealt by Pulverize is increased by ${$707662m1}, plus an additional amount scaling with your block value.",
     "labels": [
-      "705376 effect_value 707662e0 #0",
-      "705376 behaviour_metric_delta block_value_direction"
+      "705376 behaviour_metric_delta block_value_direction",
+      "705376 behaviour_hit_ratio flat_at_zero_block"
     ],
     "kind": "claim",
     "text_source": null,
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p06",
-    "dropped_labels": [],
+    "source_prove": "c3/lane-t7/verdicts/p11",
+    "dropped_labels": [
+      "705376 effect_value 707662e0 #0"
+    ],
     "reason": "T2-2, ADR 1540: power_term_direction block_value, control growth -0.15 / +0.20 (not significant), interaction 273 (z > 700), ok x2; mutant learning 60235 instead of the talent (not kept) alert x2. Proves the block value direction only; the flat ${$707662m1} intercept stays on the existing \"705376 effect_value 707662e0 #0\" label.",
     "coverage": "partial"
   },
@@ -3953,7 +4039,7 @@
     "spell": 706805,
     "clause": "and reducing the duration of disarm effects against them by $500602s2%.",
     "labels": [
-      "706805 effect_value 500602e1 #3"
+      "706805 behaviour_metric_delta disarm_reduced"
     ],
     "kind": "claim",
     "text_source": {
@@ -3965,7 +4051,14 @@
       "ruling": null,
       "spell": 706805,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20",
+    "dropped_labels": [
+      "706805 effect_value 500602e1 #3"
+    ],
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 706805,
@@ -4887,9 +4980,16 @@
       "801219 effect_value 704157e1 #0",
       "801219 effect_value 704157e0 #1",
       "801219 effect_value 801218e1 #2",
-      "801219 effect_value #5"
+      "801219 behaviour_metric_delta drain",
+      "801219 behaviour_hit_ratio weapon_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p12",
+    "dropped_labels": [
+      "801219 effect_value #5"
+    ]
   },
   {
     "spell": 801219,
@@ -5072,7 +5172,8 @@
     "spell": 802188,
     "clause": "and heal for ${$501535m1+$501535ppl1+$AP*1} health.",
     "labels": [
-      "802188 effect_value 501535e0 #2"
+      "802188 behaviour_metric_delta heal_zero_ap",
+      "802188 behaviour_metric_delta heal_ap_term"
     ],
     "kind": "claim",
     "text_source": {
@@ -5084,7 +5185,13 @@
       "ruling": null,
       "spell": 802188,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p12",
+    "dropped_labels": [
+      "802188 effect_value 501535e0 #2"
+    ]
   },
   {
     "spell": 501548,
@@ -5686,21 +5793,30 @@
     "spell": 802870,
     "clause": "plus an additional ${($802874d*1000/$802874T3)*($802874m3+$802874ppl3+$AP*0.2575)} over $802874d, ignoring Armor and knocking them into the air.",
     "labels": [
-      "802870 effect_value 802874e2 #1",
-      "802870 spell_duration 802874 #2"
+      "802870 spell_duration 802874 #2",
+      "802870 behaviour_metric_delta periodic_zero_ap",
+      "802870 behaviour_metric_delta periodic_ap_term",
+      "802870 behaviour_metric_delta periodic_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p12",
+    "dropped_labels": [
+      "802870 effect_value 802874e2 #1"
+    ]
   },
   {
     "spell": 803126,
     "clause": "Melee critical strikes now have a $h% chance to reset the cooldown of Hammer of the Law.",
     "labels": [
-      "803126 behaviour_metric_delta ram_crit_reset"
+      "803126 behaviour_metric_delta ram_crit_reset",
+      "803126 behaviour_metric_delta ram_crit_recast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19",
+    "source_prove": "p21",
     "dropped_labels": [
       "803126 effect_value #0"
     ],
@@ -5777,10 +5893,17 @@
     "spell": 803130,
     "clause": "and reduces the duration of movement impairing effects on you by ${-($m1)}%.",
     "labels": [
+      "803130 behaviour_metric_delta root_reduced"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20",
+    "dropped_labels": [
       "803130 effect_value e0 #1",
       "803130 aura_amount e0 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 803134,
@@ -5885,12 +6008,14 @@
     "clause": "and their damage dealt will trigger a Sound of War for their next 5 instances of damage or $570759d.",
     "labels": [
       "803683 behaviour_metric_delta ally_charges",
-      "803683 behaviour_metric_delta ally_duration"
+      "803683 behaviour_metric_delta ally_duration",
+      "803683 behaviour_metric_delta next_five",
+      "803683 behaviour_metric_delta next_five_control"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09",
+    "source_prove": "p33",
     "dropped_labels": [
       "803683 spell_duration 570759 #3"
     ],
@@ -6054,7 +6179,8 @@
     "spell": 803895,
     "clause": "Rush towards an ally, intercepting the next melee attack made against them and causing you to critically block the next attack against you.",
     "labels": [
-      "803895 behaviour_metric_delta crit_block_amount"
+      "803895 behaviour_metric_delta crit_block_amount",
+      "803895 behaviour_metric_delta crit_block_taken"
     ],
     "kind": "claim",
     "text_source": {
@@ -6067,9 +6193,9 @@
       "spell": 803895,
       "dbc_differs": "no field differs from Spell.dbc"
     },
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p03"
+    "source_prove": "p28"
   },
   {
     "spell": 803895,
@@ -6301,9 +6427,14 @@
     "spell": 804047,
     "clause": "and increase its critical chance by $524615s2%.",
     "labels": [
-      "804047 effect_value 524615e1 #1"
+      "804047 effect_value 524615e1 #1",
+      "804047 behaviour_metric_delta ram_crit",
+      "804047 behaviour_metric_delta ram_crit_no_ballad"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p13"
   },
   {
     "spell": 804383,
@@ -6361,10 +6492,20 @@
     "spell": 804661,
     "clause": "Increases the reputation gains of your allies within $a1 yds by $s1%",
     "labels": [
+      "804661 behaviour_metric_delta rep_caster",
+      "804661 behaviour_metric_delta rep_ally",
+      "804661 behaviour_metric_delta rep_ally_in",
+      "804661 behaviour_metric_delta rep_ally_out"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p23",
+    "dropped_labels": [
       "804661 effect_radius e0 #0",
       "804661 effect_value e0 #1"
     ],
-    "kind": "claim"
+    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
   },
   {
     "spell": 804661,
@@ -6415,8 +6556,14 @@
   {
     "spell": 804691,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804691 behaviour_metric_delta no_stack_speed",
+      "804691 behaviour_metric_delta no_stack_present"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 804723,
@@ -6460,11 +6607,18 @@
     "spell": 504182,
     "clause": "Swing at up to $i enemies in front of you, dealing $s1% Weapon Damage plus ${$m2+0}",
     "labels": [
-      "504182 effect_value #0",
       "504182 effect_value e0 #1",
-      "504182 effect_value e1 #2"
+      "504182 effect_value e1 #2",
+      "504182 targets behaviour_fixed_count",
+      "504182 behaviour_hit_ratio weapon_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3/lane-t7/verdicts/p08",
+    "dropped_labels": [
+      "504182 effect_value #0"
+    ]
   },
   {
     "spell": 504182,
