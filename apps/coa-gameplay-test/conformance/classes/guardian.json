@@ -8195,6 +8195,358 @@
       "before_expected": 0,
       "expected": 20,
       "observe_source": "707372 proc (spell_proc ProcFlags 2 killing blow, AttributesMask 1 PROC_ATTR_REQ_EXP_OR_HONOR, Cooldown 5000) casts 707373 (Effect[0] SPELL_EFFECT_ENERGIZE, see ledger row 275 BasePoints). Broad Sweep 805150 is cast at the dummy at full health (control: no kill) and at 1 health (treatment: the cast kills it); the energize total of 707373 reads 0 and 20."
+    },
+    {
+      "spell": 705324,
+      "name": "Valiance (Reprisal restores 40 Energy instead of 20)",
+      "kind": "metric_delta",
+      "variant": "reprisal",
+      "label_suffix": "reprisal",
+      "quote": "Reprisal now regenerates an additional $s1 Energy.",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "trigger_spell": 800316,
+      "gate_spell": 705324,
+      "setup_actor_aura": 504885,
+      "disable_regeneration": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 500175
+      },
+      "before_expected": 20,
+      "expected": 60,
+      "observe_source": "705324 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1) BasePoints 19 + 1 = +20 ($s1), mask word 0 = 64 = Reprisal's energize 500175 (SpellFamilyFlags[0] 64; Effect[0] SPELL_EFFECT_ENERGIZE Energy BasePoints 19 + 1 = 20, Spell.dbc). Reprisal 800316 (CasterAuraSpell 504885, the recently-blocked aura, set on the caster) is cast at the dummy; the energize total of 500175 reads 20 without 705324 and 40 with it (Energy set to 10 beforehand, regeneration off). The energize list is cumulative inside one metric_delta scenario (M-4-2c): the before cast gives 20 (1 event), the treatment cast adds one gain of 40, so the after read is 60.",
+      "expected_gain": 40
+    },
+    {
+      "spell": 705324,
+      "name": "Valiance 705324 (one energize event per treatment Reprisal)",
+      "kind": "metric_delta",
+      "variant": "diag_count",
+      "label_suffix": "diag_count",
+      "quote": "Reprisal now regenerates an additional $s1 Energy.",
+      "target": "dummy",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1600,
+      "void_on_cast_failure": true,
+      "trigger_spell": 800316,
+      "gate_spell": 705324,
+      "setup_actor_aura": 504885,
+      "disable_regeneration": true,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 500175
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "observe_source": "705324 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER misc 3 (SPELLMOD_EFFECT1) BasePoints 19 + 1 = +20 ($s1), mask word 0 = 64 = Reprisal's energize 500175 (SpellFamilyFlags[0] 64; Effect[0] SPELL_EFFECT_ENERGIZE Energy BasePoints 19 + 1 = 20, Spell.dbc). Reprisal 800316 (CasterAuraSpell 504885, the recently-blocked aura, set on the caster) is cast at the dummy; the energize total of 500175 reads 20 without 705324 and 40 with it (Energy set to 10 beforehand, regeneration off). Count of 500175 energize events: 1 from the before cast, 1 more from the treatment cast (2 in all, gain 1): one gain per cast.",
+      "expected_gain": 1
+    },
+    {
+      "spell": 707704,
+      "name": "Shield of Denial (the dummy's Evocation channel is interrupted)",
+      "kind": "metric_delta",
+      "variant": "interrupts_channel",
+      "label_suffix": "interrupts_channel",
+      "quote": "and interrupting their spellcast, preventing any spell from that school of magic from being cast for $d.",
+      "target": "dummy",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "observe_source": "707704 Shield of Denial Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST BasePoints -1, DurationIndex 27 = 3000 ms ($d, SpellDuration.dbc), TARGET_UNIT_TARGET_ENEMY, EffectChainTarget 3; StancesHigh 12 = forms 35 and 36 (SpellInfo.cpp:912), so Tower Formation 800317 (form 36, ApplyGuardianFormation casts 803907) is cast for real first (M-4-2a). The dummy channels Evocation 12051 (Arcane, SchoolMask 64, PreventionType 1, 8 s) on itself right before the cast (target_casts_before); the before phase casts nothing (the control). The dummy reads casting 1 before the cast and 0 after it.",
+      "trigger_spell": 707704,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800
+    },
+    {
+      "spell": 707704,
+      "name": "Shield of Denial (Arcane lockout still held 2850 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "lockout_held",
+      "label_suffix": "lockout_held",
+      "quote": "and interrupting their spellcast, preventing any spell from that school of magic from being cast for $d.",
+      "target": "dummy",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 2850,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "707704 Shield of Denial Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST BasePoints -1, DurationIndex 27 = 3000 ms ($d, SpellDuration.dbc), TARGET_UNIT_TARGET_ENEMY, EffectChainTarget 3; StancesHigh 12 = forms 35 and 36 (SpellInfo.cpp:912), so Tower Formation 800317 (form 36, ApplyGuardianFormation casts 803907) is cast for real first (M-4-2a). The dummy channels Evocation 12051 (Arcane, SchoolMask 64, PreventionType 1, 8 s) on itself right before the cast (target_casts_before); the before phase casts nothing (the control). Instant cast: school_prohibited (Arcane) reads 0 in the control and 1 at 2850 ms (95% of 3000 ms, excludes a lockout 10% short).",
+      "trigger_spell": 707704,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800
+    },
+    {
+      "spell": 707704,
+      "name": "Shield of Denial (Arcane lockout gone 3300 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "lockout_free",
+      "label_suffix": "lockout_free",
+      "quote": "and interrupting their spellcast, preventing any spell from that school of magic from being cast for $d.",
+      "target": "dummy",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "observe_source": "707704 Shield of Denial Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST BasePoints -1, DurationIndex 27 = 3000 ms ($d, SpellDuration.dbc), TARGET_UNIT_TARGET_ENEMY, EffectChainTarget 3; StancesHigh 12 = forms 35 and 36 (SpellInfo.cpp:912), so Tower Formation 800317 (form 36, ApplyGuardianFormation casts 803907) is cast for real first (M-4-2a). The dummy channels Evocation 12051 (Arcane, SchoolMask 64, PreventionType 1, 8 s) on itself right before the cast (target_casts_before); the before phase casts nothing (the control). Instant cast: school_prohibited (Arcane) reads 0 at 3300 ms (110% of 3000 ms, excludes a lockout 10% long).",
+      "trigger_spell": 707704,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "target_casts_before": [
+        12051
+      ],
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800
+    },
+    {
+      "spell": 500269,
+      "name": "Unyielding Stand (the taunt holds at 4.7 s and has ended at 5.3 s)",
+      "kind": "metric_delta",
+      "variant": "taunt_expiry",
+      "label_suffix": "taunt_expiry",
+      "quote": "Stand your ground, taunting enemies around you for $d",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 4700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500269,
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "setup_casts": [
+        800317
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500269,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4680,
+          4810
+        ],
+        "expired": [
+          5280,
+          5420
+        ]
+      },
+      "observe_source": "500269 Unyielding Stand Effect[0] aura 11 SPELL_AURA_MOD_TAUNT, TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY radius index 13 = 10 yd, DurationIndex 28 = 5000 ms (Spell.dbc); StancesHigh 12 = forms 35 and 36, so Tower Formation 800317 is cast for real first (M-4-2a). The dummy stands 3 yd from the caster; aura 500269 from the caster is read on it. Present 4680..4810 ms after the cast (game time), gone 5280..5420 ms after it."
+    },
+    {
+      "spell": 300927,
+      "name": "Reflective Shield (a Speed Slash hit restores 20 Energy)",
+      "kind": "metric_delta",
+      "variant": "energy_hit",
+      "label_suffix": "energy_hit",
+      "quote": "While active, being hit by a spell restores $500493s1 Energy.",
+      "target": "caster",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 500493,
+        "power": 3
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0
+      },
+      "observe_source": "300927 Reflective Shield: CasterAuraSpell Tower Formation 800317, set with a real cast first (setup casts). 300927 reflects the next harmful spell and ends on the reflect; a spell hit that is not reflected casts 500493 (Effect[0] SPELL_EFFECT_ENERGIZE Energy BasePoints 19 + 1 = 20) (AscensionGuardianEvents.cpp:177-181). Speed Slash 2118233 (SPELL_ATTR1_NO_REFLECTION, melee class, NOT_A_PROC) hits the caster, dodge and parry 0 (a block still hits; the block fixture cannot go below the 5%/15% chance and flipped a run): 500493 energize total 20 exactly with 300927 active and 0 in the control (Tower Formation and 300927 cast only in the treatment phase).",
+      "trigger_spell": 60235,
+      "gate_spell": 300927,
+      "setup_only_after": true,
+      "setup_casts": [
+        800317,
+        300927
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800
+    },
+    {
+      "spell": 300927,
+      "name": "Reflective Shield (a Holy hit at the caster is reflected: no damage taken)",
+      "kind": "metric_delta",
+      "variant": "reflect_damage",
+      "label_suffix": "reflect_damage",
+      "quote": "Raise your shield and reflect the next harmful spell cast on you within $d.",
+      "target": "caster",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 98900,
+      "expected": 100000,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "in_before": true,
+        "triggered": false
+      },
+      "disable_regeneration": true,
+      "cast_in_before": false,
+      "trigger_spell": 60235,
+      "gate_spell": 300927,
+      "setup_casts": [
+        800317,
+        300927
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 800,
+      "observe_source": "300927 Reflective Shield: CasterAuraSpell Tower Formation 800317, set with a real cast first (setup casts). 300927 reflects the next harmful spell and ends on the reflect; a spell hit that is not reflected casts 500493 (Effect[0] SPELL_EFFECT_ENERGIZE Energy BasePoints 19 + 1 = 20) (AscensionGuardianEvents.cpp:177-181). Light of the Naaru 41394 (1100 exact Holy damage, non-crit via striker 16255 -100% crit, ADR 1536 untriggered strike) is cast at the caster held at 100000 of 100000 health in both phases: control (no 300927) 98900, with 300927 active 100000 (the reflect returns it).",
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "spell": 802744,
+      "name": "Reprisal (a block grants Reprisal Ready when 800316 is known beside 802744)",
+      "kind": "metric_delta",
+      "variant": "ready_after_block",
+      "label_suffix": "ready_after_block",
+      "quote": "Only usable after blocking an attack.",
+      "target": "caster",
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 60235,
+      "gate_spell": 802744,
+      "learn": [
+        800316
+      ],
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504885,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "strike": {
+        "spell": 2118233,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 300,
+        "reaction": 0
+      },
+      "caster_avoidance": {
+        "block": 100
+      },
+      "observe_source": "HandleAscensionClassMechanicsBlock grants 504885 on a block only when HasSpell(800316) (AscensionClassMechanics.cpp:1597-1599); progression keeps rank 800316 known beside the later rank (AscensionCompat.cpp:1068-1078, Player.cpp:3332 sets the lower rank inactive but keeps it, Player.cpp:4346-4350 HasSpell ignores Active), so a level 56+ Guardian holds both. Both ranks learned, one blocked Speed Slash: 504885 0 -> 1."
+    },
+    {
+      "spell": 500260,
+      "name": "Standard of Recovery (heals 1 + Strength x 0.25 every 3 sec, +5% received)",
+      "kind": "metric_delta",
+      "variant": "heal",
+      "label_suffix": "heal",
+      "quote": "healing allies within $500266a yds for ${$500266m1+$STR*.25} health every $500266t1 sec,",
+      "target": "caster",
+      "cast_power": 100,
+      "tolerance": 0,
+      "wait_ms": 3700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 500260,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 500248,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 33,
+      "cast_in_before": false,
+      "observe_source": "500260 Effect[0] summon of creature 50053 with field aura 500266 (Effect[0] SPELL_AURA_PERIODIC_TRIGGER_SPELL, EffectAmplitude 3000; Effect[1] ASCENSION_MOD_HEALING_RECEIVED_PCT +5%); aura_ascension_guardian_recovery.Tick (AscensionGuardianCompletion.cpp:313) casts heal 500248 for 1 + Strength x 0.25. Live logs 8, 9, 74, 174 (coa-history, 500248 SPELL_HEAL, 20-62 per tick) fit 1 + Strength x 0.25 (x1.05) and a base of 80 cannot give 20 (owner rule live > DBC > tooltip text, Q-s2-1, #8369). Expected from the reference Strength 124 (class file reference_stats stat 0): floor((1 + floor(124 x 0.25)) x 1.05) = 33; heal 500248 on the caster read 3700 ms after a real cast (one tick at 3000 ms)."
     }
   ],
   "player_observations": [],
