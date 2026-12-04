@@ -1,0 +1,414 @@
+{
+  "schema": 1,
+  "name": "Stormbringer: Body of Lightning ally attribution + 100 ms ICD, and Surge of Might no-triggered-procs",
+  "contract": "Body of Lightning (500041 -> 800406) must credit the buffed ally (not storm) and enforce its live ~100 ms ICD floor (1 burst on simultaneous AoE hits, resuming after >100 ms), while still proccing from periodic damage (Volt 501409). Surge of Might (520084 -> 573254) clears PROC_ATTR_TRIGGERED_CAN_PROC (AttributesMask=0) so triggered direct procs (800406) and periodic ticks (501409) do not trigger 573254.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "storm",
+      "race": 1,
+      "class": 16,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "spell_power": 2000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 16,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    },
+    {
+      "id": "d2",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 4
+    },
+    {
+      "id": "d3",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn settle",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "storm",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 500041
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 520083
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 1449
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 501409
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 80
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 500041,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 500041,
+      "caster": "storm",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 800406,
+      "save_as": "bol_casts_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "save_as": "fb_in_bol_icd"
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Simultaneous 3-target AoE must trigger Body of Lightning only once (100 ms ICD)",
+      "actor": "ally",
+      "spell": 1449
+    },
+    {
+      "action": "cast",
+      "label": "Separate Fire Blast on next world tick (<100 ms) must stay blocked by Body of Lightning 100 ms ICD",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire Blast hit d1 inside Body of Lightning 100 ms ICD",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "relative_to": "fb_in_bol_icd",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning casts once on simultaneous AoE plus separate <100 ms Fire Blast",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 800406,
+      "relative_to": "bol_casts_0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning damage is credited to ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "min": 3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: storm is not credited with ally's Body of Lightning damage",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "After >100 ms ICD expires, Fire Blast procs Body of Lightning again",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning resumes after 100 ms ICD",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 800406,
+      "relative_to": "bol_casts_0",
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "storm",
+      "spell": 500041
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 80
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 500041,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 520083,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 520084,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d2",
+      "save_as": "bol_d2_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d3",
+      "save_as": "bol_d3_before"
+    },
+    {
+      "action": "cast",
+      "label": "Blessed Resilience (33143) prevents a critical Surge of Might roll",
+      "actor": "d1",
+      "spell": 33143
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning chained to at least 2 dummies",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 800406,
+      "relative_to": "bol_casts_0",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning dealt new ally-attributed chain damage on d2 while Surge of Might was active",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d2",
+      "relative_to": "bol_d2_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Body of Lightning dealt new ally-attributed chain damage on d3 while Surge of Might was active",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d3",
+      "relative_to": "bol_d3_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: storm still receives 0 Body of Lightning damage credit during Surge of Might",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Surge of Might procs once for Fire Blast, not for triggered 800406 chains",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573254,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: non-crit Surge of Might 573254 uses storm's 2000 SP (0.7*2000 = 1400, *1.46 Stormbringer PvE tuning 887004, *1.019 Static Cowl 501973 PvE power 38 = 2082)",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 573254,
+      "target": "d1",
+      "critical": false,
+      "min": 1900,
+      "max": 2200
+    },
+    {
+      "action": "assert",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 573254,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Periodic Volt tick triggers Body of Lightning without triggering Surge of Might",
+      "actor": "ally",
+      "spell": 501409,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Periodic Volt procced Body of Lightning",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 800406,
+      "relative_to": "bol_casts_0",
+      "min": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Periodic Volt and its triggered Body of Lightning did not proc Surge of Might",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573254,
+      "equals": 1
+    }
+  ]
+}

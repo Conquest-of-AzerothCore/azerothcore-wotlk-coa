@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Ale of The God-King attributes God-King's Might to Honored Ancestor",
+  "contract": [
+    "Ale of The God-King 573064 (rank 4 of 805780) enchants the summoned Honored Ancestor 51265 and triggers",
+    "God-King's Might 805785 on the Ancestor's melee hits for base (573065 CalcValue 25..27) + floor(0.2 *",
+    "Barbarian AP) Frost damage; Spell::SetSpellValue subtracts 1 for DieSides 1 and Convert adds it back.",
+    "The Barbarian's attack power still scales the hit, while originalCaster is the attacking Honored",
+    "Ancestor (owner->GetGUID()) so combat logs credit the minion rather than the Barbarian."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "barbarian",
+      "race": 11,
+      "class": 12,
+      "level": 80,
+      "attack_power": 1000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "barbarian",
+      "entry": 299,
+      "level": 80,
+      "distance": 3,
+      "health": 5000000,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },
+    { "action": "specialization", "actor": "barbarian", "id": 3 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "learn", "actor": "barbarian", "spell": 804729 },
+    {
+      "action": "assert",
+      "actor": "barbarian",
+      "metric": "knows_spell",
+      "spell": 804834,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "learn", "actor": "barbarian", "spell": 573064 },
+    { "action": "cast", "actor": "barbarian", "spell": 804834 },
+    {
+      "action": "assert",
+      "actor": "barbarian",
+      "metric": "pet_entry",
+      "equals": 51265,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove dummy Frost resistance against pet hits",
+      "actor": "barbarian",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Guarantee pet melee hits land without miss, dodge or parry",
+      "actor": "barbarian",
+      "pet": true,
+      "spell": 984948,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Prevent critical strikes on d1 for deterministic Frost roll bounds",
+      "actor": "barbarian",
+      "target": "d1",
+      "spell": 33143,
+      "stacks": 1
+    },
+    { "action": "set_aura", "actor": "barbarian", "spell": 805813, "stacks": 10 },
+    { "action": "set_aura", "actor": "barbarian", "spell": 805814, "stacks": 1 },
+    {
+      "action": "snapshot",
+      "actor": "barbarian",
+      "metric": "spell_damage_count",
+      "spell": 805785,
+      "target": "d1",
+      "pet": true,
+      "save_as": "pet_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "barbarian",
+      "metric": "spell_damage_count",
+      "spell": 805785,
+      "target": "d1",
+      "save_as": "owner_before"
+    },
+    { "action": "cast", "actor": "barbarian", "spell": 573064 },
+    {
+      "action": "assert",
+      "actor": "barbarian",
+      "metric": "pet_aura_stacks",
+      "spell": 573064,
+      "min": 1,
+      "within_ms": 2000
+    },
+    { "action": "attack", "actor": "barbarian", "target": "d1", "pet": true },
+    { "action": "wait", "label": "Allow Honored Ancestor multiple auto-attacks", "ms": 6000 },
+    {
+      "action": "assert",
+      "label": "Honored Ancestor receives combat log credit for God-King's Might 805785",
+      "actor": "barbarian",
+      "metric": "spell_damage_count",
+      "spell": 805785,
+      "target": "d1",
+      "pet": true,
+      "relative_to": "pet_before",
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "Barbarian does not receive minion God-King's Might credit directly",
+      "actor": "barbarian",
+      "metric": "spell_damage_count",
+      "spell": 805785,
+      "target": "d1",
+      "relative_to": "owner_before",
+      "equals": 0
+    },
+    { "action": "assert", "actor": "barbarian", "metric": "attack_power", "equals": 1529 },
+    {
+      "action": "assert",
+      "label": "God-King's Might scales unresisted from Barbarian AP (25..27 + floor(0.2 * 1529) = 330..332)",
+      "actor": "barbarian",
+      "metric": "spell_damage_min",
+      "spell": 805785,
+      "target": "d1",
+      "pet": true,
+      "critical": false,
+      "min": 330,
+      "max": 332
+    },
+    {
+      "action": "assert",
+      "label": "God-King's Might maximum stays within derived unresisted roll [330, 332]",
+      "actor": "barbarian",
+      "metric": "spell_damage_max",
+      "spell": 805785,
+      "target": "d1",
+      "pet": true,
+      "critical": false,
+      "min": 330,
+      "max": 332
+    }
+  ]
+}

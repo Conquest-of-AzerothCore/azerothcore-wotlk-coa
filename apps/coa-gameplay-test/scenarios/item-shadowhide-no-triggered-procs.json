@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "name": "Shadowhide Infusion tiers block external triggered procs while preserving SPELL_ATTR3_NOT_A_PROC",
+  "contract": [
+    "Clearing SPELL_ATTR3_CAN_PROC_FROM_PROCS on Worldforged Shadowhide Infusion tiers (312915, 316915, 320915) blocks triggered procs such as Hammer of Life (807651) and Nanobot Swarm (573054) from triggering Shadowhide Strike (312916).",
+    "Phase 1: Under Shadowhide Infusion (312915) and Hammer of Life (803973), casting Rylak's Bite (706494) on d1 deals 3 Hammer of Life AoE hits (d1, d2, d3), while Shadowhide Strike (312916) fires once on d1 only (for 706494) and 0 times on d2/d3.",
+    "Phase 2 (positive control): Casting Wildclaw (MH 800140 + OH 504240 SPELL_ATTR3_NOT_A_PROC) on d1 deals 6 Hammer of Life hits and triggers 312916 exactly twice on d1 (MH + OH), with 0 hits on d2.",
+    "Phase 3 (external negative control): Tinker casts Nanobot Swarm (801709 -> 573054) onto Primalist with 0 direct casts; >= 3 triggered 573054 hits land while 312915 remains active and trigger 0 additional 312916 hits."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "spell_power": 1000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "d1", "owner": "primalist", "entry": 28168, "level": 80, "health": 1000000, "distance": 3, "stationary": true },
+    { "id": "d2", "owner": "primalist", "entry": 28168, "level": 80, "health": 1000000, "distance": 4, "stationary": true },
+    { "id": "d3", "owner": "primalist", "entry": 28168, "level": 80, "health": 1000000, "distance": 5, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and AI settle", "ms": 3000 },
+    { "action": "group", "actor": "primalist", "target": "tinker" },
+    { "action": "specialization", "actor": "primalist", "id": 59 },
+    { "action": "learn", "actor": "primalist", "spell": 196 },
+    { "action": "learn", "actor": "primalist", "spell": 674 },
+    { "action": "set_skill", "actor": "primalist", "skill": 44, "value": 400, "maximum": 400 },
+    { "action": "add_item", "actor": "primalist", "item": 37 },
+    { "action": "equip", "actor": "primalist", "item": 37, "slot": 15 },
+    { "action": "add_item", "actor": "primalist", "item": 2134 },
+    { "action": "equip", "actor": "primalist", "item": 2134, "slot": 16 },
+    { "action": "add_item", "actor": "primalist", "item": 1388591 },
+    { "action": "equip", "actor": "primalist", "item": 1388591, "slot": 12 },
+
+    { "action": "learn", "actor": "primalist", "spell": 803973 },
+    { "action": "learn", "actor": "primalist", "spell": 706494 },
+    { "action": "learn", "actor": "primalist", "spell": 800140 },
+    { "action": "learn", "actor": "tinker", "spell": 801709 },
+
+    { "action": "wait", "label": "Wait past Shadowhide Claw 30s equip cooldown", "ms": 31000 },
+    { "action": "use_item", "actor": "primalist", "item": 1388591, "spell": 312915 },
+    { "action": "assert", "actor": "primalist", "metric": "aura", "spell": 312915, "equals": 1, "within_ms": 3000 },
+    { "action": "wait", "ms": 1600 },
+
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 807651, "save_as": "hol_p1" },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d1", "save_as": "strike_d1_p1" },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d2", "save_as": "strike_d2_p1" },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d3", "save_as": "strike_d3_p1" },
+    { "action": "set_power", "actor": "primalist", "power": 1, "value": 1000 },
+    { "action": "cast", "label": "Phase 1: Rylak's Bite triggers Hammer of Life AoE across 3 dummies", "actor": "primalist", "spell": 706494, "target": "d1" },
+    { "action": "assert", "actor": "primalist", "metric": "spell_damage_count", "spell": 706494, "target": "d1", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "actor": "primalist", "metric": "spell_damage_count", "spell": 807651, "relative_to": "hol_p1", "equals": 3, "within_ms": 1500 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "DISCRIMINATING: 312916 hits d1 once (for Rylak's Bite, ignoring Hammer of Life)", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d1", "relative_to": "strike_d1_p1", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Hammer of Life hit on d2 does not proc Shadowhide Strike 312916", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d2", "relative_to": "strike_d2_p1", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Hammer of Life hit on d3 does not proc Shadowhide Strike 312916", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d3", "relative_to": "strike_d3_p1", "equals": 0 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 807651, "save_as": "hol_p2" },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d1", "save_as": "strike_d1_p2" },
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d2", "save_as": "strike_d2_p2" },
+    { "action": "set_power", "actor": "primalist", "power": 1, "value": 1000 },
+    { "action": "cast", "label": "Phase 2 POSITIVE CONTROL: Wildclaw MH + OH (504240 SPELL_ATTR3_NOT_A_PROC)", "actor": "primalist", "spell": 800140, "target": "d1" },
+    { "action": "assert", "actor": "primalist", "metric": "spell_damage_count", "spell": 504240, "target": "d1", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "actor": "primalist", "metric": "spell_damage_count", "spell": 807651, "relative_to": "hol_p2", "equals": 6, "within_ms": 1500 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "POSITIVE CONTROL: 312916 fires twice on d1 (MH + OH 504240) and ignores 6 Hammer of Life hits", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d1", "relative_to": "strike_d1_p2", "equals": 2 },
+    { "action": "assert", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "target": "d2", "relative_to": "strike_d2_p2", "equals": 0 },
+
+    { "action": "snapshot", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "save_as": "strike_p3" },
+    { "action": "set_power", "actor": "tinker", "power": 0, "value": 2000 },
+    { "action": "cast", "label": "Phase 3 negative control: Nanobot Swarm triggered 573054 ticks with 0 direct casts", "actor": "tinker", "spell": 801709, "target": "primalist" },
+    { "action": "wait", "ms": 4500 },
+    { "action": "assert", "label": "PRECONDITION: Shadowhide Infusion 312915 stayed active during Nanobot Swarm ticks", "actor": "primalist", "metric": "aura", "spell": 312915, "equals": 1 },
+    { "action": "assert", "label": "SETUP: triggered Nanobot Swarm 573054 hit all 3 dummies", "actor": "primalist", "metric": "spell_damage_count", "spell": 573054, "min": 3 },
+    { "action": "assert", "label": "DISCRIMINATING: external triggered Nanobot Swarm triggers 0 Shadowhide Strike 312916", "actor": "primalist", "metric": "spell_damage_count", "spell": 312916, "relative_to": "strike_p3", "equals": 0 }
+  ]
+}

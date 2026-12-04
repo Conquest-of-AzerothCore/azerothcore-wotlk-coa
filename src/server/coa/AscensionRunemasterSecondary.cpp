@@ -343,8 +343,10 @@ public:
 
     void OnLoadSpellCustomAttr(SpellInfo* info) override
     {
-        if (info->SpellFamilyName != 38)
+        if (!info || info->SpellFamilyName != 38)
             return;
+        if (info->Id == 500495 || info->Id == 712322)
+            info->AttributesEx3 |= SPELL_ATTR3_NOT_A_PROC;
         if (info->Id == SPELL_FISTS_HIT || info->Id == SPELL_ARCANE_SIGIL_DOT ||
             info->Id == SPELL_FIRE_SIGIL_HIT || info->Id == SPELL_FROST_SIGIL_HIT ||
             info->Id == SPELL_WATER_SIGIL_DRAIN)

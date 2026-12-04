@@ -1,0 +1,613 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: Bloodthistle and Splash Potion: Bloodthistle credit ally leech/heal and block external triggered procs",
+  "contract": "Bloodthistle (802975) and Splash Potion: Bloodthistle (803271) must trigger native SPELL_EFFECT_HEALTH_LEECH (803287) dealing and healing 5% of qualifying damage credited to the buffed ally (not the Witch Doctor), and must stay blocked (damage and heal 0) on off-ICD external triggered procs lacking SPELL_ATTR3_NOT_A_PROC (Nanobot Swarm 573054).",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "wd",
+      "race": 1,
+      "class": 13,
+      "level": 60,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "allow_regeneration": false,
+      "spell_power": 2000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "spell_power": 1000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "ally",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3
+    },
+    {
+      "id": "d2",
+      "owner": "ally",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "wd",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "wd",
+      "target": "tinker"
+    },
+    {
+      "action": "specialization",
+      "actor": "wd",
+      "id": 6
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 92085,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "wd",
+      "spell": 801664
+    },
+    {
+      "action": "learn",
+      "actor": "wd",
+      "spell": 801661
+    },
+    {
+      "action": "learn",
+      "actor": "wd",
+      "spell": 802710
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 10199
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 500041
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 801709
+    },
+    {
+      "action": "set_aura",
+      "actor": "wd",
+      "spell": 10040,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "wd",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "wd",
+      "value": 10000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "wd",
+      "spell": 801664
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 801702,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "wd",
+      "spell": 801661,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 802975,
+      "caster": "wd",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "wd",
+      "spell": 801664,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wd",
+      "spell": 801702,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wd",
+      "spell": 802771,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 802771,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "d1",
+      "spell": 33143
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 803102,
+      "stacks": 80
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 500041,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 10199,
+      "target": "d1",
+      "save_as": "fb_dmg_before_p1"
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 10199,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 10199,
+      "target": "d1",
+      "relative_to": "fb_dmg_before_p1",
+      "save_as": "fb_dmg_p1"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Body of Lightning hit d1 and chained to d2",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "target": "d2",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Potion Bloodthistle health-leech damage credits ally on d1",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 803287,
+      "target": "d1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Potion Bloodthistle deals 5% of Fire Blast damage",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 803287,
+      "target": "d1",
+      "ratio_to": "fb_dmg_p1",
+      "min": 0.048,
+      "max": 0.052
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: triggered 800406 on d2 did not proc Bloodthistle",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 803287,
+      "target": "d2",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bloodthistle heals ally (not wd)",
+      "actor": "ally",
+      "metric": "spell_heal_count",
+      "spell": 803287,
+      "target": "ally",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Potion Bloodthistle heals ally for 5% of Fire Blast damage",
+      "actor": "ally",
+      "metric": "spell_heal_total",
+      "spell": 803287,
+      "target": "ally",
+      "ratio_to": "fb_dmg_p1",
+      "min": 0.048,
+      "max": 0.052
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_damage_count",
+      "spell": 803287,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_heal_count",
+      "spell": 803287,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 802975,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "set_power",
+      "actor": "wd",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wd",
+      "spell": 801664,
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 801702,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "wd",
+      "spell": 802710,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 803271,
+      "caster": "wd",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "wd",
+      "spell": 801664,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wd",
+      "spell": 801702,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wd",
+      "spell": 802771,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 802771,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "d1",
+      "spell": 33143
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 10199
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 10199,
+      "target": "d1",
+      "save_as": "fb_dmg_before_p2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 803287,
+      "target": "d1",
+      "save_as": "leech_dmg_before_p2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_heal_total",
+      "spell": 803287,
+      "target": "ally",
+      "save_as": "leech_heal_before_p2"
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 10199,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 10199,
+      "target": "d1",
+      "relative_to": "fb_dmg_before_p2",
+      "save_as": "fb_dmg_p2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Splash Potion Bloodthistle leech credits ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 803287,
+      "target": "d1",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Splash Potion Bloodthistle deals 5% of Fire Blast damage",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 803287,
+      "target": "d1",
+      "relative_to": "leech_dmg_before_p2",
+      "ratio_to": "fb_dmg_p2",
+      "min": 0.048,
+      "max": 0.052
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Splash Potion Bloodthistle heals ally",
+      "actor": "ally",
+      "metric": "spell_heal_count",
+      "spell": 803287,
+      "target": "ally",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Splash Potion Bloodthistle heals ally for 5% of Fire Blast damage",
+      "actor": "ally",
+      "metric": "spell_heal_total",
+      "spell": 803287,
+      "target": "ally",
+      "relative_to": "leech_heal_before_p2",
+      "ratio_to": "fb_dmg_p2",
+      "min": 0.048,
+      "max": 0.052
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 803287,
+      "target": "d2",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_damage_count",
+      "spell": 803287,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_heal_count",
+      "spell": 803287,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 500041,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "Wait past Bloodthistle 500 ms ICD before off-ICD triggered proc negative control",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 803287,
+      "save_as": "leech_dmg_before_nano"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_heal_count",
+      "spell": 803287,
+      "target": "ally",
+      "save_as": "leech_heal_before_nano"
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Apply Nanobot Swarm 801709 onto ally for off-ICD triggered 573054 ticks",
+      "actor": "tinker",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "PRECONDITION: Bloodthistle 803271 stayed active during Nanobot Swarm ticks",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 803271,
+      "caster": "wd",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: triggered Nanobot Swarm 573054 attributed to ally with >= 100 total damage",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 573054,
+      "min": 100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: off-ICD triggered Nanobot Swarm 573054 did not trigger Bloodthistle damage",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 803287,
+      "relative_to": "leech_dmg_before_nano",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: off-ICD triggered Nanobot Swarm 573054 did not trigger Bloodthistle heal",
+      "actor": "ally",
+      "metric": "spell_heal_count",
+      "spell": 803287,
+      "target": "ally",
+      "relative_to": "leech_heal_before_nano",
+      "equals": 0
+    }
+  ]
+}

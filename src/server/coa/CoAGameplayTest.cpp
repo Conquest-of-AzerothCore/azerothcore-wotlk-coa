@@ -5592,7 +5592,9 @@ private:
         }
         if (metric == "spawn_respawn_remaining")
         {
-            time_t const respawn = player->GetMap()->GetCreatureRespawnTime(step.get<uint32>("spawn"));
+            SpawnObjectType const type = step.get<std::string>("spawn_type", "creature") == "gameobject"
+                ? SPAWN_TYPE_GAMEOBJECT : SPAWN_TYPE_CREATURE;
+            time_t const respawn = player->GetMap()->GetRespawnTime(type, step.get<uint32>("spawn"));
             return std::max<time_t>(0, respawn - GameTime::GetGameTime().count());
         }
         if (metric == "nearest_creature_distance")
@@ -6827,6 +6829,14 @@ private:
             Require(creature != nullptr, "Aura duration observation needs a present owned creature");
             Aura const* aura = creature->GetAura(spell);
             return aura ? aura->GetMaxDuration() : 0;
+        }
+        if (metric == "owned_creature_aura_type_count")
+        {
+            uint32 const auraType = step.get<uint32>("aura_type");
+            Require(auraType > SPELL_AURA_NONE && auraType < TOTAL_AURAS, "Invalid owned creature aura type");
+            Creature* creature = GetOwnedCreature(player, step.get<uint32>("entry"));
+            Require(creature != nullptr, "Aura type observation needs a present owned creature");
+            return static_cast<double>(creature->GetAuraEffectsByType(AuraType(auraType)).size());
         }
         if (metric == "owned_creature_applied_aura_count")
         {

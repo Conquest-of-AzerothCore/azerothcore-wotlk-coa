@@ -1232,6 +1232,8 @@ holds for `power` 0..6, scripts included (reads only, ADR 0529).
 Intellect, Spirit) and requires it to be present (a read only, ADR 0480).
 `owned_creature_aura_max_duration_ms` reads the maximum duration of the aura `spell` on the same creature (0 when
 absent; a read only, ADR 0484).
+`owned_creature_aura_type_count` counts the active aura effects of `aura_type` (1 to 366) on the same creature,
+so a partly immune application (an aura whose `aura_type` effect was blocked) reads 0 (a read only, ADR 1535).
 `owned_creature_applied_aura_count` reads how many aura applications the same creature holds (any caster) and
 lists them in the step record as `auras`: `spell`, `caster` (GUID), `caster_entry`, `stacks` and `duration_ms` of
 each (a read only, ADR 0652).
@@ -1396,8 +1398,8 @@ A `teleport` step with `ignore_access: true` skips the entry checks, as the scen
 actor can enter a raid on the difficulty it selected outside. `map_id` and `map_difficulty` observe the current
 map after a normal teleport.
 `nearby_creature_template` requires `entry` and exactly one creature within 60 yards, then returns its
-selected difficulty template. `spawn_respawn_remaining` requires a player and a creature `spawn` (its database
-guid) and returns the seconds until the actor's map respawns that spawn, from the map's saved respawn times
+selected difficulty template. `spawn_respawn_remaining` requires a player and a `spawn` (its database guid; a creature unless `spawn_type`
+is `gameobject`) and returns the seconds until the actor's map respawns that spawn, from the map's saved respawn times
 (zero when none is saved). `loot_gear_item_level` returns the first unlooted weapon/armor item's level in
 the current loot window (zero if absent). The three `vanilla-dungeons-*` scenarios use these to check
 all 19 map/mode pairs per tier and a real VanCleef killing blow, without a GM access bypass.

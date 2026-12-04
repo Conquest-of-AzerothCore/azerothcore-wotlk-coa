@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Shadowhide Infusion does not answer Neptulon's Wrath bonus damage (#14494, #14509)",
-  "contract": "A Primalist under Neptulon's Wrath and Shadowhide Infusion casts one damaging ability. The ability deals one Shadowhide Strike. Neptulon's Wrath answers the ability and the strike, two Froststorm hits, and the infusion answers neither Froststorm hit, because its tooltip limits it to the wearer's abilities. Before the repair the two auras triggered each other up to the core's nested cast limit, 32 Shadowhide Strikes for one ability.",
+  "contract": "A Primalist under Neptulon's Wrath and Shadowhide Infusion casts one damaging ability. The ability deals one Shadowhide Strike. Neptulon's Wrath answers only the cast ability (one Froststorm hit, not the triggered Shadowhide Strike after #14775), and the infusion answers neither Froststorm hit, because its tooltip limits it to the wearer's abilities. Before the #14494 repair the two auras triggered each other up to the core's nested cast limit, 32 Shadowhide Strikes for one ability.",
   "players": [
     {
       "id": "primalist",
@@ -234,11 +234,11 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Neptulon's Wrath still answers the ability and the strike",
+      "label": "CONTROL: Neptulon's Wrath answers only the cast ability, not the triggered strike",
       "actor": "primalist",
       "metric": "spell_damage_count",
       "spell": 537252,
-      "equals": 2
+      "equals": 1
     }
   ],
   "location": {

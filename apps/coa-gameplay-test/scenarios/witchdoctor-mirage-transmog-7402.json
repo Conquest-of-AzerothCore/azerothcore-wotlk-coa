@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: Mirage's copy wears the doctor's transmog (#7402)",
+  "contract": [
+    "Mirage 501136 summons Uncanny Likeness 840000 and the doctor casts Clone Me 45204 on it, so the client draws",
+    "the copy from SMSG_MIRRORIMAGE_DATA (opcode 1026), which the server sends for CMSG_GET_MIRRORIMAGE_DATA (1025).",
+    "Word 9 of that payload is the chest display. #10743 made the mirror image report each slot's visible",
+    "(transmogrified) display. The doctor wears Apprentice's Robe 56 (Item.dbc display 9651); Appearances.dbc row",
+    "6720 (category 4, chest, SourceItem Neophyte's Robe 6098, display 9683) is applied. CONTROL: the copy reports",
+    "9651 before the transmog; after it the same copy reports 9683, the robe the doctor visibly wears."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "doctor", "race": 1, "class": 13, "level": 80 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the character settle", "ms": 3000 },
+    { "action": "add_item", "actor": "doctor", "item": 56 },
+    { "action": "equip", "actor": "doctor", "item": 56, "slot": 4 },
+    { "action": "assert", "label": "SETUP: the doctor wears Apprentice's Robe", "actor": "doctor", "metric": "equipped_item", "slot": 4, "equals": 56 },
+    { "action": "learn", "actor": "doctor", "spell": 501136 },
+    { "action": "cast", "label": "Mirage", "actor": "doctor", "spell": 501136 },
+    { "action": "assert", "label": "SETUP: Mirage leaves one copy", "actor": "doctor", "metric": "owned_creature_count", "entry": 840000, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "SETUP: the copy clones the doctor", "actor": "doctor", "metric": "owned_creature_count", "entry": 840000, "spell": 45204, "caster": "doctor", "equals": 1 },
+    { "action": "client_packet", "label": "Request the copy's mirror image without a transmog", "actor": "doctor", "opcode": 1025, "consumed": false, "fields": [ { "nearest_creature_guid": 840000 } ] },
+    { "action": "assert", "label": "SETUP: one mirror image answer arrives", "actor": "doctor", "metric": "server_packets", "opcode": 1026, "equals": 1 },
+    { "action": "assert", "label": "CONTROL: without a transmog the copy wears Apprentice's Robe", "actor": "doctor", "metric": "server_packet_u32", "opcode": 1026, "index": 9, "equals": 9651 },
+    { "action": "apply_appearances", "actor": "doctor", "selection": { "4": 6720 } },
+    { "action": "assert", "label": "SETUP: the chest transmog is accepted", "actor": "doctor", "metric": "server_packet_contains", "opcode": 1688, "text": "APPLY_APPEARANCES_OK", "equals": 1 },
+    { "action": "assert", "label": "SETUP: the doctor shows Neophyte's Robe", "actor": "doctor", "metric": "visible_item", "slot": 4, "equals": 6098 },
+    { "action": "client_packet", "label": "Request the same copy's mirror image after the transmog", "actor": "doctor", "opcode": 1025, "consumed": false, "fields": [ { "nearest_creature_guid": 840000 } ] },
+    { "action": "assert", "label": "SETUP: a second mirror image answer arrives", "actor": "doctor", "metric": "server_packets", "opcode": 1026, "equals": 2 },
+    { "action": "assert", "label": "#7402: the copy wears the transmogrified Neophyte's Robe", "actor": "doctor", "metric": "server_packet_u32", "opcode": 1026, "index": 9, "equals": 9683 }
+  ]
+}

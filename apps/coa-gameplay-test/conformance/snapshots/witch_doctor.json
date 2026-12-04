@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "b3453b289fc00fcdc1425af55bbfcd5e536663b44ab85499ddb85d562ccbf4e6",
+        "manifest.json": "4146ea9692df12050a1bad676a79f12e40edf471589e293207ce9d6b09ec9376",
         "scenarios/conformance-witch-doctor-behaviour-300660-ally-heal-reach-hex-jump.json": "032bb2e0d4c45960f5190171369160af84e3b75138161944e342764c735e56c7",
         "scenarios/conformance-witch-doctor-behaviour-300660-hit-ratio-bottle.json": "24cb861e159598d79dfd67453ae395ebc186ef73982854610bc729728a0e99b7",
         "scenarios/conformance-witch-doctor-behaviour-300660-hit-ratio-loas-brew.json": "789f99a6019827e6efd90fddf5799358d2a329eca774b35b3dd3784db53d504e",
@@ -1016,7 +1016,7 @@
         "scenarios/conformance-witch-doctor-behaviour-801664-metric-delta-brewed-holds.json": "5d1b733f8de7f5d55a5af4ae0c43be0ed2ac3fcc551abf7a52ad48bf74224b06",
         "scenarios/conformance-witch-doctor-behaviour-801664-metric-delta-cauldron-silenced.json": "4d563e7a40301e63f2c617b51ce763d92a2ea86341e108091dbfc14ba62aace0",
         "scenarios/conformance-witch-doctor-behaviour-801664-metric-delta-potion-lasts.json": "64613e315dfc3292d1a0f347589a151a5efeda0891dc2fa232a28567d1771136",
-        "scenarios/conformance-witch-doctor-behaviour-801664-metric-delta-potion-leech.json": "e27419ef882e1326576018f7501d9378e1f6443db3dca2f149f862bd3cba6fb2",
+        "scenarios/conformance-witch-doctor-behaviour-801664-metric-delta-potion-leech.json": "2205e15736d8d056f08c67eb0f0d0f951a021e426bfa61b45e7154b85787b514",
         "scenarios/conformance-witch-doctor-behaviour-801664-proc-gate-interval-gate.json": "dcbcdf951d148f77509b45af4457f6f155b3215aeb28245ff6bd120cfa4886f0",
         "scenarios/conformance-witch-doctor-behaviour-801678-aura-window-stun-lasts.json": "1b1601b81f8bda6ac34f4fce5bab5064f80247976363ef0a27f493377a407c8e",
         "scenarios/conformance-witch-doctor-behaviour-801678-metric-delta-burst-held.json": "76cf34510e2b1313495aea611169581148fc2769e3d7e616e99f57724b2c5941",
