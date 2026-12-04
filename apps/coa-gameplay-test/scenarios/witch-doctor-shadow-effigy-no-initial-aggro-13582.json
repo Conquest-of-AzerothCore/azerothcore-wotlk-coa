@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor Shadow Effigy slows idle enemies without pulling them (#13582)",
+  "contract": [
+    "Shadow Effigy 505339 summons creature 50119, whose AI casts Shadow Effigy 504761 (casting speed) and 504909",
+    "(casting and movement speed) at every valid enemy within 30 yd as a direct triggered cast with the doctor as",
+    "original caster (AscensionWitchDoctorSummons.cpp, Field). 504761 lacked SPELL_ATTR1_NO_THREAT (Spell.dbc",
+    "AttributesEx 0x10000020) while its sibling 504909 carries it (0x420), so SpellInfo::HasInitialAggro was true",
+    "and Spell's hit path put each idle enemy in combat with the doctor and called Unit::AtTargetAttacked: dropping",
+    "the effigy pulled every mob within 30 yd (#13582). The DBC design is an enemy area aura, which never engages",
+    "its targets. The fix gives 504761 SPELL_ATTR1_NO_THREAT (AscensionWitchDoctorCompletion.cpp, ShadowField).",
+    "Two idle dummies at 5 and 20 yd, untouched by the doctor, are read 3100 ms after the instant cast (three",
+    "pulses): both carry both auras, and neither they nor the doctor are in combat."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "doctor",
+      "race": 1,
+      "class": 13,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "near",
+      "owner": "doctor",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 5,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "far",
+      "owner": "doctor",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 20,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login, spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "label": "Shadow Effigy",
+      "actor": "doctor",
+      "spell": 505339
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the doctor is out of combat before the cast",
+      "actor": "doctor",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the near dummy is idle before the cast",
+      "actor": "near",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the far dummy is idle before the cast",
+      "actor": "far",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "doctor",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "doctor",
+      "spell": 505339
+    },
+    {
+      "action": "cast",
+      "label": "Shadow Effigy",
+      "actor": "doctor",
+      "spell": 505339,
+      "target": "doctor"
+    },
+    {
+      "action": "wait",
+      "label": "Three effigy pulses (at once, 1000 ms, 2000 ms) and 1100 ms more",
+      "ms": 3100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Shadow Effigy 50119 stands",
+      "actor": "doctor",
+      "metric": "owned_creature_count",
+      "entry": 50119,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the near dummy carries Shadow Effigy 504761",
+      "actor": "near",
+      "metric": "aura",
+      "spell": 504761,
+      "caster": "doctor",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the near dummy carries Shadow Effigy 504909",
+      "actor": "near",
+      "metric": "aura",
+      "spell": 504909,
+      "caster": "doctor",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the far dummy carries Shadow Effigy 504761",
+      "actor": "far",
+      "metric": "aura",
+      "spell": 504761,
+      "caster": "doctor",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX: the near dummy was not pulled into combat",
+      "actor": "near",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX: the far dummy was not pulled into combat",
+      "actor": "far",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX: the near dummy holds no threat on the doctor",
+      "actor": "near",
+      "metric": "threat",
+      "target": "doctor",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX: the doctor stays out of combat",
+      "actor": "doctor",
+      "metric": "combat",
+      "equals": 0
+    }
+  ]
+}
