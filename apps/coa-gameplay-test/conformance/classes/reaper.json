@@ -6769,7 +6769,7 @@
       "dummy_walk_out": {
         "dx": 0,
         "dy": 25,
-        "walk_ms": 9000
+        "walk_ms": 4200
       },
       "wait_ms": 500,
       "expire_ms": 500,
@@ -6781,7 +6781,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Design 2 (lot A author 5): cycle-bounded escape test. Harvesting Grounds 705413 Effect[0] persistent area aura at the dummy (TARGET_DEST_DYNOBJ_ENEMY), radius index 18 = 15 yd, DurationIndex 8 = 15000 ms; aura_ascension_reaper_harvesting_grounds::Leave (AscensionReaperSpellContracts.cpp:100-115) MoveJumps an enemy that leaves the radius to the DynamicObject position, the ground's center. The harness MovePoint resumes after each jump (diag-197 series, .cache/verify-all/20261130-151909: walk out at 6.4 yd/s, aura kept to 17.36 yd, jump lands 3.10 / 3.15 yd from the caster = the center, walk resumes), so a single read samples a cycle. Control (no ground): the dummy walks 25 yd sideways from 3 yd in front of the caster, 25.18 yd. Treatment: the dummy can never get farther from the center than 15 yd + its 1.275 yd object size (AnyAoETargetUnitInObjectRangeCheck, GridNotifiers.h:1132; creature_model_info 367 CombatReach 1.275) + one 500 ms target-map refresh (SpellAuras.cpp:46) of its slowed run (8.0 x 0.8 = 6.4 yd/s, 707591 -20%) = 19.475 yd, plus a tick margin: 2..20.5 yd from the caster. A missing pull reads 25.18. walk_ms 9000 + wait 500: read 9.5 s after the cast, inside $d."
+      "observe_source": "Design 2 (lot A author 5): cycle-bounded escape test updated for the 5-second pull lockout (707231). Harvesting Grounds 705413 Effect[0] persistent area aura at the dummy (TARGET_DEST_DYNOBJ_ENEMY), radius index 18 = 15 yd, DurationIndex 8 = 15000 ms; aura_ascension_reaper_harvesting_grounds::Leave (AscensionReaperSpellContracts.cpp) casts Harvesting Grounds Pull 707231 (15.0 yd/s, 5000 ms lockout debuff 707231 with ExcludeTargetAuraSpell 707231) from the ground anchor (NPC 300662) when an enemy leaves the radius without 707231. Control (no ground): the dummy walks 25 yd sideways at 8.0 yd/s from 3 yd in front of the caster, reaching 25.18 yd in 3125 ms -> 25.18 yd at 4700 ms (and returns in 3125 ms <= 4200 ms). Treatment: slowed run (8.0 x 0.8 = 6.4 yd/s, 707591 -20%) exits the 16.275..19.475 yd threshold around 2.54..3.04 s, triggers 707231 (15.0 yd/s, ~1.1..1.3 s jump), lands near the center around 3.63..4.34 s, and reads ~3.8..8.2 yd at 4700 ms (well inside 2..20.5 yd and before any second exit while 707231 is active). A missing pull reaches 25.18 yd in 3634 ms < 4700 ms. walk_ms 4200 + wait 500: read 4.7 s after the cast, inside $d."
     },
     {
       "spell": 705414,
