@@ -18737,6 +18737,83 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "653131 Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1016 (cast at the worn shield 17190 through trigger_target_item, ADR 1541); the enchant's proc aura 653386 (aura 42 PROC_TRIGGER_SPELL 803131, ProcChance 30, Spell.dbc; spell_proc ProcFlags 40, HitMask 8256 block / full block, Chance 30) casts Spiked Reinforcement 803131 at the attacker. 25 Speed Slash 2118233 strikes, all blocked (caster_avoidance block 100), 150 ms apart: without the cast 803131 never hits the striker; after a real 653131 cast it hits at least once (at 30% per block the chance of none in 25 is 0.7^25 = 1.3e-4)."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 705376,
+      "name": "Footman's Call (Pulverize +15 at zero block value and zero attack power)",
+      "variant": "flat_at_zero_block",
+      "label_suffix": "flat_at_zero_block",
+      "quote": "Damage dealt by Pulverize is increased by ${$707662m1}, plus an additional amount scaling with your block value.",
+      "observe_spell": 573292,
+      "cast_power": 100,
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 1.034169,
+      "band_points": 0.5,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            10037,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            -100000
+          ],
+          [
+            10037,
+            0,
+            -100000
+          ]
+        ],
+        "casts_wait_ms": 1100
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            10037,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            -100000
+          ],
+          [
+            10037,
+            0,
+            -100000
+          ]
+        ],
+        "learn": [
+          705376
+        ],
+        "casts_wait_ms": 1100
+      },
+      "expected_source": "Footman's Call 705376 applies 707662 on learn (AscensionGuardianCompletion.cpp:169-170): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1) on Pulverize, BasePoints 14 + DieSides 1 = 15 ($707662m1), whose amount the class script sets to 15 + int(ShieldValue x 0.3) and refreshes every 1000 ms (DynamicAmount 707662). At zero block value the whole bonus is the stated flat part. QA Test +100 Block Value 10037 (aura 158) and QA Test +1000 Melee and Ranged AP 10031 (aura 99) are set with effect 0 at -100000 in both arms, so Player::GetShieldBlockValue and the total attack power read 0 (both clamp at 0): Pulverize 573292 Effect[0] SCHOOL_DAMAGE BasePoints 438 + DieSides 1 = 439, no attack power term at AP 0; with 705376 learned 439 + 15 = 454. Every percent modifier and the armor multiply both arms alike: ratio 454 / 439 = 1.034169 (+3.42%). band_points 0.5: the G-19 band of 15 (14.25 to 15.75) is below one point of integer truncation of a ~400 hit, so the band is 0.5 points of the ratio, +-2.2 of the flat amount (a flat of 0 reads +0%, the bonus at the shield's block value far more). Non-critical hits, spell penetration 823764 in both arms. Both arms wait 1100 ms after their auras (casts_wait_ms, ADR 1555), one 707662 refresh after the block value reaches 0, before every observed cast."
     }
   ],
   "player_observations": [],

@@ -7839,9 +7839,9 @@ def hit_arm(raw: dict) -> HitArm:
                          f'auras')
     casts, routes = hit_arm_casts(list(raw.get('casts', ())))
     lead = raw.get('casts_wait_ms', 0)
-    if type(lead) is not int or not 0 <= lead <= HIT_ARM_MAX_CASTS_WAIT_MS or (lead and not casts):
+    if type(lead) is not int or not 0 <= lead <= HIT_ARM_MAX_CASTS_WAIT_MS:
         raise ValueError(f'hit_ratio arm casts_wait_ms {lead!r} is a whole number of 0 to '
-                         f'{HIT_ARM_MAX_CASTS_WAIT_MS} ms after the casts of its arm')
+                         f'{HIT_ARM_MAX_CASTS_WAIT_MS} ms after the auras and casts of its arm')
     after = tuple((int(spell), int(stacks)) for spell, stacks in raw.get('auras_after_required', ()))
     if any(spell < 1 or stacks < 0 for spell, stacks in after) or len({spell for spell, _ in after}) != len(after):
         raise ValueError(f'hit_ratio arm auras_after_required {list(after)} are [spell, stacks] of distinct spells')
@@ -7872,8 +7872,9 @@ def arm_lead_contract(records: Records, spec: HitRatioSpec, observed: tuple[int,
     for name in HIT_RATIO_ARMS:
         arm = getattr(spec, name)
         if arm.casts_wait_ms:
-            parts.append(f'the {name} arm waits {arm.casts_wait_ms} ms after its casts {list(arm.casts)} before the '
-                         f'observed cast of every trial')
+            after = f'its casts {list(arm.casts)}' if arm.casts else 'its auras'
+            parts.append(f'the {name} arm waits {arm.casts_wait_ms} ms after {after} before the observed cast of '
+                         f'every trial')
         if arm.auras_after_required:
             gated = [spell for spell in dict.fromkeys((*arm.casts, *observed))
                      if facts_of(records, spell).caster_aura_spell]
