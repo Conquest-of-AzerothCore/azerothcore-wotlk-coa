@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "name": "Shadowstorm 25% heal ignores positive taken bonus, avoids PvE Power double-scaling, isolates Desecrate 3s ICD, and caps Pommel Smash Guardbreaker at 1 proc",
-  "contract": "Inside Deadmines (map 36, PvE Power HealingMaps active) with PvE Power +114 (24585/24583/24602): (A) Shadowstorm heal 520793 / damage 520278 lies in [0.245, 0.253] (25% cap, no PvE Power double-scaling); (A2) Noctis Blade 680615 heal 574337 / damage lies in [0.695, 0.703] (70% cap, no PvE Power double-scaling); (B) with Bloody Sacrifice 705742 set to +50% healing received, 520793 ignores the positive bonus (SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS) and stays in [0.245, 0.253]; (C) Mortal Strike 12294 (-50% healing taken) halves it to [0.120, 0.130]; (D1) casting Desecrate sets a 3000 ms Desecrate-only ICD; (D2) across 40 rounds casting Pommel Smash + Guardbreaker R2 (3 enemies at 3/4/5 yd) inside that 3000 ms Desecrate ICD, all 3 targets take Pommel Smash damage every cast, every Pommel Smash cast triggers at most 1 Shadowstorm, and total procs exceed the 40 Desecrate procs.",
-  "timeout_ms": 240000,
+  "name": "Shadowstorm 25% heal avoids PvE Power double-scaling, proves positive PvE Power control, isolates 3s Desecrate ICD, and proves 1-roll Guardbreaker cap",
+  "contract": "Inside Deadmines (map 36, PvE Power HealingMaps active): (A0) equipping +114 PvE Power (24585/24583/24602) raises an ordinary non-inheriting heal (Gift of Life 23783, base 1500) by ~2.28% (ratio in [1.018, 1.028]); (A) Shadowstorm heal 520793 / damage 520278 lies in [0.245, 0.253] (25% cap, no PvE Power double-scaling); (A2) Noctis Blade 680615 heal 574337 / damage lies in [0.695, 0.703] (70% cap, no PvE Power double-scaling); (B) with Bloody Sacrifice 705742 set to +50% healing received, 520793 ignores the positive bonus (SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS) and stays in [0.245, 0.253]; (C) Mortal Strike 12294 (-50% healing taken) halves it to [0.120, 0.130]; (D1) two GCD-safe Desecrate pairs test the 3000 ms Desecrate-only ICD strictly inside at 2700 ms (0 procs, cast dealt damage) and past at 3200 ms (1 proc); (D2) across 40 rounds casting Pommel Smash + Guardbreaker R2 (3 enemies at 3/4/5 yd) inside that 3000 ms Desecrate ICD, all 3 targets take Pommel Smash damage every cast, every Pommel Smash cast triggers at most 1 Shadowstorm, and total procs exceed the 40 Desecrate procs; (D3) 150 consecutive Pommel Smash + Guardbreaker R2 casts hitting all 3 enemies yield [12, 50] Shadowstorm casts (single 20% roll mean 30 vs 3-target retry-on-miss mean 73.2).",
+  "timeout_ms": 540000,
   "location": {
     "map": 36,
     "x": -30.55,
@@ -69,6 +69,60 @@
       "equals": 36
     },
     {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 16255,
+      "stacks": 1,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 23783
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "save_as": "pve_ctrl_0"
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 23783,
+      "target": "wh"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Phase A0 baseline: ordinary heal 23783 heals 1500 without PvE Power gear",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_0",
+      "equals": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_0",
+      "save_as": "ctrl_pve_heal_0"
+    },
+    {
       "action": "learn",
       "actor": "wh",
       "spell": 202
@@ -122,6 +176,41 @@
       "ms": 2000
     },
     {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "save_as": "pve_ctrl_1"
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 23783,
+      "target": "wh"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Phase A0: PvE Power +114 increases ordinary heal 23783 by ~2.28% in Deadmines",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_1",
+      "ratio_to": "ctrl_pve_heal_0",
+      "min": 1.018,
+      "max": 1.028
+    },
+    {
       "action": "learn",
       "actor": "wh",
       "spell": 681211
@@ -136,13 +225,6 @@
       "actor": "wh",
       "spell": 823764,
       "stacks": 1
-    },
-    {
-      "action": "set_aura",
-      "actor": "wh",
-      "spell": 16255,
-      "stacks": 1,
-      "amount": -100
     },
     {
       "action": "set_aura",
@@ -496,7 +578,7 @@
     },
     {
       "action": "cast",
-      "label": "ICD trigger cast",
+      "label": "ICD trigger cast 1",
       "actor": "wh",
       "spell": 681211,
       "target": "e1"
@@ -516,7 +598,7 @@
     },
     {
       "action": "wait",
-      "ms": 1400
+      "ms": 2400
     },
     {
       "action": "snapshot",
@@ -552,7 +634,7 @@
     },
     {
       "action": "cast",
-      "label": "ICD blocked cast at 1700 ms",
+      "label": "ICD blocked cast at 2700 ms",
       "actor": "wh",
       "spell": 681211,
       "target": "e1"
@@ -563,7 +645,7 @@
     },
     {
       "action": "assert",
-      "label": "ICD 2: blocked Desecrate still deals damage",
+      "label": "ICD 2: blocked Desecrate at 2700 ms still deals damage",
       "actor": "wh",
       "metric": "spell_damage_count",
       "spell": 681211,
@@ -573,7 +655,7 @@
     },
     {
       "action": "assert",
-      "label": "ICD 2: blocked Desecrate produces 0 Shadowstorms",
+      "label": "ICD 2: blocked Desecrate at 2700 ms produces 0 Shadowstorms",
       "actor": "wh",
       "metric": "spell_go_count",
       "spell": 520278,
@@ -582,7 +664,8 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "label": "Clear Desecrate GCD and ICD before reopen pair",
+      "ms": 2000
     },
     {
       "action": "snapshot",
@@ -610,7 +693,7 @@
     },
     {
       "action": "cast",
-      "label": "ICD ready cast after 3600 ms",
+      "label": "ICD trigger cast 2",
       "actor": "wh",
       "spell": 681211,
       "target": "e1"
@@ -621,11 +704,59 @@
     },
     {
       "action": "assert",
-      "label": "ICD 3: Desecrate past 3 sec triggers 1 Shadowstorm again",
+      "label": "ICD 3a: reset Desecrate triggers 1 Shadowstorm",
       "actor": "wh",
       "metric": "spell_go_count",
       "spell": 520278,
       "relative_to": "icd_2",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2900
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "icd_3"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "ICD ready cast at 3200 ms",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "ICD 3b: Desecrate at 3200 ms (past 3 sec ICD) triggers 1 Shadowstorm again",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "icd_3",
       "equals": 1
     },
     {
@@ -3853,6 +3984,2482 @@
       "spell": 520278,
       "relative_to": "loop_start",
       "min": 41
+    },
+    {
+      "action": "wait",
+      "label": "Clear GCD before 150-cast Pommel Smash burst",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d3_go_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e1",
+      "save_as": "d3_e1_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e2",
+      "save_as": "d3_e2_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e3",
+      "save_as": "d3_e3_0"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Pommel Smash casts hit e1",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e1",
+      "relative_to": "d3_e1_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Guardbreaker R2 Pommel Smash casts hit e2",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e2",
+      "relative_to": "d3_e2_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Guardbreaker R2 Pommel Smash casts hit e3",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e3",
+      "relative_to": "d3_e3_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: 150 Guardbreaker Pommel Smashes roll once at 20% ([12, 50]), rejecting 3-target retry-on-miss (~73.2)",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d3_go_0",
+      "min": 12,
+      "max": 50
     }
   ]
 }

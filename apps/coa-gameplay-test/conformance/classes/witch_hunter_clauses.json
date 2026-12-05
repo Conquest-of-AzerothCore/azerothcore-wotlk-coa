@@ -1215,7 +1215,8 @@
     "spell": 520277,
     "clause": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
     "labels": [
-      "520277 trigger_count"
+      "520277 trigger_count",
+      "520277 behaviour_internal_cooldown_gate"
     ],
     "kind": "claim",
     "text_source": {

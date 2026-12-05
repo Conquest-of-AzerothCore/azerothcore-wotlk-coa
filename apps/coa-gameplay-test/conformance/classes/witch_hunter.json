@@ -11941,6 +11941,19 @@
       "cast_in_before": false
     },
     {
+      "spell": 520277,
+      "name": "Shadowstorm (Desecrate cooldown)",
+      "kind": "internal_cooldown_gate",
+      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
+      "trigger_spell": 681211,
+      "observe_spell": 520278,
+      "internal_cooldown_ms": 3000,
+      "closed_gap_ms": 2000,
+      "reopen_margin_ms": 800,
+      "target": "dummy",
+      "source": "AscensionWitchHunterAbilities.cpp (OnSpellCast): an untriggered cast of Desecrate 681211 while 520277 is held casts Shadowstorm 520278 on the caster when the 3000 ms Desecrate-only script-value ICD on aura 520277 has elapsed. Three casts of 681211 (CasterAuraSpell 803166, rage 400, 2H weapon 2529 via armed_for) spaced 2000 ms then 1800 ms apart (both past Desecrate's 1500 ms GCD; total 3800 ms, 800 ms past the 3000 ms ICD) must add 0 casts of 520278 between casts 1 and 2 and exactly 1 between casts 2 and 3."
+    },
+    {
       "spell": 681220,
       "name": "Witchblight (heal of maximum health)",
       "kind": "hit_ratio",
