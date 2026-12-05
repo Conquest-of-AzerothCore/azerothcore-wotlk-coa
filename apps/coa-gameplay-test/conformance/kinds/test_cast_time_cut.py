@@ -82,10 +82,10 @@ STAR = {'action': 'set_aura', 'actor': 'caster', 'spell': 804378, 'stacks': 1, '
 MARKSMAN = {
     'spell': 680801, 'kind': 'cast_time_cut', 'name': 'Marksman (Starfire Shot cast time -0.5 sec)',
     'label_suffix': 'starfire_cast', 'quote': 'Reduces the cast time of Starfire Shot by', 'cast_spell': STARFIRE_SHOT,
-    'cast_target': 'dummy', 'cast_power': 2000, 'dummy_distance': 20, 'expected_pct': 14.2857,
-    'windows': [[3300, 3700], [2800, 3200]], 'repeats': 2, 'treatment_learn': [680801],
+    'cast_target': 'dummy', 'cast_power': 2000, 'dummy_distance': 20, 'base_cast_ms': 1879, 'expected_pct': 20,
+    'windows': [[1750, 2000], [1400, 1650]], 'repeats': 2, 'treatment_learn': [680801],
     'target_auras': [[804378, 1]]}
-STARFIRE_LOWS = {'control': 3300, 'treatment': 2800}
+STARFIRE_LOWS = {'control': 1750, 'treatment': 1400}
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -125,9 +125,17 @@ class CastTimeCutTargetAurasTests(unittest.TestCase):
         self.assertEqual(plain['steps'], [step for step in starred['steps'] if step != STAR])
         self.assertEqual(plain_expectations, starred_expectations)
 
-    def test_seeded_half_a_second_off_3500_is_ok_and_an_uncut_cast_alerts(self):
-        self.assertEqual(self.judged({'control': [3500, 3501], 'treatment': [3000, 3001]}), 'ok')
-        self.assertEqual(self.judged({'control': [3500, 3501], 'treatment': [3150, 3151]}), 'alert')
+    def test_seeded_fifth_cut_off_server_baseline_is_ok_and_an_uncut_cast_alerts(self):
+        self.assertEqual(self.judged({'control': [1879, 1880], 'treatment': [1503, 1504]}), 'ok')
+        self.assertEqual(self.judged({'control': [1879, 1880], 'treatment': [1650, 1651]}), 'alert')
+
+    def test_base_cast_ms_validation(self):
+        for bad in (0, -1, True, '1500'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.built(base_cast_ms=bad)
+        with self.assertRaisesRegex(ValueError, 'is instant'):
+            behaviour_scenario(load_class_file(26),
+                               {**MARKSMAN, 'cast_spell': 801132, 'base_cast_ms': 1500, 'target_auras': []})
 
     def test_target_auras_need_the_dummy_and_whole_pairs(self):
         for raw in ([804378], [[804378, 0]], [[804378, True]], 'star', [[804378, 1, 2]]):

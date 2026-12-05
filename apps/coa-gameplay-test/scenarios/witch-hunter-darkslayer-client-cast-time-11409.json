@@ -1,16 +1,15 @@
 {
   "schema": 1,
-  "name": "Witch Hunter: Darkslayer and Heartseeking Bolt cast in their client SpellCastTimes, hasted by Auto Shot (#11409)",
+  "name": "Witch Hunter: Darkslayer, Heartseeking Bolt, and Throw Weapon cast in client SpellCastTimes with +33% Auto Shot haste (#11409)",
   "contract": [
     "Darkslayer 804179, 680256-680262 and 681203 and Heartseeking Bolt 805754 and 807279-807284 are ranged-slot spells",
     "(SPELL_ATTR0_USES_RANGED_SLOT 0x2) of family 21 with CastingTimeIndex 16 (1500 ms) for Darkslayer rank 1, 5 (2000 ms) for rank 2,",
-    "19 (2500 ms) for ranks 3 to 9 and 14 (3000 ms) for every Heartseeking Bolt rank. Owner ruling O-22 exempts the Witch Hunter family",
-    "from the 500 ms ranged preparation of SpellInfo::CalcCastTime, as Artificer's Wand and the Tinker shots are, and the client patch",
-    "stream no longer publishes a cast-time row for Darkslayer, so the client's own rows and the server agree. The server cast times",
-    "include Auto Shot 75's +15% ranged attack speed (O-21, D-127): Unit::ModSpellCastTime multiplies a ranged spell's cast by the",
-    "ranged attack speed factor 100 / 115 and truncates to int32. Barbarian Throw Weapon 804136 (family 18, CastingTimeIndex 5,",
-    "2000 ms) is the control: it keeps the preparation and its streamed 2500 ms row. Stock Hunter Steady Shot 34120 is not registered",
-    "and receives no cast-time row."
+    "19 (2500 ms) for ranks 3 to 9 and 14 (3000 ms) for every Heartseeking Bolt rank. SpellInfo::CalcCastTime no longer",
+    "adds the 500 ms ranged preparation for any class, and Auto Shot 75 provides +33% ranged attack speed to all CoA custom",
+    "ranged classes (AscensionAutoShotHaste): Unit::ModSpellCastTime multiplies ranged casts by 100 / 133 and truncates",
+    "to int32. Barbarian Throw Weapon 804136 (family 18, live CastingTimeIndex 5 = 2000 ms restored in PATCH_ZG_CAST_TIME_CLIENT_SPELLS)",
+    "also has no 500 ms preparation, streams its 2000 ms row, and casts in int(2000 / 1.33) = 1503 ms on the Witch Hunter.",
+    "Stock Hunter Steady Shot 34120 is not registered and receives no cast-time row."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -104,67 +103,67 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the server casts Darkslayer rank 1 in 1500 x 100 / 115 = 1304.35, truncated to 1304 ms (with the ranged preparation: 1739)",
+      "label": "DISCRIMINATING: the server casts Darkslayer rank 1 in 1500 x 100 / 133 = 1127.82, truncated to 1127 ms",
       "actor": "wh",
       "metric": "spell_cast_time_ms",
       "spell": 804179,
-      "equals": 1304
+      "equals": 1127
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the server casts Darkslayer rank 2 in 2000 x 100 / 115 = 1739.13, truncated to 1739 ms (with the ranged preparation: 2173)",
+      "label": "DISCRIMINATING: the server casts Darkslayer rank 2 in 2000 x 100 / 133 = 1503.76, truncated to 1503 ms",
       "actor": "wh",
       "metric": "spell_cast_time_ms",
       "spell": 680256,
-      "equals": 1739
+      "equals": 1503
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the server casts Darkslayer rank 3 in 2500 x 100 / 115 = 2173.91, truncated to 2173 ms (with the ranged preparation: 2608)",
+      "label": "DISCRIMINATING: the server casts Darkslayer rank 3 in 2500 x 100 / 133 = 1879.70, truncated to 1879 ms",
       "actor": "wh",
       "metric": "spell_cast_time_ms",
       "spell": 680257,
-      "equals": 2173
+      "equals": 1879
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the server casts Darkslayer rank 9 in 2500 x 100 / 115 = 2173.91, truncated to 2173 ms (with the ranged preparation: 2608)",
+      "label": "DISCRIMINATING: the server casts Darkslayer rank 9 in 2500 x 100 / 133 = 1879.70, truncated to 1879 ms",
       "actor": "wh",
       "metric": "spell_cast_time_ms",
       "spell": 681203,
-      "equals": 2173
+      "equals": 1879
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the server casts Heartseeking Bolt rank 1 in 3000 x 100 / 115 = 2608.70, truncated to 2608 ms (with the ranged preparation: 3043)",
+      "label": "DISCRIMINATING: the server casts Heartseeking Bolt rank 1 in 3000 x 100 / 133 = 2255.64, truncated to 2255 ms",
       "actor": "wh",
       "metric": "spell_cast_time_ms",
       "spell": 805754,
-      "equals": 2608
+      "equals": 2255
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the server casts Heartseeking Bolt rank 7 in 3000 x 100 / 115 = 2608.70, truncated to 2608 ms (with the ranged preparation: 3043)",
+      "label": "DISCRIMINATING: the server casts Heartseeking Bolt rank 7 in 3000 x 100 / 133 = 2255.64, truncated to 2255 ms",
       "actor": "wh",
       "metric": "spell_cast_time_ms",
       "spell": 807284,
-      "equals": 2608
+      "equals": 2255
     },
     {
       "action": "assert",
-      "label": "Control, family 18: Barbarian Throw Weapon 804136 keeps the ranged preparation, (2000 + 500) x 100 / 115 = 2173.91, truncated to 2173 ms (without it: 1739)",
+      "label": "Control, family 18: Barbarian Throw Weapon 804136 has no ranged preparation and casts in 2000 x 100 / 133 = 1503 ms on Witch Hunter",
       "actor": "wh",
       "metric": "spell_cast_time_ms",
       "spell": 804136,
-      "equals": 2173
+      "equals": 1503
     },
     {
       "action": "assert",
-      "label": "Control, family 18: Throw Weapon 804136 still receives its streamed 2000 + 500 = 2500 ms row",
+      "label": "Control, family 18: Throw Weapon 804136 receives its restored live 2000 ms row",
       "actor": "wh",
       "metric": "client_cast_time_ms",
       "spell": 804136,
-      "equals": 2500,
+      "equals": 2000,
       "within_ms": 4000
     },
     {

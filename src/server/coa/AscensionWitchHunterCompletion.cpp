@@ -528,44 +528,7 @@ namespace
 {
 using namespace AscensionWitchHunter;
 
-constexpr uint32 SPELL_AUTO_SHOT = 75;
-constexpr float AUTO_SHOT_TOOLTIP_RANGED_HASTE_PCT = 15.0f;
-constexpr char const* AutoShotHasteKey = "witch_hunter_auto_shot_haste";
 constexpr int32 GUARANTEED_MELEE_MISS = 10001;
-
-struct AutoShotHasteApplied final : DataMap::Base
-{
-};
-
-void SyncAutoShotHaste(Player* player)
-{
-    bool const applied = player->CustomData.Get<AutoShotHasteApplied>(AutoShotHasteKey) != nullptr;
-    bool const wanted = player->getClass() == CLASS_WITCH_HUNTER && player->HasSpell(SPELL_AUTO_SHOT);
-    if (applied == wanted)
-        return;
-
-    player->ApplyAttackTimePercentMod(RANGED_ATTACK, AUTO_SHOT_TOOLTIP_RANGED_HASTE_PCT, wanted);
-    if (wanted)
-        player->CustomData.Set(AutoShotHasteKey, new AutoShotHasteApplied());
-    else
-        player->CustomData.Erase(AutoShotHasteKey);
-}
-
-class witch_hunter_auto_shot_haste : public PlayerScript
-{
-  public:
-    witch_hunter_auto_shot_haste()
-        : PlayerScript("witch_hunter_auto_shot_haste",
-                       {PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_LEARN_SPELL, PLAYERHOOK_ON_FORGOT_SPELL})
-    {
-    }
-
-    void OnPlayerLogin(Player* player) override { SyncAutoShotHaste(player); }
-
-    void OnPlayerLearnSpell(Player* player, uint32) override { SyncAutoShotHaste(player); }
-
-    void OnPlayerForgotSpell(Player* player, uint32) override { SyncAutoShotHaste(player); }
-};
 
 class witch_hunter_resources : public PlayerScript
 {
@@ -693,7 +656,6 @@ void AddAscensionWitchHunterCompletionScripts()
 {
     new witch_hunter_scaling();
     new witch_hunter_resources();
-    new witch_hunter_auto_shot_haste();
     new witch_hunter_wide_swings_grasp();
     RegisterSpellScript(spell_ascension_witch_hunter_copy);
 }
