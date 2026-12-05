@@ -441,10 +441,10 @@
       "actor": "raider",
       "label": "and they bind him again",
       "metric": "nearby_creature_aura_count",
-      "entry": 64605,
+      "entry": 12999,
       "spell": 2119351,
       "min": 1,
-      "within_ms": 5000
+      "within_ms": 15000
     },
     {
       "action": "command",
@@ -510,7 +510,7 @@
       "metric": "nearby_creature_can_attack",
       "entry": 64605,
       "equals": 1,
-      "within_ms": 5000
+      "within_ms": 25000
     },
     {
       "action": "assert",

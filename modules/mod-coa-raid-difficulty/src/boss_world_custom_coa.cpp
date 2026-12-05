@@ -1041,7 +1041,7 @@ namespace
     Creature* BeamFocus(Creature* boss)
     {
         std::list<Creature*> found;
-        boss->GetCreatureListWithEntryInGrid(found, NPC_BEAM_FOCUS, 20.0f);
+        boss->GetCreatureListWithEntryInGrid(found, NPC_BEAM_FOCUS, HERALD_RANGE);
         for (Creature* focus : found)
             if (focus->IsSummon() && focus->ToTempSummon()->GetSummonerGUID() == boss->GetGUID())
                 return focus;
@@ -1124,8 +1124,9 @@ namespace
         {
             if (!me->IsInWorld() || BeamFocus(me))
                 return;
-            if (TempSummon* focus = me->SummonCreature(NPC_BEAM_FOCUS, me->GetPositionX(), me->GetPositionY(),
-                me->GetPositionZ() + 1.5f, 0.0f, TEMPSUMMON_MANUAL_DESPAWN))
+            Position const& home = me->GetHomePosition();
+            if (TempSummon* focus = me->SummonCreature(NPC_BEAM_FOCUS, home.GetPositionX(), home.GetPositionY(),
+                home.GetPositionZ() + 1.5f, 0.0f, TEMPSUMMON_MANUAL_DESPAWN))
                 focus->SetReactState(REACT_PASSIVE);
         }
 
