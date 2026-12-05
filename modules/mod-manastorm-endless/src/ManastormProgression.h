@@ -4,6 +4,7 @@
 #include "ManastormDefines.h"
 
 #include <array>
+#include <functional>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -74,9 +75,12 @@ public:
         ManastormBestCompletedDepths& depths,
         std::string& error);
 
-    static bool RecordStageCompletion(
+    using ManastormStageCompletionCallback =
+        std::function<void(bool, std::vector<ManastormProgressionToastEvent> const&)>;
+
+    static bool CommitStageCompletion(
         ManastormRun const& run,
-        std::vector<ManastormProgressionToastEvent>& toastEvents,
+        ManastormStageCompletionCallback onComplete,
         std::string& error);
 
     //

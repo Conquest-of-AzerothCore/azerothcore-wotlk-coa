@@ -303,7 +303,8 @@ Creature::Creature(): Unit(), MovableMapObject(), m_groupLootTimer(0), lootingGr
     m_spawnId(0), m_equipmentId(0), m_originalEquipmentId(0), m_alreadyCallForHelp(false), m_AlreadyCallAssistance(false),
     m_AlreadySearchedAssistance(false), m_regenHealth(true), m_regenPower(true), m_AI_locked(false), m_meleeDamageSchoolMask(SPELL_SCHOOL_MASK_NORMAL), m_originalEntry(0), _gossipMenuId(0), m_moveInLineOfSightDisabled(false), m_moveInLineOfSightStrictlyDisabled(false),
     m_homePosition(), m_transportHomePosition(), m_creatureInfo(nullptr), m_creatureData(nullptr), m_detectionDistance(20.0f),_sparringPct(0.0f), m_waypointID(0), m_path_id(0), m_formation(nullptr), m_lastLeashExtensionTime(nullptr),
-    _isMissingSwimmingFlagOutOfCombat(false), m_assistanceTimer(0), _playerDamageReq(0), _damagedByPlayer(false), _highestPlayerAttackerLevel(0), _isCombatMovementAllowed(true)
+    _isMissingSwimmingFlagOutOfCombat(false), m_assistanceTimer(0), _playerDamageReq(0), _damagedByPlayer(false), _highestPlayerAttackerLevel(0), _isCombatMovementAllowed(true),
+    m_registeredGameEventHook(false)
 {
     m_regenTimer = CREATURE_REGEN_INTERVAL;
     m_valuesCount = UNIT_END;
@@ -389,6 +390,8 @@ void Creature::RemoveFromWorld()
 
         if (Transport* transport = GetTransport())
             transport->RemovePassenger(this, true);
+
+        UnregisterGameEventHook();
 
         Unit::RemoveFromWorld();
 
@@ -1166,6 +1169,8 @@ bool Creature::AIM_Initialize(CreatureAI* ai)
         return false;
     }
 
+    UnregisterGameEventHook();
+
     UnitAI* oldAI = i_AI;
 
     Motion_Initialize();
@@ -1174,8 +1179,43 @@ bool Creature::AIM_Initialize(CreatureAI* ai)
     delete oldAI;
     IsAIEnabled = true;
     i_AI->InitializeAI();
+    UpdateGameEventHookRegistration();
 
     return true;
+}
+
+void Creature::UpdateGameEventHookRegistration()
+{
+    bool const shouldRegister = IsInWorld() && !IsDuringRemoveFromWorld() &&
+        AI() && AI()->HasGameEventHooks();
+    if (shouldRegister == m_registeredGameEventHook)
+        return;
+
+    Map* map = FindMap();
+    if (!map)
+        return;
+
+    if (shouldRegister)
+    {
+        map->RegisterGameEventCreature(GetGUID());
+        m_registeredGameEventHook = true;
+    }
+    else
+    {
+        map->UnregisterGameEventCreature(GetGUID());
+        m_registeredGameEventHook = false;
+    }
+}
+
+void Creature::UnregisterGameEventHook()
+{
+    if (!m_registeredGameEventHook)
+        return;
+
+    if (Map* map = FindMap())
+        map->UnregisterGameEventCreature(GetGUID());
+
+    m_registeredGameEventHook = false;
 }
 
 void Creature::Motion_Initialize()

@@ -66,8 +66,10 @@ CAST_WAIT_LABEL = 'cast time'
 MISSILE_WAIT_LABEL = 'missile travel'
 MISSILE_MIN_DISTANCE_YD = 5.0
 VALUE_SETTLE_KEY = 'settle_ms'
+VALUE_CAST_TIME_KEY = 'cast_time_ms'
 AREA_AURA_SETTLE_LABEL = 'area aura settle'
 MAX_VALUE_SETTLE_MS = 5000
+MAX_VALUE_CAST_TIME_MS = 30000
 UNREADABLE = 'unreadable: '
 UNMEASURABLE = 'unmeasurable: '
 REMOVED_RADIUS = 'radius of an effect a class contract removes (removed_own_effects)'
@@ -403,7 +405,7 @@ def value_reagent_entry(class_file: dict, rank_id: int) -> tuple[tuple[tuple[int
         raise ValueError(f'{VALUE_REAGENTS_KEY} lists {rank_id} more than once')
     entry = entries[0]
     extra = set(entry) - {'spell', 'items', 'destination_unit', 'target_entry', 'distance', 'target_auras', 'location',
-                          VALUE_SETTLE_KEY, 'reason'}
+                          VALUE_SETTLE_KEY, VALUE_CAST_TIME_KEY, 'reason'}
     raw_items = entry.get('items', [])
     destination = entry.get('destination_unit')
     target_entry = entry.get('target_entry')
@@ -411,13 +413,17 @@ def value_reagent_entry(class_file: dict, rank_id: int) -> tuple[tuple[tuple[int
     raw_target_auras = entry.get('target_auras', [])
     location = entry.get('location')
     settle_ms = entry.get(VALUE_SETTLE_KEY, 0)
+    cast_time_ms = entry.get(VALUE_CAST_TIME_KEY)
     if type(settle_ms) is not int or not 0 <= settle_ms <= MAX_VALUE_SETTLE_MS:
         raise ValueError(f'{VALUE_REAGENTS_KEY} {VALUE_SETTLE_KEY} for {rank_id} must be a whole number of ms in '
                          f'[0, {MAX_VALUE_SETTLE_MS}], not {settle_ms!r}')
+    if cast_time_ms is not None and (type(cast_time_ms) is not int or not 0 < cast_time_ms <= MAX_VALUE_CAST_TIME_MS):
+        raise ValueError(f'{VALUE_REAGENTS_KEY} {VALUE_CAST_TIME_KEY} for {rank_id} must be a whole number of ms in '
+                         f'(0, {MAX_VALUE_CAST_TIME_MS}], not {cast_time_ms!r}')
     if extra or not isinstance(raw_items, list) or not isinstance(raw_target_auras, list) or destination not in (None, CASTER, TARGET):
         raise ValueError(f'{VALUE_REAGENTS_KEY} entry for {rank_id} takes spell, items, and optional destination_unit '
-                         f'{CASTER!r} or {TARGET!r}, target_entry, distance, target_auras, location, and '
-                         f'{VALUE_SETTLE_KEY}, not {entry!r}')
+                         f'{CASTER!r} or {TARGET!r}, target_entry, distance, target_auras, location, '
+                         f'{VALUE_SETTLE_KEY}, and {VALUE_CAST_TIME_KEY}, not {entry!r}')
     if location is not None and (not isinstance(location, dict) or set(location) != {'map', 'x', 'y', 'z', 'o'}):
         raise ValueError(f'{VALUE_REAGENTS_KEY} location for {rank_id} must define map, x, y, z, o, not {location!r}')
     if target_entry is not None and (type(target_entry) is not int or target_entry <= 0):
@@ -436,9 +442,9 @@ def value_reagent_entry(class_file: dict, rank_id: int) -> tuple[tuple[tuple[int
                              f'not {raw!r}')
         items.append((raw[0], raw[1]))
     if (not items and destination is None and target_entry is None and distance is None and not raw_target_auras
-            and location is None and not settle_ms):
+            and location is None and not settle_ms and cast_time_ms is None):
         raise ValueError(f'{VALUE_REAGENTS_KEY} entry for {rank_id} must name items, destination_unit, target_entry, '
-                         f'distance, target_auras, location, or {VALUE_SETTLE_KEY}')
+                         f'distance, target_auras, location, {VALUE_SETTLE_KEY}, or {VALUE_CAST_TIME_KEY}')
     return tuple(items), destination
 
 
@@ -458,6 +464,13 @@ def value_settle_ms(class_file: dict, rank_id: int) -> int:
     if not entries:
         return 0
     return entries[0].get(VALUE_SETTLE_KEY, 0)
+
+
+def value_cast_time_ms(class_file: dict, rank_id: int) -> int | None:
+    entries = [entry for entry in class_file.get(VALUE_REAGENTS_KEY, []) if entry['spell'] == rank_id]
+    if not entries:
+        return None
+    return entries[0].get(VALUE_CAST_TIME_KEY)
 
 
 def area_aura_settle_steps(records: Records, facts: RankFacts, rank_id: int, settle_ms: int) -> list[dict]:
@@ -1148,6 +1161,10 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     if settle_ms and not cast_wanted:
         raise ValueError(f'{VALUE_REAGENTS_KEY} {VALUE_SETTLE_KEY} for {rank_id} requires a cast, '
                          'but no cast is generated')
+    cast_time_override = value_cast_time_ms(class_file, rank_id)
+    if cast_time_override is not None and (not cast_wanted or not facts.cast_time_ms):
+        raise ValueError(f'{VALUE_REAGENTS_KEY} {VALUE_CAST_TIME_KEY} for {rank_id} requires a cast with a non-zero '
+                         'DBC cast time')
     if cast_wanted:
         cost = cast_power_cost(facts, base_energy)
         cast = {'action': 'cast', 'actor': CASTER, 'spell': rank_id}
@@ -1179,8 +1196,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             cast_steps += summon_aura_setup_steps(records, summon_carrier)
         cast_steps.append(cast)
         if facts.cast_time_ms:
+            cast_ms = cast_time_override if cast_time_override is not None else facts.cast_time_ms
             cast_steps.append({'action': 'wait', 'label': CAST_WAIT_LABEL,
-                               'ms': facts.cast_time_ms + CAST_MARGIN_MS})
+                               'ms': cast_ms + CAST_MARGIN_MS})
         use_min_range = honour_min_range(class_file)
         wait_at_dummy = missile_wait_at_dummy(class_file) and any(
             step.get('metric', '').startswith('aura_') or step.get('metric') in SUMMON_AURA_METRICS.values()

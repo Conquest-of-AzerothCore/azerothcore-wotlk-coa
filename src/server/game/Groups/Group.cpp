@@ -66,9 +66,9 @@ Loot* Roll::getLoot()
     return getTarget();
 }
 
-static void SendRollWonItemViaMail(Player* player, LootItem const* lootItem, uint32 itemId)
+static void SendRollWonItemViaMail(Player* player, LootItem const* lootItem, Roll const& roll)
 {
-    Item* mailItem = Item::CreateItem(itemId, lootItem->count, player, false, lootItem->randomPropertyId);
+    Item* mailItem = Item::CreateItem(roll.itemid, lootItem->count, player, false, lootItem->randomPropertyId);
     if (!mailItem)
         return;
 
@@ -96,6 +96,11 @@ static void SendRollWonItemViaMail(Player* player, LootItem const* lootItem, uin
         stmt->SetData(1, lootersStr);
         CharacterDatabase.Execute(stmt);
     }
+
+    uint32 previewBase = 0;
+    if (auto const previewed = roll.previewLevels.find(player->GetGUID()); previewed != roll.previewLevels.end())
+        previewBase = previewed->second;
+    LocalLevelScaling::NotifyMailedRollReward(player, mailItem, previewBase);
 
     player->SendItemRetrievalMail(mailItem);
 }
@@ -1696,7 +1701,7 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                             roll->getLoot()->NotifyItemRemoved(roll->itemSlot);
                             roll->getLoot()->unlootedCount--;
                             player->SendEquipError(msg, nullptr, nullptr, roll->itemid);
-                            SendRollWonItemViaMail(player, item, roll->itemid);
+                            SendRollWonItemViaMail(player, item, *roll);
                         }
                         else
                         {
@@ -1780,7 +1785,7 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                                 roll->getLoot()->NotifyItemRemoved(roll->itemSlot);
                                 roll->getLoot()->unlootedCount--;
                                 player->SendEquipError(msg, nullptr, nullptr, roll->itemid);
-                                SendRollWonItemViaMail(player, item, roll->itemid);
+                                SendRollWonItemViaMail(player, item, *roll);
                             }
                             else
                             {

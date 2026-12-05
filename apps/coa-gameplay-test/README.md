@@ -423,7 +423,8 @@ turns both off), restores both when the case ends, and is likewise run exclusive
 likewise run exclusively. Optional `battleground_stat_term_parity: true` (or `false`) sets
 `CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop` for that case, restores it when the case ends, and is
 likewise run exclusively. Optional `max_player_level` (1-255) sets `MaxPlayerLevel` for that case and restores
-it when the case ends, and is likewise run exclusively. Optional `economy_log: true` turns on `CoA.EconomyLog.Enable`
+it when the case ends, and is likewise run exclusively. Optional `lfg_mail_item_on_full_inventory` (0-2) sets
+`LFG.MailItemOnFullInventory` for that case, restores it when the case ends, and is likewise run exclusively. Optional `economy_log: true` turns on `CoA.EconomyLog.Enable`
 for that case and is likewise run exclusively. Optional
 `ptr_character_copy: true` makes this realm both the source and the target of `.ptr copy` for that case, with no
 cooldown, and is likewise run exclusively. Queued copies load and report within a 5-second poll, so wait after

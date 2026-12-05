@@ -31,6 +31,7 @@ if AscensionClientLuaTokens then
     AscensionClientLuaTokens[")lua";
 
     constexpr uint32 HotPatchProtocolVersion = 1;
+    constexpr std::size_t MaxRefusedTokensPerAccount = 64;
 
     struct Capability
     {
@@ -39,7 +40,16 @@ if AscensionClientLuaTokens then
         uint8 Mode = 0;
         std::vector<AscensionClientLuaChunk> Pending;
         std::size_t PendingBytes = 0;
+        std::vector<std::string> RefusedTokens;
     };
+
+    bool HasRefusedToken(Capability const& capability, std::string_view token)
+    {
+        for (std::string const& refused : capability.RefusedTokens)
+            if (refused == token)
+                return true;
+        return false;
+    }
 
     std::mutex CapabilityMutex;
     std::unordered_map<uint32, Capability> Capabilities;
@@ -109,6 +119,44 @@ void ForgetAscensionClientLuaCapability(uint32 accountId)
     Capabilities.erase(accountId);
 }
 
+void MarkAscensionClientLuaTokenRefused(uint32 accountId, std::string_view token)
+{
+    if (token.empty())
+        return;
+
+    std::lock_guard<std::mutex> lock(CapabilityMutex);
+    auto it = Capabilities.find(accountId);
+    if (it == Capabilities.end())
+        return;
+
+    Capability& capability = it->second;
+    for (std::size_t i = 0; i < capability.Pending.size();)
+    {
+        if (capability.Pending[i].Token == token)
+        {
+            std::size_t const size = capability.Pending[i].Token.size() +
+                capability.Pending[i].TargetAddon.size() + capability.Pending[i].Lua.size();
+            capability.PendingBytes = capability.PendingBytes > size ? capability.PendingBytes - size : 0;
+            capability.Pending.erase(capability.Pending.begin() + i);
+            continue;
+        }
+        ++i;
+    }
+
+    if (!HasRefusedToken(capability, token) && capability.RefusedTokens.size() < MaxRefusedTokensPerAccount)
+        capability.RefusedTokens.emplace_back(token);
+}
+
+bool IsAscensionClientLuaTokenRefused(uint32 accountId, std::string_view token)
+{
+    if (token.empty())
+        return false;
+
+    std::lock_guard<std::mutex> lock(CapabilityMutex);
+    auto it = Capabilities.find(accountId);
+    return it != Capabilities.end() && HasRefusedToken(it->second, token);
+}
+
 AscensionClientLuaRoute GetAscensionClientLuaRoute(uint32 accountId)
 {
     std::lock_guard<std::mutex> lock(CapabilityMutex);
@@ -150,6 +198,12 @@ void RunAscensionClientLua(Player* player, AscensionClientLuaChunk const& chunk)
 
     std::lock_guard<std::mutex> lock(CapabilityMutex);
     auto it = Capabilities.find(session->GetAccountId());
+    if (it != Capabilities.end() && HasRefusedToken(it->second, chunk.Token))
+    {
+        LOG_DEBUG("coa.hotpatch", "Account {} refused hot-patch token {}; skipping send",
+            session->GetAccountId(), chunk.Token);
+        return;
+    }
     AscensionClientLuaRoute const route = it == Capabilities.end() ? AscensionClientLuaRoute::Unsupported
         : RouteOf(it->second);
     if (route == AscensionClientLuaRoute::HotPatch)

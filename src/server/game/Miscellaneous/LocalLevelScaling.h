@@ -435,6 +435,19 @@ inline void NotifyMasterLoot(Player* receiver, Item* item)
         owner(receiver, item);
 }
 
+/// A roll reward mailed to `winner` because their bags were full. That path never reaches
+/// OnPlayerGroupRollRewardItem (which expects an item already stored in inventory), so the owner of
+/// instance levels is told here with the level `winner`'s roll frame previewed (zero for none).
+using MailedRollRewardResolver = void (*)(Player* winner, Item* item, std::uint32_t previewBase);
+inline std::atomic<MailedRollRewardResolver> MailedRollRewardOwner{nullptr};
+
+inline void NotifyMailedRollReward(Player* winner, Item* item, std::uint32_t previewBase)
+{
+    MailedRollRewardResolver const owner = MailedRollRewardOwner.load(std::memory_order_relaxed);
+    if (owner && winner && item)
+        owner(winner, item, previewBase);
+}
+
 /// A quest reward just stored for `player`, before the reward hooks run, so the owner of instance levels
 /// can give it the level the quest itself showed for it.
 using QuestRewardLevelResolver = void (*)(Player* player, Item* item, Quest const* quest);

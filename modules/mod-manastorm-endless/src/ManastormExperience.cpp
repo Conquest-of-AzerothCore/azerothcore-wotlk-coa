@@ -1,5 +1,6 @@
 #include "ManastormExperience.h"
 #include "ManastormExperienceFormula.h"
+#include "AscensionAsyncCharacterSave.h"
 #include "ManastormModuleConfig.h"
 #include "ManastormRun.h"
 #include "LFGMgr.h"
@@ -185,34 +186,86 @@ bool ManastormExperience::PrepareCompletion(ManastormRun const& run,
     return true;
 }
 
+bool ManastormExperience::ShouldSettleAfterCompletion(ManastormRun const& run) const
+{
+    if (!_loaded || !_enabled || _multiplier == 0.0 || ManastormModuleConfig::ExperienceRate() <= 0.0)
+        return false;
+
+    uint32 const maxLevel = sWorld->getIntConfig(CONFIG_MAX_PLAYER_LEVEL);
+    if (run.GetHighestMemberLevel() >= maxLevel)
+        return false;
+
+    for (ObjectGuid::LowType guid : run.GetMembers())
+    {
+        if (Player* player = ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(guid)))
+            if (player->GetLevel() >= maxLevel)
+                return false;
+    }
+
+    return true;
+}
+
 void ManastormExperience::Settle(Player* player)
 {
     if (!_loaded || !player || !player->GetSession())
         return;
 
     ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
-    if (!player->IsInWorld() || !player->FindMap() || player->IsBeingTeleportedFar())
     {
+        std::lock_guard<std::mutex> lock(_claimsMutex);
+        if (!player->IsInWorld() || !player->FindMap() || player->IsBeingTeleportedFar())
+        {
+            _deferredClaims.insert(guid);
+            return;
+        }
+
+        if (_inFlightClaims.count(guid))
+        {
+            _deferredClaims.insert(guid);
+            return;
+        }
+
+        _deferredClaims.erase(guid);
+        if (_failedClaims.count(guid) || player->HasPlayerFlag(PLAYER_FLAGS_NO_XP_GAIN) ||
+            player->HasPlayerFlag(PLAYER_FLAGS_NO_PLAY_TIME))
+            return;
+
+        _inFlightClaims.insert(guid);
+    }
+
+    CoAAsyncSave::Reservation reservation = CoAAsyncSave::TryReserve(
+        player->GetGUID(), CoAAsyncSave::Tag::ManastormExperience);
+    if (!reservation)
+    {
+        std::lock_guard<std::mutex> lock(_claimsMutex);
+        _inFlightClaims.erase(guid);
         _deferredClaims.insert(guid);
         return;
     }
 
-    _deferredClaims.erase(guid);
-    if (_failedClaims.count(guid) || player->HasPlayerFlag(PLAYER_FLAGS_NO_XP_GAIN)
-        || player->HasPlayerFlag(PLAYER_FLAGS_NO_PLAY_TIME))
-        return;
+    auto clearInFlight = [this, guid]()
+    {
+        std::lock_guard<std::mutex> lock(_claimsMutex);
+        _inFlightClaims.erase(guid);
+    };
 
     CharacterDatabasePreparedStatement* statement =
         CharacterDatabase.GetPreparedStatement(CHAR_SEL_MANASTORM_FLOOR_XP);
     statement->SetData(0, guid);
     PreparedQueryResult result = CharacterDatabase.Query(statement);
     if (!result)
+    {
+        clearInFlight();
         return;
+    }
 
     uint64 const pending = result->Fetch()[0].Get<uint64>();
     uint32 const claimed = static_cast<uint32>(std::min(pending, uint64(std::numeric_limits<uint32>::max())));
     if (!claimed)
+    {
+        clearInFlight();
         return;
+    }
 
     // Use the core's RDF quest rate and quest XP auras, including its RAF exclusion.
     bool const recruitAFriend = player->GetsRecruitAFriendBonus(true);
@@ -232,18 +285,53 @@ void ManastormExperience::Settle(Player* player)
     statement->SetData(0, claimed);
     statement->SetData(1, guid);
     transaction->Append(statement);
-    if (!CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get())
+    reservation.Commit(std::move(transaction), [this, guid](bool success)
     {
-        // Do not replay a grant already applied to this live Player after a database failure.
-        _failedClaims.insert(guid);
+        OnSettleCommitted(guid, success);
+    });
+}
+
+void ManastormExperience::OnSettleCommitted(ObjectGuid::LowType guid, bool success)
+{
+    bool retryDeferred = false;
+    {
+        std::lock_guard<std::mutex> lock(_claimsMutex);
+        _inFlightClaims.erase(guid);
+        if (!success)
+        {
+            // Do not replay a grant already applied to this live Player after a database failure.
+            _failedClaims.insert(guid);
+        }
+        else
+            retryDeferred = (_deferredClaims.erase(guid) != 0);
+    }
+
+    if (!success)
+    {
         LOG_ERROR(LOG_FILTER, "Manastorm floor XP claim failed for guid {}. XP claims blocked until restart; "
             "reconcile character XP and pending XP before restarting.", guid);
+        return;
+    }
+
+    if (retryDeferred)
+    {
+        if (Player* player = ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(guid)))
+            Settle(player);
     }
 }
 
 void ManastormExperience::OnMapEntry(Player* player)
 {
+    if (!player)
+        return;
+
+    bool hasDeferred = false;
+    {
+        std::lock_guard<std::mutex> lock(_claimsMutex);
+        hasDeferred = _deferredClaims.count(player->GetGUID().GetCounter()) != 0;
+    }
+
     // Most map changes have no pending claim and require no database query.
-    if (player && _deferredClaims.count(player->GetGUID().GetCounter()))
+    if (hasDeferred)
         Settle(player);
 }

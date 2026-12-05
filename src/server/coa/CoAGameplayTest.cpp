@@ -819,6 +819,27 @@ private:
     uint32 _original;
 };
 
+class LfgMailItemOnFullInventoryConfig
+{
+public:
+    explicit LfgMailItemOnFullInventoryConfig(uint32 mode)
+        : _original(sWorld->getIntConfig(CONFIG_LFG_MAIL_ITEM_ON_FULL_INVENTORY))
+    {
+        sWorld->setIntConfig(CONFIG_LFG_MAIL_ITEM_ON_FULL_INVENTORY, mode);
+    }
+
+    LfgMailItemOnFullInventoryConfig(LfgMailItemOnFullInventoryConfig const&) = delete;
+    LfgMailItemOnFullInventoryConfig& operator=(LfgMailItemOnFullInventoryConfig const&) = delete;
+
+    ~LfgMailItemOnFullInventoryConfig()
+    {
+        sWorld->setIntConfig(CONFIG_LFG_MAIL_ITEM_ON_FULL_INVENTORY, _original);
+    }
+
+private:
+    uint32 _original;
+};
+
 uint32 StartupMaxPlayerLevel()
 {
     static uint32 const level = sWorld->getIntConfig(CONFIG_MAX_PLAYER_LEVEL);
@@ -2723,6 +2744,12 @@ public:
             Require(*maxPlayerLevel >= 1 && *maxPlayerLevel <= StartupMaxPlayerLevel(),
                 "Invalid max player level");
             _maxPlayerLevel.emplace(*maxPlayerLevel);
+        }
+        if (auto mailMode = _scenario.get_optional<uint32>("lfg_mail_item_on_full_inventory"))
+        {
+            Require(*mailMode <= MAIL_ITEM_ON_FULL_INVENTORY_EVERYWHERE,
+                "Invalid LFG mail-on-full-inventory mode");
+            _lfgMailItemOnFullInventory.emplace(*mailMode);
         }
         if (auto pingEnabled = _scenario.get_optional<bool>("ping_enabled"))
             _pingConfig.emplace(*pingEnabled);
@@ -10622,6 +10649,7 @@ private:
     std::optional<BattlegroundStatTermParityConfig> _battlegroundStatTermParity;
     std::optional<QuestLogSizeConfig> _questLogSize;
     std::optional<MaxPlayerLevelConfig> _maxPlayerLevel;
+    std::optional<LfgMailItemOnFullInventoryConfig> _lfgMailItemOnFullInventory;
     std::optional<EconomyLogConfig> _economyLog;
     std::optional<EconomyLogKeepDays> _economyLogKeepDays;
     GameEventStates _gameEvents;

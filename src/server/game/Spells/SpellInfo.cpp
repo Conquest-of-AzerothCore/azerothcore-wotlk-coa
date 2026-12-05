@@ -3132,23 +3132,8 @@ uint32 SpellInfo::CalcCastTime(Unit* caster, Spell* spell) const
         return 0;
 
     int32 castTime = serpent ? 1000 : CastTimeEntry->CastTime;
-    // Ascension channels ranged-slot spells without a base cast time, such as Tinker's Gatling Gun, at once.
-    bool const artificersWand = SpellFamilyName == 28 && (Id == 561284 || (Id >= 561354 && Id <= 561357));
-    bool tinkerShot = false;
-    if (SpellFamilyName == 34)
-    {
-        uint32 const firstRank = GetFirstRankSpell()->Id;
-        tinkerShot = firstRank == 500549 || firstRank == 500235;
-    }
-    bool witchHunterShot = false;
-    if (SpellFamilyName == 21)
-    {
-        uint32 const firstRank = GetFirstRankSpell()->Id;
-        witchHunterShot = firstRank == 804179 || firstRank == 805754;
-    }
-    if (HasAttribute(SPELL_ATTR0_USES_RANGED_SLOT) && !artificersWand && !tinkerShot && !witchHunterShot &&
-        (!IsAutoRepeatRangedSpell()) && (castTime || !IsChanneled()))
-        castTime += 500;
+    // Ascension's Extensions.dll NOPs the client's +500 ms ranged preparation at 0x007FF2A5
+    // (SpellRec::GetCastTime), so DBC CastTimeEntry is the exact unhasted baseline for all ranged-slot spells.
 
     if (caster)
         caster->ModSpellCastTime(this, castTime, spell);

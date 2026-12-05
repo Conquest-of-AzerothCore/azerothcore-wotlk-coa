@@ -215,7 +215,7 @@
   ],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1); its tooltip is class-neutral and the Reaper kit listing does not hold it; Necromancer owner ruling Q-n1 covers Necromancer only"
     }
@@ -21266,7 +21266,7 @@
       "tolerance": 7,
       "wait_ms": 2000,
       "expire_ms": 16000,
-      "observe_source": "Expected written before the run from the tooltip formula through the engine chain. 570097 Effect[0] SCHOOL_DAMAGE on the caster, BasePoints 419 + 1 = 420, RealPointsPerLevel 8.0 from SpellLevel 30 (+240 at 60): 660, plus $AP*0.36 = 141.84 at the reference attack power 394 (spell_bonus_data ap_bonus 0.36, Reaper ADR 0014): 801.84 done before tuning. Player victim: class tuning aura 887118 aura 322 -10% (Unit::GetAscensionPvpTuningDamageMultiplier): x0.9 = 721.66. Physical school, caster armor 274 at level 60: x 5500 / (5500 + 274) = 0.95255: 687.41. Resilient Constitution 552011 no longer halves a self-inflicted hit (ADR 1424). SpellAttr2 CANT_CRIT, DieSides 1: one deterministic hit. Before phase: no cast, 0. Tolerance 7 = 1% (integer truncation between the done, tuning and armor steps)."
+      "observe_source": "Expected written before the run from the tooltip formula through the engine chain. 570097 Effect[0] SCHOOL_DAMAGE on the caster, BasePoints 419 + 1 = 420, RealPointsPerLevel 8.0 from SpellLevel 30 (+240 at 60): 660, plus $AP*0.36 = 141.84 at the reference attack power 394 (spell_bonus_data ap_bonus 0.36, Reaper ADR 0014): 801.84 done before tuning. Player victim: class tuning aura 887118 aura 322 -10% (Unit::GetAscensionPvpTuningDamageMultiplier): x0.9 = 721.66. Physical school, caster armor 274 at level 60: x 5500 / (5500 + 274) = 0.95255: 687.41. Resilient Constitution 560034 no longer halves a self-inflicted hit (ADR 1424). SpellAttr2 CANT_CRIT, DieSides 1: one deterministic hit. Before phase: no cast, 0. Tolerance 7 = 1% (integer truncation between the done, tuning and armor steps)."
     },
     {
       "spell": 500481,

@@ -3,10 +3,10 @@
   "name": "Resilient Constitution: reflected spell damage stays reduced",
   "contract": [
     "ADR 1424 regression (owner ruling 2026-12-01, review finding I-1): a reflected spell lands on its caster, yet it",
-    "comes from another player's reflect, so Resilient Constitution 552011 ('Damage taken from other players is",
+    "comes from another player's reflect, so Resilient Constitution 560034 ('Damage taken from other players is",
     "reduced', 50%) still applies to it; only genuine self damage skips the resilience step",
     "(reaper-masochistic-rage-power-arms). Two level 60 Human Reapers cast at a level 60 Orc Reaper under Rebuke",
-    "525026 (aura 28, 100%, one charge, set again before every cast): hero keeps 552011, plain has it unlearned.",
+    "525026 (aura 28, 100%, one charge, set again before every cast): hero keeps 560034, plain has it unlearned.",
     "Six Damage 100 (TEST) 2653 casts each (fire, 100 fixed) are all reflected; the PvP tuning of",
     "CoA Aura - Reaper Class 887118 (aura 322, -10%) gives 90 per non-critical hit on plain and 45 on hero",
     "(x 0.50). One Blaze 16898 each (aura 3, 10 per tick every 3 s, 30 s) is reflected as well: its ticks read",
@@ -66,13 +66,13 @@
     {
       "action": "unlearn",
       "actor": "plain",
-      "spell": 552011
+      "spell": 560034
     },
     {
       "action": "assert",
       "actor": "hero",
       "metric": "aura",
-      "spell": 552011,
+      "spell": 560034,
       "equals": 1,
       "within_ms": 3000,
       "label": "hero carries Resilient Constitution"
@@ -81,7 +81,7 @@
       "action": "assert",
       "actor": "plain",
       "metric": "aura",
-      "spell": 552011,
+      "spell": 560034,
       "equals": 0,
       "within_ms": 3000,
       "label": "plain no longer carries Resilient Constitution"

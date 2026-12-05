@@ -257,7 +257,7 @@
   ],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Generic 21-class PvP passive granted via AscensionCustomClassData.h / AscensionLiveBaselineData.h / trainer_spell with 0 Witch Doctor overrides; already conformance-proved on Necromancer (class 23, owner ruling Q-n1 2026-11-13)."
     }
@@ -9959,7 +9959,7 @@
       "target": "dummy",
       "dummy_distance": 15,
       "cast_power": 1000,
-      "wait_ms": 12950,
+      "wait_ms": 11950,
       "expire_ms": 500,
       "name": "Umbral Glaive (the ready buff lasts 10 sec)",
       "variant": "ready_lasts",
@@ -9979,12 +9979,12 @@
       "trigger_only_after": true,
       "game_time": {
         "after": [
-          12730,
-          13230
+          11730,
+          12230
         ],
         "expired": [
-          13230,
-          13730
+          12230,
+          12730
         ]
       }
     },

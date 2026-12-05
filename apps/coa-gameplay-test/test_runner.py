@@ -1194,6 +1194,17 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'max_player_level'):
                 run.validate(scenario)
 
+    def test_lfg_mail_item_on_full_inventory_accepts_modes(self):
+        for value in (0, 1, 2):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['lfg_mail_item_on_full_inventory'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value in (-1, 3, '2', True):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['lfg_mail_item_on_full_inventory'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'lfg_mail_item_on_full_inventory'):
+                run.validate(scenario)
+
     def test_quest_abandon_takes_a_quest_and_an_optional_log_slot(self):
         for step in ({'action': 'quest_abandon', 'actor': 'caster', 'quest': 7},
                      {'action': 'quest_abandon', 'actor': 'caster', 'quest': 7, 'slot': 63}):
