@@ -11,6 +11,7 @@
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionCoATalentState.h"
 #include "AscensionEquippedGearLoot.h"
+#include "AscensionItemLadder.h"
 #include "AscensionItemScaling.h"
 #include "AscensionNativeItemScaling.h"
 #include "AscensionQuestLog.h"
@@ -1507,7 +1508,9 @@ struct Actor
     uint32 lastStableResult = 0;
     uint32 lfgProposalId = 0;
     std::map<uint16, uint32> extensionPackets;
+    std::unordered_map<uint32, uint32> worldStates;
     std::map<uint32, uint32> addonFieldUpdates;
+    std::map<std::pair<uint64, uint32>, uint32> latestAddonFields;
     std::map<uint16, std::vector<std::string>> extensionPayloads;
     std::map<std::pair<uint16, uint32>, std::string> selectedPacketRows;
     std::map<std::pair<uint16, uint32>, uint32> selectedPacketRowCounts;
@@ -1826,6 +1829,26 @@ double QuestPoiCount(Actor const& actor, uint32 questId)
     return -1.0;
 }
 
+void ObserveWorldStates(Actor& actor, WorldPacket const& packet)
+{
+    constexpr std::size_t StatePairSize = 2 * sizeof(uint32);
+    if (packet.GetOpcode() == SMSG_UPDATE_WORLD_STATE && packet.size() >= StatePairSize)
+    {
+        actor.worldStates[packet.read<uint32>(0)] = packet.read<uint32>(sizeof(uint32));
+        return;
+    }
+
+    constexpr std::size_t InitHeaderSize = 3 * sizeof(uint32) + sizeof(uint16);
+    if (packet.GetOpcode() != SMSG_INIT_WORLD_STATES || packet.size() < InitHeaderSize)
+        return;
+
+    actor.worldStates.clear();
+    std::size_t const count = packet.read<uint16>(3 * sizeof(uint32));
+    for (std::size_t index = 0, offset = InitHeaderSize; index < count && offset + StatePairSize <= packet.size();
+        ++index, offset += StatePairSize)
+        actor.worldStates[packet.read<uint32>(offset)] = packet.read<uint32>(offset + sizeof(uint32));
+}
+
 void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
 {
     if (packet.size() >= sizeof(uint32))
@@ -1866,7 +1889,12 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
 
     ++actor.extensionPackets[packet.GetOpcode()];
     if (packet.GetOpcode() == AscensionQuestLog::UpdateObjectAddonOpcode && packet.size() == 16)
-        ++actor.addonFieldUpdates[packet.read<uint32>(8)];
+    {
+        uint64 const guid = packet.read<uint64>(0);
+        uint32 const field = packet.read<uint32>(8);
+        ++actor.addonFieldUpdates[field];
+        actor.latestAddonFields[{ guid, field }] = packet.read<uint32>(12);
+    }
     std::vector<std::string>& payloads = actor.extensionPayloads[packet.GetOpcode()];
     if (payloads.size() < MaxPayloadsPerOpcode)
         payloads.emplace_back(packet.empty() ? std::string()
@@ -1923,6 +1951,7 @@ std::unordered_map<uint32, uint32> const& NativeCustomAttrRowIds()
 
 void ObservePacket(Actor& actor, WorldPacket const& packet)
 {
+    ObserveWorldStates(actor, packet);
     ObserveExtensionPacket(actor, packet);
     if (packet.GetOpcode() == QuestLogExtended::StateOpcode)
     {
@@ -3717,8 +3746,11 @@ private:
     template <typename Value>
     double SentAddonField(Player const* player, Tree const& step, uint32 field) const
     {
-        std::vector<ByteBuffer> updates = SentAddonFieldUpdates(player, step, field);
-        return updates.empty() ? -1 : updates.back().read<Value>();
+        auto const& latest = _actors.at(step.get<std::string>("actor")).latestAddonFields;
+        auto const found = latest.find({ player->GetGUID().GetRawValue(), field });
+        if (found == latest.end())
+            return -1.0;
+        return double(std::bit_cast<Value>(found->second));
     }
 
     double SentQuestLogField(Player const* player, Tree const& step, uint32 firstField) const
@@ -4273,8 +4305,15 @@ private:
             return unit->IsInCombat();
         if (metric == "can_attack")
         {
+            Player* owner = unit->ToPlayer();
+            Unit* attacker = unit;
+            if (step.get<bool>("pet", false))
+                attacker = owner ? owner->GetGuardianPet() : nullptr;
+            if (auto entry = step.get_optional<uint32>("owned_entry"))
+                attacker = owner ? GetOwnedCreature(owner, *entry) : nullptr;
+            Require(attacker != nullptr, "Attack check needs a present attacker");
             auto spell = step.get_optional<uint32>("spell");
-            return unit->IsValidAttackTarget(GetUnit(step.get<std::string>("target")),
+            return attacker->IsValidAttackTarget(GetUnit(step.get<std::string>("target")),
                 spell ? sSpellMgr->GetSpellInfo(*spell) : nullptr);
         }
         if (metric == "channel_object_entry")
@@ -6295,6 +6334,21 @@ private:
                 return total / MeleeHitSamples;
             }
             Require(info != nullptr, "Unknown spell for scripted damage taken");
+            if (metric == "script_spell_damage_dealt" || metric == "script_periodic_damage_dealt")
+            {
+                Unit* dealer = step.get<bool>("pet", false) ? static_cast<Unit*>(player->GetPet())
+                    : static_cast<Unit*>(player);
+                Require(dealer != nullptr, "Scripted spell damage dealt needs a present pet");
+                if (metric == "script_periodic_damage_dealt")
+                {
+                    uint32 damage = 1000;
+                    sScriptMgr->ModifyPeriodicDamageAurasTick(attacker, dealer, damage, info);
+                    return damage;
+                }
+                int32 damage = 1000;
+                sScriptMgr->ModifySpellDamageTaken(attacker, dealer, damage, info);
+                return damage;
+            }
             if (metric == "script_spell_damage_taken")
             {
                 int32 damage = 1000;
@@ -6785,6 +6839,14 @@ private:
             Require(creature != nullptr, "Aura duration observation needs a present owned creature");
             Aura const* aura = creature->GetAura(spell);
             return aura ? aura->GetMaxDuration() : 0;
+        }
+        if (metric == "owned_creature_aura_type_count")
+        {
+            uint32 const auraType = step.get<uint32>("aura_type");
+            Require(auraType > SPELL_AURA_NONE && auraType < TOTAL_AURAS, "Invalid owned creature aura type");
+            Creature* creature = GetOwnedCreature(player, step.get<uint32>("entry"));
+            Require(creature != nullptr, "Aura type observation needs a present owned creature");
+            return static_cast<double>(creature->GetAuraEffectsByType(AuraType(auraType)).size());
         }
         if (metric == "owned_creature_applied_aura_count")
         {
@@ -7862,6 +7924,12 @@ private:
             });
             return selected == known.end() ? 0 : selected->Rank;
         }
+        if (metric == "world_state")
+        {
+            Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            auto const found = actor.worldStates.find(step.get<uint32>("variable"));
+            return found == actor.worldStates.end() ? -1 : int64(found->second);
+        }
         if (metric == "server_packet_u8" || metric == "server_packet_u32" || metric == "server_packet_float")
         {
             Actor const& actor = _actors.at(step.get<std::string>("actor"));
@@ -7926,6 +7994,10 @@ private:
             return SentAddonField<float>(player, step, AverageItemLevelAddonField);
         if (metric == "sent_average_item_level_count")
             return double(SentAddonFieldUpdates(player, step, AverageItemLevelAddonField).size());
+        if (metric == "sent_loot_preview_flag")
+            return SentAddonField<uint32>(player, step, ItemLadder::PreviewAddonField);
+        if (metric == "sent_loot_preview_flag_count")
+            return double(SentAddonFieldUpdates(player, step, ItemLadder::PreviewAddonField).size());
         if (metric == "server_packet_contains")
         {
             Actor const& actor = _actors.at(step.get<std::string>("actor"));
@@ -8282,6 +8354,7 @@ private:
                     transaction->Append("UPDATE characters SET logout_time = logout_time - {} WHERE guid = {}",
                         *offline, player->GetGUID().GetCounter());
                 _relogSave.emplace(CharacterDatabase.AsyncCommitTransaction(transaction));
+                actor.worldStates.clear();
                 _relogging = true;
                 return;
             }
@@ -9697,6 +9770,7 @@ private:
             Actor& actor = _actors.at(step.get<std::string>("actor"));
             std::unique_ptr<WorldSession> previous = std::move(actor.session);
             CreateSession(actor);
+            actor.worldStates.clear();
             previous->SetPlayer(nullptr);
             actor.session->SetPlayer(player);
             player->SetSession(actor.session.get());

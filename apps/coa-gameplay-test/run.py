@@ -112,6 +112,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'level_scaling_choice',
     'spell_mod_mutants',
     'sent_average_item_level', 'sent_average_item_level_count',
+    'sent_loot_preview_flag', 'sent_loot_preview_flag_count',
     'creature_query_rank', 'creature_query_quest_item', 'quest_level', 'quest_xp',
     'quest_log_sent_level', 'quest_log_sent_level_count', 'quest_log_sent_xp', 'quest_offer_sent_xp', 'quest_query_scaled', 'quest_query_reward_choice',
     'quest_query_text_contains',
@@ -139,6 +140,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'challenge_start_code',
     'owned_creature_scale', 'owned_creature_visible', 'owned_creature_display', 'owned_creature_virtual_item',
     'owned_creature_armor', 'owned_creature_stat', 'owned_creature_aura_max_duration_ms',
+    'owned_creature_aura_type_count',
     'owned_creature_applied_aura_count', 'owned_creature_max_health',
     'owned_creature_health', 'owned_creature_health_modifier', 'power_type', 'active_power', 'unit_flag_set',
     'owned_creature_attack_time_ms', 'owned_creature_crit_chance',
@@ -217,7 +219,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'spell_done_crit_chance', 'spell_taken_crit_chance', 'spell_done_crit_chance_scripted', 'ranged_taken_crit_chance',
     'melee_crit_taken_chance', 'daze_taken_chance',
     'melee_spell_damage_done', 'melee_spell_damage_done_scripted', 'script_melee_damage_taken',
-    'script_melee_hit_taken', 'script_melee_damage_dealt',
+    'script_melee_hit_taken', 'script_melee_damage_dealt', 'script_spell_damage_dealt', 'script_periodic_damage_dealt',
     'script_spell_damage_taken', 'spell_id_for_difficulty', 'script_periodic_damage_taken', 'script_heal_received', 'spell_effect_value',
     'spell_effect_radius', 'spell_calc_amount_hooks',
     'block_chance', 'block_value', 'critical_block_chance', 'spell_critical_damage', 'armor_reduced_damage',
@@ -242,7 +244,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'aura_apply_count',
     'spell_family_flags',
     'creature_loot_quality_rate', 'creature_loot_item_rate', 'fishing_loot_item_rate', 'item_loot_item_rate', 'gameobject_loot_item_rate', 'equipped_gear_loot_rate', 'forced_loot_count',
-    'quest_menu_items', 'quest_menu_has', 'player_setting', 'server_packets', 'server_packet_u8', 'server_packet_u32',
+    'quest_menu_items', 'quest_menu_has', 'player_setting', 'world_state', 'server_packets', 'server_packet_u8', 'server_packet_u32',
     'server_packet_float', 'server_packet_contains',
     'known_entry_rank',
     'pet_autocast_enabled', 'pet_react_state', 'pet_free_talent_points', 'pet_player_react_state', 'combo_points', 'game_mode_mask', 'owned_creature_spell_proc_count',
@@ -275,6 +277,7 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
     'spell_taken_crit_chance', 'spell_done_crit_chance_scripted', 'melee_spell_damage_done',
     'melee_spell_damage_done_scripted',
     'script_melee_damage_taken', 'script_melee_hit_taken', 'script_melee_damage_dealt',
+    'script_spell_damage_dealt', 'script_periodic_damage_dealt',
     'script_spell_damage_taken', 'spell_id_for_difficulty',
     'script_periodic_damage_taken', 'script_heal_received', 'spell_effect_value', 'spell_effect_radius',
     'spell_calc_amount_hooks',
@@ -298,7 +301,7 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
 }
 METRIC_FIELDS = {'actor', 'metric', 'spell', 'power', 'field', 'mask', 'caster', 'effect', 'item', 'entry', 'button',
                  'relative_to', 'ratio_to', 'target', 'quest', 'id', 'stat', 'aura_state', 'school', 'hand',
-                 'rating', 'op', 'subclass', 'part',
+                 'rating', 'op', 'subclass', 'part', 'variable', 'aura_type',
                  'base', 'key', 'index', 'pet', 'critical', 'target_pet', 'periodic', 'name', 'text',
                  'min_distance', 'owner_display', 'creator_only', 'caster_entry', 'ranged_weapon_subclass',
                  'sheath_state', 'skill', 'amount', 'healing', 'absorb',
@@ -1574,6 +1577,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     'spell_done_crit_chance_scripted',
                     'melee_spell_damage_done', 'melee_spell_damage_done_scripted',
                     'script_spell_damage_taken', 'spell_id_for_difficulty', 'script_periodic_damage_taken',
+                    'script_spell_damage_dealt', 'script_periodic_damage_dealt',
                     'script_heal_received', 'spell_effect_value', 'spell_effect_radius', 'spell_critical_damage',
                     'armor_reduced_damage', 'spell_calc_amount_hooks',
                     'spell_immune', 'spell_effect_immune',
@@ -1633,7 +1637,10 @@ def validate(scenario, clock=REAL_CLOCK):
                                                            'spell_energize_total',
                                                            'armor_reduced_damage', 'spell_effect_value',
                                                            'spell_damage_done', 'script_melee_damage_dealt',
-                                                           'battleground_output_ratio', 'can_detect'}),
+                                                           'script_spell_damage_dealt',
+                                                           'script_periodic_damage_dealt',
+                                                           'battleground_output_ratio', 'can_detect',
+                                                           'can_attack'}),
                             f'{where}: {key} only filters supported spell combat events')
                     require(type(step[key]) is bool, f'{where}: {key} must be boolean')
             if metric in SPELL_DAMAGE_METRICS | {'spell_go_count'} and 'entry' in step:
@@ -1654,8 +1661,8 @@ def validate(scenario, clock=REAL_CLOCK):
                     or metric.startswith('script_'):
                 require('target' in step, f'{where}: damage metric needs target')
             if 'owned_entry' in step:
-                require(metric == 'can_detect' and not step.get('pet', False),
-                        f'{where}: owned_entry selects a detecting creature instead of a pet')
+                require(metric in {'can_detect', 'can_attack'} and not step.get('pet', False),
+                        f'{where}: owned_entry selects an observing creature instead of a pet')
                 number(step['owned_entry'], f'{where}.owned_entry', 1, 2**32 - 1, True)
             if metric == 'school_prohibited':
                 number(step.get('school_mask'), f'{where}.school_mask', 1, 127, True)
@@ -1682,6 +1689,8 @@ def validate(scenario, clock=REAL_CLOCK):
                     number(step.get(key), f'{where}.{key}', -17000, 17000)
             elif 'x' in step or 'y' in step:
                 require(False, f'{where}: x and y only apply to point metrics')
+            if metric == 'owned_creature_aura_type_count':
+                number(step.get('aura_type'), f'{where}.aura_type', 1, 366, True)
             if metric in {'stat', 'stat_exact', 'owned_creature_stat', 'pet_stat'}:
                 number(step.get('stat'), f'{where}.stat', 0, 4, True)
             if metric == 'track_creature_type':
@@ -1785,6 +1794,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'owned_creature_spell_hit_chance', 'owned_creature_attackable', 'owned_creature_sent_faction', 'owned_creature_victim',
                           'owned_creature_distance_2d', 'owned_creature_remaining_ms',
                           'owned_creature_armor', 'owned_creature_stat', 'owned_creature_aura_max_duration_ms',
+                          'owned_creature_aura_type_count',
                           'owned_creature_applied_aura_count', 'owned_creature_max_health',
                           'owned_creature_health', 'owned_creature_health_modifier',
                           'owned_creature_attack_time_ms', 'owned_creature_crit_chance',
@@ -1877,6 +1887,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step.get('index'), f'{where}.index', 0, 255, True)
             if metric == 'quest_menu_has':
                 require('quest' in step, f'{where}: metric needs quest')
+            if metric == 'world_state':
+                number(step.get('variable'), f'{where}.variable', 1, 2**32 - 1, True)
             if metric == 'player_setting':
                 require(isinstance(step.get('source'), str) and step['source'].strip() and 'index' in step,
                         f'{where}: metric needs a setting source and index')
@@ -1935,6 +1947,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'owned_creature_attackable', 'owned_creature_sent_faction', 'owned_creature_victim', 'owned_creature_virtual_item',
                           'owned_creature_distance_2d', 'owned_creature_remaining_ms',
                           'owned_creature_armor', 'owned_creature_stat', 'owned_creature_aura_max_duration_ms',
+                          'owned_creature_aura_type_count',
                           'owned_creature_applied_aura_count', 'owned_creature_max_health',
                           'owned_creature_health', 'owned_creature_health_modifier',
                           'owned_creature_attack_time_ms', 'owned_creature_crit_chance',
@@ -1993,6 +2006,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'server_packet_contains',
                           'quest_log_sent_level', 'quest_log_sent_level_count', 'quest_log_sent_xp', 'quest_offer_sent_xp',
                           'sent_average_item_level', 'sent_average_item_level_count',
+                          'sent_loot_preview_flag', 'sent_loot_preview_flag_count',
                           'player_class', 'cached_class', 'at_login_flag',
                           'wildcard_starter_spells_known', 'action_bar_unknown_spells',
                           'wildcard_spells_known', 'wildcard_cards_pending',

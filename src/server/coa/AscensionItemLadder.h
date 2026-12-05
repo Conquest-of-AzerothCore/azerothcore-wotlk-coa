@@ -70,7 +70,7 @@ void ApplyRow(ItemTemplate& proto, Row const& row);
 [[nodiscard]] WorldPacket BuildItemStatResponse(uint32 itemId, uint32 level, Row const& row,
     ItemTemplate const* proto);
 [[nodiscard]] WorldPacket BuildLevelAddon(ObjectGuid guid, uint32 level);
-[[nodiscard]] WorldPacket BuildPreviewAddon(ObjectGuid playerGuid);
+[[nodiscard]] WorldPacket BuildPreviewAddon(ObjectGuid playerGuid, bool enabled = true);
 [[nodiscard]] WorldPacket BuildRollLevel(uint32 level);
 [[nodiscard]] WorldPacket BuildInspectLevels(std::array<uint32, InspectSlots> const& levels);
 }

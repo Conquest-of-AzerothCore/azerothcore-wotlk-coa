@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: cursed owners' pets fight Jin'do's shades and Sacrificed Trolls",
+  "contract": [
+    "Round 14 (tester, 2026-12-04): a Houndmaster's and a Wildwalker Primalist's companions cannot help against",
+    "the Shades of Jin'do (14986) and the Sacrificed Trolls (14826). A pet detects with its owner's detection,",
+    "so while its owner carries the Delusions vision (2118511) it must see, be allowed to attack and wound the",
+    "shade, and it may attack a Sacrificed Troll. A Witch Hunter's Shadowhound (50124, Houndmaster's Whistle",
+    "801343) and a Primalist's spirit beast (Harness Animal Spirit 574301 on beast 1188) are checked beside a Warlock's",
+    "Imp (416), which round 13 already covers. Each owner sends the pet at its own shade through the pet action",
+    "packet."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "houndmaster",
+      "race": 1,
+      "class": 15,
+      "level": 60
+    },
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    },
+    {
+      "id": "warlock",
+      "race": 1,
+      "class": 9,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "beast",
+      "owner": "primalist",
+      "entry": 1188,
+      "level": 60,
+      "health": 100000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixtures settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "label": "The Wildwalker picks Primalist",
+      "actor": "primalist",
+      "id": 59
+    },
+    {
+      "action": "cast",
+      "label": "The Primalist harnesses the beast's spirit",
+      "actor": "primalist",
+      "spell": 574301,
+      "target": "beast"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the spirit beast is the Primalist's pet",
+      "actor": "primalist",
+      "metric": "pet_entry",
+      "equals": 1188,
+      "within_ms": 24000
+    },
+    {
+      "action": "learn",
+      "actor": "houndmaster",
+      "spell": 801343
+    },
+    {
+      "action": "cast",
+      "label": "Houndmaster's Whistle",
+      "actor": "houndmaster",
+      "spell": 801343
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Shadowhound is the Houndmaster's pet",
+      "actor": "houndmaster",
+      "metric": "pet_entry",
+      "equals": 50124,
+      "within_ms": 5000
+    },
+    {
+      "action": "group",
+      "label": "One raid shares one Zul'Gurub instance",
+      "actor": "houndmaster",
+      "target": "primalist",
+      "raid": true
+    },
+    {
+      "action": "group",
+      "actor": "houndmaster",
+      "target": "warlock"
+    },
+    {
+      "action": "teleport",
+      "actor": "houndmaster",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the houndmaster is in Zul'Gurub",
+      "actor": "houndmaster",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the primalist is in Zul'Gurub",
+      "actor": "primalist",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "actor": "warlock",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the warlock is in Zul'Gurub",
+      "actor": "warlock",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock summons the Imp",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Houndmaster's Shadowhound is out in Zul'Gurub",
+      "actor": "houndmaster",
+      "metric": "pet_entry",
+      "equals": 50124,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "houndmaster",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "houndmaster",
+      "pet": true,
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Primalist's spirit beast is out in Zul'Gurub",
+      "actor": "primalist",
+      "metric": "pet_entry",
+      "equals": 1188,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "primalist",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "primalist",
+      "pet": true,
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Warlock's Imp is out in Zul'Gurub",
+      "actor": "warlock",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "pet": true,
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "summon",
+      "label": "A Sacrificed Troll rises",
+      "actor": "warlock",
+      "entry": 14826,
+      "as": "troll",
+      "distance": 6
+    },
+    {
+      "action": "summon",
+      "label": "A Shade of Jin'do for the Houndmaster's Shadowhound",
+      "actor": "houndmaster",
+      "entry": 14986,
+      "as": "shade_houndmaster",
+      "distance": 5
+    },
+    {
+      "action": "summon",
+      "label": "A Shade of Jin'do for the Primalist's spirit beast",
+      "actor": "primalist",
+      "entry": 14986,
+      "as": "shade_primalist",
+      "distance": 5
+    },
+    {
+      "action": "summon",
+      "label": "A Shade of Jin'do for the Warlock's Imp",
+      "actor": "warlock",
+      "entry": 14986,
+      "as": "shade_warlock",
+      "distance": 5
+    },
+    {
+      "action": "wait",
+      "label": "Let the shades take their invisibility",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the uncursed houndmaster's pet does not see its shade",
+      "actor": "houndmaster",
+      "metric": "can_detect",
+      "target": "shade_houndmaster",
+      "pet": true,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Curse the houndmaster with the Delusions vision",
+      "actor": "houndmaster",
+      "spell": 2118511,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Houndmaster's Shadowhound sees the shade",
+      "actor": "houndmaster",
+      "metric": "can_detect",
+      "target": "shade_houndmaster",
+      "pet": true,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Houndmaster's Shadowhound may attack the shade",
+      "actor": "houndmaster",
+      "metric": "can_attack",
+      "target": "shade_houndmaster",
+      "pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Houndmaster's Shadowhound may attack the Sacrificed Troll",
+      "actor": "houndmaster",
+      "metric": "can_attack",
+      "target": "troll",
+      "pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the uncursed primalist's pet does not see its shade",
+      "actor": "primalist",
+      "metric": "can_detect",
+      "target": "shade_primalist",
+      "pet": true,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Curse the primalist with the Delusions vision",
+      "actor": "primalist",
+      "spell": 2118511,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Primalist's spirit beast sees the shade",
+      "actor": "primalist",
+      "metric": "can_detect",
+      "target": "shade_primalist",
+      "pet": true,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Primalist's spirit beast may attack the shade",
+      "actor": "primalist",
+      "metric": "can_attack",
+      "target": "shade_primalist",
+      "pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Primalist's spirit beast may attack the Sacrificed Troll",
+      "actor": "primalist",
+      "metric": "can_attack",
+      "target": "troll",
+      "pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the uncursed warlock's pet does not see its shade",
+      "actor": "warlock",
+      "metric": "can_detect",
+      "target": "shade_warlock",
+      "pet": true,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Curse the warlock with the Delusions vision",
+      "actor": "warlock",
+      "spell": 2118511,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock's Imp sees the shade",
+      "actor": "warlock",
+      "metric": "can_detect",
+      "target": "shade_warlock",
+      "pet": true,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock's Imp may attack the shade",
+      "actor": "warlock",
+      "metric": "can_attack",
+      "target": "shade_warlock",
+      "pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock's Imp may attack the Sacrificed Troll",
+      "actor": "warlock",
+      "metric": "can_attack",
+      "target": "troll",
+      "pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the houndmaster's shade is unhurt",
+      "actor": "shade_houndmaster",
+      "metric": "health_pct",
+      "min": 100
+    },
+    {
+      "action": "attack",
+      "label": "The houndmaster sends the pet at its shade",
+      "actor": "houndmaster",
+      "target": "shade_houndmaster",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Houndmaster's Shadowhound wounds the shade",
+      "actor": "shade_houndmaster",
+      "metric": "health_pct",
+      "max": 99.99,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the primalist's shade is unhurt",
+      "actor": "shade_primalist",
+      "metric": "health_pct",
+      "min": 100
+    },
+    {
+      "action": "attack",
+      "label": "The primalist sends the pet at its shade",
+      "actor": "primalist",
+      "target": "shade_primalist",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Primalist's spirit beast wounds the shade",
+      "actor": "shade_primalist",
+      "metric": "health_pct",
+      "max": 99.99,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the warlock's shade is unhurt",
+      "actor": "shade_warlock",
+      "metric": "health_pct",
+      "min": 100
+    },
+    {
+      "action": "attack",
+      "label": "The warlock sends the pet at its shade",
+      "actor": "warlock",
+      "target": "shade_warlock",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock's Imp wounds the shade",
+      "actor": "shade_warlock",
+      "metric": "health_pct",
+      "max": 99.99,
+      "within_ms": 15000
+    }
+  ]
+}

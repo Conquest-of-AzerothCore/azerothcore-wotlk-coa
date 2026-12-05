@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "An ability learned after its replacing talent is listed only as the replacement (#12467)",
+  "contract": "#12467: 'the wand ability -> Timerend from infinite chronomancer or Blood Curse -> transgression from bloodmage ... any ability that is visible in spellbook that is transformed one way or another' stays visible next to its replacement until relog. AscensionTalentReplacementData.h maps Blood Curse 562720 to Transgression 801076 for a spec-26 (Sanguine) Bloodmage owning talent 504728, and Wand of Time 520175 to Timerend 801291 for a spec-32 (Infinite) Chronomancer owning talent 707430. When the original is learned after the talent, Player::_learnSpell runs OnPlayerLearnSpell, whose SynchronizeTalentReplacements stands the replacement in with SMSG_SUPERCEDED_SPELL(original, replacement), and then announced the original with SMSG_LEARNED_SPELL as well, so the client's spellbook held both rows; relog was clean because SMSG_INITIAL_SPELLS lists only the replacement. Only the Artificer wand ids 561284/561354-561357 were exempt (#6245). The fix skips the learned-spell announcement for every spell that a temporary replacement stands in for. Each case learns the talent first, then the original, and requires exactly one client row: the replacement, none for the original, with the server still knowing the original so its cast keeps resolving.",
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "bloodmage", "race": 1, "class": 20, "level": 15 },
+    { "id": "chrono", "race": 1, "class": 22, "level": 12 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login settle", "ms": 3000 },
+    { "action": "client_packet", "actor": "bloodmage", "opcode": 618, "early": false, "consumed": false, "fields": [ { "actor_guid": "bloodmage" } ], "label": "Initialize native advancement" },
+    { "action": "specialization", "actor": "bloodmage", "id": 26, "label": "Spec 26 = Sanguine" },
+    { "action": "specialization", "actor": "chrono", "id": 32, "label": "Spec 32 = Infinite" },
+    { "action": "assert", "label": "SETUP: the Bloodmage does not know Blood Curse yet", "actor": "bloodmage", "metric": "knows_spell", "spell": 562720, "equals": 0 },
+    { "action": "assert", "label": "SETUP: the Chronomancer does not know Wand of Time yet", "actor": "chrono", "metric": "knows_spell", "spell": 520175, "equals": 0 },
+    { "action": "learn", "actor": "bloodmage", "spell": 504728, "label": "FIXTURE: the Sanguine talent that turns Blood Curse into Transgression" },
+    { "action": "learn", "actor": "chrono", "spell": 707430, "label": "FIXTURE: the Infinite talent that turns Wand of Time into Timerend" },
+    { "action": "wait", "label": "Let the talents settle", "ms": 1500 },
+
+    { "action": "learn", "actor": "bloodmage", "spell": 562720, "label": "Learn Blood Curse after the talent" },
+    { "action": "learn", "actor": "chrono", "spell": 520175, "label": "Learn Wand of Time after the talent" },
+    { "action": "wait", "label": "Let the replacements sync", "ms": 1500 },
+
+    { "action": "assert", "label": "SETUP: Transgression stands in for Blood Curse", "actor": "bloodmage", "metric": "temporary_spell_replacement", "spell": 562720, "equals": 801076, "within_ms": 5000 },
+    { "action": "assert", "label": "CONTROL: the server still knows Blood Curse", "actor": "bloodmage", "metric": "knows_spell", "spell": 562720, "equals": 1 },
+    { "action": "assert", "label": "THE FIX: the spellbook holds no Blood Curse row (one before the fix)", "actor": "bloodmage", "metric": "client_spellbook_copies", "spell": 562720, "equals": 0 },
+    { "action": "assert", "label": "THE FIX: Blood Curse is not announced as learned", "actor": "bloodmage", "metric": "spellbook_learned_alerts", "spell": 562720, "equals": 0 },
+    { "action": "assert", "label": "Transgression is listed exactly once", "actor": "bloodmage", "metric": "client_spellbook_copies", "spell": 801076, "equals": 1 },
+
+    { "action": "assert", "label": "SETUP: Timerend stands in for Wand of Time", "actor": "chrono", "metric": "temporary_spell_replacement", "spell": 520175, "equals": 801291, "within_ms": 5000 },
+    { "action": "assert", "label": "CONTROL: the server still knows Wand of Time", "actor": "chrono", "metric": "knows_spell", "spell": 520175, "equals": 1 },
+    { "action": "assert", "label": "THE FIX: the spellbook holds no Wand of Time row (one before the fix)", "actor": "chrono", "metric": "client_spellbook_copies", "spell": 520175, "equals": 0 },
+    { "action": "assert", "label": "Timerend is listed exactly once", "actor": "chrono", "metric": "client_spellbook_copies", "spell": 801291, "equals": 1 }
+  ]
+}

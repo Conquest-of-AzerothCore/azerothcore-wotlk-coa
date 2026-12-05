@@ -91,6 +91,7 @@
  *     the arena circle and reset the fight.
  */
 
+#include "AreaDefines.h"
 #include "CreatureScript.h"
 #include "InstanceScript.h"
 #include "PlayerScript.h"
@@ -104,6 +105,11 @@
 #include "zg_coa_leash.h"
 
 #include <list>
+
+namespace Ascension::BattleResurrection
+{
+    void SetEncounterCharges(uint32 mapId, uint32 bossId, uint32 charges);
+}
 
 using namespace coa_zg;
 
@@ -783,6 +789,7 @@ namespace
 
 void AddCoaMandokirScripts()
 {
+    Ascension::BattleResurrection::SetEncounterCharges(MAP_ZUL_GURUB, DATA_MANDOKIR, 100);
     RegisterZulGurubCreatureAI(boss_mandokir_coa);
     RegisterSpellScript(spell_mandokir_coa_resurrection);
     RegisterSpellScript(spell_mandokir_coa_whirlwind);

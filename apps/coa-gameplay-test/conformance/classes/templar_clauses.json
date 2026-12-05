@@ -850,7 +850,7 @@
       "572027 behaviour_hit_ratio oath"
     ],
     "kind": "claim",
-    "reason": "572027 behaviour_oath_consumption reads a computed spell_damage_done with no hit (a readback under the internal damage read rule); the hit ratio of Righteous Upheaval with one Oath: Righteous Lunge 804904 against none reads 1.365"
+    "reason": "572027 behaviour_oath_consumption reads a computed spell_damage_done with no hit (a readback under the internal damage read rule); the hit ratio of Righteous Upheaval with one Oath: Righteous Lunge 804904 against none reads 1.35"
   },
   {
     "spell": 504107,

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ten Oath stacks on one Blade of Faith cast: ten Lunge stacks gain 300%, ten Condemn stacks keep aura 271",
-  "contract": "Blade of Faith 803880 at level 60, crit chance forced to 0 and resistance removed, as in templar-blade-of-faith-consumed-oaths. Ten stacks are the Oath chain's maximum (GrantOath stops at ten chain grants). Owner ruling 2026-11-18 (#12519, #12358; ADR 1010): each consumed Lunge or Retribution stack adds the Oath's own Effect[2] amount, +30%, additive, so ten Lunge stacks give x4.00. Ten Condemn stacks raise Blade's Effect[1] aura 271 by +25 per stack through Condemn's Effect[1] SPELLMOD_EFFECT2, +250% in total (x3.50, computed; multi-stack Condemn was never measured before), and get no Lunge bonus. Each arm reads the first tick against the no-Oath tick on its own dummy, 11 yd apart.",
+  "contract": "Blade of Faith 803880 at level 60, crit chance forced to 0 and resistance removed, as in templar-blade-of-faith-consumed-oaths. Ten stacks are the Spell.dbc StackAmount maximum for Oath: Righteous Lunge 804904, Oath: Condemn 804922, and Oath Chain 704576 (ADR 1536). Owner ruling 2026-11-18 (#12519, #12358; ADR 1010): each consumed Lunge or Retribution stack adds the Oath's own Effect[2] amount, +30%, additive, so ten Lunge stacks give x4.00. Ten Condemn stacks raise Blade's Effect[1] aura 271 by +25 per stack through Condemn's Effect[1] SPELLMOD_EFFECT2, +250% in total (x3.50, computed; multi-stack Condemn was never measured before), and get no Lunge bonus. Each arm reads the first tick against the no-Oath tick on its own dummy, 11 yd apart.",
   "timeout_ms": 60000,
   "players": [
     {

@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: one Wuju per target across Witch Doctors (#12499)",
+  "contract": [
+    "The Wuju tooltips (Greater Resourceful Wuju 800195, Greater Power Wuju 712458) read 'Can only have 1 Wuju",
+    "active on a target at a time.' AscensionWitchDoctorAuras.cpp removes every other Wuju aura on the target",
+    "when a Wuju applies, whoever cast it, and #12578 recorded that as the intended behavior. The conformance",
+    "entries prove it with one caster; this scenario proves it across two Witch Doctors, the case #12499 reports.",
+    "Doctor A casts Greater Resourceful Wuju on an ally (CONTROL: it is present), then doctor B casts Greater",
+    "Power Wuju on the same ally (both Wujus are caster-area raid auras, TargetA 56, so the three share a party):",
+    "the ally keeps B's Wuju and loses A's. Both are instant casts; power is set before each cast."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "doctor_a",
+      "race": 1,
+      "class": 13,
+      "level": 60
+    },
+    {
+      "id": "doctor_b",
+      "race": 1,
+      "class": 13,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the characters settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "doctor_a",
+      "spell": 800195
+    },
+    {
+      "action": "learn",
+      "actor": "doctor_b",
+      "spell": 712458
+    },
+    {
+      "action": "group",
+      "label": "Doctor A, doctor B and the ally share a party",
+      "actor": "doctor_a",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "doctor_a",
+      "target": "doctor_b"
+    },
+    {
+      "action": "set_power",
+      "actor": "doctor_a",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Doctor A: Greater Resourceful Wuju on the ally",
+      "actor": "doctor_a",
+      "spell": 800195,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the ally holds doctor A's Wuju",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800195,
+      "caster": "doctor_a",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "doctor_b",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Doctor B: Greater Power Wuju on the same ally",
+      "actor": "doctor_b",
+      "spell": 712458,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "The ally holds doctor B's Wuju",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 712458,
+      "caster": "doctor_b",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#12499: doctor A's Wuju is gone, one Wuju per target whoever cast it",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800195,
+      "equals": 0
+    }
+  ]
+}

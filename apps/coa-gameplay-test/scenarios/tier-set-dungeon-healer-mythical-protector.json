@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "name": "Devout and Wildheart 6-piece shield the party when the wearer is stunned",
+  "contract": [
+    "Devout 823712 and Wildheart 823720 6-piece read 'Increases healing done by 5%. Being affected by any effect",
+    "that would prevent you from casting spell triggers an absorb shield on your party. This effect has 30 second",
+    "cooldown and removes the healing done benefit while on cooldown.' The 1 s periodic of effect 1 natively keeps",
+    "Nurturing Intent 823755 up, but nothing cast Mythical Protector 823707 (party absorb, up to 5 party members in",
+    "35 yd) and Depleted Soul 823756 (30 s cooldown that removes 823755), and the periodic kept refreshing 823755",
+    "during it. unit_ascension_tier_set_dungeon_bonuses now casts both when a negative stun, fear, confuse, silence,",
+    "pacify-silence, charm or possess aura lands on the wearer outside the cooldown, and",
+    "aura_ascension_tier_set_nurturing_intent skips the periodic while Depleted Soul is up. A Priest wearer is",
+    "grouped with an ally; a stranger stands just as close but outside the group. Before the stun nobody carries the",
+    "shield and the wearer has Nurturing Intent (CONTROL). Hammer of Justice 853 on the wearer shields the wearer",
+    "and the grouped ally with the wearer's 823707, leaves the stranger unshielded (CONTROL: party only), starts",
+    "Depleted Soul and keeps Nurturing Intent off. Wildheart's 823720 shields the ally the same way. Before the",
+    "repair the stun shields nobody and Nurturing Intent stays, so the discriminating checks fail."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 5,
+      "level": 80
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 8,
+      "level": 80
+    },
+    {
+      "id": "stranger",
+      "race": 1,
+      "class": 8,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the players settle", "ms": 2000},
+    {"action": "group", "label": "Group the wearer with the ally", "actor": "p", "target": "ally"},
+    {"action": "set_aura", "label": "Devout 6-piece bonus", "actor": "p", "spell": 823712, "stacks": 1},
+    {"action": "assert", "label": "SETUP: Nurturing Intent is kept up", "actor": "p", "metric": "aura",
+      "spell": 823755, "equals": 1, "within_ms": 2500},
+    {"action": "assert", "label": "CONTROL: the ally has no shield before any crowd control", "actor": "ally",
+      "metric": "aura", "spell": 823707, "equals": 0},
+    {"action": "set_aura", "label": "Stun the wearer (Hammer of Justice)", "actor": "p", "spell": 853, "stacks": 1},
+    {"action": "assert", "label": "SETUP: the wearer is stunned", "actor": "p", "metric": "aura", "spell": 853,
+      "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING: the stun shields the grouped ally", "actor": "ally",
+      "metric": "aura", "spell": 823707, "caster": "p", "equals": 1, "within_ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: the stun shields the wearer", "actor": "p", "metric": "aura",
+      "spell": 823707, "caster": "p", "equals": 1},
+    {"action": "assert", "label": "CONTROL: the ungrouped stranger stays unshielded", "actor": "stranger",
+      "metric": "aura", "spell": 823707, "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING: the 30 s cooldown starts", "actor": "p", "metric": "aura",
+      "spell": 823756, "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING: Nurturing Intent is removed", "actor": "p", "metric": "aura",
+      "spell": 823755, "equals": 0, "within_ms": 1000},
+    {"action": "wait", "label": "Let several periodic ticks pass", "ms": 3000},
+    {"action": "assert", "label": "DISCRIMINATING: Nurturing Intent stays off during the cooldown", "actor": "p",
+      "metric": "aura", "spell": 823755, "equals": 0},
+    {"action": "set_aura", "label": "Clear the Devout state", "actor": "p", "spell": 823712, "stacks": 0},
+    {"action": "set_aura", "label": "Clear the cooldown", "actor": "p", "spell": 823756, "stacks": 0},
+    {"action": "set_aura", "label": "Clear the wearer's shield", "actor": "p", "spell": 823707, "stacks": 0},
+    {"action": "set_aura", "label": "Clear the ally's shield", "actor": "ally", "spell": 823707, "stacks": 0},
+    {"action": "set_aura", "label": "Clear the stun", "actor": "p", "spell": 853, "stacks": 0},
+    {"action": "assert", "label": "SETUP: the ally is unshielded again", "actor": "ally", "metric": "aura",
+      "spell": 823707, "equals": 0},
+    {"action": "set_aura", "label": "Wildheart 6-piece bonus", "actor": "p", "spell": 823720, "stacks": 1},
+    {"action": "set_aura", "label": "Stun the wearer again", "actor": "p", "spell": 853, "stacks": 1},
+    {"action": "assert", "label": "DISCRIMINATING: Wildheart shields the grouped ally", "actor": "ally",
+      "metric": "aura", "spell": 823707, "caster": "p", "equals": 1, "within_ms": 1000},
+    {"action": "assert", "label": "CONTROL: Wildheart leaves the stranger unshielded", "actor": "stranger",
+      "metric": "aura", "spell": 823707, "equals": 0}
+  ]
+}

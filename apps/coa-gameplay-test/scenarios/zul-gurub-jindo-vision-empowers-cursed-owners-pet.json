@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: the Delusions vision raises its owner's pet damage against undead",
+  "contract": [
+    "Round 14 (tester, 2026-12-04): the damage bonus of Jin'do's curse does not apply to pets. The Delusions",
+    "vision (2118511) raises damage dealt against undead by its second value (aura 168, undead mask, 350%).",
+    "The aura sits on the player, so a pet's or guardian's damage never saw it. The Shade of Jin'do (14986) and",
+    "the Sacrificed Troll (14826) are undead, the Hakkari Priest (11830) is humanoid. The registered melee,",
+    "spell and periodic damage hooks run a 1000 hit from the Warlock's Imp (416): unchanged without the vision,",
+    "4500 with it against both undead, 1000 against the humanoid, 1000 for a periodic heal and 1000 for the",
+    "Warlock's own hits, whose bonus the aura already applies."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "warlock",
+      "race": 1,
+      "class": 9,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "warlock",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock is in Zul'Gurub",
+      "actor": "warlock",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock summons the Imp",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is out",
+      "actor": "warlock",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "summon",
+      "label": "A Shade of Jin'do appears",
+      "actor": "warlock",
+      "entry": 14986,
+      "as": "shade",
+      "distance": 5
+    },
+    {
+      "action": "summon",
+      "label": "A Sacrificed Troll rises",
+      "actor": "warlock",
+      "entry": 14826,
+      "as": "troll",
+      "distance": 6
+    },
+    {
+      "action": "summon",
+      "label": "A Hakkari Priest stands by",
+      "actor": "warlock",
+      "entry": 11830,
+      "as": "priest",
+      "distance": 7
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the vision: the Imp's melee hit on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_melee_damage_dealt",
+      "target": "shade",
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the vision: the Imp's Firebolt on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_spell_damage_dealt",
+      "target": "shade",
+      "spell": 3110,
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the vision: the Imp's Corruption tick on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_periodic_damage_dealt",
+      "target": "shade",
+      "spell": 172,
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the vision: the Imp's melee hit on the Sacrificed Troll",
+      "actor": "warlock",
+      "metric": "script_melee_damage_dealt",
+      "target": "troll",
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the vision: the Imp's Firebolt on the Sacrificed Troll",
+      "actor": "warlock",
+      "metric": "script_spell_damage_dealt",
+      "target": "troll",
+      "spell": 3110,
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the vision: the Imp's Corruption tick on the Sacrificed Troll",
+      "actor": "warlock",
+      "metric": "script_periodic_damage_dealt",
+      "target": "troll",
+      "spell": 172,
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "set_aura",
+      "label": "Curse the Warlock with the Delusions vision",
+      "actor": "warlock",
+      "spell": 2118511,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the vision raises damage against undead by 350%",
+      "actor": "warlock",
+      "metric": "aura_amount",
+      "spell": 2118511,
+      "effect": 1,
+      "equals": 350
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cursed owner's Imp gains the vision's 350%: the Imp's melee hit on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_melee_damage_dealt",
+      "target": "shade",
+      "equals": 4500,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cursed owner's Imp gains the vision's 350%: the Imp's Firebolt on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_spell_damage_dealt",
+      "target": "shade",
+      "spell": 3110,
+      "equals": 4500,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cursed owner's Imp gains the vision's 350%: the Imp's Corruption tick on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_periodic_damage_dealt",
+      "target": "shade",
+      "spell": 172,
+      "equals": 4500,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cursed owner's Imp gains the vision's 350%: the Imp's melee hit on the Sacrificed Troll",
+      "actor": "warlock",
+      "metric": "script_melee_damage_dealt",
+      "target": "troll",
+      "equals": 4500,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cursed owner's Imp gains the vision's 350%: the Imp's Firebolt on the Sacrificed Troll",
+      "actor": "warlock",
+      "metric": "script_spell_damage_dealt",
+      "target": "troll",
+      "spell": 3110,
+      "equals": 4500,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cursed owner's Imp gains the vision's 350%: the Imp's Corruption tick on the Sacrificed Troll",
+      "actor": "warlock",
+      "metric": "script_periodic_damage_dealt",
+      "target": "troll",
+      "spell": 172,
+      "equals": 4500,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock's own hits keep only the vision's aura bonus, not a second one: the Warlock's melee hit on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_melee_damage_dealt",
+      "target": "shade",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock's own hits keep only the vision's aura bonus, not a second one: the Warlock's Firebolt on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_spell_damage_dealt",
+      "target": "shade",
+      "spell": 3110,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock's own hits keep only the vision's aura bonus, not a second one: the Warlock's Corruption tick on the Shade of Jin'do",
+      "actor": "warlock",
+      "metric": "script_periodic_damage_dealt",
+      "target": "shade",
+      "spell": 172,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the vision gives nothing against a humanoid: the Imp's melee hit on the Hakkari Priest",
+      "actor": "warlock",
+      "metric": "script_melee_damage_dealt",
+      "target": "priest",
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the vision gives nothing against a humanoid: the Imp's Firebolt on the Hakkari Priest",
+      "actor": "warlock",
+      "metric": "script_spell_damage_dealt",
+      "target": "priest",
+      "spell": 3110,
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the vision gives nothing against a humanoid: the Imp's Corruption tick on the Hakkari Priest",
+      "actor": "warlock",
+      "metric": "script_periodic_damage_dealt",
+      "target": "priest",
+      "spell": 172,
+      "equals": 1000,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a periodic heal through the same hook is not raised",
+      "actor": "warlock",
+      "metric": "script_periodic_damage_dealt",
+      "target": "troll",
+      "spell": 774,
+      "pet": true,
+      "equals": 1000
+    }
+  ]
+}
