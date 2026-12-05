@@ -332,6 +332,7 @@ void AddSC_AscensionProvisionsSeating();
 void AddSC_AscensionPrimalistNeptulonWrath();
 void AddSC_AscensionConvenienceItems();
 void AddSC_AscensionRaidDamageAuras();
+void AddSC_AscensionWorldforgedItemProcs();
 void AddSC_AscensionBloodmageBloodShards();
 void AddSC_AscensionPrimalistSacredGrove();
 void AddSC_AscensionPrimalistAncientWar();
@@ -647,6 +648,7 @@ void AddCoAScripts()
     AddSC_AscensionPrimalistNeptulonWrath();
     AddSC_AscensionConvenienceItems();
     AddSC_AscensionRaidDamageAuras();
+    AddSC_AscensionWorldforgedItemProcs();
     AddSC_AscensionBloodmageBloodShards();
     AddSC_AscensionPrimalistSacredGrove();
     AddSC_AscensionPrimalistAncientWar();
