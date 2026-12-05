@@ -14,6 +14,7 @@ SHARED_DEFINES_FIXTURE = '\n'.join([
     '    CLASS_WARRIOR        = 1,  // TITLE Warrior',
     '    CLASS_BARBARIAN      = 12, // TITLE Barbarian',
     '    CLASS_MONK           = 19, // TITLE Templar',
+    '    CLASS_SPIRIT_MAGE    = 32  // TITLE Runemaster',
     '};',
     '',
 ])
@@ -46,6 +47,9 @@ class ClassTitleTest(unittest.TestCase):
     def test_title_is_read_from_the_comment_of_the_matching_class_id(self):
         self.assertEqual(scaffold.class_title(SHARED_DEFINES_FIXTURE, 19), 'Templar')
         self.assertEqual(scaffold.class_title(SHARED_DEFINES_FIXTURE, 12), 'Barbarian')
+
+    def test_last_enumerator_without_comma_is_read(self):
+        self.assertEqual(scaffold.class_title(SHARED_DEFINES_FIXTURE, 32), 'Runemaster')
 
     def test_unknown_class_id_is_rejected(self):
         with self.assertRaises(scaffold.ScaffoldError):
