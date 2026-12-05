@@ -1260,6 +1260,149 @@
       }
     },
     {
+      "spell": 801384,
+      "name": "Build: Mechsuit (drains 5 Scrap every sec)",
+      "kind": "metric_delta",
+      "variant": "probe_scrap200",
+      "label_suffix": "probe_scrap200",
+      "quote": "draining 5 Scrap every sec,",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          200,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 200,
+      "expected": 185,
+      "after_at_least": 150,
+      "after_at_most": 199,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801384 tooltip 'draining 5 Scrap every sec' (DBC Effect[2] aura 23 EffectAmplitude 200 = 1 Scrap per 200 ms): Scrap fixtured to 100, uncast read 100, 3000 ms after entering the suit 85 within one 200 ms tick (84..86)."
+    },
+    {
+      "spell": 807635,
+      "name": "Regeneration Enhancement (20% base mana on entering and every 20 sec inside)",
+      "kind": "metric_delta",
+      "variant": "probe_suit",
+      "label_suffix": "probe_suit",
+      "quote": "it now refunds $504811s1% of your base mana, repeating every $t1 sec while inside.",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801384
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807635 tooltip: 504811 s1 = 20 (BasePoints 19 + 1) % of base mana 1740 = 348 on entering the suit, repeating every 20 s (EffectAmplitude 20000): mana set to 500, regeneration off, Build: Mechsuit costs 25% of base mana (ManaCostPercentage 25 = 435) -> 65, +348 on entering = 413, +348 at 20 s = 761 read 20400 ms after the cast.",
+      "post_trigger_casts": {
+        "spell": 525039,
+        "count": 1,
+        "gap_ms": 1600
+      }
+    },
+    {
+      "spell": 807635,
+      "name": "Regeneration Enhancement (20% base mana on entering and every 20 sec inside)",
+      "kind": "metric_delta",
+      "variant": "probe_scrap",
+      "label_suffix": "probe_scrap",
+      "quote": "it now refunds $504811s1% of your base mana, repeating every $t1 sec while inside.",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807635 tooltip: 504811 s1 = 20 (BasePoints 19 + 1) % of base mana 1740 = 348 on entering the suit, repeating every 20 s (EffectAmplitude 20000): mana set to 500, regeneration off, Build: Mechsuit costs 25% of base mana (ManaCostPercentage 25 = 435) -> 65, +348 on entering = 413, +348 at 20 s = 761 read 20400 ms after the cast.",
+      "post_trigger_casts": {
+        "spell": 525039,
+        "count": 1,
+        "gap_ms": 1600
+      },
+      "after_at_least": 1
+    },
+    {
+      "spell": 807635,
+      "name": "Regeneration Enhancement (20% base mana on entering and every 20 sec inside)",
+      "kind": "metric_delta",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "quote": "it now refunds $504811s1% of your base mana, repeating every $t1 sec while inside.",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 500,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        500,
+        500
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 500,
+      "expected": 761,
+      "tolerance": 0,
+      "wait_ms": 20400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807635 tooltip: 504811 s1 = 20 (BasePoints 19 + 1) % of base mana 1740 = 348 on entering the suit, repeating every 20 s (EffectAmplitude 20000): mana set to 500, regeneration off, Build: Mechsuit costs 25% of base mana (ManaCostPercentage 25 = 435) -> 65, +348 on entering = 413, +348 at 20 s = 761 read 20400 ms after the cast."
+    },
+    {
       "spell": 92141,
       "name": "Build: Mechsuit passive (teaches active spell 801384)",
       "kind": "metric_delta",
@@ -1411,6 +1554,271 @@
       "trigger_only_after": true,
       "expiry_wait_ms": 2300,
       "after_expiry_expected": 0
+    },
+    {
+      "spell": 520809,
+      "name": "Turbo Guns (Mechsuit: Combustion cast time -0.25 sec)",
+      "kind": "metric_delta",
+      "variant": "cast_time",
+      "label_suffix": "cast_time",
+      "quote": "Reduces the cast time of your Mechsuit: Combustion by 0.25 sec",
+      "trigger_spell": 60235,
+      "gate_spell": 520809,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 803444
+      },
+      "before_expected": 1100,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "803444 CastingTimeIndex 16 = 1500 ms (SpellCastTimes.dbc); 520809 tooltip 'by 0.25 sec' = (1500-250)/1500 = 0.8333 of the cast time: spell_cast_time_ms of 803444 after learning the passive over the reading before it (both carry the same live haste factor, 1127 and 939 ms measured).",
+      "expected_ratio": 0.83333,
+      "tolerance": 0.003,
+      "expected": 916.66
+    },
+    {
+      "spell": 801384,
+      "name": "Build: Mechsuit (Scrap Shot is transformed into Gatling Gun)",
+      "kind": "metric_delta",
+      "variant": "gatling_replace",
+      "label_suffix": "gatling_replace",
+      "quote": "While active, your Scrap Shot is transformed into Gatling Gun.",
+      "learn": [
+        500549
+      ],
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 500549
+      },
+      "before_expected": 500549,
+      "expected": 500213,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801384 tooltip: while active Scrap Shot 500549 reads as itself without the suit and as Gatling Gun 500213 after entering it (Gatling Gun 500213 is the ability the existing regression tinker-mechsuit-gatling-4797 shows as the suit's shot)."
+    },
+    {
+      "spell": 803444,
+      "name": "Mechsuit: Combustion (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving",
+      "label_suffix": "moving",
+      "quote": "Usable while moving.",
+      "trigger_spell": 803444,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801388,
+        "target": "dummy",
+        "school_mask": 4
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803444 tooltip 'Usable while moving.' (CastingTimeIndex 16 = 1500 ms, no movement interrupt): the cast set while the caster moves forward must finish and land its Fire hit 801388 on the dummy, in the suit (801384 set, Scrap 100)."
+    },
+    {
+      "spell": 803444,
+      "name": "Shared cooldown (803444 then 807291)",
+      "kind": "metric_delta",
+      "variant": "shared_cd",
+      "label_suffix": "shared_cd",
+      "quote": "Shares a cooldown with other Mechsuit abilities.",
+      "trigger_spell": 803444,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807291
+      },
+      "before_expected": 0,
+      "expected": 8630,
+      "tolerance": 700,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803444 and 807291 share Category 2284 (RecoveryTime 10000, CategoryRecoveryTime 10000; Spell.dbc): casting 803444 leaves 807291 on a cooldown of about 9000 ms 2500 ms after the cast start while it reads 0 before."
+    },
+    {
+      "spell": 801389,
+      "name": "Shared cooldown (801389 then 803444)",
+      "kind": "metric_delta",
+      "variant": "shared_cd",
+      "label_suffix": "shared_cd",
+      "quote": "Shares a cooldown with other Mechsuit abilities.",
+      "trigger_spell": 801389,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803444
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 700,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801389 and 803444 share Category 2284 (RecoveryTime 10000, CategoryRecoveryTime 10000; Spell.dbc): casting 801389 leaves 803444 on a cooldown of about 9500 ms 700 ms after the cast start while it reads 0 before."
+    },
+    {
+      "spell": 807291,
+      "name": "Shared cooldown (807291 then 803444)",
+      "kind": "metric_delta",
+      "variant": "shared_cd",
+      "label_suffix": "shared_cd",
+      "quote": "Shares a cooldown with other Mechsuit abilities.",
+      "trigger_spell": 807291,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803444
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "tolerance": 700,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807291 and 803444 share Category 2284 (RecoveryTime 10000, CategoryRecoveryTime 10000; Spell.dbc): casting 807291 leaves 803444 on a cooldown of about 9000 ms 2500 ms after the cast start while it reads 0 before."
+    },
+    {
+      "spell": 807635,
+      "name": "Regeneration Enhancement (second refund 20 sec after entering)",
+      "kind": "metric_delta",
+      "variant": "refund_repeat",
+      "label_suffix": "refund_repeat",
+      "quote": "it now refunds $504811s1% of your base mana, repeating every $t1 sec while inside.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 504811
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "807635 tooltip 'repeating every $t1 sec while inside': aura effect 0 EffectAmplitude 20000 (20 sec). The suit (Scrap 100) lasts exactly 20 s, so three Sticky Bombs (92141 known: +10 Scrap each; their inner 560790 cast is refused DONT_REPORT 27 in the harness) at 3, 8 and 13 s keep it on: spell_energize_count of Energize Base 20% 504811 reads 2 (entering and one repeat) 4000 ms after the last bomb (about 21 s after entering).",
+      "learn": [
+        92141,
+        502564
+      ],
+      "dummy_distance": 20,
+      "after_trigger_casts": [
+        {
+          "spell": 502564,
+          "target": "dummy",
+          "delay_ms": 3000
+        },
+        {
+          "spell": 502564,
+          "target": "dummy",
+          "delay_ms": 8000
+        },
+        {
+          "spell": 502564,
+          "target": "dummy",
+          "delay_ms": 13000
+        }
+      ]
     }
   ],
   "player_observations": [],
