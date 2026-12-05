@@ -245,7 +245,162 @@
   "dual_target_effects": [],
   "target_aura_gates": [],
   "learned_hits": [],
-  "cast_auras": [],
+  "cast_auras": [
+    {
+      "spell": 801387,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 801389,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 803439,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 803440,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 803441,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 803442,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 803443,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 803444,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 805372,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 807287,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 807288,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 807289,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 807290,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 807291,
+      "auras": [
+        [
+          801816,
+          100
+        ],
+        801384
+      ],
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    }
+  ],
   "hit_casts": [],
   "default_weapon_set": "Demolition",
   "weapon_sets": {
@@ -498,6 +653,41 @@
       "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); the 2026-12-05 successor of 552011 (rev_20261205_02_coa_resilient_constitution_560034.sql, which removes 552011 from every class); no SkillLineAbility row, class-neutral tooltip, no Tinker kit listing and no Tinker code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2), Starcaller and the other classes did"
+    }
+  ],
+  "removed_own_effects": [
+    {
+      "spell": 504519,
+      "effect": 1,
+      "reason": "AscensionTinkerContracts.cpp:143-144 (Named 504519) sets Effects[1].Effect = 0 on every Build: Battle Turret X-13 rank; the DBC effect 1 (190 ASCENSION_APPLY_AURA_TO_SUMMONS, aura 79, BasePoints 9) was read by the value scenario and stopped it (Spell effect does not exist, M-1-2)"
+    },
+    {
+      "spell": 504678,
+      "effect": 1,
+      "reason": "AscensionTinkerContracts.cpp:143-144 sets Effects[1].Effect = 0 on every Build: Battle Turret X-13 rank (M-1-2)"
+    },
+    {
+      "spell": 504680,
+      "effect": 1,
+      "reason": "AscensionTinkerContracts.cpp:143-144 sets Effects[1].Effect = 0 on every Build: Battle Turret X-13 rank (M-1-2)"
+    },
+    {
+      "spell": 705792,
+      "effect": 0,
+      "reason": "AscensionTinkerContracts.cpp:234-239 sets Fine Tuned Effects[0].Effect = 0 (DBC effect 0 is 190 aura 290 crit, BasePoints 3); AscensionTinkerSummons.cpp:129-134 casts 705792 on each device and pet instead; effects 1 and 2 stay (M-1-2)"
+    }
+  ],
+  "base_mana": {
+    "power": 0,
+    "value": 1740,
+    "source": "player_class_stats class 28 level 60 BaseMana 1740, read in acore_world of the in-RAM test MySQL (port 3706) on 2026-12-05; set before every cast of a rank whose cost is a percentage of base mana (hits.base_mana_steps)"
+  },
+  "base_mana_power_cost": true,
+  "tooltip_readers": [
+    {
+      "token": "BH",
+      "school": 3,
+      "reason": "$BH/$bh read the Nature healing power (harness healing_power, school 3): the Tinker coefficient rows add row.healing * HealingPower(info->GetSchoolMask()) inside CalcValue (AscensionTinkerContracts.cpp:356) and the healing spells (574152, 802691, 681298, 502561) are SchoolMask 8 (M-1-3, ADR 1443)"
     }
   ]
 }
