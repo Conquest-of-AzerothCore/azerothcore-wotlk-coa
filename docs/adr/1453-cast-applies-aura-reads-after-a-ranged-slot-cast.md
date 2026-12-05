@@ -1,6 +1,6 @@
 # ADR 1453 — Cast applies aura reads after a ranged-slot cast
 
-- **Status:** superseded by ADR 1538 (2026-12-05)
+- **Status:** superseded by ADR 1539 (2026-12-05)
 - **Date:** 2026-12-02
 
 ## Context

@@ -1,4 +1,4 @@
-# 1536. Resilient Constitution 560034: PvP crit reduction and melee avoidance
+# 1537. Resilient Constitution 560034: PvP crit reduction and melee avoidance
 
 - Status: accepted
 - Date: 2026-12-05
@@ -23,7 +23,7 @@ PvE creature combat, and Bronzebeard's `552011` effects would alter modifiers if
   `ResilientConstitution::MeleeAvoidanceReductionPct * 100` (`800` basis points) from dodge and parry chances strictly when
   `victim->IsPlayer() && HasAura(ResilientConstitution::Aura)`.
 - Migrate all class baselines (`AscensionLiveBaselineData.h`, `AscensionCustomClassData.h`) and world DB rows
-  (`data/sql/updates/pending_db_world/rev_20261205_01_coa_resilient_constitution_560034.sql`) from `552011` to `560034`, have
+  (`data/sql/updates/pending_db_world/rev_20261205_02_coa_resilient_constitution_560034.sql`) from `552011` to `560034`, have
   `SynchronizeProgression` (`AscensionCompat.cpp`) strip `552011`, and remove the old Necromancer `552011` workaround from
   `AscensionNecromancerContracts.cpp`.
 

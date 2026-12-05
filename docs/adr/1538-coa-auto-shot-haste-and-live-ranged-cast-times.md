@@ -1,4 +1,4 @@
-# 1537. CoA Auto Shot +33% ranged haste and live ranged cast times
+# 1538. CoA Auto Shot +33% ranged haste and live ranged cast times
 
 - Status: accepted
 - Date: 2026-12-05

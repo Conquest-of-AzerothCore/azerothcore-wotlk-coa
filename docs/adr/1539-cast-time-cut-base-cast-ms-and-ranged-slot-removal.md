@@ -1,4 +1,4 @@
-# 1538. Cast time cut base_cast_ms and removal of ranged-slot preparation offset
+# 1539. Cast time cut base_cast_ms and removal of ranged-slot preparation offset
 
 - Status: accepted
 - Date: 2026-12-05
@@ -8,7 +8,7 @@
 ADR `1453` added `ranged_slot_cast: true` to `cast_applies_aura` (`RANGED_SLOT_CAST_MS = 500`) and `cast_time_cut.py` carried
 `ranged_slot_cast_ms` because `SpellInfo::CalcCastTime` previously added `+500 ms` preparation to `SPELL_ATTR0_USES_RANGED_SLOT`
 spells. After removing `+500 ms` ranged-slot preparation and restoring live cast times for 39 `patch-ZG.MPQ`-inflated spells in
-`SpellInfoCorrections.cpp` (ADR `1537`), client `Spell.dbc` read by the conformance offline tools still holds `patch-ZG.MPQ`
+`SpellInfoCorrections.cpp` (ADR `1538`), client `Spell.dbc` read by the conformance offline tools still holds `patch-ZG.MPQ`
 cast times on disk while the live worldserver uses the restored shorter cast times and streams them over the wire.
 
 ## Decision
