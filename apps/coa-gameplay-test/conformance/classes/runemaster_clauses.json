@@ -1,0 +1,3687 @@
+[
+  {
+    "spell": 92152,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92152,
+    "clause": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92152,
+    "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+    "labels": [
+      "92152 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92152,
+    "clause": "Unleash: Deals ${$520096m1*$<scalingbp>} Frost Damage",
+    "labels": [
+      "92152 effect_value 520096e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92152,
+    "clause": "and slows movement speed by $520110s1% for $520110d.",
+    "labels": [
+      "92152 effect_value 520110e0 #1",
+      "92152 spell_duration 520110 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92153,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92153,
+    "clause": "Runeblade now strikes your target an additional time for $500462s1% of the damage dealt with your offhand weapon.",
+    "labels": [
+      "92153 effect_value 500462e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92154,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92154,
+    "clause": "Your Primordial Blast and Smolder now refresh a charge of Runeblade.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92154,
+    "clause": "In addition, every 3rd Runeblade now restores ${$500466m1+$500466ppl1+$AP*.3} mana,",
+    "labels": [
+      "92154 effect_value 500466e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92154,
+    "clause": "increased by $802645s3% while Runic Tattoos: Water is active.",
+    "labels": [
+      "92154 effect_value 802645e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300576,
+    "clause": "While Glyphic Overload is active, your Glyphic Ruin is guaranteed to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 563206,
+    "clause": "Inscribe an area with runes for $d,",
+    "labels": [
+      "563206 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 563206,
+    "clause": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+    "labels": [
+      "563206 effect_value e0 #1",
+      "563206 aura_amount e0 #1",
+      "563206 aura_amplitude_ms #2",
+      "563206 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300581,
+    "clause": "Your melee auto attacks now have a $h% chance to restore ${$520866m1*$<scalingbp>} mana.",
+    "labels": [
+      "300581 effect_value #0",
+      "300581 effect_value 520866e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300581,
+    "clause": "While Runic Tattoos: Water is active, the mana restored is increased by $s2%.",
+    "labels": [
+      "300581 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300582,
+    "clause": "Dealing damage with Primordial Blast now reduces the affected target's armor by $520555s1% for $520555d,",
+    "labels": [
+      "300582 effect_value 520555e0 #0",
+      "300582 spell_duration 520555 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300582,
+    "clause": "stacking $520555u times.",
+    "labels": [
+      "300582 max_stacks 520555 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300584,
+    "clause": "Each weapon enchanted by Weapon Engraving: Earth now reduces the cooldown of Primordial Pulse by $/1000;s1 sec",
+    "labels": [
+      "300584 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300584,
+    "clause": "and increases it's damage by $s2%.",
+    "labels": [
+      "300584 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300944,
+    "clause": "Increases all damage dealt by party and raid members by $s1%.",
+    "labels": [
+      "300944 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300944,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300944,
+    "clause": "In addition, Primordial Blast now increases the chance for the target to be critically struck by your spells by $561056s1% for $561056d.",
+    "labels": [
+      "300944 effect_value 561056e0 #1",
+      "300944 spell_duration 561056 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301149,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 301149,
+    "clause": "Increases your spell damage by $s1% of your attack power,",
+    "labels": [
+      "301149 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301149,
+    "clause": "your hit rating by $s2% of your Agility",
+    "labels": [
+      "301149 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301149,
+    "clause": "and your spell hit rating by an additional $s3% of your Agility.",
+    "labels": [
+      "301149 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502858,
+    "clause": "Blast an enemy with frigid runic magic, dealing $?s707654[${$cond($gt($spfr, $spa), $m1+0+$spfr*1.65, $m1+0+$spa*1.65)}][${$cond($gt($spfr, $spa), $m1+0+$spfr*.65, $m1+0+$spa*.65)}] Frost damage and applying Frigid Fusion.",
+    "labels": [
+      "502858 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502858,
+    "clause": "Accumulate $?s707654[30%][20%] of your damage dealt to the target over $d.",
+    "labels": [
+      "502858 spell_duration 803225 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502858,
+    "clause": "After the duration, deal it as Frost Damage to the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500121,
+    "clause": "Increases your spell critical strike chance by $s2% for $d.",
+    "labels": [
+      "500121 effect_value e1 #0",
+      "500121 aura_amount e1 #0",
+      "500121 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500121,
+    "clause": "While active, the damage of your Glyphic Ruin and Primordial Blast is increased by $s1%.",
+    "labels": [
+      "500121 effect_value e0 #2",
+      "500121 aura_amount e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500250,
+    "clause": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500270,
+    "clause": "Mark your current location with an echo rune for $d.",
+    "labels": [
+      "500270 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500270,
+    "clause": "At the end of the duration or upon reactivation, warp back to the marked location and heal for ${$500272m1+$500272ppl1+$AP*1.5} health.",
+    "labels": [
+      "500270 effect_value 500272e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500287,
+    "clause": "Toss an enchanted dagger forward in a line.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500287,
+    "clause": "Upon reactivation, you instantly teleport to the location of the dagger and deal ${$500495m1+$500495ppl1+$SP*.44+$AP*.2} Elemental Damage to nearby enemies.",
+    "labels": [
+      "500287 effect_value 500495e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500287,
+    "clause": "Usable while stealthed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500288,
+    "clause": "Shroud your form in mist, entering stealth, and reducing your movement speed by $808090s1%.",
+    "labels": [
+      "500288 effect_value 808090e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500288,
+    "clause": "Cannot be used while in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500288,
+    "clause": "$?s705563[\r\n\r\nWhile active, Warpdagger has no cooldown.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500296,
+    "clause": "Create a Power Engraving beneath you for $d,",
+    "labels": [
+      "500296 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500296,
+    "clause": "granting $s1% increased Magic Damage dealt",
+    "labels": [
+      "500296 effect_value e0 #1",
+      "500296 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500296,
+    "clause": "and $s2% increased critical strike chance to up to $i allies standing in the area.",
+    "labels": [
+      "500296 effect_value e1 #2",
+      "500296 aura_amount e1 #2",
+      "500296 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500464,
+    "clause": "Inscribe a defensive rune beneath you in a $a1 yd radius,",
+    "labels": [
+      "500464 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500464,
+    "clause": "summoning a barrier that causes allies within the radius to take $s1% reduced Magic damage.",
+    "labels": [
+      "500464 effect_value e0 #1",
+      "500464 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500464,
+    "clause": "Lasts $d.",
+    "labels": [
+      "500464 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500476,
+    "clause": "While Weapon Engraving: Fire is active, your Elemental Burst now deals $s1% increased damage as Fire damage",
+    "labels": [
+      "500476 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500476,
+    "clause": "and your chance to trigger Weapon Engraving: Fire is increased by $500475s2%.",
+    "labels": [
+      "500476 effect_value 500475e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500501,
+    "clause": "Apply a runic brand to an enemy for $d,",
+    "labels": [
+      "500501 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500501,
+    "clause": "accumulating 50% of your damage dealt,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500501,
+    "clause": "and unleashing after $d as Elemental Damage.",
+    "labels": [
+      "500501 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500501,
+    "clause": "When this deals damage, it triggers your Weapon Engraving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500639,
+    "clause": "$?a500288[][]Requires Runeshroud",
+    "labels": [
+      "500639 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500639,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500639,
+    "clause": "Engrave a water rune into your palm, causing your next instance of direct Magic damage within $d to drain the target's mana equal to $s1% of the damage dealt.",
+    "labels": [
+      "500639 aura_duration_ms #0",
+      "500639 effect_value e0 #1",
+      "500639 aura_amount e0 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500639,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500639,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500639,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 500671,
+    "clause": "Disappear from sight, entering an improved stealth for $560269d and applying Runeshroud.",
+    "labels": [
+      "500671 spell_duration 560269 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520015,
+    "clause": "Scroll of Magic now also increases the critical damage and critical strike chance of Unleashed Glyphs by $s1% for $520077d,",
+    "labels": [
+      "520015 effect_value e0 #0",
+      "520015 spell_duration 520077 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520015,
+    "clause": "stacking $520077u times.",
+    "labels": [
+      "520015 max_stacks 520077 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520054,
+    "clause": "Increases your critical strike chance by $520768s1% for $520768d after leaving Runeshroud.",
+    "labels": [
+      "520054 effect_value 520768e0 #0",
+      "520054 spell_duration 520768 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "Instantly generate Frost Glyph, Flame Glyph, and Arcane Glyph on yourself and overload, granting all active Glyphs an additional effect the next time you unleash them on an enemy.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "Lasts $d.",
+    "labels": [
+      "520099 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "Usable while stealthed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "Deals $520099s1% increased damage.",
+    "labels": [
+      "520099 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "Flame Glyph now affects 2 additional enemies,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
+    "labels": [
+      "520099 effect_value 520107e0 #2",
+      "520099 spell_duration 520107 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "Freeze an enemy in place for $d.",
+    "labels": [
+      "520099 spell_duration 520108 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "At the end of this duration, their movement speed is reduced by $520109s1% for $520109d.",
+    "labels": [
+      "520099 effect_value 520109e0 #5",
+      "520099 spell_duration 520109 #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520099,
+    "clause": "Does not break on damage taken.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520138,
+    "clause": "Damage dealt with Elemental Burst and Primordial Blast now has a $h% chance to reset the cooldown of Frigid Blast",
+    "labels": [
+      "520138 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520138,
+    "clause": "and make its next use within $802648d instant cast.",
+    "labels": [
+      "520138 spell_duration 802648 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520145,
+    "clause": "Your direct damage dealt has a $h% chance to restore $706528s1% of your maximum mana.",
+    "labels": [
+      "520145 effect_value #0",
+      "520145 effect_value 706528e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520156,
+    "clause": "Reduces the cooldown of Glyphic Overload by $/1000;s1 sec.",
+    "labels": [
+      "520156 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520229,
+    "clause": "Become hard as stone, reducing your Physical damage taken by $s1% for $d.",
+    "labels": [
+      "520229 effect_value e0 #0",
+      "520229 aura_amount e0 #0",
+      "520229 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520229,
+    "clause": "Usable while stunned.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520237,
+    "clause": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
+    "labels": [
+      "520237 effect_value 520238e0 #0",
+      "520237 spell_duration 520238 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520269,
+    "clause": "Feed off the latent magic of an enemy, stealing $s1 beneficial magic effects from them.",
+    "labels": [
+      "520269 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520269,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520524,
+    "clause": "Increases your critical strike chance with Runic Brand's explosion effect by $s1%.",
+    "labels": [
+      "520524 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520755,
+    "clause": "Reduces the cooldown of Fist of the Ancients by $/1000;520757s1 sec whenever you use Runeblade or Primordial Blast.",
+    "labels": [
+      "520755 effect_value 520757e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520917,
+    "clause": "While Earthen Fists is active, critical strikes with Weapon Engraving: Earth now causes you to strike twice with your next auto attack.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 521211,
+    "clause": "Your Zenith now has 2 charges.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 521211,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 521211,
+    "clause": "45 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 521211,
+    "clause": "For $d,",
+    "labels": [
+      "521211 spell_duration 712389 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 521211,
+    "clause": "your runic tattoos flare up, increasing your chance to trigger your Weapon Engravings by $s1%$?s705546[ and reduces all Magic damage you take by $705546s1%][].",
+    "labels": [
+      "521211 effect_value 712389e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 521219,
+    "clause": "Your Weapon Engraving: Fire now detonates after 2 sec",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 521219,
+    "clause": "and its critical damage is increased by $s2%.",
+    "labels": [
+      "521219 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524697,
+    "clause": "Increases the chance to trigger Replenishment with Weapon Engravement: Water by $s1%",
+    "labels": [
+      "524697 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524697,
+    "clause": "and the mana restored by Runic Tattoos: Water by $s2%.",
+    "labels": [
+      "524697 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524930,
+    "clause": "Requires Frozen Target",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524930,
+    "clause": "Unleash a frost rune at an enemy, stunning them for $d.",
+    "labels": [
+      "524930 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524930,
+    "clause": "Affected enemies are considered Frozen.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524952,
+    "clause": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
+    "labels": [
+      "524952 effect_value 525302e0 #0",
+      "524952 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524952,
+    "clause": "When you cast this ability, you are granted Transcribing for $525609d.",
+    "labels": [
+      "524952 spell_duration 525609 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524952,
+    "clause": "While active, your next Thaumaturgy or Glyphic Ruin will now grant you a Chapter of the same school as your active Attunement, causing your next 10 direct spell casts to deal additional school damage to nearby enemies,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524952,
+    "clause": "reduced by ${(1-$525601f1)*100}% for each target hit past the initial.",
+    "labels": [
+      "524952 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 534807,
+    "clause": "$?a500288[][]Requires Runeshroud",
+    "labels": [
+      "534807 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 534807,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 534807,
+    "clause": "Engrave a fire rune into your palm, your next direct damaging spell deals $s1% bonus damage as Fire.",
+    "labels": [
+      "534807 effect_value e0 #0",
+      "534807 aura_amount e0 #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 534807,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 534807,
+    "clause": "Lasts for $d.",
+    "labels": [
+      "534807 aura_duration_ms #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 534807,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 534807,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 534807,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 560036,
+    "clause": "Harness the power of your runic tattoos, resetting the cooldown of Fist of the Ancients, allowing the use of abilities that require Runeshroud, and allowing you to cast them while moving for $d.",
+    "labels": [
+      "560036 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560037,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 560037,
+    "clause": "Your Phase Out can now be used 1 additional time within $561059d before incurring a cooldown.",
+    "labels": [
+      "560037 spell_duration 561059 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560039,
+    "clause": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+    "labels": [
+      "560039 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560040,
+    "clause": "Increases the damage replicated by Weapon Engraving: Air by $s1% (40% versus players)",
+    "labels": [
+      "560040 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560040,
+    "clause": "and increases the attack speed granted by $s2%.",
+    "labels": [
+      "560040 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560050,
+    "clause": "Increases the spell power scaling of Primordial Blast by $s1%.",
+    "labels": [
+      "560050 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560053,
+    "clause": "Damage dealt by Weapon Engraving: Air and Weapon Engraving: Earth now have a $h% chance to increase your melee haste for your next 10 attacks within $653228d by $653228s1%.",
+    "labels": [
+      "560053 effect_value #0",
+      "560053 spell_duration 653228 #1",
+      "560053 effect_value 653228e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560295,
+    "clause": "Enhance an ally, reducing their resource costs by $s2%.",
+    "labels": [
+      "560295 effect_value e1 #0",
+      "560295 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560316,
+    "clause": "Create a Homebound Runestone for $d, allowing you to set your Hearthstone at its destination.",
+    "labels": [
+      "560316 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560316,
+    "clause": "Not usable in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560527,
+    "clause": "Increases the spell haste of all party and raid members by $s1%.",
+    "labels": [
+      "560527 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560527,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560527,
+    "clause": "In addition, the range of your Glyphic spells is increased by $s2 yds.",
+    "labels": [
+      "560527 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560540,
+    "clause": "Increases melee and ranged haste of party and raid members within $a1 yds by $s1%.",
+    "labels": [
+      "560540 effect_radius e0 #0",
+      "560540 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560540,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560540,
+    "clause": "Additionally, the duration of stun effects on you is reduced by $s2%.",
+    "labels": [
+      "560540 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560992,
+    "clause": "Reduces the cooldown of Warpdagger by $/1000;s1 sec.",
+    "labels": [
+      "560992 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560995,
+    "clause": "Increases your Spirit by $s1%",
+    "labels": [
+      "560995 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560995,
+    "clause": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+    "labels": [
+      "560995 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561236,
+    "clause": "Enhance an ally, increasing their total stats by $s1%.",
+    "labels": [
+      "561236 effect_value e0 #0",
+      "561236 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561240,
+    "clause": "Enhance an ally, increasing their Agility by $s1.",
+    "labels": [
+      "561240 effect_value e0 #0",
+      "561240 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561240,
+    "clause": "Lasts $d.",
+    "labels": [
+      "561240 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561241,
+    "clause": "Enhance all party and raid members, increasing their Agility by $s1.",
+    "labels": [
+      "561241 effect_value e0 #0",
+      "561241 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561241,
+    "clause": "Lasts $d.",
+    "labels": [
+      "561241 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561242,
+    "clause": "Enhance all party and raid members, increasing their total stats by $s1%.",
+    "labels": [
+      "561242 effect_value e0 #0",
+      "561242 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561243,
+    "clause": "Enhance all party and raid members, reducing their resource costs by $s2%.",
+    "labels": [
+      "561243 effect_value e1 #0",
+      "561243 aura_amount e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561263,
+    "clause": "Attunes an ally to the leylines, increasing damage taken from spells by up to $s1",
+    "labels": [
+      "561263 effect_value e0 #0",
+      "561263 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561263,
+    "clause": "and healing spells by up to $s2.",
+    "labels": [
+      "561263 effect_value e1 #1",
+      "561263 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561263,
+    "clause": "Lasts $d.",
+    "labels": [
+      "561263 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561265,
+    "clause": "Adjust the leylines beneath you, causing them to redirect the threat you generate for $d to the targeted party member.",
+    "labels": [
+      "561265 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561350,
+    "clause": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+    "labels": [
+      "561350 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561351,
+    "clause": "Increases your Spirit by $s1%",
+    "labels": [
+      "561351 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561351,
+    "clause": "and reduces spell pushback suffered from damaging attacks by $s2%.",
+    "labels": [
+      "561351 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 567233,
+    "clause": "Using Fist of the Ancients now increases your chance to trigger Weapon Engravings by $712403s1% for $/1000;s1 sec.",
+    "labels": [
+      "567233 effect_value 712403e0 #0",
+      "567233 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 645435,
+    "clause": "Strike an enemy $?s706672[7][5] times over $d,",
+    "labels": [
+      "645435 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 645435,
+    "clause": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+    "labels": [
+      "645435 effect_value 645437e2 #1",
+      "645435 effect_value 645437e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 645435,
+    "clause": "While striking your target, your chance to dodge is increased by $645440s2%, but you cannot use any spells or abilities.",
+    "labels": [
+      "645435 effect_value 645440e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653022,
+    "clause": "Engrave a fire rune onto your weapon for 1 hour, granting Fire Engraving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653022,
+    "clause": "Your direct damage has a $h% chance to apply Firebrand to the target,",
+    "labels": [
+      "653022 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653022,
+    "clause": "stacking up to $653210u times.",
+    "labels": [
+      "653022 max_stacks 653210 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653022,
+    "clause": "When this effect expires, it explodes, dealing ${$m1+$AP*.075+$spfi*.2} Fire damage per stack.",
+    "labels": [
+      "653022 effect_value 653210e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653022,
+    "clause": "Additional applications do not refresh its duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653213,
+    "clause": "Engrave a water rune onto your weapon for 1 hour, granting Water Engraving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653213,
+    "clause": "Your direct damage has a $653216h% chance to drain up to $653261s1% of your maximum mana from the target, restoring the amount drained and dealing Frost damage based on how much mana was drained.",
+    "labels": [
+      "653213 effect_value #0",
+      "653213 effect_value 653261e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653213,
+    "clause": "Also grants nearby allies Replenishment.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653213,
+    "clause": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+    "labels": [
+      "653213 effect_value 1257670e0 #2",
+      "653213 spell_duration 1257669 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653218,
+    "clause": "Engrave an earth rune onto your weapon for 1 hour, granting Earth Engraving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653218,
+    "clause": "Your direct damage has a $653221h% chance to deal ${$653272m1*$<scalingbp>+$AP*0.0875+$spn*0.115} Nature damage to enemies within $653272a1 yds of your target.",
+    "labels": [
+      "653218 effect_value #0",
+      "653218 effect_value 653272e0 #1",
+      "653218 effect_radius 653272e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653222,
+    "clause": "Engrave an air rune onto your weapon for 1 hour, granting Air Engraving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653222,
+    "clause": "Increases your melee, ranged, and spell casting speed by $s3%.",
+    "labels": [
+      "653222 effect_value 653223e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653222,
+    "clause": "Your direct damage has a $653225h% chance to replicate $653225s1% of the damage dealt.",
+    "labels": [
+      "653222 effect_value #1",
+      "653222 effect_value 653225e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653222,
+    "clause": "Replicated damage ignores armor.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653264,
+    "clause": "Engrave an ice rune onto your weapon for 1 hour, granting Ice Engraving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653264,
+    "clause": "Your direct damage has a $h% chance to deal ${$653217m1+$653217ppl1+$SP*.36+$AP*.24} Frost damage",
+    "labels": [
+      "653264 effect_value #0",
+      "653264 effect_value 653217e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653264,
+    "clause": "and reduce the target's movement speed by ${0-$653231m1}% for $653231d.",
+    "labels": [
+      "653264 effect_value 653231e0 #2",
+      "653264 spell_duration 653231 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653264,
+    "clause": "Each trigger can apply one stack of Icebound Momentum.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653264,
+    "clause": "The Runemaster deals $s1% additional damage per stack as Frost damage.",
+    "labels": [
+      "653264 effect_value 712490e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653264,
+    "clause": "Stacks up to $u times",
+    "labels": [
+      "653264 max_stacks 712490 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653264,
+    "clause": "and lasts $d.",
+    "labels": [
+      "653264 spell_duration 712490 #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653265,
+    "clause": "Engrave an arcane rune onto your weapon for 1 hour, granting Arcane Engraving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653265,
+    "clause": "Your direct damage has a $h% chance to deal ${$653263m1+$653263ppl1+$SP*.3+$AP*.05} Arcane damage",
+    "labels": [
+      "653265 effect_value #0",
+      "653265 effect_value 653263e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653265,
+    "clause": "and mark the target for $653263d.",
+    "labels": [
+      "653265 spell_duration 653263 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653265,
+    "clause": "The mark stores effective healing received.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653265,
+    "clause": "When it expires naturally, it deals Arcane damage equal to $653263s2% of the stored healing.",
+    "labels": [
+      "653265 effect_value 653263e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653265,
+    "clause": "This can not occur more than once every 5 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704139,
+    "clause": "You now gain a stack of Harnessed Leylines every $t1 sec for $d.",
+    "labels": [
+      "704139 aura_amplitude_ms #0",
+      "704139 spell_duration 704139 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704139,
+    "clause": "After the duration, the stacks reset.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704139,
+    "clause": "Increases the damage of your Runeblade and Elemental Burst by $s1%,",
+    "labels": [
+      "704139 effect_value 804316e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704139,
+    "clause": "stacking up to $u times.",
+    "labels": [
+      "704139 max_stacks 804316 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704139,
+    "clause": "Additional applications do not refresh the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705540,
+    "clause": "Increases your Agility and Intellect by $s1%.",
+    "labels": [
+      "705540 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705541,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705541,
+    "clause": "Increases your spell damage by $s2% of your Agility,",
+    "labels": [
+      "705541 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705541,
+    "clause": "your spell critical strike chance by $s1% of your Agility,",
+    "labels": [
+      "705541 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705541,
+    "clause": "and your hit rating by $s3% of your Agility.",
+    "labels": [
+      "705541 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705543,
+    "clause": "Increases the effectiveness of your Weapon Engravings by $s1%.",
+    "labels": [
+      "705543 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705546,
+    "clause": "Your Leyfeed now steals 1 additional magic effect from the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705550,
+    "clause": "Direct damage dealt has a $h% chance to increase your spell haste by $520760s1% for $520760d.",
+    "labels": [
+      "705550 effect_value #0",
+      "705550 effect_value 520760e0 #1",
+      "705550 spell_duration 520760 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705551,
+    "clause": "Increases the chance to trigger Weapon Engraving: Earth by $s1%.",
+    "labels": [
+      "705551 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705554,
+    "clause": "Increases your movement speed by $s1%",
+    "labels": [
+      "705554 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705554,
+    "clause": "and reduces the mana cost of your Runic Tattoos by $s2%.",
+    "labels": [
+      "705554 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705556,
+    "clause": "Increases the duration of Frigid Fusion by $/1000;s1 sec.",
+    "labels": [
+      "705556 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705560,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705560,
+    "clause": "Using Elemental Burst now has a $h% chance to transform your next Primordial Blast into Runic Obliteration for $805742d.",
+    "labels": [
+      "705560 effect_value #0",
+      "705560 spell_duration 805742 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705560,
+    "clause": "Hurl powerful elemental missiles at an enemy, dealing ${$807014m1+$807014ppl1+$SP*0.44} Elemental Damage every $t1 sec for $d.",
+    "labels": [
+      "705560 effect_value 807014e0 #2",
+      "705560 aura_amplitude_ms #3",
+      "705560 spell_duration 805794 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705560,
+    "clause": "Each missile grants you a Glyph.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705560,
+    "clause": "Scales with modifiers to Primordial Blast.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705562,
+    "clause": "Your Armor contribution from items is increased by $s1%.",
+    "labels": [
+      "705562 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705563,
+    "clause": "Your Warpdagger now incurs no cooldown if used while your Runeshroud is active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705564,
+    "clause": "Increases your Magic Damage dealt by $s1%",
+    "labels": [
+      "705564 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705564,
+    "clause": "and allows $s3% of your mana regeneration to continue while in combat.",
+    "labels": [
+      "705564 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705565,
+    "clause": "After Hurricane ends, you may now use abilties that require Runeshroud for $500469d.",
+    "labels": [
+      "705565 spell_duration 500469 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705568,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705568,
+    "clause": "Smolder now envelops you in wind, causing your next 3 Runeblades to strike an additional time equal to $705569s1% of the damage dealt as Nature damage.",
+    "labels": [
+      "705568 effect_value 705569e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705570,
+    "clause": "Increases your critical strike chance by $s1%",
+    "labels": [
+      "705570 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705570,
+    "clause": "and your expertise by $s2.",
+    "labels": [
+      "705570 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705572,
+    "clause": "Your critical strikes dealt with Primordial Blast now have a $h% chance to strike an additional time.",
+    "labels": [
+      "705572 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705575,
+    "clause": "Send out a gust of wind from your weapon that strikes nearby enemies in a $706526a1 yd radius for $706526s1% Weapon Damage as Nature damage every $t1 sec for $d.",
+    "labels": [
+      "705575 effect_radius 706526e0 #0",
+      "705575 effect_value 706526e0 #1",
+      "705575 aura_amplitude_ms #2",
+      "705575 aura_duration_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705575,
+    "clause": "While active, you leave behind a Turbulent Spiral every $t1 sec for $707153d.",
+    "labels": [
+      "705575 aura_amplitude_ms #4",
+      "705575 spell_duration 707153 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705575,
+    "clause": "Enemies in the area take an additional ${$707153m1+$707153ppl1+$AP*0.135} Nature Damage every $707153t1 sec.",
+    "labels": [
+      "705575 effect_value 707153e0 #6",
+      "705575 aura_amplitude_ms #7"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705577,
+    "clause": "Reduces the cooldown of Ice Rune by $/1000;s1 sec",
+    "labels": [
+      "705577 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705577,
+    "clause": "and increases the mana cost by $s3%,",
+    "labels": [
+      "705577 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705577,
+    "clause": "but reduces its range by $s2 yds.",
+    "labels": [
+      "705577 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705579,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705579,
+    "clause": "Every 3rd cast of Runeblade now transforms your next Runeblade within $572358d into Surging Slash.",
+    "labels": [
+      "705579 spell_duration 572358 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705579,
+    "clause": "Strike an enemy and all nearby enemies with a rune-infused weapon, dealing $s3% Weapon Damage plus ${$m1+$ppl1} Elemental Damage, dealing less damage with each bounce.",
+    "labels": [
+      "705579 effect_value 803736e2 #1",
+      "705579 effect_value 803736e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705579,
+    "clause": "@ext:Damage dealt by this ability will not chain to crowd controlled enemies.:ext@",
+    "labels": [
+      "705579 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705580,
+    "clause": "Every 3rd cast of Runeblade now deals $705596s1% increased damage.",
+    "labels": [
+      "705580 effect_value 705596e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705581,
+    "clause": "Casting Phase Out now increases your movement speed by $705582s1% for the first $705582d of its duration.",
+    "labels": [
+      "705581 effect_value 705582e0 #0",
+      "705581 spell_duration 705582 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705583,
+    "clause": "Abilities requiring Runeshroud can now be used for $/1000;520759s2 sec and have no cast time after Runeshroud breaks.",
+    "labels": [
+      "705583 effect_value 520759e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705586,
+    "clause": "After using a Palm Sigil, the duration of your crowd control effects is increased by $706525s1%.",
+    "labels": [
+      "705586 effect_value 706525e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705586,
+    "clause": "Reduces the cast time of all Palm Sigils by $/1000;S2 sec",
+    "labels": [
+      "705586 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705586,
+    "clause": "and increases the duration of your Palm Sigil buffs by $s3%.",
+    "labels": [
+      "705586 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705592,
+    "clause": "Increases the duration of Ice Rune and the stun effect from Palm Sigil: Earth by $/1000;s1 sec.",
+    "labels": [
+      "705592 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705594,
+    "clause": "Removes the cast time of Glacial Rune and Permafrost Rune.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705600,
+    "clause": "After Hurricane ends, your melee attack speed is increased by $500506s1%",
+    "labels": [
+      "705600 effect_value 500506e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705600,
+    "clause": "and critical strike chance by $500506s2% for $500506d.",
+    "labels": [
+      "705600 effect_value 500506e1 #1",
+      "705600 spell_duration 500506 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705605,
+    "clause": "Increases the chance to trigger your Weapon Engravings by $s1%.",
+    "labels": [
+      "705605 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705609,
+    "clause": "Your Marked: Runic Brand now stacks 3 times.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705613,
+    "clause": "Increases the damage of Fist of the Ancients while you have Weapon Engraving: Fire active by $s1%.",
+    "labels": [
+      "705613 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705614,
+    "clause": "Increases the damage of Fist of the Ancients while you have Weapon Engraving: Fire active by $s1%.",
+    "labels": [
+      "705614 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705615,
+    "clause": "Increases the chance to trigger Weapon Engraving: Fire and Weapon Engraving: Earth by $s1%.",
+    "labels": [
+      "705615 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705618,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705618,
+    "clause": "Fist of the Ancients now unleashes an elemental carving at random.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705618,
+    "clause": "Fire Carving: Increases your Armor penetration by $706520s1% for $706520d.",
+    "labels": [
+      "705618 effect_value 706520e0 #0",
+      "705618 spell_duration 706520 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705618,
+    "clause": "Water Carving: Restores $707142o1 mana over $707142d.",
+    "labels": [
+      "705618 effect_value #2",
+      "705618 spell_duration 707142 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705618,
+    "clause": "Earth Carving: Restores $712356s1% missing health every $712300T1 sec for $712300d.",
+    "labels": [
+      "705618 effect_value 712356e0 #4",
+      "705618 aura_amplitude_ms #5",
+      "705618 spell_duration 712300 #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705618,
+    "clause": "Air Carving: Increases your melee haste by $653253s1% for $653253d.",
+    "labels": [
+      "705618 effect_value 653253e0 #7",
+      "705618 spell_duration 653253 #8"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705619,
+    "clause": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+    "labels": [
+      "705619 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705621,
+    "clause": "Increases the duration of Zenith by $/1000;s1 sec.",
+    "labels": [
+      "705621 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705625,
+    "clause": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705625,
+    "clause": "Unleash: Deals ${$520097m1*$<scalingbp>+$spfi*0.35} Fire Damage",
+    "labels": [
+      "705625 effect_value 520097e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705625,
+    "clause": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
+    "labels": [
+      "705625 effect_value 520097e0 #1",
+      "705625 spell_duration 520097 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705625,
+    "clause": "The periodic damage stacks up to $520097u times.",
+    "labels": [
+      "705625 max_stacks 520097 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705625,
+    "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+    "labels": [
+      "705625 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705627,
+    "clause": "Increases the damage of Primordial Blast and Thaumaturgy by $s1%.",
+    "labels": [
+      "705627 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705632,
+    "clause": "Increases your Intellect by $s1%",
+    "labels": [
+      "705632 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705632,
+    "clause": "and increases the mana gained for each point of Intellect by $s2%.",
+    "labels": [
+      "705632 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705634,
+    "clause": "Casting Eye of the Beholder now rapidly reduces the coldown of your Rune spells and Phase Out for the duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705636,
+    "clause": "Granite Resolve now reduces damage taken by an additional $s1%.",
+    "labels": [
+      "705636 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706458,
+    "clause": "Hurricane and Smolder now deal $s1% more damage against enemies below 20% maximum health.",
+    "labels": [
+      "706458 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706518,
+    "clause": "Reduces the cooldown of Phase Out by $/1000;s1 sec and removes its mana cost.",
+    "labels": [
+      "706518 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706523,
+    "clause": "Your Elemental Burst and Runeblade now have a $h% chance to instantly trigger your Weapon Engravings.",
+    "labels": [
+      "706523 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706531,
+    "clause": "Striking at least 5 enemies with Runic Explosion now unleashes Wild Steam.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706531,
+    "clause": "Stomp the ground in a $a1 yd radius around you and release steam,",
+    "labels": [
+      "706531 effect_radius 803737e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706531,
+    "clause": "dealing ${$m1*$<scalingbp>+$AP*.25} Frostfire Damage to nearby enemies.",
+    "labels": [
+      "706531 effect_value 803737e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706670,
+    "clause": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+    "labels": [
+      "706670 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706671,
+    "clause": "Increases all Fire, Frost, and Nature damage dealt by $s1%",
+    "labels": [
+      "706671 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706671,
+    "clause": "and adds $s2% to the attack power scaling of Runeblade.",
+    "labels": [
+      "706671 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706672,
+    "clause": "Increases the duration of Hurricane by $/1000;s1 sec,",
+    "labels": [
+      "706672 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706672,
+    "clause": "allowing it to strike 2 additional times.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706674,
+    "clause": "Removes the cast time from Ley Lock, but reduces its duration by 0.5 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706823,
+    "clause": "Casting Primordial Blast now reduces the cooldown of Primordial Pulse by $/1000;520146s1 sec.",
+    "labels": [
+      "706823 effect_value 520146e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573447,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573447,
+    "clause": "6 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573447,
+    "clause": "Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage.",
+    "labels": [
+      "573447 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707149,
+    "clause": "Increases the cooldown of Speed Rune by $/1000;s1 sec, but it now applies stealth to allies who walk on the pathway for the duration.",
+    "labels": [
+      "707149 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707150,
+    "clause": "Each strike from Hurricane is now guaranteed to apply Weapon Engraving: Water or Weapon Engraving: Ice to your target while they are active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707157,
+    "clause": "While in Runic Tattoos: Earth, you now heal for $712337s1% of your maximum health every $712310t1 sec and you become immune to knockbacks.",
+    "labels": [
+      "707157 effect_value 712337e0 #0",
+      "707157 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707413,
+    "clause": "Your Palm Sigils now affect $s1 additional instance of damage.",
+    "labels": [
+      "707413 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707423,
+    "clause": "Casting Runeshroud now increases your movement speed by $707426s1% for $707426d.",
+    "labels": [
+      "707423 effect_value 707426e0 #0",
+      "707423 spell_duration 707426 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707460,
+    "clause": "When you active a Palm Sigil, you are now guaranteed to critically strike for $707730s2% increased critical damage for $707730d or your next 3 attacks.",
+    "labels": [
+      "707460 effect_value 707730e1 #0",
+      "707460 spell_duration 707730 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707463,
+    "clause": "Casting Phase Out now summons $707464s1 clones of yourself that run in a random direction for $707464d.",
+    "labels": [
+      "707463 effect_value 707464e0 #0",
+      "707463 spell_duration 707464 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707463,
+    "clause": "Rift Clones periodically explode dealing ${$707465m1+$707465ppl1+$AP*.195} Arcane damage to all enemies within 5 yds of them.",
+    "labels": [
+      "707463 effect_value 707465e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707653,
+    "clause": "Swapping to Runic Tattoos: Air now instantly dispels $712452s1 movement slowing effect on you.",
+    "labels": [
+      "707653 effect_value 712452e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707654,
+    "clause": "Increases the spell power scaling of Frigid Blast by $s2%,",
+    "labels": [
+      "707654 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707654,
+    "clause": "but the cast time is increased by $/1000;S1 sec.",
+    "labels": [
+      "707654 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707654,
+    "clause": "Additionally, Frigid Fusion now accumulates $s3% more damage on the target.",
+    "labels": [
+      "707654 effect_value e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707717,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707717,
+    "clause": "Gaining Power Overwhelming now also guarantees your next Runic Brand to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707746,
+    "clause": "Increases your movement speed by $s1%",
+    "labels": [
+      "707746 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707746,
+    "clause": "and reduces the mana cost of your Runic Tattoos by $s2%.",
+    "labels": [
+      "707746 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707875,
+    "clause": "Increases the effectiveness of your Runic Tattoos by $s1%.",
+    "labels": [
+      "707875 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707876,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707876,
+    "clause": "Your Runeblade and Primordial Blast now have a $h% chance to grant you Power Overwhelming, resetting the cooldown of Runic Brand.",
+    "labels": [
+      "707876 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707877,
+    "clause": "Increases your critical strike chance by $s1%",
+    "labels": [
+      "707877 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707877,
+    "clause": "and your expertise by $s2.",
+    "labels": [
+      "707877 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707878,
+    "clause": "Increases your Agility and Intellect by $s1%.",
+    "labels": [
+      "707878 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707879,
+    "clause": "Increases your Magic Damage dealt by $s1%",
+    "labels": [
+      "707879 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707879,
+    "clause": "and allows $s3% of your mana regeneration to continue while in combat.",
+    "labels": [
+      "707879 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712307,
+    "clause": "Brand an enemy, dealing ${$m1+0+$AP*.28+$SP*0.15} Fire damage with each weapon,",
+    "labels": [
+      "712307 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712307,
+    "clause": "and marking the enemy for $712323d.",
+    "labels": [
+      "712307 spell_duration 712323 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712307,
+    "clause": "Your next$?s705609[ 3][] Runeblade$?s705609[s][] on the enemy causes a Runic Explosion,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 712307,
+    "clause": "dealing an additional ${$712324m1+$712324ppl1+$AP*0.185} Spellfire Damage to nearby enemies.",
+    "labels": [
+      "712307 effect_value 712324e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712308,
+    "clause": "Critical strikes with Hoarfrost now cause your next spell within $712464d to cast as if the target were Frozen.",
+    "labels": [
+      "712308 spell_duration 712464 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712325,
+    "clause": "For $d,",
+    "labels": [
+      "712325 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712325,
+    "clause": "your runic tattoos flare up, increasing your chance to trigger your Weapon Engravings by $s1%.",
+    "labels": [
+      "712325 effect_value e0 #1",
+      "712325 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712334,
+    "clause": "Smash an enemy and 1 nearby enemy with your rune-engraved fists,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 712334,
+    "clause": "dealing ${$m1+0+$AP*.55+$SP*0.2} Elemental Damage and triggering your Weapon Engraving.",
+    "labels": [
+      "712334 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 712334,
+    "clause": "$?s567233[\r\n\r\nUpon cast, your chance to trigger your Weapon Engravings is increased by $712403s1% for $/1000;567233s1 sec.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 502827,
+    "clause": "Launch a primordial missile at an enemy, dealing ${$m1+0+$SP*.66+$AP*.22} Elemental Damage$?s500309[ and generates a Glyph][].",
+    "labels": [
+      "502827 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800736,
+    "clause": "Reduces the resource costs of your spells and abilities by $s3%.",
+    "labels": [
+      "800736 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800752,
+    "clause": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+    "labels": [
+      "800752 effect_value 800730e0 #0",
+      "800752 effect_radius 800730e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800756,
+    "clause": "Critical damage taken reduces the cooldown of Rune of Guarding by $800753s1%.",
+    "labels": [
+      "800756 effect_value 800753e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800757,
+    "clause": "Your Ley Lock now interrupts 2 additional enemies near your primary target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 800758,
+    "clause": "Increases the damage of Glyphic Ruin by $s1% against Frozen targets.",
+    "labels": [
+      "800758 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800995,
+    "clause": "Interrupt your target's spellcasting, preventing any spell in that school from being cast for $d.",
+    "labels": [
+      "800995 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801086,
+    "clause": "For $d,",
+    "labels": [
+      "801086 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801086,
+    "clause": "the next 10 Weapon Engravings you trigger will now deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage.",
+    "labels": [
+      "801086 effect_value 560241e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502628,
+    "clause": "Ignite your blade and strike an enemy, dealing $s3% Weapon Damage plus ${$m1+0} Fire Damage.",
+    "labels": [
+      "502628 effect_value e2 #0",
+      "502628 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803758,
+    "clause": "Attune yourself with the earth, increasing your armor by $s1",
+    "labels": [
+      "803758 effect_value e0 #0",
+      "803758 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803758,
+    "clause": "and your Nature resistance by $s2.",
+    "labels": [
+      "803758 effect_value e1 #1",
+      "803758 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801096,
+    "clause": "Divert ley energy into your weapons, drawing power from enemies within $a1 yds of you.",
+    "labels": [
+      "801096 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801096,
+    "clause": "For each enemy in the radius, your damage dealt deals an additional $803258s1% of the damage as Arcane damage,",
+    "labels": [
+      "801096 effect_value 803258e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801096,
+    "clause": "up to 100%,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801096,
+    "clause": "for $801096d.",
+    "labels": [
+      "801096 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801096,
+    "clause": "While active, melee attacks and abilities grant you Harnessed Leylines.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801096,
+    "clause": "Increases the damage of your Runeblade and Elemental Burst by $s1%,",
+    "labels": [
+      "801096 effect_value 804316e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801096,
+    "clause": "stacking up to $u times.",
+    "labels": [
+      "801096 max_stacks 804316 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801096,
+    "clause": "Additional applications do not refresh the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801103,
+    "clause": "Conjure a path of runes in the direction you are facing for $572136d,",
+    "labels": [
+      "801103 spell_duration 572136 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801103,
+    "clause": "increasing the movement speed of allies by $572136s1%.",
+    "labels": [
+      "801103 effect_value 572136e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801103,
+    "clause": "This effect can persist for a short duration after leaving the runic path.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572737,
+    "clause": "Slash in a frozen fury in front of you, dealing ${$m2+0+$AP*0.33} Frost Damage to up to $i nearby enemies,",
+    "labels": [
+      "572737 effect_value e1 #0",
+      "572737 aura_amount e1 #0",
+      "572737 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572737,
+    "clause": "plus an additional ${$m2+0+$AP*0.33} every $t2 sec for $d.",
+    "labels": [
+      "572737 effect_value e1 #2",
+      "572737 aura_amount e1 #2",
+      "572737 aura_amplitude_ms #3",
+      "572737 aura_duration_ms #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572737,
+    "clause": "Enemies hit by the initial strike are frozen in place for $803780d.",
+    "labels": [
+      "572737 spell_duration 803780 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803752,
+    "clause": "Attune yourself to fire, increasing your Fire resistance by $s1.",
+    "labels": [
+      "803752 effect_value e0 #0",
+      "803752 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803752,
+    "clause": "and your critical damage by $s2%.",
+    "labels": [
+      "803752 effect_value e1 #1",
+      "803752 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803785,
+    "clause": "Attune yourself with water, restoring ${$m1} mana every 5 seconds",
+    "labels": [
+      "803785 effect_value e0 #0",
+      "803785 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803785,
+    "clause": "and reduces the mana cost of your spells and abilities by $s2%$?s300581[ and increases the mana restored through Leystone Springs by $/2;s2%][].",
+    "labels": [
+      "803785 effect_value e1 #1",
+      "803785 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803785,
+    "clause": "$?s500309[\r\n\r\nWhile active, Primordial Blast restores $504679s1% of your maximum mana on cast.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572120,
+    "clause": "Unleash your active Glyph effect on an enemy and deal ${$m1+0+$SP*1} Elemental Damage.",
+    "labels": [
+      "572120 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801511,
+    "clause": "Your Runeblade now has a $802661h% chance,",
+    "labels": [
+      "801511 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801511,
+    "clause": "and Warpdagger a $h% chance,",
+    "labels": [
+      "801511 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801511,
+    "clause": "to reset the cooldown of Smolder, and increase the damage of your next Smolder by $801512s1%.",
+    "labels": [
+      "801511 effect_value 801512e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502834,
+    "clause": "Blasts an enemy for ${$m1+0+$SP*.55+$AP*.05} Elemental Damage$?s500309[ and generates a Glyph][].",
+    "labels": [
+      "502834 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802204,
+    "clause": "Unleashing a Glyph increases the damage of your Unleashed Glyphs by $520077s1% for $520077d,",
+    "labels": [
+      "802204 effect_value 520077e0 #0",
+      "802204 spell_duration 520077 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802204,
+    "clause": "stacking $520077u times.",
+    "labels": [
+      "802204 max_stacks 520077 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802630,
+    "clause": "Attune yourself with air, increasing your movement speed by $s1%",
+    "labels": [
+      "802630 effect_value e0 #0",
+      "802630 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802630,
+    "clause": "and gives you a $s2% chance to resist movement impairing effects.",
+    "labels": [
+      "802630 effect_value e1 #1",
+      "802630 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802631,
+    "clause": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+    "labels": [
+      "802631 effect_radius e0 #0",
+      "802631 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802631,
+    "clause": "silencing all enemies within for $803745d.",
+    "labels": [
+      "802631 spell_duration 803745 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802669,
+    "clause": "Increases the duration of Ley Lock by $/1000;S1 sec.",
+    "labels": [
+      "802669 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803013,
+    "clause": "Weapon Engraving: Fire now deals $s1% increased damage against Frozen enemies.",
+    "labels": [
+      "803013 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803018,
+    "clause": "Strike an enemy with frozen fury, dealing ${$m1+0+$AP*1.5} Frost damage",
+    "labels": [
+      "803018 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803018,
+    "clause": "and burning ${$m3+0+$AP*.35} of the target's mana.",
+    "labels": [
+      "803018 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803018,
+    "clause": "Damage dealt is guaranteed to critically strike against frozen targets.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803679,
+    "clause": "Place an arcane rune on the ground that dispels $s1 harmful magic effects from allies in the radius,",
+    "labels": [
+      "803679 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803679,
+    "clause": "and purges $s2 beneficial magic effects from enemies.",
+    "labels": [
+      "803679 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803762,
+    "clause": "Attune yourself to arcane, increasing your Arcane resistance by $s1",
+    "labels": [
+      "803762 effect_value e0 #0",
+      "803762 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803762,
+    "clause": "and reducing the duration of harmful magic and curse effects against you by $s2%.",
+    "labels": [
+      "803762 effect_value e1 #1",
+      "803762 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804060,
+    "clause": "Requires Frozen Target",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804060,
+    "clause": "Inscribe a rune of permafrost and unleash it on an enemy, incapacitating them for $807114d (8 sec vs players).",
+    "labels": [
+      "804060 spell_duration 807114 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804060,
+    "clause": "Damage taken will end the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804060,
+    "clause": "Affected enemies are considered Frozen.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804060,
+    "clause": "Using this while in Runeshroud causes it to incur an $500510s3% reduced cooldown.",
+    "labels": [
+      "804060 effect_value 500510e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804061,
+    "clause": "Dealing damage with Hurricane now also reduces the targets Magic damage dealt by $704430s3% for $704430d",
+    "labels": [
+      "804061 effect_value 704430e2 #0",
+      "804061 spell_duration 704430 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804061,
+    "clause": "and dispels 1 harmful magic effect from you with each strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804094,
+    "clause": "While Weapon Engraving: Air is active, the damage of each strike of your Hurricane is increased by $s1%.",
+    "labels": [
+      "804094 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804232,
+    "clause": "Engrave anti-magic runes around you, removing all harmful magic effects and causing harmful magic effects to have no duration when cast on you for $d.",
+    "labels": [
+      "804232 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804531,
+    "clause": "Reduces the cooldown of your Rune spells by $s1%.",
+    "labels": [
+      "804531 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520074,
+    "clause": "Blast an enemy for ${$m1+0+$spa*.41+$AP*0.1} Arcane damage and unleash your active Glyph effect.",
+    "labels": [
+      "520074 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804557,
+    "clause": "Increases the spell power scaling of Elemental Burst by $s2%.",
+    "labels": [
+      "804557 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804561,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 804561,
+    "clause": "While Runic Tattoos: Fire is active, your Glyphic Ruin now has $807377s1% increased critical damage.",
+    "labels": [
+      "804561 effect_value 807377e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804561,
+    "clause": "While Runic Tattoos: Water is active, the cost of your Glyphic Ruin is now reduced by $807378s1%.",
+    "labels": [
+      "804561 effect_value 807378e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804580,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 804580,
+    "clause": "Increases your spell damage by $s3% of Spirit",
+    "labels": [
+      "804580 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804580,
+    "clause": "and $s2% of your Intellect,",
+    "labels": [
+      "804580 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804580,
+    "clause": "and spell hit rating by $s1% of your Spirit.",
+    "labels": [
+      "804580 effect_value e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804674,
+    "clause": "Conjure a Scrying Orb for $d that you can control directly and see through.",
+    "labels": [
+      "804674 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807323,
+    "clause": "$?a500288[][]Requires Runeshroud",
+    "labels": [
+      "807323 effect_value #5"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807323,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807323,
+    "clause": "Engrave an arcane rune into your palm, causing your next instance of direct Magic damage within $d to deal an additional $s1% of the damage dealt as Arcane damage every $807819t1 sec for $807819d",
+    "labels": [
+      "807323 aura_duration_ms #0",
+      "807323 effect_value e0 #1",
+      "807323 aura_amount e0 #1",
+      "807323 aura_amplitude_ms #2",
+      "807323 spell_duration 807819 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807323,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807323,
+    "clause": "and silences the target for $808020d.",
+    "labels": [
+      "807323 spell_duration 808020 #4"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807323,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807323,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807323,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 805381,
+    "clause": "$?a500288[][]Requires Runeshroud",
+    "labels": [
+      "805381 effect_value #4"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805381,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 805381,
+    "clause": "Engrave a frost rune into your palm, causing your next instance of direct Magic damage within $d to deal $s1% of the damage dealt as Frost damage",
+    "labels": [
+      "805381 aura_duration_ms #0",
+      "805381 effect_value e0 #1",
+      "805381 aura_amount e0 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805381,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 805381,
+    "clause": "and slow the enemy's movement speed by $808022s1% for $808022d.",
+    "labels": [
+      "805381 effect_value 808022e0 #2",
+      "805381 spell_duration 808022 #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805381,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 805381,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805381,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 805382,
+    "clause": "$?a500288[][]Requires Runeshroud",
+    "labels": [
+      "805382 effect_value #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805382,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 805382,
+    "clause": "Engrave an earth rune into your palm, causing your next instance of direct Magic damage within $d to stun a target enemy for $807824d.",
+    "labels": [
+      "805382 aura_duration_ms #0",
+      "805382 spell_duration 807824 #1"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805382,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 805382,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805382,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 805724,
+    "clause": "Casting Thaumaturgy now grants you $805725s1% increased movement speed for $805725d.",
+    "labels": [
+      "805724 effect_value 805725e0 #0",
+      "805724 spell_duration 805725 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805726,
+    "clause": "Increases the range of Cryobrand by $s1 yds.",
+    "labels": [
+      "805726 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805727,
+    "clause": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805727,
+    "clause": "Unleash: Deals ${$520098m1*$<scalingbp>+$spa*0.18} Arcane Damage to enemies near the primary target.",
+    "labels": [
+      "805727 effect_value 520098e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805727,
+    "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+    "labels": [
+      "805727 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805743,
+    "clause": "Damage dealt by Weapon Engraving: Earth now has a $h% chance to cast Wild Steam.",
+    "labels": [
+      "805743 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805743,
+    "clause": "Can only occur once every 3 sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805743,
+    "clause": "Stomp the ground in a $a1 yd radius around you and release steam,",
+    "labels": [
+      "805743 effect_radius 803737e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805743,
+    "clause": "dealing ${$m1*$<scalingbp>+$AP*.25} Frostfire Damage to nearby enemies.",
+    "labels": [
+      "805743 effect_value 803737e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805750,
+    "clause": "Your Weapon Engraving: Air will now strike 2 additional enemies near its target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805796,
+    "clause": "Engrave your fists for $d,",
+    "labels": [
+      "805796 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805796,
+    "clause": "causing auto attacks to grant Earthen Fists for $806982d,",
+    "labels": [
+      "805796 spell_duration 806982 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805796,
+    "clause": "increasing melee haste by $806982s1%",
+    "labels": [
+      "805796 effect_value 806982e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805796,
+    "clause": "and the chance to trigger Weapon Engraving: Earth by $806982s2%,",
+    "labels": [
+      "805796 effect_value 806982e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805796,
+    "clause": "stacking $806982u times.",
+    "labels": [
+      "805796 max_stacks 806982 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806543,
+    "clause": "Your runic tattoos flare up for $d,",
+    "labels": [
+      "806543 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806543,
+    "clause": "causing Runeblade to strike up to $s3 additional enemies.",
+    "labels": [
+      "806543 effect_value e2 #1",
+      "806543 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806543,
+    "clause": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+    "labels": [
+      "806543 effect_value e0 #2",
+      "806543 aura_amount e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806698,
+    "clause": "Reduces the cooldown of Primordial Blast by $/1000;s2 sec",
+    "labels": [
+      "806698 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806698,
+    "clause": "and it now refreshes $800192s1 charges of Runeblade.",
+    "labels": [
+      "806698 effect_value 800192e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806704,
+    "clause": "Increases your critical strike chance with Fire, Frost, and Nature spells by $s1%",
+    "labels": [
+      "806704 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806704,
+    "clause": "and your expertise by $s2.",
+    "labels": [
+      "806704 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806708,
+    "clause": "Increases your haste by $s1%.",
+    "labels": [
+      "806708 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806711,
+    "clause": "Damage dealt by Runic Brand now has a $h% chance to transform your Primordial Blast into a random unique elemental version of itself.",
+    "labels": [
+      "806711 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806718,
+    "clause": "Reduces the duration of harmful magic and curse effects on you by $s1%.",
+    "labels": [
+      "806718 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806737,
+    "clause": "Casting Smolder now reduces the cooldown of Primordial Fury by $/1000;706522s2 sec",
+    "labels": [
+      "806737 effect_value 706522e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806737,
+    "clause": "and Zenith by $/1000;706522s1 sec.",
+    "labels": [
+      "806737 effect_value 706522e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806795,
+    "clause": "Reduces all Fire, Nature, Frost, and Arcane damage taken by $s1%.",
+    "labels": [
+      "806795 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806797,
+    "clause": "Increases the effectiveness of Etching of the Dextrous by $s3%.",
+    "labels": [
+      "806797 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806984,
+    "clause": "After activating Zenith, deal ${$806997m1*$<scalingbp>+$AP*.33} Elemental Damage to your target",
+    "labels": [
+      "806984 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806984,
+    "clause": "and increase the damage dealt by your Runic Brand and Weapon Engravings by $807379s2% for $807379d.",
+    "labels": [
+      "806984 effect_value 807379e1 #0",
+      "806984 spell_duration 807379 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806993,
+    "clause": "Increases the damage dealt of Weapon Engraving: Fire by $s1%.",
+    "labels": [
+      "806993 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806996,
+    "clause": "While Runic Tattoos: Earth is active, you now periodically gain Granite Shield every $t1 sec.",
+    "labels": [
+      "806996 aura_amplitude_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806996,
+    "clause": "Absorbs ${$m1+$ppl1+$AP*.1+$SP*.3} damage for $d.",
+    "labels": [
+      "806996 effect_value 520822e0 #1",
+      "806996 spell_duration 520822 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807013,
+    "clause": "$?a500288[][]Requires Runeshroud",
+    "labels": [
+      "807013 effect_value #3"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807013,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807013,
+    "clause": "Engrave a wind rune into your palm, causing your next instance of direct Magic damage within $d to make you immune to movement impairing effects",
+    "labels": [
+      "807013 aura_duration_ms #0"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807013,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807013,
+    "clause": "and increase your movement speed by $807826s3% for $807826d.",
+    "labels": [
+      "807013 effect_value 807826e2 #1",
+      "807013 spell_duration 807826 #2"
+    ],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807013,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807013,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261003_00_coa_palm_sigil_runeshroud_tooltip.sql",
+      "commit": "ccaf63902e",
+      "pr": "#6325",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807013,
+      "dbc_differs": "no field differs from Spell.dbc"
+    }
+  },
+  {
+    "spell": 807172,
+    "clause": "Increases the damage of Runeblade and Runic Brand by $s1%.",
+    "labels": [
+      "807172 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807204,
+    "clause": "Increases the critical strike chance of Hoarfrost by $s1% and allows its periodic damage to critically strike.",
+    "labels": [
+      "807204 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807376,
+    "clause": "While Runic Tattoos: Air is active, the remaining cooldown of Rune spells is reduced by $807529s1% every $t1 sec.",
+    "labels": [
+      "807376 effect_value 807529e0 #0",
+      "807376 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807496,
+    "clause": "Your Weapon Engravings are empowered:",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807496,
+    "clause": "Ice: Ice Engraving and Icebound Momentum gain $s3 percentage points of critical strike chance against targets affected by your Firebrand.",
+    "labels": [
+      "807496 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807496,
+    "clause": "Fire: While Air Engraving is active, Fire Engraving's trigger chance is increased by $s1 percentage points.",
+    "labels": [
+      "807496 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807496,
+    "clause": "Air: Replicated damage is increased to $s2% against targets affected by your Icebound Momentum.",
+    "labels": [
+      "807496 effect_value e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807496,
+    "clause": "Earth: While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807496,
+    "clause": "plus an additional 10% for each subsequent target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807504,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 807504,
+    "clause": "Increases the spell power scaling of your Unleashed Glyphs by $s1%.",
+    "labels": [
+      "807504 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807504,
+    "clause": "In addition, dealing damage with Elemental Burst now increases the target's spell damage taken by $504844s1% for $504844d.",
+    "labels": [
+      "807504 effect_value 504844e0 #1",
+      "807504 spell_duration 504844 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807505,
+    "clause": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807505,
+    "clause": "and increases your chance to hit by $s2%.",
+    "labels": [
+      "807505 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807822,
+    "clause": "Blast an enemy with frost magic, freezing them in place for $d (8 sec vs players).",
+    "labels": [
+      "807822 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807822,
+    "clause": "Can only affect 1 enemy at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807822,
+    "clause": "Does not break stealth.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807822,
+    "clause": "Damage caused may interrupt the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807823,
+    "clause": "Create a gust of wind at target location, shifting the wind in a $a1 yd radius,",
+    "labels": [
+      "807823 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807823,
+    "clause": "distracting all enemies and increasing their movement speed by $s2% for $d.",
+    "labels": [
+      "807823 effect_value e1 #1",
+      "807823 aura_amount e1 #1",
+      "807823 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807823,
+    "clause": "Does not break stealth.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807828,
+    "clause": "Incinerate the ground beneath you periodically with fire for $d.",
+    "labels": [
+      "807828 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807828,
+    "clause": "Enemies that walk through the fire are revealed from stealth or invisibility and marked for $535213d, allowing you to track them on your minimap and see them even while stealthed or invisible.",
+    "labels": [
+      "807828 spell_duration 535213 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807828,
+    "clause": "Does not break stealth.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807838,
+    "clause": "Attune yourself to frost, increasing your Frost resistance by $s1",
+    "labels": [
+      "807838 effect_value e0 #0",
+      "807838 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807838,
+    "clause": "and causing melee and ranged attacks against you to slow the attackers movement speed and attack speed by $707731s1% for $707731d.",
+    "labels": [
+      "807838 effect_value 707731e0 #1",
+      "807838 spell_duration 707731 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807842,
+    "clause": "Place a rune at the target location that explodes after $/1000;T1 sec with frigid magic,",
+    "labels": [
+      "807842 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807842,
+    "clause": "dealing ${$805730m2+$805730ppl2+$SP*.3} Frost damage to enemies inside",
+    "labels": [
+      "807842 effect_value 805730e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807842,
+    "clause": "and freezing them in place for $805730d (8 sec vs players).",
+    "labels": [
+      "807842 spell_duration 805730 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807842,
+    "clause": "Damage caused may interrupt the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807921,
+    "clause": "Reduces all Fire, Nature, Frost, and Arcane damage taken by $s1%.",
+    "labels": [
+      "807921 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807922,
+    "clause": "Increases your haste by $s1%.",
+    "labels": [
+      "807922 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  }
+]
