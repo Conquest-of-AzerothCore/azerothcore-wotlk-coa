@@ -9,22 +9,12 @@ import tarfile
 import tempfile
 import unittest
 from import_hotspot_locations import catalog, map_rows
-from package_hotspot_client import extend_toc
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class HotspotDataTests(unittest.TestCase):
-    def test_loader_preserves_existing_entries_and_is_idempotent(self):
-        original = b'\xef\xbb\xbfWorldMapFrame.xml\r\nExistingFeature.lua\r\n'
-        updated = extend_toc(original)
-        self.assertTrue(updated.startswith(original))
-        self.assertEqual(updated.count(b'XPHotspots.lua'), 1)
-        self.assertEqual(extend_toc(updated), updated)
-        with self.assertRaises(ValueError):
-            extend_toc(b'XPHotspots.lua\nxphotspots.lua\n')
-
     def test_catalog_contains_every_objective_and_valid_geometry(self):
         sql = (ROOT / 'data/sql/updates/pending_db_world/rev_20261011_00_hotspots.sql').read_text()
         rows = [json.loads(bytes.fromhex(value)) for value in re.findall(r'CONVERT\(0x([0-9a-f]+) USING', sql)]

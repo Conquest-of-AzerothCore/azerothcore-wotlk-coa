@@ -214,7 +214,7 @@ class ClassMapRunTest(unittest.TestCase):
 
     def test_spells_shared_by_templar_and_necromancer_are_flagged(self):
         templar = {spell['spell']: spell for spell in self.payload['classes'][str(TEMPLAR_CLASS_ID)]['spells']}
-        for spell in (81, 107, 6603, 552011):
+        for spell in (81, 107, 6603, 560034):
             with self.subTest(spell=spell):
                 self.assertIn(23, templar[spell]['shared_with'])
         self.assertEqual(templar[ABSOLUTION]['shared_with'], [])

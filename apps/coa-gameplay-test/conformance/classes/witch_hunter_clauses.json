@@ -1199,19 +1199,40 @@
       "520277 proc_rate"
     ],
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261205_01_witch_hunter_shadowstorm_desecrate_balance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner balance and tooltip alignment decision (2026-12-05): Desecrate->Shadowstorm 3 sec ICD.",
+      "spell": 520277,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
     "reason": "Cycle 11: procs entry 520277 (trigger cast Pommel Smash 680515, event spell_cast_count of Shadowstorm 520278, band, baseline control without the aura), sized by the tool to the G-19 band of 20 percent. counted pair 20261115-201633 / -201918 (worldserver b39ae8b24218, server 02ef68f9ca5a, 0 flips): run 1 3120 procs in 15972 Pommel Smash hits 19.53%, between-part 99% interval [18.60, 20.47]; run 2 19.85%; both inside the G-19 band 18-22%; 0 Shadowstorm casts in 21 baseline Pommel Smash hits without the aura (control, 66 of 66 parts). Residual failure probability of a conformant server about 1% per run (99% interval)."
   },
   {
     "spell": 520277,
-    "clause": "Casting Desecrate always triggers Shadowstorm.",
+    "clause": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
     "labels": [
-      "520277 trigger_count"
+      "520277 trigger_count",
+      "520277 behaviour_internal_cooldown_gate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261205_01_witch_hunter_shadowstorm_desecrate_balance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner balance and tooltip alignment decision (2026-12-05): Desecrate->Shadowstorm 3 sec ICD.",
+      "spell": 520277,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520277,
-    "clause": "Leeches ${$m1*$<scalingbp>+$SP*0.3+$AP*.1} health from enemies within $a1 yds.",
+    "clause": "Deals ${$m1*$<scalingbp>*0.8+$SP*0.24+$AP*0.08} Shadow damage to enemies within $a1 yds and heals you for 25% of the damage dealt.",
     "labels": [
       "520277 effect_value 520278e0 #1",
       "520277 effect_radius 520278e0 #2",
@@ -1220,7 +1241,17 @@
       "520277 behaviour_metric_delta heal_base",
       "520277 behaviour_metric_delta heal_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261205_03_witch_hunter_night_king_shadowstorm_balance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner balance and tooltip alignment decision (2026-12-05): Shadowstorm damage reduced by 20% and heals for 25% of damage dealt.",
+      "spell": 520278,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520548,
@@ -5246,11 +5277,21 @@
         ]
       }
     ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261205_01_witch_hunter_shadowstorm_desecrate_balance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner balance and tooltip alignment decision (2026-12-05): Noctis Blade 70% heal.",
+      "spell": 680615,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
     "reason": "Reference search (G-11): ~/CoaServer/reference carries 680615 only in skill_line_ability.csv (no value); the archived video-deepdive tooltip (older state, never an expected value) reads '100% Weapon Damage plus 35' at 42 mana; coa-history: 680615 has 0 events, the ranks 680613, 680614 and 802280 log Noctis Blade damage (SPELL_DAMAGE 39, 2 and 16 events) with no value to calibrate the tooltip's 253. Expected values from the DBC and item 2529 only (see the observe_source of the entries)."
   },
   {
     "spell": 680615,
-    "clause": "scaling with your parry rating, and healing you for ${$574336m1}% of the damage dealt.",
+    "clause": "scaling with your parry rating, and healing you for 70% of the damage dealt.",
     "kind": "claim",
     "claims": [
       {
@@ -5260,14 +5301,23 @@
         ]
       },
       {
-        "claim": "and healing you for ${$574336m1}% of the damage dealt.",
+        "claim": "and healing you for 70% of the damage dealt.",
         "labels": [
-          "680615 effect_value 574336e0 #2",
           "680615 574337 behaviour_ratio noctis_heal"
         ]
       }
     ],
-    "reason": "Reference search (G-11): the heal ratio in the archived logs (coa-history, spell 'Noctis Blade', heal 574337 over the rank damage 680613, 680614, 802280) is 534/1068 = 0.50, 438/877 = 0.50 and 197/303 = 0.65, and the video-deepdive tooltip reads 72%: older states, evidence not authority; the current tooltip says $574336m1 = 100 (BasePoints 99 + 1). The tooltip states no coefficient for the parry rating, so the claim measured is the dependence, against the same hit at 0 rating in the same pair."
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261205_01_witch_hunter_shadowstorm_desecrate_balance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner balance and tooltip alignment decision (2026-12-05): Noctis Blade 70% heal.",
+      "spell": 680615,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
+    "reason": "Owner balance decision (2026-12-05): reduced Noctis Blade heal from 100% to 70% of damage dealt; tooltip updated via coa_client_spell_description."
   },
   {
     "spell": 803638,

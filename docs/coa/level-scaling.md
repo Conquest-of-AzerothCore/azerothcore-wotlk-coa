@@ -278,7 +278,8 @@ exception: it is dispatched to every registered unit script.
 Not scaled, deliberately, and matching the reference implementation: the creature's **resistance values**
 (template-based and level-independent there too; only the level terms above follow the view) and **loot
 tables**, which are one corpse shared by everyone who tagged it. Scaling gear on that corpse takes the level
-of whoever loots it or wins the roll, a master looter's pick the receiver's. Inside a Dungeon Finder group's
+of whoever loots it or wins the roll, a master looter's pick the receiver's (including a roll reward mailed when the
+winner's bags are full, which carries the roll's preview level via `LocalLevelScaling::NotifyMailedRollReward`). Inside a Dungeon Finder group's
 scaled dungeon loot scales for every member, whatever their own or their leader's switch, up or down: the item takes the
 looter's level, with that ladder row's stats, armor and required level, as the corpse and roll frame
 preview it. In a scaled dungeon entered on foot, in Heroic/Mythic dungeons, raids, battlegrounds, arenas, or

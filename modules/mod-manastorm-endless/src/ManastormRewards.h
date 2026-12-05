@@ -10,7 +10,11 @@
 #include <array>
 #include <memory>
 #include <map>
+#include <mutex>
+#include <optional>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
 #include <vector>
 #include <utility>
 
@@ -90,6 +94,7 @@ public:
     bool IsCoAMaterialCache(uint32 entry) const;
     bool IsCoALootMode(ObjectGuid::LowType characterGuid) const;
     bool LoadCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const;
+    bool LoadCachedCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const;
     bool IsCoAFirstClear(ManastormCoATokenState const& state, ManastormMode mode, bool endgame, uint32 depth) const;
     uint32 CoATokenReward(ManastormMode mode, bool endgame, uint32 depth, bool firstClear) const;
     std::string CoATokenClientState(ObjectGuid::LowType characterGuid, ManastormRun const* run,
@@ -97,6 +102,13 @@ public:
     AscensionBazaarTokenCap::Allowance CoAAccountAllowance(ObjectGuid::LowType characterGuid) const;
 
     bool LoadState(
+        ObjectGuid::LowType characterGuid,
+        ManastormMode mode,
+        bool endgame,
+        ManastormRewardStateSnapshot& snapshot,
+        std::string& error) const;
+
+    bool LoadCachedState(
         ObjectGuid::LowType characterGuid,
         ManastormMode mode,
         bool endgame,
@@ -112,6 +124,11 @@ public:
 
     bool LoadWeeklyCacheAllowance(ObjectGuid::LowType characterGuid,
         ManastormWeeklyCacheAllowance& allowance) const;
+
+    bool LoadCachedWeeklyCacheAllowance(ObjectGuid::LowType characterGuid,
+        ManastormWeeklyCacheAllowance& allowance) const;
+
+    void InvalidateCharacterCache(ObjectGuid::LowType characterGuid) const;
 
     bool SettlePendingCurrency(ObjectGuid::LowType characterGuid) const;
 
@@ -289,6 +306,28 @@ private:
     std::map<std::pair<uint8, uint8>, uint32> _coaEncounterTokens;
     TreasureKeeperRule _treasureKeeper;
     bool _loaded = false;
+
+    struct CachedCoATokenState
+    {
+        ManastormCoATokenState State;
+        bool FirstClearResetsWithWindow = false;
+    };
+
+    struct CharacterReadCache
+    {
+        std::optional<CachedCoATokenState> CoATokenState;
+        std::optional<ManastormWeeklyCacheAllowance> WeeklyCacheAllowance;
+        std::unordered_map<uint16, ManastormRewardStateSnapshot> RewardStates;
+    };
+
+    mutable std::mutex _cacheMutex;
+    mutable uint64 _cacheGeneration = 0;
+    mutable std::unordered_map<ObjectGuid::LowType, CharacterReadCache> _characterCaches;
+
+    void OnPendingCurrencySettled(ObjectGuid::LowType characterGuid, bool success) const;
+    mutable std::mutex _settlementMutex;
+    mutable std::unordered_set<ObjectGuid::LowType> _inFlightSettlements;
+    mutable std::unordered_set<ObjectGuid::LowType> _deferredSettlements;
 };
 
 #endif

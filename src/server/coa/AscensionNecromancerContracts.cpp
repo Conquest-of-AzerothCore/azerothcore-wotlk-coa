@@ -46,11 +46,6 @@ void ApplyContracts(SpellInfo* info)
 {
     if (!info)
         return;
-    if (info->Id == 552011)
-    {
-        info->Effects[0].ApplyAuraName = info->Effects[1].ApplyAuraName = SPELL_AURA_DUMMY;
-        return;
-    }
     for (auto const& coefficient : NecromancerCoefficients)
         if (coefficient.id == info->Id)
             info->Effects[coefficient.effect].BonusMultiplier = 0.0f;

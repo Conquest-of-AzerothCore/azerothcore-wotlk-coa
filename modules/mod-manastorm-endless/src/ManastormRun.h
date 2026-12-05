@@ -734,8 +734,12 @@ public:
     void ClearStageActivationState()
     {
         _scaledStageCreatures.clear();
+        _stageCompletionPending = false;
         ClearPendingActivationCreatures();
     }
+
+    bool IsStageCompletionPending() const { return _stageCompletionPending; }
+    void SetStageCompletionPending(bool pending) { _stageCompletionPending = pending; }
 
     bool MarkStageCreatureScaled(ObjectGuid guid)
     {
@@ -1200,6 +1204,7 @@ private:
     std::unordered_set<ObjectGuid> _scaledStageCreatures;
     std::deque<ObjectGuid> _pendingActivationCreatures;
     std::unordered_set<ObjectGuid> _queuedActivationCreatures;
+    bool _stageCompletionPending = false;
     std::unordered_set<ObjectGuid> _trashHeartRolls;
 
     // Treasure Keeper is a separate special-encounter reward path.

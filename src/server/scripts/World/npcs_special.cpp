@@ -27,6 +27,7 @@
 #include "ObjectMgr.h"
 #include "PassiveAI.h"
 #include "Pet.h"
+#include "PlayerScript.h"
 #include "ScriptedCreature.h"
 #include "ScriptedEscortAI.h"
 #include "ScriptedGossip.h"
@@ -2250,7 +2251,8 @@ public:
 
         if (!player->HasPlayerFlag(PLAYER_FLAGS_NO_XP_GAIN))
         {
-            AddGossipItemFor(player, GOSSIP_MENU_EXP_NPC, 0, GOSSIP_SENDER_MAIN, GOSSIP_ACTION_INFO_DEF + 1, toggleXpCost); // "I no longer wish to gain experience."
+            if (sWorld->getBoolConfig(CONFIG_TOGGLE_XP_ENABLED))
+                AddGossipItemFor(player, GOSSIP_MENU_EXP_NPC, 0, GOSSIP_SENDER_MAIN, GOSSIP_ACTION_INFO_DEF + 1, toggleXpCost); // "I no longer wish to gain experience."
         }
         else
         {
@@ -2266,6 +2268,12 @@ public:
         auto toggleXpCost = sWorld->getIntConfig(CONFIG_TOGGLE_XP_COST);
 
         ClearGossipMenuFor(player);
+
+        if (action == GOSSIP_ACTION_INFO_DEF + 1 && !sWorld->getBoolConfig(CONFIG_TOGGLE_XP_ENABLED))
+        {
+            player->PlayerTalkClass->SendCloseGossip();
+            return true;
+        }
 
         if (!player->HasEnoughMoney(toggleXpCost))
         {
@@ -2288,6 +2296,18 @@ public:
 
         player->PlayerTalkClass->SendCloseGossip();
         return true;
+    }
+};
+
+class player_xp_lock_disabled : public PlayerScript
+{
+public:
+    player_xp_lock_disabled() : PlayerScript("player_xp_lock_disabled", { PLAYERHOOK_ON_LOGIN }) { }
+
+    void OnPlayerLogin(Player* player) override
+    {
+        if (!sWorld->getBoolConfig(CONFIG_TOGGLE_XP_ENABLED))
+            player->RemovePlayerFlag(PLAYER_FLAGS_NO_XP_GAIN);
     }
 };
 
@@ -2994,6 +3014,7 @@ void AddSC_npcs_special()
     new npc_pet_trainer();
     new npc_locksmith();
     new npc_experience();
+    new player_xp_lock_disabled();
     new npc_firework();
     new npc_spring_rabbit();
     new npc_stable_master();

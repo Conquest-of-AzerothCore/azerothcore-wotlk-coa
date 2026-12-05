@@ -133,9 +133,17 @@ struct ManastormRewards {
     uint32 GetActiveGameModeMask(uint32) const { return 0; }
     bool IsCoALootMode(uint32) const { return false; }
     bool LoadCoATokenState(uint32, ManastormCoATokenState&) const { return false; }
+    bool LoadCachedCoATokenState(uint32 guid, ManastormCoATokenState& state) const
+    {
+        return LoadCoATokenState(guid, state);
+    }
     AscensionBazaarTokenCap::Allowance CoAAccountAllowance(uint32) const { return {}; }
     std::vector<ManastormRewardVisibilityRecord> BuildVisibilityRecords(ObjectGuid::LowType,bool,uint32 = 0) const;
     bool LoadWeeklyCacheAllowance(ObjectGuid::LowType, ManastormWeeklyCacheAllowance&) const;
+    bool LoadCachedWeeklyCacheAllowance(ObjectGuid::LowType guid, ManastormWeeklyCacheAllowance& allowance) const
+    {
+        return LoadWeeklyCacheAllowance(guid, allowance);
+    }
     bool PrepareNormalCacheReward(ObjectGuid::LowType,bool, ManastormRewardStateSnapshot const&,
         CharacterDatabaseTransaction const&, bool&, uint32&, ManastormWeeklyCacheAllowance&, std::string&) const;
 };

@@ -1,14 +1,16 @@
 {
   "schema": 1,
   "name": "Potion of Experience needs a level 60 on the realm and is only for alts below the account's highest level",
-  "contract": "Potion of Experience (818046) follows Aura of Experience (818059): it is refused, and kept, while no character on the account has reached level 60. For a CoA class character (Resilient Constitution 552011) its tooltip also states: This item can only be used on alt characters who are not the highest level on your account. A level 20 character whose other character is level 30 is refused because nobody on the account is level 60. Once the other character is saved at level 60, the level 20 alt drinks one potion and receives aura 818046. Raised to level 60 itself, the alt is no longer below the account's highest level and is refused again.",
+  "contract": "Potion of Experience (818046) follows Aura of Experience (818059): it is refused, and kept, while no character on the account has reached level 60. For a character carrying Bronzebeard's legacy Resilient Constitution 552011 (CoA classes carry 560034 instead), its tooltip also states: This item can only be used on alt characters who are not the highest level on your account. This scenario confirms a CoA class starts with 560034 (not 552011), learns 552011 explicitly to exercise the alt-only guard: a level 20 alt whose other character is level 30 is refused because nobody on the account is level 60; once saved at level 60, the level 20 alt drinks one potion and receives aura 818046; raised to level 60 (and keeping 552011), the character is no longer below the account's highest level and is refused again.",
   "players": [
     { "id": "alt", "race": 1, "class": 12, "level": 20 },
     { "id": "main", "race": 1, "class": 1, "level": 30, "account_of": "alt" }
   ],
   "steps": [
     { "action": "relog", "actor": "main" },
-    { "action": "assert", "actor": "alt", "metric": "knows_spell", "spell": 552011, "equals": 1 },
+    { "action": "assert", "actor": "alt", "metric": "knows_spell", "spell": 560034, "equals": 1 },
+    { "action": "assert", "actor": "alt", "metric": "knows_spell", "spell": 552011, "equals": 0 },
+    { "action": "learn", "actor": "alt", "spell": 552011 },
     { "action": "add_item", "actor": "alt", "item": 818046, "count": 3 },
     { "action": "use_item", "actor": "alt", "item": 818046, "spell": 818046 },
     { "action": "wait", "ms": 1000 },
@@ -43,6 +45,7 @@
     },
     { "action": "assert", "actor": "alt", "metric": "item_count", "item": 818046, "equals": 2 },
     { "action": "set_level", "actor": "alt", "value": 60 },
+    { "action": "learn", "actor": "alt", "spell": 552011 },
     { "action": "use_item", "actor": "alt", "item": 818046, "spell": 818046 },
     { "action": "wait", "ms": 1000 },
     {

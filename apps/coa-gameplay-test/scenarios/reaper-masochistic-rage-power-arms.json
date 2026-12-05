@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Masochistic Rage: self damage attack power coefficient on the done side",
-  "contract": "Reaper ADR 0003 and 0014 regression (Masochistic Rage 803030, the rank learned by level 60, first rank 803030): the tooltip names ${$570097m1+$570097ppl1+$AP*0.36} self damage, carried by spell_bonus_data ap_bonus 0.36 on 570097, the self hit that 803030 Effect[0] (delayed trigger, 1000 ms) casts on the caster. Two arms: base (Harvest set, polearm 15811) and ap (fixture Test Blessing of Might 619740, Effect[0] aura 99, by harness set_aura with amount 5000). Before each cast the arm cancels aura 570097 (the previous cast's buff) and is set to 100000000 health. The spell hits its caster: the cast, the probes and every read target the arm itself. The landed self hit passes the caster's armor but not Resilient Constitution 552011 (owner answer Q-r7-1: resilience does not apply when the attacker is the victim, shared ADR 1419): check_reaper_power_coefficients.py takes m = base probe / (1000 + 0.36 x base attack power) from the spell_damage_done probe of each arm (base 1000) and the armor factor 5500 / (5500 + armor) (attacker level 60), requires the landed per-cast slope over the attack power change inside the G-19 band (+-5%) around 0.36 x m x armor factor, and each arm's landed per-cast mean (6 casts per arm, non-critical, landed plus resisted) inside +-5% of (660 + 0.36 x attack power) x m x armor factor; absorbed must be 0. Before the coefficient fix the slope was 0 (283 per hit at 394 and at +10000 attack power in lot D prove-08); before the shared resilience fix the landed hit was half of that (343 / 1114).",
+  "contract": "Reaper ADR 0003 and 0014 regression (Masochistic Rage 803030, the rank learned by level 60, first rank 803030): the tooltip names ${$570097m1+$570097ppl1+$AP*0.36} self damage, carried by spell_bonus_data ap_bonus 0.36 on 570097, the self hit that 803030 Effect[0] (delayed trigger, 1000 ms) casts on the caster. Two arms: base (Harvest set, polearm 15811) and ap (fixture Test Blessing of Might 619740, Effect[0] aura 99, by harness set_aura with amount 5000). Before each cast the arm cancels aura 570097 (the previous cast's buff) and is set to 100000000 health. The spell hits its caster: the cast, the probes and every read target the arm itself. The landed self hit passes the caster's armor but not Resilient Constitution 560034 (owner answer Q-r7-1: resilience does not apply when the attacker is the victim, shared ADR 1419): check_reaper_power_coefficients.py takes m = base probe / (1000 + 0.36 x base attack power) from the spell_damage_done probe of each arm (base 1000) and the armor factor 5500 / (5500 + armor) (attacker level 60), requires the landed per-cast slope over the attack power change inside the G-19 band (+-5%) around 0.36 x m x armor factor, and each arm's landed per-cast mean (6 casts per arm, non-critical, landed plus resisted) inside +-5% of (660 + 0.36 x attack power) x m x armor factor; absorbed must be 0. Before the coefficient fix the slope was 0 (283 per hit at 394 and at +10000 attack power in lot D prove-08); before the shared resilience fix the landed hit was half of that (343 / 1114).",
   "timeout_ms": 600000,
   "players": [
     {
@@ -127,10 +127,10 @@
     },
     {
       "action": "assert",
-      "label": "base aura 552011",
+      "label": "base aura 560034",
       "actor": "base",
       "metric": "aura",
-      "spell": 552011,
+      "spell": 560034,
       "equals": 1
     },
     {
@@ -277,10 +277,10 @@
     },
     {
       "action": "assert",
-      "label": "ap aura 552011",
+      "label": "ap aura 560034",
       "actor": "ap",
       "metric": "aura",
-      "spell": 552011,
+      "spell": 560034,
       "equals": 1
     },
     {
