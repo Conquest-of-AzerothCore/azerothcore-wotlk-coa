@@ -3355,9 +3355,7 @@ def cast_applies_aura_scenario(class_file: dict, spec: CastAppliesAuraSpec) -> t
         scenario['contract'] += dummy_placement_text(distance) + cast_applies_aura_entry_text(spec)
     label = f'{spec.spell} behaviour_cast_applies_aura' + (f' {spec.label_suffix}' if spec.label_suffix else '')
     if spec.read_after_ms is not None and cast_time_ms:
-        ranged_note = (f' ({RANGED_SLOT_CAST_MS} ms of it added by SpellInfo::CalcCastTime to a ranged-slot spell)'
-                       if spec.ranged_slot_cast else '')
-        scenario['contract'] += (f' The cast of {spec.cast_spell or spec.spell} takes {cast_time_ms} ms{ranged_note} '
+        scenario['contract'] += (f' The cast of {spec.cast_spell or spec.spell} takes {cast_time_ms} ms '
                                  f'and '
                                  f'{spec.applied_aura} travels to the {spec.target} after it, so the second read waits '
                                  f'{spec.read_after_ms} ms from the start of the cast for it to land, below that cast '
@@ -3405,11 +3403,8 @@ def cast_applies_aura_read_after_bound(records: Records, spec: CastAppliesAuraSp
     cast_spell = spec.cast_spell or spec.spell
     cast_time_ms = facts_of(records, cast_spell).cast_time_ms
     if spec.ranged_slot_cast:
-        added_ms = ranged_slot_cast_ms(records, cast_spell)
-        if not added_ms or spec.read_after_ms is None:
-            raise ValueError(f'{spec.spell} cast_applies_aura ranged_slot_cast needs a read_after_ms and a cast spell '
-                             f'with a cast time and SPELL_ATTR0_USES_RANGED_SLOT, not {cast_spell}')
-        cast_time_ms += added_ms
+        raise ValueError(f'{spec.spell} cast_applies_aura ranged_slot_cast is obsolete: '
+                         f'SpellInfo::CalcCastTime no longer adds 500 ms to ranged-slot spells')
     if spec.read_after_ms is not None and spec.read_after_ms >= cast_time_ms + CAST_MARGIN_MS:
         raise ValueError(f'{spec.spell} cast_applies_aura read_after_ms {spec.read_after_ms} is not below the '
                          f'{cast_time_ms} ms cast time of {cast_spell} plus the {CAST_MARGIN_MS:g} ms band')
@@ -4580,7 +4575,7 @@ class CostGateSpec:
 
 
 COST_GATE_DUMMY_ROOT = 42716
-RANGED_SLOT_CAST_MS = 500
+RANGED_SLOT_CAST_MS = 0
 
 
 @dataclass(frozen=True)

@@ -9,10 +9,12 @@
 
 namespace ResilientConstitution
 {
-constexpr std::uint32_t Aura = 552011;
+constexpr std::uint32_t Aura = 560034;
+constexpr std::uint32_t LegacyAura = 552011;
 constexpr std::uint32_t DefaultDamageReductionPct = 50;
-constexpr std::uint32_t DefaultCriticalReductionPct = 20;
+constexpr std::uint32_t DefaultCriticalReductionPct = 25;
 constexpr std::uint32_t DefaultPetSharePct = 85;
+constexpr std::int32_t MeleeAvoidanceReductionPct = 8;
 
 inline std::atomic<std::uint32_t> damageReductionPct{DefaultDamageReductionPct};
 inline std::atomic<std::uint32_t> criticalReductionPct{DefaultCriticalReductionPct};

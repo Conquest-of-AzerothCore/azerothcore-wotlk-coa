@@ -70,6 +70,7 @@
 #include "AscensionLfgObjective.h"
 #include "AscensionLiveBaselineData.h"
 #include "AscensionRacialAbilities.h"
+#include "AscensionResilientConstitution.h"
 #include "AscensionPrimalistEarthquake.h"
 #include "AscensionPrimalistEarthshaping.h"
 #include "AscensionPrimalistSpiritBeast.h"
@@ -1121,6 +1122,12 @@ public:
     };
     reconcile(cls->legacyClassSpells);
     reconcile(cls->classSpells);
+    if (player->HasSpell(ResilientConstitution::LegacyAura))
+    {
+      player->removeSpell(ResilientConstitution::LegacyAura, SPEC_MASK_ALL, false);
+      player->RemoveAurasDueToSpell(ResilientConstitution::LegacyAura);
+      ++removed;
+    }
     if (player->getClass() == CLASS_DEMON_HUNTER)
       for (FelswornRiftGrant const& rift : FelswornHordeCapitalRifts)
         if (rift.RequiredLevel > player->GetLevel() && player->HasSpell(rift.SpellId))
@@ -5029,9 +5036,12 @@ private:
   static constexpr uint32 SPELL_EFFECT_TARGETS_FIELD = 86;
   static constexpr uint32 SPELL_EFFECT_TARGETS_B_FIELD = 89;
   static constexpr uint32 SPELL_FAMILY_NAME_FIELD = 208;
-  static constexpr std::array<uint32, 19> RANGED_PREPARATION_CLIENT_SPELLS = {
-      504582, 572343, 572344, 572345, 572383, 680902, 680903, 680904, 680905, 806288,
-      572614, 804136, 806876, 806877, 806878, 806879, 806880, 806881, 524870};
+  static constexpr std::array<uint32, 39> PATCH_ZG_CAST_TIME_CLIENT_SPELLS = {
+      500075, 572108, 572109, 572110, 572111, 572112, 572113,
+      504582, 806288, 680902, 680903, 680904, 680905, 572343, 572344, 572345, 572383,
+      524870, 804136, 806876, 806877, 806878, 806879, 806880, 806881, 572614,
+      680220, 680586, 680587, 680588, 680589,
+      801978, 804463, 804464, 804465, 804466, 804467, 804468, 804469};
   static constexpr uint32 SPELL_LEVEL_FIELD = 39;
   static constexpr uint32 SPELL_RANGE_INDEX_FIELD = 46;
   static constexpr uint32 SPELL_VISUAL_FIELD = 131;
@@ -6226,19 +6236,6 @@ private:
     return rows;
   }
 
-  static uint32 RangedPreparationCastTimeIndex(int32 base) {
-    static std::unordered_map<int32, uint32> const rows = [] {
-      std::unordered_map<int32, uint32> found;
-      for (uint32 id = 0; id < 4096; ++id)
-        if (SpellCastTimesEntry const *entry = sSpellCastTimesStore.LookupEntry(id))
-          if (entry->CastTime > 0)
-            found.emplace(entry->CastTime, id);
-      return found;
-    }();
-    auto const row = rows.find(base + 500);
-    return row == rows.end() ? 0 : row->second;
-  }
-
   static bool IsChromaticShardRank(uint32 id)
   {
       return id == 801292 || (id >= 501836 && id <= 501840) || id == 574346 || id == 567543 ||
@@ -6303,13 +6300,10 @@ private:
       row.Strings[SPELL_WIRE_DESCRIPTION] = REPLENISHMENT_FIELD_DESCRIPTION;
     }
 
-    uint32 const firstRank = info->GetFirstRankSpell()->Id;
-    bool const witchHunterShot = info->SpellFamilyName == 21 && (firstRank == 804179 || firstRank == 805754);
-    if ((info->Attributes & SPELL_ATTR0_USES_RANGED_SLOT) && !info->IsAutoRepeatRangedSpell() &&
-        !witchHunterShot && info->CastTimeEntry &&
-        (info->CastTimeEntry->CastTime > 0 || !info->IsChanneled()))
-      if (uint32 const prepared = RangedPreparationCastTimeIndex(info->CastTimeEntry->CastTime))
-        row.Values[SPELL_CAST_TIME_INDEX_FIELD] = prepared;
+    if (info->CastTimeEntry &&
+        std::find(PATCH_ZG_CAST_TIME_CLIENT_SPELLS.begin(), PATCH_ZG_CAST_TIME_CLIENT_SPELLS.end(), info->Id) !=
+            PATCH_ZG_CAST_TIME_CLIENT_SPELLS.end())
+      row.Values[SPELL_WIRE_SLOT(SPELL_CAST_TIME_INDEX_FIELD)] = info->CastTimeEntry->ID;
 
     row.Values[144] = info->SpellFamilyName;
     row.Values[12] = info->Stances;
@@ -6376,7 +6370,7 @@ private:
     std::unordered_map<uint32, ClientSpellText> descriptions =
         LoadClientSpellDescriptions();
     std::unordered_set<uint32> descriptionIds;
-    for (uint32 const spellId : RANGED_PREPARATION_CLIENT_SPELLS)
+    for (uint32 const spellId : PATCH_ZG_CAST_TIME_CLIENT_SPELLS)
       Ascension::ClientSpellPatches::Instance().Register(spellId);
     Ascension::ClientSpellPatches::Instance().Register(TinkerReplenishmentFieldAura);
     for (uint32 const spellId : {801292u, 501836u, 501837u, 501838u, 501839u, 501840u, 574346u, 567543u, 567544u,

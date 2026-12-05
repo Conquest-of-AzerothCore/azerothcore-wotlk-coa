@@ -236,7 +236,7 @@
   ],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); no SkillLineAbility row, class-neutral tooltip, no Knight of Xoroth kit listing, no log event and no Knight of Xoroth code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Starcaller and the other classes did"
     }

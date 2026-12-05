@@ -3,8 +3,7 @@ import math
 from pathlib import Path
 
 from behaviours import (BEHAVIOUR_METRIC_DELTA, CONDITION_CONTRAST, LEARNED_CONTRAST, behaviour_entry,
-                        dummy_placement, dummy_placement_text, hit_ratio_cast, prose_rule, ranged_slot_cast_ms,
-                        waited_ms)
+                        dummy_placement, dummy_placement_text, hit_ratio_cast, prose_rule, waited_ms)
 from bonus import bonus_band
 from compare import Run, Verdict, missing_measurement
 from hits import creature_fixture, timed
@@ -46,6 +45,7 @@ class CastTimeCutSpec:
     label_suffix: str = ''
     dummy_distance: float | None = None
     target_auras: tuple[tuple[int, int], ...] = ()
+    base_cast_ms: int | None = None
 
 
 def cast_time_label(spec: CastTimeCutSpec) -> str:
@@ -61,9 +61,10 @@ def cast_time_contrast(spec: CastTimeCutSpec) -> str:
 
 
 def cast_time_cut_validate(records: Records, spec: CastTimeCutSpec) -> int:
-    full_ms = facts_of(records, spec.cast_spell).cast_time_ms + ranged_slot_cast_ms(records, spec.cast_spell)
-    if full_ms <= 0:
+    dbc_cast_ms = facts_of(records, spec.cast_spell).cast_time_ms
+    if dbc_cast_ms <= 0:
         raise ValueError(f'{spec.spell} {KIND} needs a cast spell with a cast time; {spec.cast_spell} is instant')
+    full_ms = spec.base_cast_ms if spec.base_cast_ms is not None else dbc_cast_ms
     if not 0 < spec.expected_pct < 100:
         raise ValueError(f'{spec.spell} {KIND} expects a cut between 0 and 100%, not {spec.expected_pct:g}')
     if spec.repeats < MINIMUM_REPEATS:
@@ -131,11 +132,12 @@ def cast_time_cut_scenario(class_file: dict, spec: CastTimeCutSpec) -> tuple[dic
             f'wait ms) before every cast'] if spec.treatment_casts else [])
         + ([f'sets {[list(aura) for aura in spec.treatment_auras]} (spell, stacks) on the caster before every cast']
            if spec.treatment_auras else []))
+    cast_note = f' ({full_ms} ms server baseline cast time)' if spec.base_cast_ms is not None else f' ({full_ms} ms)'
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cast time cut'
                 + (f' {spec.label_suffix}' if spec.label_suffix else ''),
-        'contract': (f'{spec.repeats} casts of {spec.cast_spell} ({full_ms} ms) at the {spec.cast_target} in a '
+        'contract': (f'{spec.repeats} casts of {spec.cast_spell}{cast_note} at the {spec.cast_target} in a '
                      f'control arm, then {spec.repeats} in a treatment arm that {treatment}. Each cast start and '
                      f'every poll of the caster\'s casting state are stamped in game time; a cast ends between its '
                      f'last casting and its first idle poll. The mean treatment end over the mean control end '
@@ -177,6 +179,15 @@ def prior_cast_of(raw) -> PriorCast:
     return PriorCast(int(raw['spell']), raw.get('target', TARGET), int(raw.get('wait_ms', 0)))
 
 
+def base_cast_ms_of(entry: dict) -> int | None:
+    if 'base_cast_ms' not in entry or entry['base_cast_ms'] is None:
+        return None
+    raw = entry['base_cast_ms']
+    if type(raw) is not int or raw <= 0:
+        raise ValueError(f'{entry["spell"]} {KIND} base_cast_ms is a whole number of ms above 0, not {raw!r}')
+    return raw
+
+
 def cast_time_cut_spec(entry: dict) -> CastTimeCutSpec:
     windows = tuple((int(low), int(high)) for low, high in entry['windows'])
     if len(windows) != len(ARMS):
@@ -191,7 +202,7 @@ def cast_time_cut_spec(entry: dict) -> CastTimeCutSpec:
                            tuple(prior_cast_of(raw) for raw in entry.get('treatment_casts', ())),
                            entry.get('label_suffix', ''),
                            None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
-                           target_auras_of(entry))
+                           target_auras_of(entry), base_cast_ms_of(entry))
 
 
 def cast_end_bounds(run: Run, phase: dict) -> tuple[float | None, float | None] | str:

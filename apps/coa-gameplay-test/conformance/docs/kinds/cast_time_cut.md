@@ -21,9 +21,10 @@ leaves its end open on that side: the arm means are then bounded, and the cut ra
 wholly outside the band, else `unmeasured` (widen the window). A recast after an idle poll or a missing read is
 `unmeasured`.
 
-Generation refuses an instant cast spell (a ranged-slot spell counts its 500 ms), a cut outside (0, 100), one repeat,
+Generation refuses an instant cast spell, a non-positive or non-integer `base_cast_ms`, a cut outside (0, 100), one repeat,
 an empty treatment, a target other than the caster or the dummy, and a window that does not hold the expected end
-(the cast time, and the cast time less the cut).
+(the cast time — using optional `base_cast_ms` when the server baseline differs from `/srv/coa/server-data/dbc` due to
+`Auto Shot` haste or `SpellInfoCorrections` — and that cast time less the cut).
 
 The metric `cast_time_casting` is registered as state evidence (`METRIC_EVIDENCE`) with the state promise
 "cast time" (`STATE_PROMISES`). The contrast is `learned` with `treatment_learn`, else `condition`.
