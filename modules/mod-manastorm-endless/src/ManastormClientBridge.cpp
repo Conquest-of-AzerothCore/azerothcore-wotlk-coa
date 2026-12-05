@@ -351,37 +351,43 @@ void ManastormClientBridge::SendState(Player* player, ManastormRun const* run) c
         SendFailed(player);
     }
 
+    ObjectGuid::LowType const characterGuid = player->GetGUID().GetCounter();
+    bool const coaLoot = ManastormRewards::Instance().IsCoALootMode(characterGuid);
+
     uint32 guaranteedCaches = 0;
     float cacheChancePct = 0.0f;
     uint32 cacheItem = 0;
 
     if (active)
     {
-        ManastormRewardStateSnapshot rewardState;
-        std::string rewardError;
+        guaranteedCaches =
+            run->GetBonusCacheCount();
 
-        if (ManastormRewards::Instance()
-            .LoadState(
-                player->GetGUID().GetCounter(),
-                run->GetMode(),
-                run->IsEndgame(),
-                rewardState,
-                rewardError))
+        if (!coaLoot)
         {
-            guaranteedCaches =
-                run->GetBonusCacheCount();
+            ManastormRewardStateSnapshot rewardState;
+            std::string rewardError;
 
-            cacheChancePct =
-                float(
-                    rewardState.CacheChancePct);
-        }
-        else
-        {
-            LOG_ERROR(
-                LOG_FILTER,
-                "Cannot load native Manastorm reward state for {}: {}",
-                player->GetGUID().ToString(),
-                rewardError);
+            if (ManastormRewards::Instance()
+                .LoadCachedState(
+                    characterGuid,
+                    run->GetMode(),
+                    run->IsEndgame(),
+                    rewardState,
+                    rewardError))
+            {
+                cacheChancePct =
+                    float(
+                        rewardState.CacheChancePct);
+            }
+            else
+            {
+                LOG_ERROR(
+                    LOG_FILTER,
+                    "Cannot load native Manastorm reward state for {}: {}",
+                    player->GetGUID().ToString(),
+                    rewardError);
+            }
         }
 
         if (!ManastormRewards::Instance()
@@ -391,7 +397,7 @@ void ManastormClientBridge::SendState(Player* player, ManastormRun const* run) c
                 uint32(
                     player->GetLevel()),
                 cacheItem,
-                player->GetGUID().GetCounter(),
+                characterGuid,
                 uint8(run->GetMode())))
         {
             LOG_ERROR(
@@ -412,7 +418,7 @@ void ManastormClientBridge::SendState(Player* player, ManastormRun const* run) c
 
     ManastormCoALoot::ClientCache const clientCache = ManastormCoALoot::ClientCacheState(
         { cacheItem, cacheChancePct },
-        ManastormRewards::Instance().IsCoALootMode(player->GetGUID().GetCounter()));
+        coaLoot);
     cacheItem = clientCache.Item;
     cacheChancePct = clientCache.ChancePct;
 

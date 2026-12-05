@@ -106,6 +106,7 @@ def check_sources():
     assert 'map->LoadGrid(entrance.position_x, entrance.position_y);' in init_grid
     assert 'if (!map->IsDungeon()) return;' in init_grid
     assert 'sObjectMgr->GetMapObjectGuids(map->GetId(), map->GetSpawnMode())' in init_grid
+    assert 'IsPositionInStagePreloadScope(map->GetId(), entrance, data->posX, data->posY)' in init_grid
     assert 'Acore::ComputeGridCoord(' in init_grid
     assert 'map->IsGridLoaded(anchor.X, anchor.Y)' in init_grid
     assert 'run.EnqueuePreloadGrid(anchor);' in init_grid
@@ -253,6 +254,10 @@ def build_cpp_fixture():
     const_balnazzar = re.search(r'constexpr uint32 NPC_STRATHOLME_BALNAZZAR = [^;]+;', mgr_cpp).group(0)
     const_bal_normal = re.search(r'constexpr uint32 SEGMENT_BALNAZZAR_NORMAL = [^;]+;', mgr_cpp).group(0)
     const_bal_endgame = re.search(r'constexpr uint32 SEGMENT_BALNAZZAR_ENDGAME = [^;]+;', mgr_cpp).group(0)
+    const_map_sm = re.search(r'constexpr uint32 MANASTORM_MAP_SCARLET_MONASTERY = [^;]+;', mgr_cpp).group(0)
+    const_sm_split_x = re.search(r'constexpr float SCARLET_MONASTERY_WING_SPLIT_X = [^;]+;', mgr_cpp).group(0)
+    const_sm_split_y = re.search(r'constexpr float SCARLET_MONASTERY_WING_SPLIT_Y = [^;]+;', mgr_cpp).group(0)
+    sm_scope_fn = method(mgr_cpp, 'bool IsPositionInStagePreloadScope(')
 
     init_grid_fn = method(mgr_cpp, 'void ManastormMgr::InitializeStageGridPreload(')
     advance_grid_fn = method(mgr_cpp, 'void ManastormMgr::AdvanceStageGridPreload(')
@@ -556,6 +561,10 @@ def build_cpp_fixture():
         const_balnazzar,
         const_bal_normal,
         const_bal_endgame,
+        const_map_sm,
+        const_sm_split_x,
+        const_sm_split_y,
+        sm_scope_fn,
         const_grids,
         const_creatures,
         const_range,
@@ -602,6 +611,7 @@ def build_cpp_fixture():
         '    std::unordered_set<ObjectGuid> _scaledStageCreatures;',
         '    std::deque<ObjectGuid> _pendingActivationCreatures;',
         '    std::unordered_set<ObjectGuid> _queuedActivationCreatures;',
+        '    bool _stageCompletionPending = false;',
         '',
         '    ManastormRunState GetState() const { return _state; }',
         '    void SetState(ManastormRunState s) { _state = s; }',
@@ -1064,6 +1074,47 @@ def build_cpp_fixture():
         '    actRun.SetMemberGadgetLoadout(42, ManastormRun::GadgetSlots{ 93300, 0, 93301, 0 });',
         '    assert(*actRun.TryIsGadgetEquipped(42, 93300));',
         '    assert(actRun.IsGadgetEquipped(42, 93301));',
+        '',
+        '    Map smCathedral;',
+        '    smCathedral.mapId = MANASTORM_MAP_SCARLET_MONASTERY;',
+        '    smCathedral.instanceId = 110;',
+        '    smCathedral.spawnMode = 2;',
+        '    smCathedral.dungeon = true;',
+        '    smCathedral.scriptedPrivate = true;',
+        '    uint32 const smKey = ObjectMgr::Key(MANASTORM_MAP_SCARLET_MONASTERY, 2);',
+        '    sObjectMgr->creatures[601] = CreatureData{ 4298, 0, 0, 950.0f, 1390.0f };',
+        '    sObjectMgr->creatures[602] = CreatureData{ 3977, 0, 0, 1150.0f, 1400.0f };',
+        '    sObjectMgr->creatures[603] = CreatureData{ 4287, 0, 0, 260.0f, -340.0f };',
+        '    sObjectMgr->creatures[604] = CreatureData{ 3975, 0, 0, 1838.0f, -428.0f };',
+        '    sObjectMgr->creatures[605] = CreatureData{ 4543, 0, 0, 1797.0f, 1417.0f };',
+        '    sObjectMgr->gameobjects[610] = GameObjectData{ 104591, 1080.0f, 1399.0f };',
+        '    sObjectMgr->gameobjects[611] = GameObjectData{ 101854, 1933.0f, -431.0f };',
+        '    uint32 const smGridEnt = Acore::ComputeGridCoord(884.544f, 1398.94f).GetId();',
+        '    uint32 const smGridCathBoss = Acore::ComputeGridCoord(1150.0f, 1400.0f).GetId();',
+        '    uint32 const smGridLib = Acore::ComputeGridCoord(260.0f, -340.0f).GetId();',
+        '    uint32 const smGridArm = Acore::ComputeGridCoord(1838.0f, -428.0f).GetId();',
+        '    uint32 const smGridGy = Acore::ComputeGridCoord(1797.0f, 1417.0f).GetId();',
+        '    assert(smGridEnt != smGridCathBoss);',
+        '    assert(smGridCathBoss != smGridLib && smGridCathBoss != smGridArm && smGridCathBoss != smGridGy);',
+        '    sObjectMgr->cellsByMapMode[smKey][smGridEnt].creatures = { 601 };',
+        '    sObjectMgr->cellsByMapMode[smKey][smGridCathBoss].creatures = { 602 };',
+        '    sObjectMgr->cellsByMapMode[smKey][smGridCathBoss].gameobjects = { 610 };',
+        '    sObjectMgr->cellsByMapMode[smKey][smGridLib].creatures = { 603 };',
+        '    sObjectMgr->cellsByMapMode[smKey][smGridArm].creatures = { 604 };',
+        '    sObjectMgr->cellsByMapMode[smKey][smGridArm].gameobjects = { 611 };',
+        '    sObjectMgr->cellsByMapMode[smKey][smGridGy].creatures = { 605 };',
+        '    ManastormRun smRun;',
+        '    smRun.SetInstanceId(110);',
+        '    smRun.SetState(ManastormRunState::Preparing);',
+        '    smRun._segment = ManastormSegment{ 532, MANASTORM_MAP_SCARLET_MONASTERY, 2, 2450, 3977 };',
+        '    mgr.InitializeStageGridPreload(&smCathedral, smRun, GameTele{ 884.544f, 1398.94f });',
+        '    assert(smCathedral.IsGridLoaded(884.544f, 1398.94f));',
+        '    assert(smCathedral.IsGridLoaded(1150.0f, 1400.0f));',
+        '    assert(!smCathedral.IsGridLoaded(260.0f, -340.0f));',
+        '    assert(!smCathedral.IsGridLoaded(1838.0f, -428.0f));',
+        '    assert(!smCathedral.IsGridLoaded(1797.0f, 1417.0f));',
+        '    assert(!smRun.HasPendingPreloadGrids());',
+        '    assert(IsPositionInStagePreloadScope(48, GameTele{ -150.0f, -150.0f }, -10000.0f, -10000.0f));',
         '',
         '    return 0;',
         '}',
