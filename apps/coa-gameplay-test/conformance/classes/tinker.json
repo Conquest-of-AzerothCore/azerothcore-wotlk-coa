@@ -3931,6 +3931,79 @@
       "learn": [
         706680
       ]
+    },
+    {
+      "spell": 706692,
+      "name": "Molten Grenade Turret (Upgrade! claim: Molten Grenade periodic attack power term 0.085 x AP over $706694d)",
+      "kind": "metric_delta",
+      "variant": "grenade_ap",
+      "label_suffix": "grenade_ap",
+      "quote": "plus an additional ${$706694m2+$706694ppl2+$spfi*.15+$AP*0.085} Fire Damage over $706694d.",
+      "trigger_spell": 800349,
+      "gate_spell": 800349,
+      "target": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706694,
+        "caster_entry": 50046,
+        "target": "dummy",
+        "periodic": true,
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 706694,
+          "caster_entry": 50046,
+          "target": "dummy",
+          "periodic": true,
+          "critical": false
+        }
+      },
+      "phase_since": true,
+      "setup_casts": [
+        500470,
+        547209,
+        500239
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          10031,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          10031,
+          0,
+          1500
+        ]
+      ],
+      "dummy_distance": 8,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "before_expected": 60,
+      "expected": 102.5,
+      "expected_gain": 42.5,
+      "tolerance": 2,
+      "void_on_cast_failure": true,
+      "observe_source": "Molten Grenade 706694 (Spell.dbc /srv/coa/server-data/dbc): Effect[1] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 500, DurationIndex 65 = 1500 ms, AttributesEx5 0, so 3 ticks per application ($706694d). The Upgrade! 800349 tooltip (Molten Grenade Turret 706692's Description, pulled by @s:706692:0@) states the attack power term as a total over the duration: $AP*0.085, i.e. 0.085/3 of the attack power per tick (fix note F-tk-1, mentor M-2-1). The server adds the term to each tick in tinker_scaling ModifySpellEffectBaseValue from the owner's attack power (TinkerCoefficients row 706694 effect 1). Setup (tinker-upgrade-grenade-turret-9951.json): Deconstruct Sentry Turret 500470 removes a previous turret, Bomb Toss 547209 at the dummy sets the Tinker focus target, Build: Sentry Turret 500239 raises turret 50046; Upgrade! 800349 then makes it fire Molten Grenade at the dummy. Spell penetration 823764 on the caster (the turret inherits its owner's penetration, Unit::GetEffectiveResistChance), non-critical ticks only. Each phase reads the periodic damage per tick of the turret's 706694 on the dummy (spell_damage_total over spell_damage_count, periodic, caster_entry 50046) from its own Upgrade! cast (phase_since). The treatment phase adds QA Test +1000 Melee and Ranged AP 10031 with effect 0 set to 1500 (aura 99, flat melee attack power). Stated per-tick gain: 0.085 x 1500 / 3 = 42.5, i.e. 127.5 per application of 3 ticks; tolerance 2 for the integer truncation of the tick amount. The turret's ticks carry no damage-done factor: the first prove read 103 per tick at attack power 285, the effect value int(95 + 285 x 0.085/3) with no x0.8 of the player's class tuning 887016. The code before F-tk-1 divided the total by 4: 0.02125 x 1500 = 31.9 per tick. The before reading must reach 60 (base $706694m2+$706694ppl2 = 95 per tick at level 60)."
     }
   ],
   "player_observations": [],

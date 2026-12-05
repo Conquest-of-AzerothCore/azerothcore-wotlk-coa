@@ -85,7 +85,7 @@ an all-rank scaling fix from this inconsistency.
   Retained augmentation and Combustion coefficients are unchanged.
 - The highest recovered Rocket Launcher rank adds 0.45 Fire SP to the child's 0.35 for 0.8 total.
   Other recovered ranks retain 0.35. Crash Site's malformed `AP+.1` term is interpreted as 0.1 AP.
-  Molten Thrower's total 0.15 Fire SP + 0.085 AP is divided across its four periodic ticks.
+  Molten Grenade 706694's total 0.15 Fire SP + 0.085 AP is divided across its three periodic ticks.
 - Device scaling inherits 30% owner Stamina and Intellect; health is 35 per level + 10 per Stamina,
   mana 15 per level + 15 per Intellect, AP 40% RAP + 40% Intellect, armor half the owner's armor,
   and base weapon damage one to 1.5 times level. Refresh preserves health/mana fractions. These are
