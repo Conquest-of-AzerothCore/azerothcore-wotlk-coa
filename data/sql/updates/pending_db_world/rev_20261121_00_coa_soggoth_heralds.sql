@@ -42,20 +42,9 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
   `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `MovementType`) VALUES
 (9781603, 978077, 883, 10238, 10238, 15, 1, 4405.5, 264.3, 83.0, 0, 300, 0, 0);
 
--- Psychophages use the model the client gives them, at its own scale (Creature.dbc).
+-- The models the client gives these creatures their own scale (Creature.dbc): no extra scale on top.
+UPDATE `creature_template_model` SET `CreatureDisplayID` = 5965, `DisplayScale` = 1 WHERE `CreatureID` = 64600;
 UPDATE `creature_template_model` SET `CreatureDisplayID` = 92610, `DisplayScale` = 1 WHERE `CreatureID` = 454004;
 
--- Psychophages show ?? like the boss: his level and the boss rank.
-UPDATE `creature_template` SET `minlevel` = 63, `maxlevel` = 63, `rank` = 3 WHERE `entry` = 454004;
-
--- Heralds cannot be crowd-controlled or silenced (no interrupt bit, so kicks still work): the mechanics of -294
--- without its arcane school immunity.
-UPDATE `creature_template` SET `CreatureImmunitiesId` = -292 WHERE `entry` IN (64606, 64607, 64608);
-
--- Void rifts: the big one opens where he stands, the small ones let the Psychophages out.
-INSERT INTO `gameobject_template` (`entry`, `type`, `displayId`, `name`, `size`) VALUES
-(978100, 5, 138016, 'Void Rift', 3),
-(978101, 5, 138016, 'Small Void Rift', 1)
-ON DUPLICATE KEY UPDATE `type` = VALUES(`type`), `displayId` = VALUES(`displayId`), `name` = VALUES(`name`),
-  `size` = VALUES(`size`);
-
+-- Psychophages are level 61.
+UPDATE `creature_template` SET `minlevel` = 61, `maxlevel` = 61 WHERE `entry` = 454004;
