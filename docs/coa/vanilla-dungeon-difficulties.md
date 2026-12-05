@@ -123,6 +123,28 @@ another spell is in progress is retried. Ascension spell effect 174 deals a perc
 Instance doors on these maps open without a key or lockpicking. Scripted doors keep opening through their
 events. `CoA.BossProbe.Enable` (default off) logs boss spell damage before multipliers for tuning.
 
+## Dungeon modes
+
+Manastorm floors load a dungeon at its Normal spawn mode, so the spawn mode alone cannot tell them apart.
+`DungeonMode::Of` (`src/server/game/Maps/DungeonMode.h`) names the mode of a map: Manastorm for a scripted private
+instance, otherwise Normal, Heroic or Mythic from the spawn mode. Mythic+ counts as Mythic. The shared dungeon boss
+tables carry a mode mask (1 Normal, 2 Heroic, 4 Mythic, 8 Manastorm, 15 every mode), so a fix made for one mode does
+not reach the others:
+
+| Table | Column | Default | Effect |
+|---|---|---|---|
+| `coa_dungeon_boss_kit` | `modes` | 15 | the row casts only on these modes |
+| `coa_boss_leash` | `modes` | 6 | the boss resets when it leaves its area on these modes |
+| `coa_boss_leash` | `target_modes` | 0 | it also resets when its target leaves the area on these modes |
+| `coa_dungeon_spell_reach` | `modes` | 15 | the range and line-of-sight correction holds on these modes |
+| `coa_dungeon_boss_control` | `modes` | 15 | the boss's control rules hold on these modes |
+
+`coa_dungeon_boss_control.rules` is 1 to spare tanks and healers, 2 to spare a player who fights the boss alone, 3 for
+both. A boss without a `coa_dungeon_boss_control` row spares tanks and healers on every mode. A spell reach row for every
+mode changes the spell when spells load; a row for some modes keeps the shorter range on the spell, so creature AI
+casts from close enough everywhere, and applies the longer range and the line of sight requirement per cast on its
+modes. The `dungeon_mode` harness checks the mode rules.
+
 ## Heroic and Mythic difficulty settings
 
 `CoA.DungeonDifficulty.Heroic.Health`, `.PhysicalDamage` and `.MagicDamage` in `coa.conf`, and the matching
