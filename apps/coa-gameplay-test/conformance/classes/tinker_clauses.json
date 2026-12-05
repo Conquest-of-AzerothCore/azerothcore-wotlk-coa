@@ -9,8 +9,13 @@
   {
     "spell": 92138,
     "clause": "Dealing direct Fire damage now applies Napalm to your target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92138 behaviour_metric_delta napalm_apply"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 92138,
@@ -47,14 +52,24 @@
   {
     "spell": 92140,
     "clause": "Teaches you Build: ZIGGI-6K.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92140 behaviour_metric_delta teaches_ziggi"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 92140,
     "clause": "Build ZIGGI-6K, the latest in regenerative technology, to aid you in healing allies until dismissed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92140 behaviour_metric_delta until_dismissed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3"
   },
   {
     "spell": 92141,
@@ -171,8 +186,13 @@
   {
     "spell": 300877,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300877 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 300877,
@@ -383,14 +403,24 @@
   {
     "spell": 500600,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500600 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 500600,
     "clause": "10 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500600 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 500600,
@@ -416,9 +446,16 @@
     "labels": [
       "502537 effect_value e0 #0",
       "502537 aura_amount e0 #0",
-      "502537 effect_value #3"
+      "502537 effect_value #3",
+      "502537 behaviour_dispel_count cleanse_1500 no_cast disease",
+      "502537 behaviour_dispel_count cleanse_1500 no_cast poison",
+      "502537 behaviour_dispel_count cleanse_1500 cast disease",
+      "502537 behaviour_dispel_count cleanse_1500 cast poison"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "d3"
   },
   {
     "spell": 502537,
@@ -426,9 +463,28 @@
     "labels": [
       "502537 aura_amplitude_ms #1",
       "502537 aura_duration_ms #2",
-      "502537 effect_value #4"
+      "502537 effect_value #4",
+      "502537 behaviour_dispel_count cleanse_1300 no_cast disease",
+      "502537 behaviour_dispel_count cleanse_1300 no_cast poison",
+      "502537 behaviour_dispel_count cleanse_1300 cast disease",
+      "502537 behaviour_dispel_count cleanse_1300 cast poison",
+      "502537 behaviour_dispel_count cleanse_1500 no_cast disease",
+      "502537 behaviour_dispel_count cleanse_1500 no_cast poison",
+      "502537 behaviour_dispel_count cleanse_1500 cast disease",
+      "502537 behaviour_dispel_count cleanse_1500 cast poison",
+      "502537 behaviour_dispel_count cleanse_4200 no_cast disease",
+      "502537 behaviour_dispel_count cleanse_4200 no_cast poison",
+      "502537 behaviour_dispel_count cleanse_4200 cast disease",
+      "502537 behaviour_dispel_count cleanse_4200 cast poison",
+      "502537 behaviour_dispel_count cleanse_4500 no_cast disease",
+      "502537 behaviour_dispel_count cleanse_4500 no_cast poison",
+      "502537 behaviour_dispel_count cleanse_4500 cast disease",
+      "502537 behaviour_dispel_count cleanse_4500 cast poison"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "d3"
   },
   {
     "spell": 502537,
@@ -465,18 +521,26 @@
     "spell": 503550,
     "clause": "Increases the damage of Sticky Bomb Explosions by $s1%.",
     "labels": [
-      "503550 effect_value e0 #0"
+      "503550 behaviour_hit_ratio sticky_explosion"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 503552,
     "clause": "Direct healing critical strikes now increase the healing done by your next Repair Shot or Emergency Heal by $503553s1% for $503553d.",
     "labels": [
       "503552 effect_value 503553e0 #0",
-      "503552 spell_duration 503553 #1"
+      "503552 spell_duration 503553 #1",
+      "503552 trigger_count 574152",
+      "503552 trigger_count 802691"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3"
   },
   {
     "spell": 503568,
@@ -767,9 +831,12 @@
     "spell": 520131,
     "clause": "Increases your Fire spell power by $s1% of Agility.",
     "labels": [
-      "520131 effect_value e0 #0"
+      "520131 behaviour_metric_delta fire_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 520445,
@@ -829,9 +896,12 @@
     "spell": 520811,
     "clause": "Increases your and your summons Fire Damage dealt by $s1%.",
     "labels": [
-      "520811 effect_value e0 #0"
+      "520811 behaviour_hit_ratio bomb_toss"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 520876,
@@ -966,9 +1036,12 @@
     "spell": 560593,
     "clause": "Increases the attack power of all party and raid members $s1%.",
     "labels": [
-      "560593 effect_value e0 #0"
+      "560593 behaviour_metric_delta attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 560593,
@@ -980,9 +1053,12 @@
     "spell": 560593,
     "clause": "In addition, increases your ranged attack power by $s3%.",
     "labels": [
-      "560593 effect_value e2 #1"
+      "560593 behaviour_metric_delta ranged_attack_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 560734,
@@ -1173,8 +1249,13 @@
   {
     "spell": 560791,
     "clause": "Your Zap! is now guaranteed to critically strike allies affected by Nanobots.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560791 behaviour_hit_ratio zap_nanobots_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3"
   },
   {
     "spell": 561341,
@@ -1450,8 +1531,13 @@
   {
     "spell": 681298,
     "clause": "Scales with modifiers to Repair Shot.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "681298 behaviour_hit_ratio over_repaired"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3"
   },
   {
     "spell": 680200,
@@ -1838,8 +1924,14 @@
   {
     "spell": 705811,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705811 behaviour_hit_ratio no_stack",
+      "705811 behaviour_hit_ratio partner_alone"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c3"
   },
   {
     "spell": 705811,
@@ -2191,9 +2283,12 @@
     "spell": 707252,
     "clause": "Increases the range of Rocket Launcher by $s1 yds.",
     "labels": [
-      "707252 effect_value e0 #0"
+      "707252 behaviour_metric_delta range"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 707253,
@@ -2345,9 +2440,12 @@
     "spell": 707262,
     "clause": "Your Sticky Bomb Explosions and Spider Bomb now deal $s1% increased damage when it strikes only 1 target.",
     "labels": [
-      "707262 effect_value e0 #0"
+      "707262 behaviour_hit_ratio sticky_explosion"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 707265,
@@ -2370,9 +2468,12 @@
     "spell": 707269,
     "clause": "Increases the damage of Scrap Shot by $s1%",
     "labels": [
-      "707269 effect_value e0 #0"
+      "707269 behaviour_hit_ratio scrap_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707269,
@@ -2512,9 +2613,12 @@
     "spell": 707841,
     "clause": "Increases the damage of Scrap Shot by $s1%",
     "labels": [
-      "707841 effect_value e0 #0"
+      "707841 behaviour_hit_ratio scrap_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 707841,
@@ -2758,22 +2862,36 @@
   {
     "spell": 801801,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801801 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 801801,
     "clause": "15 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801801 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 801801,
     "clause": "Throw down a restorative beacon for $d which projects a field that heals raid",
     "labels": [
-      "801801 aura_duration_ms #0"
+      "801801 aura_duration_ms #0",
+      "801801 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 801801,
@@ -2794,9 +2912,13 @@
     "spell": 801801,
     "clause": "@ext:Shares a cooldown with other Beacons:ext@",
     "labels": [
-      "801801 effect_value #3"
+      "801801 effect_value #3",
+      "801801 behaviour_metric_delta shared_pool"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 502561,
@@ -3448,9 +3570,13 @@
     "spell": 807723,
     "clause": "Build a Noise Box for $d that periodically unleashes screeching noise on nearby enemies,",
     "labels": [
-      "807723 aura_duration_ms #0"
+      "807723 aura_duration_ms #0",
+      "807723 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 807723,
