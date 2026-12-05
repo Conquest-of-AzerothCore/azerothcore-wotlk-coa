@@ -161,33 +161,44 @@ void WorldState::LoadWorldStates()
 // Setting a worldstate will save it to DB
 void WorldState::setWorldState(uint32 index, uint64 timeValue)
 {
-    auto const& it = _worldstates.find(index);
-    if (it != _worldstates.end() && it->second == timeValue)
-        return;
-
     // Crossrealm nodes must not persist worldstates: their CharacterDatabase is
     // the routing proxy and the write would land in an arbitrary realm DB. The
     // in-memory value still has to be updated so read-modify-write users
     // (e.g. the Wintergrasp clock) keep working.
-    if (!sToCloud9Sidecar->IsCrossrealm())
+    if (sToCloud9Sidecar->IsCrossrealm())
     {
-        if (it != _worldstates.end())
-        {
-            CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_UPD_WORLDSTATE);
-            stmt->SetData(0, uint32(timeValue));
-            stmt->SetData(1, index);
-            CharacterDatabase.Execute(stmt);
-        }
-        else
-        {
-            CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_INS_WORLDSTATE);
-            stmt->SetData(0, index);
-            stmt->SetData(1, uint32(timeValue));
-            CharacterDatabase.Execute(stmt);
-        }
+        _worldstates[index] = timeValue;
+        return;
     }
 
+    auto const it = _worldstates.find(index);
+    if (it != _worldstates.end() && it->second == timeValue)
+    {
+        auto const write = _worldStateWrites.find(index);
+        if (write == _worldStateWrites.end() || write->second.wait_for(std::chrono::seconds(0)) != std::future_status::ready)
+            return;
+
+        bool const persisted = write->second.get();
+        _worldStateWrites.erase(write);
+        if (persisted)
+            return;
+    }
+
+    CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_UPSERT_WORLDSTATE);
+    stmt->SetData(0, index);
+    stmt->SetData(1, uint32(timeValue));
+    stmt->SetData(2, uint32(timeValue));
+
+    auto transaction = CharacterDatabase.BeginTransaction();
+    transaction->Append(stmt);
+    _worldStateWrites[index] = CharacterDatabase.AsyncCommitTransaction(transaction).m_future;
     _worldstates[index] = timeValue;
+}
+
+void WorldState::clearWorldStateIfPresent(uint32 index)
+{
+    if (_worldstates.contains(index))
+        setWorldState(index, 0);
 }
 
 uint64 WorldState::getWorldState(uint32 index) const

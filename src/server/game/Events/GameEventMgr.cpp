@@ -1281,8 +1281,7 @@ uint32 GameEventMgr::Update()                               // return the next e
         else
         {
             // If event is inactive, periodically clean up its worldstate
-            if (sWorldState->getWorldState(itr) != 0)
-                sWorldState->setWorldState(itr, 0);
+            sWorldState->clearWorldStateIfPresent(itr);
 
             if (IsActiveEvent(itr))
             {

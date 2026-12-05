@@ -15,7 +15,8 @@ method = runpy.run_path(str(HERE.parent / 'client_compat/run.py'))['method']
 
 HAS_HOOKS_RE = re.compile(
     r'\bbool\s+HasGameEventHooks\s*\(\s*\)\s*const\s+(?:noexcept\s+)?'
-    r'(?:override(?:\s+final)?|final(?:\s+override)?)\b'
+    r'(?:override(?:\s+final)?|final(?:\s+override)?)\s*\{'
+    r'\s*return\s+(?:true|mScript\s*\.\s*HasGameEventHooks\s*\(\s*\))\s*;\s*\}'
 )
 
 CLASS_DEF_RE = re.compile(
@@ -210,6 +211,17 @@ def test_override_scanner():
     assert len(found) == 1 and found[0][1] == 'BadAI'
     assert HAS_HOOKS_RE.search(found[0][2]) is None
 
+    opted_out = (
+        'class OptedOutAI : public UnitAI {\n'
+        'public:\n'
+        '    void sOnGameEvent(bool, uint16) override {}\n'
+        '    bool HasGameEventHooks() const override { return false; }\n'
+        '};\n'
+    )
+    found = find_game_event_override_classes_in_text('test/OptedOut.h', opted_out)
+    assert len(found) == 1 and found[0][1] == 'OptedOutAI'
+    assert HAS_HOOKS_RE.search(found[0][2]) is None
+
     no_override_kw = (
         'class AC_GAME_API TrickyAI : public UnitAI {\n'
         '    class Player;\n'
@@ -301,7 +313,7 @@ def check_sources():
     assert {'SmartAI', 'SmartGameObjectAI', 'npc_cameron'}.issubset(override_names)
     for rel_path, class_name, class_body in overrides:
         assert HAS_HOOKS_RE.search(class_body) is not None, (
-            f'{class_name} in {rel_path} overrides game event hook without valid HasGameEventHooks() const override'
+            f'{class_name} in {rel_path} overrides game event hook without opting in through HasGameEventHooks()'
         )
 
     smart_ai_h = (SERVER_GAME / 'AI/SmartScripts/SmartAI.h').read_text(encoding='utf-8')
@@ -413,18 +425,10 @@ def check_sources():
     assert 'SnapshotGameEventSubscribers(' in run_sai
     assert 'GetObjectsStore' not in run_sai
     ge_update = normalize(method(ge_cpp, 'uint32 GameEventMgr::Update()'))
-    assert re.search(
-        r'if\s*\(\s*sWorldState->getWorldState\(\s*itr\s*\)\s*!=\s*0\s*\)\s*(?:\{\s*)?'
-        r'sWorldState->setWorldState\(\s*itr\s*,\s*0\s*\)\s*;',
-        ge_update,
-    )
-
-    ws_cpp = (SERVER_GAME / 'World/WorldState.cpp').read_text(encoding='utf-8')
-    set_ws = normalize(method(ws_cpp, 'void WorldState::setWorldState(uint32 index, uint64 timeValue)'))
-    assert re.search(
-        r'if\s*\(\s*it\s*!=\s*_worldstates\.end\(\)\s*&&\s*it->second\s*==\s*timeValue\s*\)\s*return\s*;',
-        set_ws,
-    )
+    assert 'sWorldState->clearWorldStateIfPresent(itr);' in ge_update
+    assert 'sWorldState->getWorldState(itr)' not in ge_update
+    ge_stop = normalize(method(ge_cpp, 'void GameEventMgr::StopEvent(uint16 eventId, bool overwrite)'))
+    assert 'sWorldState->setWorldState(eventId, 0);' in ge_stop
 
 
 def build_cpp_fixture():
@@ -449,15 +453,19 @@ def build_cpp_fixture():
         method(smart_script_cpp, 'void SmartScript::InstallEvents()'),
         method(ge_cpp, 'void GameEventMgr::RunSmartAIScripts(uint16 eventId, bool activate)'),
         method(ws_cpp, 'void WorldState::setWorldState(uint32 index, uint64 timeValue)'),
+        method(ws_cpp, 'void WorldState::clearWorldStateIfPresent(uint32 index)'),
         method(ws_cpp, 'uint64 WorldState::getWorldState(uint32 index) const'),
     ])
 
     parts = [
         '#include <cassert>',
+        '#include <chrono>',
         '#include <cstdint>',
         '#include <functional>',
+        '#include <future>',
         '#include <limits>',
         '#include <map>',
+        '#include <memory>',
         '#include <mutex>',
         '#include <thread>',
         '#include <unordered_map>',
@@ -784,40 +792,49 @@ def build_cpp_fixture():
         'static SidecarStub gSidecar;',
         'static SidecarStub* const sToCloud9Sidecar = &gSidecar;',
         '',
-        'enum CharacterStatements',
-        '{',
-        '    CHAR_UPD_WORLDSTATE = 1,',
-        '    CHAR_INS_WORLDSTATE = 2',
-        '};',
+        'enum CharacterStatements { CHAR_UPSERT_WORLDSTATE };',
         '',
         'struct CharacterDatabasePreparedStatement',
         '{',
-        '    CharacterStatements id{};',
-        '    uint32 col0 = 0;',
-        '    uint32 col1 = 0;',
-        '    void SetData(uint8 idx, uint32 val)',
-        '    {',
-        '        if (idx == 0)',
-        '            col0 = val;',
-        '        else if (idx == 1)',
-        '            col1 = val;',
-        '    }',
+        '    uint32 data[3]{};',
+        '    void SetData(uint8 idx, uint32 val) { data[idx] = val; }',
         '};',
+        '',
+        'struct TransactionStub',
+        '{',
+        '    std::unique_ptr<CharacterDatabasePreparedStatement> statement;',
+        '    void Append(CharacterDatabasePreparedStatement* stmt) { statement.reset(stmt); }',
+        '};',
+        '',
+        'using TransactionFuture = std::future<bool>;',
         '',
         'struct CharacterDbStub',
         '{',
-        '    struct Record { CharacterStatements id; uint32 col0; uint32 col1; };',
-        '    std::vector<Record> executed;',
-        '    CharacterDatabasePreparedStatement* GetPreparedStatement(CharacterStatements id)',
+        '    struct Write { uint32 index; uint32 insertValue; uint32 updateValue; std::promise<bool> result; };',
+        '    std::vector<Write> writes;',
+        '    std::map<uint32, uint32> persisted;',
+        '    CharacterDatabasePreparedStatement* GetPreparedStatement(CharacterStatements)',
         '    {',
-        '        auto* stmt = new CharacterDatabasePreparedStatement();',
-        '        stmt->id = id;',
-        '        return stmt;',
+        '        return new CharacterDatabasePreparedStatement();',
         '    }',
-        '    void Execute(CharacterDatabasePreparedStatement* stmt)',
+        '    std::shared_ptr<TransactionStub> BeginTransaction() { return std::make_shared<TransactionStub>(); }',
+        '    struct CommitResult { TransactionFuture m_future; };',
+        '    CommitResult AsyncCommitTransaction(std::shared_ptr<TransactionStub> const& transaction)',
         '    {',
-        '        executed.push_back({ stmt->id, stmt->col0, stmt->col1 });',
-        '        delete stmt;',
+        '        auto const& data = transaction->statement->data;',
+        '        writes.push_back({ data[0], data[1], data[2], {} });',
+        '        return { writes.back().result.get_future() };',
+        '    }',
+        '    void Complete(bool success)',
+        '    {',
+        '        auto& write = writes.back();',
+        '        if (success)',
+        '        {',
+        '            auto [it, inserted] = persisted.try_emplace(write.index, write.insertValue);',
+        '            if (!inserted)',
+        '                it->second = write.updateValue;',
+        '        }',
+        '        write.result.set_value(success);',
         '    }',
         '};',
         'static CharacterDbStub CharacterDatabase;',
@@ -825,7 +842,9 @@ def build_cpp_fixture():
         'struct WorldState',
         '{',
         '    std::map<uint32, uint64> _worldstates;',
+        '    std::map<uint32, TransactionFuture> _worldStateWrites;',
         '    void setWorldState(uint32 index, uint64 timeValue);',
+        '    void clearWorldStateIfPresent(uint32 index);',
         '    uint64 getWorldState(uint32 index) const;',
         '};',
         '',
@@ -1019,48 +1038,53 @@ def build_cpp_fixture():
         '    }',
         '',
         '    gSidecar.crossrealm = false;',
-        '    CharacterDatabase.executed.clear();',
+        '    auto& db = CharacterDatabase;',
         '    WorldState ws;',
-        '    ws._worldstates[10] = 0;',
-        '    ws._worldstates[20] = 1234;',
+        '    ws._worldstates = {{ 10, 0 }, { 20, 1234 }};',
+        '    db.persisted = {{ 10, 0 }, { 20, 1234 }};',
         '    for (uint32 evt : { 10u, 20u, 30u })',
-        '        if (ws.getWorldState(evt) != 0)',
-        '            ws.setWorldState(evt, 0);',
-        '    assert(CharacterDatabase.executed.size() == 1);',
-        '    assert(CharacterDatabase.executed[0].id == CHAR_UPD_WORLDSTATE);',
-        '    assert(CharacterDatabase.executed[0].col0 == 0 && CharacterDatabase.executed[0].col1 == 20);',
-        '    for (uint32 evt : { 10u, 20u, 30u })',
-        '        if (ws.getWorldState(evt) != 0)',
-        '            ws.setWorldState(evt, 0);',
-        '    assert(CharacterDatabase.executed.size() == 1);',
+        '        ws.clearWorldStateIfPresent(evt);',
+        '    assert(db.writes.size() == 1 && ws.getWorldState(20) == 0);',
+        '    assert(!ws._worldstates.contains(30));',
+        '    ws.setWorldState(20, 0);',
+        '    assert(db.writes.size() == 1);',
+        '    db.Complete(false);',
+        '    assert(db.persisted.at(20) == 1234);',
+        '    ws.clearWorldStateIfPresent(20);',
+        '    assert(db.writes.size() == 2);',
+        '    db.Complete(false);',
+        '    ws.setWorldState(20, 0);',
+        '    assert(db.writes.size() == 3);',
+        '    db.Complete(true);',
+        '    assert(db.persisted.at(20) == 0);',
+        '    ws.clearWorldStateIfPresent(20);',
+        '    ws.setWorldState(20, 0);',
+        '    assert(db.writes.size() == 3);',
         '',
         '    ws.setWorldState(99, 0);',
-        '    assert(CharacterDatabase.executed.size() == 2);',
-        '    assert(CharacterDatabase.executed[1].id == CHAR_INS_WORLDSTATE);',
-        '    assert(CharacterDatabase.executed[1].col0 == 99 && CharacterDatabase.executed[1].col1 == 0);',
-        '    ws.setWorldState(99, 0);',
-        '    assert(CharacterDatabase.executed.size() == 2);',
+        '    db.Complete(false);',
+        '    ws.clearWorldStateIfPresent(99);',
+        '    db.Complete(true);',
+        '    assert(db.persisted.at(99) == 0 && db.writes.size() == 5);',
         '',
         '    uint64 const hi1 = (uint64(1) << 32) | 5ULL;',
         '    uint64 const hi2 = (uint64(2) << 32) | 5ULL;',
         '    ws.setWorldState(105, hi1);',
         '    assert(ws.getWorldState(105) == hi1);',
-        '    assert(CharacterDatabase.executed.size() == 3);',
-        '    assert(CharacterDatabase.executed[2].id == CHAR_INS_WORLDSTATE);',
-        '    assert(CharacterDatabase.executed[2].col0 == 105 && CharacterDatabase.executed[2].col1 == 5);',
+        '    db.Complete(true);',
+        '    assert(db.persisted.at(105) == 5);',
         '    ws.setWorldState(105, hi1);',
-        '    assert(CharacterDatabase.executed.size() == 3);',
+        '    assert(db.writes.size() == 6);',
         '    ws.setWorldState(105, hi2);',
-        '    assert(ws.getWorldState(105) == hi2);',
-        '    assert(CharacterDatabase.executed.size() == 4);',
-        '    assert(CharacterDatabase.executed[3].id == CHAR_UPD_WORLDSTATE);',
-        '    assert(CharacterDatabase.executed[3].col0 == 5 && CharacterDatabase.executed[3].col1 == 105);',
+        '    assert(ws.getWorldState(105) == hi2 && db.writes.size() == 7);',
+        '    db.Complete(true);',
+        '    assert(db.persisted.at(105) == 5);',
         '',
         '    gSidecar.crossrealm = true;',
         '    ws.setWorldState(99, 555);',
-        '    assert(CharacterDatabase.executed.size() == 4 && ws.getWorldState(99) == 555);',
-        '    ws.setWorldState(99, 555);',
-        '    assert(CharacterDatabase.executed.size() == 4 && ws.getWorldState(99) == 555);',
+        '    assert(db.writes.size() == 7 && ws.getWorldState(99) == 555);',
+        '    ws.clearWorldStateIfPresent(99);',
+        '    assert(db.writes.size() == 7 && ws.getWorldState(99) == 0);',
         '    return 0;',
         '}',
     ]
