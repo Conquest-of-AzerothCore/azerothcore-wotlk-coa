@@ -501,6 +501,56 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "560593 Effect[1] aura 167 +5% and Effect[2] aura 167 +3% ($s3) ranged attack power percent; reference ranged attack power 236, expected 236 x 1.05 x 1.03 = 255.2 (additive 254.9, inside the tolerance)."
+    },
+    {
+      "spell": 707252,
+      "name": "Mega Scope (Rocket Launcher range +10 yd)",
+      "kind": "metric_delta",
+      "variant": "range",
+      "label_suffix": "range",
+      "quote": "Increases the range of Rocket Launcher by $s1 yds.",
+      "trigger_spell": 547209,
+      "gate_spell": 707252,
+      "target": "caster",
+      "metric": "spell_max_range",
+      "fields": {
+        "spell": 500235
+      },
+      "before_expected": 35,
+      "expected": 45,
+      "expected_gain": 10,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707252 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (MiscValue 5) BasePoints 9 + 1 = 10 yd ($s1), class mask word 0 67108864 = SpellFamilyFlags[0] of Rocket Launcher 500235 (RangeIndex 114 = 35 yd, existing scenario tinker-w1-firearms-scopes)."
+    },
+    {
+      "spell": 92138,
+      "name": "Napalm (a direct Fire hit applies a Napalm stack)",
+      "kind": "metric_delta",
+      "variant": "napalm_apply",
+      "label_suffix": "napalm_apply",
+      "quote": "Dealing direct Fire damage now applies Napalm to your target.",
+      "trigger_spell": 547209,
+      "gate_spell": 92138,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805315,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.5,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "observe_source": "92138 Napalm: AscensionTinkerEvents.cpp applies Napalm 805315 on a direct Fire hit (code observation, not an expectation); the dummy's 805315 stacks are read after one Bomb Toss 547209 (Fire, direct) with 92138 unlearned (0) and learned (1).",
+      "measure_actor": "dummy",
+      "relocate_before_trigger": {
+        "dx": -8
+      }
     }
   ],
   "player_observations": [],
