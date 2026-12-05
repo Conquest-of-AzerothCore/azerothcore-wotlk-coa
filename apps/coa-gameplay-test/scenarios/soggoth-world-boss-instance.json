@@ -219,8 +219,8 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64606,
-      "kill": true,
-      "radius": 60
+      "radius": 60,
+      "damage_pct": 99
     },
     {
       "action": "assert",
@@ -283,7 +283,7 @@
       "actor": "raider",
       "entry": 64606,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -302,7 +302,7 @@
       "actor": "raider",
       "entry": 64607,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -321,7 +321,7 @@
       "actor": "raider",
       "entry": 64608,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -475,7 +475,7 @@
       "actor": "raider",
       "entry": 64606,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -486,7 +486,7 @@
       "actor": "raider",
       "entry": 64607,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -497,7 +497,7 @@
       "actor": "raider",
       "entry": 64608,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",

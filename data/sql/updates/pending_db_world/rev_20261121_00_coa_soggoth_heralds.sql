@@ -42,8 +42,7 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
   `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `MovementType`) VALUES
 (9781603, 978077, 883, 10238, 10238, 15, 1, 4405.5, 264.3, 83.0, 0, 300, 0, 0);
 
--- The models the client gives these creatures their own scale (Creature.dbc): no extra scale on top.
-UPDATE `creature_template_model` SET `CreatureDisplayID` = 5965, `DisplayScale` = 1 WHERE `CreatureID` = 64600;
+-- Psychophages use the model the client gives them, at its own scale (Creature.dbc).
 UPDATE `creature_template_model` SET `CreatureDisplayID` = 92610, `DisplayScale` = 1 WHERE `CreatureID` = 454004;
 
 -- Psychophages show ?? like the boss: his level and the boss rank.
