@@ -839,6 +839,49 @@
         "flag": "forward"
       },
       "observe_source": "680975 Gear Grind 504594 tooltip 'Usable while moving.': the channel is cast while the caster moves forward (set_moving) and still completes all 4 tosses (Scrap 20 -> 24)."
+    },
+    {
+      "spell": 504525,
+      "name": "Cogmaster (50% chance on ranged critical strikes to generate 3 Scrap)",
+      "kind": "flat_chance_rate",
+      "variant": "scrap_rate",
+      "label_suffix": "scrap_rate",
+      "quote": "and gives ranged critical strikes a $h% chance to generate 3 Scrap.",
+      "chance_pct": 50,
+      "talents": [
+        504525
+      ],
+      "learn": [
+        500561
+      ],
+      "trigger_spell": 500561,
+      "trigger_target": "dummy",
+      "cast_power": 1740,
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 3100
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 500561,
+        "target": "dummy",
+        "critical": true
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 706535
+      },
+      "cycles": 810,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 24,
+      "player_ratings": {
+        "ranged_crit_rating": 100000
+      },
+      "observe_source": "504525 Cogmaster ProcChance 50 ($h); ClassMechanics26To32.cpp:80-86 rolls roll_chance_i(50) itself on a ranged-weapon critical damage event and casts 706535 Generate 3 Scrap (MiscValue 3) on the caster; DBC ProcFlags 0. The caster's ranged_crit_rating is forced so every Scrap Shot critically strikes; a trial is a critical landed Scrap Shot and the event a cast of 706535.",
+      "dummy_distance": 7
     }
   ],
   "player_observations": [],
