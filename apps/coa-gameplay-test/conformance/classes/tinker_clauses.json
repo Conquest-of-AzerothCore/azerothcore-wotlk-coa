@@ -21,9 +21,13 @@
     "spell": 92138,
     "clause": "Fire Damage taken by you is increased by $805315s1% for each stack of Napalm",
     "labels": [
-      "92138 effect_value 805315e0 #0"
+      "92138 behaviour_hit_ratio one_stack",
+      "92138 behaviour_hit_ratio per_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 92138,
@@ -38,9 +42,12 @@
     "spell": 92138,
     "clause": "Stacks $u times.",
     "labels": [
-      "92138 max_stacks 805315 #3"
+      "92138 behaviour_metric_delta napalm_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 92140,
@@ -81,20 +88,36 @@
   {
     "spell": 92141,
     "clause": "Teaches you Build: Mechsuit.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92141 behaviour_metric_delta teaches_mechsuit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m03"
   },
   {
     "spell": 92141,
     "clause": "You can now generate Scrap to build your Mechsuit and Scrap Shot and Sticky Bomb now generate Scrap.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92141 behaviour_metric_delta scrap_shot_scrap",
+      "92141 behaviour_metric_delta sticky_bomb_scrap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m03"
   },
   {
     "spell": 92141,
     "clause": "Activate your Mechsuit, draining 5 Scrap every sec,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801384 behaviour_metric_delta scrap_drain"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m04"
   },
   {
     "spell": 92141,
@@ -123,14 +146,24 @@
   {
     "spell": 92141,
     "clause": "If you run out of Scrap while active, you are ejected from the Mechsuit.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801384 behaviour_metric_delta eject_at_zero"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m04"
   },
   {
     "spell": 92141,
     "clause": "While active, your Scrap Shot is transformed into Gatling Gun.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801384 behaviour_metric_delta gatling_replace"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m04"
   },
   {
     "spell": 92141,
@@ -342,8 +375,13 @@
   {
     "spell": 500242,
     "clause": "Build a Scrapmaw to accompany the Tinker until dismissed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500242 behaviour_metric_delta until_dismissed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 500249,
@@ -561,8 +599,13 @@
   {
     "spell": 503569,
     "clause": "all damage dealt will now generate 3 Scrap.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "503569 behaviour_metric_delta scrap_per_damage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m15"
   },
   {
     "spell": 504060,
@@ -591,17 +634,24 @@
   {
     "spell": 504523,
     "clause": "While inside your Mechsuit, damage dealt by your Scrap Shot and Makeshift Dynamite now applies Living Flame to the target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504523 behaviour_metric_delta living_flame"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m15"
   },
   {
     "spell": 504523,
     "clause": "Deals ${$504521m1+$504521ppl1} Fire Damage every $504521t1 sec",
     "labels": [
-      "504523 effect_value 504521e0 #0",
-      "504523 aura_amplitude_ms #1"
+      "504521 behaviour_metric_delta tick_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m15"
   },
   {
     "spell": 504523,
@@ -632,9 +682,12 @@
     "spell": 504525,
     "clause": "and gives ranged critical strikes a $h% chance to generate 3 Scrap.",
     "labels": [
-      "504525 effect_value #1"
+      "504525 behaviour_metric_delta scrap_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 572888,
@@ -651,8 +704,13 @@
   {
     "spell": 572888,
     "clause": "Generates 10 Scrap",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572888 behaviour_metric_delta scrap_gain"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 572888,
@@ -666,8 +724,13 @@
   {
     "spell": 572888,
     "clause": "Usable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572888 behaviour_metric_delta moving"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 504918,
@@ -881,8 +944,13 @@
   {
     "spell": 520809,
     "clause": "Reduces the cast time of your Mechsuit: Combustion by 0.25 sec",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520809 behaviour_metric_delta cast_time"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m06"
   },
   {
     "spell": 520809,
@@ -978,25 +1046,36 @@
   {
     "spell": 525039,
     "clause": "Search and rummage through nearby debris, gaining 10 Scrap",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "525039 behaviour_metric_delta scrap_ticks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 525039,
     "clause": "and ${$m2+0} mana every $t2 sec for $d.",
     "labels": [
-      "525039 effect_value e1 #0",
-      "525039 aura_amount e1 #0",
-      "525039 aura_amplitude_ms #1",
-      "525039 aura_duration_ms #2"
+      "525039 behaviour_metric_delta mana_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 525039,
     "clause": "Not usable in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "525039 cast_condition blocked",
+      "525039 cast_condition allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 534480,
@@ -1046,8 +1125,13 @@
   {
     "spell": 560593,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560593 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 560593,
@@ -1574,10 +1658,12 @@
     "spell": 680975,
     "clause": "Damage dealt by Scrap Shot now has a $h% chance to transform your next Makeshift Dynamite into Gear Grind for $681245d.",
     "labels": [
-      "680975 effect_value #0",
-      "680975 spell_duration 681245 #1"
+      "680975 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 680975,
@@ -1598,8 +1684,13 @@
   {
     "spell": 680975,
     "clause": "and generating 1 Scrap.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504594 behaviour_metric_delta scrap_per_toss"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 680975,
@@ -1613,14 +1704,24 @@
   {
     "spell": 680975,
     "clause": "Usable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504594 behaviour_metric_delta moving"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 680975,
     "clause": "Scales with modifiers to Makeshift Dynamite.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504594 behaviour_metric_delta dynamite_range"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 681001,
@@ -1707,10 +1808,13 @@
     "spell": 681358,
     "clause": "You and your pet now regenerate $681516s1% of your maximum health every $t1 sec.",
     "labels": [
-      "681358 effect_value 681516e0 #0",
-      "681358 aura_amplitude_ms #1"
+      "681358 behaviour_metric_delta health_tick",
+      "681358 behaviour_metric_delta health_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 681482,
@@ -1834,9 +1938,16 @@
     "spell": 705792,
     "clause": "Increases the critical strike and hit chance of you and your summons by $s1%.",
     "labels": [
-      "705792 effect_value e0 #0"
+      "705792 behaviour_metric_delta melee_crit",
+      "705792 behaviour_metric_delta melee_hit",
+      "705792 behaviour_metric_delta spell_hit",
+      "705792 behaviour_metric_delta summon_crit",
+      "705792 behaviour_metric_delta summon_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 705796,
@@ -1968,9 +2079,12 @@
     "spell": 705815,
     "clause": "to be instant cast and deal $s3% increased damage.",
     "labels": [
-      "705815 effect_value 537247e2 #2"
+      "705815 behaviour_hit_ratio rocket_launcher"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 705817,
@@ -2088,8 +2202,14 @@
   {
     "spell": 706632,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706632 behaviour_metric_delta no_stack",
+      "706632 behaviour_metric_delta no_stack_aura"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 706632,
@@ -2102,16 +2222,26 @@
   {
     "spell": 706680,
     "clause": "When you deal damage with Mechsuit: Laser Beam or Mechsuit: Combustion you now launch a Lesser Sticky Bomb on each target struck.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706680 behaviour_metric_delta bomb_combustion",
+      "706680 behaviour_metric_delta bomb_laser"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m21"
   },
   {
     "spell": 706680,
     "clause": "Throws a bomb that sticks to the enemy for $t2 sec.",
     "labels": [
-      "706680 aura_amplitude_ms #0"
+      "500612 behaviour_metric_delta stick_period",
+      "500612 behaviour_metric_delta stick_explosion"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m21"
   },
   {
     "spell": 706680,
@@ -2253,14 +2383,24 @@
   {
     "spell": 707240,
     "clause": "When you reach 5 stacks of Napalm on a target you refresh 1 charge of Build: Firepot Drone.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707240 behaviour_metric_delta firepot_refresh"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p23"
   },
   {
     "spell": 707244,
     "clause": "When Rocket Launcher is used on enemies affected by Sticky Bomb it is now guaranteed to critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707244 behaviour_crit_rate guaranteed_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 707246,
@@ -2310,17 +2450,25 @@
     "spell": 707256,
     "clause": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
     "labels": [
-      "707256 effect_value e0 #0"
+      "707256 behaviour_hit_ratio scrap_ten",
+      "707256 behaviour_hit_ratio scrap_five"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 707256,
     "clause": "Fire Damage taken by you is increased by $805315s1% for each stack of Napalm",
     "labels": [
-      "707256 effect_value 805315e0 #1"
+      "707256 behaviour_hit_ratio one_stack",
+      "707256 behaviour_hit_ratio per_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 707256,
@@ -2423,18 +2571,23 @@
     "spell": 707260,
     "clause": "Casting Sticky Bomb now causes your next 2 Scrap Shots within $707261d to cast $707261s1% faster",
     "labels": [
-      "707260 spell_duration 707261 #0",
-      "707260 effect_value 707261e0 #1"
+      "707260 behaviour_metric_delta cast_end_scrap_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19"
   },
   {
     "spell": 707260,
     "clause": "and deal $707261s2% increased damage.",
     "labels": [
-      "707260 effect_value 707261e1 #2"
+      "707260 behaviour_hit_ratio aftermath"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19"
   },
   {
     "spell": 707262,
@@ -2563,18 +2716,23 @@
     "spell": 707395,
     "clause": "Auto attacks now zap up to $805657x1 nearby enemies for ${$805657m1+$805657ppl1+$AP*.35} Stormstrike Damage",
     "labels": [
-      "707395 effect_value 805657e0 #1",
-      "707395 effect_value #3"
+      "805519 behaviour_metric_delta zap_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p34"
   },
   {
     "spell": 707395,
     "clause": "and damaged enemies take $805657s2% increased damage from your summons.",
     "labels": [
-      "707395 effect_value 805657e1 #2"
+      "805519 behaviour_metric_delta summon_vuln"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p34"
   },
   {
     "spell": 707398,
@@ -2699,16 +2857,24 @@
   {
     "spell": 803444,
     "clause": "Usable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803444 behaviour_metric_delta moving"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m06"
   },
   {
     "spell": 803444,
     "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
     "labels": [
-      "803444 effect_value #1"
+      "803444 behaviour_metric_delta shared_cd"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m06"
   },
   {
     "spell": 801389,
@@ -2728,9 +2894,12 @@
     "spell": 801389,
     "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
     "labels": [
-      "801389 effect_value #1"
+      "801389 behaviour_metric_delta shared_cd"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m04"
   },
   {
     "spell": 801706,
@@ -3332,9 +3501,12 @@
     "spell": 807291,
     "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
     "labels": [
-      "807291 effect_value #3"
+      "807291 behaviour_metric_delta shared_cd"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m06"
   },
   {
     "spell": 806157,
@@ -3398,9 +3570,12 @@
     "spell": 806629,
     "clause": "Your ranged damage dealt now has a $h% chance to refresh a charge of Makeshift Dynamite.",
     "labels": [
-      "806629 effect_value #0"
+      "806629 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 806631,
@@ -3414,26 +3589,35 @@
     "spell": 806757,
     "clause": "Overclock your pet for for $d,",
     "labels": [
-      "806757 aura_duration_ms #0"
+      "806757 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 806757,
     "clause": "increasing its damage dealt by $s1% and allowing it's attacks to trigger Hardwired Haymaker on the target enemy.",
     "labels": [
-      "806757 effect_value e0 #1",
-      "806757 aura_amount e0 #1"
+      "806757 behaviour_metric_delta damage_pct",
+      "806757 behaviour_metric_delta haymaker"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 806757,
     "clause": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
     "labels": [
-      "806757 aura_amplitude_ms #2"
+      "806757 behaviour_metric_delta smash_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 806757,
@@ -3450,18 +3634,24 @@
     "spell": 806758,
     "clause": "Dealing ranged ability damage now gives you a $h% chance to instantly build 2 Clockwork Guardians to accompany you for $806760d that have a $806780h% chance to trigger Hardwired Haymaker for $806760d.",
     "labels": [
-      "806758 effect_value #0",
-      "806758 spell_duration 806760 #1",
-      "806758 effect_value #2",
-      "806758 spell_duration 806760 #3"
+      "806758 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 806758,
     "clause": "Casting Well-Oiled Machine or Upgrade! instantly builds 2 Clockwork Guardians.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806758 behaviour_metric_delta upgrade",
+      "806758 behaviour_metric_delta overclock"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 806758,
@@ -3499,10 +3689,13 @@
     "spell": 807388,
     "clause": "While in your Mechsuit, casting Sticky Bomb reduces the channel time of your next Gatling Gun within $680998d by $680998s1%.",
     "labels": [
-      "807388 spell_duration 680998 #0",
-      "807388 effect_value 680998e0 #1"
+      "807388 behaviour_metric_delta channel_cut",
+      "807388 behaviour_metric_delta channel_next_only"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m12"
   },
   {
     "spell": 807498,
@@ -3539,8 +3732,16 @@
   {
     "spell": 807500,
     "clause": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807500 behaviour_metric_delta reset_jets",
+      "807500 behaviour_metric_delta reset_jets_control",
+      "807500 behaviour_metric_delta reset_combustion",
+      "807500 behaviour_metric_delta reset_laser"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35"
   },
   {
     "spell": 807531,
@@ -3562,9 +3763,12 @@
     "spell": 807635,
     "clause": "repeating every $t1 sec while inside.",
     "labels": [
-      "807635 aura_amplitude_ms #1"
+      "807635 behaviour_metric_delta refund_repeat"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m08"
   },
   {
     "spell": 807723,
