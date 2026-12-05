@@ -193,5 +193,5 @@ private realm snapshots or replay that deployment on another realm. The migratio
 original public seed, not a replacement for a realm's current GM-edited catalog. Existing IDs are
 preserved by INSERT IGNORE. Source merge, client distribution and live data migration are distinct.
 
-The latest painting source is prepared and offline-qualified; its inclusion here does not assert
-that its activation or tester certification has occurred. No DLL or companion addon is included.
+The painting UI is part of the client map extension and is not kept in this repository. Nothing here
+asserts its activation or tester certification. No DLL or companion addon is included.
