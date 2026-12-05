@@ -2446,12 +2446,16 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
     if (!result)
         return true;
 
+    std::vector<std::pair<uint32, uint64>> settledEntries;
     std::vector<std::pair<uint32, uint32>> stacks;
     do
     {
         Field* fields = result->Fetch();
         uint32 const entry = fields[0].Get<uint32>();
-        uint64 remaining = fields[1].Get<uint64>();
+        uint64 const entryQuantity = fields[1].Get<uint64>();
+        if (!entryQuantity)
+            continue;
+
         ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(entry);
         if (!itemTemplate)
         {
@@ -2459,6 +2463,8 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
             return false;
         }
 
+        settledEntries.emplace_back(entry, entryQuantity);
+        uint64 remaining = entryQuantity;
         uint32 const maxStack = std::max<uint32>(1, itemTemplate->GetMaxStackSize());
         while (remaining)
         {
@@ -2468,6 +2474,14 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
         }
     }
     while (result->NextRow());
+
+    if (settledEntries.empty())
+    {
+        CharacterDatabase.Execute(
+            "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
+            characterGuid);
+        return true;
+    }
 
     auto transaction = CharacterDatabase.BeginTransaction();
     std::vector<std::shared_ptr<ManastormRewardPublication>> publications;
@@ -2479,10 +2493,19 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
         return false;
     }
 
-    // Publish only after both the payout and removal of the unpaid balance commit.
-    // Manager calls are serialized on the world thread; retries see no paid rows.
+    // Publish only after both the payout and exact subtraction of the read balance commit.
+    // Subtract only the settled delta so an async stage commit between SELECT and T2 is kept.
+    for (auto const& [entry, settled] : settledEntries)
+    {
+        transaction->Append(
+            "UPDATE character_manastorm_pending_currency "
+            "SET quantity = quantity - {} "
+            "WHERE guid = {} AND item_entry = {}",
+            settled, characterGuid, entry);
+    }
     transaction->Append(
-        "DELETE FROM character_manastorm_pending_currency WHERE guid = {}", characterGuid);
+        "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
+        characterGuid);
     if (!CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get())
     {
         LOG_ERROR(LOG_FILTER, "Manastorm settlement commit failed for {}. Balance retained.", characterGuid);

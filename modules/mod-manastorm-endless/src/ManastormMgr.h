@@ -54,6 +54,12 @@ public:
     ManastormRun* GetRunFor(Player const* player);
     ManastormRun const* GetRunFor(Player const* player) const;
 
+    ManastormRun* GetRunForGuid(
+        ObjectGuid::LowType guid);
+
+    ManastormRun const* GetRunForGuid(
+        ObjectGuid::LowType guid) const;
+
     void SyncClientState(Player* player);
     void OnPlayerLogin(Player* player);
 
@@ -242,12 +248,6 @@ private:
         Creature* boss,
         ManastormRun& run,
         double healthPct);
-
-    ManastormRun* GetRunForGuid(
-        ObjectGuid::LowType guid);
-
-    ManastormRun const* GetRunForGuid(
-        ObjectGuid::LowType guid) const;
 
     ManastormRun* GetRunForStage(
         uint32 mapId,

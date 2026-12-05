@@ -8940,7 +8940,9 @@ void ManastormMgr::OnCreatureAddWorld(Creature* creature)
             HEART_PICKUP_ARM_DELAY_MS);
 
         creature->SetReactState(REACT_PASSIVE);
-        creature->AIM_Initialize(new NullCreatureAI(creature));
+        auto* heartAI = new NullCreatureAI(creature);
+        if (!creature->AIM_Initialize(heartAI))
+            delete heartAI;
 
         creature->CastSpell(
             creature,

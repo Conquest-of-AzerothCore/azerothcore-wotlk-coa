@@ -833,6 +833,10 @@ bool ManastormProgression::CommitStageCompletion(
 
         ManastormRewards::Instance().PublishCommitted(pendingCommit->rewardPublications);
 
+        for (ObjectGuid::LowType guid : pendingCommit->members)
+            if (!ManastormMgr::Instance().GetRunForGuid(guid))
+                ManastormRewards::Instance().SettlePendingCurrency(guid);
+
         if (pendingCommit->shouldSettleExperience)
             for (ObjectGuid::LowType guid : pendingCommit->members)
                 ManastormExperience::Instance().Settle(
