@@ -3931,6 +3931,98 @@
       "learn": [
         706680
       ]
+    },
+    {
+      "spell": 502564,
+      "name": "Sticky Bomb (generates 10 Scrap with 92141)",
+      "kind": "metric_delta",
+      "variant": "scrap_10",
+      "label_suffix": "scrap_10",
+      "quote": "Generates 10 Scrap",
+      "trigger_spell": 502564,
+      "gate_spell": 92141,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "M-1-6: with Build: Mechsuit 92141 known one real cast of 502564 generates exactly 10 Scrap (tooltip 'Generates 10 Scrap'; code is an observation). Scrap 801816 fixtured to 20 in both phases; the cast without 92141 leaves 20, with it reads 30."
+    },
+    {
+      "spell": 500561,
+      "name": "Scrap Shot (generates 3 Scrap with 92141)",
+      "kind": "metric_delta",
+      "variant": "scrap_3",
+      "label_suffix": "scrap_3",
+      "quote": "Generates 3 Scrap",
+      "trigger_spell": 500561,
+      "gate_spell": 92141,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 23,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "M-1-6: with Build: Mechsuit 92141 known one real cast of 500561 generates exactly 3 Scrap (tooltip 'Generates 3 Scrap'; code is an observation). Scrap 801816 fixtured to 20 in both phases; the cast without 92141 leaves 20, with it reads 23."
+    },
+    {
+      "spell": 500241,
+      "name": "Rocket Boots (3 charges, 30 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges,",
+      "max_charges": 3,
+      "recharge_ms": 30000,
+      "target": "caster",
+      "observe_source": "500241 tooltip first line '3 Charges, 30 sec recharge' (native spell charges); charge_recharge casts it three times, refuses the fourth and times the recharge."
+    },
+    {
+      "spell": 500239,
+      "name": "Sentry Turret (second cast deconstructs; one turret at a time)",
+      "kind": "metric_delta",
+      "variant": "deconstruct",
+      "label_suffix": "deconstruct",
+      "quote": "Activate again to deconstruct your Sentry Turret.",
+      "trigger_spell": 500239,
+      "gate_spell": 500239,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50046
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2500,
+      "observe_source": "500239 tooltip: 'Activate again to deconstruct your Sentry Turret' and 'Can only have 1 Sentry Turret up at a time'. First cast: one Sentry Turret (entry 50046) owned; the second cast, with the first turret up, leaves none (deconstructed, never two)."
     }
   ],
   "player_observations": [],
