@@ -3802,6 +3802,7 @@ class OathConsumptionSpec:
     periodic: bool = False
     target: str = TARGET
     other_oath_spell: int = 0
+    combine: str = 'multiplicative'
 
 
 def oath_consumption_label(spec: OathConsumptionSpec, moment: str) -> str:
@@ -3811,6 +3812,8 @@ def oath_consumption_label(spec: OathConsumptionSpec, moment: str) -> str:
 def oath_consumption_scenario(class_file: dict, spec: OathConsumptionSpec) -> tuple[dict, list[Expectation]]:
     if spec.relation not in ('ratio', 'flat'):
         raise NotModelled(f'oath_consumption relation {spec.relation!r} is neither ratio nor flat')
+    if spec.combine not in ('multiplicative', 'additive'):
+        raise NotModelled(f'oath_consumption combine {spec.combine!r} is neither multiplicative nor additive')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'oath_consumption', spec.quote, spec.expected)
     class_file = armed_for(class_file, records, spec.trigger_spell)
@@ -3844,10 +3847,13 @@ def oath_consumption_scenario(class_file: dict, spec: OathConsumptionSpec) -> tu
         steps.append(measurement(other_stacks_label, CASTER, 'aura_stacks', spell=spec.other_oath_spell))
     other_contract = ''
     if spec.other_oath_spell:
+        combine_note = ('ratio relations add their bonus over the baseline, flat relations add'
+                        if spec.combine == 'additive'
+                        else 'ratio relations compound multiplicatively, flat relations add')
         other_contract = (f' A second, different Oath aura {spec.other_oath_spell} is also fixtured alone (with '
                           f'{spec.oath_spell} cleared) and then together with {spec.oath_spell}; the combined '
                           f'reading must match each Oath\'s own standalone contribution over the no-Oath baseline '
-                          f'(ratio relations compound multiplicatively, flat relations add), proving the plural '
+                          f'({combine_note}), proving the plural '
                           f'"for each consumed" wording credits distinct held Oaths rather than crediting only '
                           f'one. {spec.other_oath_spell}\'s own aura_stacks must also read 0 after the cast: every '
                           f'held Oath type is consumed, not just the one this metric happens to measure.')
@@ -3873,6 +3879,8 @@ def oath_consumption_scenario(class_file: dict, spec: OathConsumptionSpec) -> tu
     if spec.other_oath_spell:
         model.update(other_oath_spell=spec.other_oath_spell, other_alone_label=other_alone_label,
                      both_label=other_label, other_stacks_label=other_stacks_label)
+    if spec.combine != 'multiplicative':
+        model['combine'] = spec.combine
     expectation = Expectation(label, BEHAVIOUR_OATH_CONSUMPTION, spec.spell, spec.trigger_spell, None,
                               str(spec.expected), prose_rule(entry.quote, spec.spell), model)
     return scenario, [expectation]
@@ -3882,7 +3890,7 @@ def oath_consumption_spec(entry: dict) -> OathConsumptionSpec:
     return OathConsumptionSpec(entry['spell'], entry['name'], entry['quote'], entry['trigger_spell'],
                                entry['oath_spell'], entry['relation'], entry['expected'], entry['metric'],
                                entry.get('effect', 0), entry.get('periodic', False), entry.get('target', TARGET),
-                               entry.get('other_oath_spell', 0))
+                               entry.get('other_oath_spell', 0), entry.get('combine', 'multiplicative'))
 
 
 OATH_CONSUMPTION_REMOVAL_SETTLE_MS = 500
@@ -7729,6 +7737,7 @@ class HitRatioSpec:
     read_target: str | None = None
     stat_slope: dict | None = None
     restore_charges: bool = False
+    stated_additive: bool = False
 
 
 ENGINE_AMOUNT_EPSILON = 1e-6
@@ -7738,7 +7747,12 @@ def engine_amount(amount: float) -> int:
     return int(amount + math.copysign(ENGINE_AMOUNT_EPSILON, amount))
 
 
-def stated_ratio(bonus: float, parts: tuple[float, ...], truncated: bool = False) -> float:
+def stated_ratio(bonus: float, parts: tuple[float, ...], truncated: bool = False, additive: bool = False) -> float:
+    if additive:
+        if truncated:
+            return ((1 + sum(engine_amount(part * (1 + bonus / 100)) for part in parts) / 100)
+                    / (1 + sum(parts) / 100))
+        return (1 + sum(part * (1 + bonus / 100) for part in parts) / 100) / (1 + sum(parts) / 100)
     if truncated:
         return (math.prod(1 + engine_amount(part * (1 + bonus / 100)) / 100 for part in parts)
                 / math.prod(1 + part / 100 for part in parts))
@@ -8350,7 +8364,7 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         scenario['contract'] += f'; one of {spec.parts} identical parts whose trials are pooled'
     if spec.stated is not None:
         bonus, parts = spec.stated
-        ratio = stated_ratio(bonus, parts, spec.stated_truncated)
+        ratio = stated_ratio(bonus, parts, spec.stated_truncated, spec.stated_additive)
         if abs(ratio - spec.expected) > 5e-4:
             raise ValueError(f'{spec.spell} hit_ratio expected {spec.expected} is not the ratio '
                              f'{ratio:.5g} that a {bonus:g}% bonus on the parts {list(parts)} '
@@ -8358,6 +8372,8 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         model['stated'] = {'bonus': bonus, 'parts': list(parts)}
         if spec.stated_truncated:
             model['stated']['truncated'] = True
+        if spec.stated_additive:
+            model['stated']['additive'] = True
         if spec.stated_band:
             if not spec.stated_truncated or len(parts) != 1:
                 raise ValueError(f'{spec.spell} hit_ratio stated band judges one truncated part')
@@ -8496,7 +8512,7 @@ def hit_ratio_spec(entry: dict) -> HitRatioSpec:
                         hit_ratio_mean_ratio.parse(entry.get(hit_ratio_mean_ratio.NAME)),
                         None if entry.get('second_hit_expected') is None else float(entry['second_hit_expected']),
                         entry.get('read_target'), hit_ratio_stat_slope.parse(entry.get(hit_ratio_stat_slope.NAME)),
-                        hit_ratio_restore_charges(entry))
+                        hit_ratio_restore_charges(entry), bool((entry.get('stated') or {}).get('additive', False)))
 
 
 def hit_ratio_band_points(entry: dict) -> float | None:

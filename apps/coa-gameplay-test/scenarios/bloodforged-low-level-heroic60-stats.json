@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "name": "Low-level Bloodforged items carry ~85% of Classic base stats instead of Heroic 60 stats",
+  "contract": "Requires rev_20261205_00_bloodforged_low_level_heroic60_stats.sql applied. A level 50 Undead Bloodmage clears equipment slots 9, 10, 15, 16, and 17 and sequentially equips 5 representative low-level Bloodforged items that previously carried 85% of their level-60 Heroic Dungeon (155xxxx) twin stats: Bloodforged Emberstone Staff (6005201, req 18, slot 15: +4 Intellect, +5 Spirit, +5 Stamina, +7 Spell Power, +0 Spell Hit vs +21/+17/+12/+45/+11 before), Bloodforged Serpent Gloves (6005970, req 18, slot 9: +5 Intellect, +6 Spell Power vs +16/+20 before), Bloodforged Mordresh's Lifeless Skull (6010770, req 36, slot 16: +4 Stamina, +0 Intellect, +0 Spell Crit, +0 Spell Haste, equip spell 460613 aura active vs +6 Int/+6 Sta/+6 Crit/+5 Haste/+15 SP and no 460613 before), Bloodforged Drakeclaw Band (6010795, req 49, slot 10: +0 Stamina, +5 Defense rating, +6 Resilience rating vs +9 Stamina/+14 Defense/+6 Resilience before), and Bloodforged Cookie's Stirring Rod (6005198, req 17, slot 17: +0 Intellect, +0 Stamina, +0 Spell Haste, +0 Spell Power vs +4/+3/+5/+5 before).",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 20,
+      "level": 50
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 9078
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 227
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 5009
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6005201,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6005201,
+      "slot": 15
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6005201
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6005970,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6005970,
+      "slot": 9
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6005970
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6010770,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6010770,
+      "slot": 16
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6010770
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6010795,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6010795,
+      "slot": 10
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6010795
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6005198,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6005198,
+      "slot": 17
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6005198
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Stamina",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 2,
+      "save_as": "sta0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Intellect",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 3,
+      "save_as": "int0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Spirit",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 4,
+      "save_as": "spi0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Fire Spell Power",
+      "actor": "p",
+      "metric": "spell_power",
+      "school": 2,
+      "save_as": "sp0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Defense Rating",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 1,
+      "save_as": "def0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Spell Hit Rating",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 7,
+      "save_as": "hit0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Spell Crit Rating",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 10,
+      "save_as": "crit0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Resilience (Crit Taken Melee)",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 14,
+      "save_as": "resil0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline Spell Haste Rating",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 19,
+      "save_as": "haste0"
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6005201,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6005201,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Emberstone Staff adds 4 Intellect (base 5 * 0.85), not 21",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 3,
+      "relative_to": "int0",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Emberstone Staff adds 5 Spirit (base 6 * 0.85), not 17",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 4,
+      "relative_to": "spi0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Emberstone Staff adds 5 Stamina (base 6 * 0.85), not 12",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 2,
+      "relative_to": "sta0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Emberstone Staff adds 7 Spell Power (base 8 * 0.85), not 45",
+      "actor": "p",
+      "metric": "spell_power",
+      "school": 2,
+      "relative_to": "sp0",
+      "equals": 7,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Emberstone Staff adds 0 Spell Hit, not 11",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 7,
+      "relative_to": "hit0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6005201
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6005970,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6005970,
+      "slot": 9
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Serpent Gloves add 5 Intellect (base 6 * 0.85), not 16",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 3,
+      "relative_to": "int0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Serpent Gloves add 6 Spell Power (base 7 * 0.85), not 20",
+      "actor": "p",
+      "metric": "spell_power",
+      "school": 2,
+      "relative_to": "sp0",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6005970
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6010770,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6010770,
+      "slot": 16
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mordresh's Skull adds 4 Stamina (base 5 * 0.85), not 6",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 2,
+      "relative_to": "sta0",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mordresh's Skull adds 0 Intellect, not 6",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 3,
+      "relative_to": "int0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mordresh's Skull adds 0 Spell Crit, not 6",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 10,
+      "relative_to": "crit0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mordresh's Skull adds 0 Spell Haste, not 5",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 19,
+      "relative_to": "haste0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mordresh's Skull off-hand equip spell 460613 is active",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 460613,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6010770
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6010795,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6010795,
+      "slot": 10
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Drakeclaw Band adds 0 Stamina, not 9",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 2,
+      "relative_to": "sta0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Drakeclaw Band adds 5 Defense Rating (base 6 * 0.85), not 14",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 1,
+      "relative_to": "def0",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Drakeclaw Band preserves 6 Resilience Rating",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 14,
+      "relative_to": "resil0",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6010795
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 6005198,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 6005198,
+      "slot": 17
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cookie's Stirring Rod adds 0 Intellect, not 4",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 3,
+      "relative_to": "int0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cookie's Stirring Rod adds 0 Stamina, not 3",
+      "actor": "p",
+      "metric": "stat",
+      "stat": 2,
+      "relative_to": "sta0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cookie's Stirring Rod adds 0 Spell Haste, not 5",
+      "actor": "p",
+      "metric": "combat_rating",
+      "rating": 19,
+      "relative_to": "haste0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cookie's Stirring Rod adds 0 Spell Power, not 5",
+      "actor": "p",
+      "metric": "spell_power",
+      "school": 2,
+      "relative_to": "sp0",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "destroy_item",
+      "actor": "p",
+      "item": 6005198
+    }
+  ]
+}
