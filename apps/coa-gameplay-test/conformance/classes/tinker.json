@@ -4323,6 +4323,200 @@
       },
       "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 803665 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803665 is cast. Tooltip: Only one Module per Tinker can be active.",
       "cast_in_before": false
+    },
+    {
+      "spell": 707688,
+      "name": "Power Module (an ally gains 232 attack power and 232 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "ally_ap",
+      "label_suffix": "ally_ap",
+      "quote": "Activates power module on an allied player, increasing attack power by $s1 for $d.",
+      "learn": [
+        707688
+      ],
+      "trigger_spell": 707688,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 285,
+      "expected": 517,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "ranged_attack_power",
+            "fields": {},
+            "before_expected": 236,
+            "expected": 468,
+            "tolerance": 0,
+            "source": "707688 Effect[1] aura 124 SPELL_AURA_MOD_RANGED_ATTACK_POWER BasePoints 231 + 1 = 232 (Spell.dbc)"
+          }
+        ]
+      },
+      "expected_source": "707688 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = 232 (Spell.dbc); C0 aura_amount e0 reads 232. The ally's attack power reads the class reference 285 before and 285+232 after."
+    },
+    {
+      "spell": 680315,
+      "name": "Greater Power Module (an ally gains 232 attack power and 232 ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "ally_ap",
+      "label_suffix": "ally_ap",
+      "quote": "Activates power module on raid and party members, increasing attack power by $s1 for $d.",
+      "learn": [
+        680315
+      ],
+      "trigger_spell": 680315,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 285,
+      "expected": 517,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "ranged_attack_power",
+            "fields": {},
+            "before_expected": 236,
+            "expected": 468,
+            "tolerance": 0,
+            "source": "680315 Effect[1] aura 124 SPELL_AURA_MOD_RANGED_ATTACK_POWER BasePoints 231 + 1 = 232 (Spell.dbc)"
+          }
+        ]
+      },
+      "expected_source": "680315 Effect[0] aura 99 SPELL_AURA_MOD_ATTACK_POWER BasePoints 231 + DieSides 1 = 232 (Spell.dbc); C0 aura_amount e0 reads 232. The ally's attack power reads the class reference 285 before and 285+232 after."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger (first tick at 5 s restores 82 mana)",
+      "kind": "metric_delta",
+      "variant": "tick1",
+      "label_suffix": "tick1",
+      "quote": "Send Nanobots to an ally, regenerating ${$m1} mana every $t1 sec for $d.",
+      "learn": [
+        803552
+      ],
+      "trigger_spell": 803552,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 803552,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 82,
+      "wait_ms": 5500,
+      "tolerance": 0,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected_source": "803552 Effect[0] aura 24 SPELL_AURA_PERIODIC_ENERGIZE power 0, amplitude 5000 ms, BasePoints 12 (script-scaled to 82, C0 read 82), duration index 3 = 60000 ms; the ally starts at 0 mana and the first tick falls at 5 s: one energize of 82 at 5.5 s."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger (two ticks by 10.5 s restore 164 mana)",
+      "kind": "metric_delta",
+      "variant": "tick2",
+      "label_suffix": "tick2",
+      "quote": "Send Nanobots to an ally, regenerating ${$m1} mana every $t1 sec for $d.",
+      "learn": [
+        803552
+      ],
+      "trigger_spell": 803552,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 803552,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 164,
+      "wait_ms": 10500,
+      "tolerance": 0,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "expected_source": "Same aura: the second tick falls at 10 s, a third would need 15 s: 164 at 10.5 s."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger (the Nanobots last 60 s)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Send Nanobots to an ally, regenerating ${$m1} mana every $t1 sec for $d.",
+      "learn": [
+        803552
+      ],
+      "trigger_spell": 803552,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803552
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 58000,
+      "expiry_wait_ms": 4000,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "game_time": {
+        "after": [
+          54000,
+          59900
+        ],
+        "expired": [
+          60100,
+          66000
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "expected_source": "803552 DurationIndex 3 = 60000 ms (SpellDuration.dbc, $d). Uncast control 0; the ally holds the aura inside game_time [54000, 59900] (-10% bound) and not inside [60100, 66000] (+10% bound).",
+      "gate_timing": "start",
+      "trigger_only_after": true
     }
   ],
   "player_observations": [],
