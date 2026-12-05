@@ -233,7 +233,62 @@
   "effect_notes": [],
   "passive_targets": [],
   "procs": [],
-  "triggers": [],
+  "triggers": [
+    {
+      "aura": 503552,
+      "name": "Eureka!",
+      "tooltip": "Direct healing critical strikes now increase the healing done by your next |cFFFFFFFFRepair Shot|r or |cffffffffEmergency Heal|r by $503553s1% for $503553d.",
+      "trigger": {
+        "action": "cast",
+        "spell": 574152,
+        "target": "ally"
+      },
+      "trigger_text": "Direct healing critical strikes",
+      "trigger_spell_text": "Repair Shot 574152 (direct heal at an ally, forced spell crit)",
+      "trial_metric": "spell_cast_count",
+      "observe_spell": 503553,
+      "observe_source": "tooltip reference $503553s1 of 503552; AscensionTinkerEvents.cpp:135,201 grants 503553 on a non-periodic critical heal of the caster",
+      "observe_note": "503552 has no EffectTriggerSpell; the handler grants the aura named by the tooltip",
+      "observe_metric": "aura_apply_count",
+      "observe_actor": "caster",
+      "ally_health_pct": 50,
+      "force_crit": "spell",
+      "per_trigger": 1,
+      "per_trigger_text": "Direct healing critical strikes now increase the healing done by your next Repair Shot or Emergency Heal.",
+      "caster_power": {
+        "power": 0,
+        "value": 1740,
+        "source": "class file base_mana 1740 (player_class_stats class 28 level 60); Repair Shot and Emergency Heal cost a percentage of base mana, set before every cast"
+      }
+    },
+    {
+      "aura": 503552,
+      "name": "Eureka!",
+      "tooltip": "Direct healing critical strikes now increase the healing done by your next |cFFFFFFFFRepair Shot|r or |cffffffffEmergency Heal|r by $503553s1% for $503553d.",
+      "trigger": {
+        "action": "cast",
+        "spell": 802691,
+        "target": "ally"
+      },
+      "trigger_text": "Direct healing critical strikes",
+      "trigger_spell_text": "Emergency Heal 802691 (direct heal at an ally, forced spell crit)",
+      "trial_metric": "spell_cast_count",
+      "observe_spell": 503553,
+      "observe_source": "tooltip reference $503553s1 of 503552; AscensionTinkerEvents.cpp:135,201 grants 503553 on a non-periodic critical heal of the caster",
+      "observe_note": "503552 has no EffectTriggerSpell; the handler grants the aura named by the tooltip",
+      "observe_metric": "aura_apply_count",
+      "observe_actor": "caster",
+      "ally_health_pct": 50,
+      "force_crit": "spell",
+      "per_trigger": 1,
+      "per_trigger_text": "Direct healing critical strikes now increase the healing done by your next Repair Shot or Emergency Heal.",
+      "caster_power": {
+        "power": 0,
+        "value": 1740,
+        "source": "class file base_mana 1740 (player_class_stats class 28 level 60); Repair Shot and Emergency Heal cost a percentage of base mana, set before every cast"
+      }
+    }
+  ],
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
@@ -463,6 +518,190 @@
         ]
       },
       "observe_source": "SpellCharges.dbc puts all nine beacon spells in Category 13 (3 charges, 15000 ms; tinker-beacons-shared-charge-pool.json, AscensionTinkerData.h TinkerBeaconChargeRoot 801799). Reads the charges of Restorative Beacon 801801 (3) before and after one real cast of Shield Beacon 801799 (2): the shared pool is spent by another beacon."
+    },
+    {
+      "spell": 560791,
+      "name": "Zap! guaranteed critical on allies with Nanobots",
+      "variant": "zap_nanobots_crit",
+      "label_suffix": "zap_nanobots_crit",
+      "kind": "hit_ratio",
+      "quote": "Your Zap! is now guaranteed to critically strike allies affected by Nanobots.",
+      "observe_spell": 681298,
+      "metric": "spell_heal_total",
+      "target": "ally",
+      "rate": "critical",
+      "expected": 1.0,
+      "expected_points": 100,
+      "trials": 30,
+      "parts": 1,
+      "learn": [
+        560791
+      ],
+      "control": {
+        "auras": [
+          [
+            705109,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            705109,
+            0,
+            -100
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            705109,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            705109,
+            0,
+            -100
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 502537,
+            "target": "ally",
+            "power": 1700
+          }
+        ]
+      },
+      "expected_source": "AscensionTinkerAbilities.cpp:121-129: OnSpellCritChance sets chance 100 for Named Zap! 680196 when the caster has 560791 and Nanobots(player,target) holds (an own aura of 801809/801709/502537/801808/803552 on the target). The control arm has no Nanobots and Cruelty 705109 at -100 crit as a fixture (MOD_CRIT_PCT), so the natural roll reads 0; the treatment arm casts Nanobot Cleanser 502537 at the ally first.",
+      "target_health_pct": 50,
+      "ally_distance": 10,
+      "cast_power": 1700
+    },
+    {
+      "kind": "hit_ratio",
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "trials": 40,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 1700,
+      "ally_distance": 5,
+      "spell": 681298,
+      "name": "Zap! (scales with Over-Repaired, a Repair Shot modifier)",
+      "variant": "over_repaired",
+      "label_suffix": "over_repaired",
+      "quote": "Scales with modifiers to Repair Shot.",
+      "observe_spell": 681298,
+      "expected": 1.15,
+      "control": {},
+      "treatment": {
+        "learn": [
+          807498
+        ]
+      },
+      "expected_source": "Over-Repaired 807498 (Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 14 + 1 = +15%, EffectSpellClassMask[0] 32768, [1] 262144) states +15% healing for Repair Shot; the claim says Zap! scales with Repair Shot modifiers, so a Zap! 681298 non-critical heal on the grouped ally reads x1.15 with 807498 learned. The Tinker class tuning aura 887016 scales both arms equally."
+    },
+    {
+      "kind": "hit_ratio",
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "trials": 40,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 1700,
+      "ally_distance": 5,
+      "spell": 705811,
+      "name": "Cybernetic Revivification (does not stack with Tree of Life, ally healing)",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "observe_spell": 574152,
+      "expected": 1.0,
+      "control": {
+        "auras": [
+          [
+            34123,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            34123,
+            1
+          ]
+        ],
+        "learn": [
+          705811
+        ]
+      },
+      "expected_source": "Cybernetic Revivification 705811 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 118 SPELL_AURA_MOD_HEALING_PCT MiscValue 127, BasePoints 5 + 1 = +6%, spell_group 2113011 with 300515, 504348, 560547, 704623, 804705 (rev_20261122_01_coa_class_buff_cross_class_categories.sql). Tree of Life 34123 (+6% aura 118) is the partner set as harness setup only. Unit::SpellHealingBonusTaken takes the largest positive aura 118, so Repair Shot heals read the same with 705811 learned on top of 34123 as with 34123 alone: 1.0, not 1.06; partner_alone shows 34123 reaches the ally (1.06). Same shape as the Sun Cleric 560547 and Templar 300515 entries."
+    },
+    {
+      "kind": "hit_ratio",
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "trials": 40,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 1700,
+      "ally_distance": 5,
+      "spell": 705811,
+      "name": "Cybernetic Revivification (control: Tree of Life alone raises the ally's healing)",
+      "variant": "partner_alone",
+      "label_suffix": "partner_alone",
+      "quote": "Does not stack with similar effects.",
+      "observe_spell": 574152,
+      "expected": 1.06,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            34123,
+            1
+          ]
+        ]
+      },
+      "expected_source": "Cybernetic Revivification 705811 Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 118 SPELL_AURA_MOD_HEALING_PCT MiscValue 127, BasePoints 5 + 1 = +6%, spell_group 2113011 with 300515, 504348, 560547, 704623, 804705 (rev_20261122_01_coa_class_buff_cross_class_categories.sql). Tree of Life 34123 (+6% aura 118) is the partner set as harness setup only. Unit::SpellHealingBonusTaken takes the largest positive aura 118, so Repair Shot heals read the same with 705811 learned on top of 34123 as with 34123 alone: 1.0, not 1.06; partner_alone shows 34123 reaches the ally (1.06). Same shape as the Sun Cleric 560547 and Templar 300515 entries."
+    },
+    {
+      "spell": 92140,
+      "name": "Build: ZIGGI-6K (the built ZIGGI-6K stays until dismissed)",
+      "kind": "metric_delta",
+      "variant": "until_dismissed",
+      "label_suffix": "until_dismissed",
+      "quote": "Teaches you Build: ZIGGI-6K.",
+      "trigger_spell": 524840,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "learn": [
+        524840
+      ],
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500481
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 60000,
+      "expire_ms": 500,
+      "observe_source": "92140 tooltip references 524840@s (the sentence 'Build ZIGGI-6K ... until dismissed' is the description of 524840, claim 5 of 92140 in the ledger). 524840 Effect[0] 56 SPELL_EFFECT_SUMMON_PET MiscValue 500481, no duration on the summon: the owned creature 500481 reads 0 before the cast and 1 still 60 s after it (until dismissed)."
     }
   ],
   "player_observations": [],
