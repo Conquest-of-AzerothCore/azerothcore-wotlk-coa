@@ -1530,7 +1530,7 @@ CoA.EconomyLog.KeepDays = 90
 CoA.Ping.Enable = 0
 # Throttle.Burst: pings a player may send within Throttle.WindowMs (at least 1).
 CoA.Ping.Throttle.Burst = 2
-# Throttle.WindowMs: the window in milliseconds Throttle.Burst counts over.
+# Throttle.WindowMs: the window in milliseconds Throttle.Burst counts over (at least 1; 0 is read as 1).
 CoA.Ping.Throttle.WindowMs = 3000
 # Throttle.CooldownMs: milliseconds a player cannot ping after using the whole burst.
 CoA.Ping.Throttle.CooldownMs = 3000

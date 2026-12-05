@@ -5,8 +5,10 @@
 
 #include "AscensionPing.h"
 
+#include <algorithm>
 #include <cmath>
 #include <deque>
+#include <unordered_map>
 
 namespace AscensionPingPolicy
 {
@@ -83,11 +85,66 @@ inline bool WithinRange(float sx, float sy, float sz, float px, float py, float 
     return dx * dx + dy * dy + dz * dz <= maxYd * maxYd;
 }
 
-inline bool TransportPointWithinRange(float sx, float sy, float sz, float tx, float ty, float tz, float lx, float ly,
+inline bool TransportPointWithinRange(float sx, float sy, float sz, float wx, float wy, float wz, float lx, float ly,
     float lz, float maxYd)
 {
-    return WithinRange(sx, sy, sz, tx, ty, tz, maxYd) && WithinRange(0.0f, 0.0f, 0.0f, lx, ly, lz, maxYd);
+    return WithinRange(0.0f, 0.0f, 0.0f, lx, ly, lz, maxYd) && WithinRange(sx, sy, sz, wx, wy, wz, maxYd);
 }
+
+inline uint8 ThrottleBurst(uint32 configured)
+{
+    return uint8(std::clamp<uint32>(configured, 1, 255));
+}
+
+inline uint32 ThrottleWindowMs(uint32 configured)
+{
+    return std::max<uint32>(configured, 1);
+}
+
+template<typename Owner>
+class AccountOwners
+{
+public:
+    void Grant(uint32 account, Owner const* owner)
+    {
+        _owners[account] = owner;
+    }
+
+    bool Has(uint32 account) const
+    {
+        return _owners.contains(account);
+    }
+
+    bool Owns(uint32 account, Owner const* owner) const
+    {
+        auto const found = _owners.find(account);
+        return found != _owners.end() && found->second == owner;
+    }
+
+    bool Release(uint32 account, Owner const* owner)
+    {
+        if (!Owns(account, owner))
+            return false;
+
+        _owners.erase(account);
+        return true;
+    }
+
+    void Clear(uint32 account)
+    {
+        _owners.erase(account);
+    }
+
+    template<typename Visit>
+    void ForEachAccount(Visit&& visit) const
+    {
+        for (auto const& [account, owner] : _owners)
+            visit(account);
+    }
+
+private:
+    std::unordered_map<uint32, Owner const*> _owners;
+};
 
 inline float Clamp01(float value)
 {

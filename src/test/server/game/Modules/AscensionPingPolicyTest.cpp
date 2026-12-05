@@ -104,10 +104,71 @@ TEST(AscensionPingPolicy, WithinRange)
 
 TEST(AscensionPingPolicy, TransportPointWithinRange)
 {
-    EXPECT_TRUE(TransportPointWithinRange(0, 0, 0, 100.0f, 0, 0, 10.0f, 5.0f, 0, 300.0f));
+    EXPECT_TRUE(TransportPointWithinRange(0, 0, 0, 110.0f, 5.0f, 0, 10.0f, 5.0f, 0, 300.0f));
     EXPECT_FALSE(TransportPointWithinRange(0, 0, 0, 100.0f, 0, 0, 1000000.0f, 0, 0, 300.0f));
     EXPECT_FALSE(TransportPointWithinRange(0, 0, 0, 100.0f, 0, 0, 0, 0, 300.1f, 300.0f));
     EXPECT_FALSE(TransportPointWithinRange(0, 0, 0, 301.0f, 0, 0, 0, 0, 0, 300.0f));
+}
+
+TEST(AscensionPingPolicy, TransportPointUsesTheWorldPointForTheSenderBound)
+{
+    EXPECT_FALSE(TransportPointWithinRange(0, 0, 0, 400.0f, 0, 0, 200.0f, 0, 0, 300.0f));
+    EXPECT_TRUE(TransportPointWithinRange(0, 0, 0, 0, 0, 0, 200.0f, 0, 0, 300.0f));
+}
+
+TEST(AscensionPingPolicy, ThrottleWindowIsAtLeastOneMillisecond)
+{
+    EXPECT_EQ(ThrottleWindowMs(0), 1u);
+    EXPECT_EQ(ThrottleWindowMs(1), 1u);
+    EXPECT_EQ(ThrottleWindowMs(3000), 3000u);
+
+    Throttle throttle;
+    EXPECT_TRUE(throttle.Allow(0, 2, ThrottleWindowMs(0), 0));
+    EXPECT_TRUE(throttle.Allow(0, 2, ThrottleWindowMs(0), 0));
+    EXPECT_FALSE(throttle.Allow(0, 2, ThrottleWindowMs(0), 0));
+}
+
+TEST(AscensionPingPolicy, ThrottleBurstIsClampedToOneThrough255)
+{
+    EXPECT_EQ(ThrottleBurst(0), 1);
+    EXPECT_EQ(ThrottleBurst(2), 2);
+    EXPECT_EQ(ThrottleBurst(1000), 255);
+}
+
+TEST(AscensionPingPolicy, AccountOwnersReleaseOnlyForTheOwningSession)
+{
+    int online = 0;
+    int rejected = 0;
+    AccountOwners<int> owners;
+    owners.Grant(7, &online);
+
+    EXPECT_FALSE(owners.Release(7, &rejected));
+    EXPECT_TRUE(owners.Owns(7, &online));
+    EXPECT_FALSE(owners.Owns(7, &rejected));
+
+    EXPECT_TRUE(owners.Release(7, &online));
+    EXPECT_FALSE(owners.Has(7));
+}
+
+TEST(AscensionPingPolicy, AccountOwnersGrantReplacesAndClearDrops)
+{
+    int first = 0;
+    int second = 0;
+    AccountOwners<int> owners;
+    owners.Grant(7, &first);
+    owners.Grant(7, &second);
+    owners.Grant(8, &first);
+
+    EXPECT_FALSE(owners.Owns(7, &first));
+    EXPECT_TRUE(owners.Owns(7, &second));
+
+    owners.Clear(7);
+    EXPECT_FALSE(owners.Has(7));
+    EXPECT_TRUE(owners.Owns(8, &first));
+
+    int visited = 0;
+    owners.ForEachAccount([&visited](uint32 account) { visited += int(account); });
+    EXPECT_EQ(visited, 8);
 }
 
 TEST(AscensionPingPolicy, Clamp01)

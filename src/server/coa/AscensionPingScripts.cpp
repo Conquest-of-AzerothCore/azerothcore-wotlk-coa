@@ -1,5 +1,4 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
-#include "AccountScript.h"
 #include "AscensionBossControlRolesPolicy.h"
 #include "AscensionCompatOpcodes.h"
 #include "AscensionPing.h"
@@ -26,12 +25,12 @@
 #include <mutex>
 #include <optional>
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 
 namespace
 {
     constexpr std::size_t MaxQueuedSends = 16;
+    constexpr uint8 MaxQueuedHellos = 16;
     constexpr uint8 NoOverride = 0;
     constexpr uint8 OverrideDisabled = 1;
     constexpr uint8 OverrideEnabled = 2;
@@ -47,10 +46,12 @@ namespace
         uint32 MaxPointDistance;
     };
 
+    constexpr Settings Defaults{ false, 2, 3000, 3000, 5000, 4000, 300 };
+
     struct Inbox
     {
         WorldSession const* Session = nullptr;
-        bool Hello = false;
+        uint8 Hellos = 0;
         std::optional<uint8> Restriction;
         std::vector<AscensionPing::Send> Sends;
     };
@@ -64,7 +65,7 @@ namespace
     std::mutex Mutex;
     std::unordered_map<uint32, Inbox> Inboxes;
     std::unordered_map<uint32, Outbox> Outboxes;
-    std::unordered_set<uint32> Capable;
+    AscensionPingPolicy::AccountOwners<WorldSession> Capable;
     std::unordered_map<ObjectGuid, uint8> Restrictions;
     std::atomic<bool> HasWork{ false };
     std::atomic<uint8> EnabledOverride{ NoOverride };
@@ -75,15 +76,25 @@ namespace
     Settings ReadSettings()
     {
         uint8 const enabledOverride = EnabledOverride.load(std::memory_order_acquire);
+        if (enabledOverride != NoOverride)
+        {
+            Settings pinned = Defaults;
+            pinned.Enabled = enabledOverride == OverrideEnabled;
+            return pinned;
+        }
+
         Settings settings;
-        settings.Enabled = enabledOverride == NoOverride ? sConfigMgr->GetOption<bool>("CoA.Ping.Enable", false)
-            : enabledOverride == OverrideEnabled;
-        settings.Burst = uint8(std::clamp<uint32>(sConfigMgr->GetOption<uint32>("CoA.Ping.Throttle.Burst", 2), 1, 255));
-        settings.WindowMs = sConfigMgr->GetOption<uint32>("CoA.Ping.Throttle.WindowMs", 3000);
-        settings.CooldownMs = sConfigMgr->GetOption<uint32>("CoA.Ping.Throttle.CooldownMs", 3000);
-        settings.DurationMs = sConfigMgr->GetOption<uint32>("CoA.Ping.DurationMs", 5000);
-        settings.ActionDurationMs = sConfigMgr->GetOption<uint32>("CoA.Ping.ActionDurationMs", 4000);
-        settings.MaxPointDistance = sConfigMgr->GetOption<uint32>("CoA.Ping.MaxPointDistance", 300);
+        settings.Enabled = sConfigMgr->GetOption<bool>("CoA.Ping.Enable", Defaults.Enabled);
+        settings.Burst = AscensionPingPolicy::ThrottleBurst(
+            sConfigMgr->GetOption<uint32>("CoA.Ping.Throttle.Burst", Defaults.Burst));
+        settings.WindowMs = AscensionPingPolicy::ThrottleWindowMs(
+            sConfigMgr->GetOption<uint32>("CoA.Ping.Throttle.WindowMs", Defaults.WindowMs));
+        settings.CooldownMs = sConfigMgr->GetOption<uint32>("CoA.Ping.Throttle.CooldownMs", Defaults.CooldownMs);
+        settings.DurationMs = sConfigMgr->GetOption<uint32>("CoA.Ping.DurationMs", Defaults.DurationMs);
+        settings.ActionDurationMs = sConfigMgr->GetOption<uint32>("CoA.Ping.ActionDurationMs",
+            Defaults.ActionDurationMs);
+        settings.MaxPointDistance = sConfigMgr->GetOption<uint32>("CoA.Ping.MaxPointDistance",
+            Defaults.MaxPointDistance);
         return settings;
     }
 
@@ -122,7 +133,7 @@ namespace
         std::vector<uint32> const accounts = AccountsOf(members, ObjectGuid::Empty);
         std::lock_guard<std::mutex> lock(Mutex);
         for (uint32 const account : accounts)
-            if (Capable.contains(account))
+            if (Capable.Has(account))
                 Outboxes[account].State = true;
 
         PublishLocked();
@@ -131,8 +142,7 @@ namespace
     void RefreshAllStates()
     {
         std::lock_guard<std::mutex> lock(Mutex);
-        for (uint32 const account : Capable)
-            Outboxes[account].State = true;
+        Capable.ForEachAccount([](uint32 account) { Outboxes[account].State = true; });
 
         PublishLocked();
     }
@@ -142,7 +152,7 @@ namespace
         std::vector<uint32> const accounts = AccountsOf(members, sender);
         std::lock_guard<std::mutex> lock(Mutex);
         for (uint32 const account : accounts)
-            if (Capable.contains(account))
+            if (Capable.Has(account))
                 Outboxes[account].Cancels.push_back(sender.GetRawValue());
 
         PublishLocked();
@@ -153,7 +163,20 @@ namespace
         std::lock_guard<std::mutex> lock(Mutex);
         Inboxes.erase(accountId);
         Outboxes.erase(accountId);
-        Capable.erase(accountId);
+        Capable.Clear(accountId);
+        PublishLocked();
+    }
+
+    void ForgetSession(WorldSession const* session)
+    {
+        uint32 const accountId = session->GetAccountId();
+        std::lock_guard<std::mutex> lock(Mutex);
+        if (auto const found = Inboxes.find(accountId); found != Inboxes.end() && found->second.Session == session)
+            Inboxes.erase(found);
+
+        if (Capable.Release(accountId, session))
+            Outboxes.erase(accountId);
+
         PublishLocked();
     }
 
@@ -181,7 +204,11 @@ namespace
     bool HandleHello(WorldSession* session, WorldPacket const& packet)
     {
         if (session && AscensionPing::ParseHello(packet))
-            Queue(session, [](Inbox& inbox) { inbox.Hello = true; });
+            Queue(session, [](Inbox& inbox)
+            {
+                if (inbox.Hellos < MaxQueuedHellos)
+                    ++inbox.Hellos;
+            });
 
         return true;
     }
@@ -258,18 +285,6 @@ namespace
             RefreshState(MembersOf(group));
     }
 
-    bool TankOrHealer(Player* player, Group const* group)
-    {
-        if (BossControlRoles::TanksOrHeals(GetAscensionActiveSpecialization(player)))
-            return true;
-
-        for (Group::MemberSlot const& slot : group->GetMemberSlots())
-            if (slot.guid == player->GetGUID())
-                return slot.flags & MEMBER_FLAG_MAINTANK;
-
-        return false;
-    }
-
     bool InPingArea(Player* player, AscensionPing::PointPayload const& point, uint32 maxDistance)
     {
         if (point.MapId != player->GetMapId())
@@ -281,9 +296,12 @@ namespace
             if (!transport)
                 return false;
 
+            float worldX = point.X;
+            float worldY = point.Y;
+            float worldZ = point.Z;
+            transport->CalculatePassengerPosition(worldX, worldY, worldZ);
             return AscensionPingPolicy::TransportPointWithinRange(player->GetPositionX(), player->GetPositionY(),
-                player->GetPositionZ(), transport->GetPositionX(), transport->GetPositionY(),
-                transport->GetPositionZ(), point.X, point.Y, point.Z, float(maxDistance));
+                player->GetPositionZ(), worldX, worldY, worldZ, point.X, point.Y, point.Z, float(maxDistance));
         }
 
         return AscensionPingPolicy::WithinRange(player->GetPositionX(), player->GetPositionY(),
@@ -309,7 +327,8 @@ namespace
         std::lock_guard<std::mutex> lock(Mutex);
         std::erase_if(candidates, [](Player* member)
         {
-            return !Capable.contains(member->GetSession()->GetAccountId());
+            WorldSession const* session = member->GetSession();
+            return !Capable.Owns(session->GetAccountId(), session);
         });
         return candidates;
     }
@@ -322,7 +341,8 @@ namespace
         Group* group = player->GetGroup();
         ObjectGuid const guid = player->GetGUID();
         AscensionPingPolicy::Sender const sender{ player->CanSpeak(), group != nullptr,
-            group && group->IsLeader(guid), group && group->IsAssistant(guid), group && TankOrHealer(player, group) };
+            group && group->IsLeader(guid), group && group->IsAssistant(guid),
+            BossControlRoles::TanksOrHeals(GetAscensionActiveSpecialization(player)) };
         AscensionPing::Result const permission = AscensionPingPolicy::Permission(sender, RestrictionOf(group));
         if (permission != AscensionPing::Result::Success)
             return Reject(player, send.PinId, permission);
@@ -385,7 +405,7 @@ namespace
 
             ForgetThrottle(player->GetGUID());
             if (WorldSession* session = player->GetSession())
-                Forget(session->GetAccountId());
+                ForgetSession(session);
         }
 
         void OnPlayerMapChanged(Player* player) override
@@ -409,24 +429,23 @@ namespace
             bool capable = false;
             {
                 std::lock_guard<std::mutex> lock(Mutex);
-                if (auto const found = Inboxes.find(accountId); found != Inboxes.end())
+                auto const ownInbox = Inboxes.find(accountId);
+                if (ownInbox != Inboxes.end() && ownInbox->second.Session == session)
                 {
-                    if (found->second.Session == session)
-                        inbox = std::move(found->second);
-
-                    Inboxes.erase(found);
+                    inbox = std::move(ownInbox->second);
+                    Inboxes.erase(ownInbox);
                 }
 
-                if (auto const found = Outboxes.find(accountId); found != Outboxes.end())
+                if (inbox && inbox->Hellos)
+                    Capable.Grant(accountId, session);
+
+                capable = Capable.Owns(accountId, session);
+                if (auto const found = Outboxes.find(accountId); capable && found != Outboxes.end())
                 {
                     outbox = std::move(found->second);
                     Outboxes.erase(found);
                 }
 
-                if (inbox && inbox->Hello)
-                    Capable.insert(accountId);
-
-                capable = Capable.contains(accountId);
                 PublishLocked();
             }
 
@@ -441,7 +460,8 @@ namespace
                     player->SendDirectMessage(&packet);
                 }
 
-            if ((inbox && inbox->Hello) || (outbox && outbox->State))
+            uint8 const stateReplies = std::max<uint8>(inbox ? inbox->Hellos : 0, outbox && outbox->State ? 1 : 0);
+            for (uint8 reply = 0; reply < stateReplies; ++reply)
                 SendState(player, settings);
 
             if (!inbox)
@@ -513,19 +533,6 @@ namespace
                 RefreshAllStates();
         }
     };
-
-    class AscensionPingAccount final : public AccountScript
-    {
-    public:
-        AscensionPingAccount() : AccountScript("ascension_ping_account", {ACCOUNTHOOK_ON_ACCOUNT_LOGIN})
-        {
-        }
-
-        void OnAccountLogin(uint32 accountId) override
-        {
-            Forget(accountId);
-        }
-    };
 }
 
 AscensionPingConfig::TestOverride::TestOverride(bool enabled)
@@ -553,5 +560,4 @@ void AddSC_AscensionPing()
     new AscensionPingPlayer();
     new AscensionPingGroup();
     new AscensionPingWorld();
-    new AscensionPingAccount();
 }
