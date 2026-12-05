@@ -1071,14 +1071,14 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'group':
             require(step['target'] in player_ids and step['target'] != step['actor'],
                     f'{where}: group needs another player')
-        if action == 'ignore':
-            require(step['target'] in player_ids and step['target'] != step['actor'],
-                    f'{where}: ignore needs another player')
             if 'loot_method' in step:
                 number(step['loot_method'], f'{where}.loot_method', 0, 4, True)
             if 'master_looter' in step:
                 require('loot_method' in step and step['master_looter'] in player_ids,
                         f'{where}: master looter needs a loot method and a player')
+        if action == 'ignore':
+            require(step['target'] in player_ids and step['target'] != step['actor'],
+                    f'{where}: ignore needs another player')
         if action == 'loot_roll':
             number(step['vote'], f'{where}.vote', 0, 3, True)
         if action == 'master_loot_give':
@@ -1929,8 +1929,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(not step['from_end'] or (not step.get('offset', 0) and not step.get('skip_strings', 0)),
                         f'{where}: from_end cannot combine with offset or skip_strings')
             if 'row' in step:
-                require(metric in {'server_packets', 'server_packet_u8', 'server_packet_u32', 'server_packet_float',
-                                   'server_packet_contains'},
+                require(metric in {'server_packets', 'server_packet_u8', 'server_packet_u16', 'server_packet_u32',
+                                   'server_packet_float', 'server_packet_contains'},
                         f'{where}: row applies only to captured packet counts, values or text')
                 number(step['row'], f'{where}.row', 0, 2**32 - 1, True)
             if 'heroic' in step:
