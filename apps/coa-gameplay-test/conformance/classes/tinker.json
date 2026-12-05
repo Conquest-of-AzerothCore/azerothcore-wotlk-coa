@@ -4171,6 +4171,37 @@
       "expiry_wait_ms": 40000,
       "after_expiry_expected": 0,
       "observe_source": "804707 DurationIndex 4 = 120000 ms ($d = 2 min) after a 10 s cast (SpellCastTimes 7): the object stands 90 s after the cast ends and is gone 40 s later (140 s after the cast start)."
+    },
+    {
+      "spell": 705810,
+      "name": "Backup Fuel (falling below 35% health refreshes Rocket Boots charges)",
+      "kind": "metric_delta",
+      "variant": "refresh_charges",
+      "label_suffix": "refresh_charges",
+      "quote": "Falling below 35% health now refreshes all charges of Rocket Boots.",
+      "trigger_spell": 500241,
+      "target": "caster",
+      "caster_health": [
+        3600,
+        10000
+      ],
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 400,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 500241
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705810 tooltip: Rocket Boots 500241 has 3 native charges; both phases cast it once (2 left) at 36% health (3600 of 10000). The treatment, with 705810 learned, is struck for 1100 (Light of the Naaru 41394, 1099+1) so health falls to 2500, below 35%, and the charges read 3; the control is not struck and reads 2."
     }
   ],
   "player_observations": [],
