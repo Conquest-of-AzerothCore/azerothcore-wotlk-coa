@@ -448,6 +448,69 @@
       "observe_source": "680975 Gear Grind 504594 tooltip 'Usable while moving.': the channel is cast while the caster moves forward (set_moving) and still completes all 4 tosses (Scrap 20 -> 24)."
     },
     {
+      "spell": 680975,
+      "name": "Gear Grind (scales with Makeshift Dynamite modifiers: range +10 yd)",
+      "kind": "metric_delta",
+      "variant": "dynamite_range",
+      "label_suffix": "dynamite_range",
+      "quote": "Scales with modifiers to Makeshift Dynamite.",
+      "trigger_spell": 60235,
+      "gate_spell": 706632,
+      "target": "dummy",
+      "metric": "spell_max_range",
+      "fields": {
+        "spell": 504594
+      },
+      "before_expected": 30,
+      "expected": 40,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionTinkerContracts.cpp:83-86 gives Gear Grind 504594 the SpellFamilyFlags of Makeshift Dynamite (word 1 536870912); Mechanical Enhancements 706632 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE +10 (BasePoints 9 + 1) has EffectSpellClassMask word 1 570425344, which contains that bit. Gear Grind (RangeIndex 4, 30 yd) reads 30 before and 40 after the learn."
+    },
+    {
+      "spell": 707395,
+      "name": "Haywired State! (damaged enemies take 20% more damage from your summons)",
+      "kind": "metric_delta",
+      "variant": "summon_vuln",
+      "label_suffix": "summon_vuln",
+      "quote": "and damaged enemies take $805657s2% increased damage from your summons.",
+      "trigger_spell": 805519,
+      "gate_spell": 707395,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 805657,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "805657 Sprocket Zap! Effect[1] aura 271 MOD_DAMAGE_FROM_CASTER, BasePoints 19 + 1 = 20 ($805657s2). Haywired State! 805519 (cast here directly, the aura 707395 casts on a Mechsuit ability) puts its auto-attack proc on the pet (AscensionTinkerEvents.cpp:75-76); after the pet attacks the dummy the aura 805657 is read on the dummy."
+    },
+    {
       "spell": 572888,
       "name": "Makeshift Dynamite (generates 10 Scrap)",
       "kind": "metric_delta",
@@ -882,6 +945,420 @@
       },
       "observe_source": "504525 Cogmaster ProcChance 50 ($h); ClassMechanics26To32.cpp:80-86 rolls roll_chance_i(50) itself on a ranged-weapon critical damage event and casts 706535 Generate 3 Scrap (MiscValue 3) on the caster; DBC ProcFlags 0. The caster's ranged_crit_rating is forced so every Scrap Shot critically strikes; a trial is a critical landed Scrap Shot and the event a cast of 706535.",
       "dummy_distance": 7
+    },
+    {
+      "spell": 681358,
+      "name": "Nano-Repair Tech (regenerate 2% of maximum health every 8 sec)",
+      "kind": "metric_delta",
+      "variant": "health_tick",
+      "label_suffix": "health_tick",
+      "quote": "You and your pet now regenerate $681516s1% of your maximum health every $t1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 681358,
+      "target": "caster",
+      "measure_actor": "caster",
+      "caster_health": [
+        5000,
+        10000
+      ],
+      "disable_regeneration": true,
+      "metric": "health",
+      "fields": {},
+      "before_expected": 5000,
+      "expected": 5300,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "observe_source": "681358 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL every 8000 ms triggers 681516 Effect[0] HEAL_PCT BasePoints 2 + 1? ($681516s1 = 2): the caster at 5000 of 10000 health, regeneration off, reads 5000 in the control and 5000 + 2% of 10000 = 5200 after one 8000 ms period with 681358 learned."
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Overclock your pet for for $d,",
+      "trigger_spell": 806757,
+      "metric": "pet_aura_duration_ms",
+      "fields": {
+        "spell": 806757
+      },
+      "before_expected": 0,
+      "expected": 20000,
+      "tolerance": 1000,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "806757 DurationIndex 18 = 20000 ms; the Scrapmaw pet (500242) holds 806757 after the cast, remaining duration read 500 ms later.",
+      "setup_casts": [
+        500242
+      ],
+      "setup_wait_ms": 7000,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "target": "caster",
+      "measure_actor": "caster"
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (pet damage +20%)",
+      "kind": "metric_delta",
+      "variant": "damage_pct",
+      "label_suffix": "damage_pct",
+      "quote": "increasing its damage dealt by $s1% and allowing it's attacks to trigger Hardwired Haymaker on the target enemy.",
+      "trigger_spell": 806757,
+      "metric": "pet_aura_amount",
+      "fields": {
+        "spell": 806757,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "806757 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 19 + 1 = 20 ($s1) on the pet.",
+      "setup_casts": [
+        500242
+      ],
+      "setup_wait_ms": 7000,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "target": "caster",
+      "measure_actor": "caster"
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Overclocked Smash every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "smash_period",
+      "label_suffix": "smash_period",
+      "quote": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+      "trigger_spell": 806757,
+      "metric": "pet_aura_amplitude_ms",
+      "fields": {
+        "spell": 806778,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 5000,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "806778 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 5000 triggering 806782 Overclocked Smash; applied to the pet by 806757 Effect[2].",
+      "setup_casts": [
+        500242
+      ],
+      "setup_wait_ms": 7000,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "cast_in_before": false,
+      "void_on_cast_failure": true,
+      "target": "caster",
+      "measure_actor": "caster"
+    },
+    {
+      "spell": 681358,
+      "name": "Nano-Repair Tech (heals every 8 sec)",
+      "kind": "metric_delta",
+      "variant": "health_period",
+      "label_suffix": "health_period",
+      "quote": "You and your pet now regenerate $681516s1% of your maximum health every $t1 sec.",
+      "trigger_spell": 60235,
+      "gate_spell": 681358,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 681358,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 8000,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "681358 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 8000 ($t1 of the clause): the amplitude of the passive's own aura on the caster reads absent (0) before the learn and 8000 after."
+    },
+    {
+      "spell": 706632,
+      "name": "Mechanical Enhancements (does not stack with Elune's Blessing 300876)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 706632,
+      "learn": [
+        300876
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1727.2727,
+      "expected": 1727.2727,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "706632 Effect[0] aura 192 MOD_MELEE_RANGED_HASTE +10% raid area aura (BasePoints 9 + 1) and Elune's Blessing 300876 (+10% aura 192) are both in spell_group 2000182 (data/sql/updates/pending_db_world rev_20260908_05_guardian_completion.sql, rev_20261122_01_coa_class_buff_cross_class_categories.sql): the grouped ally's main-hand attack time (1600 ms dagger) reads 1600 / 1.1 = 1454.55 with 300876 alone and still 1454.55 after 706632 is learned; stacking would read 1600 / 1.2 = 1333.33."
+    },
+    {
+      "spell": 706632,
+      "name": "Mechanical Enhancements (aura present on the ally beside Elune's Blessing)",
+      "kind": "metric_delta",
+      "variant": "no_stack_aura",
+      "label_suffix": "no_stack_aura",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 706632,
+      "learn": [
+        300876
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 706632
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 1500,
+      "observe_source": "Companion of no_stack: the 706632 area aura is on the grouped ally after the learn (1, absent before), so the unchanged attack time is the group rule, not a missing aura."
+    },
+    {
+      "spell": 504594,
+      "name": "Gear Grind (scales with Makeshift Dynamite modifiers: range +10 yd)",
+      "kind": "metric_delta",
+      "variant": "dynamite_range",
+      "label_suffix": "dynamite_range",
+      "quote": "Scales with modifiers to Makeshift Dynamite.",
+      "trigger_spell": 60235,
+      "gate_spell": 706632,
+      "target": "dummy",
+      "metric": "spell_max_range",
+      "fields": {
+        "spell": 504594
+      },
+      "before_expected": 30,
+      "expected": 40,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "AscensionTinkerContracts.cpp:83-86 gives Gear Grind 504594 the SpellFamilyFlags of Makeshift Dynamite (word 1 536870912); Mechanical Enhancements 706632 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE +10 (BasePoints 9 + 1) has EffectSpellClassMask word 1 570425344, which contains that bit. Gear Grind (RangeIndex 4, 30 yd) reads 30 before and 40 after the learn."
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (the pet's attacks trigger Hardwired Haymaker)",
+      "kind": "metric_delta",
+      "variant": "haymaker",
+      "label_suffix": "haymaker",
+      "quote": "increasing its damage dealt by $s1% and allowing it's attacks to trigger Hardwired Haymaker on the target enemy.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806781,
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806757 Effect[1] triggers 806780 Hardwired Haymaker (ProcChance 50) on the pet; the pet's auto attacks cast 806781 Haymaker at the target (AscensionTinkerEvents.cpp:77-79): the dummy takes damage from 806781 after 30 s of pet attacks with 806757, none without."
+    },
+    {
+      "spell": 805519,
+      "name": "Haywired State! (damaged enemies take 20% more damage from your summons)",
+      "kind": "metric_delta",
+      "variant": "summon_vuln",
+      "label_suffix": "summon_vuln",
+      "quote": "and damaged enemies take $805657s2% increased damage from your summons.",
+      "trigger_spell": 801384,
+      "gate_spell": 707395,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        }
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 805657,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 5000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "707395 casts Haywired State! 805519 on the pet after a Mechsuit ability (AscensionTinkerAbilities.cpp:172-173); the pet's auto attacks then cast Sprocket Zap! 805657 (AscensionTinkerEvents.cpp:75-76) whose Effect[1] aura 271 BasePoints 19 + 1 = 20 ($805657s2) is read on the dummy."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801389
+      },
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "name": "Sprocket Loaded (Makeshift Dynamite resets Mechsuit: Activate Jets)",
+      "variant": "reset_jets",
+      "label_suffix": "reset_jets",
+      "gate_spell": 807500,
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 100,
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots 801387 801389 805372 on a Makeshift Dynamite or Gear Grind cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy; the remaining cooldown of 801389 reads 0 after the learn of 807500 (the control entry without the passive reads about 6000 ms)."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801389
+      },
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "name": "Sprocket Loaded control (no reset without the passive)",
+      "variant": "reset_jets_control",
+      "label_suffix": "reset_jets_control",
+      "gate_spell": 706632,
+      "before_expected": 0,
+      "expected": 5300,
+      "tolerance": 2500,
+      "observe_source": "Control of reset_jets: the same suit, Activate Jets then Makeshift Dynamite sequence with an unrelated passive (706632) learned between the phases: the cooldown of 801389 (10000 ms) is still running (about 10000 - 500 - 3000 ms)."
     }
   ],
   "player_observations": [],
