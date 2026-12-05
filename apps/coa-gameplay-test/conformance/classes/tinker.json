@@ -4386,6 +4386,32 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "500236 Effects 0-2 each summon creature 226312 (SUMMON_TYPE 61): no Deathball owned before the cast, three owned 300 ms after it (count only; the line, speed ramp and explosion are other clauses)."
+    },
+    {
+      "spell": 801718,
+      "name": "Deploy Blast Mine (lasts 60 sec)",
+      "kind": "metric_delta",
+      "variant": "mine_lasts",
+      "label_suffix": "mine_lasts",
+      "quote": "Place down a Blast Mine, lasting $d.",
+      "trigger_spell": 801718,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50045
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 50000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 15000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "801718 DurationIndex 3 = 60000 ms ($d = 1 min) and Effect[1] summons creature 50045: no Blast Mine owned before the cast, one at 50 s, none 15 s later (65 s)."
     }
   ],
   "player_observations": [],
