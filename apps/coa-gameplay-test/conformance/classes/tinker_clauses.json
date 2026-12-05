@@ -1,0 +1,3534 @@
+[
+  {
+    "spell": 92138,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92138,
+    "clause": "Dealing direct Fire damage now applies Napalm to your target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92138,
+    "clause": "Fire Damage taken by you is increased by $805315s1% for each stack of Napalm",
+    "labels": [
+      "92138 effect_value 805315e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92138,
+    "clause": "and healing received reduced by $803787s1% for $d.",
+    "labels": [
+      "92138 effect_value 803787e0 #1",
+      "92138 spell_duration 805315 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92138,
+    "clause": "Stacks $u times.",
+    "labels": [
+      "92138 max_stacks 805315 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92140,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92140,
+    "clause": "Teaches you Build: ZIGGI-6K.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92140,
+    "clause": "Build ZIGGI-6K, the latest in regenerative technology, to aid you in healing allies until dismissed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "Level 10 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 92141,
+    "clause": "Teaches you Build: Mechsuit.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "You can now generate Scrap to build your Mechsuit and Scrap Shot and Sticky Bomb now generate Scrap.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "Activate your Mechsuit, draining 5 Scrap every sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "increasing damage dealt by $801385s3%,",
+    "labels": [
+      "92141 effect_value 801385e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "your armor by ${$801385m1+$801385ppl1},",
+    "labels": [
+      "92141 effect_value 801385e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "and your movement speed by $803329s1%$?s681001[, reducing all damage taken by $801385s2%][].",
+    "labels": [
+      "92141 effect_value 803329e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "If you run out of Scrap while active, you are ejected from the Mechsuit.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "While active, your Scrap Shot is transformed into Gatling Gun.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 92141,
+    "clause": "@ext::ext@",
+    "labels": [
+      "92141 effect_value 500577e0 #3",
+      "92141 effect_value 500577e1 #4",
+      "92141 spell_duration 500213 #5",
+      "92141 effect_value #6",
+      "92141 effect_value #7"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300636,
+    "clause": "Spider Bomb Factory now also summons a Heavy Spider Bomb.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300636,
+    "clause": "Heavy Spider Bombs move slowly, and deal ${$802477m1+$802477ppl1+$RAP*.55} Fire damage when they reach their target",
+    "labels": [
+      "300636 effect_value 802477e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300636,
+    "clause": "and slow their movement speed by $802779s1% for $802779d.",
+    "labels": [
+      "300636 effect_value 802779e0 #1",
+      "300636 spell_duration 802779 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300653,
+    "clause": "Reduces the cooldown of Zap! by $/1000;s1 sec.",
+    "labels": [
+      "300653 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300877,
+    "clause": "Increases critical strike chance of all party and raid members by $s1%.",
+    "labels": [
+      "300877 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300877,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 300877,
+    "clause": "In addition, not critically healing now increases your critical strike chance by $560788s1%,",
+    "labels": [
+      "300877 effect_value 560788e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 300877,
+    "clause": "stacking $560788u times, until your next effective critical heal.",
+    "labels": [
+      "300877 max_stacks 560788 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301322,
+    "clause": "Reduces the mana cost of your Nanobots by $s1%",
+    "labels": [
+      "301322 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 301322,
+    "clause": "and they now last $/1000;s2 additional sec.",
+    "labels": [
+      "301322 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502564,
+    "clause": "$?s92141[Generates 10 Scrap][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 502564,
+    "clause": "Throw a bomb that sticks to the enemy for $d.",
+    "labels": [
+      "502564 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502564,
+    "clause": "At the end of the duration the bomb will explode, dealing ${$m2+0+$spfi*.407381+$AP*0.213} Fire damage to the target",
+    "labels": [
+      "502564 effect_value e1 #1",
+      "502564 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502564,
+    "clause": "and 4 enemies within $801009a1 yds of the target.",
+    "labels": [
+      "502564 effect_radius 801009e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502564,
+    "clause": "Can target corpses.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 573268,
+    "clause": "Fire a powerful rocket at an enemy that deals ${$m1+0+$RAP*0.35+$spfi*.8} Fire damage.",
+    "labels": [
+      "573268 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500236,
+    "clause": "Launch 3 Deathballs in a line, increasing in speed the further they travel.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500236,
+    "clause": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+    "labels": [
+      "500236 effect_value 806074e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500236,
+    "clause": "Build abilities reduce the cooldown of this ability by $/1000;807225s1 sec.",
+    "labels": [
+      "500236 effect_value 807225e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500239,
+    "clause": "Build a Sentry Turret for $d that shoots bullets at enemies,",
+    "labels": [
+      "500239 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500239,
+    "clause": "dealing ${$706689m1*$<scalingbp>+$AP*0.07} Physical damage.",
+    "labels": [
+      "500239 effect_value 706689e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500239,
+    "clause": "Activate again to deconstruct your Sentry Turret.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500239,
+    "clause": "Can only have 1 Sentry Turret up at a time.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500241,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500241,
+    "clause": "30 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500241,
+    "clause": "Activate your Rocket Boots, dispelling root effects and launching you forward.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500242,
+    "clause": "Build a Scrapmaw to accompany the Tinker until dismissed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500249,
+    "clause": "Unleash a barrage of shrapnel, dealing ${$m1+0+$RAP*.36+$spfi*.55} Fire damage to enemies in a line,",
+    "labels": [
+      "500249 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500249,
+    "clause": "applying a lesser Sticky Bomb to each target struck that deals ${$504667m1+$504667ppl1+$spfi*.1+$AP*0.5} Fire damage after $504667t2 sec.",
+    "labels": [
+      "500249 effect_value 504667e0 #1",
+      "500249 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500249,
+    "clause": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+    "labels": [
+      "500249 spell_duration 707298 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500535,
+    "clause": "Build a Spider Bomb that will immediately run towards your target and detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage in an $801982a1 yd radius.",
+    "labels": [
+      "500535 effect_value 801982e0 #0",
+      "500535 effect_radius 801982e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500535,
+    "clause": "Using Scrap Shot will redirect the Spider Bombs to your new target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500561,
+    "clause": "$?s92141[Generates 3 Scrap\r\n][]Shoot an enemy with scrap debris,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500561,
+    "clause": "dealing $s2% Ranged Weapon Damage plus ${$m1+0}.",
+    "labels": [
+      "500561 effect_value e1 #0",
+      "500561 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500600,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500600,
+    "clause": "10 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 500600,
+    "clause": "Build a Firepot Drone that flies towards your target, dropping a bomb along its path and exploding upon landing, dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage in a $500601a1 yd radius,",
+    "labels": [
+      "500600 effect_value 500601e0 #0",
+      "500600 effect_radius 500601e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 500600,
+    "clause": "leaving oil on the ground for $500753d that slows enemies within by $500753s1%.",
+    "labels": [
+      "500600 spell_duration 500753 #2",
+      "500600 effect_value 500753e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502537,
+    "clause": "Send Nanobots to an ally$?s705804:[ reducing all periodic damage taken by $502537s2% and][] removing $s1 poison",
+    "labels": [
+      "502537 effect_value e0 #0",
+      "502537 aura_amount e0 #0",
+      "502537 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502537,
+    "clause": "and disease effect$?s705804:[s][] every $t1 sec for up to $d.",
+    "labels": [
+      "502537 aura_amplitude_ms #1",
+      "502537 aura_duration_ms #2",
+      "502537 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502537,
+    "clause": "Nanobot Cleanser can only be sent to 1 target at a time and can't be dispelled.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 503534,
+    "clause": "Damage dealt by your summons now has a $h% chance to increase your attack power",
+    "labels": [
+      "503534 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503534,
+    "clause": "and spell power by ${$503549m1} for $503549d,",
+    "labels": [
+      "503534 effect_value 503549e0 #1",
+      "503534 spell_duration 503549 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503534,
+    "clause": "stacking $503549u times.",
+    "labels": [
+      "503534 max_stacks 503549 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503550,
+    "clause": "Increases the damage of Sticky Bomb Explosions by $s1%.",
+    "labels": [
+      "503550 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503552,
+    "clause": "Direct healing critical strikes now increase the healing done by your next Repair Shot or Emergency Heal by $503553s1% for $503553d.",
+    "labels": [
+      "503552 effect_value 503553e0 #0",
+      "503552 spell_duration 503553 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503568,
+    "clause": "Your Mechsuit now increases your damage by an additional $s2% while active.",
+    "labels": [
+      "503568 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503569,
+    "clause": "For $504749d after activating your Mechsuit,",
+    "labels": [
+      "503569 spell_duration 504749 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 503569,
+    "clause": "all damage dealt will now generate 3 Scrap.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504060,
+    "clause": "For $d, your Build spells cost no mana, and their cast time is removed.",
+    "labels": [
+      "504060 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504680,
+    "clause": "Create the latest in turret technology, the Battle Turret X-13 for $d that emanates an aura that increases the damage of your summons by $s2%.",
+    "labels": [
+      "504680 aura_duration_ms #0",
+      "504680 effect_value e1 #1",
+      "504680 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504680,
+    "clause": "Allies can enter the turret giving them access to unique abilities and the turret's health pool for the duration.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504523,
+    "clause": "While inside your Mechsuit, damage dealt by your Scrap Shot and Makeshift Dynamite now applies Living Flame to the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504523,
+    "clause": "Deals ${$504521m1+$504521ppl1} Fire Damage every $504521t1 sec",
+    "labels": [
+      "504523 effect_value 504521e0 #0",
+      "504523 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504523,
+    "clause": "and increases the damage the target takes from your Mechsuit: Combustion by $s2% for $504521d,",
+    "labels": [
+      "504523 effect_value 504521e1 #2",
+      "504523 spell_duration 504521 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504523,
+    "clause": "stacking $504521u times.",
+    "labels": [
+      "504523 max_stacks 504521 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504525,
+    "clause": "Increases your critical strike chance by $s2%",
+    "labels": [
+      "504525 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 504525,
+    "clause": "and gives ranged critical strikes a $h% chance to generate 3 Scrap.",
+    "labels": [
+      "504525 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572888,
+    "clause": "2 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572888,
+    "clause": "8 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572888,
+    "clause": "Generates 10 Scrap",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572888,
+    "clause": "Toss dynamite at an enemy, dealing $s3% Ranged Weapon Damage plus ${$m1+0} as Fire damage.",
+    "labels": [
+      "572888 effect_value e2 #0",
+      "572888 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572888,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 504918,
+    "clause": "Increases the healing and reduces the mana cost of Emergency Heal by $s1%.",
+    "labels": [
+      "504918 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505230,
+    "clause": "Increases the duration of your Beacons by $/1000;s1 sec",
+    "labels": [
+      "505230 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505230,
+    "clause": "and Med Pack by $/1000;s2 sec.",
+    "labels": [
+      "505230 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 505327,
+    "clause": "Increases the cooldown of Med Pack by 30 sec,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 505327,
+    "clause": "but allows it to affect up to 4 additional targets around your ally.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 505336,
+    "clause": "Increases the maximum health of your summons by $s2%.",
+    "labels": [
+      "505336 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 506632,
+    "clause": "Reduces your damage taken from bleed effects and the duration of bleed effects on you by $s2%.",
+    "labels": [
+      "506632 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 506818,
+    "clause": "Reduces the cost of Overcharge by $s1%",
+    "labels": [
+      "506818 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 506818,
+    "clause": "and reduces its cooldown by $s2%.",
+    "labels": [
+      "506818 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 506819,
+    "clause": "Increases the duration of Med Pack by $s1%",
+    "labels": [
+      "506819 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 506819,
+    "clause": "and it's healing by $s2%.",
+    "labels": [
+      "506819 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 506825,
+    "clause": "Reduces the cost of Overcharge by $s1%",
+    "labels": [
+      "506825 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 506825,
+    "clause": "and reduces its cooldown by $s2%.",
+    "labels": [
+      "506825 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 510176,
+    "clause": "Amplifies magic used against the targeted party member, increasing damage taken from spells by up to $s1",
+    "labels": [
+      "510176 effect_value e0 #0",
+      "510176 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 510176,
+    "clause": "and healing spells by up to $s2.",
+    "labels": [
+      "510176 effect_value e1 #1",
+      "510176 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 510176,
+    "clause": "Lasts $d.",
+    "labels": [
+      "510176 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520022,
+    "clause": "Scrap Shot and Mechsuit abilities now grants your Sentry Turret a stack of Master Technician, stacking $578323u times.",
+    "labels": [
+      "520022 max_stacks 578323 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520022,
+    "clause": "At $578323u stacks,",
+    "labels": [
+      "520022 max_stacks 578323 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520022,
+    "clause": "your Sentry Turret will unleash a beam dealing ${$578335m1+$578335ppl1+$spfi*.75+$AP*.4} Fire damage in a $578335a1 yd line, piercing invulnerabilities.",
+    "labels": [
+      "520022 effect_value 578335e0 #2",
+      "520022 effect_radius 578335e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520131,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 520131,
+    "clause": "Increases your Fire spell power by $s1% of Agility.",
+    "labels": [
+      "520131 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520445,
+    "clause": "Attach a resuscitation device to your target ally for $d.",
+    "labels": [
+      "520445 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520445,
+    "clause": "When the target would otherwise die, they are instead healed for $524780s1% of their maximum health.",
+    "labels": [
+      "520445 effect_value 524780e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520453,
+    "clause": "Increases the damage dealt by you and your summons by $s1%.",
+    "labels": [
+      "520453 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520686,
+    "clause": "Your Mechsuit: Combustion now has $s1% increased critical strike chance",
+    "labels": [
+      "520686 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520686,
+    "clause": "and $s2% increased critical damage.",
+    "labels": [
+      "520686 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520809,
+    "clause": "Reduces the cast time of your Mechsuit: Combustion by 0.25 sec",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 520809,
+    "clause": "and its damage is increased by $s3%.",
+    "labels": [
+      "520809 effect_value e2 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520811,
+    "clause": "Increases your and your summons Fire Damage dealt by $s1%.",
+    "labels": [
+      "520811 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 520876,
+    "clause": "Increases the damage dealt by you and your summons by $s1%.",
+    "labels": [
+      "520876 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524834,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 524834,
+    "clause": "Teaches Overcharge and Beacons now have Overcharge effects which can be activated by healing them with Repair Shot or using Overcharge.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524834,
+    "clause": "Overcharge all active Beacons, unleashing their unique effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524834,
+    "clause": "Refer to individual Beacons for their Overcharge effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524834,
+    "clause": "Active Beacons can only be Overcharged once.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 524979,
+    "clause": "Damage dealt by Sentry Turrets now has a $801811h% chance to cause ${$706700m1*$<scalingbp>+$AP*.2} additional Nature damage",
+    "labels": [
+      "524979 effect_value #0",
+      "524979 effect_value 706700e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524979,
+    "clause": "and increase critical strike chance of the turret by $573269s1%,",
+    "labels": [
+      "524979 effect_value 573269e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524979,
+    "clause": "stacking $573269u times,",
+    "labels": [
+      "524979 max_stacks 573269 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 524979,
+    "clause": "for $573269d.",
+    "labels": [
+      "524979 spell_duration 573269 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 525039,
+    "clause": "Search and rummage through nearby debris, gaining 10 Scrap",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 525039,
+    "clause": "and ${$m2+0} mana every $t2 sec for $d.",
+    "labels": [
+      "525039 effect_value e1 #0",
+      "525039 aura_amount e1 #0",
+      "525039 aura_amplitude_ms #1",
+      "525039 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 525039,
+    "clause": "Not usable in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 534480,
+    "clause": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535097d afterwards.",
+    "labels": [
+      "534480 spell_duration 535097 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 541493,
+    "clause": "Augment a party member with the essence of arcane, decreasing damage taken from spells by up to $s1%",
+    "labels": [
+      "541493 effect_value e0 #0",
+      "541493 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 541493,
+    "clause": "and healing spells by up to $s2%.",
+    "labels": [
+      "541493 effect_value e1 #1",
+      "541493 aura_amount e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 541493,
+    "clause": "Lasts $d.",
+    "labels": [
+      "541493 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560593,
+    "clause": "Increases the attack power of all party and raid members $s1%.",
+    "labels": [
+      "560593 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560593,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560593,
+    "clause": "In addition, increases your ranged attack power by $s3%.",
+    "labels": [
+      "560593 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560734,
+    "clause": "Nanobots now grant a $560736s1% chance to resist movement impairing effects for $560736d.",
+    "labels": [
+      "560734 effect_value 560736e0 #0",
+      "560734 spell_duration 560736 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560735,
+    "clause": "Reduces spell pushback suffered from damaging attacks by $s1%",
+    "labels": [
+      "560735 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560735,
+    "clause": "and increases your critical healing by $s2%.",
+    "labels": [
+      "560735 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560742,
+    "clause": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+    "labels": [
+      "560742 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560744,
+    "clause": "Show off your Greatest Invention, healing party and raid members in a $560746a1 yd radius for ${$560746ppl1+$560746m1+$BH*.65} every $560745t1 sec for $d.",
+    "labels": [
+      "560744 effect_radius 560746e0 #0",
+      "560744 aura_amplitude_ms #1",
+      "560744 aura_duration_ms #2",
+      "560744 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560750,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560750,
+    "clause": "15 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560750,
+    "clause": "Throw down a replenishment beacon for $d which projects a force field restoring $/10;560751s1 Rage,",
+    "labels": [
+      "560750 aura_duration_ms #0",
+      "560750 effect_value 560751e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560750,
+    "clause": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+    "labels": [
+      "560750 effect_value 560819e0 #2",
+      "560750 aura_amplitude_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560750,
+    "clause": "$?s524834[\r\n\r\nOvercharge: Restores $560753s1% maximum mana to all allies within 15 yds.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560750,
+    "clause": "@ext:Shares a cooldown with other Beacons:ext@",
+    "labels": [
+      "560750 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560754,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560754,
+    "clause": "15 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560754,
+    "clause": "Throw down an alarm beacon for $d,",
+    "labels": [
+      "560754 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560754,
+    "clause": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+    "labels": [
+      "560754 effect_radius 560755e0 #1",
+      "560754 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560754,
+    "clause": "$?s524834[\r\n\r\nOvercharge: Dispels $560757s1 harmful magic and curse effect from all allies within 15 yds.][]$?s92140[\r\n\r\n@ext:Shares a cooldown with other Beacons:ext@][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 560782,
+    "clause": "Casting Beacon abilities now reduces the cooldown of My Greatest Invention! by $/1000;560783s1 sec.",
+    "labels": [
+      "560782 effect_value 560783e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560785,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 560785,
+    "clause": "Effective healing done now has a $h% chance to grant your mechanical pet Graftbolts.",
+    "labels": [
+      "560785 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560785,
+    "clause": "Restores $808008s3% maximum mana to your pet",
+    "labels": [
+      "560785 effect_value 808008e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560785,
+    "clause": "and increases the damage and healing done by your summons by a percentage equal to 10% of your healing spell power for $808008d,",
+    "labels": [
+      "560785 spell_duration 808008 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560785,
+    "clause": "stacking $u times.",
+    "labels": [
+      "560785 max_stacks 808008 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560787,
+    "clause": "Zap! now causes your active Build abilities to zap the lowest health nearby ally, healing them for ${$681513m1+$681513ppl1+$BH*.9}.",
+    "labels": [
+      "560787 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560789,
+    "clause": "Increases your and your summons critical strike chance by $s1%.",
+    "labels": [
+      "560789 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 560791,
+    "clause": "Your Zap! is now guaranteed to critically strike allies affected by Nanobots.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 561341,
+    "clause": "Reduces spell pushback suffered from damaging attacks by $s1%",
+    "labels": [
+      "561341 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 561341,
+    "clause": "and increases your critical healing by $s2%.",
+    "labels": [
+      "561341 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572367,
+    "clause": "Direct magic damage taken now has a $h% chance to increase all magic resistances of allies within $572369a1 yds of you by $572369s1 for $572369d.",
+    "labels": [
+      "572367 effect_value #0",
+      "572367 effect_radius 572369e0 #1",
+      "572367 effect_value 572369e0 #2",
+      "572367 spell_duration 572369 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572538,
+    "clause": "Increases the effectiveness of Aether Augmentation by $s1%.",
+    "labels": [
+      "572538 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572545,
+    "clause": "While Aether Augmentation is active, every 4th Scrap Shot now grants you Innate Brilliance.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 572545,
+    "clause": "Your next Scrap Shot has $s1 yds increased range,",
+    "labels": [
+      "572545 effect_value 653273e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572545,
+    "clause": "deals $s2% increased damage,",
+    "labels": [
+      "572545 effect_value 653273e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572545,
+    "clause": "and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana.",
+    "labels": [
+      "572545 effect_value 653244e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 572545,
+    "clause": "Lasts $d.",
+    "labels": [
+      "572545 spell_duration 653273 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 573247,
+    "clause": "Direct harmful ability critical strikes now apply an additional stack of Tracer Augmentation to the target while active on the enemy.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653130,
+    "clause": "Add an Aether Augmentation to your gun for 1 hour,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653130,
+    "clause": "causing an additional ${$653274m1*$<scalingbp>+$SP*.155} Arcane damage with each shot.",
+    "labels": [
+      "653130 effect_value 653274e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653130,
+    "clause": "Increases your damage and critical strike chance against Mechanicals by $653232s1%",
+    "labels": [
+      "653130 effect_value 653232e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653130,
+    "clause": "and reduces your Magic damage taken by $653275s1%.",
+    "labels": [
+      "653130 effect_value 653275e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653234,
+    "clause": "Add a Piercing Augmentation to your gun for 1 hour,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653234,
+    "clause": "causing an additional ${$653268m1*$<scalingbp>+$RAP*0.11} Physical damage with each shot.",
+    "labels": [
+      "653234 effect_value 653268e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653234,
+    "clause": "Allows your attacks to ignore $653235s1% of your target's armor",
+    "labels": [
+      "653234 effect_value 653235e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653234,
+    "clause": "and grants you ${-($653235m2+$653235ppl2)} spell penetration.",
+    "labels": [
+      "653234 effect_value 653235e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653236,
+    "clause": "Add an Explosive Augmentation to your gun for 1 hour,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653236,
+    "clause": "causing your ranged attacks to explode on your target dealing ${$653238m1*$<scalingbp>+$RAP*0.1+$spfi*0.25} Fire damage to them and nearby enemies.",
+    "labels": [
+      "653236 effect_value 653238e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653236,
+    "clause": "Can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653239,
+    "clause": "Add a Stim Augmentation to your gun for 1 hour,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653239,
+    "clause": "causing your direct healing abilities to heal up to $?s705780[5][3] nearby allies for an additional $653240s1% of the amount healed.",
+    "labels": [
+      "653239 effect_value 653240e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653239,
+    "clause": "Healing done by this can critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653242,
+    "clause": "Add a Magic Augmentation to your gun for 1 hour,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653242,
+    "clause": "causing an additional ${$653276m1+$RAP*0.045+$SP*.1} Magic damage with each shot.",
+    "labels": [
+      "653242 effect_value 653276e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653242,
+    "clause": "Increases the range of your ranged abilities by $653243s3 yds.",
+    "labels": [
+      "653242 effect_value 653243e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653245,
+    "clause": "Add a Tracer Augmentation to your gun for 1 hour,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 653245,
+    "clause": "causing your ranged attacks to mark enemies for $653247d,",
+    "labels": [
+      "653245 spell_duration 653247 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653245,
+    "clause": "stacking $653247u times.",
+    "labels": [
+      "653245 max_stacks 653247 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653245,
+    "clause": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+    "labels": [
+      "653245 effect_value 653247e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653245,
+    "clause": "Marked enemies are prevented from entering stealth or invisibility for $653252d.",
+    "labels": [
+      "653245 spell_duration 653252 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 653245,
+    "clause": "@ext:Additional applications do not refresh the duration.:ext@",
+    "labels": [
+      "653245 effect_value #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 675204,
+    "clause": "Reveal all stealthed and invisible enemies within $a1 yds at target location.",
+    "labels": [
+      "675204 effect_radius e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 675204,
+    "clause": "Lasts $d.",
+    "labels": [
+      "675204 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681298,
+    "clause": "Fires a long range zap of electricity that heals an ally for ${$m1+0+$BH*1.5}.",
+    "labels": [
+      "681298 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681298,
+    "clause": "Scales with modifiers to Repair Shot.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680200,
+    "clause": "Increases the damage of Sticky Bomb Explosion and Mechsuit abilities by $s1%.",
+    "labels": [
+      "680200 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680315,
+    "clause": "Activates power module on raid and party members, increasing attack power by $s1 for $d.",
+    "labels": [
+      "680315 effect_value e0 #0",
+      "680315 aura_amount e0 #0",
+      "680315 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680315,
+    "clause": "Only one Module per Tinker can be active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680975,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 680975,
+    "clause": "Damage dealt by Scrap Shot now has a $h% chance to transform your next Makeshift Dynamite into Gear Grind for $681245d.",
+    "labels": [
+      "680975 effect_value #0",
+      "680975 spell_duration 681245 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680975,
+    "clause": "Toss gears at an enemy 4 times over $d,",
+    "labels": [
+      "680975 spell_duration 504594 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680975,
+    "clause": "each dealing ${$505160m1+$505160ppl1+$RAP*.16} Nature damage",
+    "labels": [
+      "680975 effect_value 505160e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680975,
+    "clause": "and generating 1 Scrap.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680975,
+    "clause": "Increases the damage dealt by your summons by $505161s1% for $505161d.",
+    "labels": [
+      "680975 effect_value 505161e0 #4",
+      "680975 spell_duration 505161 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 680975,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 680975,
+    "clause": "Scales with modifiers to Makeshift Dynamite.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681001,
+    "clause": "While inside your Mechsuit, all damage taken is reduced by $s1% and dealing damage with Living Flame now grants a stack of Blazewrought Titan.",
+    "labels": [
+      "681001 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681001,
+    "clause": "Increases your magic penetration by $s1 for $d,",
+    "labels": [
+      "681001 effect_value 681306e0 #1",
+      "681001 spell_duration 681306 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681001,
+    "clause": "stacking $u times.",
+    "labels": [
+      "681001 max_stacks 681306 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681001,
+    "clause": "At $u stacks,",
+    "labels": [
+      "681001 max_stacks 681306 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681001,
+    "clause": "your damaging abilties become infused with fire dealing an additional $681311s2% of the damage dealt instantly as Fire Damage and sundering your target and an additional nearby enemy.",
+    "labels": [
+      "681001 effect_value 681311e1 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681001,
+    "clause": "Increases your Fire and Nature Damage dealt to this target by $s1% for $d,",
+    "labels": [
+      "681001 effect_value 681307e0 #6",
+      "681001 spell_duration 681307 #7"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681001,
+    "clause": "stacking $u times.",
+    "labels": [
+      "681001 max_stacks 681307 #8"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681003,
+    "clause": "Casting Scrap Shot and Mechsuit abilities now increases the chance to trigger Overload by $681002s1% for $681002d,",
+    "labels": [
+      "681003 effect_value 681002e0 #0",
+      "681003 spell_duration 681002 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681003,
+    "clause": "stacking $681002u times.",
+    "labels": [
+      "681003 max_stacks 681002 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681003,
+    "clause": "When Overload triggers, all stacks are consumed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 681358,
+    "clause": "You and your pet now regenerate $681516s1% of your maximum health every $t1 sec.",
+    "labels": [
+      "681358 effect_value 681516e0 #0",
+      "681358 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 681482,
+    "clause": "Increases the damage of Sticky Bomb Explosion and Mechsuit abilities by $s1%.",
+    "labels": [
+      "681482 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704107,
+    "clause": "Your Spanner Smash will now apply Concussion to the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 704107,
+    "clause": "Your target is unable to critically strike and their total primary attributes are reduced by $s2% for $d.",
+    "labels": [
+      "704107 effect_value 653254e1 #0",
+      "704107 spell_duration 653254 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704111,
+    "clause": "Increases your ranged attack power by $s1% of your Intellect.",
+    "labels": [
+      "704111 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704449,
+    "clause": "Makeshift Dynamite now marks enemies for $524904d.",
+    "labels": [
+      "704449 spell_duration 524904 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704449,
+    "clause": "The next damaging ability used on this target by your pet consumes the mark to deal ${$524903m1+$524903ppl1+$spfi*.2+$RAP*.2} Fire damage.",
+    "labels": [
+      "704449 effect_value 524903e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 704475,
+    "clause": "Reduces the cast time of Build abilities by $s1%.",
+    "labels": [
+      "704475 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705780,
+    "clause": "Healing from Stim Augmentation now affects 2 additional allies near the primary target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705781,
+    "clause": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+    "labels": [
+      "705781 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705782,
+    "clause": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+    "labels": [
+      "705782 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705786,
+    "clause": "Casting Spanner Smash and Scrap Shot now increases your pet's attack power by $705787s1% for $705787d,",
+    "labels": [
+      "705786 effect_value 705787e0 #0",
+      "705786 spell_duration 705787 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705786,
+    "clause": "stacking $705787u times.",
+    "labels": [
+      "705786 max_stacks 705787 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705788,
+    "clause": "Increases the critical damage of your Mechsuit abilities by $s1%.",
+    "labels": [
+      "705788 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705789,
+    "clause": "Increases the detonation speed of Sticky Bomb by $/1000;S2 sec",
+    "labels": [
+      "705789 effect_value e1 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705789,
+    "clause": "and reduces its cooldown by $/1000;s1 sec.",
+    "labels": [
+      "705789 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705792,
+    "clause": "Increases the critical strike and hit chance of you and your summons by $s1%.",
+    "labels": [
+      "705792 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705796,
+    "clause": "Your Piercing Augmentation now ignores an additional $s1% of your target's armor",
+    "labels": [
+      "705796 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705796,
+    "clause": "and grants you $s2 increased spell penetration.",
+    "labels": [
+      "705796 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705802,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705802,
+    "clause": "Increases your healing power by $s1% of your Intellect",
+    "labels": [
+      "705802 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705802,
+    "clause": "and your critical strike rating by $s2% of your Intellect.",
+    "labels": [
+      "705802 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705803,
+    "clause": "Casting Repair Shot or Emergency Heal now has a $h% chance to refresh a charge of Beacons.",
+    "labels": [
+      "705803 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705805,
+    "clause": "Reduces the cast time of Scrap Shot and Repair Shot by $s1%.",
+    "labels": [
+      "705805 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705806,
+    "clause": "Reduces the mana cost of all spells and abilities by $s1%.",
+    "labels": [
+      "705806 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705810,
+    "clause": "Falling below 35% health now refreshes all charges of Rocket Boots.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705810,
+    "clause": "Can occur only once every 3 min.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705811,
+    "clause": "All nearby allies receive $s1% more healing.",
+    "labels": [
+      "705811 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705811,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705811,
+    "clause": "In addition, your Alarm Beacon now dispels fear, charm, and sleep effects from $s2 additional ally.",
+    "labels": [
+      "705811 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705815,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 705815,
+    "clause": "Fire damage dealt has a $h% chance to grant you Sparked and Ready!.",
+    "labels": [
+      "705815 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705815,
+    "clause": "Causes your next Rocket Launcher, within $537247d,",
+    "labels": [
+      "705815 spell_duration 537247 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705815,
+    "clause": "to be instant cast and deal $s3% increased damage.",
+    "labels": [
+      "705815 effect_value 537247e2 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705817,
+    "clause": "Damage or healing done by your pet or summons now heals you equal to $s1% of the value.",
+    "labels": [
+      "705817 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705817,
+    "clause": "In addition, direct damage or healing done by you now restores health and mana to your pet equal to $707698s1% of the value.",
+    "labels": [
+      "705817 effect_value 707698e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705817,
+    "clause": "Each of these effects can only occur once per sec.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 705820,
+    "clause": "Fire critical strikes now reduce the remaining cooldown of Rockadier by $/1000;705821s1 sec.",
+    "labels": [
+      "705820 effect_value 705821e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705825,
+    "clause": "Increases Agility and Intellect by $s1%.",
+    "labels": [
+      "705825 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705826,
+    "clause": "Increases Agility and Intellect by $s1%.",
+    "labels": [
+      "705826 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705827,
+    "clause": "Increases the damage reduced by Kinetic Shield by $s1%",
+    "labels": [
+      "705827 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705827,
+    "clause": "and its duration by $/1000;s2 sec.",
+    "labels": [
+      "705827 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705831,
+    "clause": "Whenever your summons critically strike, reduce your and your pet's damage taken by $503535s1% for $503535d,",
+    "labels": [
+      "705831 effect_value 503535e0 #0",
+      "705831 spell_duration 503535 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705831,
+    "clause": "stacking $503535u times.",
+    "labels": [
+      "705831 max_stacks 503535 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 705846,
+    "clause": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+    "labels": [
+      "705846 effect_value #0",
+      "705846 effect_radius 705847e0 #1",
+      "705846 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706375,
+    "clause": "Reduces the cooldown of Sticky Bomb and Deploy Blast Mine by $/1000;s1 sec.",
+    "labels": [
+      "706375 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706379,
+    "clause": "Direct harmful ability critical strikes from you or your summons now restores $503906s1% of your maximum mana.",
+    "labels": [
+      "706379 effect_value 503906e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706632,
+    "clause": "Increases all party and raid member's melee and ranged haste by $s1%.",
+    "labels": [
+      "706632 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706632,
+    "clause": "Does not stack with similar effects.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706632,
+    "clause": "In addition, the range of your offensive ranged abilities and Auto Shot is increased by $s2 yds.",
+    "labels": [
+      "706632 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706680,
+    "clause": "When you deal damage with Mechsuit: Laser Beam or Mechsuit: Combustion you now launch a Lesser Sticky Bomb on each target struck.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706680,
+    "clause": "Throws a bomb that sticks to the enemy for $t2 sec.",
+    "labels": [
+      "706680 aura_amplitude_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706680,
+    "clause": "At the end of the duration the bomb will explode, dealing ${$m1+0+$spfi*.05+$AP*0.025} Fire Damage to the target.",
+    "labels": [
+      "706680 effect_value 500612e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 706695,
+    "clause": "Casting Sticky Bomb now causes your Sentry Turret to fire a rocket cluster on its next attack, causing ${$706696m1+$706696ppl1} Fire damage to enemies within $706696a1 yds of the target.",
+    "labels": [
+      "706695 effect_value 706696e0 #0",
+      "706695 effect_radius 706696e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707688,
+    "clause": "Activates power module on an allied player, increasing attack power by $s1 for $d.",
+    "labels": [
+      "707688 effect_value e0 #0",
+      "707688 aura_amount e0 #0",
+      "707688 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707688,
+    "clause": "Only one Module per Tinker can be active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 706904,
+    "clause": "Build a Repulsion Unit that periodically knocks nearby enemies back every 5 sec for $d.",
+    "labels": [
+      "706904 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707104,
+    "clause": "Create a macro-gravity zone at target location for $d.",
+    "labels": [
+      "707104 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707104,
+    "clause": "Enemies within the zone have their movement speed slowed by $s1%",
+    "labels": [
+      "707104 effect_value e0 #1",
+      "707104 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707104,
+    "clause": "and gain 1 stack of Macro-Gravity every $t2 sec.",
+    "labels": [
+      "707104 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707104,
+    "clause": "At 6 stacks,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707104,
+    "clause": "the affected enemy will be stunned for $712319d.",
+    "labels": [
+      "707104 spell_duration 712319 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707115,
+    "clause": "Level 40 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707115,
+    "clause": "Increases the effectiveness of your Mechsuit by $s1%.",
+    "labels": [
+      "707115 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707237,
+    "clause": "When you Bomb Toss, your Sentry Turret unleashes flames on your target, dealing ${$707238m1+$707238ppl1+$RAP*.12+$spfi*.4.} Fire damage to enemies in a $707238a1 yd line.",
+    "labels": [
+      "707237 effect_radius 707238e0 #0",
+      "707237 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707239,
+    "clause": "Damage dealt by Explosive Augmentation and Tracer Augmentation now has a $h% chance to apply an additional stack of Napalm to enemies.",
+    "labels": [
+      "707239 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707239,
+    "clause": "Fire Damage taken by you is increased by $805315s1% for each stack of Napalm",
+    "labels": [
+      "707239 effect_value 805315e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707239,
+    "clause": "and healing received reduced by $803787s1% for $d.",
+    "labels": [
+      "707239 effect_value 803787e0 #2",
+      "707239 spell_duration 805315 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707239,
+    "clause": "Stacks $u times.",
+    "labels": [
+      "707239 max_stacks 805315 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707240,
+    "clause": "When you reach 5 stacks of Napalm on a target you refresh 1 charge of Build: Firepot Drone.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707244,
+    "clause": "When Rocket Launcher is used on enemies affected by Sticky Bomb it is now guaranteed to critically strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707246,
+    "clause": "Sparked and Ready now also increases the critical strike chance of Rocket Launcher by $s1%.",
+    "labels": [
+      "707246 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707249,
+    "clause": "Every 4th Scrap Shot now causes your next Scrap Shot within $707250d to deal $707250s1% increased damage.",
+    "labels": [
+      "707249 spell_duration 707250 #0",
+      "707249 effect_value 707250e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707252,
+    "clause": "Increases the range of Rocket Launcher by $s1 yds.",
+    "labels": [
+      "707252 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707253,
+    "clause": "Increases the critical damage of Rocket Launcher by $s1%.",
+    "labels": [
+      "707253 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707254,
+    "clause": "Your Scrap Shot now ignores $s1% of the target's Armor when damaging Burning targets.",
+    "labels": [
+      "707254 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707256,
+    "clause": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+    "labels": [
+      "707256 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707256,
+    "clause": "Fire Damage taken by you is increased by $805315s1% for each stack of Napalm",
+    "labels": [
+      "707256 effect_value 805315e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707256,
+    "clause": "and healing received reduced by $803787s1% for $d.",
+    "labels": [
+      "707256 effect_value 803787e0 #2",
+      "707256 spell_duration 805315 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707256,
+    "clause": "Stacks $u times.",
+    "labels": [
+      "707256 max_stacks 805315 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707257,
+    "clause": "Build an Oil-Spill Pylon at target location for $d,",
+    "labels": [
+      "707257 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707257,
+    "clause": "spilling oil in an $a1 yd radius that reduces enemies movement speed by $s1%",
+    "labels": [
+      "707257 effect_radius e0 #1",
+      "707257 effect_value e0 #2",
+      "707257 aura_amount e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707257,
+    "clause": "and increases their Fire damage taken by you by $707290s2%.",
+    "labels": [
+      "707257 effect_value 707290e1 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707257,
+    "clause": "Sticky Bomb Explosions and Firepot Drone deal $707290s3% increased damage to enemies inside.",
+    "labels": [
+      "707257 effect_value 707290e2 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707258,
+    "clause": "Build: Spider Bomb now creates an additional Spider Bomb that rushes towards your target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707259,
+    "clause": "Allows Machine Synergy to stack $s1 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher.",
+    "labels": [
+      "707259 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707259,
+    "clause": "Increases damage dealt by $s1%",
+    "labels": [
+      "707259 effect_value 707278e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707259,
+    "clause": "and haste by $s2%,",
+    "labels": [
+      "707259 effect_value 707278e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707259,
+    "clause": "stacking $u times,",
+    "labels": [
+      "707259 max_stacks 707278 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707259,
+    "clause": "for $d.",
+    "labels": [
+      "707259 spell_duration 707278 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707260,
+    "clause": "Casting Sticky Bomb now causes your next 2 Scrap Shots within $707261d to cast $707261s1% faster",
+    "labels": [
+      "707260 spell_duration 707261 #0",
+      "707260 effect_value 707261e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707260,
+    "clause": "and deal $707261s2% increased damage.",
+    "labels": [
+      "707260 effect_value 707261e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707262,
+    "clause": "Your Sticky Bomb Explosions and Spider Bomb now deal $s1% increased damage when it strikes only 1 target.",
+    "labels": [
+      "707262 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707265,
+    "clause": "Damage dealt by your Sentry Turrets will now slow enemy movement speed by $707266s1% for $707266d,",
+    "labels": [
+      "707265 effect_value 707266e0 #0",
+      "707265 spell_duration 707266 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707265,
+    "clause": "stacking $707266u times.",
+    "labels": [
+      "707265 max_stacks 707266 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707269,
+    "clause": "Increases the damage of Scrap Shot by $s1%",
+    "labels": [
+      "707269 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707269,
+    "clause": "and increases your chance to hit by $s2%.",
+    "labels": [
+      "707269 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707271,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707271,
+    "clause": "Casting Build: Spider Bomb now resets the cooldown of Bomb Toss and causes your next Bomb Toss within $707272d to trigger no cooldown, global cooldown, or cost.",
+    "labels": [
+      "707271 spell_duration 707272 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707273,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 707273,
+    "clause": "While Bombastic is active, your Bomb Tosses will additionally reduce the cooldown of Sticky Bomb by $/1000;707274s1 sec.",
+    "labels": [
+      "707273 effect_value 707274e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707277,
+    "clause": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 707277,
+    "clause": "Increases damage dealt by $s1%",
+    "labels": [
+      "707277 effect_value 707278e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707277,
+    "clause": "and haste by $s2%,",
+    "labels": [
+      "707277 effect_value 707278e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707277,
+    "clause": "stacking $u times,",
+    "labels": [
+      "707277 max_stacks 707278 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707277,
+    "clause": "for $d.",
+    "labels": [
+      "707277 spell_duration 707278 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707395,
+    "clause": "Casting Mechsuit abilities now causes your pet to enter a haywired state for $805519d.",
+    "labels": [
+      "707395 spell_duration 805519 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707395,
+    "clause": "Auto attacks now zap up to $805657x1 nearby enemies for ${$805657m1+$805657ppl1+$AP*.35} Stormstrike Damage",
+    "labels": [
+      "707395 effect_value 805657e0 #1",
+      "707395 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707395,
+    "clause": "and damaged enemies take $805657s2% increased damage from your summons.",
+    "labels": [
+      "707395 effect_value 805657e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707398,
+    "clause": "Increases the tick rate and healing done of Nanobot Reconstruction by $s1%.",
+    "labels": [
+      "707398 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707403,
+    "clause": "Damage dealt by Mechsuit: Combustion and Mechsuit: Laser Beam now have a $h% chance to strike 2 additional times for $s2% of the damage dealt.",
+    "labels": [
+      "707403 effect_value #0",
+      "707403 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707832,
+    "clause": "Increases the effectiveness of your Modules by $s1%.",
+    "labels": [
+      "707832 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707833,
+    "clause": "Increases your ranged attack power by $s1% of your Intellect.",
+    "labels": [
+      "707833 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707841,
+    "clause": "Increases the damage of Scrap Shot by $s1%",
+    "labels": [
+      "707841 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 707841,
+    "clause": "and increases your chance to hit by $s2%.",
+    "labels": [
+      "707841 effect_value e1 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502536,
+    "clause": "Toss a med pack to an ally, healing for ${($d*1000/$T1)*($m1+$SP*.2)} over $d and cleanses all bleed, poison and disease effects.",
+    "labels": [
+      "502536 effect_value #0",
+      "502536 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800349,
+    "clause": "Upgrade nearby Sentry Turrets to a Molten Grenade Turret for $706692d.",
+    "labels": [
+      "800349 spell_duration 706692 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800349,
+    "clause": "Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal ${$706694m1+$706694ppl1} Fire Damage in an $706694a1 yd radius,",
+    "labels": [
+      "800349 effect_value 706694e0 #1",
+      "800349 effect_radius 706694e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 800349,
+    "clause": "plus an additional ${$706694m2+$706694ppl2+$spfi*.15+$AP*0.085} Fire Damage over $706694d.",
+    "labels": [
+      "800349 effect_value 706694e1 #3",
+      "800349 spell_duration 706694 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 547209,
+    "clause": "Lob a bomb at an enemy, dealing ${$m1+0+$RAP*.3+$spfi*.5} Fire damage",
+    "labels": [
+      "547209 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 547209,
+    "clause": "and reducing their armor by $572053s1% for $572053d,",
+    "labels": [
+      "547209 effect_value 572053e0 #1",
+      "547209 spell_duration 572053 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 547209,
+    "clause": "stacking $572053u times.",
+    "labels": [
+      "547209 max_stacks 572053 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803444,
+    "clause": "Launch a massive ball of fire at an enemy that also damages nearby enemies, dealing ${$m1+0+$RAP*.2} Fire damage.",
+    "labels": [
+      "803444 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803444,
+    "clause": "Usable while moving.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803444,
+    "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
+    "labels": [
+      "803444 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801389,
+    "clause": "Launch forward and slow your falling speed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801389,
+    "clause": "When you hit the ground you blast nearby enemies for ${$801390m1+$801390ppl1} Fire damage based on time in the air.",
+    "labels": [
+      "801389 effect_value 801390e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801389,
+    "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
+    "labels": [
+      "801389 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801706,
+    "clause": "Reduces the cooldown of Kinetic Shield, Discombobulate!, and Repulsion Unit by $s1%.",
+    "labels": [
+      "801706 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 574152,
+    "clause": "Fire a healing stimshot at an ally, healing them for ${$m1+0+$bh*0.7}.",
+    "labels": [
+      "574152 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803449,
+    "clause": "Send Nanobots to an ally, dealing ${$m1+0+$SP*0.171} damage to nearby enemies every $t1 sec for $d.",
+    "labels": [
+      "803449 effect_value e0 #0",
+      "803449 aura_amount e0 #0",
+      "803449 aura_amplitude_ms #1",
+      "803449 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803449,
+    "clause": "All threat generated by you is redirected to the target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803449,
+    "clause": "Nanobot Swarm can only be sent to 1 target at time and cannot be dispelled.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801718,
+    "clause": "Place down a Blast Mine, lasting $d.",
+    "labels": [
+      "801718 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801718,
+    "clause": "When the mine is destroyed, or upon using Remote Detonation, up to $802336i nearby targets are blasted away and enemies take a minor amount of Fire damage.",
+    "labels": [
+      "801718 effect_value #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801744,
+    "clause": "Mark the target location for an Air Strike.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801744,
+    "clause": "After $d,",
+    "labels": [
+      "801744 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801744,
+    "clause": "it deals ${$801745m1+$801745ppl1} Fire damage to up to $i enemies caught within the blast.",
+    "labels": [
+      "801744 effect_value 801745e0 #1",
+      "801744 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801744,
+    "clause": "This ability always critically strikes.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803802,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803802,
+    "clause": "15 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803802,
+    "clause": "Throw down a shield beacon for $d which projects a force field in a $706829a yd radius,",
+    "labels": [
+      "803802 aura_duration_ms #0",
+      "803802 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803802,
+    "clause": "increasing the Armor of nearby allies by ${$801256m1+$801256ppl1}.",
+    "labels": [
+      "803802 effect_value 801256e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803802,
+    "clause": "$?s524834[\r\n\r\nOvercharge: Applies a shield to allies within $706829a yds, absorbing ${$560709m1*$<scalingbp>+$STA*1+$bh*1.5} damage, scaling with the ally's Stamina.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803802,
+    "clause": "@ext:Shares a cooldown with other Beacons:ext@",
+    "labels": [
+      "803802 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801801,
+    "clause": "3 Charges,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801801,
+    "clause": "15 sec recharge",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801801,
+    "clause": "Throw down a restorative beacon for $d which projects a field that heals raid",
+    "labels": [
+      "801801 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801801,
+    "clause": "and party members in the area for ${$706829m1*$<scalingbp>+$SP*0.12} every $801803t1 sec.",
+    "labels": [
+      "801801 effect_value 706829e0 #1",
+      "801801 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801801,
+    "clause": "$?s524834[\r\n\r\nOvercharge: Heals all allies within 15 yds for $560710s1% of their maximum health plus ${$560710m3+$560710ppl3+$BH*.8}.][]",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801801,
+    "clause": "@ext:Shares a cooldown with other Beacons:ext@",
+    "labels": [
+      "801801 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502561,
+    "clause": "Send Nanobots to an ally, healing them for $o1 over $d.",
+    "labels": [
+      "502561 effect_value #0",
+      "502561 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 502561,
+    "clause": "Nanobot Reconstruction can only be sent to 1 target at a time and cannot be dispelled.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 801821,
+    "clause": "While Piercing Augmentation or Aether Augmentation is active, your ranged haste is increased by $s1%.",
+    "labels": [
+      "801821 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 801827,
+    "clause": "Empowers the next $?a805314[10][6] Scrap Shots or Rocket Launchers within $d deal additional Fire damage equal to $s1% of the damage dealt to up to $805979i enemies around the target.",
+    "labels": [
+      "801827 aura_duration_ms #0",
+      "801827 effect_value e0 #1",
+      "801827 aura_amount e0 #1",
+      "801827 effect_value #2",
+      "801827 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802052,
+    "clause": "Build a Spider Bomb Factory in front of you for $d.",
+    "labels": [
+      "802052 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802052,
+    "clause": "For the duration, Bomb Toss and Rocket Launcher will summon 3 Spider Bombs,",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802052,
+    "clause": "that will immediately run towards your target and detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage.",
+    "labels": [
+      "802052 effect_value 801982e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802052,
+    "clause": "Using Scrap Shot will redirect the Spider Bombs to your new target.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803631,
+    "clause": "Brings up to $i dead allies within $a1 yds back to life with $s1 health",
+    "labels": [
+      "803631 effect_value #0",
+      "803631 effect_radius e0 #1",
+      "803631 effect_value e0 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803631,
+    "clause": "and $q1 mana.",
+    "labels": [
+      "803631 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803631,
+    "clause": "Cannot be cast when in combat.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 802691,
+    "clause": "Launch a quick healing stimshot at an ally, healing them for ${$m1+0+$BH*0.385}.",
+    "labels": [
+      "802691 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 802963,
+    "clause": "Increases the critical strike chance of Bomb Toss and Firepot Drone by $s1%.",
+    "labels": [
+      "802963 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803074,
+    "clause": "You now spawn $850020s1 Shrapnel Mines under your target when Sticky Bomb explodes.",
+    "labels": [
+      "803074 effect_value 850020e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803074,
+    "clause": "When you use Remote Detonation, deal ${$AP*0.25+$SP*0.385+$706648m1+$706648ppl1} Physical damage to up to $706648i enemies within $706648a1 yds.",
+    "labels": [
+      "803074 effect_value 706648e0 #1",
+      "803074 effect_value #2",
+      "803074 effect_radius 706648e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803074,
+    "clause": "The mine lasts $d.",
+    "labels": [
+      "803074 spell_duration 706647 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803405,
+    "clause": "Construct a Mechano-Bear to accompany the Tinker until dismissed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803436,
+    "clause": "Construct a Clockwork Assistant to accompany the Tinker until dismissed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803437,
+    "clause": "Construct a Rusthound to accompany the Tinker until dismissed.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803552,
+    "clause": "Send Nanobots to an ally, regenerating ${$m1} mana every $t1 sec for $d.",
+    "labels": [
+      "803552 effect_value e0 #0",
+      "803552 aura_amount e0 #0",
+      "803552 aura_amplitude_ms #1",
+      "803552 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803552,
+    "clause": "Nanobot Recharger can only be sent to 1 target at a time and cannot be dispelled.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803663,
+    "clause": "Empower an ally with a mana module, restoring $s1 mana every 5 seconds for $d.",
+    "labels": [
+      "803663 effect_value e0 #0",
+      "803663 aura_amount e0 #0",
+      "803663 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803663,
+    "clause": "Only one Module per Tinker can be active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 803665,
+    "clause": "Empower nearby party and raid members with a mana module, restoring $s1 mana every 5 seconds for $d.",
+    "labels": [
+      "803665 effect_value e0 #0",
+      "803665 aura_amount e0 #0",
+      "803665 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 803665,
+    "clause": "Only one Module per Tinker can be active.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804154,
+    "clause": "Allows opening of locked chests and doors.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804673,
+    "clause": "Build a Destructo-Bot that you can see through and directly control.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804673,
+    "clause": "The bot is capable of exploding, dealing massive Fire damage to enemies nearby and disorienting them for $802176d.",
+    "labels": [
+      "804673 spell_duration 802176 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804690,
+    "clause": "Equip party and raid members within $a2 yds with a Parachute for $45472d, automatically deploying and slowing their fall speed.",
+    "labels": [
+      "804690 effect_radius e1 #0",
+      "804690 spell_duration 45472 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 804707,
+    "clause": "Summons a compact Portable Sawmill at your location.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804707,
+    "clause": "This object serves as a sawmill crafting station.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 804707,
+    "clause": "The Portable Sawmill will dissipate after $d.",
+    "labels": [
+      "804707 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805303,
+    "clause": "Increases the critical strike chance of Emergency Heal by $s1% and allows the periodic healing done by Med Pack to critically strike.",
+    "labels": [
+      "805303 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805305,
+    "clause": "Electrify an allies' body, increasing their haste by $s1%",
+    "labels": [
+      "805305 effect_value e0 #0",
+      "805305 aura_amount e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805305,
+    "clause": "and causing damage dealt by them to heal nearby allies for $s3% of the value.",
+    "labels": [
+      "805305 effect_value e2 #1",
+      "805305 aura_amount e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805305,
+    "clause": "Lasts for $d,",
+    "labels": [
+      "805305 aura_duration_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805305,
+    "clause": "or 20 attacks.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805306,
+    "clause": "Critical strikes with Zap! now apply Rejuvenating Gas to up to $706255i allies within $706255a yards of your target that restores 15% of the value of the shot as health every $706255t1 sec for $706255d.",
+    "labels": [
+      "805306 effect_value #0",
+      "805306 aura_amplitude_ms #1",
+      "805306 spell_duration 706255 #2",
+      "805306 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805308,
+    "clause": "Build a Battery Recharge Station for $d that allies can interact with once to replenish $570715s1% maximum health",
+    "labels": [
+      "805308 aura_duration_ms #0",
+      "805308 effect_value 570715e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805308,
+    "clause": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+    "labels": [
+      "805308 effect_value 570715e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805308,
+    "clause": "Applies Depleting Battery to party and raid members within $570717a1 yds.",
+    "labels": [
+      "805308 effect_radius 570717e0 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805308,
+    "clause": "Movement speed increased by $s1% for $d.",
+    "labels": [
+      "805308 effect_value 560774e0 #4",
+      "805308 spell_duration 560774 #5"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805308,
+    "clause": "Run to the Battery Recharge Station and charge your battery!",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805308,
+    "clause": "Movement speed increased by $s1% for $d.",
+    "labels": [
+      "805308 effect_value 570716e0 #6",
+      "805308 spell_duration 570716 #7"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805314,
+    "clause": "Increases the amount of stacks of Tracer Augmentation by $s1,",
+    "labels": [
+      "805314 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805314,
+    "clause": "and its duration by $/1000;s3 sec,",
+    "labels": [
+      "805314 effect_value e2 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805314,
+    "clause": "and causes damage dealt by Bomb Toss on enemies with 10 stacks to launch a Rocket Barrage at their location.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 805314,
+    "clause": "Deals ${$m1+0+$AP*0.175+$spfi*.11} Fire Damage to nearby enemies after $803438d.",
+    "labels": [
+      "805314 effect_value 801639e0 #2",
+      "805314 spell_duration 803438 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805656,
+    "clause": "Smash an enemy with your spanner, dealing $s2% Weapon Damage plus ${$m1+0}.",
+    "labels": [
+      "805656 effect_value e1 #0",
+      "805656 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 805656,
+    "clause": "Guaranteed to critically strike against Mechanicals.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807291,
+    "clause": "Blast an enemy with a laser, dealing $s3% Ranged Weapon Damage plus ${$m1+0} as Fire Damage",
+    "labels": [
+      "807291 effect_value e2 #0",
+      "807291 effect_value e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807291,
+    "clause": "and forcing your pet to charge to the enemy for ${$805459m2+$805459ppl2} Physical Damage.",
+    "labels": [
+      "807291 effect_value 805459e1 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807291,
+    "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
+    "labels": [
+      "807291 effect_value #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806157,
+    "clause": "Fire an icy ray at all enemies in a line, Freezing them in place for $806160d (8 sec vs players).",
+    "labels": [
+      "806157 spell_duration 806160 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806157,
+    "clause": "Damage dealt may end this effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806224,
+    "clause": "Create magnetic shields of kinetic energy on an ally target for $d,",
+    "labels": [
+      "806224 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806224,
+    "clause": "reducing damage taken by $s1% and making them immune to stun effects.",
+    "labels": [
+      "806224 effect_value e0 #1",
+      "806224 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806224,
+    "clause": "Usable while stunned.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806627,
+    "clause": "Your critical strikes now grant you a shield that absorbs ${$806628m1+$806628ppl1+$AP*.15+$SP*.6} damage.",
+    "labels": [
+      "806627 effect_value 806628e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806627,
+    "clause": "Can occur only once every 10 seconds.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806629,
+    "clause": "Level 30 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 806629,
+    "clause": "Your ranged damage dealt now has a $h% chance to refresh a charge of Makeshift Dynamite.",
+    "labels": [
+      "806629 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806631,
+    "clause": "Your Mechsuit will now increase your armor by an additional $680999s1%.",
+    "labels": [
+      "806631 effect_value 680999e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806757,
+    "clause": "Overclock your pet for for $d,",
+    "labels": [
+      "806757 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806757,
+    "clause": "increasing its damage dealt by $s1% and allowing it's attacks to trigger Hardwired Haymaker on the target enemy.",
+    "labels": [
+      "806757 effect_value e0 #1",
+      "806757 aura_amount e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806757,
+    "clause": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+    "labels": [
+      "806757 aura_amplitude_ms #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806757,
+    "clause": "@ext::ext@",
+    "labels": [
+      "806757 effect_value 806781e0 #3",
+      "806757 effect_value 806782e0 #4",
+      "806757 effect_value #5",
+      "806757 effect_radius 806782e0 #6"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806758,
+    "clause": "Dealing ranged ability damage now gives you a $h% chance to instantly build 2 Clockwork Guardians to accompany you for $806760d that have a $806780h% chance to trigger Hardwired Haymaker for $806760d.",
+    "labels": [
+      "806758 effect_value #0",
+      "806758 spell_duration 806760 #1",
+      "806758 effect_value #2",
+      "806758 spell_duration 806760 #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806758,
+    "clause": "Casting Well-Oiled Machine or Upgrade! instantly builds 2 Clockwork Guardians.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 806758,
+    "clause": "Unleash a devastating haymaker that deals ${$m1+0+$RAP*.15} Fire Damage.",
+    "labels": [
+      "806758 effect_value 806781e0 #4"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 806762,
+    "clause": "Air Strike now creates a Crash Site, dealing ${$806763m1+$806763ppl1+$spn*0.11+$AP+.1} Fire damage every $806763t1 sec for $806763d.",
+    "labels": [
+      "806762 effect_value 806763e0 #0",
+      "806762 aura_amplitude_ms #1",
+      "806762 spell_duration 806763 #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807197,
+    "clause": "Discombobulate an enemy, disorienting them for $d.",
+    "labels": [
+      "807197 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807197,
+    "clause": "Damage dealt will end the effect.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807388,
+    "clause": "While in your Mechsuit, casting Sticky Bomb reduces the channel time of your next Gatling Gun within $680998d by $680998s1%.",
+    "labels": [
+      "807388 spell_duration 680998 #0",
+      "807388 effect_value 680998e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807498,
+    "clause": "Increases the healing done by Repair Shot by $s1%.",
+    "labels": [
+      "807498 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807499,
+    "clause": "Level 20 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 807499,
+    "clause": "While in your Mechsuit, damage dealt by your summons now has a $h% chance to grant you $707579q1 Scrap",
+    "labels": [
+      "807499 effect_value #0",
+      "807499 effect_value #2"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807499,
+    "clause": "and $520276s1% of your maximum mana.",
+    "labels": [
+      "807499 effect_value 520276e0 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807500,
+    "clause": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807531,
+    "clause": "Effective healing with Stim Augmentation now reduces the cooldown of Med Pack by $/1000;653255s1 sec.",
+    "labels": [
+      "807531 effect_value 653255e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807635,
+    "clause": "When you enter your Mechsuit, it now refunds $504811s1% of your base mana,",
+    "labels": [
+      "807635 effect_value 504811e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807635,
+    "clause": "repeating every $t1 sec while inside.",
+    "labels": [
+      "807635 aura_amplitude_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807723,
+    "clause": "Build a Noise Box for $d that periodically unleashes screeching noise on nearby enemies,",
+    "labels": [
+      "807723 aura_duration_ms #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807723,
+    "clause": "interrupting spellcasts and preventing spells of that school from being cast for $561269d.",
+    "labels": [
+      "807723 spell_duration 561269 #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807748,
+    "clause": "Level 50 Passive",
+    "labels": [],
+    "kind": "no_claim",
+    "reason": "A level-availability label line, not a gameplay claim."
+  },
+  {
+    "spell": 807748,
+    "clause": "Effective healing done by Stim Augmentation now applies a shield to the target equal to $s1% of the healing done.",
+    "labels": [
+      "807748 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807748,
+    "clause": "Up to 10% of their maximum health.",
+    "labels": [],
+    "kind": "claim"
+  },
+  {
+    "spell": 807846,
+    "clause": "Control a Mechanical enemy up to level ${1*$PL},",
+    "labels": [
+      "807846 effect_value #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807846,
+    "clause": "forcing them to do your bidding for up to $d (8 sec vs players).",
+    "labels": [
+      "807846 aura_duration_ms #1"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807846,
+    "clause": "The Mechanical has greatly increased melee and ranged attack speed, but will short-circuit over time, taking $s3% of its maximum health as Nature damage every $t3 sec.",
+    "labels": [
+      "807846 effect_value e2 #2",
+      "807846 aura_amount e2 #2",
+      "807846 aura_amplitude_ms #3"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807897,
+    "clause": "Increases the healing done by Repair Shot by $s1%.",
+    "labels": [
+      "807897 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 807966,
+    "clause": "Reduces the mana cost of all Build abilities by $s1%.",
+    "labels": [
+      "807966 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  },
+  {
+    "spell": 808009,
+    "clause": "Your Stim Augmentation now heals for an additional $s1% of the amount healed.",
+    "labels": [
+      "808009 effect_value e0 #0"
+    ],
+    "kind": "claim"
+  }
+]

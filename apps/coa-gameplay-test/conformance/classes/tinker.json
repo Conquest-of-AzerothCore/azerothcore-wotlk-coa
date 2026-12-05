@@ -1,0 +1,503 @@
+{
+  "class_id": 28,
+  "name": "Tinker",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 2524,
+    "slot": 15,
+    "subclass": 4,
+    "min_damage": 34.61,
+    "max_damage": 55.4,
+    "speed_ms": 2500,
+    "inventory_type": 21,
+    "normalized_speed": 2.4,
+    "skill_line": 54
+  },
+  "skill_lines": [
+    54,
+    99,
+    100,
+    102
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000,
+    "ranged_hit_rating": 10000
+  },
+  "reference_stats": {
+    "attack_power": 285.0,
+    "ranged_attack_power": 236.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 59.0,
+    "stat 1": 126.0,
+    "stat 2": 92.0,
+    "stat 3": 68.0,
+    "stat 4": 65.0,
+    "skill 54": 300.0,
+    "skill 99": 300.0,
+    "skill 100": 300.0,
+    "skill 102": 300.0
+  },
+  "log_queries": {},
+  "alternate_weapons": [],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 500232,
+      "name": "Sticky Bomb",
+      "citation": "2026-05-16 11:36:13.087, spell 502512 Sticky Bomb, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500239,
+      "name": "Build: Sentry Turret",
+      "citation": "2026-05-16 11:36:12.074, spell 500239 Build: Sentry Turret, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500549,
+      "name": "Scrap Shot",
+      "citation": "2026-05-16 11:36:18.880, spell 500557 Scrap Shot, Ascension combat log, private archive"
+    },
+    {
+      "spell": 504060,
+      "name": "Basic Intuition",
+      "citation": "ascensionsidekick data.js coaKits Tinker Mechanics kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 504519,
+      "name": "Build: Battle Turret X-13",
+      "citation": "2026-08-02 18:47:36.542, spell 504680 Build: Battle Turret X-13, Ascension combat log, private archive"
+    },
+    {
+      "spell": 510176,
+      "name": "Strength Bionics",
+      "citation": "ascensionsidekick data.js coaKits Tinker Mechanics kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 534480,
+      "name": "Warning Shot",
+      "citation": "2026-08-02 18:36:16.493, spell 534480 Warning Shot, Ascension combat log, private archive"
+    },
+    {
+      "spell": 541493,
+      "name": "Arcane Bionics",
+      "citation": "2026-08-10 21:04:51.567, spell 541493 Arcane Bionics, Ascension combat log, private archive"
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon",
+      "citation": "2026-05-17 09:23:53.923, spell 560750 Build: Replenishment Beacon, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653130,
+      "name": "Aether Augmentation",
+      "citation": "ascensionsidekick data.js coaKits Tinker Invention kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 653234,
+      "name": "Piercing Augmentation",
+      "citation": "2026-05-22 23:14:15.710, spell 653234 Piercing Augmentation, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653236,
+      "name": "Explosive Augmentation",
+      "citation": "2026-07-12 18:21:39.111, spell 653236 Explosive Augmentation, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653242,
+      "name": "Magic Augmentation",
+      "citation": "ascensionsidekick data.js coaKits Tinker Invention kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 675204,
+      "name": "Anti-Cloaking Device",
+      "citation": "ascensionsidekick data.js coaKits Tinker Invention kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 680315,
+      "name": "Greater Power Module",
+      "citation": "2026-08-02 18:30:17.128, spell 680315 Greater Power Module, Ascension combat log, private archive"
+    },
+    {
+      "spell": 706742,
+      "name": "Power Module",
+      "citation": "2026-05-16 11:36:06.823, spell 707346 Power Module, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801707,
+      "name": "Repair Shot",
+      "citation": "2026-05-27 21:49:52.705, spell 502575 Repair Shot, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801718,
+      "name": "Deploy Blast Mine",
+      "citation": "2026-05-16 11:46:28.549, spell 801718 Deploy Blast Mine, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801799,
+      "name": "Build: Shield Beacon",
+      "citation": "2026-05-17 09:23:52.114, spell 801799 Build: Shield Beacon, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802175,
+      "name": "Defibrillate",
+      "citation": "2026-06-06 01:27:49.833, spell 803628 Defibrillate, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802684,
+      "name": "Emergency Heal",
+      "citation": "2026-05-27 21:49:43.596, spell 802684 Emergency Heal, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803405,
+      "name": "Build: Mechano-Bear",
+      "citation": "2026-08-15 11:49:47.296, spell 803405 Build: Mechano-Bear, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803436,
+      "name": "Build: Clockwork Assistant",
+      "citation": "2026-05-17 09:16:55.126, spell 803436 Build: Clockwork Assistant, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803437,
+      "name": "Build: Rusthound",
+      "citation": "2026-07-12 18:21:40.982, spell 803437 Build: Rusthound, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger",
+      "citation": "2026-05-16 11:37:12.962, spell 803552 Nanobot Recharger, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803658,
+      "name": "Mana Module",
+      "citation": "2026-05-17 09:17:05.316, spell 803658 Mana Module, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803665,
+      "name": "Greater Mana Module",
+      "citation": "2026-08-02 18:30:05.754, spell 803665 Greater Mana Module, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804154,
+      "name": "'Pick Lock'",
+      "citation": "ascensionsidekick data.js coaKits Tinker Demolition kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804690,
+      "name": "Parachute Pack",
+      "citation": "2026-08-02 19:54:08.637, spell 804690 Parachute Pack, Ascension combat log, private archive"
+    },
+    {
+      "spell": 804707,
+      "name": "Build: Portable Sawmill",
+      "citation": "2026-08-02 18:29:02.957, spell 804707 Build: Portable Sawmill, Ascension combat log, private archive"
+    },
+    {
+      "spell": 805351,
+      "name": "Spanner Smash",
+      "citation": "2026-05-17 09:16:52.972, spell 805651 Spanner Smash, Ascension combat log, private archive"
+    },
+    {
+      "spell": 806157,
+      "name": "Freeze Ray",
+      "citation": "2026-08-23 22:35:36.706, spell 806157 Freeze Ray, Ascension combat log, private archive"
+    },
+    {
+      "spell": 807197,
+      "name": "Discombobulate!",
+      "citation": "2026-05-16 11:46:51.829, spell 807197 Discombobulate!, Ascension combat log, private archive"
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical",
+      "citation": "ascensionsidekick data.js coaKits Tinker Mechanics kit, fetched 2026-09-18"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "default_weapon_set": "Demolition",
+  "weapon_sets": {
+    "Demolition": {
+      "main_hand": {
+        "item": 2524,
+        "slot": 15,
+        "subclass": 4,
+        "min_damage": 34.61,
+        "max_damage": 55.4,
+        "speed_ms": 2500,
+        "inventory_type": 21,
+        "normalized_speed": 2.4,
+        "skill_line": 54
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 3025,
+        "slot": 17,
+        "subclass": 3,
+        "min_damage": 27.0,
+        "max_damage": 51.0,
+        "speed_ms": 2100,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 46
+      }
+    },
+    "Mechanics": {
+      "main_hand": {
+        "item": 2524,
+        "slot": 15,
+        "subclass": 4,
+        "min_damage": 34.61,
+        "max_damage": 55.4,
+        "speed_ms": 2500,
+        "inventory_type": 21,
+        "normalized_speed": 2.4,
+        "skill_line": 54
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 3025,
+        "slot": 17,
+        "subclass": 3,
+        "min_damage": 27.0,
+        "max_damage": 51.0,
+        "speed_ms": 2100,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 46
+      }
+    },
+    "Invention": {
+      "main_hand": {
+        "item": 2524,
+        "slot": 15,
+        "subclass": 4,
+        "min_damage": 34.61,
+        "max_damage": 55.4,
+        "speed_ms": 2500,
+        "inventory_type": 21,
+        "normalized_speed": 2.4,
+        "skill_line": 54
+      },
+      "off_hand": null,
+      "ranged": {
+        "item": 3025,
+        "slot": 17,
+        "subclass": 3,
+        "min_damage": 27.0,
+        "max_damage": 51.0,
+        "speed_ms": 2100,
+        "inventory_type": 26,
+        "normalized_speed": 2.8,
+        "skill_line": 46
+      }
+    }
+  },
+  "spell_weapon_sets": {
+    "92138": "Demolition",
+    "92140": "Invention",
+    "92141": "Mechanics",
+    "300636": "Demolition",
+    "300653": "Invention",
+    "300877": "Invention",
+    "301322": "Invention",
+    "500235": "Demolition",
+    "500647": "Demolition",
+    "502521": "Demolition",
+    "502522": "Demolition",
+    "502523": "Demolition",
+    "573268": "Demolition",
+    "500242": "Mechanics",
+    "500249": "Demolition",
+    "500535": "Demolition",
+    "500600": "Demolition",
+    "502537": "Invention",
+    "503550": "Demolition",
+    "503552": "Invention",
+    "503568": "Mechanics",
+    "503569": "Mechanics",
+    "504523": "Mechanics",
+    "504525": "Mechanics",
+    "504527": "Mechanics",
+    "504589": "Mechanics",
+    "504590": "Mechanics",
+    "504591": "Mechanics",
+    "504592": "Mechanics",
+    "504593": "Mechanics",
+    "572888": "Mechanics",
+    "504918": "Invention",
+    "505230": "Invention",
+    "506818": "Invention",
+    "506825": "Invention",
+    "520022": "Mechanics",
+    "520131": "Demolition",
+    "520453": "Mechanics",
+    "520686": "Mechanics",
+    "520809": "Mechanics",
+    "520811": "Demolition",
+    "520876": "Mechanics",
+    "524834": "Invention",
+    "524979": "Mechanics",
+    "525039": "Mechanics",
+    "560593": "Demolition",
+    "560734": "Invention",
+    "560735": "Invention",
+    "560742": "Invention",
+    "560744": "Invention",
+    "560782": "Invention",
+    "560785": "Invention",
+    "560787": "Invention",
+    "560789": "Invention",
+    "560791": "Invention",
+    "561341": "Invention",
+    "573247": "Demolition",
+    "653239": "Invention",
+    "653245": "Demolition",
+    "680196": "Invention",
+    "681296": "Invention",
+    "681297": "Invention",
+    "681298": "Invention",
+    "680200": "Mechanics",
+    "680975": "Mechanics",
+    "681001": "Mechanics",
+    "681003": "Mechanics",
+    "681358": "Mechanics",
+    "681482": "Mechanics",
+    "704449": "Mechanics",
+    "704475": "Mechanics",
+    "705780": "Invention",
+    "705786": "Mechanics",
+    "705788": "Mechanics",
+    "705789": "Mechanics",
+    "705792": "Mechanics",
+    "705796": "Mechanics",
+    "705802": "Invention",
+    "705803": "Invention",
+    "705811": "Invention",
+    "705815": "Demolition",
+    "705817": "Invention",
+    "705820": "Demolition",
+    "705846": "Invention",
+    "706379": "Demolition",
+    "706632": "Mechanics",
+    "706680": "Mechanics",
+    "707115": "Mechanics",
+    "707237": "Demolition",
+    "707239": "Demolition",
+    "707240": "Demolition",
+    "707244": "Demolition",
+    "707246": "Demolition",
+    "707249": "Demolition",
+    "707252": "Demolition",
+    "707253": "Demolition",
+    "707254": "Demolition",
+    "707256": "Demolition",
+    "707257": "Demolition",
+    "707258": "Demolition",
+    "707259": "Demolition",
+    "707260": "Demolition",
+    "707262": "Demolition",
+    "707269": "Demolition",
+    "707271": "Demolition",
+    "707273": "Demolition",
+    "707277": "Demolition",
+    "707395": "Mechanics",
+    "707403": "Mechanics",
+    "707841": "Demolition",
+    "800349": "Mechanics",
+    "801005": "Demolition",
+    "502510": "Demolition",
+    "502511": "Demolition",
+    "560600": "Demolition",
+    "560601": "Demolition",
+    "560602": "Demolition",
+    "560603": "Demolition",
+    "547209": "Demolition",
+    "801387": "Mechanics",
+    "803439": "Mechanics",
+    "803440": "Mechanics",
+    "803441": "Mechanics",
+    "803442": "Mechanics",
+    "803443": "Mechanics",
+    "803444": "Mechanics",
+    "801389": "Mechanics",
+    "801709": "Invention",
+    "803445": "Invention",
+    "803446": "Invention",
+    "803447": "Invention",
+    "803448": "Invention",
+    "803449": "Invention",
+    "803450": "Invention",
+    "801801": "Invention",
+    "801821": "Mechanics",
+    "801827": "Demolition",
+    "802052": "Demolition",
+    "802963": "Demolition",
+    "803074": "Demolition",
+    "805303": "Invention",
+    "805305": "Invention",
+    "805306": "Invention",
+    "805308": "Invention",
+    "805314": "Demolition",
+    "805372": "Mechanics",
+    "807287": "Mechanics",
+    "807288": "Mechanics",
+    "807289": "Mechanics",
+    "807290": "Mechanics",
+    "807291": "Mechanics",
+    "806629": "Mechanics",
+    "806631": "Mechanics",
+    "806757": "Mechanics",
+    "806758": "Mechanics",
+    "807388": "Mechanics",
+    "807498": "Invention",
+    "807499": "Mechanics",
+    "807500": "Mechanics",
+    "807531": "Invention",
+    "807635": "Mechanics",
+    "807723": "Invention",
+    "807748": "Invention",
+    "807897": "Invention",
+    "807966": "Invention",
+    "808009": "Invention"
+  },
+  "excluded_extra_spells": [
+    {
+      "spell": 560034,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); the 2026-12-05 successor of 552011 (rev_20261205_02_coa_resilient_constitution_560034.sql, which removes 552011 from every class); no SkillLineAbility row, class-neutral tooltip, no Tinker kit listing and no Tinker code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2), Starcaller and the other classes did"
+    }
+  ]
+}
