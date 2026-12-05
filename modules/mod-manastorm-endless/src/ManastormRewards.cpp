@@ -119,6 +119,11 @@ ManastormRewards& ManastormRewards::Instance()
 bool ManastormRewards::Load()
 {
     _loaded = false;
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        ++_cacheGeneration;
+        _characterCaches.clear();
+    }
     _cacheBrackets.clear();
     _cacheUnlockRequirements.clear();
     _releasedItemLevelCaps.fill(std::numeric_limits<uint32>::max());
@@ -1085,6 +1090,41 @@ bool ManastormRewards::LoadCoATokenState(ObjectGuid::LowType characterGuid, Mana
     return true;
 }
 
+bool ManastormRewards::LoadCachedCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const
+{
+    state = {};
+    bool const resetsWithWindow = ManastormModuleConfig::CoAFirstClearResetsWithWindow();
+    uint32 const now = uint32(GameTime::GetGameTime().count());
+    uint64 generation = 0;
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        auto itr = _characterCaches.find(characterGuid);
+        if (itr != _characterCaches.end() && itr->second.CoATokenState)
+        {
+            CachedCoATokenState const& cached = *itr->second.CoATokenState;
+            bool const windowValid = cached.State.Window.Start == 0 ||
+                (now >= cached.State.Window.Start && now < cached.State.Window.End);
+            if (cached.FirstClearResetsWithWindow == resetsWithWindow && windowValid)
+            {
+                state = cached.State;
+                return true;
+            }
+        }
+        generation = _cacheGeneration;
+    }
+
+    if (!LoadCoATokenState(characterGuid, state))
+        return false;
+
+    if (ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)))
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        if (_cacheGeneration == generation)
+            _characterCaches[characterGuid].CoATokenState = CachedCoATokenState{state, resetsWithWindow};
+    }
+    return true;
+}
+
 bool ManastormRewards::IsCoAFirstClear(ManastormCoATokenState const& state, ManastormMode mode,
     bool endgame, uint32 depth) const
 {
@@ -1207,6 +1247,7 @@ bool ManastormRewards::AwardCoAGreedyReward(Player* player, ManastormRun const& 
         return false;
     }
     claims.Keep();
+    InvalidateCharacterCache(guid);
     PublishCommitted(publications);
     player->SendSystemMessage(Acore::StringFormat("Greedy Demon: +{} Bazaar Tokens.", quantity));
     return true;
@@ -1218,7 +1259,7 @@ std::string ManastormRewards::CoATokenClientState(ObjectGuid::LowType characterG
     if (!IsCoALootMode(characterGuid))
         return "{enabled=false}";
     ManastormCoATokenState state;
-    if (!LoadCoATokenState(characterGuid, state))
+    if (!LoadCachedCoATokenState(characterGuid, state))
         return "{enabled=true,unavailable=true}";
     std::ostringstream lua;
     uint32 bonusItem = 0;
@@ -1377,6 +1418,54 @@ bool ManastormRewards::LoadWeeklyCacheAllowance(ObjectGuid::LowType characterGui
     return true;
 }
 
+bool ManastormRewards::LoadCachedWeeklyCacheAllowance(ObjectGuid::LowType characterGuid,
+    ManastormWeeklyCacheAllowance& allowance) const
+{
+    if (!ManastormModuleConfig::WeeklyCacheLockoutEnabled())
+        return LoadWeeklyCacheAllowance(characterGuid, allowance);
+
+    uint32 const limit = ManastormModuleConfig::WeeklyCacheLockoutLimit();
+    auto const now = GameTime::GetGameTime();
+    auto reset = sWorld->GetNextWeeklyQuestsResetTime();
+    if (reset <= now)
+        reset = Seconds(Acore::Time::GetNextTimeWithDayAndHour(4, 6, now.count()));
+    uint32 const resetTime = uint32(reset.count());
+
+    uint64 generation = 0;
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        auto itr = _characterCaches.find(characterGuid);
+        if (itr != _characterCaches.end() && itr->second.WeeklyCacheAllowance)
+        {
+            ManastormWeeklyCacheAllowance const& cached = *itr->second.WeeklyCacheAllowance;
+            if (cached.Enabled && cached.Limit == limit && cached.ResetTime == resetTime)
+            {
+                allowance = cached;
+                return true;
+            }
+        }
+        generation = _cacheGeneration;
+    }
+
+    if (!LoadWeeklyCacheAllowance(characterGuid, allowance))
+        return false;
+
+    if (ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)))
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        if (_cacheGeneration == generation)
+            _characterCaches[characterGuid].WeeklyCacheAllowance = allowance;
+    }
+    return true;
+}
+
+void ManastormRewards::InvalidateCharacterCache(ObjectGuid::LowType characterGuid) const
+{
+    std::lock_guard<std::mutex> lock(_cacheMutex);
+    ++_cacheGeneration;
+    _characterCaches.erase(characterGuid);
+}
+
 bool ManastormRewards::LoadState(
     ObjectGuid::LowType characterGuid,
     ManastormMode mode,
@@ -1442,6 +1531,52 @@ bool ManastormRewards::LoadState(
     snapshot.BonzoEarned =
         fields[5].Get<uint64>();
 
+    return true;
+}
+
+bool ManastormRewards::LoadCachedState(
+    ObjectGuid::LowType characterGuid,
+    ManastormMode mode,
+    bool endgame,
+    ManastormRewardStateSnapshot& snapshot,
+    std::string& error) const
+{
+    snapshot = {};
+    error.clear();
+
+    if (!_loaded)
+    {
+        error =
+            "Manastorm reward policy is not loaded.";
+        return false;
+    }
+
+    uint16 const key = (uint16(uint8(mode)) << 8) | uint16(endgame ? 1 : 0);
+    uint64 generation = 0;
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        auto itr = _characterCaches.find(characterGuid);
+        if (itr != _characterCaches.end())
+        {
+            auto stateItr = itr->second.RewardStates.find(key);
+            if (stateItr != itr->second.RewardStates.end())
+            {
+                snapshot = stateItr->second;
+                return true;
+            }
+        }
+        generation = _cacheGeneration;
+    }
+
+    if (!LoadState(characterGuid, mode, endgame, snapshot, error))
+        return false;
+
+    if (ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)))
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        if (_cacheGeneration == generation)
+            _characterCaches[characterGuid].RewardStates.insert_or_assign(key, snapshot);
+    }
     return true;
 }
 
@@ -2691,7 +2826,7 @@ ManastormRewards::BuildVisibilityRecords(ObjectGuid::LowType characterGuid, bool
         _potentialRewards.size());
 
     ManastormWeeklyCacheAllowance allowance;
-    bool const allowanceAvailable = coaLoot || !endgame || LoadWeeklyCacheAllowance(characterGuid, allowance);
+    bool const allowanceAvailable = coaLoot || !endgame || LoadCachedWeeklyCacheAllowance(characterGuid, allowance);
 
     for (PotentialReward const& reward :
         _potentialRewards)
@@ -2761,7 +2896,7 @@ ManastormRewards::BuildVisibilityRecords(ObjectGuid::LowType characterGuid, bool
         ManastormRewardVisibilityRecord token;
         token.ItemEntry = ManastormCoALoot::TokenItem;
         ManastormCoATokenState state;
-        bool const available = LoadCoATokenState(characterGuid, state);
+        bool const available = LoadCachedCoATokenState(characterGuid, state);
         AscensionBazaarTokenCap::Allowance const allowance = CoAAccountAllowance(characterGuid);
         token.MaxQuantity = allowance.cap;
         token.EarnedQuantity = allowance.earned;
