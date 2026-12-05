@@ -553,6 +553,142 @@
       "relocate_before_trigger": {
         "dx": -8
       }
+    },
+    {
+      "spell": 560593,
+      "name": "The BIG Guns! (group stack cap with Unleashed Rage)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 30802,
+      "partner_effect": 1,
+      "metric": "attack_power",
+      "fields": {},
+      "observe_source": "pending_db_world/rev_20260908_05_guardian_completion.sql:301 and rev_20261122_01_coa_class_buff_cross_class_categories.sql:92 put 560593 in spell_group 2000180 / 2113002 with 30802 Unleashed Rage (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT); 560593 Effect[0] is aura 166 +5% (BasePoints 4 + 1). Attack power is read baseline, after 560593 alone (+5%) and after also 30802: the combined reading stays at the stronger +5% (the shape of Eternal Presence 560001 and Call of the Monastery 560550)."
+    },
+    {
+      "spell": 92138,
+      "name": "Napalm (stacks up to 10 times)",
+      "kind": "metric_delta",
+      "variant": "napalm_cap",
+      "label_suffix": "napalm_cap",
+      "quote": "Dealing direct Fire damage now applies Napalm to your target.",
+      "trigger_spell": 547209,
+      "gate_spell": 92138,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805315,
+        "caster": "caster"
+      },
+      "before_expected": 10,
+      "expected": 10,
+      "tolerance": 0.5,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "observe_source": "805315 Napalm StackAmount 10 ($u, Spell.dbc). The dummy carries 10 Napalm stacks from the caster at the start of each phase; one Bomb Toss 547209 (direct Fire) with 92138 unlearned (before) and learned (after) must leave 10, never 11.",
+      "measure_actor": "dummy",
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "phase_auras": [
+        [
+          805315,
+          10,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705815,
+      "name": "Sparked and Ready! (next Rocket Launcher +20% damage)",
+      "kind": "hit_ratio",
+      "variant": "rocket_launcher",
+      "label_suffix": "rocket_launcher",
+      "quote": "Fire damage dealt has a $h% chance to grant you Sparked and Ready!.",
+      "expected": 1.2,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "537247 Sparked and Ready! Effect[2] aura 108 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20% ($s3), class mask word 2 134217728 = Rocket Launcher 500235 SpellFamilyFlags[2]; the buff aura is set on the caster before every treatment cast, the control arm has none. Rocket Launcher hits read non-critical. The observed damage is Rocket Launcher's hit spell 500220 (500235 Effect[0] triggers it).",
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ]
+    },
+    {
+      "spell": 707260,
+      "name": "Aftermath (Scrap Shot +25% after Sticky Bomb)",
+      "kind": "hit_ratio",
+      "variant": "aftermath",
+      "label_suffix": "aftermath",
+      "quote": "Casting Sticky Bomb now causes your next 2 Scrap Shots within",
+      "expected": 1.25,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500232
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500232
+        ],
+        "learn": [
+          707260
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "707261 Effect[1] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($707261s2), applied by 707260 when Sticky Bomb 500232 is cast; a real Sticky Bomb cast precedes every Scrap Shot 500549 in both arms and 707260 is learned in the treatment arm only."
     }
   ],
   "player_observations": [],
