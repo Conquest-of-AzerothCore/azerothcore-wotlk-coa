@@ -313,6 +313,8 @@ namespace
                 me->SetFacingTo(_breathAngle);
                 me->SetOrientation(_breathAngle);
                 DoCastVictim(SPELL_FROST_BREATH_CONE, true);
+                for (Player* p : PlayersNear(me, 30.0f))
+                    p->RemoveAurasDueToSpell(SPELL_FROST_BREATH_CONE);
                 _clock.ScheduleEvent(TK_BREATH_PULSE, 0ms);
             }
             else if (spell->Id == SPELL_BLIZZARD_CAST)
