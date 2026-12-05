@@ -218,7 +218,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'spell_done_crit_chance', 'spell_taken_crit_chance', 'spell_done_crit_chance_scripted', 'ranged_taken_crit_chance',
     'melee_crit_taken_chance', 'daze_taken_chance',
     'melee_spell_damage_done', 'melee_spell_damage_done_scripted', 'script_melee_damage_taken',
-    'script_melee_hit_taken', 'script_melee_damage_dealt',
+    'script_melee_hit_taken', 'script_melee_damage_dealt', 'script_spell_damage_dealt', 'script_periodic_damage_dealt',
     'script_spell_damage_taken', 'spell_id_for_difficulty', 'script_periodic_damage_taken', 'script_heal_received', 'spell_effect_value',
     'spell_effect_radius', 'spell_calc_amount_hooks',
     'block_chance', 'block_value', 'critical_block_chance', 'spell_critical_damage', 'armor_reduced_damage',
@@ -243,7 +243,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'aura_apply_count',
     'spell_family_flags',
     'creature_loot_quality_rate', 'creature_loot_item_rate', 'fishing_loot_item_rate', 'item_loot_item_rate', 'gameobject_loot_item_rate', 'equipped_gear_loot_rate', 'forced_loot_count',
-    'quest_menu_items', 'quest_menu_has', 'player_setting', 'server_packets', 'server_packet_u8', 'server_packet_u32',
+    'quest_menu_items', 'quest_menu_has', 'player_setting', 'world_state', 'server_packets', 'server_packet_u8', 'server_packet_u32',
     'server_packet_float', 'server_packet_contains',
     'known_entry_rank',
     'pet_autocast_enabled', 'pet_react_state', 'pet_free_talent_points', 'pet_player_react_state', 'combo_points', 'game_mode_mask', 'owned_creature_spell_proc_count',
@@ -276,6 +276,7 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
     'spell_taken_crit_chance', 'spell_done_crit_chance_scripted', 'melee_spell_damage_done',
     'melee_spell_damage_done_scripted',
     'script_melee_damage_taken', 'script_melee_hit_taken', 'script_melee_damage_dealt',
+    'script_spell_damage_dealt', 'script_periodic_damage_dealt',
     'script_spell_damage_taken', 'spell_id_for_difficulty',
     'script_periodic_damage_taken', 'script_heal_received', 'spell_effect_value', 'spell_effect_radius',
     'spell_calc_amount_hooks',
@@ -299,7 +300,7 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
 }
 METRIC_FIELDS = {'actor', 'metric', 'spell', 'power', 'field', 'mask', 'caster', 'effect', 'item', 'entry', 'button',
                  'relative_to', 'ratio_to', 'target', 'quest', 'id', 'stat', 'aura_state', 'school', 'hand',
-                 'rating', 'op', 'subclass', 'part', 'aura_type',
+                 'rating', 'op', 'subclass', 'part', 'variable', 'aura_type',
                  'base', 'key', 'index', 'pet', 'critical', 'target_pet', 'periodic', 'name', 'text',
                  'min_distance', 'owner_display', 'creator_only', 'caster_entry', 'ranged_weapon_subclass',
                  'sheath_state', 'skill', 'amount', 'healing', 'absorb',
@@ -1575,6 +1576,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     'spell_done_crit_chance_scripted',
                     'melee_spell_damage_done', 'melee_spell_damage_done_scripted',
                     'script_spell_damage_taken', 'spell_id_for_difficulty', 'script_periodic_damage_taken',
+                    'script_spell_damage_dealt', 'script_periodic_damage_dealt',
                     'script_heal_received', 'spell_effect_value', 'spell_effect_radius', 'spell_critical_damage',
                     'armor_reduced_damage', 'spell_calc_amount_hooks',
                     'spell_immune', 'spell_effect_immune',
@@ -1634,7 +1636,10 @@ def validate(scenario, clock=REAL_CLOCK):
                                                            'spell_energize_total',
                                                            'armor_reduced_damage', 'spell_effect_value',
                                                            'spell_damage_done', 'script_melee_damage_dealt',
-                                                           'battleground_output_ratio', 'can_detect'}),
+                                                           'script_spell_damage_dealt',
+                                                           'script_periodic_damage_dealt',
+                                                           'battleground_output_ratio', 'can_detect',
+                                                           'can_attack'}),
                             f'{where}: {key} only filters supported spell combat events')
                     require(type(step[key]) is bool, f'{where}: {key} must be boolean')
             if metric in SPELL_DAMAGE_METRICS | {'spell_go_count'} and 'entry' in step:
@@ -1655,8 +1660,8 @@ def validate(scenario, clock=REAL_CLOCK):
                     or metric.startswith('script_'):
                 require('target' in step, f'{where}: damage metric needs target')
             if 'owned_entry' in step:
-                require(metric == 'can_detect' and not step.get('pet', False),
-                        f'{where}: owned_entry selects a detecting creature instead of a pet')
+                require(metric in {'can_detect', 'can_attack'} and not step.get('pet', False),
+                        f'{where}: owned_entry selects an observing creature instead of a pet')
                 number(step['owned_entry'], f'{where}.owned_entry', 1, 2**32 - 1, True)
             if metric == 'school_prohibited':
                 number(step.get('school_mask'), f'{where}.school_mask', 1, 127, True)
@@ -1881,6 +1886,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step.get('index'), f'{where}.index', 0, 255, True)
             if metric == 'quest_menu_has':
                 require('quest' in step, f'{where}: metric needs quest')
+            if metric == 'world_state':
+                number(step.get('variable'), f'{where}.variable', 1, 2**32 - 1, True)
             if metric == 'player_setting':
                 require(isinstance(step.get('source'), str) and step['source'].strip() and 'index' in step,
                         f'{where}: metric needs a setting source and index')

@@ -1,7 +1,17 @@
 {
   "schema": 1,
-  "name": "Artificer's Wand consumes Clocked In (#5019)",
-  "contract": "Clocked In 520168 reads 'Your next Artificer's Wand within 15s is instant cast and generates an additional Echo Fragment.' Spell.dbc gives it ProcFlags 0 and no spell_proc row existed, so its own aura 42 proc-trigger effect (-> 520170 -> Echo Fragment) never fired and the buff only ever expired on its own duration instead of being consumed by the next Artificer's Wand hit. The new spell_proc row keys on the ranged class damage of Artificer's Wand only (family 28 word2 512, 561064's own SpellFamilyFlags), Chance 100 and Charges 1, so the very next Artificer's Wand hit both grants the bonus fragment and removes Clocked In. Fails before the fix (the buff survives the cast, no extra fragment), passes after.",
+  "name": "Clocked In is consumed by the next Artificer's Wand cast, not by a wand bolt (#5019, #12839)",
+  "contract": [
+    "Clocked In 520168 reads 'Your next Artificer's Wand within 15s is instant cast and generates an additional Echo Fragment.'",
+    "Its own mods select the wand cast 561284 (family 28 word2 0x400): -100% cast time and cast while moving. #5019 added a",
+    "spell_proc row so the buff is consumed and its aura 42 effect (-> 520170 -> Echo Fragment 804455) fires, but that row keyed",
+    "on any wand bolt hit (561064, word2 0x200). A bolt still in flight from a wand cast made before the buff therefore",
+    "consumed it, which is #12839: 'cast Discordance right after Artificer's Wand and the proc is consumed without recasting'.",
+    "The row now keys on the wand cast itself (word2 0x400, magic class, cast phase) with PROC_ATTR_REQ_SPELLMOD, so only a",
+    "wand cast that used the buff's instant-cast mod consumes it.",
+    "Expected: a lone wand bolt leaves Clocked In in place; the next wand cast is instant, consumes Clocked In and adds an",
+    "Echo Fragment. No Artificer specialization is learned, so the wand makes no fragment of its own here."
+  ],
   "timeout_ms": 60000,
   "players": [
     {
@@ -9,44 +19,118 @@
       "race": 1,
       "class": 22,
       "level": 80,
-      "ranged_hit_rating": 10000
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
     }
   ],
   "creatures": [
-    { "id": "dummy", "owner": "chronomancer", "entry": 36, "health": 1000000, "distance": 3 }
+    {
+      "id": "dummy",
+      "owner": "chronomancer",
+      "entry": 36,
+      "health": 1000000,
+      "distance": 3
+    }
   ],
   "steps": [
-    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
-    { "action": "learn", "actor": "chronomancer", "spell": 561064 },
-    { "action": "set_aura", "actor": "chronomancer", "spell": 520168, "stacks": 1 },
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 561064
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 561284
+    },
+    {
+      "action": "set_aura",
+      "actor": "chronomancer",
+      "spell": 520168,
+      "stacks": 1
+    },
     {
       "action": "assert",
-      "label": "Clocked In is up before any Artificer's Wand hit",
+      "label": "SETUP: Clocked In is up",
       "actor": "chronomancer",
       "metric": "aura",
       "spell": 520168,
       "equals": 1
     },
     {
+      "action": "cast",
+      "label": "A wand bolt that no buffed wand cast launched",
+      "actor": "chronomancer",
+      "spell": 561064,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the bolt landed",
+      "actor": "chronomancer",
+      "metric": "spell_damage_count",
+      "spell": 561064,
+      "target": "dummy",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Give a bolt-hit proc time to consume the buff",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#12839): a wand bolt alone does not consume Clocked In",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 520168,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Clocked In makes Artificer's Wand instant",
+      "actor": "chronomancer",
+      "metric": "spell_cast_time_ms",
+      "spell": 561284,
+      "equals": 0
+    },
+    {
       "action": "snapshot",
-      "label": "Echo Fragment stacks before the hit",
+      "label": "Echo Fragment stacks before the wand cast",
       "actor": "chronomancer",
       "metric": "aura_stacks",
       "spell": 804455,
       "save_as": "frag_before"
     },
-    { "action": "cast", "actor": "chronomancer", "spell": 561064, "target": "dummy" },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "cast",
+      "label": "Cast Artificer's Wand",
+      "actor": "chronomancer",
+      "spell": 561284,
+      "target": "dummy"
+    },
     {
       "action": "assert",
-      "label": "Artificer's Wand landed",
+      "label": "SETUP: the wand cast was accepted",
       "actor": "chronomancer",
       "metric": "cast_failure",
-      "spell": 561064,
+      "spell": 561284,
       "equals": 0
     },
     {
       "action": "assert",
-      "label": "Clocked In is consumed by the hit",
+      "label": "CONTRACT: the wand cast consumes Clocked In",
       "actor": "chronomancer",
       "metric": "aura",
       "spell": 520168,
@@ -55,7 +139,7 @@
     },
     {
       "action": "assert",
-      "label": "The hit generated an extra Echo Fragment",
+      "label": "CONTRACT: the consuming cast adds an Echo Fragment",
       "actor": "chronomancer",
       "metric": "aura_stacks",
       "spell": 804455,

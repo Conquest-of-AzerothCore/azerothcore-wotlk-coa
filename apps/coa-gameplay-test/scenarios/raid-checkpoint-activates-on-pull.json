@@ -1,0 +1,487 @@
+{
+  "schema": 1,
+  "name": "Raid checkpoints: Zul'Gurub's Last Checkpoint follows the first pull of each boss",
+  "contract": [
+    "Round 14 (user, 2026-12-04): Ascension's death window offers Last Checkpoint in a raid whose checkpoints are on",
+    "(SMSG 0x767, u8 1); its button sends CMSG 0x774 (u8 1), which revives the player at half health at the",
+    "instance's active checkpoint. The first pull of a boss with a registered checkpoint makes that checkpoint the",
+    "active one, whether the raid then kills the boss or wipes, and turns the button on for everyone in the instance.",
+    "Pulling an earlier boss again does not move it back. Positions are the tester's .gps screenshots: Jeklik",
+    "(-12092.36, -1477.7301), Jin'do (-11589.544, -1324.3002), Mar'li (-12314.134, -1649.9927, Z 130.26, O 1.07)",
+    "and the Edge of Madness (-11938.061, -1841.0674, Z 56.71, O 2.77). Leaving the raid turns the button off; coming",
+    "back turns it on again."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 2
+    },
+    {
+      "id": "partner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "A raid group, so a relog keeps the player inside the raid",
+      "actor": "raider",
+      "target": "partner",
+      "raid": true
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the raider create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "partner",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both players share Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no boss pulled yet, so no Last Checkpoint",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Jeklik's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jeklik's pull turns Last Checkpoint on",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "for every player in the instance",
+      "actor": "raider",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Jeklik's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at Jeklik's checkpoint",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12094.36,
+      "max": -12090.36,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1479.73,
+      "max": -1475.73
+    },
+    {
+      "action": "command",
+      "label": "Jin'do's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 7 1"
+    },
+    {
+      "action": "command",
+      "label": "Jin'do's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 7 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: revived again",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jin'do's pull moved the checkpoint to his",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11591.544,
+      "max": -11587.544,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1326.3,
+      "max": -1322.3
+    },
+    {
+      "action": "command",
+      "label": "Jeklik is pulled again",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 1"
+    },
+    {
+      "action": "command",
+      "label": "and the raid wipes again",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: revived once more",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: pulling an earlier boss again does not move the checkpoint back",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11591.544,
+      "max": -11587.544,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1326.3,
+      "max": -1322.3
+    },
+    {
+      "action": "command",
+      "label": "Mar'li's fight starts for the first time",
+      "actor": "raider",
+      "command": ".instance setbossstate 2 1"
+    },
+    {
+      "action": "command",
+      "label": "Mar'li's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 2 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: revived",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mar'li's first pull moved the checkpoint to the tester's mark",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12316.134,
+      "max": -12312.134,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1651.9927,
+      "max": -1647.9927
+    },
+    {
+      "action": "assert",
+      "label": "at the tester's height",
+      "actor": "partner",
+      "metric": "position_z",
+      "min": 128.261,
+      "max": 132.261
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: facing the tester's Mar'li orientation",
+      "actor": "partner",
+      "metric": "position_o",
+      "min": 1.0215,
+      "max": 1.1215
+    },
+    {
+      "action": "command",
+      "label": "The Edge of Madness's fight starts for the first time",
+      "actor": "raider",
+      "command": ".instance setbossstate 9 1"
+    },
+    {
+      "action": "command",
+      "label": "The Edge of Madness's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 9 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: revived",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: The Edge of Madness's first pull moved the checkpoint to the tester's mark",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11940.061,
+      "max": -11936.061,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1843.0674,
+      "max": -1839.0674
+    },
+    {
+      "action": "assert",
+      "label": "at the tester's height",
+      "actor": "partner",
+      "metric": "position_z",
+      "min": 54.711,
+      "max": 58.711
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: facing the tester's Edge of Madness orientation",
+      "actor": "partner",
+      "metric": "position_o",
+      "min": 2.7241,
+      "max": 2.8241
+    },
+    {
+      "action": "teleport",
+      "label": "The player leaves the raid",
+      "actor": "partner",
+      "map": 0,
+      "x": -8914.0,
+      "y": -133.0,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside the raid",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: leaving the raid turns Last Checkpoint off",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "and comes back",
+      "actor": "partner",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: back in Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: coming back turns it on again",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "relog",
+      "label": "A relog inside the raid",
+      "actor": "partner"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the relog keeps the player in Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "and Last Checkpoint stays on",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

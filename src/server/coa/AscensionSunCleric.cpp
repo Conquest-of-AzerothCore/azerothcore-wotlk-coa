@@ -257,7 +257,10 @@ void Extend(Player* player, uint32 id, int32 milliseconds)
             aura->SetDuration(milliseconds);
     }
     else
+    {
         aura->SetDuration(int32(std::min<int64>(INT32_MAX, int64(aura->GetDuration()) + milliseconds)));
+        aura->SetMaxDuration(int32(std::min<int64>(INT32_MAX, int64(aura->GetMaxDuration()) + milliseconds)));
+    }
     if (aura)
         aura->SetMaxDuration(std::max(aura->GetMaxDuration(), aura->GetDuration()));
 }

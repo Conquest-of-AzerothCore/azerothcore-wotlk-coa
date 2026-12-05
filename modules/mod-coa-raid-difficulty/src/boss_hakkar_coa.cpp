@@ -201,7 +201,7 @@ namespace
 
         bool CheckInRoom() override
         {
-            if (me->GetPositionZ() < 52.f || me->GetPositionZ() > 57.28f)
+            if (me->GetPositionZ() < 40.2f || me->GetPositionZ() > 57.28f)
             {
                 EnterEvadeMode(EVADE_REASON_BOUNDARY);
                 return false;

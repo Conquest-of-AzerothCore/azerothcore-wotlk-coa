@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "name": "Raid rules: Lord Kazzak's map refuses Release Spirit while he fights and allows it after a wipe",
+  "contract": [
+    "Round 14 (user, 2026-12-04): the world boss maps follow the raid rules. Lord Kazzak's map (882) has no",
+    "InstanceScript, so no boss state ever went in progress there and Release Spirit went through mid-fight. While a",
+    "boss-rank creature (Kazzak 64604, rank 3) fights a player on the map, the encounter is in progress: a player who",
+    "dies then cannot release. When the tank dies too, Kazzak resets, the encounter ends, and Release works again. The map has no",
+    "InstanceScript, so the stock login and entry checks let a player in mid-fight: that player gets the combat",
+    "resurrection frame (world state 6000 = 1) with the fight's charges (6001 = 1 for a two-player raid)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "fallen",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "late",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "Group the players so both enter the same instance",
+      "actor": "tank",
+      "target": "fallen",
+      "loot_method": 0
+    },
+    {
+      "action": "group",
+      "actor": "tank",
+      "target": "late"
+    },
+    {
+      "action": "teleport",
+      "actor": "tank",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the tank create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "fallen",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both players share Kazzak's map",
+      "actor": "fallen",
+      "metric": "map_id",
+      "equals": 882
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "label": "Fallen survives Kazzak's area attacks until the scripted death",
+      "actor": "fallen",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 64604,
+      "as": "kazzak",
+      "distance": 4
+    },
+    {
+      "action": "attack",
+      "label": "The tank pulls Kazzak",
+      "actor": "tank",
+      "target": "kazzak"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Kazzak fights",
+      "actor": "kazzak",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "die",
+      "label": "Fallen dies during the fight",
+      "actor": "fallen"
+    },
+    {
+      "action": "release_spirit",
+      "label": "DISCRIMINATING: Release during Kazzak's fight is refused",
+      "actor": "fallen",
+      "refused": true
+    },
+    {
+      "action": "assert",
+      "label": "The player is told why",
+      "actor": "fallen",
+      "metric": "notification_contains",
+      "text": "You cannot release your spirit during a boss fight.",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "A player joins mid-fight",
+      "actor": "late",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the map lets them in mid-fight",
+      "actor": "late",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the late arrival gets the combat resurrection frame",
+      "actor": "late",
+      "metric": "world_state",
+      "variable": 6000,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "with the fight's charges",
+      "actor": "late",
+      "metric": "world_state",
+      "variable": 6001,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "The late arrival leaves, so only the tank holds Kazzak",
+      "actor": "late",
+      "map": 0,
+      "x": -8914.0,
+      "y": -133.0,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "actor": "late",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "tank"
+    },
+    {
+      "action": "die",
+      "label": "The tank dies too: a wipe",
+      "actor": "tank"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Kazzak resets after the wipe",
+      "actor": "kazzak",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "label": "Let the map notice the encounter ended",
+      "ms": 1000
+    },
+    {
+      "action": "release_spirit",
+      "label": "DISCRIMINATING: after the wipe Release goes through",
+      "actor": "fallen"
+    }
+  ]
+}

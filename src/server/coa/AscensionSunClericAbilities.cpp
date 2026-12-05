@@ -324,7 +324,8 @@ public:
             return;
         if (info->Id == 707774 && damage)
             Copy(player,player,707522,damage / 10);
-        if (info->Id == 707522 && spell->GetCaster() == player && target == player && healing &&
+        uint32 const grossHealing = spell->GetScriptHealingIncludingOverheal();
+        if (info->Id == 707522 && spell->GetCaster() == player && target == player && grossHealing &&
             State(player).gavelHealing && player->HasAura(301011))
         {
             auto allies = Allies(player, player, Radius(301012));
@@ -332,7 +333,7 @@ public:
             if (allies.size() > 5)
                 allies.resize(5);
             bool const appraised = player->HasAura(HolyForm) && player->HasAura(300353);
-            uint32 const shared = CalculatePct(healing, Amount(301011));
+            uint32 const shared = CalculatePct(grossHealing, Amount(301011));
             for (Unit* ally : allies)
             {
                 Copy(player, ally, 301012, shared);

@@ -1,13 +1,12 @@
 {
   "schema": 1,
-  "name": "Raid release: a wipe resurrects the held dead at the nearest checkpoint",
+  "name": "Raid release: nobody is revived for free after a wipe; Release then works",
   "contract": [
-    "Tester (ZG, 2026-11-24) and the user's decision: a player who dies during a raid boss fight cannot release",
-    "until the fight ends. When the boss fight fails (a wipe), every player still dead is resurrected by the server",
-    "where Release would have put them: the nearest checkpoint of a killed boss or the instance start, at 50% health.",
-    "Jeklik (0) is set dead so her checkpoint (-11940.951, -1549.5022) is the only one unlocked, about 490 yards from",
-    "Jin'do's arena where the player dies. The player is revived after dying during Gahz'ranka's encounter (8),",
-    "then dies again during Jin'do's encounter (7). Gahz'ranka's kill must not make the second death resolve in place."
+    "Round 14 (user, 2026-12-04, \"like Ascension\"): a player who dies during a raid boss fight cannot release while",
+    "the encounter goes on. When the fight fails (a wipe), the dead stay dead: the server revives no one at a",
+    "checkpoint. Release then goes through and makes the player a ghost, as stock does. Jeklik (0) is set dead so her",
+    "checkpoint is unlocked. The player is revived during Gahz'ranka's encounter (8), then dies again during Jin'do's",
+    "encounter (7); Gahz'ranka's kill while Jin'do's fight goes on keeps Release refused."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -183,39 +182,39 @@
       "action": "command",
       "label": "The fight is lost",
       "actor": "watcher",
-      "command": ".instance setbossstate 7 2"
+      "command": ".instance setbossstate 7 0"
+    },
+    {
+      "action": "wait",
+      "label": "Give a free revive time to happen",
+      "ms": 10000
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the wipe resurrects the held player",
+      "label": "DISCRIMINATING: the wipe revives no one",
       "actor": "fallen",
       "metric": "alive",
-      "equals": 1,
-      "within_ms": 5000
+      "equals": 0
     },
     {
       "action": "assert",
-      "label": "The player stays in Zul'Gurub",
+      "label": "CONTROL: the player stays in Zul'Gurub",
       "actor": "fallen",
       "metric": "map_id",
       "equals": 309
     },
     {
-      "action": "assert",
-      "label": "DISCRIMINATING: at Jeklik's checkpoint, not on the corpse",
-      "actor": "fallen",
-      "metric": "point_distance_2d",
-      "x": -11940.951,
-      "y": -1549.5022,
-      "max": 3
+      "action": "release_spirit",
+      "label": "After the wipe Release goes through",
+      "actor": "fallen"
     },
     {
       "action": "assert",
-      "label": "At half health, as a release gives",
+      "label": "DISCRIMINATING: as a ghost, not revived at a checkpoint",
       "actor": "fallen",
-      "metric": "health_pct",
-      "min": 49,
-      "max": 51
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 3000
     }
   ]
 }

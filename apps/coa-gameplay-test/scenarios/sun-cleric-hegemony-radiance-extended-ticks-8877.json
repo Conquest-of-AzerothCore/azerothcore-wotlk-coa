@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric: Radiance extended by Hegemony keeps ticking until it expires (#8877)",
+  "contract": [
+    "Hegemony 561204 extends an active Radiance 800054 by 6000 ms (helper 302907) whenever Dawn 804584 is used. Radiance is a 2000 ms periodic trigger of 800038, 16000 ms when cast manually with Hegemony. The engine caps periodic ticks at MaxDuration / amplitude (AuraEffect::GetTotalTicks), and the extension raised the remaining duration without raising MaxDuration by the same amount: Dawn about 10 s into a manual Radiance left MaxDuration at 16000, so the ticks stopped at 16 s while the buff stayed until 22 s (#8877).",
+    "The extension now raises MaxDuration by the same 6000 ms. A manual Radiance extended by Dawn about 10 s after the cast is still active 21 s after the cast and its 800038 ticks keep hitting the enemy between 16.6 s and 21.4 s (ticks due at 18 and 20 s; before the fix none)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "manual", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "enemy", "owner": "manual", "entry": 36, "level": 60, "health": 50000000, "distance": 3, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "manual", "spell": 804584 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 34018, "rank": 2 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 29513, "rank": 2 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 34029, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 33988, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 33979, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 31150, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 30816, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 7910, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 11911, "rank": 1 },
+    { "action": "assert", "label": "SETUP: Hegemony is active", "actor": "manual", "metric": "aura", "spell": 561204, "equals": 1, "within_ms": 2000 },
+
+    { "action": "cast", "label": "t = 0: manual Radiance", "actor": "manual", "spell": 800054 },
+    { "action": "assert", "label": "SETUP: manual Radiance lasts 16 s with Hegemony", "actor": "manual", "metric": "aura_duration_ms", "spell": 800054, "min": 15500, "max": 16000, "within_ms": 2000 },
+    { "action": "wait", "ms": 9000 },
+    { "action": "set_aura", "actor": "manual", "spell": 500149, "stacks": 20 },
+    { "action": "assert", "label": "SETUP: Dawn is ready", "actor": "manual", "metric": "aura", "spell": 704396, "equals": 1, "within_ms": 2000 },
+    { "action": "snapshot", "actor": "manual", "metric": "aura_duration_ms", "spell": 800054, "save_as": "before_dawn" },
+    { "action": "cast", "label": "t ~ 9.5 s: Dawn", "actor": "manual", "spell": 804584 },
+    { "action": "assert", "label": "SETUP: Dawn was used", "actor": "manual", "metric": "aura", "spell": 807440, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "SETUP: Hegemony extended Radiance by 6 s", "actor": "manual", "metric": "aura_duration_ms", "spell": 800054, "relative_to": "before_dawn", "min": 5500, "max": 6100 },
+    { "action": "assert", "label": "CONTROL: Radiance ticked on the enemy before the extension", "actor": "manual", "metric": "spell_damage_count", "spell": 800038, "target": "enemy", "min": 3 },
+
+    { "action": "wait", "ms": 7000 },
+    { "action": "snapshot", "label": "t ~ 16.6 s: past the unextended Radiance's last tick", "actor": "manual", "metric": "spell_damage_count", "spell": 800038, "target": "enemy", "save_as": "late_ticks" },
+    { "action": "wait", "ms": 4800 },
+    { "action": "assert", "label": "SETUP: t ~ 21.4 s, the extended Radiance is still active", "actor": "manual", "metric": "aura", "spell": 800054, "equals": 1 },
+    { "action": "assert", "label": "THE FIX: the extended Radiance keeps ticking past its original 16 s", "actor": "manual", "metric": "spell_damage_count", "spell": 800038, "target": "enemy", "relative_to": "late_ticks", "min": 2 }
+  ]
+}
