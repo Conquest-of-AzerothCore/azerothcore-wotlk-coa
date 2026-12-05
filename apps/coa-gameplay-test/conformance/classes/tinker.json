@@ -237,7 +237,190 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 572888,
+      "name": "probe cast speed",
+      "kind": "metric_delta",
+      "variant": "probe_cs",
+      "label_suffix": "probe_cs",
+      "quote": "Usable while moving.",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "probe"
+    },
+    {
+      "spell": 572888,
+      "name": "Makeshift Dynamite (2 charges, 8 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 8 sec recharge",
+      "max_charges": 2,
+      "charge_at_cast_end": true,
+      "recharge_ms": 8000,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "observe_source": "572888 Description[enUS] first line '2 Charges, 8 sec recharge' (native spell charges); charge_recharge casts it twice, refuses the third and times the recharge."
+    },
+    {
+      "spell": 572888,
+      "name": "Makeshift Dynamite (generates 10 Scrap)",
+      "kind": "metric_delta",
+      "variant": "scrap_gain",
+      "label_suffix": "scrap_gain",
+      "quote": "Generates 10 Scrap",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572888 tooltip 'Generates 10 Scrap'; Scrap 801816 fixtured to 20 stacks, uncast read 20, one real cast reads 30 (M-1-6: exactly +10 per cast)."
+    },
+    {
+      "spell": 572888,
+      "name": "Makeshift Dynamite (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving",
+      "label_suffix": "moving",
+      "quote": "Usable while moving.",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572888 CastTime 2000 ms (SpellCastTimes 5), no movement interrupt flag: the cast set while the caster moves forward (set_moving) must complete (Scrap +10 read 2500 ms after), not be refused or interrupted."
+    },
+    {
+      "spell": 500242,
+      "name": "Build: Scrapmaw (until dismissed)",
+      "kind": "metric_delta",
+      "variant": "until_dismissed",
+      "label_suffix": "until_dismissed",
+      "quote": "Build a Scrapmaw to accompany the Tinker until dismissed.",
+      "trigger_spell": 500242,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 50048,
+      "tolerance": 0,
+      "wait_ms": 60000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500242 Build: Scrapmaw Effect[0] 56 SPELL_EFFECT_SUMMON_PET MiscValue 50048, DurationIndex 21; uncast read pet_entry 0, after one real cast and 60 s the owned pet is still creature 50048 (no timed expiry)."
+    },
+    {
+      "spell": 525039,
+      "name": "Scrapper (10 Scrap every 0.5 sec)",
+      "kind": "metric_delta",
+      "variant": "scrap_ticks",
+      "label_suffix": "scrap_ticks",
+      "quote": "gaining 10",
+      "trigger_spell": 525039,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 40,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "525039 tooltip: gaining 10 Scrap every $t2 sec (500 ms, DBC EffectAmplitude 500): Scrap fixtured to 20, uncast read 20, 1200 ms after the cast two ticks have landed (500, 1000 ms): 40 (M-1-6; the contract 707596 -> 704594 is 10 per tick)."
+    },
+    {
+      "spell": 525039,
+      "name": "Scrapper (160 mana every 0.5 sec)",
+      "kind": "metric_delta",
+      "variant": "mana_ticks",
+      "label_suffix": "mana_ticks",
+      "quote": "and ${$m2+0} mana every $t2 sec for $d.",
+      "trigger_spell": 525039,
+      "target": "caster",
+      "cast_in_before": false,
+      "phase_power": [
+        0,
+        100,
+        100
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 100,
+      "expected": 420,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "525039 Effect[1] aura 24 PERIODIC_ENERGIZE every 500 ms, $m2 = 160 (read ok in the C0 value scenario, 24+1+2.25x60 per level, measured 160): mana set to 100 with regeneration off, uncast read 100, two ticks within 1200 ms: 420."
+    },
+    {
+      "spell": 525039,
+      "name": "Scrapper (not usable in combat)",
+      "kind": "cast_condition",
+      "quote": "Not usable in combat.",
+      "condition": "out_of_combat",
+      "blocked_result": 1,
+      "observe_source": "525039 Scrapper carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (0x10000000, Spell.dbc): cast_condition out_of_combat casts it out of combat (cast_failure 0), cancels the channel, engages the dummy (combat 1) and attempts it again expecting SPELL_FAILED_AFFECTING_COMBAT (1)."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
