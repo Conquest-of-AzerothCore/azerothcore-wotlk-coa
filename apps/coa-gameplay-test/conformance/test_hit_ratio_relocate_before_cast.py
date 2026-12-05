@@ -60,6 +60,8 @@ class RelocateBeforeCastTests(unittest.TestCase):
         for changes in ({'swing_hand': 0}, {'caster': 'ally'}, {'second_hit_expected': 1.0}):
             with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'relocate_before_cast'):
                 self.built(battle_rush_entry(**changes))
+        with self.assertRaisesRegex(ValueError, 'SPELL_EFFECT_CHARGE'):
+            self.built(battle_rush_entry(cast_spell=500258))
 
 
 if __name__ == '__main__':

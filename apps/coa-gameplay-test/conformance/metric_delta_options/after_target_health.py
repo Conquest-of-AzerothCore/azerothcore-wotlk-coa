@@ -17,6 +17,12 @@ def check(spec, health):
                          f'it needs the dummy as the target, both phases cast and no target_health_pct')
     if health >= DUMMY_HEALTH:
         raise ValueError(f'{spec.spell} after_target_health is below the dummy\'s {DUMMY_HEALTH} health')
+    phase_pcts = next((value for name, value in spec.options if name == 'phase_target_health_pct'), None)
+    if phase_pcts is not None:
+        after_health = phase_pcts[1] * DUMMY_HEALTH // 100
+        if health > after_health:
+            raise ValueError(f'{spec.spell} after_target_health {health} lies above phase_target_health_pct\'s '
+                             f'after health {after_health} ({phase_pcts[1]}% of {DUMMY_HEALTH})')
 
 
 def phase_steps(spec, health: int, after: bool) -> list[dict]:

@@ -98,6 +98,8 @@ class aura_ascension_guardian_event : public AuraScript
             case 300927:
                 return !outgoing && ((event.GetHitMask() & PROC_HIT_REFLECT) || (spell && Direct(event)));
             case 707170:
+                return !outgoing && !(event.GetHitMask() &
+                    (PROC_HIT_MISS | PROC_HIT_DODGE | PROC_HIT_EVADE | PROC_HIT_IMMUNE));
             case 802188:
             case 504910:
                 return !outgoing && !(event.GetHitMask() & (PROC_HIT_EVADE | PROC_HIT_IMMUNE));

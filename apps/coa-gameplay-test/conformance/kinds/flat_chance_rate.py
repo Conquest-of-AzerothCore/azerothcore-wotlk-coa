@@ -910,7 +910,7 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         'players': [{**player_fixture(armed), **dict(spec.player_ratings)}],
         'creatures': [dummy],
         'steps': steps}
-    scenario = stream_scenario(scenario, spec.isolation, streams)
+    scenario = stream_scenario(scenario, spec.isolation, streams, grouped_between_arms=spec.ally is not None)
     if spec.ally is not None:
         caster = scenario['players'][0]
         scenario['players'] += [{**caster, 'id': ally_id(stream)} for stream in streams]

@@ -89,6 +89,9 @@ class PowerTermDirectionControlSpellTests(unittest.TestCase):
                       {key: value for key, value in RAM_ENTRY.items() if key != 'control_spell'}):
             with self.subTest(entry=entry), self.assertRaises((ValueError, KeyError)):
                 behaviour_scenario(load_class_file(18), entry)
+        for entry in ({**RAM_ENTRY, 'control_spell': None}, {**TALENT_ENTRY, 'talent': None}):
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(18), entry)
 
 
 if __name__ == '__main__':

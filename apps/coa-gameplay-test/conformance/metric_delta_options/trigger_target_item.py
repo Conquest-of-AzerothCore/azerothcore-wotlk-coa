@@ -1,5 +1,5 @@
 NAME = 'trigger_target_item'
-ORDER = 14
+ORDER = 36
 METRIC_EVIDENCE = {'item_enchantment': 'state'}
 STATE_PROMISES = {'item_enchantment': r'reinforc\w*|enchant\w*'}
 

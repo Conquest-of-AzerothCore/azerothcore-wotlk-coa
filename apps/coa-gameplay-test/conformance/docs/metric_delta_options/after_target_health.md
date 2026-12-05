@@ -7,8 +7,9 @@ the cast. The entry needs the dummy as its target and both phases cast; it refus
 scenario is unchanged.
 
 With `phase_target_health_pct` (ADR 1537) the before percentage sets the control dummy and the treatment health wins:
-the after phase runs that option's percentage step, then sets the dummy to this health, so a claim about a kill by a
-cast that needs a low-health target (an aura state) has a control that is castable but cannot kill.
+the after phase runs that option's percentage step, then sets the dummy to this health (which must lie at or below
+that after percentage of the 50,000,000 dummy health), so a claim about a kill by a cast that needs a low-health target
+(an aura state) has a control that is castable but cannot kill.
 
 Named point: `phase_steps` (the treatment health step).
 

@@ -60,7 +60,13 @@ class AfterTargetHealthTests(unittest.TestCase):
         self.assertLess(before, health[1][0])
         self.assertLess(health[1][0], health[2][0])
         self.assertLess(health[2][0], casts[1])
+        self.assertIn('before after_target_health lowers it further', scenario['contract'])
         self.assertIn('The treatment health wins', scenario['contract'])
+        boundary, _ = behaviour_scenario(load_class_file(18),
+                                         {**entry, 'after_target_health': 29 * 50000000 // 100})
+        self.assertIn('The treatment health wins', boundary['contract'])
+        with self.assertRaisesRegex(ValueError, 'lies above phase_target_health_pct'):
+            behaviour_scenario(load_class_file(18), {**entry, 'after_target_health': 29 * 50000000 // 100 + 1})
 
     def test_without_a_before_percentage_the_contract_is_unchanged(self):
         scenario, _ = behaviour_scenario(load_fixture_class_file(23), kill_entry())

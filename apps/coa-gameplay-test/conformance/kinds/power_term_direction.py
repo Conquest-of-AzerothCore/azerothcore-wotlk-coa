@@ -95,7 +95,7 @@ def power_term_direction_spec(entry: dict) -> PowerTermDirectionSpec:
     restore_charges = entry.get('restore_charges', False)
     if type(restore_charges) is not bool:
         raise ValueError(f'{spell} {KIND} restore_charges is a boolean')
-    if ('talent' in entry) == ('control_spell' in entry):
+    if (entry.get('talent') is not None) == (entry.get('control_spell') is not None):
         raise ValueError(f'{spell} {KIND} contrasts a learned talent or a control spell: it takes exactly one of '
                          f'talent and control_spell')
     control_spell = entry.get('control_spell')

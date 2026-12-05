@@ -7817,6 +7817,7 @@ WEAPON_FORCE_CRIT = 'weapon'
 HIT_RATIO_FORCE_CRIT_FIELDS = {**{name: (field,) for name, field in FORCE_CRIT_RATINGS.items()},
                                WEAPON_FORCE_CRIT: (FORCE_CRIT_RATINGS['melee'], FORCE_CRIT_RATINGS['ranged'])}
 LANDED_COUNT_METRIC = 'spell_go_count'
+SPELL_EFFECT_CHARGE = 96
 
 
 def hit_ratio_fixture(raw: dict) -> tuple[tuple[str, int], ...]:
@@ -8257,6 +8258,12 @@ def hit_ratio_scenario(class_file: dict, spec: HitRatioSpec) -> tuple[dict, list
         raise ValueError(f'{spec.spell} hit_ratio arm casts target {unrouted}, not a unit of its scenario '
                          f'{sorted(routed_units)}')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
+    if spec.relocate_before_cast is not None:
+        cast_spell = spec.cast_spell or spec.observe_spell
+        if not any(records.field('Spell', cast_spell, f'Effect[{effect}]') == SPELL_EFFECT_CHARGE
+                   for effect in range(3)):
+            raise ValueError(f'{spec.spell} hit_ratio relocate_before_cast requires SPELL_EFFECT_CHARGE on '
+                             f'{cast_spell} to return the caster to the dummy')
     entry = behaviour_entry(records, spec.spell, spec.name, 'hit_ratio', spec.quote, spec.expected)
     checked_arm_leads(records, spec, () if swinging else (spec.cast_spell or spec.observe_spell,), swinging)
     if spec.off_hand_item is not None:

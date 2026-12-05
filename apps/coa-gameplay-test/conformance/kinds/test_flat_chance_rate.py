@@ -205,6 +205,7 @@ class FlatChanceRateTests(unittest.TestCase):
                  if step.get('metric') == 'spell_damage_count' and step.get('periodic')]
         self.assertTrue(all(step['target'] == own_dummy(step['actor']) for step in reads))
         self.assertEqual([len(arm['segments']) for arm in expectation.model['arms']], [8, 8])
+        self.assertIn(', no group,', scenario['contract'])
 
     def test_streams_place_every_caster_and_assert_ground_and_distances(self):
         scenario, _ = self.built(TICK_STREAMS)
@@ -1167,6 +1168,8 @@ class FlatChanceAllyTests(unittest.TestCase):
                             if step['metric'] == 'spell_cast_count'))
         self.assertEqual(expectation.model['control'], 'ungrouped')
         self.assertEqual(expectation.model['arms'][0]['name'], 'ungrouped')
+        self.assertIn(', no group initially,', scenario['contract'])
+        self.assertNotIn(', no group,', scenario['contract'])
         self.assertIn('ungrouped against grouped', scenario['contract'])
 
     def test_each_ally_joins_its_own_casters_group_between_the_arms(self):

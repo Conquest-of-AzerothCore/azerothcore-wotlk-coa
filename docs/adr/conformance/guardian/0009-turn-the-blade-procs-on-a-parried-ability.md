@@ -24,13 +24,18 @@ window.
 ## Decision
 
 A new `pending_db_world` file sets the `707170` SpellTypeMask to 5 (DAMAGE | NO_DMG_HEAL) with an UPDATE of that column
-only, as ADR 0006 did for `300927`. No C++ changes: the Check of `AscensionGuardianEvents.cpp` already passes every
-non-evade, non-immune hit and casts `707722` on a parry.
+only, as ADR 0006 did for `300927`. In `AscensionGuardianEvents.cpp`, `case 707170:` is split out of the shared
+`802188`/`504910` branch in `Check` to require `!outgoing && !(event.GetHitMask() & (PROC_HIT_MISS | PROC_HIT_DODGE |
+PROC_HIT_EVADE | PROC_HIT_IMMUNE))`, so missed or dodged attacks do not consume the single parry charge without
+parrying or disarming while parried and landed hits still do.
 
 ## Consequences
 
 - A parried creature melee ability consumes the charge and disarms the attacker, as a parried auto attack does.
-- Counter Stance `802188` and `504910` share the Check and are not changed here.
+- A dodged or missed attack leaves Turn the Blade `707170` intact and applies no disarm; a landed hit consumes the charge.
+- Counter Stance `802188` and `504910` keep their separate branch and are not changed here.
 - Regression: class-file behaviours `707170 metric_delta ability_disarm` (an untriggered creature melee ability, Speed
   Slash `2118233`, parried 500 ms after the cast: `707722` read on the striker, 0 before) and `ability_consumed`
-  (`707170` read 0 on the caster after it), proven ok in two runs; `disarm_expiry` unchanged and still ok.
+  (`707170` read 0 on the caster after it), proven ok in two runs; `disarm_expiry` unchanged and still ok; and standalone
+  scenario `apps/coa-gameplay-test/scenarios/guardian-turn-the-blade-miss-dodge-preserves-charge.json` (dodged ability,
+  missed/dodged burst, parried ability, and behind-target landed ability).

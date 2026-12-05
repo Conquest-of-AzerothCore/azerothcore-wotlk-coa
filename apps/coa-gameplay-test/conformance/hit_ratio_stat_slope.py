@@ -37,7 +37,8 @@ def parse(raw) -> dict | None:
             or not isinstance(held, list) or any(stat not in STATS or stat == raw['stat'] for stat in held) \
             or len(set(held)) != len(held) or type(raw.get(DONE_FACTOR, False)) is not bool \
             or type(raw.get(ARMOR, False)) is not bool or DONE_EFFECT in raw and (
-                type(raw[DONE_EFFECT]) is not int or raw[DONE_EFFECT] not in EFFECTS or raw.get(DONE_FACTOR) is not True):
+                type(raw[DONE_EFFECT]) is not int or raw[DONE_EFFECT] not in EFFECTS
+                or raw.get(DONE_FACTOR) is not True):
         raise ValueError(f'hit_ratio {NAME} is {{"stat": one of {STATS}, "coefficient": above 0, "source": where the '
                          f'coefficient comes from, "held"?: other stats of {STATS} that must read the same in both '
                          f'arms, "{DONE_FACTOR}"?: bool, "{DONE_EFFECT}"?: the damage effect index 0 to 2 of a '

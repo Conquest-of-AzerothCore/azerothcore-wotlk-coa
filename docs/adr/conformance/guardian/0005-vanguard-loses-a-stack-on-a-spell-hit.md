@@ -34,9 +34,14 @@ spell here.
 ## Consequences
 
 - Each incoming spell hit removes one Vanguard stack after its own damage is reduced by the stacks it met.
+- A fully absorbed direct spell hit (`damage == 0`, `absorb > 0`) keeps `DamageInfo::GetAbsorb() > 0` and
+  `PROC_HIT_ABSORB`, so `Unit.cpp:7814` types it `PROC_SPELL_TYPE_DAMAGE` (1) and the `spell_proc` row
+  (`SpellTypeMask = 1`, `HitMask = 9283`) handles full absorbs without widening `SpellTypeMask` to `NO_DMG_HEAL`.
 - Observations, not changes: periodic ticks and non-damaging harmful spells do not remove a stack (the wording is
   ambiguous there). The row keeps AttributesMask 0, so a triggered spell does not proc it, as for the block branch.
 - Regression: class-file behaviours `804383 metric_delta spell_hit_loses_stack` (5 stacks, one ordinary Holy hit, 5
   before the learn and 4 after), `804383 hit_ratio spell_hit_stack` (804383 learned, nine stacks, five untriggered Holy
   strikes, mean 0.86 against 0.82 without a loss) and the control `804383 metric_delta white_swing_keeps_stacks` (10
-  stacks held through 10 s of white swings), proven in lane F3 pair f02 (both runs, level 60).
+  stacks held through 10 s of white swings), proven in lane F3 pair f02 (both runs, level 60), plus standalone scenario
+  `apps/coa-gameplay-test/scenarios/guardian-vanguard-absorbed-spell-hit-stack-loss.json` (Power Word: Shield `48066`
+  absorbing Light of the Naaru `41394`).
