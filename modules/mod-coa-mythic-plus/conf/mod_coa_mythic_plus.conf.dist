@@ -25,9 +25,9 @@ MythicPlus.Enable = 1
 #                     4 - up to level 40
 #                     A run at the highest level keeps its keystone at that level. ".mythic stage <n>"
 #                     overrides this until the next restart, ".mythic stage" goes back to it.
-#        Default:     4
+#        Default:     0
 
-MythicPlus.ReleaseStage = 4
+MythicPlus.ReleaseStage = 0
 
 #    MythicPlus.RequiredDifficulty
 #        Description: Dungeon difficulty a keystone can be started on (0 Normal, 1 Heroic,

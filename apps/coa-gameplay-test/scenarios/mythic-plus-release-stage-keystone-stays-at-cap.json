@@ -614,6 +614,11 @@
       "metric": "item_count",
       "item": 1233153,
       "equals": 0
+    },
+    {
+      "action": "console",
+      "label": "CLEANUP: back to the configured stage",
+      "command": "mythic stage"
     }
   ]
 }

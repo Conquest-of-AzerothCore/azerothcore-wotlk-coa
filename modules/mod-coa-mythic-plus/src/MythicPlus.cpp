@@ -222,7 +222,7 @@ namespace
     uint32 ReleaseStage()
     {
         int32 const forced = g_stageOverride;
-        return uint32(std::clamp<int32>(forced >= 0 ? forced : sConfigMgr->GetOption<int32>("MythicPlus.ReleaseStage", 4), 0, 4));
+        return uint32(std::clamp<int32>(forced >= 0 ? forced : sConfigMgr->GetOption<int32>("MythicPlus.ReleaseStage", 0), 0, 4));
     }
 
     uint32 MaxKeystoneLevel() { return ReleaseStage() * 10; }
