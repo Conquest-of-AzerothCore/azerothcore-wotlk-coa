@@ -232,7 +232,122 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 806629,
+      "name": "Battle Engineer",
+      "tooltip": "|cFF66DDFFLevel 30 Passive|r\nYour ranged damage dealt now has a $h% chance to refresh a charge of |CffffffffMakeshift Dynamite|r.",
+      "chance_token": "$h",
+      "trigger": {
+        "action": "cast",
+        "spell": 572888
+      },
+      "trigger_text": "Your ranged damage dealt",
+      "event_metric": "spell_charges",
+      "proc_spell": 572888,
+      "proc_spell_source": "the refreshed charge of the cast rank: RestoreSpellCharge(504527) of the Makeshift Dynamite family (AscensionTinkerEvents.cpp:182)",
+      "events_per_proc": 1,
+      "trial_readings": [
+        {
+          "name": "ranged damage dealt",
+          "meaning": "each landed Makeshift Dynamite cast rolls the chance once (ranged damage, not periodic)",
+          "trials_metric": "spell_cast_count"
+        }
+      ],
+      "handler": "AscensionTinkerEvents.cpp:129-131 and :182 roll Chance(player, 806629) = DBC ProcChance 20; the spell_proc row 806629 is Chance 100 so only the script roll applies",
+      "dbc": {
+        "806629": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "806629": {
+          "ProcFlags": 1048575,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "dummy_distance": 7,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 680975,
+      "name": "Gear Grind",
+      "tooltip": "|cFF66DDFFLevel 50 Passive|r\nDamage dealt by |cffffffffScrap Shot|r now has a $h% chance to transform your next |cffffffffMakeshift Dynamite|r into |cffffffffGear Grind|r for $681245d.@s:504594:0@",
+      "chance_token": "$h",
+      "trigger": {
+        "action": "cast",
+        "spell": 500561
+      },
+      "trigger_text": "Damage dealt by Scrap Shot",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 681245,
+      "proc_spell_source": "Grant(player,681245) casts Grinding Gears 681245 on the player (AscensionTinkerEvents.cpp:198, AscensionTinker.cpp:277-279); each proc is one cast of 681245",
+      "events_per_proc": 1,
+      "handler": "AscensionTinkerEvents.cpp:146 rolls Chance(player, 680975) = DBC ProcChance 30 on a damage event of Scrap Shot (Shot(info) = chain of 500549 or 500577); the spell_proc row 680975 is Chance 100",
+      "dbc": {
+        "680975": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "680975": {
+          "ProcFlags": 1048575,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "dummy_distance": 7,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 806758,
+      "name": "Clockwork Guardians (ranged ability damage)",
+      "tooltip": "Dealing ranged ability damage now gives you a $h% chance to instantly build 2 |cffffffffClockwork Guardians|r to accompany you for $806760d that have a $806780h% chance to trigger |cffffffffHardwired Haymaker|r for $806760d.\n\nCasting |CffffffffWell-Oiled Machine|r or |cffffffffUpgrade!|r instantly builds 2 |cffffffffClockwork Guardians|r.@s:806781:0@",
+      "chance_token": "$h",
+      "trigger": {
+        "action": "cast",
+        "spell": 500561
+      },
+      "trigger_text": "Dealing ranged ability damage",
+      "event_metric": "owned_creature_summon_count",
+      "event_entry": 500711,
+      "proc_spell": 806760,
+      "proc_spell_source": "Summon(player,target,806760) summons creature 500711, count 2 (AscensionTinkerEvents.cpp:152-153, AscensionTinkerSummons.cpp:161)",
+      "events_per_proc": 2,
+      "handler": "AscensionTinkerEvents.cpp:142-143 rolls Chance(player, 806758) = DBC ProcChance 10 on a non-periodic ranged-class damage event; the spell_proc row 806758 is Chance 100",
+      "dbc": {
+        "806758": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "806758": {
+          "ProcFlags": 1048575,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "dummy_distance": 7,
+      "base_mana_per_attempt": true,
+      "baseline": true
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
