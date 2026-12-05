@@ -702,6 +702,246 @@
       "wait_ms": 60000,
       "expire_ms": 500,
       "observe_source": "92140 tooltip references 524840@s (the sentence 'Build ZIGGI-6K ... until dismissed' is the description of 524840, claim 5 of 92140 in the ledger). 524840 Effect[0] 56 SPELL_EFFECT_SUMMON_PET MiscValue 500481, no duration on the summon: the owned creature 500481 reads 0 before the cast and 1 still 60 s after it (until dismissed)."
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (no removal yet at 1300 ms)",
+      "kind": "dispel_count",
+      "label_suffix": "cleanse_1300",
+      "quote": "every $t1 sec",
+      "cast_spell": 502537,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 1300,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "learns": [
+            502537
+          ],
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. No removal yet at 1300 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
+      "variant": "cleanse_1300"
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (one poison and one disease are removed by 1500 ms)",
+      "kind": "dispel_count",
+      "label_suffix": "cleanse_1500",
+      "quote": "removing $s1 poison",
+      "cast_spell": 502537,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 1500,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "learns": [
+            502537
+          ],
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. One poison and one disease are removed by 1500 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
+      "variant": "cleanse_1500"
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (still one of each at 4200 ms)",
+      "kind": "dispel_count",
+      "label_suffix": "cleanse_4200",
+      "quote": "every $t1 sec",
+      "cast_spell": 502537,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 4200,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "learns": [
+            502537
+          ],
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. Still one of each at 4200 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
+      "variant": "cleanse_4200"
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (a second of each is removed by 4500 ms)",
+      "kind": "dispel_count",
+      "label_suffix": "cleanse_4500",
+      "quote": "every $t1 sec",
+      "cast_spell": 502537,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 4500,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "learns": [
+            502537
+          ],
+          "expected": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. A second of each is removed by 4500 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
+      "variant": "cleanse_4500"
     }
   ],
   "player_observations": [],
