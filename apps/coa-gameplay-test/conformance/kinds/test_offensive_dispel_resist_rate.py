@@ -251,7 +251,7 @@ class UndispellableBuffTests(unittest.TestCase):
         self.assertEqual(model['arms'], [CONTROL, TREATMENT_CONTROL, TREATMENT])
         self.assertEqual(model['rates'], {CONTROL: 0.0, TREATMENT: 1.0, TREATMENT_CONTROL: 0.0})
         self.assertEqual(model['control_buff_spell'], 48161)
-        self.assertEqual(expectation.expected, '1.0000')
+        self.assertEqual(expectation.displayed, '1.0000')
         learn = next(index for index, step in enumerate(steps)
                      if step['action'] == 'learn' and step.get('spell') == 502537)
         applied = [(index, step['spell']) for index, step in enumerate(steps)
