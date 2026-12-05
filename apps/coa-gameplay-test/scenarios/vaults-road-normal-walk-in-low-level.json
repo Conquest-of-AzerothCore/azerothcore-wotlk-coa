@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "name": "Vaults and Road on Normal keep a low level when walked in and scale for the Dungeon Finder",
+  "contract": [
+    "Ascension's Vaults of the Inquisition (map 936) and Road to De Other Side (map 937) creatures have no level of",
+    "their own; their Normal templates stood at 59-60, so a character who walked in met level-60 creatures whatever",
+    "their own level, unlike every other classic dungeon. The Normal templates now stand at the start of the",
+    "dungeons' finder band: trash 15, elites 15-16, bosses 17. A character who walks in sees those levels, and a",
+    "Dungeon Finder group assigned the dungeon still sees them at its own level (Vaults entry 401, band 15-59).",
+    "Inquisitorial Torturer 162733, Merciless Echo 162700 and Interstitial Wanderer 162765 are the fixtures."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 936, "x": -6658.54, "y": -5565.0, "z": 175.05, "o": 4.73, "ignore_access": true },
+  "players": [
+    { "id": "walker", "race": 1, "class": 1, "level": 60 },
+    { "id": "mid", "race": 1, "class": 1, "level": 40 },
+    { "id": "low", "race": 1, "class": 1, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 2000 },
+    { "action": "assert", "label": "SETUP: the characters are in Vaults of the Inquisition", "actor": "walker",
+      "metric": "map_id", "equals": 936 },
+    { "action": "assert", "label": "SETUP: the instance is Normal", "actor": "walker", "metric": "map_difficulty",
+      "equals": 0 },
+    { "action": "level_scaling_packet", "actor": "walker", "value": 0 },
+    { "action": "summon", "actor": "walker", "as": "torturer", "entry": 162733, "distance": 8, "unowned": true },
+    { "action": "summon", "actor": "walker", "as": "echo", "entry": 162700, "distance": 10, "unowned": true },
+    { "action": "summon", "actor": "walker", "as": "wanderer", "entry": 162765, "distance": 12, "unowned": true },
+    { "action": "assert", "label": "DISCRIMINATING: a level-60 character who walked in sees the Torturer at 15-16",
+      "actor": "walker", "metric": "sent_level", "target": "torturer", "min": 15, "max": 16, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: a level-60 character who walked in sees Merciless Echo at 17",
+      "actor": "walker", "metric": "sent_level", "target": "echo", "equals": 17, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: Road's Interstitial Wanderer stands at 15-16 for the same character",
+      "actor": "walker", "metric": "sent_level", "target": "wanderer", "min": 15, "max": 16, "within_ms": 3000 },
+    { "action": "group", "actor": "mid", "target": "low" },
+    { "action": "lfg_dungeon", "label": "The group is a Dungeon Finder group assigned Vaults of the Inquisition",
+      "actor": "mid", "dungeon": 401 },
+    { "action": "summon", "actor": "mid", "as": "mid_torturer", "entry": 162733, "distance": 8, "unowned": true },
+    { "action": "assert", "label": "CONTROL: the Dungeon Finder group's level-40 character sees the Torturer at 40",
+      "actor": "mid", "metric": "view_level", "target": "mid_torturer", "equals": 40, "within_ms": 3000 }
+  ]
+}

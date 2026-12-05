@@ -6,10 +6,14 @@
 #define COA_OTHER_SIDE_DAMAGE_H
 
 #include "CoACreatureScaling.h"
+#include "Creature.h"
 #include "DBCStores.h"
+#include "LocalLevelScaling.h"
+#include "Player.h"
 #include "Map.h"
 #include "Random.h"
 #include "SpellMgr.h"
+#include "TemporarySummon.h"
 #include "Unit.h"
 #include <algorithm>
 
@@ -31,6 +35,19 @@ namespace CoAOtherSide
         return multiplier > 0.0f ? value / multiplier : value;
     }
 
+    inline float ContentLevel(Unit const* attacker, Unit const* target)
+    {
+        Unit const* source = attacker;
+        if (TempSummon const* summon = attacker->ToTempSummon())
+            if (Unit const* summoner = summon->GetSummonerUnit(); summoner && summoner->IsCreature())
+                source = summoner;
+        Player const* viewer = target ? target->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
+        if (Creature const* creature = source->ToCreature(); creature && viewer)
+            if (uint8 const view = LocalLevelScaling::ViewLevelFor(viewer, creature))
+                return float(view);
+        return float(source->GetLevel());
+    }
+
     inline float Logged(Unit const* attacker, Unit const* target, Damage3 const& damage, SpellInfo const* spell)
     {
         float const mythic = float(damage.mythic);
@@ -46,7 +63,7 @@ namespace CoAOtherSide
         }
         float const normal25 = float(damage.normal25);
         float const normal60 = std::max(normal25, heroic * NormalShareOfHeroic);
-        float const level = target ? float(target->GetLevel()) : MaxLevel;
+        float const level = ContentLevel(attacker, target);
         float normal = normal60;
         if (level < LogNormalLevel)
             normal = normal25 * std::max(1.0f, level) / LogNormalLevel;
