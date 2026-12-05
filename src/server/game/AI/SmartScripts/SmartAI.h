@@ -198,6 +198,7 @@ public:
     //void sQuestComplete(Player* player, Quest const* quest);
     void sQuestReward(Player* player, Quest const* quest, uint32 opt) override;
     void sOnGameEvent(bool start, uint16 eventId) override;
+    bool HasGameEventHooks() const override { return mScript.HasGameEventHooks(); }
 
     uint32 mEscortQuestID;
 
@@ -311,6 +312,7 @@ public:
     uint32 GetData(uint32 id) const override;
     void SetScript9(SmartScriptHolder& e, uint32 entry, WorldObject* invoker);
     void OnGameEvent(bool start, uint16 eventId) override;
+    bool HasGameEventHooks() const override { return mScript.HasGameEventHooks(); }
     void OnStateChanged(uint32 state, Unit* unit) override;
     void EventInform(uint32 eventId) override;
     void SpellHit(Unit* unit, SpellInfo const* spellInfo) override;
