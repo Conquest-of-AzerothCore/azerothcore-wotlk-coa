@@ -43,3 +43,9 @@ Strikes 501732 from in front of the dummy after the granting strike from behind,
 Ally target (ADR 1493, provisional): `target: "ally"` casts at the grouped ally, only on an entry with `ally_arm` or
 `grouped_ally` (refused otherwise). Venomancer: Parasite 800921 `cooldown_refused` (a recast at the ally 2000 ms after
 Parasite: Unburrow, its cooldown left running, is refused with SPELL_FAILED_NOT_READY 67).
+
+Owned creature target (ADR 1562, provisional): `target_owned_entry` (a creature entry) casts at the caster's own living
+creature of that entry (the harness `target_owned_entry` of the player `cast` step), without `target` or
+`destination_unit` (both refused with it). Tinker: Beacon Charging 524834 `repair_shot_overcharge` (claim 107): the
+trigger builds a Restorative Beacon 801801, Repair Shot 801707 is cast at the beacon (entry 50037) 1600 ms later in
+both phases; the beacon's Overcharge heal 560710 on the caster reads 0 before 524834 is learned and 1 after.

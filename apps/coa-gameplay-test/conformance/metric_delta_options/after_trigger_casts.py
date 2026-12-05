@@ -26,6 +26,7 @@ class AfterTriggerCast:
     reset_cooldown: bool = True
     relocate_dx: float | None = None
     set_power: tuple[int, int] | None = None
+    target_owned_entry: int | None = None
 
 
 def parse(raw) -> tuple[AfterTriggerCast, ...]:
@@ -35,7 +36,7 @@ def parse(raw) -> tuple[AfterTriggerCast, ...]:
     for item in raw:
         if not isinstance(item, dict) or not {'spell', 'delay_ms'} <= set(item) \
                 or set(item) - {'spell', 'target', 'destination_unit', 'delay_ms', 'in_before', 'reset_cooldown',
-                                'relocate_dx', 'set_power'} \
+                                'relocate_dx', 'set_power', 'target_owned_entry'} \
                 or type(item['spell']) is not int or item['spell'] < 1 \
                 or type(item['delay_ms']) is not int or item['delay_ms'] < 0 \
                 or item.get('target', 'caster') not in TARGETS \
@@ -47,8 +48,19 @@ def parse(raw) -> tuple[AfterTriggerCast, ...]:
                              f'"reset_cooldown"}}, not {item!r}')
         casts.append(AfterTriggerCast(item['spell'], item.get('target', 'caster'), item.get('destination_unit'),
                                       item['delay_ms'], item.get('in_before', False),
-                                      item.get('reset_cooldown', True), relocate_dx(item), set_power(item)))
+                                      item.get('reset_cooldown', True), relocate_dx(item), set_power(item),
+                                      target_owned_entry(item)))
     return tuple(casts)
+
+
+def target_owned_entry(item: dict) -> int | None:
+    if 'target_owned_entry' not in item:
+        return None
+    raw = item['target_owned_entry']
+    if type(raw) is not int or raw < 1 or {'target', 'destination_unit'} & set(item):
+        raise ValueError(f'after_trigger_casts target_owned_entry is the entry of a creature the caster owns, without '
+                         f'target or destination_unit, not {item!r}')
+    return raw
 
 
 def relocate_dx(item: dict) -> float | None:
@@ -111,8 +123,11 @@ def after_trigger_steps(spec, casts: tuple[AfterTriggerCast, ...], after: bool) 
     for cast in casts:
         if not after and not cast.in_before:
             continue
-        step = {'action': 'cast', 'label': cast_label(cast), 'actor': CASTER, 'spell': cast.spell,
-                'target': cast.target}
+        step = {'action': 'cast', 'label': cast_label(cast), 'actor': CASTER, 'spell': cast.spell}
+        if cast.target_owned_entry is None:
+            step['target'] = cast.target
+        else:
+            step['target_owned_entry'] = cast.target_owned_entry
         if cast.destination_unit is not None:
             step['destination_unit'] = cast.destination_unit
         steps.append({'action': 'wait', 'label': f'before the cast of {cast.spell}', 'ms': cast.delay_ms})
@@ -147,7 +162,7 @@ def fixtures(class_file: dict, spec, casts: tuple[AfterTriggerCast, ...], scenar
             steps += prep[step['label']]
         steps.append(step)
     scenario['steps'] = steps
-    described = '; '.join(f'{cast.spell} at the {cast.target}'
+    described = '; '.join(f'{cast.spell} at {target_text(cast)}'
                           + (f' with the {cast.destination_unit}\'s position as its destination'
                              if cast.destination_unit else '') + f' {cast.delay_ms} ms after the previous step'
                           + moved_text(cast) for cast in casts)
@@ -162,6 +177,12 @@ def fixtures(class_file: dict, spec, casts: tuple[AfterTriggerCast, ...], scenar
                        for cast in casts)
     scenario['contract'] += (f' After {trigger_text} the caster casts {described}, each a real '
                              f'cast ({phases}).{returned_text(casts)}')
+
+
+def target_text(cast: AfterTriggerCast) -> str:
+    if cast.target_owned_entry is None:
+        return f'the {cast.target}'
+    return f'its own creature {cast.target_owned_entry} (the harness target_owned_entry)'
 
 
 def moved_text(cast: AfterTriggerCast) -> str:

@@ -73,6 +73,24 @@ class AfterTriggerCastsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
 
+    def test_a_cast_at_an_owned_creature_names_its_entry_and_no_target(self):
+        raw = [{'spell': 801661, 'delay_ms': 1700, 'target_owned_entry': 50037}]
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
+        run.validate(scenario)
+        cast = next(step for step in scenario['steps'] if step['action'] == 'cast' and step['spell'] == 801661)
+        self.assertEqual(cast['target_owned_entry'], 50037)
+        self.assertNotIn('target', cast)
+        self.assertIn('801661 at its own creature 50037', scenario['contract'])
+
+    def test_an_owned_creature_target_is_refused_with_another_target_or_a_bad_entry(self):
+        for raw in ([{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': 0}],
+                    [{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': True}],
+                    [{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': '50037'}],
+                    [{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': 50037, 'target': 'caster'}],
+                    [{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': 50037, 'destination_unit': 'caster'}]):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                option.parse(raw)
+
     def test_a_cast_in_both_phases_needs_a_cast_control_phase(self):
         entry = channel_entry(after_trigger_casts=[{'spell': 801661, 'delay_ms': 1700, 'in_before': True}])
         with self.assertRaises(ValueError):

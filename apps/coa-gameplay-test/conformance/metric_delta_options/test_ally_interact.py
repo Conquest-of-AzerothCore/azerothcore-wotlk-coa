@@ -228,5 +228,63 @@ class AuraReadTests(unittest.TestCase):
                 self.assertEqual(verdict.status, status, verdict.explanation)
 
 
+BATTERY = {
+    'spell': 805308, 'name': 'Battery Recharge Station (a grouped ally is charged by one interaction only)',
+    'kind': 'metric_delta', 'variant': 'interact_once', 'label_suffix': 'interact_once',
+    'quote': 'that allies can interact with once', 'trigger_spell': 805308, 'target': 'caster',
+    'cast_in_before': True, 'measure_actor': 'ally', 'metric': 'aura_apply_count', 'fields': {'spell': 570716},
+    'before_expected': 0, 'expected': 1, 'tolerance': 0, 'wait_ms': 3000, 'expire_ms': 30500,
+    'ally_arm': {'allies': 1}, 'ally_offsets': {'ally': 3},
+    'ally_interact': {'entry': 506051, 'aura': 570716, 'interactions': 2}}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class RepeatedInteractionTests(unittest.TestCase):
+    def test_interactions_parse_only_with_the_aura_form(self):
+        self.assertEqual(ally_interact.parse({'entry': 506051, 'aura': 570716, 'interactions': 2}),
+                         ally_interact.AllyInteract(506051, aura=570716, interactions=2))
+        for raw in ({'entry': 1, 'aura': 2, 'interactions': 1}, {'entry': 1, 'aura': 2, 'interactions': 6},
+                    {'entry': 1, 'aura': 2, 'interactions': True}, {'entry': 1, 'aura': 2, 'interactions': '2'},
+                    {'entry': 1, 'interactions': 2},
+                    {'entry': 1, 'lockout_aura': 2, 'return_yd': 5, 'interactions': 2}):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                ally_interact.parse(raw)
+
+    def test_each_phase_repeats_the_interaction_after_removing_the_aura(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(28), BATTERY)
+        run.validate(scenario)
+        steps = scenario['steps']
+        labels = [step['label'] for step in steps if step['action'] == 'gossip_hello']
+        self.assertEqual(labels, [ally_interact.UNGROUPED_LABEL, f'{ally_interact.UNGROUPED_LABEL} 2',
+                                  ally_interact.GROUPED_LABEL, f'{ally_interact.GROUPED_LABEL} 2'])
+        for label in (f'{ally_interact.UNGROUPED_LABEL} 2', f'{ally_interact.GROUPED_LABEL} 2'):
+            index = next(index for index, step in enumerate(steps) if step.get('label') == label)
+            self.assertEqual(steps[index - 2], {'action': 'wait', 'label': ally_interact.REPEAT_LABEL,
+                                                'ms': ally_interact.SETTLE_MS})
+            self.assertEqual(steps[index - 1], {'action': 'set_aura', 'actor': 'caster', 'spell': 570716,
+                                                'stacks': 0, 'target': 'ally'})
+        self.assertEqual(expectation.model['ally_interact'],
+                         {'aura': 570716, 'control': 'ungrouped', 'interactions': 2})
+        self.assertIn('interacts 2 times', scenario['contract'])
+
+    def test_phases_closer_than_the_trigger_duration_are_refused(self):
+        with self.assertRaisesRegex(ValueError, '30000 ms'):
+            behaviour_scenario(load_class_file(28), changed(BATTERY, expire_ms=29999))
+
+    def test_one_charge_passes_and_a_second_charge_or_none_alerts(self):
+        _, [expectation] = behaviour_scenario(load_class_file(28), BATTERY)
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        for counts, status in (((0.0, 1.0), 'ok'), ((0.0, 2.0), 'alert'), ((0.0, 0.0), 'alert'),
+                               ((1.0, 1.0), 'alert')):
+            verdict = judge_behaviour(base_verdict(expectation), FakeRun({before: counts[0], after: counts[1]}),
+                                      expectation)
+            with self.subTest(counts=counts):
+                self.assertEqual(verdict.status, status, verdict.explanation)
+
+    def test_one_interaction_keeps_the_aura_form_unchanged(self):
+        scenario, _ = behaviour_scenario(load_class_file(17), MOUNT)
+        self.assertFalse(any(step.get('label') == ally_interact.REPEAT_LABEL for step in scenario['steps']))
+
+
 if __name__ == '__main__':
     unittest.main()

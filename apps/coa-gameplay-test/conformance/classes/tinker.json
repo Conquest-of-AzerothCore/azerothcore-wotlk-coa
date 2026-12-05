@@ -5398,6 +5398,117 @@
       },
       "tolerance": 0,
       "observe_source": "560785 Graftbolts proc: the pet casts 808008 on an effective heal by the player (AscensionTinkerEvents.cpp:196 PetCast, Events.cpp:95 GetEffectiveHeal; 560785 ProcChance 25, spell_proc Chance 100 so only the script roll applies). Thirty Repair Shot 574152 casts at the ally in each phase (mana reset before each); P(no proc in 30 at 25%) = 0.75^30 = 1.8e-4. The ally stays at full health, every heal is pure overheal (effective heal 0): the pet's casts of 808008 read 0 in both phases."
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (survives a hostile Magic dispel)",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "undispellable",
+      "label_suffix": "undispellable",
+      "quote": "can't be dispelled",
+      "buff_spell": 502537,
+      "buff_source": "Nanobot Cleanser 502537 itself (Dispel 0 in Spell.dbc, no spell_dbc override)",
+      "control_buff_spell": 48161,
+      "target": "ally",
+      "observe_source": "502537 has Dispel 0 (DISPEL_NONE) in Spell.dbc; Unit::GetDispellableAuraList (Unit.cpp:6834-6873) keeps only auras whose GetDispelMask() meets the dispel mask (Magic = 2 for Dispel Magic 527), so a hostile Magic dispel cannot take it. A passive hostile striker casts 527 at a grouped ally: control 48161 Power Word: Fortitude (Dispel 1) alone survives 0 of 50 per run; after the real learn of 502537 the ally holds 502537 and 48161 together in each trial: 502537 survives 50 of 50 while 48161 is dispelled in the same trial (0 of 50)."
+    },
+    {
+      "spell": 803449,
+      "name": "Nanobot Swarm (survives a hostile Magic dispel)",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "undispellable",
+      "label_suffix": "undispellable",
+      "quote": "cannot be dispelled",
+      "buff_spell": 803449,
+      "buff_source": "Nanobot Swarm 803449 itself (Dispel 0 in Spell.dbc, no spell_dbc override)",
+      "control_buff_spell": 48161,
+      "target": "ally",
+      "observe_source": "803449 (Nanobot Swarm, the level-60 rank of 801709, AscensionSpellProgressionData.h:2112) has Dispel 0 (DISPEL_NONE) in Spell.dbc; Unit::GetDispellableAuraList (Unit.cpp:6834-6873) keeps only auras whose GetDispelMask() meets the dispel mask (Magic = 2 for Dispel Magic 527). A passive hostile striker casts 527 at a grouped ally: control 48161 Power Word: Fortitude (Dispel 1) alone survives 0 of 50 per run; after the real learn of 803449 the ally holds 803449 and 48161 together in each trial: 803449 survives 50 of 50 while 48161 is dispelled in the same trial (0 of 50)."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (a grouped ally is charged by one interaction only)",
+      "kind": "metric_delta",
+      "variant": "interact_once",
+      "label_suffix": "interact_once",
+      "quote": "that allies can interact with once",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 570716
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 30500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716,
+        "interactions": 2
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051 (DurationIndex 9 = 30000 ms); its sGossipHello charges a grouped interacting player (Charged Battery 570716) only when used.insert(guid) succeeds (AscensionTinkerSummons.cpp:623-642): once per player per station. The ally 3 yd from the station interacts twice per phase, 570716 removed before the second try: ungrouped (before phase) 0 applications, grouped (after phase) 1, not 2. The phases are 30500 ms apart so the before phase's station is gone."
+    },
+    {
+      "spell": 524834,
+      "name": "Beacon Charging (Repair Shot on a Beacon overcharges it)",
+      "kind": "metric_delta",
+      "variant": "repair_shot_overcharge",
+      "label_suffix": "repair_shot_overcharge",
+      "quote": "which can be activated by healing them with Repair Shot",
+      "trigger_spell": 801801,
+      "gate_spell": 524834,
+      "learn": [
+        801707,
+        801801
+      ],
+      "target": "caster",
+      "cast_power": 1740,
+      "after_trigger_casts": [
+        {
+          "spell": 801707,
+          "delay_ms": 1600,
+          "target_owned_entry": 50037,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "A Repair Shot (801707 chain) that hits a Beacon the Tinker owns calls Overcharge on it when the Tinker has Beacon Charging 524834 (AscensionTinkerAbilities.cpp:275-277); a Restorative Beacon (entry 50037) overcharged casts Overcharge: Restorative Beacon 560710 on allies within 15 yd (AscensionTinkerSummons.cpp:209-212). Each phase builds one Restorative Beacon 801801 and casts Repair Shot 801707 at it 1600 ms later (harness target_owned_entry 50037, mana set to the 1740 base mana first); the caster, the only ally in range, reads 0 heals of 560710 from the beacon before 524834 is learned and 1 after. Overcharge 524835 is never cast."
     }
   ],
   "player_observations": [],
