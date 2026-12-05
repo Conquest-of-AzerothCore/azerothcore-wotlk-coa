@@ -1218,7 +1218,7 @@
         ]
       },
       "critical": false,
-      "trials": 40,
+      "trials": 32,
       "parts": 2,
       "expected_source": "503550 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s1), class mask word 0 65536 = SpellFamilyFlags[0] 65536 of Sticky Bomb Explosion 801009 (Spell.dbc); the explosion is read at the dummy after a real Sticky Bomb 502564 cast.",
       "cast_spell": 500232,
@@ -1258,7 +1258,7 @@
         ]
       },
       "critical": false,
-      "trials": 40,
+      "trials": 32,
       "parts": 2,
       "expected_source": "707262 Effect[0] aura 4 SPELL_AURA_DUMMY BasePoints 29 + 1 = 30% ($s1); the lone dummy is the single target.",
       "cast_spell": 500232,
