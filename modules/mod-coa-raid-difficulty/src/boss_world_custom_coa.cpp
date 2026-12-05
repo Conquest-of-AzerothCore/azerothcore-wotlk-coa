@@ -293,6 +293,10 @@ namespace
     };
 
     constexpr float SETIS_MELEE_REACH = 8.0f;
+    constexpr float SETIS_METEOR_RADIUS = 10.0f;
+    constexpr int32 SETIS_METEOR_SOLO = 7000;
+    constexpr int32 SETIS_METEOR_PER_EXTRA = 1000;
+    constexpr int32 SETIS_METEOR_CAP = 14000;
     constexpr uint32 GO_SETIS_EXIT = 64601;
     constexpr uint32 SETIS_MAP = 880;
     constexpr uint32 SETIS_SHRINE_TEXT = 64600;
@@ -379,7 +383,7 @@ namespace
                     {
                         _meteorTarget = t->GetGUID();
                         me->CastSpell(t, SPELL_METEOR_MARK, true);
-                        DoCast(t, SPELL_METEOR);
+                        me->CastCustomSpell(SPELL_METEOR, SPELLVALUE_BASE_POINT0, 1, t, TRIGGERED_NONE);
                     }
                     events.Repeat(32s);
                     break;
@@ -450,8 +454,24 @@ namespace
             else if (spell->Id == SPELL_ARMAGEDDON)
                 DoCastAOE(SPELL_ARMAGEDDON_BLAST, true);
             else if (spell->Id == SPELL_METEOR)
-                if (Unit* target = ObjectAccessor::GetUnit(*me, _meteorTarget))
-                    target->RemoveAurasDueToSpell(SPELL_METEOR_MARK, me->GetGUID());
+            {
+                Unit* target = ObjectAccessor::GetUnit(*me, _meteorTarget);
+                if (!target)
+                    return;
+                target->RemoveAurasDueToSpell(SPELL_METEOR_MARK, me->GetGUID());
+                Position const spot = target->GetPosition();
+                std::vector<Player*> hit = Players(me, [&](Player* x)
+                {
+                    return x->IsWithinDist3d(&spot, SETIS_METEOR_RADIUS);
+                });
+                if (hit.empty())
+                    return;
+                int32 const total = std::min(SETIS_METEOR_SOLO + SETIS_METEOR_PER_EXTRA * int32(hit.size() - 1),
+                    SETIS_METEOR_CAP);
+                uint32 const share = uint32(total * _damage / hit.size());
+                for (Player* p : hit)
+                    SpellDamage(me, p, SPELL_METEOR, share, SPELL_SCHOOL_MASK_FIRE);
+            }
         }
 
         void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType type, SpellSchoolMask school) override
