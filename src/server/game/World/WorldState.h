@@ -23,6 +23,7 @@
 #include "Player.h"
 #include "WorldStateDefines.h"
 #include <atomic>
+#include <mutex>
 
 enum WorldStateCondition
 {
@@ -311,8 +312,10 @@ class WorldState
         void SetSunwellGateCounter(SunwellGateCounters index, uint32 value);
     private:
         typedef std::map<uint32, uint64> WorldStatesMap;
+        mutable std::mutex _worldStatesMutex;
         WorldStatesMap _worldstates;
         std::map<uint32, TransactionFuture> _worldStateWrites;
+        void setWorldStateUnlocked(uint32 index, uint64 value);
         void SendWorldstateUpdate(std::mutex& mutex, GuidVector const& guids, uint32 value, uint32 worldStateId);
         void StopSunsReachPhase(bool forward);
         void StartSunsReachPhase(bool initial = false);
