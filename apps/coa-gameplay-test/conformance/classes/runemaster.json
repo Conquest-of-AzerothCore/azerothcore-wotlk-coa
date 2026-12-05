@@ -1,0 +1,477 @@
+{
+  "class_id": 32,
+  "name": "Runemaster",
+  "race": 1,
+  "level": 60,
+  "weapon": {
+    "item": 2529,
+    "slot": 15,
+    "subclass": 8,
+    "min_damage": 73.62,
+    "max_damage": 103.34,
+    "speed_ms": 2800,
+    "inventory_type": 17,
+    "normalized_speed": 3.3,
+    "skill_line": 55
+  },
+  "skill_lines": [
+    55,
+    116,
+    117,
+    119
+  ],
+  "ratings": {
+    "spell_hit_rating": 10000,
+    "melee_hit_rating": 10000,
+    "expertise_rating": 10000
+  },
+  "reference_stats": {
+    "attack_power": 239.0,
+    "ranged_attack_power": 49.0,
+    "spell_power 1": 0.0,
+    "spell_power 2": 0.0,
+    "spell_power 3": 0.0,
+    "spell_power 4": 0.0,
+    "spell_power 5": 0.0,
+    "spell_power 6": 0.0,
+    "stat 0": 80.0,
+    "stat 1": 59.0,
+    "stat 2": 98.0,
+    "stat 3": 95.0,
+    "stat 4": 100.0,
+    "skill 55": 300.0,
+    "skill 116": 300.0,
+    "skill 117": 300.0,
+    "skill 119": 300.0
+  },
+  "log_queries": {},
+  "alternate_weapons": [],
+  "off_hand_weapons": [],
+  "known_auras": [],
+  "probe_auras": [],
+  "extra_spells": [
+    {
+      "spell": 500288,
+      "name": "Runeshroud",
+      "citation": "2026-05-17 09:59:42.585, spell 500288 Runeshroud, Ascension combat log, private archive"
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Riftblade kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 520269,
+      "name": "Leyfeed",
+      "citation": "2026-05-17 06:14:18.040, spell 520269 Leyfeed, Ascension combat log, private archive"
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Riftblade kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 534803,
+      "name": "Palm Sigil: Fire",
+      "citation": "2026-05-17 09:59:47.305, spell 534803 Palm Sigil: Fire, Ascension combat log, private archive"
+    },
+    {
+      "spell": 560295,
+      "name": "Etching of the Magi",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Glyphic kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 560316,
+      "name": "Homebound Runestone",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Glyphic kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 561236,
+      "name": "Etching of the Leylines",
+      "citation": "2026-05-22 23:14:06.749, spell 561236 Etching of the Leylines, Ascension combat log, private archive"
+    },
+    {
+      "spell": 561237,
+      "name": "Etching of the Dextrous",
+      "citation": "2026-08-11 18:05:20.905, spell 561239 Etching of the Dextrous, Ascension combat log, private archive"
+    },
+    {
+      "spell": 561241,
+      "name": "Greater Etching of the Dextrous",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Glyphic kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 561242,
+      "name": "Greater Etching of the Leylines",
+      "citation": "2026-08-23 22:32:13.518, spell 561242 Greater Etching of the Leylines, Ascension combat log, private archive"
+    },
+    {
+      "spell": 561243,
+      "name": "Greater Etching of the Magi",
+      "citation": "2026-08-11 17:43:25.620, spell 561243 Greater Etching of the Magi, Ascension combat log, private archive"
+    },
+    {
+      "spell": 561260,
+      "name": "Inscription: Leyline",
+      "citation": "2026-07-19 23:50:25.561, spell 561260 Inscription: Leyline, Ascension combat log, private archive"
+    },
+    {
+      "spell": 561265,
+      "name": "Leyline Adjustment",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Riftblade kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 653022,
+      "name": "Weapon Engraving: Fire",
+      "citation": "2026-05-17 06:24:03.535, spell 653022 Weapon Engraving: Fire, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653213,
+      "name": "Weapon Engraving: Water",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Engravement kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 653218,
+      "name": "Weapon Engraving: Earth",
+      "citation": "2026-05-17 06:20:46.494, spell 653218 Weapon Engraving: Earth, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653222,
+      "name": "Weapon Engraving: Air",
+      "citation": "2026-05-22 23:23:42.551, spell 653222 Weapon Engraving: Air, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653264,
+      "name": "Weapon Engraving: Ice",
+      "citation": "2026-08-29 22:41:37.233, spell 653264 Weapon Engraving: Ice, Ascension combat log, private archive"
+    },
+    {
+      "spell": 653265,
+      "name": "Weapon Engraving: Arcane",
+      "citation": "2026-08-23 22:52:07.633, spell 653265 Weapon Engraving: Arcane, Ascension combat log, private archive"
+    },
+    {
+      "spell": 707141,
+      "name": "Runeblade",
+      "citation": "2026-05-17 06:14:25.024, spell 707146 Runeblade, Ascension combat log, private archive"
+    },
+    {
+      "spell": 707717,
+      "name": "Branded",
+      "citation": "ascensionsidekick data.js Runemaster Engravement talent Branded (id 9802, level 50, auto-granted), fetched 2026-09-18; bindmysoul talents.normalized.json 32-85-10-8 Branded spellId 707717; AscensionTaughtAbilityData.h:49 Engravement L50 (parent 707876 Power Overwhelming)"
+    },
+    {
+      "spell": 800732,
+      "name": "Primordial Blast",
+      "citation": "2026-05-17 06:14:23.864, spell 502824 Primordial Blast, Ascension combat log, private archive"
+    },
+    {
+      "spell": 800995,
+      "name": "Ley Lock",
+      "citation": "2026-05-17 06:15:12.325, spell 800995 Ley Lock, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801094,
+      "name": "Runic Tattoos: Earth",
+      "citation": "2026-08-11 18:20:52.183, spell 803757 Runic Tattoos: Earth, Ascension combat log, private archive"
+    },
+    {
+      "spell": 801106,
+      "name": "Runic Tattoos: Fire",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Engravement kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 801107,
+      "name": "Runic Tattoos: Water",
+      "citation": "2026-05-17 09:59:34.151, spell 803783 Runic Tattoos: Water, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802202,
+      "name": "Elemental Burst",
+      "citation": "2026-05-22 23:14:33.863, spell 502829 Elemental Burst, Ascension combat log, private archive"
+    },
+    {
+      "spell": 802630,
+      "name": "Runic Tattoos: Air",
+      "citation": "2026-08-11 18:21:16.349, spell 802630 Runic Tattoos: Air, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803679,
+      "name": "Resonance Rune",
+      "citation": "2026-08-22 23:48:45.868, spell 803679 Resonance Rune, Ascension combat log, private archive"
+    },
+    {
+      "spell": 803748,
+      "name": "Runic Tattoos: Arcane",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Engravement kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 804674,
+      "name": "Scrying Orb",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Glyphic kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 805380,
+      "name": "Palm Sigil: Arcane",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Riftblade kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Riftblade kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth",
+      "citation": "2026-07-19 23:50:52.527, spell 805382 Palm Sigil: Earth, Ascension combat log, private archive"
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Riftblade kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand",
+      "citation": "2026-07-19 23:50:55.704, spell 807822 Cryobrand, Ascension combat log, private archive"
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Glyphic kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 807828,
+      "name": "Cinderwake",
+      "citation": "ascensionsidekick data.js coaKits Runemaster Glyphic kit, fetched 2026-09-18"
+    },
+    {
+      "spell": 807834,
+      "name": "Runic Tattoos: Frost",
+      "citation": "2026-05-17 09:59:34.151, spell 807835 Runic Tattoos: Frost, Ascension combat log, private archive"
+    }
+  ],
+  "disabled_foreign_effects": [],
+  "foreign_aura_grants": [],
+  "effect_overrides": [],
+  "item_armor_subclass_effects": [],
+  "unmodelled_effects": [],
+  "literal_tokens": [],
+  "effect_notes": [],
+  "passive_targets": [],
+  "procs": [],
+  "triggers": [],
+  "talent_modifiers": [],
+  "rotation": [],
+  "stack": [],
+  "behaviours": [],
+  "player_observations": [],
+  "player_tooltip_readings": [],
+  "hit_notes": [],
+  "conditional_spells": [],
+  "weapon_percent_before_flat": [],
+  "self_stack_bonus": [],
+  "dual_target_effects": [],
+  "target_aura_gates": [],
+  "learned_hits": [],
+  "cast_auras": [],
+  "hit_casts": [],
+  "excluded_extra_spells": [
+    {
+      "spell": 560034,
+      "name": "Resilient Constitution",
+      "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); no SkillLineAbility row, class-neutral tooltip, no Runemaster kit listing, SPELL_ATTR0_DO_NOT_LOG so no log event is expected, and no Runemaster code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14), Knight of Xoroth (M-1-A2), Starcaller and the other classes did"
+    }
+  ],
+  "weapon_sets": {
+    "Riftblade": {
+      "main_hand": {
+        "item": 2529,
+        "slot": 15,
+        "subclass": 8,
+        "min_damage": 73.62,
+        "max_damage": 103.34,
+        "speed_ms": 2800,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 55
+      },
+      "off_hand": null,
+      "ranged": null
+    },
+    "Engravement": {
+      "main_hand": {
+        "item": 2027,
+        "slot": 15,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "off_hand": {
+        "item": 2027,
+        "slot": 16,
+        "subclass": 7,
+        "min_damage": 17.25,
+        "max_damage": 28.75,
+        "speed_ms": 2300,
+        "inventory_type": 13,
+        "normalized_speed": 2.4,
+        "skill_line": 43
+      },
+      "ranged": null
+    },
+    "Glyphic": {
+      "main_hand": {
+        "item": 2535,
+        "slot": 15,
+        "subclass": 10,
+        "min_damage": 84.53,
+        "max_damage": 119.41,
+        "speed_ms": 3300,
+        "inventory_type": 17,
+        "normalized_speed": 3.3,
+        "skill_line": 136
+      },
+      "off_hand": null,
+      "ranged": null
+    }
+  },
+  "default_weapon_set": "Riftblade",
+  "spell_weapon_sets": {
+    "92152": "Glyphic",
+    "92153": "Engravement",
+    "92154": "Riftblade",
+    "300576": "Glyphic",
+    "300578": "Glyphic",
+    "300581": "Engravement",
+    "300582": "Engravement",
+    "300584": "Glyphic",
+    "300944": "Riftblade",
+    "301149": "Engravement",
+    "500118": "Glyphic",
+    "500121": "Glyphic",
+    "500250": "Glyphic",
+    "500270": "Riftblade",
+    "500464": "Engravement",
+    "500476": "Glyphic",
+    "500501": "Riftblade",
+    "520015": "Glyphic",
+    "520099": "Glyphic",
+    "520138": "Glyphic",
+    "520156": "Glyphic",
+    "520524": "Engravement",
+    "520755": "Engravement",
+    "520917": "Engravement",
+    "521211": "Engravement",
+    "521219": "Engravement",
+    "524697": "Engravement",
+    "524952": "Glyphic",
+    "560036": "Engravement",
+    "560037": "Riftblade",
+    "560039": "Riftblade",
+    "560040": "Riftblade",
+    "560050": "Engravement",
+    "560053": "Engravement",
+    "560527": "Glyphic",
+    "560540": "Engravement",
+    "560995": "Glyphic",
+    "561350": "Riftblade",
+    "561351": "Glyphic",
+    "567233": "Engravement",
+    "645435": "Riftblade",
+    "704139": "Glyphic",
+    "705540": "Riftblade",
+    "705541": "Riftblade",
+    "705543": "Engravement",
+    "705550": "Glyphic",
+    "705551": "Glyphic",
+    "705556": "Glyphic",
+    "705560": "Glyphic",
+    "705564": "Glyphic",
+    "705565": "Riftblade",
+    "705568": "Riftblade",
+    "705570": "Riftblade",
+    "705572": "Riftblade",
+    "705575": "Riftblade",
+    "705577": "Riftblade",
+    "705579": "Riftblade",
+    "705580": "Riftblade",
+    "705592": "Riftblade",
+    "705594": "Riftblade",
+    "705600": "Riftblade",
+    "705609": "Engravement",
+    "705613": "Engravement",
+    "705614": "Engravement",
+    "705615": "Engravement",
+    "705618": "Engravement",
+    "705619": "Engravement",
+    "705625": "Glyphic",
+    "705627": "Glyphic",
+    "705632": "Glyphic",
+    "705634": "Glyphic",
+    "706458": "Riftblade",
+    "706518": "Riftblade",
+    "706531": "Engravement",
+    "706670": "Riftblade",
+    "706671": "Riftblade",
+    "706672": "Riftblade",
+    "706823": "Glyphic",
+    "707150": "Riftblade",
+    "707423": "Engravement",
+    "707460": "Riftblade",
+    "707463": "Riftblade",
+    "707654": "Glyphic",
+    "707875": "Engravement",
+    "707876": "Engravement",
+    "707877": "Riftblade",
+    "707878": "Riftblade",
+    "707879": "Glyphic",
+    "712299": "Engravement",
+    "712308": "Riftblade",
+    "712326": "Engravement",
+    "800752": "Glyphic",
+    "800756": "Engravement",
+    "800758": "Glyphic",
+    "801087": "Riftblade",
+    "801096": "Engravement",
+    "801104": "Riftblade",
+    "801179": "Glyphic",
+    "801511": "Riftblade",
+    "802204": "Glyphic",
+    "802631": "Glyphic",
+    "802669": "Riftblade",
+    "803013": "Riftblade",
+    "803018": "Riftblade",
+    "804061": "Riftblade",
+    "804094": "Riftblade",
+    "804550": "Glyphic",
+    "804557": "Glyphic",
+    "804561": "Glyphic",
+    "804580": "Glyphic",
+    "805724": "Glyphic",
+    "805726": "Glyphic",
+    "805727": "Glyphic",
+    "805743": "Engravement",
+    "805750": "Engravement",
+    "805796": "Engravement",
+    "806543": "Riftblade",
+    "806698": "Engravement",
+    "806704": "Engravement",
+    "806708": "Engravement",
+    "806711": "Engravement",
+    "806737": "Riftblade",
+    "806984": "Engravement",
+    "806993": "Engravement",
+    "806996": "Engravement",
+    "807172": "Engravement",
+    "807204": "Riftblade",
+    "807496": "Engravement",
+    "807504": "Glyphic",
+    "807505": "Glyphic",
+    "807922": "Engravement"
+  }
+}
