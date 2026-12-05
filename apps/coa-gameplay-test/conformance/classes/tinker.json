@@ -760,7 +760,7 @@
           ]
         }
       ],
-      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. No removal yet at 1300 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. No removal yet at 1300 ms. The harness waits a 1600 ms global cooldown after every cast before reading (the 1.4 s offset is that wait, not a delayed first tick); measured from the cast the removals fall at about 3 s and 6 s (0 removed at 1300 ms of read time, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms of read time: a period in (2700, 3200) ms against the stated 3 s.",
       "variant": "cleanse_1300"
     },
     {
@@ -820,7 +820,7 @@
           ]
         }
       ],
-      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. One poison and one disease are removed by 1500 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. One poison and one disease are removed by 1500 ms. The harness waits a 1600 ms global cooldown after every cast before reading (the 1.4 s offset is that wait, not a delayed first tick); measured from the cast the removals fall at about 3 s and 6 s (0 removed at 1300 ms of read time, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms of read time: a period in (2700, 3200) ms against the stated 3 s.",
       "variant": "cleanse_1500"
     },
     {
@@ -880,7 +880,7 @@
           ]
         }
       ],
-      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. Still one of each at 4200 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. Still one of each at 4200 ms. The harness waits a 1600 ms global cooldown after every cast before reading (the 1.4 s offset is that wait, not a delayed first tick); measured from the cast the removals fall at about 3 s and 6 s (0 removed at 1300 ms of read time, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms of read time: a period in (2700, 3200) ms against the stated 3 s.",
       "variant": "cleanse_4200"
     },
     {
@@ -940,7 +940,7 @@
           ]
         }
       ],
-      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. A second of each is removed by 4500 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. A second of each is removed by 4500 ms. The harness waits a 1600 ms global cooldown after every cast before reading (the 1.4 s offset is that wait, not a delayed first tick); measured from the cast the removals fall at about 3 s and 6 s (0 removed at 1300 ms of read time, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms of read time: a period in (2700, 3200) ms against the stated 3 s.",
       "variant": "cleanse_4500"
     },
     {
@@ -1258,6 +1258,148 @@
       "relocate_before_trigger": {
         "dx": -8
       }
+    },
+    {
+      "spell": 524834,
+      "name": "Beacon Charging (teaches Overcharge)",
+      "kind": "metric_delta",
+      "variant": "teaches_overcharge",
+      "label_suffix": "teaches_overcharge",
+      "quote": "Teaches Overcharge and Beacons now have Overcharge effects which can be activated by healing them with Repair Shot or using Overcharge.",
+      "trigger_spell": 60235,
+      "gate_spell": 524834,
+      "target": "caster",
+      "cast_in_before": false,
+      "specialization": 51,
+      "unlearn_after_specialization": [
+        524834,
+        524835
+      ],
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 524835
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "524834 is the level-30 automatic passive of Tinker specialization 51 that teaches 524835 (AscensionTaughtAbilityData.h:46 { 28, 51, 30, 524834, 524835 }). Switches to specialization 51, unlearns [524834, 524835] so the control reads knows_spell(524835) == 0, then learns 524834 between phases: knows_spell(524835) == 1. Only the teaching half of the clause; the Repair Shot activation route is not read here."
+    },
+    {
+      "spell": 524834,
+      "name": "Overcharge (all active Beacons are overcharged)",
+      "kind": "metric_delta",
+      "variant": "overcharge_all",
+      "label_suffix": "overcharge_all",
+      "quote": "Teaches Overcharge and Beacons now have Overcharge effects",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        801801
+      ],
+      "target": "caster",
+      "setup_casts": [
+        801801,
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "Overcharge 524835 casts Overcharge: Restorative Beacon 560710 from each active Restorative Beacon (entry 50037) onto allies within 15 yd, only with Beacon Charging 524834 (AscensionTinkerSummons.cpp:209 returns early without it). Each phase builds two Restorative Beacons (3 shared charges, the pool recharges during expire_ms) and casts Overcharge; the caster, the only ally in range, reads 0 heals of 560710 from beacons before the gate is learned and 2 after (one per beacon)."
+    },
+    {
+      "spell": 524834,
+      "name": "Overcharge (each Beacon has its own Overcharge effect)",
+      "kind": "metric_delta",
+      "variant": "overcharge_refer",
+      "label_suffix": "overcharge_refer",
+      "quote": "Overcharge effects which can be activated by healing them with Repair Shot",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        801801
+      ],
+      "target": "caster",
+      "setup_casts": [
+        801801,
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "Overcharge 524835 casts Overcharge: Restorative Beacon 560710 from each active Restorative Beacon (entry 50037) onto allies within 15 yd, only with Beacon Charging 524834 (AscensionTinkerSummons.cpp:209 returns early without it). Each phase builds two Restorative Beacons (3 shared charges, the pool recharges during expire_ms) and casts Overcharge; the caster, the only ally in range, reads 0 heals of 560710 from beacons before the gate is learned and 2 after (one per beacon)."
+    },
+    {
+      "spell": 524834,
+      "name": "Overcharge (a Beacon can only be Overcharged once)",
+      "kind": "metric_delta",
+      "variant": "overcharge_once",
+      "label_suffix": "overcharge_once",
+      "quote": "Active Beacons can only be Overcharged once.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        801801
+      ],
+      "target": "caster",
+      "setup_casts": [
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 524835,
+          "delay_ms": 1600,
+          "target": "caster"
+        }
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "Overcharge casts 560711 on the beacon it overcharges and skips a beacon that has it (AscensionTinkerSummons.cpp:209-212; 524835 ExcludeTargetAuraSpell 560711). Each phase builds one Restorative Beacon and casts Overcharge, the after phase a second time 1600 ms apart after the gate: the beacon's Overcharge heal 560710 on the caster counts 1, not 2."
     }
   ],
   "player_observations": [],
