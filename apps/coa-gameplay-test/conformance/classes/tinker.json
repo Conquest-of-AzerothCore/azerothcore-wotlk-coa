@@ -1103,7 +1103,7 @@
         ]
       },
       "critical": false,
-      "trials": 32,
+      "trials": 40,
       "parts": 2,
       "expected_source": "503550 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s1), class mask word 0 65536 = SpellFamilyFlags[0] 65536 of Sticky Bomb Explosion 801009 (Spell.dbc); the explosion is read at the dummy after a real Sticky Bomb 502564 cast.",
       "cast_spell": 500232,
@@ -1143,7 +1143,7 @@
         ]
       },
       "critical": false,
-      "trials": 32,
+      "trials": 40,
       "parts": 2,
       "expected_source": "707262 Effect[0] aura 4 SPELL_AURA_DUMMY BasePoints 29 + 1 = 30% ($s1); the lone dummy is the single target.",
       "cast_spell": 500232,
@@ -1258,6 +1258,612 @@
       "relocate_before_trigger": {
         "dx": -8
       }
+    },
+    {
+      "spell": 560593,
+      "name": "The BIG Guns! (group stack cap with Unleashed Rage)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 30802,
+      "partner_effect": 1,
+      "metric": "attack_power",
+      "fields": {},
+      "observe_source": "pending_db_world/rev_20260908_05_guardian_completion.sql:301 and rev_20261122_01_coa_class_buff_cross_class_categories.sql:92 put 560593 in spell_group 2000180 / 2113002 with 30802 Unleashed Rage (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT); 560593 Effect[0] is aura 166 +5% (BasePoints 4 + 1). Attack power is read baseline, after 560593 alone (+5%) and after also 30802: the combined reading stays at the stronger +5% (the shape of Eternal Presence 560001 and Call of the Monastery 560550)."
+    },
+    {
+      "spell": 92138,
+      "name": "Napalm (stacks up to 10 times)",
+      "kind": "metric_delta",
+      "variant": "napalm_cap",
+      "label_suffix": "napalm_cap",
+      "quote": "Dealing direct Fire damage now applies Napalm to your target.",
+      "trigger_spell": 547209,
+      "gate_spell": 92138,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805315,
+        "caster": "caster"
+      },
+      "before_expected": 10,
+      "expected": 10,
+      "tolerance": 0.5,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "observe_source": "805315 Napalm StackAmount 10 ($u, Spell.dbc). The dummy carries 10 Napalm stacks from the caster at the start of each phase; one Bomb Toss 547209 (direct Fire) with 92138 unlearned (before) and learned (after) must leave 10, never 11.",
+      "measure_actor": "dummy",
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "phase_auras": [
+        [
+          805315,
+          10,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705815,
+      "name": "Sparked and Ready! (next Rocket Launcher +20% damage)",
+      "kind": "hit_ratio",
+      "variant": "rocket_launcher",
+      "label_suffix": "rocket_launcher",
+      "quote": "Fire damage dealt has a $h% chance to grant you Sparked and Ready!.",
+      "expected": 1.2,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "537247 Sparked and Ready! Effect[2] aura 108 SPELLMOD_DAMAGE BasePoints 19 + 1 = 20% ($s3), class mask word 2 134217728 = Rocket Launcher 500235 SpellFamilyFlags[2]; the buff aura is set on the caster before every treatment cast, the control arm has none. Rocket Launcher hits read non-critical. The observed damage is Rocket Launcher's hit spell 500220 (500235 Effect[0] triggers it).",
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ]
+    },
+    {
+      "spell": 707260,
+      "name": "Aftermath (Scrap Shot +25% after Sticky Bomb)",
+      "kind": "hit_ratio",
+      "variant": "aftermath",
+      "label_suffix": "aftermath",
+      "quote": "Casting Sticky Bomb now causes your next 2 Scrap Shots within",
+      "expected": 1.25,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500232
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500232
+        ],
+        "learn": [
+          707260
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "707261 Effect[1] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($707261s2), applied by 707260 when Sticky Bomb 500232 is cast; a real Sticky Bomb cast precedes every Scrap Shot 500549 in both arms and 707260 is learned in the treatment arm only."
+    },
+    {
+      "spell": 707244,
+      "name": "Surprise Launch! (Rocket Launcher always crits a Sticky Bomb target)",
+      "kind": "crit_rate",
+      "variant": "guaranteed_crit",
+      "label_suffix": "guaranteed_crit",
+      "quote": "When Rocket Launcher is used on enemies affected by Sticky Bomb it is now guaranteed to critically strike.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 500220,
+      "cast_spell": 500235,
+      "cast_power": 1740,
+      "control": {
+        "casts": [
+          500232
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "casts": [
+          500232
+        ],
+        "learn": [
+          707244
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "trials": 140,
+      "wait_ms": 2500,
+      "observe_source": "707244 tooltip: guaranteed critical strike of Rocket Launcher on an enemy affected by Sticky Bomb. Rocket Launcher 500235 triggers its hit 500220; every trial first casts a real Sticky Bomb 500232 at the dummy in both arms (a fixtured aura expired at the 6 s tick on every other trial), 707244 is learned in the treatment arm only: the treatment crit share must reach 100% within the band while the control share stays under it. Sparked and Ready! 537247 (instant cast, Effect[0] aura 107 misc 7) is set in both arms so the hit lands before the Sticky Bomb's 6 s fuse ends; its +20% damage does not touch the crit share.",
+      "learn": [
+        500235
+      ],
+      "dummy_distance": 20.0
+    },
+    {
+      "kind": "cast_time_cut",
+      "spell": 707260,
+      "name": "Aftermath (Scrap Shot cast time -50% after Sticky Bomb)",
+      "variant": "cast_end_scrap_shot",
+      "label_suffix": "cast_end_scrap_shot",
+      "quote": "Casting Sticky Bomb now causes your next 2 Scrap Shots within",
+      "repeats": 3,
+      "treatment_learn": [
+        707260
+      ],
+      "treatment_casts": [
+        {
+          "spell": 500232,
+          "target": "dummy",
+          "wait_ms": 0
+        }
+      ],
+      "cast_spell": 500549,
+      "cast_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "base_cast_ms": 1879,
+      "expected_pct": 50,
+      "windows": [
+        [
+          1750,
+          2050
+        ],
+        [
+          800,
+          1100
+        ]
+      ],
+      "observe_source": "707261 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -51 + 1 = -50% ($707261s1), applied by 707260 when Sticky Bomb 500232 is cast. Scrap Shot 500549 CastingTimeIndex 19 = 2500 ms; with the ranged-slot haste read as for Starfire Shot 804469 (2500 ms to 1879 ms) the control end is about 1879 ms and the treatment end about 940 ms after a real Sticky Bomb cast."
+    },
+    {
+      "spell": 92138,
+      "name": "Napalm (Fire damage taken +3% with one stack of Napalm)",
+      "kind": "hit_ratio",
+      "variant": "one_stack",
+      "label_suffix": "one_stack",
+      "quote": "Dealing direct Fire damage now applies Napalm to your target.",
+      "expected": 1.03,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            805315,
+            0,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 36,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "805315 Napalm Effect[0] BasePoints 2 + 1 = 3 per stack (C0 read 92138 effect_value 805315e0 = 3), StackAmount 10; `$805315s1` per stack. Rocket Launcher hit 500220 is observed with spell penetration 823764 and Sparked and Ready! 537247 (instant cast) on the caster in both arms; the Napalm stacks by the caster are set on the dummy before every treatment cast (target_aura_amounts sets one stack with effect 0 amount 3). 92138 is not learned so the observed hit adds no stack.",
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ]
+    },
+    {
+      "spell": 92138,
+      "name": "Napalm (Fire damage taken +3% per stack: 1 stack against 10)",
+      "kind": "hit_ratio",
+      "variant": "per_stack",
+      "label_suffix": "per_stack",
+      "quote": "Dealing direct Fire damage now applies Napalm to your target.",
+      "expected": 0.792308,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            805315,
+            0,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 36,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "805315 Napalm Effect[0] BasePoints 2 + 1 = 3 per stack (C0 read 92138 effect_value 805315e0 = 3), StackAmount 10; `$805315s1` per stack. Rocket Launcher hit 500220 is observed with spell penetration 823764 and Sparked and Ready! 537247 (instant cast) on the caster in both arms; the Napalm stacks by the caster are set on the dummy before every treatment cast (target_aura_amounts sets one stack with effect 0 amount 3). 92138 is not learned so the observed hit adds no stack. Control carries 10 stacks, treatment 1: expected (1+0.03)/(1+0.30).",
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ],
+      "target_auras": [
+        [
+          805315,
+          10
+        ]
+      ]
+    },
+    {
+      "spell": 707256,
+      "name": "Drone Striker (Fire damage taken +3% with one stack of Napalm)",
+      "kind": "hit_ratio",
+      "variant": "one_stack",
+      "label_suffix": "one_stack",
+      "quote": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+      "expected": 1.03,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            805315,
+            0,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 36,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "805315 Napalm Effect[0] BasePoints 2 + 1 = 3 per stack (C0 read 92138 effect_value 805315e0 = 3), StackAmount 10; `$805315s1` per stack. Rocket Launcher hit 500220 is observed with spell penetration 823764 and Sparked and Ready! 537247 (instant cast) on the caster in both arms; the Napalm stacks by the caster are set on the dummy before every treatment cast (target_aura_amounts sets one stack with effect 0 amount 3). 92138 is not learned so the observed hit adds no stack.",
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235,
+        707256
+      ]
+    },
+    {
+      "spell": 707256,
+      "name": "Drone Striker (Fire damage taken +3% per stack: 1 stack against 10)",
+      "kind": "hit_ratio",
+      "variant": "per_stack",
+      "label_suffix": "per_stack",
+      "quote": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+      "expected": 0.792308,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            805315,
+            0,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 36,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "805315 Napalm Effect[0] BasePoints 2 + 1 = 3 per stack (C0 read 92138 effect_value 805315e0 = 3), StackAmount 10; `$805315s1` per stack. Rocket Launcher hit 500220 is observed with spell penetration 823764 and Sparked and Ready! 537247 (instant cast) on the caster in both arms; the Napalm stacks by the caster are set on the dummy before every treatment cast (target_aura_amounts sets one stack with effect 0 amount 3). 92138 is not learned so the observed hit adds no stack. Control carries 10 stacks, treatment 1: expected (1+0.03)/(1+0.30).",
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235,
+        707256
+      ],
+      "target_auras": [
+        [
+          805315,
+          10
+        ]
+      ]
+    },
+    {
+      "spell": 707256,
+      "name": "Drone Striker (Scrap Shot +2% per Napalm stack, 10 stacks)",
+      "kind": "hit_ratio",
+      "variant": "scrap_ten",
+      "label_suffix": "scrap_ten",
+      "quote": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+      "expected": 1.2,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707256
+        ]
+      },
+      "critical": false,
+      "trials": 36,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "target_auras": [
+        [
+          805315,
+          10
+        ]
+      ],
+      "expected_source": "707256 Effect[0] BasePoints 1 + 1 = 2% per Napalm stack (AddPct after the Napalm term); 10 stacks give 1.2. Scrap Shot 500549 observed, control without 707256, treatment with it."
+    },
+    {
+      "spell": 707256,
+      "name": "Drone Striker (Scrap Shot +2% per Napalm stack, 5 stacks)",
+      "kind": "hit_ratio",
+      "variant": "scrap_five",
+      "label_suffix": "scrap_five",
+      "quote": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+      "expected": 1.1,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707256
+        ]
+      },
+      "critical": false,
+      "trials": 36,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "target_auras": [
+        [
+          805315,
+          5
+        ]
+      ],
+      "expected_source": "707256 Effect[0] BasePoints 1 + 1 = 2% per Napalm stack (AddPct after the Napalm term); 5 stacks give 1.1. Scrap Shot 500549 observed, control without 707256, treatment with it."
+    },
+    {
+      "spell": 707240,
+      "name": "Grenadier (5 Napalm stacks refresh a Firepot Drone charge)",
+      "kind": "metric_delta",
+      "variant": "firepot_refresh",
+      "label_suffix": "firepot_refresh",
+      "quote": "When you reach 5 stacks of Napalm on a target you refresh 1 charge of Build: Firepot Drone.",
+      "learn": [
+        92138,
+        500600,
+        500235
+      ],
+      "gate_spell": 707240,
+      "trigger_spell": 500235,
+      "target": "dummy",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 500600
+      },
+      "setup_casts": [
+        500600
+      ],
+      "phase_auras": [
+        [
+          805315,
+          4,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          537247,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "expire_ms": 10500,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "cast_power": 1740,
+      "observe_source": "707240 Effect[0] BasePoints 4 (5 stacks); Build: Firepot Drone 500600 has 3 charges and a 10 s recharge (charge_recharge proven p01). One Firepot cast spends a charge (2), the dummy holds 4 Napalm stacks from the caster; Rocket Launcher 500235's direct Fire hit 500220 brings it to 5 and the charge is refreshed (3) without the natural recharge inside the read window.",
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "setup_wait_ms": 2500
     }
   ],
   "player_observations": [],
