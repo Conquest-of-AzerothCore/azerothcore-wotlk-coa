@@ -1400,6 +1400,133 @@
       "expire_ms": 15500,
       "void_on_cast_failure": true,
       "observe_source": "Overcharge casts 560711 on the beacon it overcharges and skips a beacon that has it (AscensionTinkerSummons.cpp:209-212; 524835 ExcludeTargetAuraSpell 560711). Each phase builds one Restorative Beacon and casts Overcharge, the after phase a second time 1600 ms apart after the gate: the beacon's Overcharge heal 560710 on the caster counts 1, not 2."
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (caster Intellect +10%)",
+      "kind": "metric_delta",
+      "variant": "caster_int",
+      "label_suffix": "caster_int",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 68,
+      "expected": 74.8,
+      "expected_ratio": 1.1,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. Caster Intellect (stat 3) read before and after learning 560742: reference 68 (class file reference_stats), ratio 1.10 within 0.02."
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (caster melee hit +100)",
+      "kind": "metric_delta",
+      "variant": "caster_hit",
+      "label_suffix": "caster_hit",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. melee_hit_chance read before and after learning 560742: +100."
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (caster spell hit +100)",
+      "kind": "metric_delta",
+      "variant": "caster_spell_hit",
+      "label_suffix": "caster_spell_hit",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. spell_hit_chance read before and after learning 560742: +100."
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (pet Intellect +10%)",
+      "kind": "metric_delta",
+      "variant": "pet_int",
+      "label_suffix": "pet_int",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "owned_creature_stat",
+      "fields": {
+        "entry": 500481,
+        "stat": 3
+      },
+      "before_expected": 48,
+      "expected": 54.78,
+      "expected_ratio": 1.1413,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. ZIGGI-6K (500481) is summoned in both phases and its Intellect read before and after learning 560742. Model from the code: the pet's Intellect is its template base plus 0.3 x the owner's Intellect (AscensionTinkerSummons.cpp:103-109, only the owner share follows the owner), and the pet carries its own 560742 (:129-134). Owner Intellect 68 -> 74 (read in caster_int) shifts the pet by 0.3 x 6 = 1.8, then the pet's own +10% applies: (48 + 1.8) x 1.1 = 54.78, ratio 1.1413 within 0.02. Without the pet's own aura the reading would be 49.8 (ratio 1.04), excluded. Before reading 48 measured in the first run of this entry (the template base is not stated in the tooltip). The design's 1.21 assumed the whole pet Intellect follows the owner, which the code does not do.",
+      "learn": [
+        524840
+      ],
+      "cast_power": 1700,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (pet melee hit +100)",
+      "kind": "metric_delta",
+      "variant": "pet_hit",
+      "label_suffix": "pet_hit",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "owned_creature_melee_hit_chance",
+      "fields": {
+        "entry": 500481
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. ZIGGI-6K (500481) melee hit chance read before and after learning 560742: +100.",
+      "learn": [
+        524840
+      ],
+      "cast_power": 1700,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000
     }
   ],
   "player_observations": [],
