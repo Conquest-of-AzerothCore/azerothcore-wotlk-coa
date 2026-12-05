@@ -4833,7 +4833,7 @@ void ManastormMgr::FailRun(
     //
     // A failed run must never proceed to another depth.
     //
-    _transitionTimers.erase(
+    _portalOpenedAt.erase(
         runId);
 
     SetEndlessObjectiveSkull(
@@ -5139,7 +5139,7 @@ void ManastormMgr::FailRun(
     // No transition timer.
     // No runtime run object.
     //
-    _transitionTimers.erase(
+    _portalOpenedAt.erase(
         runId);
 
     if (Map* stage =
@@ -5286,7 +5286,7 @@ void ManastormMgr::HandlePlayerDeath(
     // Keep native membership until Leave/Release, so the death UI remains usable.
     // This state cannot advance or earn another stage reward.
     run->SetState(ManastormRunState::AwaitingExit);
-    _transitionTimers.erase(run->GetRunId());
+    _portalOpenedAt.erase(run->GetRunId());
     SetEndlessObjectiveSkull(*run, ObjectGuid::Empty);
     BroadcastClientState(*run);
 
@@ -7107,7 +7107,7 @@ bool ManastormMgr::OnPlayerEnterMap(Map* map, Player* player)
 
         if (!run->HasPendingStageTransfers())
         {
-            _transitionTimers.erase(
+            _portalOpenedAt.erase(
                 run->GetRunId());
 
             FinishPreviousStageTransition(
@@ -8233,7 +8233,7 @@ bool ManastormMgr::IsPlayerProtectedDuringTransition(Player const* player) const
     if (!run)
         return false;
 
-    if (run->GetState() == ManastormRunState::StageComplete &&
+    if ((run->IsStageCompletionPending() || run->GetState() == ManastormRunState::StageComplete) &&
         map->GetId() == run->GetSegment().MapId && map->GetInstanceId() == run->GetInstanceId())
         return true;
 
@@ -8661,7 +8661,8 @@ void ManastormMgr::OnDamage(
             {
                 if (SpawnHeartProjectile(
                     creature,
-                    *run))
+                    *run,
+                    true))
                 {
                     run->MarkBossHeartThreshold(
                         threshold);
@@ -10171,6 +10172,8 @@ void ManastormMgr::CompleteStageAfterCommit(
             portalPos);
     }
 
+    _portalOpenedAt[activeRun->GetRunId()] = getMSTime();
+
     //
     // One recovered BossKill/portal line is chosen for this completion.
     // The VO component delays only the explicit PortalsReady alternatives so
@@ -10181,10 +10184,6 @@ void ManastormMgr::CompleteStageAfterCommit(
 
     ManastormClientBridge::Instance()
         .BroadcastStageCompleted(*activeRun);
-
-    _transitionTimers[
-        activeRun->GetRunId()] =
-        STAGE_TRANSITION_DELAY_MS;
 
     BroadcastClientState(
         *activeRun);
@@ -11118,18 +11117,18 @@ void ManastormMgr::Update(uint32 diff)
         _heartPickupCheckTimer -= diff;
     }
 
-    if (_transitionTimers.empty())
+    if (_portalOpenedAt.empty())
         return;
 
-    for (auto itr = _transitionTimers.begin();
-        itr != _transitionTimers.end();)
+    for (auto itr = _portalOpenedAt.begin();
+        itr != _portalOpenedAt.end();)
     {
         uint64 const runId = itr->first;
 
         ManastormRun* runPtr = FindRunById(runId);
         if (!runPtr)
         {
-            itr = _transitionTimers.erase(itr);
+            itr = _portalOpenedAt.erase(itr);
             continue;
         }
 
@@ -11144,20 +11143,19 @@ void ManastormMgr::Update(uint32 diff)
 
         if (!waitingForPortal)
         {
-            itr = _transitionTimers.erase(
+            itr = _portalOpenedAt.erase(
                 itr);
 
             continue;
         }
 
-        if (itr->second > diff)
+        if (getMSTimeDiff(itr->second, getMSTime()) < STAGE_TRANSITION_DELAY_MS)
         {
-            itr->second -= diff;
             ++itr;
             continue;
         }
 
-        itr = _transitionTimers.erase(
+        itr = _portalOpenedAt.erase(
             itr);
 
         std::string error;
@@ -11319,7 +11317,7 @@ bool ManastormMgr::LeaveRunMember(ManastormRun& run, Player* player, bool return
     if (run.HasPreviousStage() && !run.HasPendingStageTransfers())
     {
         if (run.GetState() != ManastormRunState::StageComplete)
-            _transitionTimers.erase(run.GetRunId());
+            _portalOpenedAt.erase(run.GetRunId());
         FinishPreviousStageTransition(run);
     }
     SendClientState(player, nullptr);
@@ -11566,7 +11564,7 @@ bool ManastormMgr::StopRun(Player* player, std::string& error)
         }
     }
 
-    _transitionTimers.erase(runId);
+    _portalOpenedAt.erase(runId);
 
     ManastormVoiceOfMillhouse::ClearRun(
         runId);

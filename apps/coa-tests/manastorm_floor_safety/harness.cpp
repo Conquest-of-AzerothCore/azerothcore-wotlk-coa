@@ -279,6 +279,8 @@ std::unordered_map<ObjectGuid::LowType, StageRecovery> StageRecoveries;
  uint32 GetRunId()const{return 1;}ManastormRunState GetState()const{return state;}
 Segment const&GetSegment()const{return segment;}uint32 GetInstanceId()const{return instanceId;}
 uint32 instanceId = 2;
+bool stageCompletionPending = false;
+bool IsStageCompletionPending() const { return stageCompletionPending; }
 bool previousStage = false;
 Segment previousSegment;
 uint32 previousInstanceId = 0;
@@ -380,6 +382,12 @@ void CheckTransitionProtection()
         assert(!manager.IsPlayerProtectedDuringTransition(&waiting));
     }
 
+    run.state = ManastormRunState::Active;
+    run.stageCompletionPending = true;
+    assert(manager.IsPlayerProtectedDuringTransition(&waiting));
+    assert(!manager.IsPlayerProtectedDuringTransition(&arrived));
+    assert(!manager.IsPlayerProtectedDuringTransition(&outsider));
+    run.stageCompletionPending = false;
     run.state = ManastormRunState::StageComplete;
     assert(manager.IsPlayerProtectedDuringTransition(&waiting));
     assert(!manager.IsPlayerProtectedDuringTransition(&arrived));

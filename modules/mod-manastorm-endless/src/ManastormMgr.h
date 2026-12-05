@@ -159,6 +159,7 @@ public:
         uint32 affixId,
         std::string& error);
 
+    void QueueQueryCallback(QueryCallback&& callback);
     void QueueTransactionCallback(TransactionCallback&& callback);
 
 private:
@@ -272,8 +273,6 @@ private:
 
     void AdvanceStageCreatureActivation(ManastormRun& run);
 
-    void QueueQueryCallback(QueryCallback&& callback);
-
     void ApplyLoadedMemberGadgetLoadout(
         uint64 runId,
         ObjectGuid::LowType guid,
@@ -344,7 +343,7 @@ private:
     std::unordered_map<uint64, std::unique_ptr<ManastormRun>> _runs;
     std::unordered_map<ObjectGuid::LowType, uint64> _memberRunIds;
     std::unordered_map<uint64, uint64> _stageRunIds;
-    std::unordered_map<uint64, uint32> _transitionTimers;
+    std::unordered_map<uint64, uint32> _portalOpenedAt;
     std::unordered_map<ObjectGuid::LowType,ManastormPotionChargeState>_manastormPotionCharges;
 
     // Only item entries actually created by this process are removed again.

@@ -129,7 +129,7 @@ public:
 
     void InvalidateCharacterCache(ObjectGuid::LowType characterGuid) const;
 
-    bool SettlePendingCurrency(ObjectGuid::LowType characterGuid) const;
+    void SettlePendingCurrency(ObjectGuid::LowType characterGuid) const;
 
     void PublishCommitted(
         std::vector<std::shared_ptr<ManastormRewardPublication>>& publications) const;
@@ -169,6 +169,8 @@ public:
         ManastormRun& run) const;
 
 private:
+    void SettleCurrencyBalance(ObjectGuid::LowType characterGuid, QueryResult result) const;
+
     ManastormRewards() = default;
 
     enum class CacheSelector : uint8

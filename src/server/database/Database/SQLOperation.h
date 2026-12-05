@@ -34,6 +34,7 @@ struct SQLElementData
 {
     std::variant<PreparedStatementBase*, std::string> element;
     SQLElementDataType type;
+    bool requireOneAffectedRow = false;
 };
 
 class MySQLConnection;

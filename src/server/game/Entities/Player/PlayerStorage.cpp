@@ -7306,6 +7306,13 @@ void Player::SaveToDB(bool create, bool logout)
 
 void Player::SaveToDB(CharacterDatabaseTransaction trans, bool create, bool logout)
 {
+    // A full save queued on a different DB worker must not overtake the pending snapshot.
+    if (_pendingSave.valid())
+    {
+        _pendingSave.wait();
+        _pendingSave = {};
+    }
+
     // delay auto save at any saves (manual, in code, or autosave)
     m_nextSave = sWorld->getIntConfig(CONFIG_INTERVAL_SAVE);
 

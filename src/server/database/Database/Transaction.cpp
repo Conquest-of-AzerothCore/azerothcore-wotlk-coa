@@ -195,7 +195,8 @@ bool TransactionCallback::InvokeIfReady()
 {
     if (m_future.valid() && m_future.wait_for(0s) == std::future_status::ready)
     {
-        m_callback(m_future.get());
+        auto completed = std::move(m_future);
+        m_callback(completed.get());
         return true;
     }
 

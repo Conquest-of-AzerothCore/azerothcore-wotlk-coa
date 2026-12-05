@@ -276,6 +276,7 @@ void ManastormExperience::Settle(Player* player)
     statement->SetData(1, guid);
     transaction->Append(statement);
     TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
+    player->SetPendingSave(callback.m_future);
     callback.AfterComplete([this, guid](bool success)
     {
         OnSettleCommitted(guid, success);

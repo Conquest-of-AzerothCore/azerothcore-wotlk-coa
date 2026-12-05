@@ -523,6 +523,13 @@ int MySQLConnection::ExecuteTransactionAttempt(std::shared_ptr<TransactionBase> 
 
                 if (!Execute(sql))
                     return AbortTransaction(queries.size(), lostBeforeCommit);
+
+                if (data.requireOneAffectedRow && mysql_affected_rows(m_Mysql) != 1)
+                {
+                    m_inTransaction = false;
+                    RollbackTransaction();
+                    return -1;
+                }
             }
             break;
         }

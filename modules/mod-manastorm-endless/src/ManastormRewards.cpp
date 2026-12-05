@@ -13,6 +13,7 @@
 #include "Mail.h"
 #include "MailMgr.h"
 #include "Map.h"
+#include "ManastormMgr.h"
 #include "ManastormRun.h"
 #include "ManastormModuleConfig.h"
 #include "ObjectAccessor.h"
@@ -1484,6 +1485,7 @@ bool ManastormRewards::LoadState(
         return false;
     }
 
+    // A successful lookup always returns one row, including for a new character.
     QueryResult result =
         CharacterDatabase.Query(
             "SELECT "
@@ -1493,21 +1495,25 @@ bool ManastormRewards::LoadState(
             "caches_earned, "
             "bedlam_earned, "
             "bonzo_earned "
-            "FROM character_manastorm_reward_state "
-            "WHERE guid = {} "
+            "FROM (SELECT 1) AS seed "
+            "LEFT JOIN character_manastorm_reward_state ON guid = {} "
             "AND mode = {} "
-            "AND track = {} "
-            "LIMIT 1",
+            "AND track = {}",
             characterGuid,
             uint32(uint8(mode)),
             uint32(
                 TrackBit(endgame)));
 
     if (!result)
-        return true;
+    {
+        error = "Unable to read Manastorm reward state.";
+        return false;
+    }
 
     Field* fields =
         result->Fetch();
+    if (fields[0].IsNull())
+        return true;
 
     snapshot.CacheChancePct =
         std::min<uint32>(
@@ -2435,16 +2441,24 @@ bool ManastormRewards::PrepareItemDelivery(
     return true;
 }
 
-bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) const
+void ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) const
 {
     if (!_loaded)
-        return false;
+        return;
 
-    QueryResult result = CharacterDatabase.Query(
+    ManastormMgr::Instance().QueueQueryCallback(CharacterDatabase.AsyncQuery(Acore::StringFormat(
         "SELECT item_entry, quantity FROM character_manastorm_pending_currency "
-        "WHERE guid = {} ORDER BY item_entry", characterGuid);
+        "WHERE guid = {} ORDER BY item_entry", characterGuid))
+        .WithCallback([this, characterGuid](QueryResult result)
+        {
+            SettleCurrencyBalance(characterGuid, std::move(result));
+        }));
+}
+
+void ManastormRewards::SettleCurrencyBalance(ObjectGuid::LowType characterGuid, QueryResult result) const
+{
     if (!result)
-        return true;
+        return;
 
     std::vector<std::pair<uint32, uint64>> settledEntries;
     std::vector<std::pair<uint32, uint32>> stacks;
@@ -2460,7 +2474,7 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
         if (!itemTemplate)
         {
             LOG_ERROR(LOG_FILTER, "Cannot settle Manastorm currency item {} for {}.", entry, characterGuid);
-            return false;
+            return;
         }
 
         settledEntries.emplace_back(entry, entryQuantity);
@@ -2480,40 +2494,41 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
         CharacterDatabase.Execute(
             "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
             characterGuid);
-        return true;
+        return;
     }
 
     auto transaction = CharacterDatabase.BeginTransaction();
+    // Publish only after both the payout and exact subtraction of the read balance commit.
+    // Subtract only the settled delta so an async stage commit between SELECT and T2 is kept.
+    for (auto const& [entry, settled] : settledEntries)
+    {
+        transaction->AppendRequiringOneAffectedRow(
+            "UPDATE character_manastorm_pending_currency "
+            "SET quantity = quantity - {} "
+            "WHERE guid = {} AND item_entry = {} AND quantity >= {}",
+            settled, characterGuid, entry, settled);
+    }
+    transaction->Append(
+        "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
+        characterGuid);
     std::vector<std::shared_ptr<ManastormRewardPublication>> publications;
     std::string error;
     if (!PrepareItemDelivery(characterGuid, stacks, transaction, publications, error,
         "Manastorm: accumulated currency"))
     {
         LOG_ERROR(LOG_FILTER, "Manastorm settlement preparation failed for {}: {}.", characterGuid, error);
-        return false;
+        return;
     }
 
-    // Publish only after both the payout and exact subtraction of the read balance commit.
-    // Subtract only the settled delta so an async stage commit between SELECT and T2 is kept.
-    for (auto const& [entry, settled] : settledEntries)
+    TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
+    callback.AfterComplete([this, characterGuid, publications = std::move(publications)](bool success) mutable
     {
-        transaction->Append(
-            "UPDATE character_manastorm_pending_currency "
-            "SET quantity = quantity - {} "
-            "WHERE guid = {} AND item_entry = {}",
-            settled, characterGuid, entry);
-    }
-    transaction->Append(
-        "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
-        characterGuid);
-    if (!CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get())
-    {
-        LOG_ERROR(LOG_FILTER, "Manastorm settlement commit failed for {}. Balance retained.", characterGuid);
-        return false;
-    }
-
-    PublishCommitted(publications);
-    return true;
+        if (success)
+            PublishCommitted(publications);
+        else
+            LOG_ERROR(LOG_FILTER, "Manastorm settlement did not commit for {}.", characterGuid);
+    });
+    ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
 }
 
 void ManastormRewards::PublishCommitted(
@@ -2579,6 +2594,14 @@ void ManastormRewards::PublishCommitted(
                 publication->
                     CharacterGuid);
 
+            continue;
+        }
+
+        // Login can load the committed escrow before this callback runs.
+        // The mailbox already owns its own Item instances in that case.
+        if (player->GetMail(publication->MailData.messageID))
+        {
+            sMailMgr->OnMailSent(publication->CharacterGuid);
             continue;
         }
 

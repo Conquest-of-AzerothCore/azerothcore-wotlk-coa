@@ -43,6 +43,7 @@
 #include "TradeData.h"
 #include "Unit.h"
 #include "WorldSession.h"
+#include <future>
 #include <set>
 #include <string>
 #include <vector>
@@ -1604,6 +1605,7 @@ public:
     /***                   SAVE SYSTEM                     ***/
     /*********************************************************/
 
+    void SetPendingSave(std::shared_future<bool> completion) { _pendingSave = std::move(completion); }
     void SaveToDB(bool create, bool logout);
     void SaveToDB(CharacterDatabaseTransaction trans, bool create, bool logout);
     void SaveInventoryAndGoldToDB(CharacterDatabaseTransaction trans);                    // fast save function for item/money cheating preventing
@@ -3018,6 +3020,7 @@ protected:
     ObjectGuid m_companionLootGuid;
 
     TeamId m_team;
+    std::shared_future<bool> _pendingSave;
     uint32 m_nextSave; // pussywizard
     uint16 m_additionalSaveTimer; // pussywizard
     uint8 m_additionalSaveMask; // pussywizard

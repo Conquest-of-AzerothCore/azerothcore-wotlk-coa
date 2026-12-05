@@ -222,7 +222,7 @@ def main() -> None:
     assert 'rule.Key == "MARKS" || rule.Key == "MARKS_FIRST"' in stage_block
     assert 'key == "BONUS_CACHE"' in rewards_cpp
     assert "appendQuantity(itemEntry, quantity)" in stage_block
-    settlement = rewards_cpp[rewards_cpp.index("bool ManastormRewards::SettlePendingCurrency("):
+    settlement = rewards_cpp[rewards_cpp.index("void ManastormRewards::SettlePendingCurrency("):
                              rewards_cpp.index("void ManastormRewards::PublishCommitted(")]
     assert settlement.index("DELETE FROM character_manastorm_pending_currency") < settlement.index("AsyncCommitTransaction")
     assert settlement.index("AsyncCommitTransaction") < settlement.index("PublishCommitted(publications)")

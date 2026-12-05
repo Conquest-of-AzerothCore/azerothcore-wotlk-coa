@@ -47,6 +47,13 @@ public:
         Append(Acore::StringFormat(sql, std::forward<Args>(args)...));
     }
 
+    template<typename... Args>
+    void AppendRequiringOneAffectedRow(std::string_view sql, Args&&... args)
+    {
+        Append(sql, std::forward<Args>(args)...);
+        m_queries.back().requireOneAffectedRow = true;
+    }
+
     [[nodiscard]] std::size_t GetSize() const { return m_queries.size(); }
 
 protected:
@@ -120,7 +127,7 @@ public:
 
     bool InvokeIfReady();
 
-    TransactionFuture m_future;
+    std::shared_future<bool> m_future;
     std::function<void(bool)> m_callback;
 };
 
