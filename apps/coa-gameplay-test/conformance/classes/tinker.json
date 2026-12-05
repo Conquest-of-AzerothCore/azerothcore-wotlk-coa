@@ -1203,64 +1203,6 @@
       "observe_source": "806757 Effect[1] triggers 806780 Hardwired Haymaker (ProcChance 50) on the pet; the pet's auto attacks cast 806781 Haymaker at the target (AscensionTinkerEvents.cpp:77-79): the dummy takes damage from 806781 after 30 s of pet attacks with 806757, none without."
     },
     {
-      "spell": 805519,
-      "name": "Haywired State! (damaged enemies take 20% more damage from your summons)",
-      "kind": "metric_delta",
-      "variant": "summon_vuln",
-      "label_suffix": "summon_vuln",
-      "quote": "and damaged enemies take $805657s2% increased damage from your summons.",
-      "trigger_spell": 801384,
-      "gate_spell": 707395,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "after_trigger_casts": [
-        {
-          "spell": 801389,
-          "delay_ms": 2200,
-          "target": "caster"
-        }
-      ],
-      "metric": "aura_amount",
-      "fields": {
-        "spell": 805657,
-        "effect": 1
-      },
-      "before_expected": 0,
-      "expected": 20,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "phase_auras": [
-        [
-          801816,
-          100,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "learn": [
-        92141,
-        801389
-      ],
-      "summoned_pet": {
-        "spell": 500242,
-        "entry": 50048,
-        "pet_stance": 2,
-        "pet_attack_ms": 5000,
-        "pet_attack_in_before": false,
-        "summon_wait_ms": 20000
-      },
-      "observe_source": "707395 casts Haywired State! 805519 on the pet after a Mechsuit ability (AscensionTinkerAbilities.cpp:172-173); the pet's auto attacks then cast Sprocket Zap! 805657 (AscensionTinkerEvents.cpp:75-76) whose Effect[1] aura 271 BasePoints 19 + 1 = 20 ($805657s2) is read on the dummy."
-    },
-    {
       "spell": 807500,
       "kind": "metric_delta",
       "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
@@ -1359,6 +1301,236 @@
       "expected": 5300,
       "tolerance": 2500,
       "observe_source": "Control of reset_jets: the same suit, Activate Jets then Makeshift Dynamite sequence with an unrelated passive (706632) learned between the phases: the cooldown of 801389 (10000 ms) is still running (about 10000 - 500 - 3000 ms)."
+    },
+    {
+      "spell": 805519,
+      "name": "Haywired State! (damaged enemies take 20% more damage from your summons)",
+      "kind": "metric_delta",
+      "variant": "summon_vuln",
+      "label_suffix": "summon_vuln",
+      "quote": "and damaged enemies take $805657s2% increased damage from your summons.",
+      "trigger_spell": 801384,
+      "gate_spell": 707395,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        }
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 805657,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 5000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "707395 casts Haywired State! 805519 on the pet after a Mechsuit ability (AscensionTinkerAbilities.cpp:172-173); the pet's auto attacks then cast Sprocket Zap! 805657 (AscensionTinkerEvents.cpp:75-76) whose Effect[1] aura 271 BasePoints 19 + 1 = 20 ($805657s2) is read on the dummy."
+    },
+    {
+      "spell": 805519,
+      "name": "Haywired State! (zaps up to 10 nearby enemies)",
+      "kind": "metric_delta",
+      "variant": "zap_count",
+      "label_suffix": "zap_count",
+      "quote": "Auto attacks now zap up to $805657x1 nearby enemies for ${$805657m1+$805657ppl1+$AP*.35} Stormstrike Damage",
+      "trigger_spell": 801384,
+      "gate_spell": 707395,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "dummy",
+      "area_dummies": [
+        9,
+        9.5,
+        10.5,
+        11,
+        11.5,
+        12,
+        12.5,
+        9,
+        10,
+        11,
+        12
+      ],
+      "area_sum": true,
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805657
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 5000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "805657 Sprocket Zap! Effect[0] and Effect[1] EffectChainTarget 10 ($805657x1 = 10): after the pet's auto attack with Haywired State! (707395 and a Mechsuit ability), the dummy and 11 enemies around it are read for the 805657 debuff, 10 of the 12 hold it."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "gate_spell": 807500,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "cooldown_ms",
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 100,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Sprocket Loaded (Makeshift Dynamite resets Mechsuit: Combustion)",
+      "variant": "reset_combustion",
+      "label_suffix": "reset_combustion",
+      "after_trigger_casts": [
+        {
+          "spell": 801387,
+          "delay_ms": 2200,
+          "target": "dummy"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "fields": {
+        "spell": 801387
+      },
+      "learn": [
+        92141,
+        801387,
+        572888
+      ],
+      "observe_source": "Same sequence as reset_jets with Mechsuit: Combustion 801387 (RecoveryTime 10000): its cooldown reads 0 after Makeshift Dynamite with 807500 learned."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "gate_spell": 807500,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "cooldown_ms",
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 100,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Sprocket Loaded (Makeshift Dynamite resets Mechsuit: Laser Beam)",
+      "variant": "reset_laser",
+      "label_suffix": "reset_laser",
+      "after_trigger_casts": [
+        {
+          "spell": 805372,
+          "delay_ms": 2200,
+          "target": "dummy"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "fields": {
+        "spell": 805372
+      },
+      "learn": [
+        92141,
+        805372,
+        572888
+      ],
+      "observe_source": "Same sequence as reset_jets with Mechsuit: Laser Beam 805372 (RecoveryTime 10000): its cooldown reads 0 after Makeshift Dynamite with 807500 learned."
     }
   ],
   "player_observations": [],
