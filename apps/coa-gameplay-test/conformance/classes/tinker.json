@@ -235,7 +235,234 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 801801 -> Category 13 (SpellChargesCategory.dbc: 3 charges, 15000 ms recharge); the pool is shared by all beacons (tinker-beacons-shared-charge-pool.json). Spends 3 charges one cast at a time, confirms the 4th is refused, brackets the recharge at 5%."
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (summons beacon 50037 for 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Throw down a restorative beacon for $d",
+      "trigger_spell": 801801,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13600,
+          14800
+        ],
+        "expired": [
+          15200,
+          16400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "801801 Effect[1] 28 SPELL_EFFECT_SUMMON MiscValue 50037, DurationIndex 8 = 15000 ms (SpellDuration.dbc, $d). Uncast control 0; after the cast owned_creature_count(50037) reads 1 inside game_time [13600, 14800] ms (above 13500 ms, -10%) and 0 inside [15200, 16400] ms (below 16500 ms, +10%)."
+    },
+    {
+      "spell": 807723,
+      "name": "Build: Noise Box (summons box 52036 for 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Build a Noise Box for $d",
+      "trigger_spell": 807723,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 52036
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 15000,
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          14900,
+          15900
+        ],
+        "expired": [
+          17900,
+          19000
+        ]
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "807723 Effect[0] and Effect[1] 28 SPELL_EFFECT_SUMMON MiscValue 52036, DurationIndex 8 = 15000 ms (SpellDuration.dbc, $d). CastingTimeIndex 16 = 1500 ms: the summon happens at cast end, so the lifetime is read from game time 1500 ms after the cast: present at 15000 ms (90% of 15000 ms after the summon) and absent at 18000 ms (110%). Uncast control 0. Refusals 707698 and 560774 (reason 27) come from the fixture, not from the trigger cast."
+    },
+    {
+      "spell": 805308,
+      "name": "Build: Battery Recharge Station (summons 506051 for 30 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Build a Battery Recharge Station for $d",
+      "trigger_spell": 805308,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 506051
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 28000,
+      "expiry_wait_ms": 4000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          27800,
+          28600
+        ],
+        "expired": [
+          31800,
+          32600
+        ]
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "805308 Effect[1] 28 SPELL_EFFECT_SUMMON MiscValue 506051, DurationIndex 9 = 30000 ms (SpellDuration.dbc, $d). Uncast control 0; after the cast owned_creature_count(506051) reads 1 inside game_time [28600, 29800] ms (above 27000 ms, -10%) and 0 inside [30200, 31400] ms (below 33000 ms, +10%). Refusals 707698 and 560774 (reason 27, the pet restore and the Battery movement-speed spell cast with no pet or no target) come from the fixture, not from the trigger cast."
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser single target limit",
+      "kind": "single_target",
+      "quote": "can only be sent to 1 target at a time",
+      "observe_source": "502537 aura cast on a first grouped ally then a second must leave only the second."
+    },
+    {
+      "spell": 803449,
+      "name": "Nanobot Swarm single target limit",
+      "kind": "single_target",
+      "quote": "can only be sent to 1 target at time",
+      "observe_source": "803449 aura cast on a first grouped ally then a second must leave only the second."
+    },
+    {
+      "spell": 92140,
+      "name": "Build: ZIGGI-6K passive (teaches active spell 524840)",
+      "kind": "metric_delta",
+      "variant": "teaches_ziggi",
+      "label_suffix": "teaches_ziggi",
+      "quote": "Teaches you Build: ZIGGI-6K.",
+      "trigger_spell": 60235,
+      "gate_spell": 92140,
+      "target": "caster",
+      "cast_in_before": false,
+      "specialization": 51,
+      "unlearn_after_specialization": [
+        92140,
+        524840
+      ],
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 524840
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "92140 is the level-10 automatic passive of Tinker specialization 51 that teaches 524840 (AscensionTaughtAbilityData.h:47 { 28, 51, 10, 92140, 524840 }; SynchronizeTaughtAbilities). Switches to specialization 51, unlearns [92140, 524840] so the control reads knows_spell(524840) == 0, then learns 92140 between phases: knows_spell(524840) == 1 (the Bloodmage Eternal Curse 92114 teaches_eternal_curse shape)."
+    },
+    {
+      "spell": 300877,
+      "name": "Fine Tuning group stack cap (with Chilling Presence 300958)",
+      "kind": "group_stack_cap",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300958,
+      "partner_effect": 0,
+      "relation": "additive",
+      "tolerance": 0.0001,
+      "metric": "melee_crit_chance_refreshed",
+      "fields": {},
+      "observe_source": "data/sql/updates/pending_db_world/rev_20261122_01_coa_class_buff_cross_class_categories.sql spell_group 2113015 (CoA class auras crit: SPELL_AURA_MOD_CRIT_PCT) lists 300877 and Chilling Presence 300958; both Effect[0] 65 SPELL_EFFECT_APPLY_AREA_AURA_RAID, aura 290 SPELL_AURA_MOD_CRIT_PCT, BasePoints 2 (+3%). The caster's refreshed melee crit chance reads baseline, +3 with 300877 alone and stays +3, not +6, with 300958 learned too (Reaper Blood Harvester 300889 shape)."
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (shares its charge pool with other Beacons)",
+      "kind": "metric_delta",
+      "variant": "shared_pool",
+      "label_suffix": "shared_pool",
+      "quote": "Shares a cooldown with other Beacons",
+      "learn": [
+        801799,
+        801801
+      ],
+      "trigger_spell": 801799,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 801801
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "SpellCharges.dbc puts all nine beacon spells in Category 13 (3 charges, 15000 ms; tinker-beacons-shared-charge-pool.json, AscensionTinkerData.h TinkerBeaconChargeRoot 801799). Reads the charges of Restorative Beacon 801801 (3) before and after one real cast of Shield Beacon 801799 (2): the shared pool is spent by another beacon."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
