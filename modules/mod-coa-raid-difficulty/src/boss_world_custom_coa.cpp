@@ -602,7 +602,7 @@ namespace
     constexpr Milliseconds ICICLE_IMPACT = 4000ms;
     constexpr uint32 NPC_FALLING_ICICLE = 978100;
     constexpr float CAVE_FLOOR_STEP   = 10.0f;
-    constexpr float STALACTITE_PICK   = 10.0f;
+    constexpr float STALACTITE_PICK   = 12.0f;
     constexpr float SNOWGRAVE_LEASH   = 120.0f;
 
     struct boss_snowgrave_coa : public custom_world_boss_coa
@@ -684,7 +684,7 @@ namespace
                             0, 0, 0, 0, 0))
                     {
                         hanging->SetTransportPathRotation(1.0f, 0.0f, 0.0f, 0.0f);
-                        hanging->SetObjectScale(STALACTITE_SCALE);
+                        hanging->SetObjectScale(hanging->GetObjectScale() * STALACTITE_SCALE);
                         _stalactites.push_back({ Position(x, y, ground), rz - STALACTITE_SINK, hanging->GetGUID() });
                     }
                 }
@@ -725,7 +725,7 @@ namespace
             if (Creature* falling = me->SummonCreature(NPC_FALLING_ICICLE, ground.GetPositionX(), ground.GetPositionY(),
                     ceiling, frand(0.0f, 2 * float(M_PI)), TEMPSUMMON_TIMED_DESPAWN, 6000))
             {
-                falling->SetObjectScale(STALACTITE_SCALE);
+                falling->SetObjectScale(falling->GetObjectScale() * STALACTITE_SCALE);
                 falling->GetMotionMaster()->MoveFall();
                 _falling.push_back(falling->GetGUID());
             }
@@ -870,7 +870,7 @@ namespace
                         if (GameObject* icicle = me->SummonGameObject(GO_FALLEN_ICICLE, pos.GetPositionX(),
                                 pos.GetPositionY(), pos.GetPositionZ(), frand(0.0f, 2 * float(M_PI)), 0, 0, 0, 0, 0))
                         {
-                            icicle->SetObjectScale(STALACTITE_SCALE);
+                            icicle->SetObjectScale(icicle->GetObjectScale() * STALACTITE_SCALE);
                             _fallen.push_back(icicle->GetGUID());
                         }
                     }
