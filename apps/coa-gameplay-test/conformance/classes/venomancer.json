@@ -38633,7 +38633,7 @@
   "hit_casts": [],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Generic 21-class PvP passive (AscensionCustomClassData.h:701 / AscensionLiveBaselineData.h / trainer_spell L1), zero Venomancer overrides in src/server/ or data/sql/, absent from the Venomancer kit listing, already conformance-proved on Necromancer (class 23, owner ruling Q-n1 2026-11-13)."
     }

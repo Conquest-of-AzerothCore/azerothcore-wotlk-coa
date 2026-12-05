@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Witch Hunter: Auto Shot's +15% ranged attack speed stacks multiplicatively with each Rapid Reload rank (O-21)",
-  "contract": "Auto Shot 75 reads 'Increases your ranged Attack Speed by 15%.' for a holder of 552011, which the live baseline grants to the Witch Hunter (owner ruling O-21, mentor D-127). Witch Hunter code applies it through Unit::ApplyAttackTimePercentMod(RANGED_ATTACK, 15, apply), the call an aura 140 of amount 15 makes, so the ranged base attack time (UNIT_FIELD_BASEATTACKTIME + 2) is the weapon delay x 100 / 115. A CustomData flag makes the sync idempotent on login, learn and forget. Every assert window is the expected value +-1 ms; it excludes the lost bonus (the weapon delay) and a doubled bonus (delay x (100 / 115)^2 = delay / 1.3225). Weapon delays: Old Blunderbuss 2508 2300 ms, Light Crossbow 15807 2500 ms, Heavy Crossbow 15809 2800 ms (item_template delay). Rapid Reload 705512, 707863 and 712479 are aura 140 talents of 8, 16 and 25%; each rank is tested on its own character, as witch-hunter-rapid-reload.json found a learn, unlearn and learn sequence on one character to be a fixture artefact.",
+  "name": "Witch Hunter: Auto Shot's +33% ranged attack speed stacks multiplicatively with each Rapid Reload rank (O-21)",
+  "contract": "Auto Shot 75 reads 'Increases your ranged Attack Speed by 33%.' for a holder of 560034, which the live baseline grants to the Witch Hunter (owner ruling O-21, mentor D-127). Shared CoA script AscensionAutoShotHaste applies it through Unit::ApplyAttackTimePercentMod(RANGED_ATTACK, 33, apply), the call an aura 140 of amount 33 makes, so the ranged base attack time (UNIT_FIELD_BASEATTACKTIME + 2) is the weapon delay x 100 / 133. A CustomData flag makes the sync idempotent on login, learn and forget. Every assert window is the expected value +-1 ms; it excludes the lost bonus (the weapon delay) and a doubled bonus (delay x (100 / 133)^2 = delay / 1.3225). Weapon delays: Old Blunderbuss 2508 2300 ms, Light Crossbow 15807 2500 ms, Heavy Crossbow 15809 2800 ms (item_template delay). Rapid Reload 705512, 707863 and 712479 are aura 140 talents of 8, 16 and 25%; each rank is tested on its own character, as witch-hunter-rapid-reload.json found a learn, unlearn and learn sequence on one character to be a fixture artefact.",
   "timeout_ms": 120000,
   "players": [
     {
@@ -105,32 +105,32 @@
     },
     {
       "action": "assert",
-      "label": "Before Rapid Reload (one): 2800 x 100 / 115 = 2434.78 ms",
+      "label": "Before Rapid Reload (one): 2800 x 100 / 133 = 2434.78 ms",
       "actor": "one",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2433.78,
-      "max": 2435.78,
+      "min": 2104.26,
+      "max": 2106.26,
       "within_ms": 3000
     },
     {
       "action": "assert",
-      "label": "Before Rapid Reload (two): 2800 x 100 / 115 = 2434.78 ms",
+      "label": "Before Rapid Reload (two): 2800 x 100 / 133 = 2434.78 ms",
       "actor": "two",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2433.78,
-      "max": 2435.78,
+      "min": 2104.26,
+      "max": 2106.26,
       "within_ms": 3000
     },
     {
       "action": "assert",
-      "label": "Before Rapid Reload (three): 2800 x 100 / 115 = 2434.78 ms",
+      "label": "Before Rapid Reload (three): 2800 x 100 / 133 = 2434.78 ms",
       "actor": "three",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2433.78,
-      "max": 2435.78,
+      "min": 2104.26,
+      "max": 2106.26,
       "within_ms": 3000
     },
     {
@@ -150,12 +150,12 @@
     },
     {
       "action": "assert",
-      "label": "Auto Shot and Rapid Reload 705512: 2800 / (1.15 x 1.08) = 2800 / 1.242 = 2254.43 ms",
+      "label": "Auto Shot and Rapid Reload 705512: 2800 / (1.33 x 1.08) = 2800 / 1.4364 = 1949.32 ms",
       "actor": "one",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2253.43,
-      "max": 2255.43,
+      "min": 1948.32,
+      "max": 1950.32,
       "within_ms": 3000
     },
     {
@@ -175,12 +175,12 @@
     },
     {
       "action": "assert",
-      "label": "Auto Shot and Rapid Reload 707863: 2800 / (1.15 x 1.16) = 2800 / 1.334 = 2098.95 ms",
+      "label": "Auto Shot and Rapid Reload 707863: 2800 / (1.33 x 1.16) = 2800 / 1.5428 = 1814.88 ms",
       "actor": "two",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2097.95,
-      "max": 2099.95,
+      "min": 1813.88,
+      "max": 1815.88,
       "within_ms": 3000
     },
     {
@@ -200,12 +200,12 @@
     },
     {
       "action": "assert",
-      "label": "Auto Shot and Rapid Reload 712479: 2800 / (1.15 x 1.25) = 2800 / 1.4375 = 1947.83 ms",
+      "label": "Auto Shot and Rapid Reload 712479: 2800 / (1.33 x 1.25) = 2800 / 1.6625 = 1684.21 ms",
       "actor": "three",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 1946.83,
-      "max": 1948.83,
+      "min": 1683.21,
+      "max": 1685.21,
       "within_ms": 3000
     },
     {
@@ -216,12 +216,12 @@
     },
     {
       "action": "assert",
-      "label": "Auto Shot share stays after dropping 705512: 2434.78 ms",
+      "label": "Auto Shot share stays after dropping 705512: 2105.26 ms",
       "actor": "one",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2433.78,
-      "max": 2435.78,
+      "min": 2104.26,
+      "max": 2106.26,
       "within_ms": 3000
     },
     {
@@ -232,12 +232,12 @@
     },
     {
       "action": "assert",
-      "label": "Auto Shot share stays after dropping 707863: 2434.78 ms",
+      "label": "Auto Shot share stays after dropping 707863: 2105.26 ms",
       "actor": "two",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2433.78,
-      "max": 2435.78,
+      "min": 2104.26,
+      "max": 2106.26,
       "within_ms": 3000
     },
     {
@@ -248,12 +248,12 @@
     },
     {
       "action": "assert",
-      "label": "Auto Shot share stays after dropping 712479: 2434.78 ms",
+      "label": "Auto Shot share stays after dropping 712479: 2105.26 ms",
       "actor": "three",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2433.78,
-      "max": 2435.78,
+      "min": 2104.26,
+      "max": 2106.26,
       "within_ms": 3000
     }
   ]
