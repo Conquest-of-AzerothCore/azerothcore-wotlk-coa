@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Noctis Blade heals for the percent its tooltip reads from the passive (#4578)",
-  "contract": "Every Noctis Blade rank's tooltip reads 'healing you for ${$574336m1}% of the damage dealt'. In the client's Spell.dbc (2026-09-17) spell 574336 'Noctis Blade Heal Passive' effect 0 has BasePoints 99 and DieSides 1, so $m1 is 100: the heal equals the damage dealt. Heal spell 574337 is SPELL_DAMAGE_CLASS_NONE, which SpellHealingBonusDone and the crit calculation both leave untouched, so the caster's health gain is exactly the cast's dealt damage times the passive's percent. The scenario measures the enemy's health loss and the caster's health gain with the same 'health' metric and asserts gain / loss = 1.0; a hardcoded 50% (the pre-2026-09-17 value) reads 0.5.",
+  "name": "Noctis Blade heals for 70% of the damage dealt (#4578)",
+  "contract": "Every Noctis Blade rank's streamed tooltip reads 'healing you for 70% of the damage dealt' (updated from 100% in the 2026-12-05 Witch Hunter balance pass). ApplyContracts sets 574336 'Noctis Blade Heal Passive' effect 0 BasePoints to 69 (DieSides 1 -> 70). Heal spell 574337 is SPELL_DAMAGE_CLASS_NONE, which SpellHealingBonusDone and the crit calculation both leave untouched, so the caster's health gain is 70% of the cast's dealt damage. The scenario measures the enemy's health loss and the caster's health gain with the same 'health' metric and asserts gain / loss = -0.70.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -38,9 +38,9 @@
       "actor": "enemy", "metric": "health", "relative_to": "enemy_before", "save_as": "damage_dealt"
     },
     {
-      "action": "assert", "label": "The caster heals for 100% of the damage dealt (passive 574336 effect 0)",
+      "action": "assert", "label": "The caster heals for 70% of the damage dealt (passive 574336 effect 0)",
       "actor": "caster", "metric": "health", "relative_to": "caster_before", "ratio_to": "damage_dealt",
-      "min": -1.01, "max": -0.99
+      "min": -0.71, "max": -0.69
     }
   ]
 }
