@@ -15,6 +15,20 @@
 
 MythicPlus.Enable = 1
 
+#    MythicPlus.ReleaseStage
+#        Description: How far Mythic+ is released.
+#                     0 - Mythic+ is off: no keystones drop and none can be used. Edrim Skysong
+#                         only says that he has nothing to offer yet.
+#                     1 - Mythic+ is on. Keystones and Edrim's item upgrades go up to level 10.
+#                     2 - up to level 20
+#                     3 - up to level 30
+#                     4 - up to level 40
+#                     A run at the highest level keeps its keystone at that level. ".mythic stage <n>"
+#                     overrides this until the next restart, ".mythic stage" goes back to it.
+#        Default:     4
+
+MythicPlus.ReleaseStage = 4
+
 #    MythicPlus.RequiredDifficulty
 #        Description: Dungeon difficulty a keystone can be started on (0 Normal, 1 Heroic,
 #                     2 Mythic). -1 allows any, for testing.
