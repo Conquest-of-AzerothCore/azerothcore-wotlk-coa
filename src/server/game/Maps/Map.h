@@ -43,8 +43,11 @@
 #include <bitset>
 #include <list>
 #include <memory>
+#include <mutex>
 #include <set>
 #include <shared_mutex>
+#include <unordered_set>
+#include <vector>
 
 class Unit;
 class WorldPacket;
@@ -389,6 +392,13 @@ public:
     Pet* GetPet(ObjectGuid const& guid);
 
     MapStoredObjectTypesContainer& GetObjectsStore() { return _objectsStore; }
+
+    void RegisterGameEventCreature(ObjectGuid const& guid);
+    void UnregisterGameEventCreature(ObjectGuid const& guid);
+    void RegisterGameEventGameObject(ObjectGuid const& guid);
+    void UnregisterGameEventGameObject(ObjectGuid const& guid);
+    void SnapshotGameEventSubscribers(std::vector<ObjectGuid>& creatures,
+        std::vector<ObjectGuid>& gameObjects) const;
 
     typedef std::unordered_multimap<ObjectGuid::LowType, Creature*> CreatureBySpawnIdContainer;
     CreatureBySpawnIdContainer& GetCreatureBySpawnIdStore() { return _creatureBySpawnIdStore; }
@@ -747,6 +757,10 @@ private:
     std::unordered_map<uint32/*gridId*/, std::unordered_set<Corpse*>> _corpsesByGrid;
     std::unordered_map<ObjectGuid, Corpse*> _corpsesByPlayer;
     std::unordered_set<Corpse*> _corpseBones;
+
+    mutable std::mutex _gameEventSubscribersMutex;
+    std::unordered_set<ObjectGuid> _gameEventCreatures;
+    std::unordered_set<ObjectGuid> _gameEventGameObjects;
 
     std::unordered_set<Object*> _updateObjects;
 

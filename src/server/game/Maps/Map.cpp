@@ -3681,6 +3681,42 @@ uint32 Map::GetCreatedCellsInMapCount()
     return _mapGridManager.GetCreatedCellsInMapCount();
 }
 
+void Map::RegisterGameEventCreature(ObjectGuid const& guid)
+{
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    _gameEventCreatures.insert(guid);
+}
+
+void Map::UnregisterGameEventCreature(ObjectGuid const& guid)
+{
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    _gameEventCreatures.erase(guid);
+}
+
+void Map::RegisterGameEventGameObject(ObjectGuid const& guid)
+{
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    _gameEventGameObjects.insert(guid);
+}
+
+void Map::UnregisterGameEventGameObject(ObjectGuid const& guid)
+{
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    _gameEventGameObjects.erase(guid);
+}
+
+void Map::SnapshotGameEventSubscribers(std::vector<ObjectGuid>& creatures,
+    std::vector<ObjectGuid>& gameObjects) const
+{
+    creatures.clear();
+    gameObjects.clear();
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    if (!_gameEventCreatures.empty())
+        creatures.assign(_gameEventCreatures.begin(), _gameEventCreatures.end());
+    if (!_gameEventGameObjects.empty())
+        gameObjects.assign(_gameEventGameObjects.begin(), _gameEventGameObjects.end());
+}
+
 std::string InstanceMap::GetDebugInfo() const
 {
     std::stringstream sstr;

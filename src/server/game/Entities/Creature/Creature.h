@@ -179,6 +179,8 @@ public:
 
     bool AIM_Initialize(CreatureAI* ai = nullptr);
     void Motion_Initialize();
+    void UpdateGameEventHookRegistration();
+    void UnregisterGameEventHook();
 
     [[nodiscard]] CreatureAI* AI() const { return (CreatureAI*)i_AI; }
 
@@ -617,6 +619,7 @@ private:
     uint8 _highestPlayerAttackerLevel;
     GuidUnorderedSet _directPlayerAttackers;
     bool _isCombatMovementAllowed;
+    bool m_registeredGameEventHook;
 };
 
 class AssistDelayEvent : public BasicEvent
