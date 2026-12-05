@@ -10,13 +10,10 @@ non-destructive snapshot updates after the other module SQL. Do not import playe
 The supported world database name is `acore_world`.
 
 The integration includes private restoration of 14 upstream-removed creature spawns,
-Chaotic Link affix eligibility, the Ironaya activation correction, trusted native
-Manastorm addon support, and all four corrected client files under `client/overlay/`.
-See [client packaging instructions](client/Readme.txt). The old two-file MPQ is not
-the complete updated package.
+Chaotic Link affix eligibility, the Ironaya activation correction and trusted native
+Manastorm addon support. The corrected client files are not kept in this repository.
 
-Without a client archive, the server can send the same four corrections as interface Lua at
-login instead: set `Manastorm.ClientUIFixes` (bitmask, default 0) in
+The server can send four client interface corrections as Lua at login: set `Manastorm.ClientUIFixes` (bitmask, default 0) in
 `manastorm-endless.conf`. 1 is the group finder keybind inside a run, 2 the reward divider
 anchor, 4 the queue level guards and fallback reward border, 8 hiding an empty loadout flyout;
 15 sends all four. It needs `Manastorm.ClientMode = 2` and reaches only clients with the
