@@ -4296,6 +4296,96 @@
       "after_expiry_expected": 0,
       "gate_timing": "start",
       "trigger_only_after": true
+    },
+    {
+      "spell": 801744,
+      "kind": "metric_delta",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Air Strike (no damage before 7 sec)",
+      "variant": "strike_not_early",
+      "label_suffix": "strike_not_early",
+      "quote": "After $d,",
+      "expected": 0,
+      "wait_ms": 5500,
+      "observe_source": "801744 DurationIndex 165 = 7000 ms ($d = 7 sec), EffectAmplitude 7000 triggers 801745: no hit of 801745 on the dummy 5.5 s after the cast."
+    },
+    {
+      "spell": 801744,
+      "kind": "metric_delta",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Air Strike (damage after 7 sec)",
+      "variant": "strike_lands",
+      "label_suffix": "strike_lands",
+      "quote": "After $d,",
+      "expected": 1,
+      "wait_ms": 9000,
+      "observe_source": "801744 DurationIndex 165 = 7000 ms ($d = 7 sec): exactly one hit of 801745 on the dummy 9 s after the cast (one enemy in the blast)."
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (launches 3 Deathballs)",
+      "kind": "metric_delta",
+      "variant": "three_deathballs",
+      "label_suffix": "three_deathballs",
+      "quote": "Launch 3 Deathballs in a line, increasing in speed the further they travel.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 30,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 226312
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500236 Effects 0-2 each summon creature 226312 (SUMMON_TYPE 61): no Deathball owned before the cast, three owned 300 ms after it (count only; the line, speed ramp and explosion are other clauses)."
     }
   ],
   "player_observations": [],
