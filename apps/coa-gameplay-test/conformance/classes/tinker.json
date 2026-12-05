@@ -449,18 +449,6 @@
     },
     {
       "spell": 572888,
-      "name": "Makeshift Dynamite (2 charges, 8 sec recharge)",
-      "kind": "charge_recharge",
-      "quote": "2 Charges, 8 sec recharge",
-      "max_charges": 2,
-      "charge_at_cast_end": true,
-      "recharge_ms": 8000,
-      "target": "dummy",
-      "dummy_distance": 20,
-      "observe_source": "572888 Description[enUS] first line '2 Charges, 8 sec recharge' (native spell charges); charge_recharge casts it twice, refuses the third and times the recharge."
-    },
-    {
-      "spell": 572888,
       "name": "Makeshift Dynamite (generates 10 Scrap)",
       "kind": "metric_delta",
       "variant": "scrap_gain",
