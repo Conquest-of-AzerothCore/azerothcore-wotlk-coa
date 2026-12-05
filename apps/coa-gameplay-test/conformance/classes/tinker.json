@@ -819,246 +819,6 @@
       "observe_source": "92140 tooltip references 524840@s (the sentence 'Build ZIGGI-6K ... until dismissed' is the description of 524840, claim 5 of 92140 in the ledger). 524840 Effect[0] 56 SPELL_EFFECT_SUMMON_PET MiscValue 500481, no duration on the summon: the owned creature 500481 reads 0 before the cast and 1 still 60 s after it (until dismissed)."
     },
     {
-      "spell": 502537,
-      "name": "Nanobot Cleanser (no removal yet at 1300 ms)",
-      "kind": "dispel_count",
-      "label_suffix": "cleanse_1300",
-      "quote": "every $t1 sec",
-      "cast_spell": 502537,
-      "debuffs": [
-        [
-          3,
-          [
-            55095,
-            55078
-          ]
-        ],
-        [
-          4,
-          [
-            2818,
-            25810
-          ]
-        ]
-      ],
-      "trials": 1,
-      "wait_ms": 1300,
-      "arms": [
-        {
-          "name": "no_cast",
-          "cast": false,
-          "expected": [
-            [
-              3,
-              0
-            ],
-            [
-              4,
-              0
-            ]
-          ]
-        },
-        {
-          "name": "cast",
-          "learns": [
-            502537
-          ],
-          "expected": [
-            [
-              3,
-              0
-            ],
-            [
-              4,
-              0
-            ]
-          ]
-        }
-      ],
-      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. No removal yet at 1300 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
-      "variant": "cleanse_1300"
-    },
-    {
-      "spell": 502537,
-      "name": "Nanobot Cleanser (one poison and one disease are removed by 1500 ms)",
-      "kind": "dispel_count",
-      "label_suffix": "cleanse_1500",
-      "quote": "removing $s1 poison",
-      "cast_spell": 502537,
-      "debuffs": [
-        [
-          3,
-          [
-            55095,
-            55078
-          ]
-        ],
-        [
-          4,
-          [
-            2818,
-            25810
-          ]
-        ]
-      ],
-      "trials": 1,
-      "wait_ms": 1500,
-      "arms": [
-        {
-          "name": "no_cast",
-          "cast": false,
-          "expected": [
-            [
-              3,
-              0
-            ],
-            [
-              4,
-              0
-            ]
-          ]
-        },
-        {
-          "name": "cast",
-          "learns": [
-            502537
-          ],
-          "expected": [
-            [
-              3,
-              1
-            ],
-            [
-              4,
-              1
-            ]
-          ]
-        }
-      ],
-      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. One poison and one disease are removed by 1500 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
-      "variant": "cleanse_1500"
-    },
-    {
-      "spell": 502537,
-      "name": "Nanobot Cleanser (still one of each at 4200 ms)",
-      "kind": "dispel_count",
-      "label_suffix": "cleanse_4200",
-      "quote": "every $t1 sec",
-      "cast_spell": 502537,
-      "debuffs": [
-        [
-          3,
-          [
-            55095,
-            55078
-          ]
-        ],
-        [
-          4,
-          [
-            2818,
-            25810
-          ]
-        ]
-      ],
-      "trials": 1,
-      "wait_ms": 4200,
-      "arms": [
-        {
-          "name": "no_cast",
-          "cast": false,
-          "expected": [
-            [
-              3,
-              0
-            ],
-            [
-              4,
-              0
-            ]
-          ]
-        },
-        {
-          "name": "cast",
-          "learns": [
-            502537
-          ],
-          "expected": [
-            [
-              3,
-              1
-            ],
-            [
-              4,
-              1
-            ]
-          ]
-        }
-      ],
-      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. Still one of each at 4200 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
-      "variant": "cleanse_4200"
-    },
-    {
-      "spell": 502537,
-      "name": "Nanobot Cleanser (a second of each is removed by 4500 ms)",
-      "kind": "dispel_count",
-      "label_suffix": "cleanse_4500",
-      "quote": "every $t1 sec",
-      "cast_spell": 502537,
-      "debuffs": [
-        [
-          3,
-          [
-            55095,
-            55078
-          ]
-        ],
-        [
-          4,
-          [
-            2818,
-            25810
-          ]
-        ]
-      ],
-      "trials": 1,
-      "wait_ms": 4500,
-      "arms": [
-        {
-          "name": "no_cast",
-          "cast": false,
-          "expected": [
-            [
-              3,
-              0
-            ],
-            [
-              4,
-              0
-            ]
-          ]
-        },
-        {
-          "name": "cast",
-          "learns": [
-            502537
-          ],
-          "expected": [
-            [
-              3,
-              2
-            ],
-            [
-              4,
-              2
-            ]
-          ]
-        }
-      ],
-      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. A second of each is removed by 4500 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
-      "variant": "cleanse_4500"
-    },
-    {
       "spell": 500600,
       "name": "Build: Firepot Drone (3 charges, 10 sec recharge)",
       "kind": "charge_recharge",
@@ -4004,6 +3764,1640 @@
       "tolerance": 2,
       "void_on_cast_failure": true,
       "observe_source": "Molten Grenade 706694 (Spell.dbc /srv/coa/server-data/dbc): Effect[1] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 500, DurationIndex 65 = 1500 ms, AttributesEx5 0, so 3 ticks per application ($706694d). The Upgrade! 800349 tooltip (Molten Grenade Turret 706692's Description, pulled by @s:706692:0@) states the attack power term as a total over the duration: $AP*0.085, i.e. 0.085/3 of the attack power per tick (fix note F-tk-1, mentor M-2-1). The server adds the term to each tick in tinker_scaling ModifySpellEffectBaseValue from the owner's attack power (TinkerCoefficients row 706694 effect 1). Setup (tinker-upgrade-grenade-turret-9951.json): Deconstruct Sentry Turret 500470 removes a previous turret, Bomb Toss 547209 at the dummy sets the Tinker focus target, Build: Sentry Turret 500239 raises turret 50046; Upgrade! 800349 then makes it fire Molten Grenade at the dummy. Spell penetration 823764 on the caster (the turret inherits its owner's penetration, Unit::GetEffectiveResistChance), non-critical ticks only. Each phase reads the periodic damage per tick of the turret's 706694 on the dummy (spell_damage_total over spell_damage_count, periodic, caster_entry 50046) from its own Upgrade! cast (phase_since). The treatment phase adds QA Test +1000 Melee and Ranged AP 10031 with effect 0 set to 1500 (aura 99, flat melee attack power). Stated per-tick gain: 0.085 x 1500 / 3 = 42.5, i.e. 127.5 per application of 3 ticks; tolerance 2 for the integer truncation of the tick amount. The turret's ticks carry no damage-done factor: the first prove read 103 per tick at attack power 285, the effect value int(95 + 285 x 0.085/3) with no x0.8 of the player's class tuning 887016. The code before F-tk-1 divided the total by 4: 0.02125 x 1500 = 31.9 per tick. The before reading must reach 60 (base $706694m2+$706694ppl2 = 95 per tick at level 60)."
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (no removal yet at 1300 ms)",
+      "kind": "dispel_count",
+      "label_suffix": "cleanse_1300",
+      "quote": "every $t1 sec",
+      "cast_spell": 502537,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 1300,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "learns": [
+            502537
+          ],
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. No removal yet at 1300 ms. The harness waits a 1600 ms global cooldown after every cast before reading (the 1.4 s offset is that wait, not a delayed first tick); measured from the cast the removals fall at about 3 s and 6 s (0 removed at 1300 ms of read time, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms of read time: a period in (2700, 3200) ms against the stated 3 s.",
+      "variant": "cleanse_1300"
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (one poison and one disease are removed by 1500 ms)",
+      "kind": "dispel_count",
+      "label_suffix": "cleanse_1500",
+      "quote": "removing $s1 poison",
+      "cast_spell": 502537,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 1500,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "learns": [
+            502537
+          ],
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. One poison and one disease are removed by 1500 ms. The harness waits a 1600 ms global cooldown after every cast before reading (the 1.4 s offset is that wait, not a delayed first tick); measured from the cast the removals fall at about 3 s and 6 s (0 removed at 1300 ms of read time, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms of read time: a period in (2700, 3200) ms against the stated 3 s.",
+      "variant": "cleanse_1500"
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (still one of each at 4200 ms)",
+      "kind": "dispel_count",
+      "label_suffix": "cleanse_4200",
+      "quote": "every $t1 sec",
+      "cast_spell": 502537,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 4200,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "learns": [
+            502537
+          ],
+          "expected": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. Still one of each at 4200 ms. The harness waits a 1600 ms global cooldown after every cast before reading (the 1.4 s offset is that wait, not a delayed first tick); measured from the cast the removals fall at about 3 s and 6 s (0 removed at 1300 ms of read time, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms of read time: a period in (2700, 3200) ms against the stated 3 s.",
+      "variant": "cleanse_4200"
+    },
+    {
+      "spell": 502537,
+      "name": "Nanobot Cleanser (a second of each is removed by 4500 ms)",
+      "kind": "dispel_count",
+      "label_suffix": "cleanse_4500",
+      "quote": "every $t1 sec",
+      "cast_spell": 502537,
+      "debuffs": [
+        [
+          3,
+          [
+            55095,
+            55078
+          ]
+        ],
+        [
+          4,
+          [
+            2818,
+            25810
+          ]
+        ]
+      ],
+      "trials": 1,
+      "wait_ms": 4500,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "learns": [
+            502537
+          ],
+          "expected": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. A second of each is removed by 4500 ms. The harness waits a 1600 ms global cooldown after every cast before reading (the 1.4 s offset is that wait, not a delayed first tick); measured from the cast the removals fall at about 3 s and 6 s (0 removed at 1300 ms of read time, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms of read time: a period in (2700, 3200) ms against the stated 3 s.",
+      "variant": "cleanse_4500"
+    },
+    {
+      "spell": 524834,
+      "name": "Beacon Charging (teaches Overcharge)",
+      "kind": "metric_delta",
+      "variant": "teaches_overcharge",
+      "label_suffix": "teaches_overcharge",
+      "quote": "Teaches Overcharge and Beacons now have Overcharge effects which can be activated by healing them with Repair Shot or using Overcharge.",
+      "trigger_spell": 60235,
+      "gate_spell": 524834,
+      "target": "caster",
+      "cast_in_before": false,
+      "specialization": 51,
+      "unlearn_after_specialization": [
+        524834,
+        524835
+      ],
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 524835
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "524834 is the level-30 automatic passive of Tinker specialization 51 that teaches 524835 (AscensionTaughtAbilityData.h:46 { 28, 51, 30, 524834, 524835 }). Switches to specialization 51, unlearns [524834, 524835] so the control reads knows_spell(524835) == 0, then learns 524834 between phases: knows_spell(524835) == 1. Only the teaching half of the clause; the Repair Shot activation route is not read here."
+    },
+    {
+      "spell": 524834,
+      "name": "Overcharge (all active Beacons are overcharged)",
+      "kind": "metric_delta",
+      "variant": "overcharge_all",
+      "label_suffix": "overcharge_all",
+      "quote": "Teaches Overcharge and Beacons now have Overcharge effects",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        801801
+      ],
+      "target": "caster",
+      "setup_casts": [
+        801801,
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "Overcharge 524835 casts Overcharge: Restorative Beacon 560710 from each active Restorative Beacon (entry 50037) onto allies within 15 yd, only with Beacon Charging 524834 (AscensionTinkerSummons.cpp:209 returns early without it). Each phase builds two Restorative Beacons (3 shared charges, the pool recharges during expire_ms) and casts Overcharge; the caster, the only ally in range, reads 0 heals of 560710 from beacons before the gate is learned and 2 after (one per beacon)."
+    },
+    {
+      "spell": 524834,
+      "name": "Overcharge (each Beacon has its own Overcharge effect)",
+      "kind": "metric_delta",
+      "variant": "overcharge_refer",
+      "label_suffix": "overcharge_refer",
+      "quote": "Overcharge effects which can be activated by healing them with Repair Shot",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        801801
+      ],
+      "target": "caster",
+      "setup_casts": [
+        801801,
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "Overcharge 524835 casts Overcharge: Restorative Beacon 560710 from each active Restorative Beacon (entry 50037) onto allies within 15 yd, only with Beacon Charging 524834 (AscensionTinkerSummons.cpp:209 returns early without it). Each phase builds two Restorative Beacons (3 shared charges, the pool recharges during expire_ms) and casts Overcharge; the caster, the only ally in range, reads 0 heals of 560710 from beacons before the gate is learned and 2 after (one per beacon)."
+    },
+    {
+      "spell": 524834,
+      "name": "Overcharge (a Beacon can only be Overcharged once)",
+      "kind": "metric_delta",
+      "variant": "overcharge_once",
+      "label_suffix": "overcharge_once",
+      "quote": "Active Beacons can only be Overcharged once.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        801801
+      ],
+      "target": "caster",
+      "setup_casts": [
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 524835,
+          "delay_ms": 1600,
+          "target": "caster"
+        }
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "Overcharge casts 560711 on the beacon it overcharges and skips a beacon that has it (AscensionTinkerSummons.cpp:209-212; 524835 ExcludeTargetAuraSpell 560711). Each phase builds one Restorative Beacon and casts Overcharge, the after phase a second time 1600 ms apart after the gate: the beacon's Overcharge heal 560710 on the caster counts 1, not 2."
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (caster Intellect +10%)",
+      "kind": "metric_delta",
+      "variant": "caster_int",
+      "label_suffix": "caster_int",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "stat",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 68,
+      "expected": 74.8,
+      "expected_ratio": 1.1,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. Caster Intellect (stat 3) read before and after learning 560742: reference 68 (class file reference_stats), ratio 1.10 within 0.02."
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (caster melee hit +100)",
+      "kind": "metric_delta",
+      "variant": "caster_hit",
+      "label_suffix": "caster_hit",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. melee_hit_chance read before and after learning 560742: +100."
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (caster spell hit +100)",
+      "kind": "metric_delta",
+      "variant": "caster_spell_hit",
+      "label_suffix": "caster_spell_hit",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. spell_hit_chance read before and after learning 560742: +100."
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (pet Intellect +10%)",
+      "kind": "metric_delta",
+      "variant": "pet_int",
+      "label_suffix": "pet_int",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "owned_creature_stat",
+      "fields": {
+        "entry": 500481,
+        "stat": 3
+      },
+      "before_expected": 48,
+      "expected": 54.78,
+      "expected_ratio": 1.1413,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. ZIGGI-6K (500481) is summoned in both phases and its Intellect read before and after learning 560742. Model from the code: the pet's Intellect is its template base plus 0.3 x the owner's Intellect (AscensionTinkerSummons.cpp:103-109, only the owner share follows the owner), and the pet carries its own 560742 (:129-134). Owner Intellect 68 -> 74 (read in caster_int) shifts the pet by 0.3 x 6 = 1.8, then the pet's own +10% applies: (48 + 1.8) x 1.1 = 54.78, ratio 1.1413 within 0.02. Without the pet's own aura the reading would be 49.8 (ratio 1.04), excluded. Before reading 48 measured in the first run of this entry (the template base is not stated in the tooltip). The design's 1.21 assumed the whole pet Intellect follows the owner, which the code does not do.",
+      "learn": [
+        524840
+      ],
+      "cast_power": 1700,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000
+    },
+    {
+      "spell": 560742,
+      "name": "Inventor's Tool Belt (pet melee hit +100)",
+      "kind": "metric_delta",
+      "variant": "pet_hit",
+      "label_suffix": "pet_hit",
+      "quote": "Increases your and your pet's Intellect by $s1% and you are both now unable to miss your attacks.",
+      "trigger_spell": 60235,
+      "gate_spell": 560742,
+      "target": "caster",
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "owned_creature_melee_hit_chance",
+      "fields": {
+        "entry": 500481
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "observe_source": "560742 Inventor's Tool Belt Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 + 1 = 10 ($s1); Effects[1,2] become MOD_HIT_CHANCE and MOD_SPELL_HIT_CHANCE 100 (AscensionTinkerContracts.cpp:243-252), the unable-to-miss text. ZIGGI-6K (500481) melee hit chance read before and after learning 560742: +100.",
+      "learn": [
+        524840
+      ],
+      "cast_power": 1700,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000
+    },
+    {
+      "spell": 803449,
+      "name": "Nanobot Swarm (control: without the swarm Scrap Shot gives the caster threat)",
+      "kind": "metric_delta",
+      "variant": "swarm_control",
+      "label_suffix": "swarm_control",
+      "quote": "All threat generated by you is redirected to the target.",
+      "trigger_spell": 500561,
+      "learn": [
+        500561
+      ],
+      "target": "dummy",
+      "trigger_only_after": true,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "target_reaction": 1,
+      "cast_power": 1740,
+      "dummy_distance": 10,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "Control for threat_none_left: Scrap Shot 500561 cast alone at the defensive dummy leaves the caster with at least 1 threat."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas ticks six times in its 10 s: the initial period plus five)",
+      "kind": "metric_delta",
+      "variant": "gas_tick_count",
+      "label_suffix": "gas_tick_count",
+      "quote": "Critical strikes with Zap! now apply Rejuvenating Gas",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706255,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "706255 DurationIndex 1 = 10000 ms, Amplitude 2000 ms (5 periods) and SPELL_ATTR5_EXTRA_INITIAL_PERIOD (AttributesEx5 512, Spell.dbc): one extra tick at application, 6 heals of 706255 on the ally in the window after a forced critical Zap! (805306 learned) and 0 before."
+    },
+    {
+      "spell": 803449,
+      "name": "Nanobot Swarm (the caster's threat lands on the ally)",
+      "kind": "metric_delta",
+      "variant": "threat_to_ally",
+      "label_suffix": "threat_to_ally",
+      "quote": "All threat generated by you is redirected to the target.",
+      "trigger_spell": 803449,
+      "learn": [
+        803449,
+        500561
+      ],
+      "target": "ally",
+      "trigger_only_after": true,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "threat",
+      "fields": {
+        "target": "ally"
+      },
+      "target_reaction": 1,
+      "cast_power": 1740,
+      "dummy_distance": 10,
+      "after_trigger_casts": [
+        {
+          "spell": 500561,
+          "delay_ms": 1600,
+          "target": "dummy"
+        }
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "803449 Effect[2] aura 130 REDIRECT_THREAT BasePoints 99 + 1 = 100 on TARGET_UNIT_TARGET_ALLY (Spell.dbc), AscensionTinkerAuras.cpp:47-48 RegisterRedirectThreat 100. The grouped ally holds the swarm; the caster then hits the defensive dummy with Scrap Shot 500561 1600 ms later: the dummy's threat list holds the ally with at least 1 threat, which only the redirect can give it (the ally attacks nothing)."
+    },
+    {
+      "spell": 803449,
+      "name": "Nanobot Swarm (no threat stays on the caster)",
+      "kind": "metric_delta",
+      "variant": "threat_none_left",
+      "label_suffix": "threat_none_left",
+      "quote": "All threat generated by you is redirected to the target.",
+      "trigger_spell": 803449,
+      "learn": [
+        803449,
+        500561
+      ],
+      "target": "ally",
+      "trigger_only_after": true,
+      "cast_in_before": false,
+      "measure_actor": "dummy",
+      "metric": "threat",
+      "fields": {
+        "target": "caster"
+      },
+      "target_reaction": 1,
+      "cast_power": 1740,
+      "dummy_distance": 10,
+      "after_trigger_casts": [
+        {
+          "spell": 500561,
+          "delay_ms": 1600,
+          "target": "dummy"
+        }
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "observe_source": "803449 Effect[2] aura 130 REDIRECT_THREAT BasePoints 99 + 1 = 100 on TARGET_UNIT_TARGET_ALLY (Spell.dbc), AscensionTinkerAuras.cpp:47-48 RegisterRedirectThreat 100. Same flow; the dummy's threat of the caster reads 0 after the Scrap Shot: all of it (100%) was redirected."
+    },
+    {
+      "spell": 805305,
+      "name": "Combat Symbiosis (each attack of the ally spends one of 20 charges)",
+      "kind": "metric_delta",
+      "variant": "charges_per_attack",
+      "label_suffix": "charges_per_attack",
+      "quote": "or 20 attacks.",
+      "trigger_spell": 805305,
+      "target": "ally",
+      "trigger_only_after": true,
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "cast_power": 1740,
+      "select_dummy": true,
+      "dummy_distance": 10,
+      "metric": "aura_charges",
+      "fields": {
+        "spell": 805305,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 18,
+      "tolerance": 0,
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 28,
+        "ally_attacks": [
+          {
+            "spell": 500561,
+            "power": 1740,
+            "source": "Scrap Shot 500561, a direct ranged attack of the Tinker ally"
+          },
+          {
+            "spell": 500561,
+            "power": 1740,
+            "source": "Scrap Shot 500561, a direct ranged attack of the Tinker ally"
+          }
+        ]
+      },
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805305 Combat Symbiosis lasts 15 s or 20 attacks: ProcCharges is normalized to 20 (AscensionTinkerCombatSymbiosis.cpp:43-46). The grouped Tinker ally makes two Scrap Shot attacks after the cast; aura_charges of 805305 (caster-owned) reads 0 without the cast and 20 - 2 = 18 after. A triggered heal must not spend a charge: 17 or fewer is read before any defect call."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas restores 15% of the critical Zap! per tick)",
+      "kind": "metric_delta",
+      "variant": "gas_ticks",
+      "label_suffix": "gas_ticks",
+      "quote": "Critical strikes with Zap! now apply Rejuvenating Gas",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 706255,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 681298,
+          "target": "ally"
+        },
+        "increments": true
+      },
+      "before_expected": 0,
+      "expected": 0.9,
+      "tolerance": 0.02,
+      "wait_ms": 10500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "805306 applies Rejuvenating Gas 706255 on a critical Zap! (AscensionTinkerAbilities.cpp:267-270): 706255 DurationIndex 1 = 10000 ms, Amplitude 2000 ms = 5 periods plus the extra initial tick of SPELL_ATTR5_EXTRA_INITIAL_PERIOD (AttributesEx5 512) = 6 ticks, each 15% of the shot (tooltip: restores 15% of the value of the shot as health every $706255t1 sec for $706255d). Zap! 681298 is forced critical and cast at a half-health ally; the ticks of 706255 on the ally divided by the shot's own heal read 6 x 0.15 = 0.90 after learning 805306 and 0 before."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (a grouped ally interacts and is charged)",
+      "kind": "metric_delta",
+      "variant": "ally_interact",
+      "label_suffix": "ally_interact",
+      "quote": "that allies can interact with once to replenish",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 570716
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello gives a grouped interacting player Charged Battery 570716 (AscensionTinkerSummons.cpp:623-642). The ally 3 yd from the station reads 0 applications of 570716 while ungrouped (before phase) and 1 after the same interaction once grouped with the Tinker."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the interaction charges the ally's battery)",
+      "kind": "metric_delta",
+      "variant": "run_and_charge",
+      "label_suffix": "run_and_charge",
+      "quote": "Applies Depleting Battery to party and raid members",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 570716
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello gives a grouped interacting player Charged Battery 570716 (AscensionTinkerSummons.cpp:623-642). The ally 3 yd from the station reads 0 applications of 570716 while ungrouped (before phase) and 1 after the same interaction once grouped with the Tinker."
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the pet is healed 15% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "pet_share_health",
+      "label_suffix": "pet_share_health",
+      "quote": "direct damage or healing done by you now restores health and mana to your pet",
+      "trigger_spell": 500561,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500561
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 500561,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.01,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705817 Self-Sustaining Technology (AscensionTinkerEvents.cpp:221-229): a direct damage event of the player copies 561267 to the permanent pet with value CalculatePct(damage + healing, 707698 Effect[0] BasePoints 14 + 1 = 15 = $707698s1) as health and gives the same value as mana (AscensionTinker.cpp:247-251, EnergizeBySpell 561267). ZIGGI-6K (524840) is summoned in both phases; Scrap Shot 500561 at the dummy; the pet's heals of 561267 divided by the Scrap Shot damage 500561 read 0 without 705817 (before) and 0.15 with it (CalculatePct truncation, within 0.01)."
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the pet gains mana worth 15% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "pet_share_mana",
+      "label_suffix": "pet_share_mana",
+      "quote": "direct damage or healing done by you now restores health and mana to your pet",
+      "trigger_spell": 500561,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500561
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true,
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 500561,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.01,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705817 Self-Sustaining Technology (AscensionTinkerEvents.cpp:221-229): a direct damage event of the player copies 561267 to the permanent pet with value CalculatePct(damage + healing, 707698 Effect[0] BasePoints 14 + 1 = 15 = $707698s1) as health and gives the same value as mana (AscensionTinker.cpp:247-251, EnergizeBySpell 561267). Same flow reading the mana energize of 561267 on the pet: 0 before, 0.15 of the Scrap Shot damage after."
+    },
+    {
+      "spell": 560785,
+      "name": "Graftbolts (an effective heal can grant the pet Graftbolts)",
+      "kind": "metric_delta",
+      "variant": "graftbolts_effective",
+      "label_suffix": "graftbolts_effective",
+      "quote": "Effective healing done now has a $h% chance to grant your mechanical pet Graftbolts",
+      "trigger_spell": 574152,
+      "gate_spell": 560785,
+      "learn": [
+        524840,
+        574152
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 500481,
+        "spell": 808008,
+        "cumulative": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1,
+          2000000000
+        ]
+      },
+      "after_at_least": 1,
+      "observe_source": "560785 Graftbolts proc: the pet casts 808008 on an effective heal by the player (AscensionTinkerEvents.cpp:196 PetCast, Events.cpp:95 GetEffectiveHeal; 560785 ProcChance 25, spell_proc Chance 100 so only the script roll applies). Thirty Repair Shot 574152 casts at the ally in each phase (mana reset before each); P(no proc in 30 at 25%) = 0.75^30 = 1.8e-4. The ally holds 1 health of 2000000000, every heal is effective: the pet's casts of 808008 read 0 before learning 560785 and at least 1 after (the rate itself is not read here)."
+    },
+    {
+      "spell": 560785,
+      "name": "Graftbolts (overhealing does not grant the pet Graftbolts)",
+      "kind": "metric_delta",
+      "variant": "graftbolts_overheal",
+      "label_suffix": "graftbolts_overheal",
+      "quote": "Effective healing done now has a $h% chance to grant your mechanical pet Graftbolts",
+      "trigger_spell": 574152,
+      "gate_spell": 560785,
+      "learn": [
+        524840,
+        574152
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 500481,
+        "spell": 808008,
+        "cumulative": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        }
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "tolerance": 0,
+      "observe_source": "560785 Graftbolts proc: the pet casts 808008 on an effective heal by the player (AscensionTinkerEvents.cpp:196 PetCast, Events.cpp:95 GetEffectiveHeal; 560785 ProcChance 25, spell_proc Chance 100 so only the script roll applies). Thirty Repair Shot 574152 casts at the ally in each phase (mana reset before each); P(no proc in 30 at 25%) = 0.75^30 = 1.8e-4. The ally stays at full health, every heal is pure overheal (effective heal 0): the pet's casts of 808008 read 0 in both phases."
     }
   ],
   "player_observations": [],
