@@ -3931,6 +3931,398 @@
       "learn": [
         706680
       ]
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 560750 -> Category 13 (SpellChargesCategory.dbc: 3 charges, 15000 ms recharge), shared by all beacons. Spends 3 charges one cast at a time, confirms the 4th is refused, brackets the recharge at 5%."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (shares its charge pool with other Beacons)",
+      "kind": "metric_delta",
+      "variant": "shared_pool",
+      "label_suffix": "shared_pool",
+      "quote": "Shares a cooldown with other Beacons",
+      "learn": [
+        560750,
+        801801
+      ],
+      "trigger_spell": 801801,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 560750
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "SpellCharges.dbc puts all nine beacon spells in Category 13 (3 charges, 15000 ms). Reads the charges of Replenishment Beacon (3) before and after one real cast of Restorative Beacon 801801 (2): the shared pool is spent by another beacon."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 560754 -> Category 13 (SpellChargesCategory.dbc: 3 charges, 15000 ms recharge), shared by all beacons. Spends 3 charges one cast at a time, confirms the 4th is refused, brackets the recharge at 5%."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (shares its charge pool with other Beacons)",
+      "kind": "metric_delta",
+      "variant": "shared_pool",
+      "label_suffix": "shared_pool",
+      "quote": "Shares a cooldown with other Beacons",
+      "learn": [
+        560754,
+        801801
+      ],
+      "trigger_spell": 801801,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 560754
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "SpellCharges.dbc puts all nine beacon spells in Category 13 (3 charges, 15000 ms). Reads the charges of Alarm Beacon (3) before and after one real cast of Restorative Beacon 801801 (2): the shared pool is spent by another beacon."
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (3 charges, 15 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges, 15 sec recharge",
+      "max_charges": 3,
+      "recharge_ms": 15000,
+      "target": "caster",
+      "observe_source": "SpellCharges.dbc row 803802 -> Category 13 (SpellChargesCategory.dbc: 3 charges, 15000 ms recharge), shared by all beacons. Spends 3 charges one cast at a time, confirms the 4th is refused, brackets the recharge at 5%."
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (shares its charge pool with other Beacons)",
+      "kind": "metric_delta",
+      "variant": "shared_pool",
+      "label_suffix": "shared_pool",
+      "quote": "Shares a cooldown with other Beacons",
+      "learn": [
+        803802,
+        801801
+      ],
+      "trigger_spell": 801801,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 803802
+      },
+      "before_expected": 3,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "SpellCharges.dbc puts all nine beacon spells in Category 13 (3 charges, 15000 ms). Reads the charges of Shield Beacon (3) before and after one real cast of Restorative Beacon 801801 (2): the shared pool is spent by another beacon."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (summons beacon 500361 for 10 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500361
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9300,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          9000,
+          9900
+        ],
+        "expired": [
+          10100,
+          11000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560754 Effect[1] SPELL_EFFECT_SUMMON MiscValue 500361, duration 10000 ms (SpellDuration.dbc, $d). Uncast control 0; owned_creature_count(500361) reads 1 inside the stated window and 0 after the +10% bound."
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (summons beacon 55036 for 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 803802,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 55036
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13600,
+          14800
+        ],
+        "expired": [
+          15200,
+          16400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "803802 Effect[1] SPELL_EFFECT_SUMMON MiscValue 55036, duration 15000 ms (SpellDuration.dbc, $d). Uncast control 0; owned_creature_count(55036) reads 1 inside the stated window and 0 after the +10% bound."
+    },
+    {
+      "spell": 707688,
+      "name": "Power Module (casting it ends the other Module on the first ally)",
+      "kind": "metric_delta",
+      "variant": "one_module",
+      "label_suffix": "one_module",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        707688,
+        803663
+      ],
+      "trigger_spell": 707688,
+      "target": "ally2",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803663
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_casts": [
+          803663
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 707688
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Power Module 707688 is cast after the Tinker's 803663; the new Module holds its aura on its own recipient"
+          }
+        ]
+      },
+      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 707688 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 803663 (cast at it as the option's pre-trigger cast) and loses it when 707688 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 803663,
+      "name": "Mana Module (casting it ends the other Module on the first ally)",
+      "kind": "metric_delta",
+      "variant": "one_module",
+      "label_suffix": "one_module",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        707688,
+        803663
+      ],
+      "trigger_spell": 803663,
+      "target": "ally2",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 707688
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_casts": [
+          707688
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803663
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Mana Module 803663 is cast after the Tinker's 707688; the new Module holds its aura on its own recipient"
+          }
+        ]
+      },
+      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 803663 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803663 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 680315,
+      "name": "Greater Power Module (casting it ends the other Module on the first ally)",
+      "kind": "metric_delta",
+      "variant": "one_module",
+      "label_suffix": "one_module",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        680315,
+        803663
+      ],
+      "trigger_spell": 680315,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803663
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_casts": [
+          803663
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 680315
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Greater Power Module 680315 is cast after the Tinker's 803663; the new Module holds its aura on its own recipient"
+          }
+        ]
+      },
+      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 680315 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 803663 (cast at it as the option's pre-trigger cast) and loses it when 680315 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 803665,
+      "name": "Greater Mana Module (casting it ends the other Module on the first ally)",
+      "kind": "metric_delta",
+      "variant": "one_module",
+      "label_suffix": "one_module",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        707688,
+        803665
+      ],
+      "trigger_spell": 803665,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 707688
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_casts": [
+          707688
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803665
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Greater Mana Module 803665 is cast after the Tinker's 707688; the new Module holds its aura on its own recipient"
+          }
+        ]
+      },
+      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 803665 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803665 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
