@@ -598,6 +598,7 @@ assert stable maximums and final levels when testing damage coefficients.
 | `minion_kill` | Player `actor`, `minion` (creature entry), `target` (creature fixture or `summon` id): the actor's living owned creature of that entry deals the target's whole health in direct damage through `Unit::DealDamage`, so the kill credits the minion as the killer. |
 | `select_nearby` | `actor`, `entry`, optional `radius` (default 40): native `CMSG_SET_SELECTION` on the nearest living creature of that entry, as the client sends on clicking it. GM commands that read `ChatHandler::getSelectedCreature()` (`.cast target`, `.cast back`, …) need this first; `attack_nearby` only sends `CMSG_ATTACKSWING` and never selects. |
 | `use_gameobject` | `actor`, `entry`: native use request for the actor's single nearby owned gameobject. |
+| `hook_fish` | Player `actor`, optional `distance` (yards in front, default 3): summon a Fishing Bobber (35591) the actor owns, with a 30 s lifetime, already in its ready state; the next `use_gameobject` entry 35591 runs the native catch in `GameObject::Use`. It skips the Fishing cast and the water check, so a scenario using it does not test either. |
 | `voidportal` | Player `actor`, `op` `force` with `group` and `spawn`, or `op` `roll` with `success`: put the one realm-wide Void Portal on that configured point as a point rotation does, or replace the next proximity roll; the manager is process-global, so the case runs exclusively. |
 | `summon` | Player `actor`, `as`, `entry`, optional `distance` (yards along +x, default 5) and `ai_action` (an integer passed to the creature AI's `DoAction`, for a scripted step such as finishing a boss intro) and `unowned` (`true` summons through the map without a summoner, so the creature is not player-created and is treated like a world spawn): summon a creature into the actor's map and phase under the id `as`. |
 | `bind_nearby` | Player `actor`, `as`, `entry`, optional `radius` (yards, default 60): bind the nearest living creature of that entry in the actor's map and phase under the id `as` without despawning it on teardown. |
@@ -1010,6 +1011,10 @@ and closes its current loot window. `collect_loot` takes `actor`, collects slot 
 quantity reached inventory and records the item/count. It supports ordinary container loot, not quest-only slots.
 `loot_count` and `loot_entry` report the actor's current uncollected item slots and first entry; `loot_received`
 reports the inventory increase from its last successful `collect_loot`. Closed windows return zero slots/entry.
+`loot_unlooted_count` reads the open window's count of items still to collect, the value that decides when the
+loot counts as looted. `loot_source_entry` names the entry of the creature or gameobject whose loot the actor has open
+(0 without one). `fishing_event_armed` is 1 while the actor has a `.fishingevent force` event waiting for its next
+open-water catch.
 The `loot_*` item metrics accept an optional `item` that keeps only the slots holding that item or a level-scaled
 copy of it (entries 4400001 and up). `loot_item_armor` reads the first such slot's armor, and `loot_base_entry`
 names the authored item a copy was made from. `carried_item_level`, `carried_item_required_level` and `carried_item_armor`

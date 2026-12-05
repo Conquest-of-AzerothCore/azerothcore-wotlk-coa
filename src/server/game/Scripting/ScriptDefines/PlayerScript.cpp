@@ -678,6 +678,11 @@ bool ScriptMgr::OnPlayerUpdateFishingSkill(Player* player, int32 skill, int32 zo
     CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_ON_UPDATE_FISHING_SKILL, !script->OnPlayerUpdateFishingSkill(player, skill, zone_skill, chance, roll));
 }
 
+void ScriptMgr::OnPlayerOpenWaterFishingCatch(Player* player, GameObject* bobber, int32 zone_skill)
+{
+    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_OPEN_WATER_FISHING_CATCH, script->OnPlayerOpenWaterFishingCatch(player, bobber, zone_skill));
+}
+
 bool ScriptMgr::OnPlayerCanAreaExploreAndOutdoor(Player* player)
 {
     CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_CAN_AREA_EXPLORE_AND_OUTDOOR, !script->OnPlayerCanAreaExploreAndOutdoor(player));

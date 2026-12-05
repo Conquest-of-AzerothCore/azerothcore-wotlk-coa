@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "name": "Fishing events: a forced rare pool appears, outlives the bobber and turns nearby catches into pool catches",
+  "contract": [
+    "A rare pool event raises its fishing hole at the bobber for the event's duration and announces it.",
+    "The pool stays after the bobber that raised it is looted and gone.",
+    "A catch within 20 yards of a fishing hole is a native pool catch, which never triggers an open-water fishing event, even an armed one.",
+    "`.fishingevent force pool` accepts only fishing holes (gameobject type 25).",
+    "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 10,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 75/75 makes every Elwynn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no School of Tastyfish is near Goldshire",
+      "actor": "angler",
+      "metric": "nearby_gameobject_count",
+      "entry": 180248,
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "DISCRIMINATING: a gameobject that is not a fishing hole is refused as a pool",
+      "actor": "angler",
+      "command": ".fishingevent force pool 35591 60",
+      "rejected": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the refused pool armed nothing",
+      "actor": "angler",
+      "metric": "fishing_event_armed",
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force pool 180248 60"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the angler is told a pool appeared",
+      "actor": "angler",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 0,
+      "text": "appears nearby",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a School of Tastyfish (180248) appears",
+      "actor": "angler",
+      "metric": "nearby_gameobject_count",
+      "entry": 180248,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pool outlives the looted bobber",
+      "actor": "angler",
+      "metric": "nearby_gameobject_count",
+      "entry": 180248,
+      "equals": 1
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force hostile 735 60"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler",
+      "distance": 3
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the catch opened the School of Tastyfish loot",
+      "actor": "angler",
+      "metric": "loot_source_entry",
+      "equals": 180248
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a catch inside the pool's 20 yards is a pool catch and pulls nothing",
+      "actor": "angler",
+      "metric": "nearby_creature_count",
+      "entry": 735,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pool catch never reached the open-water event, so the hostile pull stays armed",
+      "actor": "angler",
+      "metric": "fishing_event_armed",
+      "equals": 1
+    }
+  ]
+}

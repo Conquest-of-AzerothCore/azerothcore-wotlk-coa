@@ -484,6 +484,18 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(owner=owner), self.assertRaisesRegex(ValueError, 'owner needs a player'):
                 run.validate(self.scenario)
 
+    def test_hook_fish_takes_a_player_and_an_optional_distance(self):
+        step = {'action': 'hook_fish', 'actor': 'caster'}
+        self.scenario['steps'].append(step)
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        step['distance'] = 4
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        for change in ({'entry': 35591}, {'distance': 21}, {'actor': 'target'}):
+            invalid = copy.deepcopy(self.scenario)
+            invalid['steps'][-1].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                run.validate(invalid)
+
     def test_nearby_gameobjects_take_one_entry_or_a_list(self):
         use = {'action': 'use_nearby_gameobject', 'actor': 'caster', 'entries': [710014, 710015, 710016]}
         count = {'action': 'assert', 'actor': 'caster', 'metric': 'nearby_gameobject_count',

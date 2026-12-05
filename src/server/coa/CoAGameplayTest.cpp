@@ -34,6 +34,7 @@
 #include "CoADungeonSpellDamage.h"
 #include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
+#include "CoAFishingEvents.h"
 #include "CoAPtrCharacterCopy.h"
 #include "Config.h"
 #include "Creature.h"
@@ -5228,6 +5229,10 @@ private:
         }
         if (metric == "loot_received")
             return _actors.at(step.get<std::string>("actor")).lootReceived;
+        if (metric == "loot_source_entry")
+            return player->GetLootGUID().GetEntry();
+        if (metric == "fishing_event_armed")
+            return CoAFishingEvents::IsArmed(player->GetGUID());
         if (metric == "voidportal_group")
             return double(Ascension::VoidPortal::ActiveGroupForTest());
         if (metric == "spawn_display")
@@ -5719,7 +5724,7 @@ private:
             }
             return offered;
         }
-        if (metric == "loot_count" || metric == "loot_entry" || metric == "loot_gold" ||
+        if (metric == "loot_count" || metric == "loot_entry" || metric == "loot_gold" || metric == "loot_unlooted_count" ||
             metric == "loot_required_level" || metric == "loot_item_level" || metric == "loot_base_entry" ||
             metric == "loot_item_armor" || metric == "loot_gear_item_level")
         {
@@ -5744,6 +5749,8 @@ private:
                 return 0;
             if (metric == "loot_gold")
                 return window->gold;
+            if (metric == "loot_unlooted_count")
+                return window->unlootedCount;
             uint32 count = 0;
             auto const wanted = step.get_optional<uint32>("item");
             for (LootItem const& item : window->items)
@@ -10031,6 +10038,20 @@ private:
                 player->GetPositionY() + distance * std::sin(angle), player->GetPositionZ(), angle, 0.0f, 0.0f, 0.0f,
                 0.0f, step.get<uint32>("duration_s", 300));
             Require(object != nullptr, "Gameobject summon failed");
+        }
+        else if (action == "hook_fish")
+        {
+            uint32 constexpr FishingBobber = 35591;
+            Require(OwnedGameObjects(player, FishingBobber).empty(), "The player already owns a fishing bobber");
+            float const distance = step.get<float>("distance", 3.0f);
+            float const angle = player->GetOrientation();
+            GameObject* bobber = player->SummonGameObject(FishingBobber,
+                player->GetPositionX() + distance * std::cos(angle), player->GetPositionY() + distance * std::sin(angle),
+                player->GetPositionZ(), angle, 0.0f, 0.0f, 0.0f, 0.0f, 30);
+            Require(bobber != nullptr && bobber->GetGoType() == GAMEOBJECT_TYPE_FISHINGNODE,
+                "Fishing bobber summon failed");
+            bobber->SetLootState(GO_READY);
+            record.put("result", "bobber ready; use_gameobject 35591 runs the catch");
         }
         else if (action == "loot_gameobject")
         {
