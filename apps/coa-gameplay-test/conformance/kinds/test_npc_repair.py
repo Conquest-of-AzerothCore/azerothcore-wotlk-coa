@@ -4,7 +4,7 @@ from behaviours import behaviour_scenario
 from compare import judge_behaviour
 from profile import CASTER, DBC_DIR, load_fixture_class_file
 import run
-from test_behaviours import FakeRun, base_verdict
+from test_behaviours import WAR_MODE_RULESET, FakeRun, base_verdict, rulesets_before_pvp
 from values import ALLY
 
 
@@ -31,6 +31,8 @@ class NpcRepairTests(unittest.TestCase):
                                     'enemy with 50261 worn': '23', 'enemy with 50261 after': '23'})
         repairs = [step for step in scenario['steps'] if step['action'] == 'repair_at']
         self.assertEqual([step['actor'] for step in repairs], [CASTER, CASTER, ALLY, 'enemy'])
+        self.assertEqual(rulesets_before_pvp(scenario['steps']),
+                         [(CASTER, WAR_MODE_RULESET), ('enemy', WAR_MODE_RULESET)])
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_a_repair_the_enemy_gets_alerts(self):

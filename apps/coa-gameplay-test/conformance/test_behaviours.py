@@ -8804,6 +8804,7 @@ class TakenHitScenarioTests(unittest.TestCase):
         self.assertNotIn(STRIKER, [creature['id'] for creature in scenario['creatures']])
         self.assertEqual(scenario['location'], TAKEN_HIT_PVP_LOCATION)
         self.assertEqual(sorted(step['actor'] for step in steps if step['action'] == 'pvp'), [CASTER, STRIKER])
+        self.assertEqual(rulesets_before_pvp(steps), [(CASTER, WAR_MODE_RULESET), (STRIKER, WAR_MODE_RULESET)])
         self.assertIn({'action': 'learn', 'actor': STRIKER, 'spell': 92559},
                       [{key: step[key] for key in ('action', 'actor', 'spell') if key in step} for step in steps])
         strikes = [step for step in steps if step['action'] == 'cast' and step['actor'] == STRIKER]
@@ -9402,6 +9403,16 @@ def r1a_entry(spell: int, kind: str, suffix: str = '') -> dict:
 
 def set_aura_indices(steps: list[dict], spell: int) -> list[int]:
     return [index for index, step in enumerate(steps) if step['action'] == 'set_aura' and step['spell'] == spell]
+
+
+WAR_MODE_RULESET = [(9931032, 0), (1004019, 0), (1004119, 1)]
+
+
+def rulesets_before_pvp(steps: list[dict]) -> list[tuple[str, list[tuple[int, int]]]]:
+    return [(step['actor'], [(earlier['spell'], earlier['stacks']) for earlier in steps[:index]
+                             if earlier['action'] == 'set_aura' and earlier['actor'] == step['actor']
+                             and earlier['spell'] in (9931032, 1004019, 1004119)])
+            for index, step in enumerate(steps) if step['action'] == 'pvp']
 
 
 def cast_indices(steps: list[dict], spell: int) -> list[int]:
@@ -10695,10 +10706,20 @@ class EnemyPlayerMetricDeltaTests(unittest.TestCase):
         pvp = [index for index, step in enumerate(steps) if step['action'] == 'pvp']
         cast = cast_indices(steps, 801205)[0]
         self.assertEqual([steps[index]['actor'] for index in pvp], [CASTER, 'enemy'])
+        self.assertEqual(rulesets_before_pvp(steps), [(CASTER, WAR_MODE_RULESET), ('enemy', WAR_MODE_RULESET)])
         self.assertLess(pvp[-1], cast)
         self.assertEqual(steps[cast]['target'], 'enemy')
         self.assertTrue(all(step['actor'] == 'enemy' for step in steps
                             if step.get('label', '').startswith('801205 aura')))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_the_enemy_helper_is_put_in_war_mode_before_its_pvp_step(self):
+        entry = next(entry for entry in load_fixture_class_file(23)['behaviours']
+                     if entry['spell'] == 503640 and entry.get('label_suffix') == 'cured')
+        scenario, _ = metric_delta_scenario(load_fixture_class_file(23), metric_delta_spec(entry))
+        run.validate(scenario)
+        self.assertEqual(dict(rulesets_before_pvp(scenario['steps'])),
+                         {CASTER: WAR_MODE_RULESET, 'enemy': WAR_MODE_RULESET, 'enemy_helper': WAR_MODE_RULESET})
 
     def test_an_enemy_target_without_a_race_is_refused(self):
         entry = {**r1a_entry(801205, 'metric_delta', 'sleep_player')}
