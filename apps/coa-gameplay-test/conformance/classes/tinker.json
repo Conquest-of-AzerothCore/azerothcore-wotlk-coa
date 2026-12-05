@@ -1938,6 +1938,198 @@
       "void_on_cast_failure": true,
       "observe_source": "504521 Effect[0] EffectAmplitude 1500 ms (Spell.dbc, $504521t1 = 1.5 sec): the live Living Flame aura on the dummy reads 1500 ms after the cast with the passive and 0 (absent) without. The damage value is measured by the C0 data label.",
       "gate_spell": 504523
+    },
+    {
+      "spell": 706680,
+      "name": "Junkyard Loiter (Lesser Sticky Bomb after 803444)",
+      "kind": "metric_delta",
+      "variant": "bomb_combustion",
+      "label_suffix": "bomb_combustion",
+      "quote": "When you deal damage with Mechsuit: Laser Beam or Mechsuit: Combustion you now launch a Lesser Sticky Bomb on each target struck.",
+      "trigger_spell": 803444,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500612,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706680 tooltip: damage by Mechsuit: Laser Beam 807291 or Combustion 803444 launches Lesser Sticky Bomb 500612 on the target struck (Effect[0] aura 42 trigger 500612): in the suit (801384 set, Scrap 100) a real 803444 cast at the dummy leaves 500612 on it (1 stack) and none without the passive."
+    },
+    {
+      "spell": 706680,
+      "name": "Junkyard Loiter (Lesser Sticky Bomb after 807291)",
+      "kind": "metric_delta",
+      "variant": "bomb_laser",
+      "label_suffix": "bomb_laser",
+      "quote": "When you deal damage with Mechsuit: Laser Beam or Mechsuit: Combustion you now launch a Lesser Sticky Bomb on each target struck.",
+      "trigger_spell": 807291,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500612,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706680 tooltip: damage by Mechsuit: Laser Beam 807291 or Combustion 803444 launches Lesser Sticky Bomb 500612 on the target struck (Effect[0] aura 42 trigger 500612): in the suit (801384 set, Scrap 100) a real 807291 cast at the dummy leaves 500612 on it (1 stack) and none without the passive."
+    },
+    {
+      "spell": 500612,
+      "name": "Lesser Sticky Bomb (sticks 3 sec)",
+      "kind": "metric_delta",
+      "variant": "stick_period",
+      "label_suffix": "stick_period",
+      "quote": "Throws a bomb that sticks to the enemy for $t2 sec.",
+      "gate_spell": 706680,
+      "trigger_spell": 807291,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 500612,
+        "effect": 1,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3000,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500612 Effect[1] aura 23 EffectAmplitude 3000 ms ($t2 = 3 sec, Spell.dbc): the live Lesser Sticky Bomb aura on the dummy reads 3000 ms 500 ms after a real Mechsuit: Laser Beam 807291 cast (Junkyard Loiter 706680 launches the bomb; casting 500612 directly leaves no aura in the harness) (uncast read 0).",
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        706680
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 500612,
+      "name": "Lesser Sticky Bomb (explodes after 3 sec)",
+      "kind": "metric_delta",
+      "variant": "stick_explosion",
+      "label_suffix": "stick_explosion",
+      "quote": "Throws a bomb that sticks to the enemy for $t2 sec.",
+      "gate_spell": 706680,
+      "trigger_spell": 807291,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803639,
+        "target": "dummy",
+        "school_mask": 4
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4000,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 1,
+      "expire_ms": 500,
+      "observe_source": "500612 sticks for $t2 = 3 sec (EffectAmplitude[1] 3000, read by stick_period): after a real Mechsuit: Laser Beam cast with Junkyard Loiter (spell penetration on; the bomb is on the dummy from about 1.5 s, probes: absent at 0.4 s, present 1.5 to 4.6 s), the explosion 803639 has not hit the dummy 4000 ms after the cast (0) and has hit once 5500 ms after it (1; also 1 at 8000 ms). The explosion's inner cast 560790 is refused DONT_REPORT 27 in the harness, so no void_on_cast_failure. A direct cast of 500612 leaves no aura in the harness.",
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        706680
+      ]
     }
   ],
   "player_observations": [],
