@@ -462,13 +462,14 @@ namespace
                 Position const spot = target->GetPosition();
                 std::vector<Player*> hit = Players(me, [&](Player* x)
                 {
-                    return x->IsWithinDist3d(&spot, SETIS_METEOR_RADIUS);
+                    return x->IsWithinDist3d(&spot, SETIS_METEOR_RADIUS) &&
+                        !x->IsImmunedToDamage(SPELL_SCHOOL_MASK_FIRE);
                 });
                 if (hit.empty())
                     return;
                 int32 const total = std::min(SETIS_METEOR_SOLO + SETIS_METEOR_PER_EXTRA * int32(hit.size() - 1),
                     SETIS_METEOR_CAP);
-                uint32 const share = uint32(total * _damage / hit.size());
+                uint32 const share = uint32(total / hit.size());
                 for (Player* p : hit)
                     SpellDamage(me, p, SPELL_METEOR, share, SPELL_SCHOOL_MASK_FIRE);
             }
