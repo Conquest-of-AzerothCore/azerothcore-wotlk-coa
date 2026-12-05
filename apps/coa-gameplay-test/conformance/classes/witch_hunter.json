@@ -7737,8 +7737,8 @@
       "effect": 0,
       "variant": "noctis_blade",
       "label_suffix": "noctis_blade",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
-      "expected": 1.3,
+      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
+      "expected": 1.5,
       "observe_spell": 680615,
       "cast_power": 120,
       "target_auras": [
@@ -7769,7 +7769,7 @@
       "critical": false,
       "trials": 100,
       "parts": 6,
-      "expected_source": "Streamed text and ApplyContracts set 707067 EffectBasePoints[0] = 29 (+ DieSides 1 = 30): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 3 (SPELLMOD_EFFECT1), with class mask (0, 0x10000000, 0), Shadow Brand 680517's SpellFamilyFlags[1]: it raises Shadow Brand 680517 Effect[0] (aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, class mask (0, 64, 0), the caster's Noctis Blade), so the Branded target takes +30% from the caster's Noctis Blade. Non-critical Noctis Blade 680615 hits on the dummy carrying Shadow Brand 680517 (harness set_aura, a precondition fixture in both arms, not the claim's subject) without the talent (control) and with 707067 learned (treatment): expected mean ratio 1.3. Noctis Blade costs 7% of base mana (120 mana, cast_power) and beeg spellpen 823764 is set on the caster in both arms (precondition fixture), as the Wide Swings 681098 and Clinch Fighting 680492 entries."
+      "expected_source": "$s1 = 50 (707067 EffectBasePoints[0] 49 + 1): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 3 (SPELLMOD_EFFECT1), with class mask (0, 0x10000000, 0), Shadow Brand 680517's SpellFamilyFlags[1]: it raises Shadow Brand 680517 Effect[0] (aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, class mask (0, 64, 0), the caster's Noctis Blade), so the Branded target takes +50% from the caster's Noctis Blade; the class script no longer adds a second x1.5 to the hit (it read 2.246 / 2.248 in the c7 Black Knight pair, D-89). Non-critical Noctis Blade 680615 hits on the dummy carrying Shadow Brand 680517 (harness set_aura, a precondition fixture in both arms, not the claim's subject) without the talent (control) and with 707067 learned (treatment): expected mean ratio 1.5. Noctis Blade costs 7% of base mana (120 mana, cast_power) and beeg spellpen 823764 is set on the caster in both arms (precondition fixture), as the Wide Swings 681098 and Clinch Fighting 680492 entries."
     },
     {
       "spell": 707067,
@@ -7777,7 +7777,7 @@
       "kind": "metric_delta",
       "variant": "consumes_brand",
       "label_suffix": "consumes_brand",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
+      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
       "expected": 0,
       "before_expected": 1,
       "trigger_spell": 680615,
@@ -8073,7 +8073,7 @@
       "effect": 0,
       "variant": "noctis_blade_no_brand",
       "label_suffix": "noctis_blade_no_brand",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
+      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
       "expected": 1.0,
       "observe_spell": 680615,
       "cast_power": 120,
@@ -8104,7 +8104,7 @@
     {
       "spell": 707067,
       "kind": "metric_delta",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
+      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
       "trigger_spell": 802277,
       "target": "caster",
       "measure_actor": "dummy",
@@ -8135,7 +8135,7 @@
     {
       "spell": 707067,
       "kind": "metric_delta",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
+      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
       "trigger_spell": 802277,
       "target": "caster",
       "measure_actor": "dummy",
@@ -11867,9 +11867,9 @@
       "label_suffix": "leech_base",
       "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
       "before_expected": 0,
-      "expected": 355,
-      "after_at_least": 355,
-      "after_at_most": 393,
+      "expected": 284,
+      "after_at_least": 284,
+      "after_at_most": 314,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -11896,7 +11896,7 @@
         "spell": 520278,
         "target": "dummy"
       },
-      "observe_source": "Shadowstorm 520278 Effect[0] SCHOOL_DAMAGE, EffectBasePoints 349 + 1 = 350, whose tooltip token reads 373.801 at the reference stats (0.3 x spell power 0, 0.1 x attack power 282); the hit lies inside the G-19 band of 5 percent of 373.801 (355..393). A real Desecrate 681211 cast casts Shadowstorm on the caster while 520277 is held (AscensionWitchHunterAbilities.cpp:113-114); before 520277 is learned no 520278 hit lands (control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are set on the caster (harness set_aura, precondition fixtures, not the claim's subject).",
+      "observe_source": "Shadowstorm 520278 Effect[0] SCHOOL_DAMAGE, EffectBasePoints 279 + 1 = 280 (ApplyContracts, -20% from 350), whose streamed tooltip reads 299.041 at the reference stats (0.24 x spell power 0, 0.08 x attack power 282); the hit lies inside the G-19 band of 5 percent of 299.041 (284..314). A real Desecrate 681211 cast casts Shadowstorm on the caster while 520277 is held (AscensionWitchHunterAbilities.cpp); before 520277 is learned no 520278 hit lands (control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are set on the caster (harness set_aura, precondition fixtures, not the claim's subject).",
       "cast_in_before": false
     },
     {
@@ -11907,9 +11907,9 @@
       "label_suffix": "leech_power",
       "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
       "before_expected": 0,
-      "expected": 6055,
-      "after_at_least": 6055,
-      "after_at_most": 6693,
+      "expected": 4844,
+      "after_at_least": 4844,
+      "after_at_most": 5354,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -11937,7 +11937,7 @@
         "target": "dummy"
       },
       "player_spell_power": 20000,
-      "observe_source": "As the base entry with spell power held at 20000 (the player fixture, a precondition): the tooltip adds 0.3 x spell power, 6000, so the hit lies in 5% of 6373.801 (6055..6693).",
+      "observe_source": "As the base entry with spell power held at 20000 (the player fixture, a precondition): the reduced formula adds 0.24 x spell power, 4800, so the hit lies in 5% of 5099.041 (4844..5354).",
       "cast_in_before": false
     },
     {
@@ -13912,9 +13912,9 @@
       "label_suffix": "heal_base",
       "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
       "before_expected": 0,
-      "expected": 88,
-      "after_at_least": 88,
-      "after_at_most": 99,
+      "expected": 71,
+      "after_at_least": 71,
+      "after_at_most": 79,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -13941,7 +13941,7 @@
         "spell": 520793,
         "target": "caster"
       },
-      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and ApplyContracts sets 520794 Effect[0] BasePoints 24 + 1 = 25 (updated from 100 in the 2026-12-05 balance pass, streamed in 520278 coa_client_spell_description), so the heal of 520793 on the caster is 25% of the damage figure: 0.25 x 373.801 = 93.45 at the reference stats (88..99, 5 percent band, G-19). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
+      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and ApplyContracts sets 520794 Effect[0] BasePoints 24 + 1 = 25 and 520278 BasePoints 279 + 1 = 280 (-20% damage, streamed in 520278 coa_client_spell_description), so the heal of 520793 on the caster is 25% of 299.041 = 74.76 at the reference stats (71..79, 5 percent band, G-19). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
       "cast_in_before": false
     },
     {
@@ -13952,9 +13952,9 @@
       "label_suffix": "heal_power",
       "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
       "before_expected": 0,
-      "expected": 1513,
-      "after_at_least": 1513,
-      "after_at_most": 1674,
+      "expected": 1211,
+      "after_at_least": 1211,
+      "after_at_most": 1339,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -13982,7 +13982,7 @@
         "target": "caster"
       },
       "player_spell_power": 20000,
-      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and ApplyContracts sets 520794 Effect[0] BasePoints 24 + 1 = 25 (streamed in 520278 coa_client_spell_description), so the heal of 520793 on the caster is 25% of 6373.801 (373.801 + 0.3 x 20000) = 1593.45 (1513..1674, 5 percent band), spell power held by the player fixture, a precondition. spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
+      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and ApplyContracts sets 520794 Effect[0] BasePoints 24 + 1 = 25 and 520278 BasePoints 279 + 1 = 280 (-20% damage, streamed in 520278 coa_client_spell_description), so the heal of 520793 on the caster is 25% of 5099.041 (299.041 + 0.24 x 20000) = 1274.76 (1211..1339, 5 percent band), spell power held by the player fixture, a precondition. spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
       "cast_in_before": false
     },
     {

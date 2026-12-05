@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Night King increases Noctis Blade damage on Shadow Brand by 30%",
-  "contract": "Night King 707067 ApplyContracts sets BasePoints 29 + DieSides 1 = +30 (streamed text: '30% increased damage'). Comparing 4 landed non-critical Noctis Blade 680615 hits on Shadow Brand 680517 before and after learning 707067 (with reset_cooldown before each cast and +20000 AP to keep weapon roll variance tight) must give 4 landed hits in each arm, a damage ratio in [1.26, 1.34] (excluding +50% and 0%), and consume Shadow Brand. Four matched unbranded Noctis Blade casts (with Shadow Brand 680517 absent) before and after learning 707067 must stay unchanged with ratio in [0.97, 1.03].",
+  "name": "Night King increases Noctis Blade damage on Shadow Brand by 50%",
+  "contract": "Night King 707067 keeps Spell.dbc BasePoints 49 + DieSides 1 = +50 ('$s1% increased damage'). Comparing 4 landed non-critical Noctis Blade 680615 hits on Shadow Brand 680517 before and after learning 707067 (with reset_cooldown before each cast and +20000 AP to keep weapon roll variance tight) must give 4 landed hits in each arm, a damage ratio in [1.46, 1.54] (excluding +30% and 0%), and consume Shadow Brand. Four matched unbranded Noctis Blade casts (with Shadow Brand 680517 absent) before and after learning 707067 must stay unchanged with ratio in [0.97, 1.03].",
   "timeout_ms": 150000,
   "players": [
     {
@@ -97,7 +97,7 @@
     { "action": "cast", "actor": "wh", "spell": 680615, "target": "dummy" },
     { "action": "wait", "ms": 1700 },
     { "action": "assert", "label": "TREATMENT: all 4 Noctis Blade casts landed", "actor": "wh", "metric": "spell_damage_count", "spell": 680615, "target": "dummy", "relative_to": "after_0_cnt", "equals": 4 },
-    { "action": "assert", "label": "Night King increases Noctis Blade damage on Shadow Brand by 30%", "actor": "wh", "metric": "spell_damage_total", "spell": 680615, "target": "dummy", "relative_to": "after_0", "ratio_to": "ctrl_dmg", "min": 1.26, "max": 1.34 },
+    { "action": "assert", "label": "Night King increases Noctis Blade damage on Shadow Brand by 50%", "actor": "wh", "metric": "spell_damage_total", "spell": 680615, "target": "dummy", "relative_to": "after_0", "ratio_to": "ctrl_dmg", "min": 1.46, "max": 1.54 },
     { "action": "set_aura", "actor": "wh", "target": "dummy", "caster": "wh", "spell": 680517, "stacks": 0 },
     { "action": "assert", "label": "TREATMENT UNBRANDED: Shadow Brand absent", "actor": "dummy", "metric": "aura", "spell": 680517, "caster": "wh", "equals": 0 },
     { "action": "snapshot", "actor": "wh", "metric": "spell_damage_total", "spell": 680615, "target": "dummy", "save_as": "unbranded_after_0" },
