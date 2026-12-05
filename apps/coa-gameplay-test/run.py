@@ -665,7 +665,8 @@ def validate(scenario, clock=REAL_CLOCK):
     keys(scenario, {'schema', 'name', 'players', 'steps'},
          {'schema', 'name', 'players', 'creatures', 'steps', 'timeout_ms', 'location', 'contract', 'hour',
           'creature_scaling', 'ptr_character_copy', 'ptr_character_copy_interruption', 'vanity_ownership',
-          'two_side', 'quest_log_size', 'max_player_level', 'chat_log', 'chat_log_max_pending',
+          'two_side', 'quest_log_size', 'max_player_level', 'lfg_mail_item_on_full_inventory',
+          'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
           'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty'},
          'scenario')
@@ -740,6 +741,8 @@ def validate(scenario, clock=REAL_CLOCK):
         number(scenario['quest_log_size'], 'quest_log_size', NATIVE_QUEST_LOG_SIZE, MAX_QUEST_LOG_SIZE, True)
     if 'max_player_level' in scenario:
         number(scenario['max_player_level'], 'max_player_level', 1, 255, True)
+    if 'lfg_mail_item_on_full_inventory' in scenario:
+        number(scenario['lfg_mail_item_on_full_inventory'], 'lfg_mail_item_on_full_inventory', 0, 2, True)
     players = scenario['players']
     creatures = scenario.get('creatures', [])
     require(isinstance(players, list) and 1 <= len(players) <= MAX_PLAYERS[schema],
