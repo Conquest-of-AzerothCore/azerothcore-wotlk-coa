@@ -1298,6 +1298,45 @@
       "observe_source": "807635 tooltip: 504811 s1 = 20 (BasePoints 19 + 1) % of base mana 1740 = 348 on entering the suit, repeating every 20 s (EffectAmplitude 20000): mana set to 500, regeneration off, Build: Mechsuit costs 25% of base mana (ManaCostPercentage 25 = 435) -> 65, +348 on entering = 413, +348 at 20 s = 761 read 20400 ms after the cast."
     },
     {
+      "spell": 801389,
+      "name": "Mechsuit: Activate Jets (launches the caster forward)",
+      "kind": "metric_delta",
+      "variant": "launch",
+      "label_suffix": "launch",
+      "quote": "Launch forward and slow your falling speed.",
+      "trigger_spell": 801389,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 40,
+      "expected": 39,
+      "after_at_most": 39,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801389 tooltip 'Launch forward' (Effect[0] SPELL_EFFECT_LEAP_BACK 138, BasePoints 129, MiscValue 200): with a dummy placed 40 yd in front of the caster (suit set, Scrap 100) the 2D distance to it shrinks after the cast.",
+      "dummy_distance": 40,
+      "after_at_least": 0
+    },
+    {
       "spell": 92141,
       "name": "Build: Mechsuit passive (teaches active spell 801384)",
       "kind": "metric_delta",
