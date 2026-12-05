@@ -4023,6 +4023,43 @@
       "wait_ms": 1500,
       "expire_ms": 2500,
       "observe_source": "500239 tooltip: 'Activate again to deconstruct your Sentry Turret' and 'Can only have 1 Sentry Turret up at a time'. First cast: one Sentry Turret (entry 50046) owned; the second cast, with the first turret up, leaves none (deconstructed, never two)."
+    },
+    {
+      "spell": 806224,
+      "name": "Kinetic Shield (usable while stunned)",
+      "kind": "cast_state",
+      "quote": "Usable while stunned.",
+      "state_aura": 56,
+      "control_spell": 500241,
+      "blocked_result": 108,
+      "observe_source": "806224 tooltip 'Usable while stunned.': the dummy stuns the caster (56); Rocket Boots 500241, a Tinker spell without the attribute, is refused 108 as control; Kinetic Shield 806224 then casts."
+    },
+    {
+      "spell": 704107,
+      "name": "Concussive Spanner (Spanner Smash applies Concussion)",
+      "kind": "metric_delta",
+      "variant": "concussion",
+      "label_suffix": "concussion",
+      "quote": "Your Spanner Smash will now apply Concussion to the target.",
+      "learn": [
+        805656
+      ],
+      "trigger_spell": 805656,
+      "target": "dummy",
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653254,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704107 tooltip + 653254 Concussion (aura 290 and stat -5%): Spanner Smash 805656 cast in melee range applies 653254 from the caster to the dummy only after 704107 is learned (0 -> 1)."
     }
   ],
   "player_observations": [],
