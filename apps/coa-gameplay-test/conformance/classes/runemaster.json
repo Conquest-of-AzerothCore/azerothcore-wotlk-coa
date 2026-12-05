@@ -274,8 +274,42 @@
   "dual_target_effects": [],
   "target_aura_gates": [],
   "learned_hits": [],
-  "cast_auras": [],
+  "cast_auras": [
+    {
+      "spell": 803018,
+      "auras": [
+        500288
+      ],
+      "reason": "Spell 803018 failed SPELL_FAILED_ONLY_SHAPESHIFT (94) without the form (Stances form 30 per the M-1 effective-data read). Runeshroud 500288 (Effect[0] aura 36 MOD_SHAPESHIFT MiscValue 30) is set on the caster before the cast, the precondition Reaper makes with Underwalk 800797 for Soul Shock."
+    },
+    {
+      "spell": 807822,
+      "auras": [
+        500288
+      ],
+      "reason": "Spell 807822 failed SPELL_FAILED_ONLY_SHAPESHIFT (94) without the form (Stances form 30 per the M-1 effective-data read). Runeshroud 500288 (Effect[0] aura 36 MOD_SHAPESHIFT MiscValue 30) is set on the caster before the cast, the precondition Reaper makes with Underwalk 800797 for Soul Shock."
+    },
+    {
+      "spell": 807823,
+      "auras": [
+        500288
+      ],
+      "reason": "Spell 807823 failed SPELL_FAILED_ONLY_SHAPESHIFT (94) without the form (Stances form 30 per the M-1 effective-data read). Runeshroud 500288 (Effect[0] aura 36 MOD_SHAPESHIFT MiscValue 30) is set on the caster before the cast, the precondition Reaper makes with Underwalk 800797 for Soul Shock."
+    },
+    {
+      "spell": 807828,
+      "auras": [
+        500288
+      ],
+      "reason": "Spell 807828 failed SPELL_FAILED_ONLY_SHAPESHIFT (94) without the form (Stances form 30 per the M-1 effective-data read). Runeshroud 500288 (Effect[0] aura 36 MOD_SHAPESHIFT MiscValue 30) is set on the caster before the cast, the precondition Reaper makes with Underwalk 800797 for Soul Shock."
+    }
+  ],
   "hit_casts": [],
+  "base_mana": {
+    "power": 0,
+    "value": 1480,
+    "source": "Server create mana (GetCreateMana()): player_class_stats class 32 level 60 BaseMana 1480 in the in-RAM test MySQL (acore_world and both coa_test_* worlds). Under base_mana_power_cost, proves ManaCostPercentage is applied in SpellInfo::CalcPowerCost, not that the base mana table value is right or that mana was spent in a cast."
+  },
   "excluded_extra_spells": [
     {
       "spell": 560034,
