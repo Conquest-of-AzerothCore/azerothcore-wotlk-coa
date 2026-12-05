@@ -29,8 +29,6 @@
 
 namespace
 {
-    constexpr std::size_t MaxQueuedSends = 16;
-    constexpr uint8 MaxQueuedHellos = 16;
     constexpr uint8 NoOverride = 0;
     constexpr uint8 OverrideDisabled = 1;
     constexpr uint8 OverrideEnabled = 2;
@@ -48,24 +46,8 @@ namespace
 
     constexpr Settings Defaults{ false, 2, 3000, 3000, 5000, 4000, 300 };
 
-    struct Inbox
-    {
-        WorldSession const* Session = nullptr;
-        uint8 Hellos = 0;
-        std::optional<uint8> Restriction;
-        std::vector<AscensionPing::Send> Sends;
-    };
-
-    struct Outbox
-    {
-        bool State = false;
-        std::vector<uint64> Cancels;
-    };
-
     std::mutex Mutex;
-    std::unordered_map<uint32, Inbox> Inboxes;
-    std::unordered_map<uint32, Outbox> Outboxes;
-    AscensionPingPolicy::AccountOwners<WorldSession> Capable;
+    AscensionPingPolicy::Mailbox<WorldSession> Mail;
     std::unordered_map<ObjectGuid, uint8> Restrictions;
     std::atomic<bool> HasWork{ false };
     std::atomic<uint8> EnabledOverride{ NoOverride };
@@ -105,7 +87,7 @@ namespace
 
     void PublishLocked()
     {
-        HasWork.store(!Inboxes.empty() || !Outboxes.empty(), std::memory_order_release);
+        HasWork.store(Mail.HasWork(), std::memory_order_release);
     }
 
     std::vector<ObjectGuid> MembersOf(Group const* group)
@@ -133,8 +115,7 @@ namespace
         std::vector<uint32> const accounts = AccountsOf(members, ObjectGuid::Empty);
         std::lock_guard<std::mutex> lock(Mutex);
         for (uint32 const account : accounts)
-            if (Capable.Has(account))
-                Outboxes[account].State = true;
+            Mail.RefreshState(account);
 
         PublishLocked();
     }
@@ -142,7 +123,7 @@ namespace
     void RefreshAllStates()
     {
         std::lock_guard<std::mutex> lock(Mutex);
-        Capable.ForEachAccount([](uint32 account) { Outboxes[account].State = true; });
+        Mail.RefreshAllStates();
 
         PublishLocked();
     }
@@ -152,8 +133,7 @@ namespace
         std::vector<uint32> const accounts = AccountsOf(members, sender);
         std::lock_guard<std::mutex> lock(Mutex);
         for (uint32 const account : accounts)
-            if (Capable.Has(account))
-                Outboxes[account].Cancels.push_back(sender.GetRawValue());
+            Mail.Cancel(account, sender.GetRawValue());
 
         PublishLocked();
     }
@@ -161,22 +141,14 @@ namespace
     void Forget(uint32 accountId)
     {
         std::lock_guard<std::mutex> lock(Mutex);
-        Inboxes.erase(accountId);
-        Outboxes.erase(accountId);
-        Capable.Clear(accountId);
+        Mail.Forget(accountId);
         PublishLocked();
     }
 
     void ForgetSession(WorldSession const* session)
     {
-        uint32 const accountId = session->GetAccountId();
         std::lock_guard<std::mutex> lock(Mutex);
-        if (auto const found = Inboxes.find(accountId); found != Inboxes.end() && found->second.Session == session)
-            Inboxes.erase(found);
-
-        if (Capable.Release(accountId, session))
-            Outboxes.erase(accountId);
-
+        Mail.ForgetSession(session->GetAccountId(), session);
         PublishLocked();
     }
 
@@ -193,22 +165,14 @@ namespace
             return;
 
         std::lock_guard<std::mutex> lock(Mutex);
-        Inbox& inbox = Inboxes[session->GetAccountId()];
-        if (inbox.Session != session)
-            inbox = Inbox{ session };
-
-        fill(inbox);
+        fill(session->GetAccountId(), session);
         PublishLocked();
     }
 
     bool HandleHello(WorldSession* session, WorldPacket const& packet)
     {
         if (session && AscensionPing::ParseHello(packet))
-            Queue(session, [](Inbox& inbox)
-            {
-                if (inbox.Hellos < MaxQueuedHellos)
-                    ++inbox.Hellos;
-            });
+            Queue(session, [](uint32 account, WorldSession const* owner) { Mail.Hello(account, owner); });
 
         return true;
     }
@@ -219,11 +183,7 @@ namespace
             return true;
 
         if (std::optional<AscensionPing::Send> send = AscensionPing::ParseSend(packet))
-            Queue(session, [&send](Inbox& inbox)
-            {
-                if (inbox.Sends.size() < MaxQueuedSends)
-                    inbox.Sends.push_back(*send);
-            });
+            Queue(session, [&send](uint32 account, WorldSession const* owner) { Mail.Send(account, owner, *send); });
 
         return true;
     }
@@ -234,7 +194,10 @@ namespace
             return true;
 
         if (std::optional<uint8> const restriction = AscensionPing::ParseSetRestrict(packet))
-            Queue(session, [restriction](Inbox& inbox) { inbox.Restriction = restriction; });
+            Queue(session, [restriction](uint32 account, WorldSession const* owner)
+            {
+                Mail.Restrict(account, owner, *restriction);
+            });
 
         return true;
     }
@@ -328,7 +291,7 @@ namespace
         std::erase_if(candidates, [](Player* member)
         {
             WorldSession const* session = member->GetSession();
-            return !Capable.Owns(session->GetAccountId(), session);
+            return !Mail.Owns(session->GetAccountId(), session);
         });
         return candidates;
     }
@@ -423,33 +386,16 @@ namespace
             if (!session || !player->IsInWorld())
                 return;
 
-            uint32 const accountId = session->GetAccountId();
-            std::optional<Inbox> inbox;
-            std::optional<Outbox> outbox;
-            bool capable = false;
+            AscensionPingPolicy::Mailbox<WorldSession>::Delivery delivery;
             {
                 std::lock_guard<std::mutex> lock(Mutex);
-                auto const ownInbox = Inboxes.find(accountId);
-                if (ownInbox != Inboxes.end() && ownInbox->second.Session == session)
-                {
-                    inbox = std::move(ownInbox->second);
-                    Inboxes.erase(ownInbox);
-                }
-
-                if (inbox && inbox->Hellos)
-                    Capable.Grant(accountId, session);
-
-                capable = Capable.Owns(accountId, session);
-                if (auto const found = Outboxes.find(accountId); capable && found != Outboxes.end())
-                {
-                    outbox = std::move(found->second);
-                    Outboxes.erase(found);
-                }
-
+                delivery = Mail.Take(session->GetAccountId(), session);
                 PublishLocked();
             }
 
-            if (!capable || (!inbox && !outbox))
+            auto const& inbox = delivery.In;
+            auto const& outbox = delivery.Out;
+            if (!delivery.Capable || (!inbox && !outbox))
                 return;
 
             Settings const settings = ReadSettings();

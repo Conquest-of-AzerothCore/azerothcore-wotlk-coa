@@ -171,6 +171,111 @@ TEST(AscensionPingPolicy, AccountOwnersGrantReplacesAndClearDrops)
     EXPECT_EQ(visited, 8);
 }
 
+namespace
+{
+struct FakeSession
+{
+};
+
+constexpr uint32 Account = 7;
+
+void MakeCapable(Mailbox<FakeSession>& mail, FakeSession const* session)
+{
+    mail.Hello(Account, session);
+    ASSERT_TRUE(mail.Take(Account, session).Capable);
+}
+}
+
+TEST(AscensionPingPolicy, MailboxAnswersEveryHelloUpToTheBound)
+{
+    FakeSession session;
+    Mailbox<FakeSession> mail;
+    mail.Hello(Account, &session);
+    mail.Hello(Account, &session);
+    EXPECT_EQ(mail.Take(Account, &session).In->Hellos, 2);
+
+    for (int i = 0; i < 100; ++i)
+        mail.Hello(Account, &session);
+    EXPECT_EQ(mail.Take(Account, &session).In->Hellos, MaxQueuedHellos);
+    EXPECT_FALSE(mail.HasWork());
+}
+
+TEST(AscensionPingPolicy, MailboxTakeoverReleasesTheDeadSessionAndGoesIdle)
+{
+    FakeSession dead;
+    FakeSession taker;
+    Mailbox<FakeSession> mail;
+    MakeCapable(mail, &dead);
+
+    mail.RefreshState(Account);
+    mail.Cancel(Account, 42);
+    EXPECT_TRUE(mail.HasWork());
+
+    Mailbox<FakeSession>::Delivery const delivery = mail.Take(Account, &taker);
+    EXPECT_FALSE(delivery.Capable);
+    EXPECT_FALSE(delivery.Out.has_value());
+    EXPECT_FALSE(mail.Owns(Account, &dead));
+    EXPECT_FALSE(mail.HasWork());
+
+    mail.RefreshState(Account);
+    mail.Cancel(Account, 43);
+    EXPECT_FALSE(mail.HasWork());
+
+    MakeCapable(mail, &taker);
+    EXPECT_TRUE(mail.Owns(Account, &taker));
+}
+
+TEST(AscensionPingPolicy, MailboxDropsAnOrphanInbox)
+{
+    FakeSession leaving;
+    FakeSession updating;
+    Mailbox<FakeSession> mail;
+    mail.Hello(Account, &leaving);
+    mail.Send(Account, &leaving, AscensionPing::Send{});
+
+    Mailbox<FakeSession>::Delivery const delivery = mail.Take(Account, &updating);
+    EXPECT_FALSE(delivery.In.has_value());
+    EXPECT_FALSE(delivery.Capable);
+    EXPECT_FALSE(mail.HasWork());
+}
+
+TEST(AscensionPingPolicy, MailboxCancelsAreCoalescedAndBounded)
+{
+    FakeSession session;
+    Mailbox<FakeSession> mail;
+    MakeCapable(mail, &session);
+
+    for (int i = 0; i < 5; ++i)
+        mail.Cancel(Account, 42);
+    EXPECT_EQ(mail.Take(Account, &session).Out->Cancels.size(), 1u);
+
+    for (uint64 sender = 1; sender <= 1000; ++sender)
+        mail.Cancel(Account, sender);
+    EXPECT_EQ(mail.Take(Account, &session).Out->Cancels.size(), MaxQueuedCancels);
+    EXPECT_FALSE(mail.HasWork());
+}
+
+TEST(AscensionPingPolicy, MailboxKeepsTheOnlineSessionWhenAnotherIsForgotten)
+{
+    FakeSession online;
+    FakeSession rejected;
+    Mailbox<FakeSession> mail;
+    MakeCapable(mail, &online);
+
+    mail.ForgetSession(Account, &rejected);
+    EXPECT_TRUE(mail.Owns(Account, &online));
+
+    mail.RefreshState(Account);
+    Mailbox<FakeSession>::Delivery const delivery = mail.Take(Account, &online);
+    EXPECT_TRUE(delivery.Capable);
+    ASSERT_TRUE(delivery.Out.has_value());
+    EXPECT_TRUE(delivery.Out->State);
+
+    mail.ForgetSession(Account, &online);
+    EXPECT_FALSE(mail.Owns(Account, &online));
+    EXPECT_FALSE(mail.HasWork());
+}
+
 TEST(AscensionPingPolicy, Clamp01)
 {
     EXPECT_FLOAT_EQ(Clamp01(-1.0f), 0.0f);
