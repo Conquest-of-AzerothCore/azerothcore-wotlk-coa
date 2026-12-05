@@ -22,6 +22,8 @@ AURA_METRICS = ('aura', 'aura_apply_count')
 LOCKOUT_WAIT_LABEL = 'ally lockout wait'
 RELOCATE_STEP_YD = 20.0
 RECORD_LABEL = 'record'
+REPEAT_LABEL = 'ally interact repeat'
+MAX_INTERACTIONS = 5
 
 
 @dataclass(frozen=True)
@@ -33,6 +35,7 @@ class AllyInteract:
     bearing_tolerance: float = DEFAULT_BEARING_TOLERANCE
     judged_spell: int | None = None
     aura: int | None = None
+    interactions: int = 1
 
 
 def number(raw, key: str) -> float:
@@ -42,16 +45,24 @@ def number(raw, key: str) -> float:
 
 
 def parse(raw) -> AllyInteract:
-    keys = {'entry', 'lockout_aura', 'return_yd', 'bearing', 'bearing_tolerance', 'judged_spell', 'aura'}
+    keys = {'entry', 'lockout_aura', 'return_yd', 'bearing', 'bearing_tolerance', 'judged_spell', 'aura',
+            'interactions'}
     if not isinstance(raw, dict) or not set(raw) <= keys or isinstance(raw.get('entry'), bool) \
             or not isinstance(raw.get('entry'), int) or raw['entry'] <= 0:
         raise ValueError(f'ally_interact is {{"entry": creature, "lockout_aura"?, "return_yd"?, "bearing"?, '
-                         f'"bearing_tolerance"?, "judged_spell"?, "aura"?}}, not {raw!r}')
+                         f'"bearing_tolerance"?, "judged_spell"?, "aura"?, "interactions"?}}, not {raw!r}')
+    if 'interactions' in raw and 'aura' not in raw:
+        raise ValueError(f'ally_interact interactions goes with the aura form, not {raw!r}')
     if 'aura' in raw:
         aura = raw['aura']
-        if set(raw) != {'entry', 'aura'} or isinstance(aura, bool) or not isinstance(aura, int) or aura <= 0:
-            raise ValueError(f'ally_interact aura is a spell id, alone with the entry, not {raw!r}')
-        return AllyInteract(raw['entry'], aura=aura)
+        if not set(raw) <= {'entry', 'aura', 'interactions'} or isinstance(aura, bool) or not isinstance(aura, int) \
+                or aura <= 0:
+            raise ValueError(f'ally_interact aura is a spell id, alone with the entry and interactions, not {raw!r}')
+        count = raw.get('interactions', 1)
+        if 'interactions' in raw and (isinstance(count, bool) or not isinstance(count, int)
+                                      or not 2 <= count <= MAX_INTERACTIONS):
+            raise ValueError(f'ally_interact interactions is a count of 2 to {MAX_INTERACTIONS}, not {count!r}')
+        return AllyInteract(raw['entry'], aura=aura, interactions=count)
     lockout = raw.get('lockout_aura')
     if lockout is not None and (isinstance(lockout, bool) or not isinstance(lockout, int) or lockout <= 0):
         raise ValueError(f'ally_interact lockout_aura is a spell id, not {lockout!r}')
@@ -155,7 +166,8 @@ def after_trigger_steps(spec, value: AllyInteract, after: bool) -> list[dict]:
     from profile import CASTER
     steps = [{'action': 'wait', 'label': GATE_LABEL, 'ms': SETTLE_MS}]
     if aura_read(value):
-        return steps + [gossip(value, GROUPED_LABEL if after else UNGROUPED_LABEL)]
+        first = GROUPED_LABEL if after else UNGROUPED_LABEL
+        return steps + [gossip(value, first)] + repeated_steps(value, first)
     if not lockout(value):
         return steps + [gossip(value, BLINK_LABEL)] if after else []
     if after:
@@ -164,20 +176,34 @@ def after_trigger_steps(spec, value: AllyInteract, after: bool) -> list[dict]:
         + relocated(CASTER, value.return_yd)
 
 
+def repeated_steps(value: AllyInteract, first: str) -> list[dict]:
+    from profile import CASTER
+    steps = []
+    for count in range(2, value.interactions + 1):
+        steps += [{'action': 'wait', 'label': REPEAT_LABEL, 'ms': SETTLE_MS},
+                  {'action': 'set_aura', 'actor': CASTER, 'spell': value.aura, 'stacks': 0, 'target': ACTOR},
+                  gossip(value, f'{first} {count}')]
+    return steps
+
+
 def labels(spec, moment: str) -> dict[str, str]:
     from behaviours import metric_delta_label
     base = metric_delta_label(spec, moment)
     return {read: f'{base} {ACTOR} {read}' for read in READS}
 
 
-def lockout_duration_ms(class_file: dict, aura: int) -> int:
+def dbc_duration_ms(class_file: dict, spell: int) -> int:
     from pathlib import Path
     from profile import DBC_DIR
     from tooltip import Records
     from values import dataset
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
-    index = int(records.field('Spell', aura, 'DurationIndex'))
-    duration = int(records.field('SpellDuration', index, 'Duration')) if index else 0
+    index = int(records.field('Spell', spell, 'DurationIndex'))
+    return int(records.field('SpellDuration', index, 'Duration')) if index else 0
+
+
+def lockout_duration_ms(class_file: dict, aura: int) -> int:
+    duration = dbc_duration_ms(class_file, aura)
     if duration <= 0:
         raise ValueError(f'ally_interact lockout aura {aura} has no duration in the DBC')
     return duration
@@ -271,6 +297,21 @@ def aura_fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
         f'gossip_hello within the interaction distance, no walk): the ungrouped control. In the after phase the {ACTOR} '
         f'is grouped again and interacts the same way. The judged readings are the {ACTOR}\'s {spec.metric} of '
         f'{value.aura}.')
+    if value.interactions > 1:
+        repeat_fixtures(class_file, spec, value, scenario)
+
+
+def repeat_fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
+    lasts = dbc_duration_ms(class_file, spec.trigger_spell)
+    if lasts <= 0 or spec.expire_ms < lasts:
+        raise ValueError(f'{spec.spell} ally_interact interactions needs an expire_ms of at least the trigger\'s DBC '
+                         f'duration ({lasts} ms), so the before phase\'s {value.entry} is gone and each phase meets '
+                         f'one creature')
+    scenario['contract'] += (
+        f' In each phase the {ACTOR} interacts {value.interactions} times with the same {value.entry}: before each '
+        f'repeat it waits {SETTLE_MS} ms and {value.aura} is removed from it, so a repeat the creature accepted would '
+        f'apply {value.aura} again. The phases are {spec.expire_ms} ms apart, not less than the trigger\'s {lasts} '
+        f'ms DBC duration, so the after phase meets only its own {value.entry}.')
 
 
 def fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
@@ -288,7 +329,8 @@ def fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
 
 def model(spec, value: AllyInteract) -> dict:
     if aura_read(value):
-        return {NAME: {'aura': value.aura, 'control': 'ungrouped'}}
+        repeats = {'interactions': value.interactions} if value.interactions > 1 else {}
+        return {NAME: {'aura': value.aura, 'control': 'ungrouped', **repeats}}
     if lockout(value):
         if value.judged_spell is None:
             return {NAME: {'lockout_aura': value.lockout_aura}}
