@@ -1319,6 +1319,7 @@ def run_batch(args, directory=catalog.DIRECTORY):
                               or 'dungeon_difficulty' in case.scenario
                               or 'quest_log_size' in case.scenario or 'max_player_level' in case.scenario
                               or case.scenario.get('chat_log', False)
+                              or 'ping_enabled' in case.scenario
                               or case.scenario.get('battleground_kill_xp', False)
                               or 'battleground_rank_catch_up' in case.scenario
                               or 'battleground_class_tuning_follow_lift' in case.scenario

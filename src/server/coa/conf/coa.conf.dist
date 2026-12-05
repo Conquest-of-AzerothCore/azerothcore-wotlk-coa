@@ -1524,3 +1524,19 @@ CoA.ChatLog.IgnoreChannels = "BBLC25C KLCE25C questiecomm FSK FSK-EVT xtensionxt
 CoA.ChatLog.IgnoreChannelMessagesStartingWith = "LC1: LCPOI1: LCR1 LCRD1 LCS3; PFQ6: DCOAS3; DCOAL31; DCOAR2"
 CoA.EconomyLog.Enable = 0
 CoA.EconomyLog.KeepDays = 90
+
+# CoA Ping: group pings for clients that announce the ping protocol (opcodes 0x8F8-0x8FE). All reloadable.
+# Enable: 1 relays pings between capable group members; 0 answers HELLO with "disabled".
+CoA.Ping.Enable = 0
+# Throttle.Burst: pings a player may send within Throttle.WindowMs (at least 1).
+CoA.Ping.Throttle.Burst = 2
+# Throttle.WindowMs: the window in milliseconds Throttle.Burst counts over.
+CoA.Ping.Throttle.WindowMs = 3000
+# Throttle.CooldownMs: milliseconds a player cannot ping after using the whole burst.
+CoA.Ping.Throttle.CooldownMs = 3000
+# DurationMs: milliseconds a unit or point ping stays on the receivers' screens.
+CoA.Ping.DurationMs = 5000
+# ActionDurationMs: milliseconds an action (spell or item cooldown) ping stays on the receivers' screens.
+CoA.Ping.ActionDurationMs = 4000
+# MaxPointDistance: yards from the sender within which a point ping is accepted.
+CoA.Ping.MaxPointDistance = 300

@@ -245,7 +245,8 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'spell_family_flags',
     'creature_loot_quality_rate', 'creature_loot_item_rate', 'fishing_loot_item_rate', 'item_loot_item_rate', 'gameobject_loot_item_rate', 'equipped_gear_loot_rate', 'forced_loot_count',
     'quest_menu_items', 'quest_menu_has', 'player_setting', 'world_state', 'server_packets', 'server_packet_u8', 'server_packet_u32',
-    'server_packet_float', 'server_packet_contains',
+    'server_packet_float', 'server_packet_contains', 'server_packet_u16', 'server_packet_guid_of',
+    'server_packet_position_of',
     'known_entry_rank',
     'pet_autocast_enabled', 'pet_react_state', 'pet_free_talent_points', 'pet_player_react_state', 'combo_points', 'game_mode_mask', 'owned_creature_spell_proc_count',
     'owned_creature_spell_cast_count', 'owned_creature_total_cast_count',
@@ -341,6 +342,7 @@ ACTIONS = {
     'raid_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'console': ({'command'}, {'command', 'restore'}),
     'game_event': ({'event', 'active'}, {'event', 'active'}),
+    'ping_enabled': ({'enabled'}, {'enabled'}),
     'placement_audit': ({'map'}, {'map', 'zone', 'tolerance', 'gameobject_types'}),
     'command': ({'actor', 'command'}, {'actor', 'command', 'rejected'}),
     'whisper': ({'actor', 'to', 'text'}, {'actor', 'to', 'text', 'language', 'repeat'}),
@@ -388,6 +390,7 @@ ACTIONS = {
     'encounter_credit': ({'actor', 'entry'}, {'actor', 'entry'}),
     'encounter_start': ({'actor', 'boss_entry'}, {'actor', 'boss_entry', 'radius'}),
     'leave_group': ({'actor'}, {'actor'}),
+    'ignore': ({'actor', 'target'}, {'actor', 'target'}),
     'die': ({'actor'}, {'actor', 'revived', 'pet'}),
     'release_spirit': ({'actor'}, {'actor', 'refused'}),
     'cast_charm': ({'actor', 'spell'}, {'actor', 'spell', 'target', 'pet', 'destination', 'destination_unit'}),
@@ -667,7 +670,7 @@ def validate(scenario, clock=REAL_CLOCK):
           'creature_scaling', 'ptr_character_copy', 'ptr_character_copy_interruption', 'vanity_ownership',
           'two_side', 'quest_log_size', 'max_player_level', 'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
-          'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty'},
+          'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty', 'ping_enabled'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -677,6 +680,7 @@ def validate(scenario, clock=REAL_CLOCK):
         number(scenario['hour'], 'hour', 0, HOURS_PER_DAY - 1, True)
     require(type(scenario.get('creature_scaling', False)) is bool, 'creature_scaling must be boolean')
     require(type(scenario.get('chat_log', False)) is bool, 'chat_log must be boolean')
+    require(type(scenario.get('ping_enabled', False)) is bool, 'ping_enabled must be boolean')
     if 'chat_log_max_pending' in scenario:
         require(scenario.get('chat_log') is True, 'chat_log_max_pending needs chat_log')
         number(scenario['chat_log_max_pending'], 'chat_log_max_pending', 1, 1000000, True)
@@ -849,6 +853,9 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'game_event':
             number(step['event'], f'{where}.event', 1, 2**16 - 1, True)
             require(type(step['active']) is bool, f'{where}: active must be boolean')
+        if action == 'ping_enabled':
+            require(type(step['enabled']) is bool, f'{where}: enabled must be boolean')
+            require('ping_enabled' in scenario, f'{where}: ping_enabled needs a scenario-level ping_enabled')
         if action == 'placement_audit':
             validate_placement_audit(step, where)
             placement_audited = True
@@ -1064,6 +1071,9 @@ def validate(scenario, clock=REAL_CLOCK):
         if action == 'group':
             require(step['target'] in player_ids and step['target'] != step['actor'],
                     f'{where}: group needs another player')
+        if action == 'ignore':
+            require(step['target'] in player_ids and step['target'] != step['actor'],
+                    f'{where}: ignore needs another player')
             if 'loot_method' in step:
                 number(step['loot_method'], f'{where}.loot_method', 0, 4, True)
             if 'master_looter' in step:
@@ -1255,7 +1265,8 @@ def validate(scenario, clock=REAL_CLOCK):
             for index, field in enumerate(fields):
                 require(isinstance(field, dict) and len(field) == 1, f'{where}.fields[{index}]: expected one typed value')
                 (kind, value), = field.items()
-                require(kind in {'u8', 'u32', 'u64', 'string', 'buyback_guid', 'item_guid', 'item_bag', 'item_slot', 'gameobject_guid',
+                require(kind in {'f32', 'actor_point',
+                                 'u8', 'u32', 'u64', 'string', 'buyback_guid', 'item_guid', 'item_bag', 'item_slot', 'gameobject_guid',
                                  'vendor_slot', 'mail_id', 'mail_item_guid', 'money_mail_id', 'auction_id', 'equipment_set_guid',
                                  'packed_equipment_set_guid',
                                  'actor_guid', 'packed_actor_guid', 'nearest_creature_guid',
@@ -1264,6 +1275,12 @@ def validate(scenario, clock=REAL_CLOCK):
                         f'{where}.fields[{index}]: unknown field type')
                 if kind == 'string':
                     require(isinstance(value, str), f'{where}.fields[{index}]: expected a string')
+                elif kind == 'f32':
+                    number(value, f'{where}.fields[{index}]', -1e9, 1e9)
+                elif kind == 'actor_point':
+                    require(isinstance(value, dict) and value.get('actor') in actor_ids
+                            and set(value) <= {'actor', 'dx'}, f'{where}.fields[{index}]: expected an actor and dx')
+                    number(value.get('dx', 0), f'{where}.fields[{index}].dx', -1000, 1000)
                 elif kind in {'actor_guid', 'packed_actor_guid'}:
                     require(value in actor_ids, f'{where}.fields[{index}]: expected a player or creature id')
                 elif kind in {'pet_guid', 'duel_arbiter', 'invited_battleground_type'}:
@@ -1893,12 +1910,16 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(isinstance(step.get('source'), str) and step['source'].strip() and 'index' in step,
                         f'{where}: metric needs a setting source and index')
                 number(step['index'], f'{where}.index', 0, 2**16 - 1, True)
-            if metric in {'server_packets', 'server_packet_u8', 'server_packet_u32',
-                          'server_packet_float', 'server_packet_contains'}:
+            if metric in {'server_packets', 'server_packet_u8', 'server_packet_u16', 'server_packet_u32',
+                          'server_packet_float', 'server_packet_contains', 'server_packet_guid_of',
+                          'server_packet_position_of'}:
                 number(step.get('opcode'), f'{where}.opcode', 1, 0xFFFF, True)
+            if metric in {'server_packet_guid_of', 'server_packet_position_of'}:
+                require(step.get('target') in actor_ids, f'{where}: metric needs a target unit')
+                number(step.get('offset', 0), f'{where}.offset', 0, 2**16 - 1, True)
             if metric == 'action_button_packed':
                 number(step.get('button'), f'{where}.button', 0, 143, True)
-            if metric in {'server_packet_u8', 'server_packet_u32', 'server_packet_float'}:
+            if metric in {'server_packet_u8', 'server_packet_u16', 'server_packet_u32', 'server_packet_float'}:
                 number(step.get('index', 0), f'{where}.index', 0, 2**16 - 1, True)
                 number(step.get('offset', 0), f'{where}.offset', 0, 2**16 - 1, True)
                 number(step.get('skip_strings', 0), f'{where}.skip_strings', 0, 32, True)
@@ -2003,7 +2024,8 @@ def validate(scenario, clock=REAL_CLOCK):
                           'ball_turn_in_count', 'ball_turn_in_quest',
                           'temporary_spell_replacement', 'quest_menu_items', 'quest_menu_has',
                           'player_setting', 'server_packets', 'server_packet_u8', 'server_packet_u32', 'server_packet_float',
-                          'server_packet_contains',
+                          'server_packet_contains', 'server_packet_u16', 'server_packet_guid_of',
+                          'server_packet_position_of',
                           'quest_log_sent_level', 'quest_log_sent_level_count', 'quest_log_sent_xp', 'quest_offer_sent_xp',
                           'sent_average_item_level', 'sent_average_item_level_count',
                           'sent_loot_preview_flag', 'sent_loot_preview_flag_count',

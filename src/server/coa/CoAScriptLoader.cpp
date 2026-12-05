@@ -30,6 +30,7 @@ void AddSC_AscensionHonorableCombat();
 void AddSC_AscensionFelCommutation();
 void AddSC_AscensionQuestLogOverflow();
 void AddSC_AscensionQuestLogExtended();
+void AddSC_AscensionPing();
 void AddSC_AscensionClientHotPatch();
 void AddSC_AscensionCrowsCache();
 void AddSC_AscensionAsyncCharacterSave();
@@ -901,6 +902,7 @@ void AddCoAScripts()
     AddSC_AscensionFelCommutation();
     AddSC_AscensionQuestLogOverflow();
     AddSC_AscensionQuestLogExtended();
+    AddSC_AscensionPing();
     AddSC_AscensionClientHotPatch();
     AddSC_AscensionCrowsCache();
     AddSC_AscensionAsyncCharacterSave();
