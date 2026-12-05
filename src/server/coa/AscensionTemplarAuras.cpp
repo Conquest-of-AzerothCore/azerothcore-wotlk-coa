@@ -88,8 +88,13 @@ class aura_ascension_templar_lifecycle : public AuraScript
             GetAura()->SetScriptValue(805409, uint64(bonus));
         }
     }
-    void Apply(AuraEffect const* effect, AuraEffectHandleModes)
+    void Apply(AuraEffect const* effect, AuraEffectHandleModes mode)
     {
+        if (IsBreakerDamageAura(GetId()))
+            if (Player* targetPlayer = GetTarget()->ToPlayer())
+                SyncBreakerDamageMods(targetPlayer);
+        if (!(mode & AURA_EFFECT_HANDLE_REAL_OR_REAPPLY_MASK))
+            return;
         Player* player = Owner(GetCaster());
         if (!player)
             return;
@@ -245,7 +250,8 @@ class aura_ascension_templar_lifecycle : public AuraScript
         DoEffectCalcAmount +=
             AuraEffectCalcAmountFn(aura_ascension_templar_lifecycle::Calculate, EFFECT_ALL, SPELL_AURA_ANY);
         AfterEffectApply += AuraEffectApplyFn(aura_ascension_templar_lifecycle::Apply, EFFECT_ALL, SPELL_AURA_ANY,
-                                              AURA_EFFECT_HANDLE_REAL_OR_REAPPLY_MASK);
+                                              AuraEffectHandleModes(AURA_EFFECT_HANDLE_REAL_OR_REAPPLY_MASK |
+                                                                    AURA_EFFECT_HANDLE_CHANGE_AMOUNT_MASK));
         OnEffectPeriodic += AuraEffectPeriodicFn(aura_ascension_templar_lifecycle::Tick, EFFECT_ALL, SPELL_AURA_ANY);
         AfterEffectRemove += AuraEffectRemoveFn(aura_ascension_templar_lifecycle::Remove, EFFECT_ALL, SPELL_AURA_ANY,
                                                 AURA_EFFECT_HANDLE_REAL);

@@ -1004,10 +1004,10 @@
     },
     {
       "action": "assert",
-      "label": "enemy carries Resilient Constitution 552011",
+      "label": "enemy carries Resilient Constitution 560034",
       "actor": "enemy",
       "metric": "aura",
-      "spell": 552011,
+      "spell": 560034,
       "equals": 1
     },
     {

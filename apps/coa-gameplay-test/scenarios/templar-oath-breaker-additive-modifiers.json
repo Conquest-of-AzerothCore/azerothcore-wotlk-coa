@@ -1,0 +1,304 @@
+{
+  "schema": 1,
+  "name": "Templar Oath Breaker modifiers add instead of multiplying",
+  "contract": [
+    "All Oath Breaker damage-bearing bonuses (Oath: Righteous Lunge 804904 Effect[0] + Effect[2], Oath: Condemn 804922 Effect[2], Oath: Retribution 804924 Effect[2], Oath: Vindication 805332 Effect[2]) and Righteous Upheaval Zealotry stacks (807764 Effect[0]) combine additively rather than multiplying as separate SPELLMOD_DAMAGE modifiers.",
+    "Non-Upheaval Breakers (Chastise 503141, Benediction 578276) add all Oath bonuses additively and exclude 807764. Righteous Lunge 570233 retains only 804904 Effect[0] (+5%/stack, +6%/stack with Combat Training), Norgannon's Wrath 524740 gains no Breaker bonus, and removing or consuming Oaths updates or clears the aggregated modifiers cleanly."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "control",
+      "race": 1,
+      "class": 19,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "templar",
+      "race": 1,
+      "class": 19,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "templar",
+      "entry": 36,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "control", "spell": 572027 },
+    { "action": "learn", "actor": "control", "spell": 503141 },
+    { "action": "learn", "actor": "control", "spell": 578276 },
+    { "action": "learn", "actor": "templar", "spell": 572027 },
+    { "action": "learn", "actor": "templar", "spell": 503141 },
+    { "action": "learn", "actor": "templar", "spell": 578276 },
+    { "action": "learn", "actor": "templar", "spell": 570233 },
+    { "action": "learn", "actor": "templar", "spell": 524740 },
+    { "action": "snapshot", "actor": "control", "metric": "spell_damage_done", "spell": 572027, "target": "dummy", "save_as": "upheaval_base" },
+    { "action": "snapshot", "actor": "control", "metric": "spell_damage_done", "spell": 503141, "target": "dummy", "save_as": "chastise_base" },
+    { "action": "snapshot", "actor": "control", "metric": "spell_healing_done", "spell": 578276, "target": "control", "save_as": "benediction_base" },
+
+    { "action": "set_aura", "actor": "templar", "spell": 804904, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "Righteous Upheaval with 1 Oath: Righteous Lunge adds 5% + 30% = +35%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 572027,
+      "op": 0,
+      "base": 1000,
+      "equals": 1350
+    },
+    {
+      "action": "assert",
+      "label": "Chastise with 1 Oath: Righteous Lunge adds 5% + 30% = +35%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 503141,
+      "op": 0,
+      "base": 1000,
+      "equals": 1350
+    },
+    {
+      "action": "assert",
+      "label": "Righteous Lunge non-Breaker keeps +5% from 804904 Effect[0]",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 570233,
+      "op": 0,
+      "base": 1000,
+      "equals": 1050
+    },
+
+    { "action": "set_aura", "actor": "templar", "spell": 804922, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "Righteous Upheaval with 1 Lunge + 1 Condemn adds 35% + 30% = +65%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 572027,
+      "op": 0,
+      "base": 1000,
+      "equals": 1650
+    },
+    {
+      "action": "assert",
+      "label": "Chastise with 1 Lunge + 1 Condemn adds 35% + 30% = +65%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 503141,
+      "op": 0,
+      "base": 1000,
+      "equals": 1650
+    },
+    {
+      "action": "assert",
+      "label": "Benediction with 1 Lunge + 1 Condemn adds 35% + 30% = +65%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 578276,
+      "op": 0,
+      "base": 1000,
+      "equals": 1650
+    },
+    {
+      "action": "assert",
+      "label": "Righteous Lunge stays +5% when Condemn Oath is also held",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 570233,
+      "op": 0,
+      "base": 1000,
+      "equals": 1050
+    },
+    {
+      "action": "assert",
+      "label": "Norgannon's Wrath gains no Oath Breaker bonus",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 524740,
+      "op": 0,
+      "base": 1000,
+      "equals": 1000
+    },
+
+    { "action": "set_aura", "actor": "templar", "spell": 807764, "stacks": 5 },
+    {
+      "action": "assert",
+      "label": "Righteous Upheaval with 5 Zealotry stacks + 2 Oaths adds 50% + 65% = +115%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 572027,
+      "op": 0,
+      "base": 1000,
+      "equals": 2150
+    },
+    {
+      "action": "assert",
+      "label": "Chastise ignores 807764 and stays +65%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 503141,
+      "op": 0,
+      "base": 1000,
+      "equals": 1650
+    },
+
+    { "action": "set_aura", "actor": "templar", "spell": 804904, "stacks": 0 },
+    {
+      "action": "assert",
+      "label": "Removing initial owner 804904 re-parents and updates Upheaval to +80%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 572027,
+      "op": 0,
+      "base": 1000,
+      "equals": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Removing initial owner 804904 re-parents and updates Chastise to +30%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 503141,
+      "op": 0,
+      "base": 1000,
+      "equals": 1300
+    },
+    { "action": "set_aura", "actor": "templar", "spell": 804922, "stacks": 0 },
+    {
+      "action": "assert",
+      "label": "Clearing all Oaths drops Chastise back to +0%",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 503141,
+      "op": 0,
+      "base": 1000,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Righteous Upheaval keeps +50% from 807764 after Oaths clear",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 572027,
+      "op": 0,
+      "base": 1000,
+      "equals": 1500
+    },
+
+    { "action": "learn", "actor": "templar", "spell": 572547 },
+    { "action": "learn", "actor": "templar", "spell": 706320 },
+    { "action": "set_aura", "actor": "templar", "spell": 807764, "stacks": 10 },
+    { "action": "set_aura", "actor": "templar", "spell": 804904, "stacks": 2 },
+    { "action": "set_aura", "actor": "templar", "spell": 804922, "stacks": 2 },
+    { "action": "set_aura", "actor": "templar", "spell": 805332, "stacks": 2 },
+    { "action": "set_aura", "actor": "templar", "spell": 804924, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "Multi-Oath + Holy Upheaval + Combat Training additive total on Righteous Upheaval (+458%)",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 572027,
+      "op": 0,
+      "base": 1000,
+      "equals": 5580
+    },
+    {
+      "action": "assert",
+      "label": "Multi-Oath + Combat Training additive total on Chastise (+258%)",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 503141,
+      "op": 0,
+      "base": 1000,
+      "equals": 3580
+    },
+    {
+      "action": "assert",
+      "label": "Righteous Lunge keeps only +12% from 2 Combat-Trained Lunge stacks",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 570233,
+      "op": 0,
+      "base": 1000,
+      "equals": 1120
+    },
+    {
+      "action": "assert",
+      "label": "Righteous Upheaval spell_damage_done applies the +458% additive modifier",
+      "actor": "templar",
+      "metric": "spell_damage_done",
+      "spell": 572027,
+      "target": "dummy",
+      "ratio_to": "upheaval_base",
+      "min": 5.575,
+      "max": 5.585
+    },
+    {
+      "action": "assert",
+      "label": "Chastise spell_damage_done applies the +258% additive modifier",
+      "actor": "templar",
+      "metric": "spell_damage_done",
+      "spell": 503141,
+      "target": "dummy",
+      "ratio_to": "chastise_base",
+      "min": 3.575,
+      "max": 3.585
+    },
+    {
+      "action": "assert",
+      "label": "Benediction spell_healing_done applies the +258% additive modifier",
+      "actor": "templar",
+      "metric": "spell_healing_done",
+      "spell": 578276,
+      "target": "templar",
+      "ratio_to": "benediction_base",
+      "min": 3.575,
+      "max": 3.585
+    },
+
+    { "action": "set_aura", "actor": "templar", "spell": 704576, "stacks": 1 },
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "assert", "actor": "templar", "metric": "global_cooldown_ms", "spell": 572027, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "actor": "templar", "spell": 572027, "target": "dummy" },
+    { "action": "wait", "label": "Allow ClearOaths and 807764 removal to settle", "ms": 500 },
+    { "action": "assert", "label": "Oath Chain is consumed", "actor": "templar", "metric": "aura", "spell": 704576, "equals": 0 },
+    { "action": "assert", "label": "807764 is consumed", "actor": "templar", "metric": "aura", "spell": 807764, "equals": 0 },
+    { "action": "assert", "label": "Oath: Righteous Lunge is consumed", "actor": "templar", "metric": "aura", "spell": 804904, "equals": 0 },
+    { "action": "assert", "label": "Oath: Condemn is consumed", "actor": "templar", "metric": "aura", "spell": 804922, "equals": 0 },
+    { "action": "assert", "label": "Oath: Vindication is consumed", "actor": "templar", "metric": "aura", "spell": 805332, "equals": 0 },
+    { "action": "assert", "label": "Oath: Retribution is consumed", "actor": "templar", "metric": "aura", "spell": 804924, "equals": 0 },
+    {
+      "action": "assert",
+      "label": "Righteous Upheaval modifier returns to 1000 after consumption",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 572027,
+      "op": 0,
+      "base": 1000,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Chastise modifier returns to 1000 after consumption",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 503141,
+      "op": 0,
+      "base": 1000,
+      "equals": 1000
+    }
+  ]
+}

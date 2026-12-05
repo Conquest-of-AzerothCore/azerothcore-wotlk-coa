@@ -83,7 +83,6 @@ void ApplyContracts(SpellInfo* info)
     for (uint32 sid : {704576, 706426, 804903, 804904, 804922, 804924, 805332})
         if (id == sid)
         {
-            info->StackAmount = 10;
             info->ProcFlags = 0;
             routed();
             if (id == 804924)
@@ -92,7 +91,16 @@ void ApplyContracts(SpellInfo* info)
     if (id == 704576 || id == 706426)
         info->DurationEntry = sSpellDurationStore.LookupEntry(8);
     if (id == 804904)
+    {
+        info->Effects[0].SpellClassMask[2] &= ~128u;
         info->Effects[2].SpellClassMask[0] = 0;
+    }
+    if (id == 804904 || id == 804922 || id == 804924 || id == 805332)
+        info->Effects[2].ApplyAuraName = SPELL_AURA_DUMMY;
+    if (id == 807764)
+        info->Effects[0].ApplyAuraName = SPELL_AURA_DUMMY;
+    if (Family(info, 2, 128) && !(info->SpellFamilyFlags[1] & 128))
+        info->SpellFamilyFlags[2] |= TEMPLAR_NON_UPHEAVAL_BREAKER_MASK_WORD2;
     if (Family(info, 0, 4194304) && info->Effects[1].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_FROM_CASTER &&
         info->Effects[1].SpellClassMask == flag96(8, 75497472, 0))
         info->Effects[1].SpellClassMask[1] |= 2048;
@@ -349,13 +357,19 @@ class templar_scaling : public UnitScript
         : UnitScript("templar_scaling", true,
                      {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK,
-                      UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT})
+                      UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE,
+                      UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT})
     {
     }
     void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount) override
     {
         if (effect && caster)
             AddBladeOfFaithUnreachedOathBonus(effect, caster, amount);
+        if (effect && IsBreakerDamageAura(effect->GetId()))
+            if (Unit* owner = effect->GetBase()->GetUnitOwner())
+                if (Player* player = owner->ToPlayer())
+                    if (player->GetAura(effect->GetId()) == effect->GetBase())
+                        SyncBreakerDamageMods(player, effect, amount * int32(effect->GetBase()->GetStackAmount()));
     }
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
@@ -367,6 +381,19 @@ class templar_scaling : public UnitScript
             aura->SetMaxDuration(TRANQUIL_STATE_PLAYER_DURATION);
             aura->SetDuration(TRANQUIL_STATE_PLAYER_DURATION);
         }
+        if (unit && aura && IsBreakerDamageAura(aura->GetId()))
+            if (Player* player = unit->ToPlayer())
+                SyncBreakerDamageMods(player);
+    }
+    void OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode) override
+    {
+        if (!unit || !aurApp)
+            return;
+        Aura const* aura = aurApp->GetBase();
+        if (!aura || !IsBreakerDamageAura(aura->GetId()))
+            return;
+        if (Player* player = unit->ToPlayer())
+            SyncBreakerDamageMods(player);
     }
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {

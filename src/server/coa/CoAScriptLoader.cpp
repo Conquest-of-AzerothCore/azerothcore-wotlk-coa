@@ -44,6 +44,7 @@ void AddSC_AscensionBloodforged();
 void AddSC_AscensionBloodforging();
 void AddAscensionEquippedGearLootScripts();
 void AddSC_AscensionPvpPower();
+void AddSC_AscensionAutoShotHaste();
 void AddSC_AscensionResilientConstitution();
 void AddSC_AscensionPowerTooltips();
 void AddSC_AscensionTotemTooltipStrings();
@@ -915,6 +916,7 @@ void AddCoAScripts()
     AddSC_AscensionBloodforging();
     AddAscensionEquippedGearLootScripts();
     AddSC_AscensionPvpPower();
+    AddSC_AscensionAutoShotHaste();
     AddSC_AscensionResilientConstitution();
     AddSC_AscensionPowerTooltips();
     AddSC_AscensionTotemTooltipStrings();

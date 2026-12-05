@@ -217,7 +217,7 @@
   ],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Generic 21-class PvP passive granted via AscensionCustomClassData.h / AscensionLiveBaselineData.h / trainer_spell with 0 Bloodmage overrides; already conformance-proved on Necromancer (class 23, owner ruling Q-n1 2026-11-13)."
     },

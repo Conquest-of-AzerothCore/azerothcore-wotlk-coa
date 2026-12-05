@@ -3,6 +3,7 @@
 #include "ManastormClientUIFixes.h"
 #include "ManastormMobilityClient.h"
 #include "ManastormPotionClient.h"
+#include "ManastormRewards.h"
 #include "ManastormMgr.h"
 
 #include "AllCreatureScript.h"
@@ -817,10 +818,13 @@ public:
     void OnPlayerLogout(Player* player) override
     {
         ManastormClientUIFixes::ResetObjectiveHighlight(player);
+        if (player)
+            ManastormRewards::Instance().InvalidateCharacterCache(player->GetGUID().GetCounter());
     }
 
     void OnPlayerDeleteFromDB(CharacterDatabaseTransaction transaction, uint32 guid) override
     {
+        ManastormRewards::Instance().InvalidateCharacterCache(guid);
         for (auto index : {CHAR_DEL_MANASTORM_COA_TOKEN_WINDOW, CHAR_DEL_MANASTORM_COA_TOKEN_CLEARS})
         {
             auto* statement = CharacterDatabase.GetPreparedStatement(index);

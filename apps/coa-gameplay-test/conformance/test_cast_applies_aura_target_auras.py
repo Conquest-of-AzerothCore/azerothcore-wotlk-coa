@@ -11,7 +11,7 @@ STAR = {'action': 'set_aura', 'actor': CASTER, 'spell': 804378, 'stacks': 1, 'ta
 ON_THE_HUNT = {'kind': 'cast_applies_aura', 'spell': 504006, 'name': 'On The Hunt (the debuff lasts 8 sec)',
                'label_suffix': 'hunt_duration', 'quote': 'for $680811d', 'expected_ms': 8000, 'applied_aura': 680811,
                'target': 'dummy', 'cast_spell': STARFIRE_SHOT, 'cast_target': 'dummy', 'dummy_distance': 20,
-               'read_after_ms': 3950, 'ranged_slot_cast': True}
+               'read_after_ms': 2300}
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')

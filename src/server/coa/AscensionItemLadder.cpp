@@ -209,10 +209,10 @@ WorldPacket BuildLevelAddon(ObjectGuid guid, uint32 level)
     return data;
 }
 
-WorldPacket BuildPreviewAddon(ObjectGuid playerGuid)
+WorldPacket BuildPreviewAddon(ObjectGuid playerGuid, bool enabled)
 {
     WorldPacket data(UpdateObjectAddonOpcode, 16);
-    data << playerGuid << PreviewAddonField << uint32(1);
+    data << playerGuid << PreviewAddonField << uint32(enabled ? 1 : 0);
     return data;
 }
 

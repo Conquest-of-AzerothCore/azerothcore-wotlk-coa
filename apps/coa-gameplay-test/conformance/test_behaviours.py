@@ -5236,6 +5236,10 @@ class OathConsumptionScenarioTests(unittest.TestCase):
         with self.assertRaises(NotModelled):
             oath_consumption_scenario(CLASS_FILE, replace(self.ratio_spec(), relation='nonsense'))
 
+    def test_a_bad_oath_consumption_combine_mode_is_not_modelled(self):
+        with self.assertRaises(NotModelled):
+            oath_consumption_scenario(CLASS_FILE, replace(self.ratio_spec(), combine='bogus'))
+
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_scenario_reads_the_metric_before_and_after_fixturing_the_oath_then_casts_and_confirms_consumption(self):
         scenario, [expectation] = oath_consumption_scenario(CLASS_FILE, self.ratio_spec())
@@ -5443,6 +5447,17 @@ class JudgeOathConsumptionTests(unittest.TestCase):
         verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
         self.assertEqual(verdict.status, 'alert')
         self.assertIn('both', verdict.explanation)
+
+    def test_additive_combine_accepts_summed_deltas_and_alerts_multiplicative_product(self):
+        base = replace(self.ratio_expectation(), displayed='1.35',
+                       model={**self.ratio_expectation().model, 'expected': 1.35, 'combine': 'additive',
+                              'other_oath_spell': OATH_CONDEMN, 'other_alone_label': 'other_alone',
+                              'both_label': 'both', 'other_stacks_label': 'other_stacks'})
+        additive_values = {'before': 1000.0, 'after': 1350.0, 'stacks': 0.0, 'other_alone': 1300.0, 'both': 1650.0,
+                           'other_stacks': 0.0}
+        self.assertEqual(judge_behaviour(base_verdict(base), FakeRun(additive_values), base).status, 'ok')
+        mult_values = {**additive_values, 'both': 1755.0}
+        self.assertEqual(judge_behaviour(base_verdict(base), FakeRun(mult_values), base).status, 'alert')
 
 
 RIGHTEOUS_LUNGE = 570233
@@ -12002,6 +12017,39 @@ class HitRatioStatedBonusTests(unittest.TestCase):
         entry = {**r3b_entry(706320, 'hit_ratio', 'oath_condemn'), 'expected': 1.06}
         with self.assertRaises(ValueError):
             behaviour_scenario(CLASS_FILE, entry)
+
+    def test_additive_stated_ratio_and_bonus_inversion(self):
+        from behaviours import stated_ratio
+        from compare import stated_bonus_of_ratio
+        self.assertAlmostEqual(stated_ratio(20.0, (5.0, 30.0), additive=True), 1.42 / 1.35, places=9)
+        self.assertAlmostEqual(stated_ratio(25.0, (5.0, 30.0), True, True), 1.43 / 1.35, places=9)
+        self.assertAlmostEqual(stated_bonus_of_ratio(1.42 / 1.35, [5.0, 30.0], True), 20.0, places=6)
+        self.assertGreater(stated_bonus_of_ratio(1.4416 / 1.365, [5.0, 30.0], True), 21.6)
+        entry = {**r3b_entry(706320, 'hit_ratio', 'oath_condemn'),
+                 'expected': round(1.42 / 1.35, 4),
+                 'stated': {'bonus': 20, 'parts': [5, 30], 'additive': True}}
+        _, [expectation] = behaviour_scenario(CLASS_FILE, entry)
+        self.assertEqual(expectation.model['stated'], {'bonus': 20.0, 'parts': [5.0, 30.0], 'additive': True})
+        self.assertEqual(judge_behaviour(base_verdict(expectation),
+                                         self.runs(expectation, 1.42 / 1.35, 0.0), expectation).status, 'ok')
+        self.assertEqual(judge_behaviour(base_verdict(expectation),
+                                         self.runs(expectation, stated_ratio(12.0, (5.0, 30.0), additive=True), 0.0),
+                                         expectation).status, 'alert')
+        self.assertEqual(judge_behaviour(base_verdict(expectation),
+                                         self.runs(expectation, stated_ratio(28.0, (5.0, 30.0), additive=True), 0.0),
+                                         expectation).status, 'alert')
+
+    def test_additive_truncated_stated_step_reading(self):
+        from compare import Bonus, engine_step_reading
+        stated = {'bonus': 25.0, 'parts': [5.0, 30.0], 'truncated': True, 'additive': True}
+        ok = engine_step_reading(Bonus((1.43 / 1.35 - 1) * 100, 0.01, 25.0, 40), stated)
+        self.assertEqual(ok.status, 'ok')
+        self.assertIn('[6, 37]', ok.text)
+        off = engine_step_reading(Bonus((1.42 / 1.35 - 1) * 100, 0.01, 25.0, 40), stated)
+        self.assertEqual(off.status, 'alert')
+        self.assertIn('[6, 36]', off.text)
+        off_mult = engine_step_reading(Bonus((1.4522 / 1.365 - 1) * 100, 0.01, 25.0, 40), stated)
+        self.assertEqual(off_mult.status, 'alert')
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')

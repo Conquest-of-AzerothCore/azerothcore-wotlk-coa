@@ -61,6 +61,7 @@ public:
     virtual uint32 GetData(uint32 /*id*/) const { return 0; }
     virtual void SetData(uint32 /*id*/, uint32 /*value*/) {}
     virtual void OnGameEvent(bool /*start*/, uint16 /*eventId*/) {}
+    virtual bool HasGameEventHooks() const { return false; }
     virtual void OnStateChanged(uint32 /*state*/, Unit* /*unit*/) {}
     virtual void EventInform(uint32 /*eventId*/) {}
     virtual void SpellHit(Unit* /*unit*/, SpellInfo const* /*spellInfo*/) {}
