@@ -562,6 +562,38 @@
       "metric": "nearby_gameobject_count",
       "entry": 978078,
       "max": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The raider goes to the shrine at the entrance",
+      "actor": "raider",
+      "map": 883,
+      "x": 4405.5,
+      "y": 264.3,
+      "z": 78.02
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "raider",
+      "entry": 978079,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 978079
+    },
+    {
+      "action": "assert",
+      "label": "The shrine at the entrance takes the player back to map 1",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 8000
     }
   ]
 }

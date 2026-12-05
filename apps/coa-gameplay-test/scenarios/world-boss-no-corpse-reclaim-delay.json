@@ -19,6 +19,12 @@
       "race": 1,
       "class": 1,
       "level": 60
+    },
+    {
+      "id": "control",
+      "race": 2,
+      "class": 4,
+      "level": 30
     }
   ],
   "steps": [
@@ -204,6 +210,34 @@
       "actor": "raider",
       "metric": "alive",
       "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "CONTROL: a different player goes to an ordinary map",
+      "actor": "control",
+      "map": 0,
+      "x": -9464.0,
+      "y": 62.0,
+      "z": 56.0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "die",
+      "actor": "control"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside the world boss maps the first death still delays the corpse",
+      "actor": "control",
+      "metric": "server_packet_u32",
+      "opcode": 617,
+      "offset": 0,
+      "min": 1,
+      "max": 120000,
       "within_ms": 3000
     }
   ]
