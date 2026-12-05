@@ -1851,6 +1851,807 @@
         "aura": 570716
       },
       "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello gives a grouped interacting player Charged Battery 570716 (AscensionTinkerSummons.cpp:623-642). The ally 3 yd from the station reads 0 applications of 570716 while ungrouped (before phase) and 1 after the same interaction once grouped with the Tinker."
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the pet is healed 15% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "pet_share_health",
+      "label_suffix": "pet_share_health",
+      "quote": "direct damage or healing done by you now restores health and mana to your pet",
+      "trigger_spell": 500561,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500561
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 500561,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.01,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705817 Self-Sustaining Technology (AscensionTinkerEvents.cpp:221-229): a direct damage event of the player copies 561267 to the permanent pet with value CalculatePct(damage + healing, 707698 Effect[0] BasePoints 14 + 1 = 15 = $707698s1) as health and gives the same value as mana (AscensionTinker.cpp:247-251, EnergizeBySpell 561267). ZIGGI-6K (524840) is summoned in both phases; Scrap Shot 500561 at the dummy; the pet's heals of 561267 divided by the Scrap Shot damage 500561 read 0 without 705817 (before) and 0.15 with it (CalculatePct truncation, within 0.01)."
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the pet gains mana worth 15% of the damage dealt)",
+      "kind": "metric_delta",
+      "variant": "pet_share_mana",
+      "label_suffix": "pet_share_mana",
+      "quote": "direct damage or healing done by you now restores health and mana to your pet",
+      "trigger_spell": 500561,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500561
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true,
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 500561,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.01,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705817 Self-Sustaining Technology (AscensionTinkerEvents.cpp:221-229): a direct damage event of the player copies 561267 to the permanent pet with value CalculatePct(damage + healing, 707698 Effect[0] BasePoints 14 + 1 = 15 = $707698s1) as health and gives the same value as mana (AscensionTinker.cpp:247-251, EnergizeBySpell 561267). Same flow reading the mana energize of 561267 on the pet: 0 before, 0.15 of the Scrap Shot damage after."
+    },
+    {
+      "spell": 560785,
+      "name": "Graftbolts (an effective heal can grant the pet Graftbolts)",
+      "kind": "metric_delta",
+      "variant": "graftbolts_effective",
+      "label_suffix": "graftbolts_effective",
+      "quote": "Effective healing done now has a $h% chance to grant your mechanical pet Graftbolts",
+      "trigger_spell": 574152,
+      "gate_spell": 560785,
+      "learn": [
+        524840,
+        574152
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 500481,
+        "spell": 808008,
+        "cumulative": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        }
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1,
+          2000000000
+        ]
+      },
+      "after_at_least": 1,
+      "observe_source": "560785 Graftbolts proc: the pet casts 808008 on an effective heal by the player (AscensionTinkerEvents.cpp:196 PetCast, Events.cpp:95 GetEffectiveHeal; 560785 ProcChance 25, spell_proc Chance 100 so only the script roll applies). Thirty Repair Shot 574152 casts at the ally in each phase (mana reset before each); P(no proc in 30 at 25%) = 0.75^30 = 1.8e-4. The ally holds 1 health of 2000000000, every heal is effective: the pet's casts of 808008 read 0 before learning 560785 and at least 1 after (the rate itself is not read here)."
+    },
+    {
+      "spell": 560785,
+      "name": "Graftbolts (overhealing does not grant the pet Graftbolts)",
+      "kind": "metric_delta",
+      "variant": "graftbolts_overheal",
+      "label_suffix": "graftbolts_overheal",
+      "quote": "Effective healing done now has a $h% chance to grant your mechanical pet Graftbolts",
+      "trigger_spell": 574152,
+      "gate_spell": 560785,
+      "learn": [
+        524840,
+        574152
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 500481,
+        "spell": 808008,
+        "cumulative": true
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        }
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "tolerance": 0,
+      "observe_source": "560785 Graftbolts proc: the pet casts 808008 on an effective heal by the player (AscensionTinkerEvents.cpp:196 PetCast, Events.cpp:95 GetEffectiveHeal; 560785 ProcChance 25, spell_proc Chance 100 so only the script roll applies). Thirty Repair Shot 574152 casts at the ally in each phase (mana reset before each); P(no proc in 30 at 25%) = 0.75^30 = 1.8e-4. The ally stays at full health, every heal is pure overheal (effective heal 0): the pet's casts of 808008 read 0 in both phases."
     }
   ],
   "player_observations": [],
