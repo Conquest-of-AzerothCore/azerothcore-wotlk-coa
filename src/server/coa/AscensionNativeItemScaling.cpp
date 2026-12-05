@@ -327,9 +327,14 @@ uint32 DropKey(Player const* looter, uint32 base)
     return ItemLadder::ClientKey(base);
 }
 
+bool IsEquippedBy(Player const* owner, Item const* item)
+{
+    return item->IsEquipped() && owner->GetItemByPos(INVENTORY_SLOT_BAG_0, item->GetSlot()) == item;
+}
+
 void AssignLevel(Player* owner, Item* item, uint32 key)
 {
-    if (!enabled.load(std::memory_order_relaxed) || !owner || !item || item->IsEquipped())
+    if (!enabled.load(std::memory_order_relaxed) || !owner || !item || IsEquippedBy(owner, item))
         return;
 
     ItemTemplate const* proto = item->GetTemplate();
@@ -420,6 +425,11 @@ void AssignQuestRewardLevel(Player* player, Item* item)
 void MasterLooted(Player* receiver, Item* item)
 {
     AssignDropLevel(receiver, item);
+}
+
+void MailedRollReward(Player* winner, Item* item, uint32 previewBase)
+{
+    AssignDropLevel(winner, item, previewBase);
 }
 
 void QuestRewardStored(Player* player, Item* item, Quest const* quest)
@@ -739,6 +749,8 @@ void AddSC_AscensionNativeItemScaling()
         std::memory_order_relaxed);
     LocalLevelScaling::ItemArrivalOwner.store(&NativeItemScaling::ItemArrived, std::memory_order_relaxed);
     LocalLevelScaling::MasterLootOwner.store(&NativeItemScaling::MasterLooted, std::memory_order_relaxed);
+    LocalLevelScaling::MailedRollRewardOwner.store(&NativeItemScaling::MailedRollReward,
+        std::memory_order_relaxed);
     LocalLevelScaling::QuestRewardLevelOwner.store(&NativeItemScaling::QuestRewardStored,
         std::memory_order_relaxed);
     AscensionCompatOpcodes::Claim(ItemLadder::ItemStatQueryOpcode, &NativeItemScaling::HandleItemStatQuery);
