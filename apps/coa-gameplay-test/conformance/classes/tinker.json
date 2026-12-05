@@ -942,6 +942,322 @@
       ],
       "expected_source": "Nanobot Cleanser 502537 Effect[0] 23 SPELL_AURA_PERIODIC_TRIGGER_SPELL Amplitude 3000 ms (the $t1 period) triggers 560770 Effect[0] 38 SPELL_EFFECT_DISPEL MiscValue 3 (disease) and Effect[1] 38 SPELL_EFFECT_DISPEL MiscValue 4 (poison), BasePoints 0 + DieSides 1 = 1 each (Spell.dbc), TargetA 21 TARGET_UNIT_TARGET_ALLY. Ally carries 2 diseases (Frost Fever 55095, Blood Plague 55078) and 2 poisons (Deadly Poison 2818, Crippling Poison 25810), all longer than the window. A second of each is removed by 4500 ms. The dispel_count cast starts the clock about 1.4 s before the first removal (measured: 0 removed at 1300 ms, 1 at 1500 ms, still 1 at 4200 ms, 2 at 4500 ms), so the brackets place the first removal in (1300, 1500] ms and the second in (4200, 4500] ms: a period in (2700, 3200) ms against the stated 3 s.",
       "variant": "cleanse_4500"
+    },
+    {
+      "spell": 500600,
+      "name": "Build: Firepot Drone (3 charges, 10 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges,",
+      "max_charges": 3,
+      "recharge_ms": 10000,
+      "target": "dummy",
+      "charge_at_cast_end": true,
+      "observe_source": "500600 tooltip first line '3 Charges, 10 sec recharge' (native spell charges); charge_recharge casts it three times, refuses the fourth and times the recharge. 5 s cast time (CastingTimeIndex 5), charge spent at cast end."
+    },
+    {
+      "spell": 707269,
+      "name": "Incendiary Bullets (Scrap Shot +15%)",
+      "kind": "hit_ratio",
+      "variant": "scrap_shot",
+      "label_suffix": "scrap_shot",
+      "quote": "Increases the damage of Scrap Shot by $s1%",
+      "expected": 1.15,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707269
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "707269 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s1), class mask word 0 16 = SpellFamilyFlags[0] 16 of Scrap Shot 500549 (Spell.dbc).",
+      "fixture": {
+        "ranged_attack_power": 20000
+      }
+    },
+    {
+      "spell": 707841,
+      "name": "Incendiary Bullets rank 2 (Scrap Shot +30%)",
+      "kind": "hit_ratio",
+      "variant": "scrap_shot",
+      "label_suffix": "scrap_shot",
+      "quote": "Increases the damage of Scrap Shot by $s1%",
+      "expected": 1.3,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707841
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "707841 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 29 + 1 = 30% ($s1), class mask word 0 16 = Scrap Shot 500549 (Spell.dbc).",
+      "fixture": {
+        "ranged_attack_power": 20000
+      }
+    },
+    {
+      "spell": 520811,
+      "name": "Bomb Builder (Fire damage +5%)",
+      "kind": "hit_ratio",
+      "variant": "bomb_toss",
+      "label_suffix": "bomb_toss",
+      "quote": "Increases your and your summons Fire Damage dealt by $s1%.",
+      "expected": 1.05,
+      "observe_spell": 547209,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          520811
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "520811 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 4 (Fire) BasePoints 4 + 1 = 5% ($s1), Spell.dbc; read on Bomb Toss 547209 (Fire).",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 503550,
+      "name": "I Need More Explosions! (Sticky Bomb Explosion +15%)",
+      "kind": "hit_ratio",
+      "variant": "sticky_explosion",
+      "label_suffix": "sticky_explosion",
+      "quote": "Increases the damage of Sticky Bomb Explosions by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 801009,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          503550
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "503550 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s1), class mask word 0 65536 = SpellFamilyFlags[0] 65536 of Sticky Bomb Explosion 801009 (Spell.dbc); the explosion is read at the dummy after a real Sticky Bomb 502564 cast.",
+      "cast_spell": 500232,
+      "cast_wait_ms": 6500
+    },
+    {
+      "spell": 707262,
+      "name": "Target Acquired (explosion +30% on a single target)",
+      "kind": "hit_ratio",
+      "variant": "sticky_explosion",
+      "label_suffix": "sticky_explosion",
+      "quote": "Your Sticky Bomb Explosions and Spider Bomb now deal $s1% increased damage when it strikes only 1 target.",
+      "expected": 1.3,
+      "observe_spell": 801009,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707262
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "expected_source": "707262 Effect[0] aura 4 SPELL_AURA_DUMMY BasePoints 29 + 1 = 30% ($s1); the lone dummy is the single target.",
+      "cast_spell": 500232,
+      "cast_wait_ms": 6500
+    },
+    {
+      "spell": 520131,
+      "name": "Bomb Squad (Fire spell power 50% of Agility)",
+      "kind": "metric_delta",
+      "variant": "fire_sp",
+      "label_suffix": "fire_sp",
+      "quote": "Increases your Fire spell power by $s1% of Agility.",
+      "trigger_spell": 547209,
+      "gate_spell": 520131,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 63,
+      "expected_gain": 63,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520131 Effect[0] aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT MiscValue 4 (Fire) BasePoints 49 + 1 = 50% ($s1); reference Agility 126 (class file reference_stats stat 1), expected 63 Fire spell power, 0 before."
+    },
+    {
+      "spell": 560593,
+      "name": "The BIG Guns! (attack power +5%)",
+      "kind": "metric_delta",
+      "variant": "attack_power",
+      "label_suffix": "attack_power",
+      "quote": "Increases the attack power of all party and raid members $s1%.",
+      "trigger_spell": 547209,
+      "gate_spell": 560593,
+      "target": "caster",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 285,
+      "expected": 299.25,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560593 Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT BasePoints 4 + 1 = 5% ($s1) via area aura raid; reference attack power 285 (class file), expected 299.25."
+    },
+    {
+      "spell": 560593,
+      "name": "The BIG Guns! (ranged attack power)",
+      "kind": "metric_delta",
+      "variant": "ranged_attack_power",
+      "label_suffix": "ranged_attack_power",
+      "quote": "In addition, increases your ranged attack power by $s3%.",
+      "trigger_spell": 547209,
+      "gate_spell": 560593,
+      "target": "caster",
+      "metric": "ranged_attack_power",
+      "fields": {},
+      "before_expected": 236,
+      "expected": 255.23,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560593 Effect[1] aura 167 +5% and Effect[2] aura 167 +3% ($s3) ranged attack power percent; reference ranged attack power 236, expected 236 x 1.05 x 1.03 = 255.2 (additive 254.9, inside the tolerance)."
+    },
+    {
+      "spell": 707252,
+      "name": "Mega Scope (Rocket Launcher range +10 yd)",
+      "kind": "metric_delta",
+      "variant": "range",
+      "label_suffix": "range",
+      "quote": "Increases the range of Rocket Launcher by $s1 yds.",
+      "trigger_spell": 547209,
+      "gate_spell": 707252,
+      "target": "caster",
+      "metric": "spell_max_range",
+      "fields": {
+        "spell": 500235
+      },
+      "before_expected": 35,
+      "expected": 45,
+      "expected_gain": 10,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707252 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (MiscValue 5) BasePoints 9 + 1 = 10 yd ($s1), class mask word 0 67108864 = SpellFamilyFlags[0] of Rocket Launcher 500235 (RangeIndex 114 = 35 yd, existing scenario tinker-w1-firearms-scopes)."
+    },
+    {
+      "spell": 92138,
+      "name": "Napalm (a direct Fire hit applies a Napalm stack)",
+      "kind": "metric_delta",
+      "variant": "napalm_apply",
+      "label_suffix": "napalm_apply",
+      "quote": "Dealing direct Fire damage now applies Napalm to your target.",
+      "trigger_spell": 547209,
+      "gate_spell": 92138,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805315,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0.5,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "observe_source": "92138 Napalm: AscensionTinkerEvents.cpp applies Napalm 805315 on a direct Fire hit (code observation, not an expectation); the dummy's 805315 stacks are read after one Bomb Toss 547209 (Fire, direct) with 92138 unlearned (0) and learned (1).",
+      "measure_actor": "dummy",
+      "relocate_before_trigger": {
+        "dx": -8
+      }
     }
   ],
   "player_observations": [],
