@@ -3158,6 +3158,917 @@
         572888
       ],
       "observe_source": "Same sequence as reset_jets with Mechsuit: Laser Beam 805372 (RecoveryTime 10000): its cooldown reads 0 after Makeshift Dynamite with 807500 learned."
+    },
+    {
+      "spell": 807635,
+      "name": "Regeneration Enhancement (20% base mana on entering and every 20 sec inside)",
+      "kind": "metric_delta",
+      "variant": "refund",
+      "label_suffix": "refund",
+      "quote": "it now refunds $504811s1% of your base mana, repeating every $t1 sec while inside.",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 500,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        500,
+        500
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 500,
+      "expected": 761,
+      "tolerance": 0,
+      "wait_ms": 20400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807635 tooltip: 504811 s1 = 20 (BasePoints 19 + 1) % of base mana 1740 = 348 on entering the suit, repeating every 20 s (EffectAmplitude 20000): mana set to 500, regeneration off, Build: Mechsuit costs 25% of base mana (ManaCostPercentage 25 = 435) -> 65, +348 on entering = 413, +348 at 20 s = 761 read 20400 ms after the cast."
+    },
+    {
+      "spell": 801389,
+      "name": "Mechsuit: Activate Jets (launches the caster forward)",
+      "kind": "metric_delta",
+      "variant": "launch",
+      "label_suffix": "launch",
+      "quote": "Launch forward and slow your falling speed.",
+      "trigger_spell": 801389,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 40,
+      "expected": 39,
+      "after_at_most": 39,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801389 tooltip 'Launch forward' (Effect[0] SPELL_EFFECT_LEAP_BACK 138, BasePoints 129, MiscValue 200): with a dummy placed 40 yd in front of the caster (suit set, Scrap 100) the 2D distance to it shrinks after the cast.",
+      "dummy_distance": 40,
+      "after_at_least": 0
+    },
+    {
+      "spell": 92141,
+      "name": "Build: Mechsuit passive (teaches active spell 801384)",
+      "kind": "metric_delta",
+      "variant": "teaches_mechsuit",
+      "label_suffix": "teaches_mechsuit",
+      "quote": "Teaches you Build: Mechsuit.",
+      "trigger_spell": 60235,
+      "gate_spell": 92141,
+      "target": "caster",
+      "cast_in_before": false,
+      "specialization": 50,
+      "unlearn_after_specialization": [
+        92141,
+        801384
+      ],
+      "metric": "knows_spell",
+      "fields": {
+        "spell": 801384
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "expected_gain": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "92141 is the level-10 automatic passive of Tinker specialization 50 that teaches 801384 (AscensionTaughtAbilityData.h:48 { 28, 50, 10, 92141, 801384 }; SynchronizeTaughtAbilities). Switches to specialization 50, unlearns [92141, 801384] so the control reads knows_spell(801384) == 0, then learns 92141 between phases: 1 (the teaches_ziggi 92140 shape)."
+    },
+    {
+      "spell": 92141,
+      "name": "Build: Mechsuit passive (Scrap Shot generates 3 Scrap)",
+      "kind": "metric_delta",
+      "variant": "scrap_shot_scrap",
+      "label_suffix": "scrap_shot_scrap",
+      "quote": "Scrap Shot and Sticky Bomb now generate Scrap.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 23,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "M-1-6: with 92141 known a real cast of 500549 generates exactly 3 Scrap (tooltip 'Scrap Shot and Sticky Bomb now generate Scrap'; code AscensionTinkerAbilities.cpp:154-155 is an observation, not the expectation). Scrap 801816 fixtured to 20 in both phases; the cast without 92141 leaves 20, the cast with it reads 23."
+    },
+    {
+      "spell": 92141,
+      "name": "Build: Mechsuit passive (Sticky Bomb generates 10 Scrap)",
+      "kind": "metric_delta",
+      "variant": "sticky_bomb_scrap",
+      "label_suffix": "sticky_bomb_scrap",
+      "quote": "Scrap Shot and Sticky Bomb now generate Scrap.",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "M-1-6: with 92141 known a real cast of 502564 generates exactly 10 Scrap (tooltip 'Scrap Shot and Sticky Bomb now generate Scrap'; code AscensionTinkerAbilities.cpp:154-155 is an observation, not the expectation). Scrap 801816 fixtured to 20 in both phases; the cast without 92141 leaves 20, the cast with it reads 30."
+    },
+    {
+      "spell": 801384,
+      "name": "Build: Mechsuit (drains 5 Scrap every sec)",
+      "kind": "metric_delta",
+      "variant": "scrap_drain",
+      "label_suffix": "scrap_drain",
+      "quote": "draining 5 Scrap every sec,",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 100,
+      "expected": 85,
+      "after_at_least": 84,
+      "after_at_most": 86,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801384 tooltip 'draining 5 Scrap every sec' (DBC Effect[2] aura 23 EffectAmplitude 200 = 1 Scrap per 200 ms): Scrap fixtured to 100, uncast read 100, 3000 ms after entering the suit 85 within one 200 ms tick (84..86)."
+    },
+    {
+      "spell": 801384,
+      "name": "Build: Mechsuit (ejected at 0 Scrap)",
+      "kind": "metric_delta",
+      "variant": "eject_at_zero",
+      "label_suffix": "eject_at_zero",
+      "quote": "If you run out of Scrap while active, you are ejected from the Mechsuit.",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801384
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801384 tooltip 'If you run out of Scrap while active, you are ejected from the Mechsuit.': Scrap fixtured to 3 (3 ticks of 200 ms drain it by 600 ms); the suit aura 801384 is read present 200 ms after entering and absent 2300 ms later.",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 2300,
+      "after_expiry_expected": 0
+    },
+    {
+      "spell": 520809,
+      "name": "Turbo Guns (Mechsuit: Combustion cast time -0.25 sec)",
+      "kind": "metric_delta",
+      "variant": "cast_time",
+      "label_suffix": "cast_time",
+      "quote": "Reduces the cast time of your Mechsuit: Combustion by 0.25 sec",
+      "trigger_spell": 60235,
+      "gate_spell": 520809,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 803444
+      },
+      "before_expected": 1100,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "803444 CastingTimeIndex 16 = 1500 ms (SpellCastTimes.dbc); 520809 tooltip 'by 0.25 sec' = (1500-250)/1500 = 0.8333 of the cast time: spell_cast_time_ms of 803444 after learning the passive over the reading before it (both carry the same live haste factor, 1127 and 939 ms measured).",
+      "expected_ratio": 0.83333,
+      "tolerance": 0.003,
+      "expected": 916.66
+    },
+    {
+      "spell": 801384,
+      "name": "Build: Mechsuit (Scrap Shot is transformed into Gatling Gun)",
+      "kind": "metric_delta",
+      "variant": "gatling_replace",
+      "label_suffix": "gatling_replace",
+      "quote": "While active, your Scrap Shot is transformed into Gatling Gun.",
+      "learn": [
+        500549
+      ],
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "temporary_spell_replacement",
+      "fields": {
+        "spell": 500549
+      },
+      "before_expected": 500549,
+      "expected": 500213,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801384 tooltip: while active Scrap Shot 500549 reads as itself without the suit and as Gatling Gun 500213 after entering it (Gatling Gun 500213 is the ability the existing regression tinker-mechsuit-gatling-4797 shows as the suit's shot)."
+    },
+    {
+      "spell": 803444,
+      "name": "Mechsuit: Combustion (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving",
+      "label_suffix": "moving",
+      "quote": "Usable while moving.",
+      "trigger_spell": 803444,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801388,
+        "target": "dummy",
+        "school_mask": 4
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803444 tooltip 'Usable while moving.' (CastingTimeIndex 16 = 1500 ms, no movement interrupt): the cast set while the caster moves forward must finish and land its Fire hit 801388 on the dummy, in the suit (801384 set, Scrap 100)."
+    },
+    {
+      "spell": 803444,
+      "name": "Shared cooldown (803444 then 807291)",
+      "kind": "metric_delta",
+      "variant": "shared_cd",
+      "label_suffix": "shared_cd",
+      "quote": "Shares a cooldown with other Mechsuit abilities.",
+      "trigger_spell": 803444,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807291
+      },
+      "before_expected": 0,
+      "expected": 8630,
+      "tolerance": 700,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803444 and 807291 share Category 2284 (RecoveryTime 10000, CategoryRecoveryTime 10000; Spell.dbc): casting 803444 leaves 807291 on a cooldown of about 9000 ms 2500 ms after the cast start while it reads 0 before."
+    },
+    {
+      "spell": 801389,
+      "name": "Shared cooldown (801389 then 803444)",
+      "kind": "metric_delta",
+      "variant": "shared_cd",
+      "label_suffix": "shared_cd",
+      "quote": "Shares a cooldown with other Mechsuit abilities.",
+      "trigger_spell": 801389,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803444
+      },
+      "before_expected": 0,
+      "expected": 9500,
+      "tolerance": 700,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801389 and 803444 share Category 2284 (RecoveryTime 10000, CategoryRecoveryTime 10000; Spell.dbc): casting 801389 leaves 803444 on a cooldown of about 9500 ms 700 ms after the cast start while it reads 0 before."
+    },
+    {
+      "spell": 807291,
+      "name": "Shared cooldown (807291 then 803444)",
+      "kind": "metric_delta",
+      "variant": "shared_cd",
+      "label_suffix": "shared_cd",
+      "quote": "Shares a cooldown with other Mechsuit abilities.",
+      "trigger_spell": 807291,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 803444
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "tolerance": 700,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807291 and 803444 share Category 2284 (RecoveryTime 10000, CategoryRecoveryTime 10000; Spell.dbc): casting 807291 leaves 803444 on a cooldown of about 9000 ms 2500 ms after the cast start while it reads 0 before."
+    },
+    {
+      "spell": 807635,
+      "name": "Regeneration Enhancement (second refund 20 sec after entering)",
+      "kind": "metric_delta",
+      "variant": "refund_repeat",
+      "label_suffix": "refund_repeat",
+      "quote": "it now refunds $504811s1% of your base mana, repeating every $t1 sec while inside.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 504811
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "807635 tooltip 'repeating every $t1 sec while inside': aura effect 0 EffectAmplitude 20000 (20 sec). The suit (Scrap 100) lasts exactly 20 s, so three Sticky Bombs (92141 known: +10 Scrap each; their inner 560790 cast is refused DONT_REPORT 27 in the harness) at 3, 8 and 13 s keep it on: spell_energize_count of Energize Base 20% 504811 reads 2 (entering and one repeat) 4000 ms after the last bomb (about 21 s after entering).",
+      "learn": [
+        92141,
+        502564
+      ],
+      "dummy_distance": 20,
+      "after_trigger_casts": [
+        {
+          "spell": 502564,
+          "target": "dummy",
+          "delay_ms": 3000
+        },
+        {
+          "spell": 502564,
+          "target": "dummy",
+          "delay_ms": 8000
+        },
+        {
+          "spell": 502564,
+          "target": "dummy",
+          "delay_ms": 13000
+        }
+      ]
+    },
+    {
+      "spell": 807388,
+      "kind": "metric_delta",
+      "variant": "channel_cut",
+      "label_suffix": "channel_cut",
+      "quote": "While in your Mechsuit, casting Sticky Bomb reduces the channel time of your next Gatling Gun within $680998d by $680998s1%.",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_duration_ms",
+      "fields": {
+        "spell": 500213
+      },
+      "before_expected": 2000,
+      "tolerance": 1,
+      "expire_ms": 500,
+      "name": "Offensive Utility (Gatling Gun channel 2000 -> 1400 ms after Sticky Bomb in the suit)",
+      "expected": 1400,
+      "expected_gain": -600,
+      "wait_ms": 1000,
+      "observe_source": "807388 tooltip: 680998 s1 = 30 (BasePoints -31 + 1), $680998d = 5000 ms (DurationIndex 28): Gatling Gun 500213 DurationIndex 39 = 2000 ms reads 2000 after a Sticky Bomb without the passive and 1400 with it, in the suit (801384 set, Scrap 100).",
+      "learn": [
+        801384
+      ]
+    },
+    {
+      "spell": 807388,
+      "kind": "metric_delta",
+      "variant": "channel_next_only",
+      "label_suffix": "channel_next_only",
+      "quote": "While in your Mechsuit, casting Sticky Bomb reduces the channel time of your next Gatling Gun within $680998d by $680998s1%.",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_duration_ms",
+      "fields": {
+        "spell": 500213
+      },
+      "before_expected": 2000,
+      "tolerance": 1,
+      "expire_ms": 500,
+      "name": "Offensive Utility (only the next Gatling Gun: channel back to 2000 ms after one is cast)",
+      "expected": 2000,
+      "wait_ms": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 500213,
+          "target": "dummy",
+          "delay_ms": 1600
+        }
+      ],
+      "observe_source": "807388 tooltip 'your next Gatling Gun': the Sticky Bomb's reduction (680998 charge) is spent when the first Gatling Gun channel ends (AscensionTinkerAbilities.cpp:52-64 hands the generation to the channel aura): after the Sticky Bomb, one real Gatling Gun cast at 1600 ms and its 1400 ms channel (the read at about 3.6 s is inside the 5000 ms window, so the window did not expire the reduction), the read is back at 2000 ms. Probed in the same scenario: the Gatling Gun cast count is 1 and the 680998 aura is gone at the read (801384 must be learned for Gatling Gun to be castable).",
+      "learn": [
+        801384
+      ]
+    },
+    {
+      "spell": 503569,
+      "name": "Engine Augmentation (+3 Scrap per damage event for the first seconds in the suit)",
+      "kind": "metric_delta",
+      "variant": "scrap_per_damage",
+      "label_suffix": "scrap_per_damage",
+      "quote": "all damage dealt will now generate 3 Scrap.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          50,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 10,
+      "expected": 13,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "503569 tooltip: for $504749d after activating the Mechsuit all damage dealt generates 3 Scrap (504749 -> 706535 Generate 3 Scrap MiscValue 3). Both phases enter the suit with Scrap 50 and cast Makeshift Dynamite at the dummy (one damage event, also +10 Scrap in both phases, below the 100 cap); only the second phase has 503569 learned, so the Scrap read differs by exactly 3.",
+      "after_trigger_casts": [
+        {
+          "spell": 572888,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "learn": [
+        572888
+      ]
+    },
+    {
+      "spell": 504523,
+      "name": "Flame Jets (living_flame)",
+      "kind": "metric_delta",
+      "variant": "living_flame",
+      "label_suffix": "living_flame",
+      "quote": "While inside your Mechsuit, damage dealt by your Scrap Shot and Makeshift Dynamite now applies Living Flame to the target.",
+      "learn": [
+        572888
+      ],
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 504521,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504523 tooltip: in the suit (801384 set, Scrap 100) a Makeshift Dynamite 572888 hit applies Living Flame 504521 to the dummy by the caster: absent after the cast without the passive, 1 stack after it (the Scrap Shot arm is not read: Scrap Shot is refused inside the suit, NOT_MOUNTED)."
+    },
+    {
+      "spell": 504521,
+      "name": "Flame Jets (tick_period)",
+      "kind": "metric_delta",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "Deals ${$504521m1+$504521ppl1} Fire Damage every $504521t1 sec",
+      "learn": [
+        572888
+      ],
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 504521,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1500,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504521 Effect[0] EffectAmplitude 1500 ms (Spell.dbc, $504521t1 = 1.5 sec): the live Living Flame aura on the dummy reads 1500 ms after the cast with the passive and 0 (absent) without. The damage value is measured by the C0 data label.",
+      "gate_spell": 504523
+    },
+    {
+      "spell": 706680,
+      "name": "Junkyard Loiter (Lesser Sticky Bomb after 803444)",
+      "kind": "metric_delta",
+      "variant": "bomb_combustion",
+      "label_suffix": "bomb_combustion",
+      "quote": "When you deal damage with Mechsuit: Laser Beam or Mechsuit: Combustion you now launch a Lesser Sticky Bomb on each target struck.",
+      "trigger_spell": 803444,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500612,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706680 tooltip: damage by Mechsuit: Laser Beam 807291 or Combustion 803444 launches Lesser Sticky Bomb 500612 on the target struck (Effect[0] aura 42 trigger 500612): in the suit (801384 set, Scrap 100) a real 803444 cast at the dummy leaves 500612 on it (1 stack) and none without the passive."
+    },
+    {
+      "spell": 706680,
+      "name": "Junkyard Loiter (Lesser Sticky Bomb after 807291)",
+      "kind": "metric_delta",
+      "variant": "bomb_laser",
+      "label_suffix": "bomb_laser",
+      "quote": "When you deal damage with Mechsuit: Laser Beam or Mechsuit: Combustion you now launch a Lesser Sticky Bomb on each target struck.",
+      "trigger_spell": 807291,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 500612,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706680 tooltip: damage by Mechsuit: Laser Beam 807291 or Combustion 803444 launches Lesser Sticky Bomb 500612 on the target struck (Effect[0] aura 42 trigger 500612): in the suit (801384 set, Scrap 100) a real 807291 cast at the dummy leaves 500612 on it (1 stack) and none without the passive."
+    },
+    {
+      "spell": 500612,
+      "name": "Lesser Sticky Bomb (sticks 3 sec)",
+      "kind": "metric_delta",
+      "variant": "stick_period",
+      "label_suffix": "stick_period",
+      "quote": "Throws a bomb that sticks to the enemy for $t2 sec.",
+      "gate_spell": 706680,
+      "trigger_spell": 807291,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 500612,
+        "effect": 1,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 3000,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500612 Effect[1] aura 23 EffectAmplitude 3000 ms ($t2 = 3 sec, Spell.dbc): the live Lesser Sticky Bomb aura on the dummy reads 3000 ms 500 ms after a real Mechsuit: Laser Beam 807291 cast (Junkyard Loiter 706680 launches the bomb; casting 500612 directly leaves no aura in the harness) (uncast read 0).",
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        706680
+      ],
+      "cast_in_before": false
+    },
+    {
+      "spell": 500612,
+      "name": "Lesser Sticky Bomb (explodes after 3 sec)",
+      "kind": "metric_delta",
+      "variant": "stick_explosion",
+      "label_suffix": "stick_explosion",
+      "quote": "Throws a bomb that sticks to the enemy for $t2 sec.",
+      "gate_spell": 706680,
+      "trigger_spell": 807291,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803639,
+        "target": "dummy",
+        "school_mask": 4
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 4000,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 1,
+      "expire_ms": 500,
+      "observe_source": "500612 sticks for $t2 = 3 sec (EffectAmplitude[1] 3000, read by stick_period): after a real Mechsuit: Laser Beam cast with Junkyard Loiter (spell penetration on; the bomb is on the dummy from about 1.5 s, probes: absent at 0.4 s, present 1.5 to 4.6 s), the explosion 803639 has not hit the dummy 4000 ms after the cast (0) and has hit once 5500 ms after it (1; also 1 at 8000 ms). The explosion's inner cast 560790 is refused DONT_REPORT 27 in the harness, so no void_on_cast_failure. A direct cast of 500612 leaves no aura in the harness.",
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        706680
+      ]
     }
   ],
   "player_observations": [],
