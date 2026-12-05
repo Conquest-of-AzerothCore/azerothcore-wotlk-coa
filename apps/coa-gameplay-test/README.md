@@ -1381,6 +1381,9 @@ sent for that quest's log slot in `SMSG_UPDATE_OBJECT_ADDON` (fields 61 and 36 +
 `SMSG_UPDATE_OBJECT_ADDON` (field 5), ignoring other fields and objects, or -1 before one arrives.
 `sent_average_item_level_count` counts those updates among the retained payloads; snapshot it before a teleport
 or other event to prove that the event resent the value.
+`sent_loot_preview_flag` takes a player `actor` and returns the last loot preview flag (`0` or `1`) sent for that
+player in `SMSG_UPDATE_OBJECT_ADDON` (field 87), or -1 before one arrives.
+`sent_loot_preview_flag_count` counts those updates among the retained payloads.
 `quest_offer_sent_xp` reads the reward XP in the last native `SMSG_QUESTGIVER_OFFER_REWARD` for that quest,
 or -1 before the session receives a reward offer.
 `quest_query_scaled` takes the same arguments and returns 1 when the last quest query response for that quest
