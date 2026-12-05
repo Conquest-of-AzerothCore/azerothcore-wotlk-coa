@@ -1,0 +1,6465 @@
+{
+  "schema": 1,
+  "name": "Shadowstorm 25% heal avoids PvE Power double-scaling, proves positive PvE Power control, isolates 3s Desecrate ICD, and proves 1-roll Guardbreaker cap",
+  "contract": "Inside Deadmines (map 36, PvE Power HealingMaps active): (A0) equipping +114 PvE Power (24585/24583/24602) raises an ordinary non-inheriting heal (Gift of Life 23783, base 1500) by ~2.28% (ratio in [1.018, 1.028]); (A) Shadowstorm heal 520793 / damage 520278 lies in [0.245, 0.253] (25% cap, no PvE Power double-scaling); (A2) Noctis Blade 680615 heal 574337 / damage lies in [0.695, 0.703] (70% cap, no PvE Power double-scaling); (B) with Bloody Sacrifice 705742 set to +50% healing received, 520793 ignores the positive bonus (SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS) and stays in [0.245, 0.253]; (C) Mortal Strike 12294 (-50% healing taken) halves it to [0.120, 0.130]; (D1) two GCD-safe Desecrate pairs test the 3000 ms Desecrate-only ICD strictly inside at 2700 ms (0 procs, cast dealt damage) and past at 3200 ms (1 proc); (D2) across 40 rounds casting Pommel Smash + Guardbreaker R2 (3 enemies at 3/4/5 yd) inside that 3000 ms Desecrate ICD, all 3 targets take Pommel Smash damage every cast, every Pommel Smash cast triggers at most 1 Shadowstorm, and total procs exceed the 40 Desecrate procs; (D3) 150 consecutive Pommel Smash + Guardbreaker R2 casts hitting all 3 enemies yield [12, 50] Shadowstorm casts (single 20% roll mean 30 vs 3-target retry-on-miss mean 73.2).",
+  "timeout_ms": 540000,
+  "location": {
+    "map": 36,
+    "x": -30.55,
+    "y": -792.89,
+    "z": 19.12,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "wh",
+      "race": 1,
+      "class": 15,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "e1",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "reaction": 0,
+      "stationary": true
+    },
+    {
+      "id": "e2",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 4,
+      "reaction": 0,
+      "stationary": true
+    },
+    {
+      "id": "e3",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 5,
+      "reaction": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let Deadmines and level scaling settle",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "In The Deadmines so PvE Power healing hooks are active",
+      "actor": "wh",
+      "metric": "map_id",
+      "equals": 36
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 16255,
+      "stacks": 1,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 23783
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "save_as": "pve_ctrl_0"
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 23783,
+      "target": "wh"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Phase A0 baseline: ordinary heal 23783 heals 1500 without PvE Power gear",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_0",
+      "equals": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_0",
+      "save_as": "ctrl_pve_heal_0"
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 202
+    },
+    {
+      "action": "add_item",
+      "actor": "wh",
+      "item": 1194
+    },
+    {
+      "action": "equip",
+      "actor": "wh",
+      "item": 1194,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "wh",
+      "item": 24585
+    },
+    {
+      "action": "add_item",
+      "actor": "wh",
+      "item": 24583
+    },
+    {
+      "action": "add_item",
+      "actor": "wh",
+      "item": 24602
+    },
+    {
+      "action": "equip",
+      "actor": "wh",
+      "item": 24585,
+      "slot": 0
+    },
+    {
+      "action": "equip",
+      "actor": "wh",
+      "item": 24583,
+      "slot": 4
+    },
+    {
+      "action": "equip",
+      "actor": "wh",
+      "item": 24602,
+      "slot": 6
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "save_as": "pve_ctrl_1"
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 23783,
+      "target": "wh"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Phase A0: PvE Power +114 increases ordinary heal 23783 by ~2.28% in Deadmines",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_1",
+      "ratio_to": "ctrl_pve_heal_0",
+      "min": 1.018,
+      "max": 1.028
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 520277
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "wh"
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "save_as": "dmg_a0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_a0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase A: Desecrate in Deadmines with PvE Power +114",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "relative_to": "dmg_a0",
+      "save_as": "dmg_a"
+    },
+    {
+      "action": "assert",
+      "label": "Phase A: Shadowstorm heals for 25% of damage without PvE Power double-scaling",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_a0",
+      "ratio_to": "dmg_a",
+      "min": 0.245,
+      "max": 0.253
+    },
+    {
+      "action": "wait",
+      "label": "Clear Desecrate ICD and GCD",
+      "ms": 2500
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 680615
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 680615
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 680615,
+      "target": "e1",
+      "save_as": "nb_dmg_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 574337,
+      "target": "wh",
+      "save_as": "nb_heal_0"
+    },
+    {
+      "action": "cast",
+      "label": "Phase A2: Noctis Blade in Deadmines with PvE Power +114",
+      "actor": "wh",
+      "spell": 680615,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 680615,
+      "target": "e1",
+      "relative_to": "nb_dmg_0",
+      "save_as": "nb_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "Phase A2: Noctis Blade heals for 70% of damage without PvE Power double-scaling",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 574337,
+      "target": "wh",
+      "relative_to": "nb_heal_0",
+      "ratio_to": "nb_dmg",
+      "min": 0.695,
+      "max": 0.703
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 705742,
+      "stacks": 1,
+      "amount": 50
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "save_as": "dmg_b0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_b0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase B: Desecrate with +50% healing received buff",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "relative_to": "dmg_b0",
+      "save_as": "dmg_b"
+    },
+    {
+      "action": "assert",
+      "label": "Phase B: positive healing received buff leaves Shadowstorm at 25%",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_b0",
+      "ratio_to": "dmg_b",
+      "min": 0.245,
+      "max": 0.253
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 705742,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "Clear Desecrate ICD",
+      "ms": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "caster": "e1",
+      "spell": 12294,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "save_as": "dmg_c0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_c0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase C: Desecrate with -50% Mortal Strike",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "relative_to": "dmg_c0",
+      "save_as": "dmg_c"
+    },
+    {
+      "action": "assert",
+      "label": "Phase C: Mortal Strike halves Shadowstorm heal to ~12.5%",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_c0",
+      "ratio_to": "dmg_c",
+      "min": 0.12,
+      "max": 0.13
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "caster": "e1",
+      "spell": 12294,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "Clear Desecrate ICD",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "icd_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "ICD trigger cast 1",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "ICD 1: initial Desecrate triggers 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "icd_0",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2400
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "save_as": "dd_1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "icd_1"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "ICD blocked cast at 2700 ms",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "ICD 2: blocked Desecrate at 2700 ms still deals damage",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "relative_to": "dd_1",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "ICD 2: blocked Desecrate at 2700 ms produces 0 Shadowstorms",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "icd_1",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Clear Desecrate GCD and ICD before reopen pair",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "icd_2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "ICD trigger cast 2",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "ICD 3a: reset Desecrate triggers 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "icd_2",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2900
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "icd_3"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "ICD ready cast at 3200 ms",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "ICD 3b: Desecrate at 3200 ms (past 3 sec ICD) triggers 1 Shadowstorm again",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "icd_3",
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 680515
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 681493
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "loop_start"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e2",
+      "save_as": "ps_e2_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e3",
+      "save_as": "ps_e3_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 0: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_0",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_0"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 0: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_0",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_1"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 1: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_1",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_1"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 1: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_1",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 2: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_2",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_2"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 2: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_2",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_3"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 3: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_3",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_3"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 3: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_3",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_4"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 4: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_4",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_4"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 4: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_4",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_5"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 5: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_5",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_5"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 5: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_5",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_6"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 6: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_6",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_6"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 6: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_6",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_7"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 7: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_7",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_7"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 7: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_7",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_8"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 8: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_8",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_8"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 8: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_8",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_9"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 9: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_9",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_9"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 9: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_9",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_10"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 10: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_10",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_10"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 10: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_10",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_11"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 11: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_11",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_11"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 11: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_11",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_12"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 12: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_12",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_12"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 12: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_12",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_13"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 13: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_13",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_13"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 13: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_13",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_14"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 14: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_14",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_14"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 14: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_14",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_15"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 15: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_15",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_15"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 15: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_15",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_16"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 16: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_16",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_16"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 16: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_16",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_17"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 17: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_17",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_17"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 17: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_17",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_18"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 18: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_18",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_18"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 18: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_18",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_19"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 19: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_19",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_19"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 19: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_19",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_20"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 20: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_20",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_20"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 20: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_20",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_21"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 21: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_21",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_21"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 21: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_21",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_22"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 22: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_22",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_22"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 22: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_22",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_23"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 23: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_23",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_23"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 23: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_23",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_24"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 24: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_24",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_24"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 24: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_24",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_25"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 25: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_25",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_25"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 25: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_25",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_26"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 26: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_26",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_26"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 26: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_26",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_27"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 27: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_27",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_27"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 27: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_27",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_28"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 28: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_28",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_28"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 28: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_28",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_29"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 29: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_29",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_29"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 29: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_29",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_30"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 30: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_30",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_30"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 30: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_30",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_31"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 31: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_31",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_31"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 31: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_31",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_32"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 32: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_32",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_32"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 32: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_32",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_33"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 33: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_33",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_33"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 33: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_33",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_34"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 34: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_34",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_34"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 34: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_34",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_35"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 35: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_35",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_35"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 35: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_35",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_36"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 36: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_36",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_36"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 36: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_36",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_37"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 37: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_37",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_37"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 37: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_37",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_38"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 38: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_38",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_38"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 38: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_38",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d_39"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Round 39: Desecrate triggers Shadowstorm unaffected by prior Pommel Smash",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d_39",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "p_39"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Round 39: Pommel Smash + Guardbreaker triggers at most 1 Shadowstorm",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "p_39",
+      "max": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Guardbreaker R2 hits secondary target e2 on Pommel Smash casts",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e2",
+      "relative_to": "ps_e2_0",
+      "equals": 40
+    },
+    {
+      "action": "assert",
+      "label": "Guardbreaker R2 hits tertiary target e3 on Pommel Smash casts",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e3",
+      "relative_to": "ps_e3_0",
+      "equals": 40
+    },
+    {
+      "action": "assert",
+      "label": "Pommel Smash still procs Shadowstorm during Desecrate ICD (at least 1 beyond 40 Desecrate procs)",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "loop_start",
+      "min": 41
+    },
+    {
+      "action": "wait",
+      "label": "Clear GCD before 150-cast Pommel Smash burst",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d3_go_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e1",
+      "save_as": "d3_e1_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e2",
+      "save_as": "d3_e2_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e3",
+      "save_as": "d3_e3_0"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Pommel Smash casts hit e1",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e1",
+      "relative_to": "d3_e1_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Guardbreaker R2 Pommel Smash casts hit e2",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e2",
+      "relative_to": "d3_e2_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Guardbreaker R2 Pommel Smash casts hit e3",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e3",
+      "relative_to": "d3_e3_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: 150 Guardbreaker Pommel Smashes roll once at 20% ([12, 50]), rejecting 3-target retry-on-miss (~73.2)",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d3_go_0",
+      "min": 12,
+      "max": 50
+    }
+  ]
+}

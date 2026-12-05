@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Noctis Blade heals for displayed damage against a level-scaled creature (#4713)",
-  "contract": "Requires DestinyWeaver.Enable=1, DestinyWeaver.LevelScaling=1, offset=4 and CoA.QuestLevelScaling=1. A level-59 Witch Hunter sees the level-1 hostile at level 55 with a 6,080,000 health pool. Noctis Blade's 100% healing must match the hit's post-mitigation damage packet; the shared real health pool loses only a scaled fraction of that displayed damage.",
+  "name": "Noctis Blade heals for 70% of displayed damage against a level-scaled creature (#4713)",
+  "contract": "Requires DestinyWeaver.Enable=1, DestinyWeaver.LevelScaling=1, offset=4 and CoA.QuestLevelScaling=1. A level-59 Witch Hunter sees the level-1 hostile at level 55 with a 6,080,000 health pool. Noctis Blade's 70% healing must match 70% of the hit's post-mitigation damage packet; the shared real health pool loses only a scaled fraction of that displayed damage.",
   "timeout_ms": 180000,
   "location": {
     "map": 0,
@@ -146,15 +146,15 @@
     },
     {
       "action": "assert",
-      "label": "Noctis Blade heals for its displayed damage",
+      "label": "Noctis Blade heals for 70% of its displayed damage",
       "actor": "caster",
       "metric": "spell_heal_total",
       "spell": 574337,
       "target": "caster",
       "relative_to": "heal_before",
       "ratio_to": "damage_dealt",
-      "min": 0.99,
-      "max": 1.01
+      "min": 0.69,
+      "max": 0.71
     }
   ]
 }

@@ -943,7 +943,7 @@
     {
       "aura": 520277,
       "name": "Shadowstorm",
-      "tooltip": "Damage dealt by |CffffffffPommel Smash|r now has a $h% chance to trigger a |cffffffffShadowstorm|r.\r\n\r\nCasting |cffffffffDesecrate|r always triggers |cffffffffShadowstorm|r.@s:520278:0@",
+      "tooltip": "Damage dealt by |CffffffffPommel Smash|r now has a $h% chance to trigger a |cffffffffShadowstorm|r.\r\n\r\nCasting |cffffffffDesecrate|r triggers |cffffffffShadowstorm|r (3 sec cooldown).@s:520278:0@",
       "chance_token": "$h",
       "band": true,
       "baseline": true,
@@ -1688,7 +1688,7 @@
     {
       "aura": 520277,
       "name": "Shadowstorm",
-      "tooltip": "Damage dealt by |CffffffffPommel Smash|r now has a $h% chance to trigger a |cffffffffShadowstorm|r.\r\n\r\nCasting |cffffffffDesecrate|r always triggers |cffffffffShadowstorm|r.@s:520278:0@",
+      "tooltip": "Damage dealt by |CffffffffPommel Smash|r now has a $h% chance to trigger a |cffffffffShadowstorm|r.\r\n\r\nCasting |cffffffffDesecrate|r triggers |cffffffffShadowstorm|r (3 sec cooldown).@s:520278:0@",
       "trigger": {
         "action": "cast",
         "spell": 681211,
@@ -1699,10 +1699,11 @@
       "trial_metric": "spell_cast_count",
       "observe_spell": 520278,
       "observe_source": "EffectTriggerSpell[0] of 520277",
-      "observe_note": "AscensionWitchHunterAbilities.cpp:113-114 (OnSpellCast): an untriggered cast of a Desecrate rank (Desecrate(), AscensionWitchHunterCompletion.h:54-58: 680518 or 681207-681211) while 520277 is held casts Shadowstorm 520278 on the caster, the spell EffectTriggerSpell[0] and the tooltip reference @s:520278:0@ name. Desecrate 681211 (BaseLevel 56, the level 60 rank; EquippedItemSubClassMask 1378, so the class file's two-handed alternate is wielded, which 520277's own mask 1378 also needs; CasterAuraSpell 803166 set before every cast). 520277's own 20% proc (Check case 520277, AscensionWitchHunterEvents.cpp:177-178) needs a Pommel Smash hit (SpellFamilyFlags[2] 33554432); Desecrate carries 8388608, so it adds no Shadowstorm.",
+      "observe_note": "AscensionWitchHunterAbilities.cpp (OnSpellCast): an untriggered cast of a Desecrate rank (Desecrate(), AscensionWitchHunterCompletion.h: 680518 or 681207-681211) while 520277 is held casts Shadowstorm 520278 on the caster when its 3000 ms Desecrate-only ICD has elapsed. Desecrate 681211 (BaseLevel 56, the level 60 rank; EquippedItemSubClassMask 1378, so the class file's two-handed alternate is wielded, which 520277's own mask 1378 also needs; CasterAuraSpell 803166 set before every cast). 520277's own 20% proc (Check case 520277, AscensionWitchHunterEvents.cpp) needs a Pommel Smash hit (SpellFamilyFlags[2] 33554432); Desecrate carries 8388608, so it adds no Shadowstorm.",
       "observe_metric": "spell_cast_count",
       "per_trigger": 1,
-      "per_trigger_text": "always triggers"
+      "per_trigger_text": "triggers",
+      "internal_cooldown_ms": 3000
     },
     {
       "aura": 680516,
@@ -7736,8 +7737,8 @@
       "effect": 0,
       "variant": "noctis_blade",
       "label_suffix": "noctis_blade",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
-      "expected": 1.5,
+      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
+      "expected": 1.3,
       "observe_spell": 680615,
       "cast_power": 120,
       "target_auras": [
@@ -7768,7 +7769,7 @@
       "critical": false,
       "trials": 100,
       "parts": 6,
-      "expected_source": "$s1 = 50 (707067 EffectBasePoints[0] 49 + 1): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 3 (SPELLMOD_EFFECT1), with class mask (0, 0x10000000, 0), Shadow Brand 680517's SpellFamilyFlags[1]: it raises Shadow Brand 680517 Effect[0] (aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, class mask (0, 64, 0), the caster's Noctis Blade), so the Branded target takes +50% from the caster's Noctis Blade; the class script no longer adds a second x1.5 to the hit (it read 2.246 / 2.248 in the c7 Black Knight pair, D-89). Non-critical Noctis Blade 680615 hits on the dummy carrying Shadow Brand 680517 (harness set_aura, a precondition fixture in both arms, not the claim's subject) without the talent (control) and with 707067 learned (treatment): expected mean ratio 1.5. Noctis Blade costs 7% of base mana (120 mana, cast_power) and beeg spellpen 823764 is set on the caster in both arms (precondition fixture), as the Wide Swings 681098 and Clinch Fighting 680492 entries."
+      "expected_source": "Streamed text and ApplyContracts set 707067 EffectBasePoints[0] = 29 (+ DieSides 1 = 30): Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 3 (SPELLMOD_EFFECT1), with class mask (0, 0x10000000, 0), Shadow Brand 680517's SpellFamilyFlags[1]: it raises Shadow Brand 680517 Effect[0] (aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, class mask (0, 64, 0), the caster's Noctis Blade), so the Branded target takes +30% from the caster's Noctis Blade. Non-critical Noctis Blade 680615 hits on the dummy carrying Shadow Brand 680517 (harness set_aura, a precondition fixture in both arms, not the claim's subject) without the talent (control) and with 707067 learned (treatment): expected mean ratio 1.3. Noctis Blade costs 7% of base mana (120 mana, cast_power) and beeg spellpen 823764 is set on the caster in both arms (precondition fixture), as the Wide Swings 681098 and Clinch Fighting 680492 entries."
     },
     {
       "spell": 707067,
@@ -7776,7 +7777,7 @@
       "kind": "metric_delta",
       "variant": "consumes_brand",
       "label_suffix": "consumes_brand",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
+      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
       "expected": 0,
       "before_expected": 1,
       "trigger_spell": 680615,
@@ -8072,7 +8073,7 @@
       "effect": 0,
       "variant": "noctis_blade_no_brand",
       "label_suffix": "noctis_blade_no_brand",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
+      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
       "expected": 1.0,
       "observe_spell": 680615,
       "cast_power": 120,
@@ -8103,7 +8104,7 @@
     {
       "spell": 707067,
       "kind": "metric_delta",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
+      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
       "trigger_spell": 802277,
       "target": "caster",
       "measure_actor": "dummy",
@@ -8134,7 +8135,7 @@
     {
       "spell": 707067,
       "kind": "metric_delta",
-      "quote": "Noctis Blade now consumes Shadow Brand to deal $s1% increased damage.",
+      "quote": "Noctis Blade now consumes Shadow Brand to deal 30% increased damage.",
       "trigger_spell": 802277,
       "target": "caster",
       "measure_actor": "dummy",
@@ -11864,7 +11865,7 @@
       "kind": "metric_delta",
       "variant": "leech_base",
       "label_suffix": "leech_base",
-      "quote": "Casting Desecrate always triggers Shadowstorm.",
+      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
       "before_expected": 0,
       "expected": 355,
       "after_at_least": 355,
@@ -11904,7 +11905,7 @@
       "kind": "metric_delta",
       "variant": "leech_power",
       "label_suffix": "leech_power",
-      "quote": "Casting Desecrate always triggers Shadowstorm.",
+      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
       "before_expected": 0,
       "expected": 6055,
       "after_at_least": 6055,
@@ -11938,6 +11939,19 @@
       "player_spell_power": 20000,
       "observe_source": "As the base entry with spell power held at 20000 (the player fixture, a precondition): the tooltip adds 0.3 x spell power, 6000, so the hit lies in 5% of 6373.801 (6055..6693).",
       "cast_in_before": false
+    },
+    {
+      "spell": 520277,
+      "name": "Shadowstorm (Desecrate cooldown)",
+      "kind": "internal_cooldown_gate",
+      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
+      "trigger_spell": 681211,
+      "observe_spell": 520278,
+      "internal_cooldown_ms": 3000,
+      "closed_gap_ms": 2000,
+      "reopen_margin_ms": 800,
+      "target": "dummy",
+      "source": "AscensionWitchHunterAbilities.cpp (OnSpellCast): an untriggered cast of Desecrate 681211 while 520277 is held casts Shadowstorm 520278 on the caster when the 3000 ms Desecrate-only script-value ICD on aura 520277 has elapsed. Three casts of 681211 (CasterAuraSpell 803166, rage 400, 2H weapon 2529 via armed_for) spaced 2000 ms then 1800 ms apart (both past Desecrate's 1500 ms GCD; total 3800 ms, 800 ms past the 3000 ms ICD) must add 0 casts of 520278 between casts 1 and 2 and exactly 1 between casts 2 and 3."
     },
     {
       "spell": 681220,
@@ -13896,11 +13910,11 @@
       "kind": "metric_delta",
       "variant": "heal_base",
       "label_suffix": "heal_base",
-      "quote": "Casting Desecrate always triggers Shadowstorm.",
+      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
       "before_expected": 0,
-      "expected": 355,
-      "after_at_least": 355,
-      "after_at_most": 393,
+      "expected": 88,
+      "after_at_least": 88,
+      "after_at_most": 99,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -13927,7 +13941,7 @@
         "spell": 520793,
         "target": "caster"
       },
-      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp:290-295 heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and 520794 Effect[0] has EffectBasePoints 99 + 1 = 100 (DBC), so the claim, a leech of the tooltip figure as health, expects the heal of 520793 on the caster to equal the damage figure: 373.801 at the reference stats (355..393, 5 percent, G-19). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
+      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and ApplyContracts sets 520794 Effect[0] BasePoints 24 + 1 = 25 (updated from 100 in the 2026-12-05 balance pass, streamed in 520278 coa_client_spell_description), so the heal of 520793 on the caster is 25% of the damage figure: 0.25 x 373.801 = 93.45 at the reference stats (88..99, 5 percent band, G-19). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
       "cast_in_before": false
     },
     {
@@ -13936,11 +13950,11 @@
       "kind": "metric_delta",
       "variant": "heal_power",
       "label_suffix": "heal_power",
-      "quote": "Casting Desecrate always triggers Shadowstorm.",
+      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
       "before_expected": 0,
-      "expected": 6055,
-      "after_at_least": 6055,
-      "after_at_most": 6693,
+      "expected": 1513,
+      "after_at_least": 1513,
+      "after_at_most": 1674,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -13968,7 +13982,7 @@
         "target": "caster"
       },
       "player_spell_power": 20000,
-      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp:290-295 heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and 520794 Effect[0] has EffectBasePoints 99 + 1 = 100 (DBC), so the claim, a leech of the tooltip figure as health, expects the heal of 520793 on the caster to equal the damage figure: 373.801 at the reference stats plus 0.3 x 20000 spell power = 6373.801 (6055..6693, 5 percent), spell power held by the player fixture, a precondition. spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
+      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and ApplyContracts sets 520794 Effect[0] BasePoints 24 + 1 = 25 (streamed in 520278 coa_client_spell_description), so the heal of 520793 on the caster is 25% of 6373.801 (373.801 + 0.3 x 20000) = 1593.45 (1513..1674, 5 percent band), spell power held by the player fixture, a precondition. spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
       "cast_in_before": false
     },
     {
@@ -25183,7 +25197,7 @@
       "kind": "metric_delta",
       "variant": "noctis_base",
       "label_suffix": "noctis_base",
-      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for ${$574336m1}% of the damage dealt.",
+      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for 70% of the damage dealt.",
       "expected": 393,
       "after_at_least": 392,
       "before_expected": 0,
@@ -25228,7 +25242,7 @@
       "kind": "metric_delta",
       "variant": "noctis_ap",
       "label_suffix": "noctis_ap",
-      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for ${$574336m1}% of the damage dealt.",
+      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for 70% of the damage dealt.",
       "expected": 5106,
       "after_at_least": 5106,
       "before_expected": 0,
@@ -25274,7 +25288,7 @@
       "kind": "metric_delta",
       "variant": "noctis_parry",
       "label_suffix": "noctis_parry",
-      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for ${$574336m1}% of the damage dealt.",
+      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for 70% of the damage dealt.",
       "expected": 449,
       "after_at_least": 449,
       "before_expected": 0,
@@ -25325,13 +25339,13 @@
     },
     {
       "spell": 680615,
-      "name": "Noctis Blade (heals for the damage dealt)",
+      "name": "Noctis Blade (heals for 70% of the damage dealt)",
       "kind": "cast_leech_ratio",
       "label_suffix": "noctis_heal",
-      "quote": "and healing you for ${$574336m1}% of the damage dealt.",
+      "quote": "and healing you for 70% of the damage dealt.",
       "heal_spell": 574337,
-      "expected": 1.0,
-      "observe_source": "$574336m1 = 100 (574336 EffectBasePoints[0] 99 + EffectDieSides[0] 1, Spell.dbc: 'Noctis Blade Heal Passive', aura 354, triggers 574337). Expectation: the tooltip's plain sense, a heal equal to 100% of the damage of the strike. One real cast of Noctis Blade at the dummy reads 680615's spell_damage_total and the 574337 spell_heal_total; the heal is judged against the damage (the reference character's known heal-done modifiers folded in by the tool). Deterministic read of one cast, false-pass probability 0 per pair against the older states in the references (50% in the archived logs, 72% in the video tooltip), which are 0.5 and 0.72 of the damage."
+      "expected": 0.7,
+      "observe_source": "Streamed text and ApplyContracts set 574336 EffectBasePoints[0] = 69 (+ EffectDieSides[0] 1 = 70, 'Noctis Blade Heal Passive', aura 354, triggers 574337; updated from 100 in the 2026-12-05 Witch Hunter balance pass). Expectation: a heal equal to 70% of the damage of the strike. One real cast of Noctis Blade at the dummy reads 680615's spell_damage_total and the 574337 spell_heal_total; the heal is judged against the damage (the reference character's known heal-done modifiers folded in by the tool)."
     },
     {
       "spell": 802276,

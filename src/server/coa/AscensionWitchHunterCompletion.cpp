@@ -472,6 +472,14 @@ void ApplyContracts(SpellInfo* info)
                           705450, 706365, 707891, 503669, 705463, 705480})
         if (id == talent)
             info->ProcFlags = 0;
+    if (id == 520793 || id == 574337)
+        info->AscensionInheritsPowerScaling = true;
+    if (id == 520794)
+        info->Effects[EFFECT_0].BasePoints = 24;
+    if (id == 574336)
+        info->Effects[EFFECT_0].BasePoints = 69;
+    if (id == 707067)
+        info->Effects[EFFECT_0].BasePoints = 29;
 }
 
 bool CarriesWitchblight(Unit const* unit)
