@@ -4517,6 +4517,130 @@
       "expected_source": "803552 DurationIndex 3 = 60000 ms (SpellDuration.dbc, $d). Uncast control 0; the ally holds the aura inside game_time [54000, 59900] (-10% bound) and not inside [60100, 66000] (+10% bound).",
       "gate_timing": "start",
       "trigger_only_after": true
+    },
+    {
+      "spell": 803631,
+      "kind": "peaceful_resurrect",
+      "variant": "peaceful",
+      "label_suffix": "peaceful",
+      "name": "Defibrillate (resurrects a dead ally with 820 health and 1030 mana out of combat, refused in combat)",
+      "quote": "Brings up to $i dead allies within $a1 yds back to life with $s1 health",
+      "combat_cast": 500232,
+      "claims": [
+        {
+          "claim": "health",
+          "quote": "Brings up to $i dead allies within $a1 yds back to life with $s1 health"
+        },
+        {
+          "claim": "mana",
+          "quote": "and $q1 mana."
+        },
+        {
+          "claim": "refusal",
+          "quote": "Cannot be cast when in combat."
+        }
+      ],
+      "observe_source": "Defibrillate 803631: Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW, EffectBasePoints[0] 819 + DieSides 1 = 820 health ($s1), EffectMiscValue[0] 1030 mana ($q1); Attributes 268500992 holds SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL, so Spell::CheckCast refuses the cast in combat with SPELL_FAILED_AFFECTING_COMBAT. The dead ally first answers with no offer (stays dead); out of combat the cast completes and the ally accepts and reads alive with 820 health and 1030 mana; the ally dies again, the caster casts Sticky Bomb 500232 (instant, hostile aura) at the dummy, waits past the global cooldown and the same cast is refused. Only one dead ally is raised (the up-to-5 count is not read)."
+    },
+    {
+      "spell": 520445,
+      "name": "Auto Resuscitation Device (the device lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Attach a resuscitation device to your target ally for $d.",
+      "learn": [
+        520445
+      ],
+      "trigger_spell": 520445,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 520445
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 20000,
+      "expiry_wait_ms": 4000,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "game_time": {
+        "after": [
+          19500,
+          21400
+        ],
+        "expired": [
+          23500,
+          25500
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "expected_source": "520445 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $d); CastingTimeIndex 16 = 1500 ms, so the aura starts at game time 1500 ms after the cast. Uncast control 0; present at 90% of the duration (19500 ms) up to just before its end (21400 ms), absent from 110% (23500 ms)."
+    },
+    {
+      "spell": 505327,
+      "name": "Medical Degree (Med Pack cooldown +30 sec)",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Increases the cooldown of Med Pack by 30 sec,",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 502536
+      },
+      "before_expected": 59500,
+      "expected": 89500,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "expected_source": "Med Pack 502536 RecoveryTime 60000 ms; Medical Degree 505327 Effect[0] aura 107 SPELLMOD_COOLDOWN (misc 11) BasePoints 29999 + 1 = +30000 ms (Spell.dbc). cooldown_ms is read 500 ms after the cast; the 100 ms band covers the harness step overhead (read 59494 for 60000 after the 500 ms wait) and is far below the 30000 ms shift."
+    },
+    {
+      "spell": 505327,
+      "name": "Medical Degree (Med Pack reaches up to 4 additional allies)",
+      "kind": "metric_delta",
+      "variant": "extra_targets",
+      "label_suffix": "extra_targets",
+      "quote": "but allows it to affect up to 4 additional targets around your ally.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 502536
+      },
+      "before_expected": 1,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 6,
+        "sum_all_players": true,
+        "reach_source": "Med Pack 502536 targets are single friendly (ImplicitTargetA 21); the extra targets come from Medical Degree 505327 Effect[1] aura 107 SPELLMOD_JUMP_TARGETS (misc 17) +4: ally5 and ally6 stand in raid subgroups outside the caster's party, so only a spell that reaches the raid (not the party) counts them; the entry reads their auras as part of the total."
+      },
+      "expected_source": "Without the talent one Med Pack aura (on the target ally); with it up to 4 additional targets around the ally (BasePoints 4 + 1... per tooltip 'up to 4 additional targets'): 1 + 4 = 5 auras among the caster and six grouped allies (7 candidates)."
     }
   ],
   "player_observations": [],
