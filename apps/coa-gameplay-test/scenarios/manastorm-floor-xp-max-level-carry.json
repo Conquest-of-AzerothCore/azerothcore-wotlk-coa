@@ -10,7 +10,8 @@
     "In a dungeon every group member on the map shares kill XP regardless of distance, so the carried member holds",
     "Servant's Errand (192), whose SPELL_AURA_MOD_XP_PCT -100 covers only the kill XP source; the floor reward is",
     "quest XP and stays payable. Floor XP settles once the floor commits asynchronously, before the stage portal",
-    "spawns and before the next floor's teleport can add exploration XP, so XP is read right after the portal appears. Kill XP sharing is unchanged.",
+    "spawns and before the next floor's teleport can add exploration XP, so XP is read right after the portal",
+    "appears. Kill XP sharing is unchanged.",
     "manastorm-floor-xp-without-max-level is the control: the same layout pays floor XP when no member is at",
     "max level."
   ],

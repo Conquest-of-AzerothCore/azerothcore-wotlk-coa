@@ -8233,7 +8233,7 @@ bool ManastormMgr::IsPlayerProtectedDuringTransition(Player const* player) const
     if (!run)
         return false;
 
-    if (run->GetState() == ManastormRunState::StageComplete &&
+    if ((run->GetState() == ManastormRunState::StageComplete || run->IsStageCompletionPending()) &&
         map->GetId() == run->GetSegment().MapId && map->GetInstanceId() == run->GetInstanceId())
         return true;
 
@@ -8661,7 +8661,8 @@ void ManastormMgr::OnDamage(
             {
                 if (SpawnHeartProjectile(
                     creature,
-                    *run))
+                    *run,
+                    true))
                 {
                     run->MarkBossHeartThreshold(
                         threshold);

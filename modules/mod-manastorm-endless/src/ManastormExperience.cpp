@@ -1,6 +1,6 @@
 #include "ManastormExperience.h"
 #include "ManastormExperienceFormula.h"
-#include "ManastormMgr.h"
+#include "AscensionAsyncCharacterSave.h"
 #include "ManastormModuleConfig.h"
 #include "ManastormRun.h"
 #include "LFGMgr.h"
@@ -233,6 +233,16 @@ void ManastormExperience::Settle(Player* player)
         _inFlightClaims.insert(guid);
     }
 
+    CoAAsyncSave::Reservation reservation = CoAAsyncSave::TryReserve(
+        player->GetGUID(), CoAAsyncSave::Tag::ManastormExperience);
+    if (!reservation)
+    {
+        std::lock_guard<std::mutex> lock(_claimsMutex);
+        _inFlightClaims.erase(guid);
+        _deferredClaims.insert(guid);
+        return;
+    }
+
     auto clearInFlight = [this, guid]()
     {
         std::lock_guard<std::mutex> lock(_claimsMutex);
@@ -275,12 +285,10 @@ void ManastormExperience::Settle(Player* player)
     statement->SetData(0, claimed);
     statement->SetData(1, guid);
     transaction->Append(statement);
-    TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
-    callback.AfterComplete([this, guid](bool success)
+    reservation.Commit(std::move(transaction), [this, guid](bool success)
     {
         OnSettleCommitted(guid, success);
     });
-    ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
 }
 
 void ManastormExperience::OnSettleCommitted(ObjectGuid::LowType guid, bool success)

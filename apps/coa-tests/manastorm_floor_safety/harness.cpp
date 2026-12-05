@@ -285,6 +285,7 @@ uint32 previousInstanceId = 0;
 std::unordered_set<uint32> pendingTransfers;
 std::unordered_map<uint32, uint32> _cooldownResetInstances;
 uint32 ownerGuid = 1;
+bool stageCompletionPending = false;
 std::unordered_map<uint32, int> _returnLocations;
 std::unordered_map<uint32, int> _memberGadgetLoadouts;
 // ACTUAL_COOLDOWN_RESET
@@ -293,6 +294,7 @@ bool HasPreviousStage() const { return previousStage; }
 Segment const& GetPreviousSegment() const { return previousSegment; }
 uint32 GetPreviousInstanceId() const { return previousInstanceId; }
 bool IsPendingStageTransfer(uint32 guid) const { return pendingTransfers.count(guid) != 0; }
+bool IsStageCompletionPending() const { return stageCompletionPending; }
  uint32 GetPreparationProtectionRemainingMs()const{return remaining;}
  auto&GetActiveHeartGuids(){return hearts;}auto const&GetMembers()const{return members;}
 };
@@ -388,6 +390,14 @@ void CheckTransitionProtection()
     completed.id = 9;
     assert(!manager.IsPlayerProtectedDuringTransition(&waiting));
     completed.id = 1;
+
+    run.state = ManastormRunState::Active;
+    run.stageCompletionPending = true;
+    assert(manager.IsPlayerProtectedDuringTransition(&waiting));
+    assert(!manager.IsPlayerProtectedDuringTransition(&arrived));
+    assert(!manager.IsPlayerProtectedDuringTransition(&outsider));
+    run.stageCompletionPending = false;
+    assert(!manager.IsPlayerProtectedDuringTransition(&waiting));
 
     run.previousStage = true;
     run.previousInstanceId = 2;

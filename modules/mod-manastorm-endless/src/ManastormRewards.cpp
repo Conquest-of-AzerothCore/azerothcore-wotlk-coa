@@ -14,6 +14,7 @@
 #include "MailMgr.h"
 #include "Map.h"
 #include "ManastormRun.h"
+#include "ManastormMgr.h"
 #include "ManastormModuleConfig.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
@@ -1487,39 +1488,44 @@ bool ManastormRewards::LoadState(
     QueryResult result =
         CharacterDatabase.Query(
             "SELECT "
-            "cache_chance_pct, "
-            "bedlam_remainder_bp, "
-            "bonzo_remainder_bp, "
-            "caches_earned, "
-            "bedlam_earned, "
-            "bonzo_earned "
+            "MAX(cache_chance_pct), "
+            "MAX(bedlam_remainder_bp), "
+            "MAX(bonzo_remainder_bp), "
+            "MAX(caches_earned), "
+            "MAX(bedlam_earned), "
+            "MAX(bonzo_earned) "
             "FROM character_manastorm_reward_state "
             "WHERE guid = {} "
             "AND mode = {} "
-            "AND track = {} "
-            "LIMIT 1",
+            "AND track = {}",
             characterGuid,
             uint32(uint8(mode)),
             uint32(
                 TrackBit(endgame)));
 
     if (!result)
-        return true;
+    {
+        error = "Failed to query Manastorm reward state.";
+        return false;
+    }
 
     Field* fields =
         result->Fetch();
 
+    if (fields[0].IsNull())
+        return true;
+
     snapshot.CacheChancePct =
         std::min<uint32>(
             100,
-            fields[0].Get<uint32>());
+            fields[0].Get<uint8>());
 
     snapshot.BedlamRemainderBp =
-        fields[1].Get<uint32>() %
+        uint32(fields[1].Get<uint16>()) %
             BASIS_POINTS;
 
     snapshot.BonzoRemainderBp =
-        fields[2].Get<uint32>() %
+        uint32(fields[2].Get<uint16>()) %
             BASIS_POINTS;
 
     snapshot.CachesEarned =
@@ -2440,11 +2446,26 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
     if (!_loaded)
         return false;
 
+    {
+        std::lock_guard<std::mutex> lock(_settlementMutex);
+        if (_inFlightSettlements.count(characterGuid))
+        {
+            _deferredSettlements.insert(characterGuid);
+            return true;
+        }
+
+        _deferredSettlements.erase(characterGuid);
+        _inFlightSettlements.insert(characterGuid);
+    }
+
     QueryResult result = CharacterDatabase.Query(
         "SELECT item_entry, quantity FROM character_manastorm_pending_currency "
         "WHERE guid = {} ORDER BY item_entry", characterGuid);
     if (!result)
+    {
+        OnPendingCurrencySettled(characterGuid, true);
         return true;
+    }
 
     std::vector<std::pair<uint32, uint64>> settledEntries;
     std::vector<std::pair<uint32, uint32>> stacks;
@@ -2460,6 +2481,7 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
         if (!itemTemplate)
         {
             LOG_ERROR(LOG_FILTER, "Cannot settle Manastorm currency item {} for {}.", entry, characterGuid);
+            OnPendingCurrencySettled(characterGuid, false);
             return false;
         }
 
@@ -2480,6 +2502,7 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
         CharacterDatabase.Execute(
             "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
             characterGuid);
+        OnPendingCurrencySettled(characterGuid, true);
         return true;
     }
 
@@ -2490,6 +2513,7 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
         "Manastorm: accumulated currency"))
     {
         LOG_ERROR(LOG_FILTER, "Manastorm settlement preparation failed for {}: {}.", characterGuid, error);
+        OnPendingCurrencySettled(characterGuid, false);
         return false;
     }
 
@@ -2506,14 +2530,38 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
     transaction->Append(
         "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
         characterGuid);
-    if (!CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get())
+
+    TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
+    callback.AfterComplete(
+        [this, characterGuid, settled = std::move(publications)](bool success) mutable
+        {
+            if (success)
+            {
+                std::vector<std::shared_ptr<ManastormRewardPublication>> publications = std::move(settled);
+                PublishCommitted(publications);
+            }
+            else
+                LOG_ERROR(LOG_FILTER, "Manastorm settlement commit failed for {}. Balance retained.",
+                    characterGuid);
+
+            OnPendingCurrencySettled(characterGuid, success);
+        });
+    ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
+    return true;
+}
+
+void ManastormRewards::OnPendingCurrencySettled(ObjectGuid::LowType characterGuid, bool success) const
+{
+    bool retryDeferred = false;
     {
-        LOG_ERROR(LOG_FILTER, "Manastorm settlement commit failed for {}. Balance retained.", characterGuid);
-        return false;
+        std::lock_guard<std::mutex> lock(_settlementMutex);
+        _inFlightSettlements.erase(characterGuid);
+        bool const hadDeferred = (_deferredSettlements.erase(characterGuid) != 0);
+        retryDeferred = success && hadDeferred;
     }
 
-    PublishCommitted(publications);
-    return true;
+    if (retryDeferred)
+        SettlePendingCurrency(characterGuid);
 }
 
 void ManastormRewards::PublishCommitted(
@@ -2578,6 +2626,18 @@ void ManastormRewards::PublishCommitted(
             sMailMgr->OnMailSent(
                 publication->
                     CharacterGuid);
+
+            continue;
+        }
+
+        if (player->GetMail(publication->MailData.messageID))
+        {
+            LOG_DEBUG(
+                LOG_FILTER,
+                "Manastorm reward mail {} for character {} is already loaded in mailbox; "
+                "leaving mailbox delivery intact.",
+                publication->MailData.messageID,
+                publication->CharacterGuid);
 
             continue;
         }

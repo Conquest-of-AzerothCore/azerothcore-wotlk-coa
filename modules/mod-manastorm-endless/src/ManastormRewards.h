@@ -14,6 +14,7 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 #include <utility>
 
@@ -322,6 +323,11 @@ private:
     mutable std::mutex _cacheMutex;
     mutable uint64 _cacheGeneration = 0;
     mutable std::unordered_map<ObjectGuid::LowType, CharacterReadCache> _characterCaches;
+
+    void OnPendingCurrencySettled(ObjectGuid::LowType characterGuid, bool success) const;
+    mutable std::mutex _settlementMutex;
+    mutable std::unordered_set<ObjectGuid::LowType> _inFlightSettlements;
+    mutable std::unordered_set<ObjectGuid::LowType> _deferredSettlements;
 };
 
 #endif
