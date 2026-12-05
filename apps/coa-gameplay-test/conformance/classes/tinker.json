@@ -373,6 +373,81 @@
       "observe_source": "probe"
     },
     {
+      "spell": 680975,
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 7,
+      "trigger_spell": 504594,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          681245,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 24,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Gear Grind (generates 1 Scrap per toss, 4 tosses)",
+      "variant": "scrap_per_toss",
+      "label_suffix": "scrap_per_toss",
+      "quote": "and generating 1 Scrap.",
+      "observe_source": "680975 Gear Grind 504594: 4 tosses over $d (periodic trigger every 500 ms), each toss generating 1 Scrap (707476 MiscValue 1): Scrap fixtured to 20 with the transform aura 681245 set, uncast read 20, one full channel reads 24 (M-1-6)."
+    },
+    {
+      "spell": 680975,
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 7,
+      "trigger_spell": 504594,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          681245,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 24,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Gear Grind (usable while moving)",
+      "variant": "moving",
+      "label_suffix": "moving",
+      "quote": "Usable while moving.",
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "observe_source": "680975 Gear Grind 504594 tooltip 'Usable while moving.': the channel is cast while the caster moves forward (set_moving) and still completes all 4 tosses (Scrap 20 -> 24)."
+    },
+    {
       "spell": 572888,
       "name": "Makeshift Dynamite (2 charges, 8 sec recharge)",
       "kind": "charge_recharge",
@@ -701,6 +776,81 @@
       "observe_source": "806758: casting Overclocked Machine 806757 (the tooltip's Well-Oiled Machine) with the passive builds 2 Clockwork Guardians (AscensionTinkerAbilities.cpp:238).",
       "cast_in_before": false,
       "setup_only_before": true
+    },
+    {
+      "spell": 504594,
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 7,
+      "trigger_spell": 504594,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          681245,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 24,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Gear Grind (generates 1 Scrap per toss, 4 tosses)",
+      "variant": "scrap_per_toss",
+      "label_suffix": "scrap_per_toss",
+      "quote": "and generating 1 Scrap.",
+      "observe_source": "680975 Gear Grind 504594: 4 tosses over $d (periodic trigger every 500 ms), each toss generating 1 Scrap (707476 MiscValue 1): Scrap fixtured to 20 with the transform aura 681245 set, uncast read 20, one full channel reads 24 (M-1-6)."
+    },
+    {
+      "spell": 504594,
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 7,
+      "trigger_spell": 504594,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          681245,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 24,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Gear Grind (usable while moving)",
+      "variant": "moving",
+      "label_suffix": "moving",
+      "quote": "Usable while moving.",
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "observe_source": "680975 Gear Grind 504594 tooltip 'Usable while moving.': the channel is cast while the caster moves forward (set_moving) and still completes all 4 tosses (Scrap 20 -> 24)."
     }
   ],
   "player_observations": [],
