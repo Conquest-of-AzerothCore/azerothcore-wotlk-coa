@@ -689,6 +689,87 @@
       "trials": 40,
       "parts": 2,
       "expected_source": "707261 Effect[1] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($707261s2), applied by 707260 when Sticky Bomb 500232 is cast; a real Sticky Bomb cast precedes every Scrap Shot 500549 in both arms and 707260 is learned in the treatment arm only."
+    },
+    {
+      "spell": 707244,
+      "name": "Surprise Launch! (Rocket Launcher always crits a Sticky Bomb target)",
+      "kind": "crit_rate",
+      "variant": "guaranteed_crit",
+      "label_suffix": "guaranteed_crit",
+      "quote": "When Rocket Launcher is used on enemies affected by Sticky Bomb it is now guaranteed to critically strike.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 500220,
+      "cast_spell": 500235,
+      "cast_power": 1740,
+      "control": {
+        "casts": [
+          500232
+        ],
+        "auras": [
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "casts": [
+          500232
+        ],
+        "learn": [
+          707244
+        ],
+        "auras": [
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "trials": 100,
+      "wait_ms": 2500,
+      "observe_source": "707244 tooltip: guaranteed critical strike of Rocket Launcher on an enemy affected by Sticky Bomb. Rocket Launcher 500235 triggers its hit 500220; every trial first casts a real Sticky Bomb 500232 at the dummy in both arms (a fixtured aura expired at the 6 s tick on every other trial), 707244 is learned in the treatment arm only: the treatment crit share must reach 100% within the band while the control share stays under it. Sparked and Ready! 537247 (instant cast, Effect[0] aura 107 misc 7) is set in both arms so the hit lands before the Sticky Bomb's 6 s fuse ends; its +20% damage does not touch the crit share.",
+      "learn": [
+        500235
+      ],
+      "dummy_distance": 20.0
+    },
+    {
+      "kind": "cast_time_cut",
+      "spell": 707260,
+      "name": "Aftermath (Scrap Shot cast time -50% after Sticky Bomb)",
+      "variant": "cast_end_scrap_shot",
+      "label_suffix": "cast_end_scrap_shot",
+      "quote": "Casting Sticky Bomb now causes your next 2 Scrap Shots within",
+      "repeats": 3,
+      "treatment_learn": [
+        707260
+      ],
+      "treatment_casts": [
+        {
+          "spell": 500232,
+          "target": "dummy",
+          "wait_ms": 0
+        }
+      ],
+      "cast_spell": 500549,
+      "cast_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "base_cast_ms": 1879,
+      "expected_pct": 50,
+      "windows": [
+        [
+          1750,
+          2050
+        ],
+        [
+          800,
+          1100
+        ]
+      ],
+      "observe_source": "707261 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -51 + 1 = -50% ($707261s1), applied by 707260 when Sticky Bomb 500232 is cast. Scrap Shot 500549 CastingTimeIndex 19 = 2500 ms; with the ranged-slot haste read as for Starfire Shot 804469 (2500 ms to 1879 ms) the control end is about 1879 ms and the treatment end about 940 ms after a real Sticky Bomb cast."
     }
   ],
   "player_observations": [],
