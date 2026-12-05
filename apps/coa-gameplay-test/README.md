@@ -410,7 +410,10 @@ turns `CoA.ChatLog.Enable` on for that case and back to the configured state whe
 exclusively; with it, `chat_log_max_pending` (1-1000000) sets `CoA.ChatLog.MaxPendingRows` for the case. Optional `battleground_kill_xp: true` turns `Battleground.GiveXPForKills` on for that case in the same
 way, and is likewise run exclusively. Optional `ping_enabled` (boolean) replaces `CoA.Ping.Enable` for that case
 the way a config reload does (every session that sent the ping HELLO gets a new STATE), restores the configured value
-when the case ends, and is likewise run exclusively; the `ping_enabled` step changes it again during the case.
+when the case ends, and is likewise run exclusively; the `ping_enabled` step changes it again during the case. While
+it is set, every other `CoA.Ping.*` setting is pinned to its documented `coa.conf.dist` default (burst 2, window
+3000 ms, cooldown 3000 ms, duration 5000 ms, action duration 4000 ms, max point distance 300 yd), so a ping scenario
+does not depend on the values a copied config holds.
 Optional `battleground_rank_catch_up: {"raise_below_top": true, "lower_above_top": false}` sets
 `CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop` and
 `CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop` for that case (an omitted field is disabled, so `{}`
