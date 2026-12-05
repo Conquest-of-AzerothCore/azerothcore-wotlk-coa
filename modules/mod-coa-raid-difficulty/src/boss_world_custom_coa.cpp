@@ -2223,12 +2223,9 @@ namespace
     constexpr float KALDROS_CRAB_MAX_DIST = 40.0f;
     constexpr float KALDROS_CRAB_MAX_RISE = 4.0f;
 
-    constexpr float KALDROS_WITCH_OFFSETS[][2] =
-    {
-        { 0.00f, 30.00f },
-        { -25.98f, -15.00f },
-        { 25.98f, -15.00f },
-    };
+    constexpr float KALDROS_WITCH_RADIUS = 38.0f;
+    constexpr float KALDROS_WITCH_BEARING = 2.5114f;
+    constexpr float KALDROS_WITCH_ARCS[] = { 0.0f, float(M_PI) / 2, -float(M_PI) / 2 };
 
     enum KaldrosWitchEvents { EKW_LIGHTNING = 1, EKW_SYNAPSE };
 
@@ -2255,10 +2252,11 @@ namespace
             ApplyFlexHealth(me);
             custom_world_boss_coa::JustEngagedWith(who);
             Position const center = me->GetHomePosition();
-            for (auto const& offset : KALDROS_WITCH_OFFSETS)
+            for (float arc : KALDROS_WITCH_ARCS)
             {
-                Position pos(center.GetPositionX() + offset[0], center.GetPositionY() + offset[1],
-                    center.GetPositionZ());
+                float angle = KALDROS_WITCH_BEARING + arc;
+                Position pos(center.GetPositionX() + KALDROS_WITCH_RADIUS * std::cos(angle),
+                    center.GetPositionY() + KALDROS_WITCH_RADIUS * std::sin(angle), center.GetPositionZ());
                 pos.SetOrientation(pos.GetAngle(center.GetPositionX(), center.GetPositionY()));
                 pos.m_positionZ = GroundZ(pos.GetPositionX(), pos.GetPositionY(), center.GetPositionZ());
                 me->SummonCreature(NPC_KALDROS_WITCH, pos, TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
@@ -2355,8 +2353,8 @@ namespace
                 float angle = me->GetOrientation() + KALDROS_CRAB_ANGLE;
                 float x = me->GetPositionX() + dist * std::cos(angle);
                 float y = me->GetPositionY() + dist * std::sin(angle);
-                float z = GroundZ(x, y, me->GetPositionZ());
-                if (std::fabs(z - me->GetPositionZ()) > KALDROS_CRAB_MAX_RISE)
+                float z = me->GetMap()->GetHeight(me->GetPhaseMask(), x, y, me->GetPositionZ() + 2.0f);
+                if (z <= INVALID_HEIGHT || std::fabs(z - me->GetPositionZ()) > KALDROS_CRAB_MAX_RISE)
                     continue;
                 Position pos(x, y, z, me->GetOrientation());
                 if (!me->GetMap()->IsInWater(me->GetPhaseMask(), x, y, z, 0.0f))
@@ -2383,6 +2381,7 @@ namespace
         {
             custom_world_boss_coa::Reset();
             me->SetCombatMovement(false);
+            me->SetControlled(true, UNIT_STATE_ROOT);
             ApplyFlexHealth(me);
         }
 

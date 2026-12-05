@@ -182,6 +182,16 @@
     },
     {
       "action": "assert",
+      "label": "Chain Lightning damages the player",
+      "actor": "raider",
+      "metric": "spell_damage_total",
+      "spell": 700140,
+      "entry": 978084,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "He calls his crab at 85% health",
       "actor": "raider",
       "metric": "nearby_creature_count",
