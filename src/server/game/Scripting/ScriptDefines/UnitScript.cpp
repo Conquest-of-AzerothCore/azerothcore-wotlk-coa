@@ -139,6 +139,18 @@ bool ScriptMgr::CanUnitAssist(Unit const* assister, Unit const* target, SpellInf
     CALL_ENABLED_BOOLEAN_HOOKS(UnitScript, UNITHOOK_CAN_UNIT_ASSIST, !script->CanUnitAssist(assister, target, spell));
 }
 
+bool ScriptMgr::CanAuraEffectPeriodicTick(AuraEffect const* effect, AuraApplication const* aurApp, Unit const* caster)
+{
+    CALL_ENABLED_BOOLEAN_HOOKS(UnitScript, UNITHOOK_CAN_AURA_EFFECT_PERIODIC_TICK,
+        !script->CanAuraEffectPeriodicTick(effect, aurApp, caster));
+}
+
+void ScriptMgr::OnAuraEffectPeriodicTickSkipped(AuraEffect const* effect, AuraApplication const* aurApp)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_AURA_EFFECT_PERIODIC_TICK_SKIPPED,
+        script->OnAuraEffectPeriodicTickSkipped(effect, aurApp));
+}
+
 Unit* ScriptMgr::SpellMagnetTarget(Unit* attacker, Unit* victim, SpellInfo const* spell, bool& ignoreM2Los)
 {
     Unit* result = nullptr;

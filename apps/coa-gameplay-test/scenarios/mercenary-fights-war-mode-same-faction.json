@@ -1,7 +1,14 @@
 {
   "schema": 1,
-  "name": "Mercenary for Hire!: a High-Risk Mercenary and a same-faction War Mode player can fight each other",
-  "contract": "Mercenary for Hire! makes its user hostile to their own faction's War Mode and High-Risk players. Two Humans pick their rulesets in Stormwind with the ruleset spells, one War Mode and one High-Risk, and the High-Risk player takes up Mercenary for Hire!. They can attack each other in Stormwind and in Elwynn Forest.",
+  "name": "Mercenary for Hire!: a High-Risk Mercenary and a same-faction War Mode player fight outside safe towns",
+  "contract": [
+    "Mercenary for Hire! makes its user hostile to their own faction's War Mode and High-Risk players outside",
+    "safe towns. Two Humans pick their rulesets in Stormwind with the ruleset spells, one War Mode and one High-",
+    "Risk, and the High-Risk player takes up Mercenary for Hire!. Per the PR author's Entering Town ruling",
+    "(2026-12-02, superseding PR #12366 for issue #12191), Stormwind is a safe zone for both: once each one's",
+    "Entering Town 999119 has run out neither is PvP flagged and they cannot attack each other there. In Elwynn",
+    "Forest both are flagged again and can attack each other."
+  ],
   "timeout_ms": 120000,
   "players": [
     {
@@ -100,20 +107,35 @@
     },
     {
       "action": "assert",
-      "label": "In Stormwind the Mercenary can attack the War Mode player",
-      "actor": "mercenary",
-      "metric": "can_attack",
-      "target": "warmode",
-      "equals": 1,
-      "within_ms": 3000
+      "label": "Entering Town unflags the War Mode player in Stormwind",
+      "actor": "warmode",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
     },
     {
       "action": "assert",
-      "label": "and the War Mode player can attack the Mercenary",
+      "label": "and the Mercenary",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "In Stormwind the Mercenary cannot attack the War Mode player",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "warmode",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "and the War Mode player cannot attack the Mercenary",
       "actor": "warmode",
       "metric": "can_attack",
       "target": "mercenary",
-      "equals": 1
+      "equals": 0
     },
     {
       "action": "teleport",
@@ -135,6 +157,22 @@
       "action": "wait",
       "label": "Let both arrive in Elwynn Forest",
       "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Leaving Stormwind flags the War Mode player again",
+      "actor": "warmode",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and the Mercenary",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
     },
     {
       "action": "assert",

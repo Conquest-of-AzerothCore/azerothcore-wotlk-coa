@@ -58,6 +58,8 @@ enum UnitHook
     UNITHOOK_ON_HEALTH_CHANGED,
     UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE,
     UNITHOOK_ON_UPDATE_RUN_SPEED,
+    UNITHOOK_CAN_AURA_EFFECT_PERIODIC_TICK,
+    UNITHOOK_ON_AURA_EFFECT_PERIODIC_TICK_SKIPPED,
     UNITHOOK_DEAL_DAMAGE,
     UNITHOOK_END
 };
@@ -147,6 +149,9 @@ public:
         SpellInfo const* /*spell*/) { return true; }
     [[nodiscard]] virtual bool CanUnitAssist(Unit const* /*assister*/, Unit const* /*target*/,
         SpellInfo const* /*spell*/) { return true; }
+    [[nodiscard]] virtual bool CanAuraEffectPeriodicTick(AuraEffect const* /*effect*/,
+        AuraApplication const* /*aurApp*/, Unit const* /*caster*/) { return true; }
+    virtual void OnAuraEffectPeriodicTickSkipped(AuraEffect const* /*effect*/, AuraApplication const* /*aurApp*/) { }
     virtual Unit* SpellMagnetTarget(Unit* /*attacker*/, Unit* /*victim*/, SpellInfo const* /*spell*/, bool& /*ignoreM2Los*/) { return nullptr; }
 
     [[nodiscard]] virtual bool CanSetPhaseMask(Unit const* /*unit*/, uint32 /*newPhaseMask*/, bool /*update*/) { return true; }

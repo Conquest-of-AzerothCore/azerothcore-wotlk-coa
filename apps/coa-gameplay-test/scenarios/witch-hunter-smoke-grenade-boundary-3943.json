@@ -105,9 +105,47 @@
       "label": "Let fixture teleports settle"
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "hunter",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "hunter",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "hunter",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "hunter",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "ally",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -115,14 +153,71 @@
       "enabled": true
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "enemy",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "enemy",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "enemy",
       "enabled": true
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "inside",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "inside",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "inside",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "inside",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "outside",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "outside",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "outside",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

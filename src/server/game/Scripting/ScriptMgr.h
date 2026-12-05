@@ -328,6 +328,7 @@ public: /* PlayerScript */
     void OnPlayerUpdate(Player* player, uint32 p_time);
     void OnPlayerPVPKill(Player* killer, Player* killed);
     void OnPlayerPVPFlagChange(Player* player, bool state);
+    bool OnPlayerCanBePvPFlagged(Player* player);
     void OnPlayerCreatureKill(Player* killer, Creature* killed);
     void OnPlayerCreatureKilledByPet(Player* petOwner, Creature* killed);
     void OnPlayerKilledByCreature(Creature* killer, Player* killed);
@@ -657,6 +658,8 @@ public: /* UnitScript */
     bool IfNormalReaction(Unit const* unit, Unit const* target, ReputationRank& repRank);
     bool CanUnitAttack(Unit const* attacker, Unit const* target, SpellInfo const* spell);
     bool CanUnitAssist(Unit const* assister, Unit const* target, SpellInfo const* spell);
+    bool CanAuraEffectPeriodicTick(AuraEffect const* effect, AuraApplication const* aurApp, Unit const* caster);
+    void OnAuraEffectPeriodicTickSkipped(AuraEffect const* effect, AuraApplication const* aurApp);
     Unit* SpellMagnetTarget(Unit* attacker, Unit* victim, SpellInfo const* spell, bool& ignoreM2Los);
     bool CanSetPhaseMask(Unit const* unit, uint32 newPhaseMask, bool update);
     bool IsCustomBuildValuesUpdate(Unit const* unit, uint8 updateType, ByteBuffer& fieldBuffer, Player const* target, uint16 index);

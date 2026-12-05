@@ -2761,6 +2761,7 @@ void Spell::DoAllEffectOnTarget(TargetInfo* target)
             if (missInfo2 != SPELL_MISS_MISS)
                 m_caster->SendSpellMiss(spellHitTarget, m_spellInfo->Id, missInfo2);
             m_damage = 0;
+            m_healing = 0;
             spellHitTarget = nullptr;
 
             // Xinef: if missInfo2 is MISS_EVADE, override base missinfo data
@@ -3060,7 +3061,8 @@ void Spell::DoAllEffectOnTarget(TargetInfo* target)
         // if target is fallged for pvp also flag caster if a player
         // xinef: do not flag spells with aura bind sight (no special attribute)
         if (effectUnit->IsPvP() && effectUnit != m_caster && effectUnit->GetOwnerGUID() != m_caster->GetGUID() &&
-            m_caster->IsPlayer() && !m_spellInfo->HasAttribute(SPELL_ATTR0_CU_NO_PVP_FLAG))
+            m_caster->IsPlayer() && !m_spellInfo->HasAttribute(SPELL_ATTR0_CU_NO_PVP_FLAG) &&
+            sScriptMgr->OnPlayerCanBePvPFlagged(m_caster->ToPlayer()))
         {
             m_caster->ToPlayer()->UpdatePvP(true);
         }
@@ -3137,6 +3139,12 @@ SpellMissInfo Spell::DoSpellHitOnUnit(Unit* unit, uint32 effectMask, bool scaleA
 
             if (unit->HasUnitFlag(UNIT_FLAG_NON_ATTACKABLE) && unit->GetCharmerOrOwnerGUID() != m_caster->GetGUID())
                 return SPELL_MISS_EVADE;
+
+            if (!m_spellInfo->IsPositive() && !sScriptMgr->CanUnitAttack(m_caster, unit, m_spellInfo))
+                return SPELL_MISS_EVADE;
+
+            if (m_spellInfo->IsPositive() && !sScriptMgr->CanUnitAssist(m_caster, unit, m_spellInfo))
+                return SPELL_MISS_EVADE;
         }
 
         if (m_caster->_IsValidAttackTarget(unit, m_spellInfo) && /*Intervene Trigger*/ m_spellInfo->Id != 59667)
@@ -3154,7 +3162,9 @@ SpellMissInfo Spell::DoSpellHitOnUnit(Unit* unit, uint32 effectMask, bool scaleA
                 return SPELL_MISS_EVADE;
 
             // assisting case, healing and resurrection
-            if (unit->HasUnitState(UNIT_STATE_ATTACK_PLAYER))
+            Player* casterPlayer = m_caster->GetCharmerOrOwnerPlayerOrPlayerItself();
+            if (unit->HasUnitState(UNIT_STATE_ATTACK_PLAYER) &&
+                (!casterPlayer || sScriptMgr->OnPlayerCanBePvPFlagged(casterPlayer)))
             {
                 m_caster->SetContestedPvP();
                 if (m_caster->IsPlayer() && !m_spellInfo->HasAttribute(SPELL_ATTR0_CU_NO_PVP_FLAG))

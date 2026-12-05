@@ -993,6 +993,8 @@ damage hooks, as `Unit::CalculateMeleeDamage` applies them.
 with the actor as the attacker, or `pet: true` to run the hooks with the actor's current pet as the attacker instead.
 `script_spell_damage_dealt` and `script_periodic_damage_dealt` do the same for a `spell`'s direct damage and periodic
 tick through the registered spell damage-taken and periodic damage hooks.
+`script_damage_dealt` requires `target` as the victim and returns 1000 direct damage after the registered
+`Unit::DealDamage` hooks (`ScriptMgr::DealDamage`) with the actor as the attacker.
 `set_health` also accepts a creature actor, or `pet: true` with a player actor to set its current pet's health.
 `cast` also accepts a creature actor: the creature casts `spell` on `target` (itself by default) with
 `TRIGGERED_FULL_MASK`, like `.cast back ... triggered`, and the step fails unless the cast starts. With
@@ -1399,7 +1401,8 @@ selection packet through the packet hook and typed session handler, and does not
 in-instance restrictions. `raid_difficulty_packet` does the same for raids with `value` 0-3 (3 is Ascended).
 A `teleport` step with `ignore_access: true` skips the entry checks, as the scenario `location` does, so a solo
 actor can enter a raid on the difficulty it selected outside. `map_id` and `map_difficulty` observe the current
-map after a normal teleport.
+map after a normal teleport. `keep_combat: true` teleports without the core's `CombatStop()`, so an attack
+started before the teleport is still running when the actor lands.
 `nearby_creature_template` requires `entry` and exactly one creature within 60 yards, then returns its
 selected difficulty template. `spawn_respawn_remaining` requires a player and a `spawn` (its database guid; a creature unless `spawn_type`
 is `gameobject`) and returns the seconds until the actor's map respawns that spawn, from the map's saved respawn times

@@ -1,0 +1,902 @@
+{
+  "schema": 1,
+  "name": "PvE Mode: no healing or buffing War Mode or High-Risk players in the open world",
+  "contract": [
+    "The PvE Mode 9931032 description (\"You cannot heal or buff players in War Mode or High-Risk while in the open",
+    "world\") and the PR author's rulings (2026-12-02): outside instances a protected PvE player's helpful spells",
+    "cannot reach a War Mode 1004119 or High-Risk 1004019 player, resurrection included, while dungeons, raids and",
+    "battlegrounds stay open (a PvE player in a random dungeon can heal a War Mode one), and the rule is one way. In",
+    "Elwynn a PvE Sun Cleric's Power Word: Fortitude 1243 on a War Mode and on a High-Risk Human is refused with",
+    "SPELL_FAILED_DONT_REPORT (27) and leaves no aura, but lands on another PvE player, and its Dispel Magic 527 on",
+    "the War Mode player's Shadow Word: Pain 589 is refused the same way; the War Mode player's own Fortitude lands",
+    "on the PvE cleric. A grouped PvE warrior's Battle Shout 6673 reaches the PvE member but neither the War Mode nor",
+    "the High-Risk member. In the Deadmines the cleric's Fortitude lands on the High-Risk player. By the PR author's",
+    "ruling a PvE player who is PvP flagged in an enemy town may assist: in Stonard (a Horde town) the flagged",
+    "cleric's Fortitude lands on the War Mode player. Back in Elwynn, Resurrection 2006 on the dead War Mode player",
+    "is refused with 12. A Renew 139 the flagged cleric put on the War Mode player in Stonard heals there, but its",
+    "ticks stop healing once both step out into open Swamp of Sorrows and the cleric is protected again. Each refused",
+    "assist fails with SPELL_FAILED_DONT_REPORT (27) and tells the caster why in a centre-screen notice (the PR",
+    "author's request, 2026-12-03): \"You can't heal or buff War Mode or High-Risk players in the open world while in",
+    "PvE Mode.\" With the cleric on Kalimdor, so the aura's caster can't be resolved, a fresh Renew it put on the War",
+    "Mode player in open Swamp of Sorrows, raised to 5000 a tick, still heals nothing. After the War Mode player",
+    "relogs with that Renew still running, the restored aura still heals nothing: its caster GUID names the cleric,",
+    "whose current protection is known across maps. A PvE Witch Doctor (class 13, spell power 10000) flagged in",
+    "Stonard heals the War Mode player there with Loa's Brew 501198, a missile (speed 55); a second Brew launched",
+    "just before the Witch Doctor steps out into open Swamp of Sorrows heals nothing on arrival."
+  ],
+  "timeout_ms": 210000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "cleric",
+      "race": 1,
+      "class": 27,
+      "level": 80
+    },
+    {
+      "id": "war",
+      "race": 1,
+      "class": 27,
+      "level": 80,
+      "allow_regeneration": false
+    },
+    {
+      "id": "risk",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "pve2",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "shouter",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "doctor",
+      "race": 1,
+      "class": 13,
+      "level": 80,
+      "spell_power": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "cleric",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "cleric",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cleric",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve2",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve2",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve2",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "shouter",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "shouter",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "shouter",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "war",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "risk",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 1243
+    },
+    {
+      "action": "set_power",
+      "actor": "cleric",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "learn",
+      "actor": "war",
+      "spell": 1243
+    },
+    {
+      "action": "set_power",
+      "actor": "war",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 2006
+    },
+    {
+      "action": "learn",
+      "actor": "shouter",
+      "spell": 6673
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 1243,
+      "ignore_gcd": true,
+      "target": "war",
+      "label": "The PvE cleric tries Power Word: Fortitude on the War Mode player"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cast is refused",
+      "actor": "cleric",
+      "metric": "cast_failure",
+      "spell": 1243,
+      "equals": 27,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the caster is told why in the middle of the screen",
+      "actor": "cleric",
+      "metric": "notification_contains",
+      "text": "You can't heal or buff War Mode or High-Risk players in the open world while in PvE Mode.",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode player has no Fortitude",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1243,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 1243,
+      "ignore_gcd": true,
+      "target": "risk",
+      "label": "The PvE cleric tries Fortitude on the High-Risk player"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: refused for High-Risk too",
+      "actor": "cleric",
+      "metric": "cast_failure",
+      "spell": 1243,
+      "equals": 27,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the High-Risk player has no Fortitude",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 1243,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 1243,
+      "ignore_gcd": true,
+      "target": "pve2",
+      "label": "The PvE cleric buffs another PvE player"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a PvE player can still buff another PvE player",
+      "actor": "pve2",
+      "metric": "aura",
+      "spell": 1243,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 527
+    },
+    {
+      "action": "set_aura",
+      "label": "The War Mode player carries a magic debuff",
+      "actor": "war",
+      "spell": 589,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 527,
+      "ignore_gcd": true,
+      "target": "war",
+      "label": "The PvE cleric tries Dispel Magic on the War Mode player"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the friendly dispel is refused",
+      "actor": "cleric",
+      "metric": "cast_failure",
+      "spell": 527,
+      "equals": 27,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the debuff stays on the War Mode player",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 589,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 589,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "war",
+      "spell": 1243,
+      "ignore_gcd": true,
+      "target": "cleric",
+      "label": "The War Mode player buffs the PvE cleric"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the rule is one way, War Mode can buff a PvE player",
+      "actor": "cleric",
+      "metric": "aura",
+      "spell": 1243,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "group",
+      "actor": "shouter",
+      "target": "war"
+    },
+    {
+      "action": "group",
+      "actor": "shouter",
+      "target": "pve2"
+    },
+    {
+      "action": "group",
+      "actor": "shouter",
+      "target": "cleric"
+    },
+    {
+      "action": "group",
+      "actor": "shouter",
+      "target": "risk"
+    },
+    {
+      "action": "set_power",
+      "actor": "shouter",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "shouter",
+      "spell": 6673,
+      "ignore_gcd": true,
+      "label": "A grouped PvE warrior uses the party buff Battle Shout"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE party member gets Battle Shout",
+      "actor": "pve2",
+      "metric": "aura",
+      "spell": 6673,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode party member is left out",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 6673,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and so is the High-Risk party member",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 6673,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE cleric and the High-Risk player enter the Deadmines",
+      "actor": "cleric",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let both arrive in the group's instance",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: both are in the Deadmines",
+      "actor": "risk",
+      "metric": "map_id",
+      "equals": 36
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the High-Risk player keeps High-Risk in the dungeon",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 1004019,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cleric",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 1243,
+      "ignore_gcd": true,
+      "target": "risk",
+      "label": "In the dungeon the PvE cleric buffs the High-Risk player"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: inside an instance a PvE player can buff a High-Risk player",
+      "actor": "risk",
+      "metric": "aura",
+      "spell": 1243,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE cleric and the War Mode player go to Stonard, a Horde town",
+      "actor": "cleric",
+      "map": 0,
+      "x": -10446.9,
+      "y": -3261.91,
+      "z": 20.1795,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "war",
+      "map": 0,
+      "x": -10446.9,
+      "y": -3261.91,
+      "z": 20.1795,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: in the enemy town the PvE cleric is PvP flagged",
+      "actor": "cleric",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "cleric",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 1243,
+      "ignore_gcd": true,
+      "target": "war",
+      "label": "While flagged there, the PvE cleric buffs the War Mode player"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a flagged PvE player in an enemy town can buff its own faction's War Mode player",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 1243,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "doctor",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "doctor",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "doctor",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "doctor",
+      "spell": 501198
+    },
+    {
+      "action": "teleport",
+      "label": "A PvE Witch Doctor stands 38 yards from the War Mode player in Stonard",
+      "actor": "doctor",
+      "map": 0,
+      "x": -10408.9,
+      "y": -3261.91,
+      "z": 25.0,
+      "o": 3.14
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: in the enemy town the Witch Doctor is PvP flagged",
+      "actor": "doctor",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let it land",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "health",
+      "save_as": "war_before_brew"
+    },
+    {
+      "action": "cast",
+      "label": "The flagged Witch Doctor's Loa's Brew, a healing missile, hits the War Mode player",
+      "actor": "doctor",
+      "spell": 501198,
+      "target": "war"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: in the enemy town Loa's Brew heals the War Mode player",
+      "actor": "war",
+      "metric": "health",
+      "relative_to": "war_before_brew",
+      "min": 1000,
+      "within_ms": 6000
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "health",
+      "save_as": "war_before_second_brew"
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "doctor",
+      "metric": "spell_go_count",
+      "spell": 501198,
+      "save_as": "brews"
+    },
+    {
+      "action": "cast",
+      "label": "The Witch Doctor casts another Loa's Brew at the War Mode player",
+      "actor": "doctor",
+      "spell": 501198,
+      "target": "war"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Brew is launched",
+      "actor": "doctor",
+      "metric": "spell_go_count",
+      "spell": 501198,
+      "relative_to": "brews",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "While it flies the Witch Doctor steps out into open Swamp of Sorrows",
+      "actor": "doctor",
+      "map": 0,
+      "x": -10345.4,
+      "y": -2773.42,
+      "z": 21.99,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside the town the Witch Doctor is protected and unflagged",
+      "actor": "doctor",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Brew arrive",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Brew that arrives after the Witch Doctor is protected again heals nothing",
+      "actor": "war",
+      "metric": "health",
+      "relative_to": "war_before_second_brew",
+      "max": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "The flagged PvE cleric's Renew, ticking every 3 s for 15 s, is on the hurt War Mode player",
+      "actor": "war",
+      "spell": 139,
+      "caster": "cleric",
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: in Stonard the Renew heals the War Mode player",
+      "actor": "cleric",
+      "metric": "spell_heal_count",
+      "spell": 139,
+      "target": "war",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "teleport",
+      "label": "Both step out into open Swamp of Sorrows",
+      "actor": "war",
+      "map": 0,
+      "x": -10345.4,
+      "y": -2773.42,
+      "z": 21.99,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "cleric",
+      "map": 0,
+      "x": -10345.4,
+      "y": -2773.42,
+      "z": 21.99,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside the town the PvE cleric is protected and unflagged again",
+      "actor": "cleric",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cleric",
+      "metric": "spell_heal_count",
+      "spell": 139,
+      "target": "war",
+      "save_as": "renew_ticks"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Renew another tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew is still on the War Mode player",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: once the cleric is protected its Renew no longer heals the War Mode player",
+      "actor": "cleric",
+      "metric": "spell_heal_count",
+      "spell": 139,
+      "target": "war",
+      "relative_to": "renew_ticks",
+      "max": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "A fresh Renew from the cleric, raised to 5000 a tick, goes on the War Mode player",
+      "actor": "war",
+      "spell": 139,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 139,
+      "caster": "cleric",
+      "stacks": 1,
+      "amount": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "war",
+      "value": 1000
+    },
+    {
+      "action": "teleport",
+      "label": "The cleric goes to Kalimdor, so the Renew's caster is no longer on the War Mode player's map",
+      "actor": "cleric",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cleric is on Kalimdor",
+      "actor": "cleric",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "health",
+      "save_as": "war_health"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Renew another tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew is still on the War Mode player",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with the cleric on another map the 5000 a tick Renew still heals nothing (regeneration stays far below it)",
+      "actor": "war",
+      "metric": "health",
+      "relative_to": "war_health",
+      "max": 1500
+    },
+    {
+      "action": "relog",
+      "label": "The War Mode player relogs with the Renew still running",
+      "actor": "war"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew survives the relog",
+      "actor": "war",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war",
+      "metric": "health",
+      "save_as": "war_health_relogged"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Renew another tick",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: after the relog the Renew still heals nothing",
+      "actor": "war",
+      "metric": "health",
+      "relative_to": "war_health_relogged",
+      "max": 1500
+    },
+    {
+      "action": "teleport",
+      "label": "The War Mode player returns to Elwynn",
+      "actor": "war",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let it arrive",
+      "ms": 3000
+    },
+    {
+      "action": "die",
+      "label": "The War Mode player dies in Elwynn",
+      "actor": "war"
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE cleric returns to Elwynn",
+      "actor": "cleric",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the cleric arrive",
+      "ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "cleric",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 2006,
+      "ignore_gcd": true,
+      "target": "war",
+      "label": "The PvE cleric tries to resurrect the dead War Mode player"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: resurrection is refused in the open world",
+      "actor": "cleric",
+      "metric": "cast_failure",
+      "spell": 2006,
+      "equals": 27,
+      "within_ms": 1000
+    }
+  ]
+}

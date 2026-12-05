@@ -43,9 +43,47 @@
    "o": 3.14159
   },
   {
+   "action": "set_aura",
+   "label": "War Mode",
+   "actor": "wh",
+   "spell": 9931032,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "wh",
+   "spell": 1004019,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "wh",
+   "spell": 1004119,
+   "stacks": 1
+  },
+  {
    "action": "pvp",
    "actor": "wh",
    "enabled": true
+  },
+  {
+   "action": "set_aura",
+   "label": "War Mode",
+   "actor": "defender",
+   "spell": 9931032,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "defender",
+   "spell": 1004019,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "defender",
+   "spell": 1004119,
+   "stacks": 1
   },
   {
    "action": "pvp",
