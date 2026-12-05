@@ -10,12 +10,34 @@ ROOT = Path(__file__).resolve().parents[1]
 FORBIDDEN = {'.mpq', '.dbc', '.wtf', '.wdb', '.pdb', '.dmp', '.pfx', '.pem'}
 PATTERN = re.compile(rb'(?:github_pat_|gh[pousr]_|sk-proj-)[A-Za-z0-9_]{20,}')
 ACCOUNT = re.compile(rb'(?i)WTF[/\\]+Account[/\\]+[^/\\\s"\x27]+@')
+CLIENT_DIRECTORIES = {'client', 'client-addons', 'client-art', 'interface', 'framexml'}
+CLIENT_EXTENSIONS = {'.blp', '.toc', '.m2', '.skin', '.anim', '.wmo', '.adt', '.wdt'}
+CLIENT_TOOL = re.compile(r'(?i)client.*(?:patch|packag|build)|(?:patch|packag|build|make).*client|blp')
+CLIENT_TOOL_SUFFIXES = {'.py', '.sh', '.ps1', '.bat', '.cmd', '.js', '.ts'}
+CLIENT_LEFTOVERS = (
+    'modules/mod-ethereal-bazaar/client-art/',
+    'tools/patch_prestige_client.py',
+)
 SYNTAX_EXCEPTIONS = {
     '.devcontainer/devcontainer.json': 'Upstream JSON-with-comments configuration',
     '.vscode/extensions.json': 'Upstream JSON-with-comments configuration',
     '.vscode/settings.json': 'Upstream JSON-with-comments configuration',
     'deps/libmpq/bindings/python/mpq.py': 'Preserved upstream Python 2 binding',
 }
+
+
+def client_file(name):
+    if name.startswith(CLIENT_LEFTOVERS):
+        return None
+    parts = name.split('/')
+    if any(part.lower() in CLIENT_DIRECTORIES for part in parts[:-1]):
+        return 'client file (.agents/rules/client-files.md)'
+    suffix = Path(name).suffix.lower()
+    if suffix in CLIENT_EXTENSIONS:
+        return 'client asset (.agents/rules/client-files.md)'
+    if suffix in CLIENT_TOOL_SUFFIXES and CLIENT_TOOL.search(parts[-1]):
+        return 'client packaging/patching tool (.agents/rules/client-files.md)'
+    return None
 
 
 def main():
@@ -40,6 +62,9 @@ def main():
             raw = path.read_bytes()
         if path.suffix.lower() in FORBIDDEN or path.name == '.env' or '/WTF/' in '/' + name:
             issues.append((name, 'private/generated artifact'))
+        client = client_file(name)
+        if client:
+            issues.append((name, client))
         if PATTERN.search(raw):
             issues.append((name, 'credential pattern'))
         if ACCOUNT.search(raw):
