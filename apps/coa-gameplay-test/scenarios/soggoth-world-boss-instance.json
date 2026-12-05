@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "name": "The Will of Soggoth: the shrine takes the raid to his map (Normal only), he pays every player and leaves a portal back",
+  "name": "The Will of Soggoth: the shrine takes the raid to his map (Normal only), he pays every player and leaves no portal",
   "contract": [
     "The shrine of The Will of Soggoth (280144) in Darkshore refuses a heroic raid difficulty and on a Normal one",
     "takes the player to his map (883). His health is 387,000 x (players + 14), players counted from 10 to 40,",
     "so 9288000 for one player. Every player gets 250 Runes of Ascension (375250), 100 to 150 Bazaar Tokens (975001) and a",
-    "Treasures of Azeroth chest (978059). The portal out (978078) opens where he falls and takes the player back.",
+    "Treasures of Azeroth chest (978059). No exit portal opens after the kill.",
     "While Corla (64606), Azil (64607) and Drahga (64608) live he stands shielded and bound by their",
     "beams and cannot be attacked; a wipe brings fallen heralds back."
   ],
@@ -557,25 +557,11 @@
     },
     {
       "action": "assert",
-      "label": "The portal out opens where he fell",
+      "label": "No exit portal appears after the kill",
       "actor": "raider",
       "metric": "nearby_gameobject_count",
       "entry": 978078,
-      "min": 1,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_nearby_gameobject",
-      "actor": "raider",
-      "entry": 978078
-    },
-    {
-      "action": "assert",
-      "label": "The portal takes the player back to the shrine's world",
-      "actor": "raider",
-      "metric": "map_id",
-      "equals": 1,
-      "within_ms": 8000
+      "max": 0
     }
   ]
 }

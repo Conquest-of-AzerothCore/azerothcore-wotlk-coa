@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "name": "Lord Kazzak: the shrine takes the raid to his map (Normal only), he pays every player and leaves a portal back",
+  "name": "Lord Kazzak: the shrine takes the raid to his map (Normal only), he pays every player and leaves no portal",
   "contract": [
     "The shrine of Lord Kazzak (280137) in the Tainted Scar refuses a heroic raid difficulty and on a Normal one",
     "takes the player to his map (882). His health is per player in his map, counted from 10 to 40,",
     "so 4760000 for one player. He drops one of his epic items (one for every four players, never none). Every player gets 250 Runes of Ascension (375250), 100 to 150 Bazaar Tokens (975001) and a",
-    "Treasures of Azeroth chest (1615011). The portal out (978074) opens at its fixed spot behind the throne and takes the player back."
+    "Treasures of Azeroth chest (1615011). No exit portal opens after the kill."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -268,25 +268,11 @@
     },
     {
       "action": "assert",
-      "label": "The portal out opens at its fixed spot",
+      "label": "No exit portal appears after the kill",
       "actor": "raider",
       "metric": "nearby_gameobject_count",
       "entry": 978074,
-      "min": 1,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_nearby_gameobject",
-      "actor": "raider",
-      "entry": 978074
-    },
-    {
-      "action": "assert",
-      "label": "The portal takes the player back to the shrine's world",
-      "actor": "raider",
-      "metric": "map_id",
-      "equals": 0,
-      "within_ms": 8000
+      "max": 0
     }
   ]
 }

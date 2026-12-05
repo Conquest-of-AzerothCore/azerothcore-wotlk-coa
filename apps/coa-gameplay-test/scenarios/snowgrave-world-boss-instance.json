@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "name": "Korrim Snowgrave: the shrine takes the raid to his map (Normal only), he pays every player and leaves a portal back",
+  "name": "Korrim Snowgrave: the shrine takes the raid to his map (Normal only), he pays every player and leaves no portal",
   "contract": [
     "The shrine (978095) refuses a heroic raid difficulty. His map (889) opens with Molten Core: at release",
     "stage 3 (Zul'Gurub) the shrine leaves the raid on map 1, and at stage 4 it takes raid members to",
     "his map. His health is per player in his map, 10 to 40, so 11200940 for two",
     "players. Every player in his map gets 250 Runes of Ascension, 100 to 150 Bazaar Tokens and a Treasures of",
-    "Azeroth chest (1615011); the portal out (978096) opens at its fixed spot and takes the player back.",
+    "Azeroth chest (1615011); the No exit portal opens after the kill.",
     "The case clears the stage override when it ends, also after a failure."
   ],
   "timeout_ms": 180000,
@@ -309,30 +309,11 @@
     },
     {
       "action": "assert",
-      "label": "The portal out opens at its fixed spot",
+      "label": "No exit portal appears after the kill",
       "actor": "raider",
       "metric": "nearby_gameobject_count",
       "entry": 978096,
-      "min": 1,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_nearby_gameobject",
-      "actor": "raider",
-      "entry": 978096
-    },
-    {
-      "action": "assert",
-      "label": "The portal takes the player back",
-      "actor": "raider",
-      "metric": "map_id",
-      "equals": 1,
-      "within_ms": 8000
-    },
-    {
-      "action": "console",
-      "label": "CLEANUP: the release stage returns to the configured one",
-      "command": "raidphase clear"
+      "max": 0
     }
   ]
 }
