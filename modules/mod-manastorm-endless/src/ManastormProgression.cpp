@@ -5,8 +5,12 @@
 #include "Field.h"
 #include "Log.h"
 #include <algorithm>
+#include <atomic>
 #include <limits>
+#include <memory>
+#include <utility>
 #include "ManastormDataStore.h"
+#include "ManastormMgr.h"
 #include "ManastormRun.h"
 #include "ManastormRewards.h"
 #include "ManastormExperience.h"
@@ -17,9 +21,14 @@ namespace
 constexpr char const* LOG_FILTER =
     "module.manastorm.endless";
 
+std::atomic<bool> sProgressionTablesVerified{ false };
+
 bool EnsureCharacterProgressionTables(
     std::string& error)
 {
+    if (sProgressionTablesVerified.load(std::memory_order_acquire))
+        return true;
+
     QueryResult progress =
         CharacterDatabase.Query(
             "SELECT COUNT(*) "
@@ -80,8 +89,18 @@ bool EnsureCharacterProgressionTables(
         return false;
     }
 
+    sProgressionTablesVerified.store(true, std::memory_order_release);
     return true;
 }
+
+struct PendingStageCompletion
+{
+    std::vector<ManastormProgressionToastEvent> toastEvents;
+    std::vector<std::shared_ptr<ManastormRewardPublication>> rewardPublications;
+    ManastormCoATokenClaims coaTokenClaims;
+    std::vector<ObjectGuid::LowType> members;
+    bool shouldSettleExperience = false;
+};
 
 bool IsUnlockCompleted(
     ObjectGuid::LowType characterGuid,
@@ -459,12 +478,11 @@ bool ManastormProgression::LoadSnapshot(
     return true;
 }
 
-bool ManastormProgression::RecordStageCompletion(
+bool ManastormProgression::CommitStageCompletion(
     ManastormRun const& run,
-    std::vector<ManastormProgressionToastEvent>& toastEvents,
+    ManastormStageCompletionCallback onComplete,
     std::string& error)
 {
-    toastEvents.clear();
     error.clear();
 
     if (!EnsureCharacterProgressionTables(
@@ -500,16 +518,14 @@ bool ManastormProgression::RecordStageCompletion(
     // ManastormRewards appends currency/cache/pity state and the durable
     // reward mail/items to THIS SAME character transaction. Nothing is
     // published to the online player until the whole transaction commits.
-    std::vector<std::shared_ptr<ManastormRewardPublication>>
-        rewardPublications;
-    ManastormCoATokenClaims coaTokenClaims;
+    auto pendingCommit = std::make_shared<PendingStageCompletion>();
 
     if (!ManastormRewards::Instance()
         .PrepareStageCompletion(
             run,
             transaction,
-            coaTokenClaims,
-            rewardPublications,
+            pendingCommit->coaTokenClaims,
+            pendingCommit->rewardPublications,
             error))
     {
         return false;
@@ -747,7 +763,7 @@ bool ManastormProgression::RecordStageCompletion(
             event.MessageId =
                 completionMessageId;
 
-            toastEvents.push_back(
+            pendingCommit->toastEvents.push_back(
                 event);
         }
 
@@ -762,7 +778,7 @@ bool ManastormProgression::RecordStageCompletion(
             event.MessageId =
                 directMessageId;
 
-            toastEvents.push_back(
+            pendingCommit->toastEvents.push_back(
                 event);
         }
 
@@ -776,7 +792,7 @@ bool ManastormProgression::RecordStageCompletion(
             event.MessageId =
                 introMessageId;
 
-            toastEvents.push_back(
+            pendingCommit->toastEvents.push_back(
                 event);
         }
 
@@ -796,24 +812,40 @@ bool ManastormProgression::RecordStageCompletion(
                 : 0);
     }
 
-    if (!CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get())
+    pendingCommit->members = run.GetMembers();
+    pendingCommit->shouldSettleExperience = ManastormExperience::Instance().ShouldSettleAfterCompletion(run);
+
+    TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
+    callback.AfterComplete([pendingCommit, onComplete = std::move(onComplete)](bool success)
     {
-        toastEvents.clear();
-        rewardPublications.clear();
-        error =
-            "Unable to commit shared Manastorm progression and rewards.";
-        return false;
-    }
+        if (!success)
+        {
+            pendingCommit->toastEvents.clear();
+            pendingCommit->rewardPublications.clear();
+            if (onComplete)
+                onComplete(false, pendingCommit->toastEvents);
+            return;
+        }
 
-    coaTokenClaims.Keep();
+        pendingCommit->coaTokenClaims.Keep();
+        for (ObjectGuid::LowType guid : pendingCommit->members)
+            ManastormRewards::Instance().InvalidateCharacterCache(guid);
 
-    ManastormRewards::Instance()
-        .PublishCommitted(
-            rewardPublications);
+        ManastormRewards::Instance().PublishCommitted(pendingCommit->rewardPublications);
 
-    for (ObjectGuid::LowType guid : run.GetMembers())
-        ManastormExperience::Instance().Settle(
-            ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(guid)));
+        for (ObjectGuid::LowType guid : pendingCommit->members)
+            if (!ManastormMgr::Instance().GetRunForGuid(guid))
+                ManastormRewards::Instance().SettlePendingCurrency(guid);
+
+        if (pendingCommit->shouldSettleExperience)
+            for (ObjectGuid::LowType guid : pendingCommit->members)
+                ManastormExperience::Instance().Settle(
+                    ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(guid)));
+
+        if (onComplete)
+            onComplete(true, pendingCommit->toastEvents);
+    });
+    ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
 
     return true;
 }
