@@ -131,7 +131,15 @@ def check_sources():
     publish_src = method(rewards, 'void ManastormRewards::PublishCommitted(')
     assert 'player->GetMail(publication->MailData.messageID)' in publish_src
     load_state_src = method(rewards, 'bool ManastormRewards::LoadState(')
-    assert 'MAX(cache_chance_pct)' in load_state_src
+    for col in (
+        'cache_chance_pct',
+        'bedlam_remainder_bp',
+        'bonzo_remainder_bp',
+        'caches_earned',
+        'bedlam_earned',
+        'bonzo_earned',
+    ):
+        assert f'MAX({col}) AS {col}' in load_state_src
     assert 'LIMIT 1' not in load_state_src
     assert 'fields[0].IsNull()' in load_state_src
     assert 'return false;' in block_between(load_state_src, 'if (!result)', 'Field* fields')

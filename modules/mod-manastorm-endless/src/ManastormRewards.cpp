@@ -1488,12 +1488,12 @@ bool ManastormRewards::LoadState(
     QueryResult result =
         CharacterDatabase.Query(
             "SELECT "
-            "MAX(cache_chance_pct), "
-            "MAX(bedlam_remainder_bp), "
-            "MAX(bonzo_remainder_bp), "
-            "MAX(caches_earned), "
-            "MAX(bedlam_earned), "
-            "MAX(bonzo_earned) "
+            "MAX(cache_chance_pct) AS cache_chance_pct, "
+            "MAX(bedlam_remainder_bp) AS bedlam_remainder_bp, "
+            "MAX(bonzo_remainder_bp) AS bonzo_remainder_bp, "
+            "MAX(caches_earned) AS caches_earned, "
+            "MAX(bedlam_earned) AS bedlam_earned, "
+            "MAX(bonzo_earned) AS bonzo_earned "
             "FROM character_manastorm_reward_state "
             "WHERE guid = {} "
             "AND mode = {} "
