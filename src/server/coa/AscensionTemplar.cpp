@@ -12,6 +12,7 @@
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
+#include "WorldSession.h"
 #include <algorithm>
 #include <memory>
 #include <mutex>
@@ -25,6 +26,14 @@ namespace
 std::unordered_map<ObjectGuid, std::unique_ptr<TemplarState>> states;
 std::mutex stateMutex;
 constexpr uint32 oaths[] = {804903, 804904, 804922, 804924, 805332};
+TemplarState* FindState(Player* player)
+{
+    if (!player)
+        return nullptr;
+    std::lock_guard<std::mutex> lock(stateMutex);
+    auto itr = states.find(player->GetGUID());
+    return itr != states.end() ? itr->second.get() : nullptr;
+}
 }
 Player* Owner(Unit const* unit)
 {
@@ -151,12 +160,14 @@ void ClearOaths(Player* player)
     if (State(player).oath)
         return;
     State(player).oath = true;
+    ClearBreakerDamageMods(player);
     for (uint32 sid : oaths)
         player->RemoveAurasDueToSpell(sid);
     player->RemoveAurasDueToSpell(704576);
     player->RemoveAurasDueToSpell(706426);
     player->RemoveAurasDueToSpell(807764);
     State(player).oath = false;
+    SyncBreakerDamageMods(player);
 }
 void SyncOaths(Player* player)
 {
@@ -167,17 +178,112 @@ void SyncOaths(Player* player)
 }
 void GrantOath(Player* player, uint32 oath)
 {
-    Aura* chain = player->GetAura(704576);
-    if (chain && chain->GetStackAmount() >= 10)
-        return;
-    int32 duration = chain ? chain->GetDuration() : 15000;
+    Aura* existing = player->GetAura(704576);
+    bool const hadChain = existing != nullptr;
+    int32 const remaining = existing ? existing->GetDuration() : 0;
     Cast(player, player, oath);
-    if (Aura* aura = player->GetAura(oath))
-        aura->SetDuration(duration);
     Cast(player, player, 704576);
-    if (Aura* aura = player->GetAura(704576))
-        aura->SetDuration(aura->GetMaxDuration());
+    if (hadChain)
+        if (Aura* chain = player->GetAura(704576))
+            chain->SetDuration(remaining);
     SyncOaths(player);
+}
+bool IsBreakerDamageAura(uint32 spellId)
+{
+    switch (spellId)
+    {
+        case 804904:
+        case 804922:
+        case 804924:
+        case 805332:
+        case 807764:
+            return true;
+        default:
+            return false;
+    }
+}
+void ClearBreakerDamageMods(Player* player)
+{
+    TemplarState* state = FindState(player);
+    if (!state)
+        return;
+    for (SpellModifier** slot : {&state->breakerDamageMod, &state->upheavalDamageMod})
+        if (*slot)
+        {
+            if (player->GetSession())
+                player->AddSpellMod(*slot, false);
+            delete *slot;
+            *slot = nullptr;
+        }
+}
+void SyncBreakerDamageMods(Player* player, AuraEffect const* overrideEff, int32 overrideAmount)
+{
+    if (!player)
+        return;
+    if (!player->GetSession() || player->GetSession()->PlayerLogout())
+    {
+        ClearBreakerDamageMods(player);
+        return;
+    }
+    if (TemplarState* state = FindState(player); state && state->oath)
+        return;
+    auto effectAmount = [&](Aura* aura, uint8 index) -> int32 {
+        AuraEffect const* eff = aura ? aura->GetEffect(index) : nullptr;
+        if (!eff)
+            return 0;
+        return eff == overrideEff ? overrideAmount : eff->GetAmount();
+    };
+    Aura* breakerOwner = nullptr;
+    int32 oathSum = 0;
+    for (uint32 sid : {804904u, 804922u, 804924u, 805332u})
+        if (Aura* aura = player->GetAura(sid))
+        {
+            if (!breakerOwner)
+                breakerOwner = aura;
+            if (sid == 804904u)
+                oathSum += effectAmount(aura, EFFECT_0);
+            oathSum += effectAmount(aura, EFFECT_2);
+        }
+    Aura* upheavalAura = player->GetAura(807764);
+    int32 upheavalSum = effectAmount(upheavalAura, EFFECT_0);
+    Aura* upheavalOwner = upheavalAura ? upheavalAura : breakerOwner;
+    int32 totalUpheaval = oathSum + upheavalSum;
+    if (!breakerOwner && !upheavalOwner)
+    {
+        ClearBreakerDamageMods(player);
+        return;
+    }
+    TemplarState& state = State(player);
+    auto applySlot = [&](SpellModifier*& slot, Aura* owner, flag96 mask, int32 value) {
+        if (!owner || !value)
+        {
+            if (slot)
+            {
+                player->AddSpellMod(slot, false);
+                delete slot;
+                slot = nullptr;
+            }
+            return;
+        }
+        if (slot && slot->ownerAura == owner && slot->value == value)
+            return;
+        if (slot)
+        {
+            player->AddSpellMod(slot, false);
+            delete slot;
+            slot = nullptr;
+        }
+        SpellModifier* mod = new SpellModifier(owner);
+        mod->op = SPELLMOD_DAMAGE;
+        mod->type = SPELLMOD_PCT;
+        mod->mask = mask;
+        mod->value = value;
+        mod->spellId = 704576;
+        slot = mod;
+        player->AddSpellMod(mod, true);
+    };
+    applySlot(state.breakerDamageMod, breakerOwner, flag96(0, 0, TEMPLAR_NON_UPHEAVAL_BREAKER_MASK_WORD2), oathSum);
+    applySlot(state.upheavalDamageMod, upheavalOwner, flag96(0, 128, 0), totalUpheaval);
 }
 void Delay(Player* player, uint32 amount)
 {
@@ -306,17 +412,38 @@ class templar_player : public PlayerScript
     void OnPlayerLogout(Player* player) override
     {
         using namespace AscensionTemplar;
-        if (!Owner(player))
-            return;
-        for (ObjectGuid guid : State(player).copies)
-            if (Creature* unit = ObjectAccessor::GetCreature(*player, guid))
-                unit->DespawnOrUnsummon();
+        ClearBreakerDamageMods(player);
+        if (Owner(player))
+            for (ObjectGuid guid : State(player).copies)
+                if (Creature* unit = ObjectAccessor::GetCreature(*player, guid))
+                    unit->DespawnOrUnsummon();
         std::lock_guard<std::mutex> lock(stateMutex);
         states.erase(player->GetGUID());
+    }
+};
+class templar_misc : public MiscScript
+{
+  public:
+    templar_misc() : MiscScript("templar_misc", {MISCHOOK_ON_DESTRUCT_PLAYER}) {}
+    void OnDestructPlayer(Player* player) override
+    {
+        if (!player)
+            return;
+        std::lock_guard<std::mutex> lock(AscensionTemplar::stateMutex);
+        auto itr = AscensionTemplar::states.find(player->GetGUID());
+        if (itr != AscensionTemplar::states.end())
+        {
+            delete itr->second->breakerDamageMod;
+            itr->second->breakerDamageMod = nullptr;
+            delete itr->second->upheavalDamageMod;
+            itr->second->upheavalDamageMod = nullptr;
+            AscensionTemplar::states.erase(itr);
+        }
     }
 };
 }
 void AddSC_AscensionTemplar()
 {
     new templar_player();
+    new templar_misc();
 }

@@ -4543,25 +4543,30 @@ def behaviour_oath_consumption_verdict(base: Verdict, run: Run, model: dict) -> 
         other_alone, both, other_stacks = (other_values['other_alone_label'], other_values['both_label'],
                                            other_values['other_stacks_label'])
         other_delta = other_alone - before
-        if model['relation'] == 'ratio':
+        combine = model.get('combine', 'multiplicative')
+        if model['relation'] == 'ratio' and combine == 'multiplicative':
             expected_both = after * other_alone / before if before else before
             combine_why = (f'both Oaths\' own ratio multipliers over the no-Oath baseline compound '
                            f'({after:g}/{before:g} * {other_alone:g}/{before:g})')
         else:
             expected_both = before + delta + other_delta
-            combine_why = 'both Oaths\' own flat deltas over the no-Oath baseline sum'
+            combine_why = (
+                'both Oaths\' own ratio deltas over the no-Oath baseline add'
+                if model['relation'] == 'ratio'
+                else 'both Oaths\' own flat deltas over the no-Oath baseline sum')
         expected_both_delta = expected_both - before
         both_delta = both - before
         margin = margin_of(expected_both_delta)
         both_status = banded_status(both_delta, expected_both_delta - margin, expected_both_delta + margin,
                                     expected_both_delta)
         if both_status == 'alert':
+            combine_detail = (': "for each consumed" is not additive across distinct Oaths '
+                              if model['relation'] == 'ratio' and combine == 'multiplicative' else ' ')
             verdict = replace(verdict, status='alert', measured=both_delta, expected=expected_both_delta,
                               explanation=verdict.explanation +
                               f'; holding both {model["oath_spell"]} and {model["other_oath_spell"]} together '
                               f'measured {model["metric"]} delta {both_delta:+g}, not what {combine_why} predicts '
-                              f'({expected_both_delta:+g}): "for each consumed" is not additive across distinct '
-                              f'Oaths ({model["quote"]!r})')
+                              f'({expected_both_delta:+g}){combine_detail}({model["quote"]!r})')
         elif both_status == 'tolerated' and verdict.status == 'ok':
             verdict = replace(verdict, status='tolerated', measured=both_delta, expected=expected_both_delta,
                               explanation=verdict.explanation +
@@ -5225,10 +5230,9 @@ def hit_ratio_paired_series(run: Run, pairs: list[list[list[str]]]) -> tuple[lis
     return totals, counts
 
 
-def stated_bonus_of_ratio(ratio: float, parts: list[float]) -> float:
+def stated_bonus_of_ratio(ratio: float, parts: list[float], additive: bool = False) -> float:
     def ratio_of(bonus: float) -> float:
-        return math.prod(1 + part * (1 + bonus / 100) / 100 for part in parts) / math.prod(1 + part / 100
-                                                                                           for part in parts)
+        return stated_ratio(bonus, tuple(parts), False, additive)
     low, high = -100.0, 1000.0
     for _ in range(200):
         middle = (low + high) / 2
@@ -5238,11 +5242,12 @@ def stated_bonus_of_ratio(ratio: float, parts: list[float]) -> float:
 
 def stated_bonus(bonus: Bonus, stated: dict) -> Bonus:
     parts = stated['parts']
-    measured = stated_bonus_of_ratio(1 + bonus.measured / 100, parts)
+    additive = bool(stated.get('additive', False))
+    measured = stated_bonus_of_ratio(1 + bonus.measured / 100, parts, additive)
     if not math.isfinite(bonus.half):
         return Bonus(measured, math.inf, float(stated['bonus']), bonus.trials)
-    low = stated_bonus_of_ratio(1 + (bonus.measured - bonus.half) / 100, parts)
-    high = stated_bonus_of_ratio(1 + (bonus.measured + bonus.half) / 100, parts)
+    low = stated_bonus_of_ratio(1 + (bonus.measured - bonus.half) / 100, parts, additive)
+    high = stated_bonus_of_ratio(1 + (bonus.measured + bonus.half) / 100, parts, additive)
     return Bonus(measured, max(measured - low, high - measured), float(stated['bonus']), bonus.trials)
 
 
@@ -5266,14 +5271,15 @@ def first_bonus_where(holds: Callable[[float], bool]) -> float:
 def engine_step_reading(bonus: Bonus, stated: dict) -> EngineStepReading:
     parts = tuple(float(part) for part in stated['parts'])
     expected = float(stated['bonus'])
-    ratio_of = lambda value: stated_ratio(value, parts, True)
+    additive = bool(stated.get('additive', False))
+    ratio_of = lambda value: stated_ratio(value, parts, True, additive)
     amounts = lambda value: [engine_amount(part * (1 + value / 100)) for part in parts]
     reaching = lambda low, high: (first_bonus_where(lambda value: ratio_of(value) >= low - FLOAT_EPSILON),
                                   first_bonus_where(lambda value: ratio_of(value) > high + FLOAT_EPSILON))
     stated_level = ratio_of(expected)
     stated_amounts = amounts(expected)
     passes = reaching(stated_level, stated_level)
-    continuous = stated_bonus_of_ratio(1 + bonus.measured / 100, list(parts))
+    continuous = stated_bonus_of_ratio(1 + bonus.measured / 100, list(parts), additive)
     stated_text = (f'the engine computation at the stated {expected:g}% gives the amounts {stated_amounts} on the '
                    f'parts {list(parts)}, which a bonus from {passes[0]:.4g}% to {passes[1]:.4g}% gives; only that '
                    f'step passes')

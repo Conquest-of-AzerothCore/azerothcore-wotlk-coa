@@ -367,6 +367,20 @@ TEST(AscensionItemLadder, PreviewPacketsCarryTheFlagRollAndInspectLevels)
     EXPECT_EQ(flag.read<uint32>(), 87u);
     EXPECT_EQ(flag.read<uint32>(), 1u);
 
+    WorldPacket enabledFlag = ItemLadder::BuildPreviewAddon(player, true);
+    EXPECT_EQ(enabledFlag.GetOpcode(), 0x0578);
+    ASSERT_EQ(enabledFlag.size(), 16u);
+    EXPECT_EQ(enabledFlag.read<uint64>(), player.GetRawValue());
+    EXPECT_EQ(enabledFlag.read<uint32>(), 87u);
+    EXPECT_EQ(enabledFlag.read<uint32>(), 1u);
+
+    WorldPacket disabledFlag = ItemLadder::BuildPreviewAddon(player, false);
+    EXPECT_EQ(disabledFlag.GetOpcode(), 0x0578);
+    ASSERT_EQ(disabledFlag.size(), 16u);
+    EXPECT_EQ(disabledFlag.read<uint64>(), player.GetRawValue());
+    EXPECT_EQ(disabledFlag.read<uint32>(), 87u);
+    EXPECT_EQ(disabledFlag.read<uint32>(), 0u);
+
     WorldPacket roll = ItemLadder::BuildRollLevel(41);
     EXPECT_EQ(roll.GetOpcode(), 0x073F);
     ASSERT_EQ(roll.size(), 4u);

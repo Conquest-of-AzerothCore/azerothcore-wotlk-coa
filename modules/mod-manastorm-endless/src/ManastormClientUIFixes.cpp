@@ -364,6 +364,10 @@ namespace ManastormClientUIFixes
     {
         if (!CanPush(player))
             return;
+        uint32 const accountId = player->GetSession()->GetAccountId();
+        if (GetAscensionClientLuaRoute(accountId) == AscensionClientLuaRoute::Unsupported ||
+            IsAscensionClientLuaTokenRefused(accountId, "MANASTORM_COA_TOKEN_REWARDS"))
+            return;
         std::string state = ManastormRewards::Instance().CoATokenClientState(
             player->GetGUID().GetCounter(), run, false);
         auto* previous = player->CustomData.GetDefault<CoALootClientState>(CoALootStateKey);

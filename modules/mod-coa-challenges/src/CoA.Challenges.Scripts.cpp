@@ -6,6 +6,8 @@
 #include "Mail.h"
 #include "Random.h"
 #include "AllCreatureScript.h"
+#include "Pet.h"
+#include "PetScript.h"
 #include "AccountScript.h"
 #include "AscensionPersonalBank.h"
 #include "AscensionHighRisk.h"
@@ -1606,6 +1608,7 @@ namespace CoAChallenges
                 return;
             uint32 guid = player->GetGUID().GetCounter();
             trans->Append("DELETE FROM coa_challenge_failure WHERE guid = {}", guid);
+            trans->Append("DELETE FROM coa_challenge_failure_snapshot WHERE guid = {}", guid);
             for (uint32 challengeId : ActiveChallenges(guid))
                 if (IsPrestigeChallenge(challengeId))
                     trans->Append("DELETE FROM coa_character_objective WHERE guid = {} AND challengeId = {}",
@@ -1618,9 +1621,6 @@ namespace CoAChallenges
             {
                 uint32 const guid = player->GetGUID().GetCounter();
                 ClearPermaDeathFailureCache(guid);
-                auto* snapshots = CharacterDatabase.GetPreparedStatement(CHAR_DEL_COA_CHALLENGE_FAILURE_SNAPSHOTS);
-                snapshots->SetData(0, guid);
-                CharacterDatabase.DirectExecute(snapshots);
                 SendFailureList(player);
                 SendCriteriaState(player);
             }
@@ -4611,6 +4611,21 @@ namespace CoAChallenges
         }
     };
 
+    void ApplyActiveChallengeSpellsToSummon(Creature* creature)
+    {
+        if (!creature)
+            return;
+
+        Player* owner = GetPlayerOwner(creature);
+        if (!owner)
+            return;
+
+        if (!owner->IsFriendlyTo(creature))
+            return;
+
+        ApplyActiveChallengeSpellsToCreature(owner, creature);
+    }
+
     class CoAChallengesAllCreature : public AllCreatureScript
     {
     public:
@@ -4618,17 +4633,18 @@ namespace CoAChallenges
 
         void OnCreatureAddWorld(Creature* creature) override
         {
-            if (!creature)
-                return;
+            ApplyActiveChallengeSpellsToSummon(creature);
+        }
+    };
 
-            Player* owner = GetPlayerOwner(creature);
-            if (!owner)
-                return;
+    class CoAChallengesPet : public PetScript
+    {
+    public:
+        CoAChallengesPet() : PetScript("CoAChallengesPet", {PETHOOK_ON_PET_ADD_TO_WORLD}) { }
 
-            if (!owner->IsFriendlyTo(creature))
-                return;
-
-            ApplyActiveChallengeSpellsToCreature(owner, creature);
+        void OnPetAddToWorld(Pet* pet) override
+        {
+            ApplyActiveChallengeSpellsToSummon(pet);
         }
     };
 
@@ -4654,5 +4670,6 @@ void Addmod_coa_challengesScripts()
     new CoAChallenges::CoAChallengesGroup();
     new CoAChallenges::CoAChallengesSpells();
     new CoAChallenges::CoAChallengesAllCreature();
+    new CoAChallenges::CoAChallengesPet();
     new CoAChallenges::CoAChallengesAccount();
 }

@@ -366,6 +366,8 @@ public:
     std::string GetDebugInfo() const override;
 
     bool IsUpdateNeeded() override;
+    void UpdateGameEventHookRegistration();
+    void UnregisterGameEventHook();
 protected:
     bool AIM_Initialize();
     GameObjectModel* CreateModel();
@@ -429,5 +431,6 @@ private:
     GameObjectAI* m_AI;
 
     bool m_saveStateOnDb = false;
+    bool m_registeredGameEventHook = false;
 };
 #endif

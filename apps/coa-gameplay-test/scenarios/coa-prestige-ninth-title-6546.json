@@ -60,6 +60,15 @@
     },
     {
       "action": "assert",
+      "label": "Prestige 1 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 1:",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "Prestige 1 earns its achievement",
       "actor": "prestiger",
       "metric": "has_achievement",
@@ -110,6 +119,15 @@
       "label": "Prestige 2 returns the character to level 1",
       "actor": "prestiger",
       "metric": "level",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Prestige 2 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 2:",
       "equals": 1,
       "within_ms": 5000
     },
@@ -170,6 +188,15 @@
     },
     {
       "action": "assert",
+      "label": "Prestige 3 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 3:",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "Prestige 3 earns its achievement",
       "actor": "prestiger",
       "metric": "has_achievement",
@@ -220,6 +247,15 @@
       "label": "Prestige 4 returns the character to level 1",
       "actor": "prestiger",
       "metric": "level",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Prestige 4 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 4:",
       "equals": 1,
       "within_ms": 5000
     },
@@ -280,6 +316,15 @@
     },
     {
       "action": "assert",
+      "label": "Prestige 5 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 5:",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "Prestige 5 earns its achievement",
       "actor": "prestiger",
       "metric": "has_achievement",
@@ -330,6 +375,15 @@
       "label": "Prestige 6 returns the character to level 1",
       "actor": "prestiger",
       "metric": "level",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Prestige 6 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 6:",
       "equals": 1,
       "within_ms": 5000
     },
@@ -390,6 +444,15 @@
     },
     {
       "action": "assert",
+      "label": "Prestige 7 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 7:",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "Prestige 7 earns its achievement",
       "actor": "prestiger",
       "metric": "has_achievement",
@@ -445,6 +508,15 @@
     },
     {
       "action": "assert",
+      "label": "Prestige 8 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 8:",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "Prestige 8 earns its achievement",
       "actor": "prestiger",
       "metric": "has_achievement",
@@ -495,6 +567,15 @@
       "label": "Prestige 9 returns the character to level 1",
       "actor": "prestiger",
       "metric": "level",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Prestige 9 async save finished",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time. Prestige 9:",
       "equals": 1,
       "within_ms": 5000
     },

@@ -274,6 +274,10 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].Effect = 0;
     if (id == 524903)
         info->Effects[1].Effect = 0;
+    if (id == 573269)
+        info->Effects[0].ApplyAuraName = SPELL_AURA_MOD_CRIT_PCT;
+    if (id == 706700)
+        info->Effects[1].Effect = 0;
     if (id == 578335)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
     if (id == 801982 || id == 802477 || id == 500601 || id == 806074 || id == 706648 || id == 802336)
@@ -331,6 +335,9 @@ public:
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
         Player* player = Owner(caster);
+        if (info && info->Id == 573054 && index == EFFECT_0)
+            if (Player* source = ActiveNanobotSource())
+                player = source;
         if (!player || !info || info->SpellFamilyName != 34 || Derived(info) || !std::isfinite(value))
             return;
         for (auto const& row : TinkerCoefficients)

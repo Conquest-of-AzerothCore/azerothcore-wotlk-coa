@@ -208,6 +208,7 @@ public:
     void RemoveCreatureSummon(ObjectGuid const& guid);
 
     SmartAIEventList const& GetEvents() const { return mEvents; }
+    bool HasGameEventHooks() const { return _hasGameEventHooks; }
 
 private:
     void IncPhase(uint32 p);
@@ -245,6 +246,7 @@ private:
 
     // Xinef: misc
     bool _allowPhaseReset;
+    bool _hasGameEventHooks;
 
     ObjectVectorMap _storedTargets;
 

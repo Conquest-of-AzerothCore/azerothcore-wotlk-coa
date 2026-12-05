@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "name": "Tinker: Turret Upgrade Z-15 raises the turret's crit chance instead of the crits it takes (#14786)",
+  "contract": [
+    "Talent 524979 reads 'increase critical strike chance of the turret by $573269s1%, stacking $573269u times'.",
+    "Turret hits roll 801811's 30% proc chance and then cast 706700 on the target and 573269 from the Tinker on the turret.",
+    "573269 carried aura 197 (crit chance taken), and 706700's second effect put a 573269 stack on the enemy too,",
+    "so the turret was crit more often and the enemy got a stack. AscensionTinkerContracts now gives 573269",
+    "SPELL_AURA_MOD_CRIT_PCT and drops 706700's trigger effect.",
+    "Expected: the turret gains 573269 from its own hits, the enemy never carries 573269, and five stacks raise the",
+    "turret's melee crit chance against the enemy by 5 points (bp 0 = 1% per stack, StackAmount 5).",
+    "The proc wait covers 60 s of turret fire; at 30% per hit the chance of no proc in it is far below 1 in 10,000."
+  ],
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "tinker",
+      "entry": 36,
+      "level": 60,
+      "distance": 8,
+      "health": 2000000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the spawn and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "label": "Learn Build: Sentry Turret",
+      "actor": "tinker",
+      "spell": 500239
+    },
+    {
+      "action": "learn",
+      "label": "Learn Turret Upgrade Z-15",
+      "actor": "tinker",
+      "spell": 524979
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the talent aura is on the Tinker",
+      "actor": "tinker",
+      "metric": "aura",
+      "spell": 524979,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tinker",
+      "spell": 500239
+    },
+    {
+      "action": "cast",
+      "label": "Build the Sentry Turret",
+      "actor": "tinker",
+      "spell": 500239
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a Sentry Turret stands",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "label": "SETUP: the turret's crit chance without stacks",
+      "actor": "tinker",
+      "metric": "owned_creature_crit_chance",
+      "entry": 50046,
+      "target": "enemy",
+      "save_as": "base_crit"
+    },
+    {
+      "action": "attack",
+      "label": "SETUP: give the turret a focus target",
+      "actor": "tinker",
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the turret's hits give it Turret Upgrade Z-15 stacks",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "spell": 573269,
+      "equals": 1,
+      "within_ms": 60000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the enemy never carries the turret's crit stack",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 573269,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Hold five stacks on the turret",
+      "actor": "tinker",
+      "owned_entry": 50046,
+      "spell": 573269,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: five stacks raise the turret's crit chance by 5 points",
+      "actor": "tinker",
+      "metric": "owned_creature_crit_chance",
+      "entry": 50046,
+      "target": "enemy",
+      "relative_to": "base_crit",
+      "min": 4.99,
+      "max": 5.01,
+      "within_ms": 2000
+    }
+  ]
+}

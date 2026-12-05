@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor wards cannot be feared (#14724)",
+  "contract": [
+    "The Witch Doctor's wards, effigies and idols are totem-bar summons (creature type 11, SummonProperties totem",
+    "slots, TotemCategory and ATTR7_CAN_BE_MULTI_CAST), and stock totems are immune to fear",
+    "(Totem::IsImmunedToSpellEffect). Since #11564 they are TempSummons with AI npc_ascension_witch_doctor, so the",
+    "Totem class check never ran and enemies feared them (#14724). npc_ascension_witch_doctor::IsSummonedBy now",
+    "grants SPELL_AURA_MOD_FEAR state immunity to every Witch Doctor summon except the player clones (Fool 300660,",
+    "Marionette 300661, Mirage 840000). Serpent Ward 500960 (entry 50105) and Mimic Ward 707162 (entry 300659) are",
+    "each the target of a hostile creature's triggered stock Fear 5782 (EffectApplyAuraName[0] MOD_FEAR, [1]",
+    "MOD_INCREASE_SPEED). Immunity is per effect, so the aura still lands through its speed effect (CONTROL) while",
+    "the ward holds no MOD_FEAR (aura type 7) effect. 5782 carries SPELL_ATTR5_LIMIT_N (one target per caster), so",
+    "each ward is read right after its own Fear, before the next cast moves the aura. Entry 38 casts because entry 36",
+    "carries creature_immunities -93 (fear) and could not be feared itself. The caster is three levels above the",
+    "doctor so its spell hit chance is 99%. CONTROL: the same Fear from the same caster fears the doctor."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "doctor", "race": 1, "class": 13, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "enemy", "owner": "doctor", "entry": 38, "faction": 14, "level": 63, "health": 1000000, "distance": 8, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login, spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "doctor", "spell": 500960 },
+    { "action": "learn", "actor": "doctor", "spell": 707162 },
+    { "action": "set_power", "actor": "doctor", "power": 0, "value": 2000 },
+    { "action": "cast", "label": "Serpent Ward", "actor": "doctor", "spell": 500960, "target": "enemy" },
+    { "action": "assert", "label": "SETUP: one Serpent Ward 50105 stands", "actor": "doctor", "metric": "owned_creature_count", "entry": 50105, "equals": 1, "within_ms": 3000 },
+    { "action": "set_power", "actor": "doctor", "power": 0, "value": 2000 },
+    { "action": "cast", "label": "Mimic Ward", "actor": "doctor", "spell": 707162 },
+    { "action": "assert", "label": "SETUP: one Mimic Ward 300659 stands", "actor": "doctor", "metric": "owned_creature_count", "entry": 300659, "equals": 1, "within_ms": 3000 },
+
+    { "action": "cast", "label": "The enemy fears the Serpent Ward", "actor": "enemy", "spell": 5782, "target_owner": "doctor", "target_owned_entry": 50105 },
+    { "action": "assert", "label": "CONTROL: Fear 5782 reached the Serpent Ward", "actor": "doctor", "metric": "owned_creature_aura_max_duration_ms", "entry": 50105, "spell": 5782, "min": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "THE FIX: the Serpent Ward holds no fear effect", "actor": "doctor", "metric": "owned_creature_aura_type_count", "entry": 50105, "aura_type": 7, "equals": 0 },
+
+    { "action": "cast", "label": "The enemy fears the Mimic Ward", "actor": "enemy", "spell": 5782, "target_owner": "doctor", "target_owned_entry": 300659 },
+    { "action": "assert", "label": "CONTROL: Fear 5782 reached the Mimic Ward", "actor": "doctor", "metric": "owned_creature_aura_max_duration_ms", "entry": 300659, "spell": 5782, "min": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "THE FIX: the Mimic Ward holds no fear effect", "actor": "doctor", "metric": "owned_creature_aura_type_count", "entry": 300659, "aura_type": 7, "equals": 0 },
+    { "action": "assert", "label": "THE FIX: the Serpent Ward is still standing", "actor": "doctor", "metric": "owned_creature_count", "entry": 50105, "equals": 1 },
+
+    { "action": "cast", "label": "CONTROL: the enemy fears the doctor", "actor": "enemy", "spell": 5782, "target": "doctor" },
+    { "action": "assert", "label": "CONTROL: the same Fear lands on the doctor", "actor": "doctor", "metric": "aura", "spell": 5782, "equals": 1, "within_ms": 2000 }
+  ]
+}

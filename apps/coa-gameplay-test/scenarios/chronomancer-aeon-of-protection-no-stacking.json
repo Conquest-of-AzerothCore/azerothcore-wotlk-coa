@@ -1,0 +1,819 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Aeon of Protection replaces Protection without stacking or PvE Power double-scaling",
+  "contract": [
+    "Aeon of Protection (806292) reads: \"Increases Epoch's cast time by 25%, healing done by 25%, and Epoch now",
+    "applies a damage absorption shield equal to 50% of the amount healed for 8 sec.\" Live Ascension combat logs",
+    "(May-Aug 2026) confirm Protection (560374) never stacks across repeated Epoch casts: each Epoch heal",
+    "(including 100% overhealing) replaces the active Protection shield with floor(0.50 * heal) + 59 at level 60",
+    "and refreshes its duration, without PvE Power double-scaling the absorb.",
+    "Phase 1: Three consecutive Epoch Rank 8 (504575) casts onto Felsworn ally tank holding Impenetrable Wards",
+    "(705128, Aura 317 +20% absorb effectiveness) replace Protection rather than stacking or compounding across",
+    "Aura 317 (ratio_to epoch_k_heal in [0.60, 0.69]) and refresh duration to 14-16 s with Time Beacon Rank 2.",
+    "Phase 2: A smaller Epoch Rank 1 (801270) cast replaces the larger Protection shield with [80, 400].",
+    "Phase 3: Full-health overhealing with Epoch Rank 8 applies bounded Protection (ratio_to epoch_p3_heal in [0.60, 0.69]).",
+    "Phase 4: With +234 PvE Power (+4.68%) equipped via Starfire pieces, a positive control with Power Word: Shield",
+    "(25218) verifies +4.68% PvE Power scaling in Deadmines (map 36) vs open world (ratio in [1.044, 1.050]), before",
+    "two consecutive Epoch casts on self keep Protection at [0.530, 0.556] of Epoch healing, proving no double-scaling."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "allow_regeneration": false,
+      "spell_crit_rating": 10000
+    },
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 504575
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 801270
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 574362
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806292,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "tank",
+      "spell": 705128
+    },
+    {
+      "action": "assert",
+      "label": "Impenetrable Wards passive is active on tank",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 705128,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "epoch_1_before"
+    },
+    {
+      "action": "cast",
+      "label": "Phase 1: Epoch Rank 8 cast 1 of 3 on tank",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "tank"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "epoch_1_before",
+      "save_as": "epoch_1_heal"
+    },
+    {
+      "action": "assert",
+      "label": "Cast 1 Protection matches 1.20 * (0.50 * H + 59)",
+      "actor": "tank",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "epoch_1_heal",
+      "min": 0.60,
+      "max": 0.69
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "epoch_2_before"
+    },
+    {
+      "action": "cast",
+      "label": "Phase 1: Epoch Rank 8 cast 2 of 3 on tank",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "tank"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "epoch_2_before",
+      "save_as": "epoch_2_heal"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cast 2 replaces Protection instead of stacking or multiplying under Aura 317",
+      "actor": "tank",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "epoch_2_heal",
+      "min": 0.60,
+      "max": 0.69
+    },
+    {
+      "action": "assert",
+      "label": "Cast 2 refreshes Protection duration with Time Beacon Rank 2",
+      "actor": "tank",
+      "metric": "aura_duration_ms",
+      "spell": 560374,
+      "caster": "chrono",
+      "min": 14000,
+      "max": 16000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "epoch_3_before"
+    },
+    {
+      "action": "cast",
+      "label": "Phase 1: Epoch Rank 8 cast 3 of 3 on tank",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "tank"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "epoch_3_before",
+      "save_as": "epoch_3_heal"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cast 3 stays bounded without geometric growth",
+      "actor": "tank",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "epoch_3_heal",
+      "min": 0.60,
+      "max": 0.69
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 801270,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Phase 2: Smaller Epoch Rank 1 cast on tank while larger Protection is active",
+      "actor": "chrono",
+      "spell": 801270,
+      "target": "tank"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 801270,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Smaller Epoch replaces larger Protection shield",
+      "actor": "tank",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "min": 80,
+      "max": 400
+    },
+    {
+      "action": "set_aura",
+      "actor": "tank",
+      "spell": 560374,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 500000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "epoch_p3_before"
+    },
+    {
+      "action": "cast",
+      "label": "Phase 3: 100% overhealing Epoch Rank 8 on full-health tank",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "tank"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 4,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "epoch_p3_before",
+      "save_as": "epoch_p3_heal"
+    },
+    {
+      "action": "assert",
+      "label": "100% overheal applies bounded Protection shield matching 1.20 * (0.50 * H + 59)",
+      "actor": "tank",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "epoch_p3_heal",
+      "min": 0.60,
+      "max": 0.69
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 24601,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 24603,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 24599,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 24597,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 24602,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 24598,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 24604,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 24600,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 24601,
+      "slot": 0
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 24603,
+      "slot": 2
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 24599,
+      "slot": 4
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 24597,
+      "slot": 5
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 24602,
+      "slot": 6
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 24598,
+      "slot": 7
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 24604,
+      "slot": 8
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 24600,
+      "slot": 9
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 25218
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 25218,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Phase 4 control: Power Word: Shield in open world with +234 PvE Power",
+      "actor": "chrono",
+      "spell": 25218,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 25218,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "aura_amount",
+      "spell": 25218,
+      "save_as": "pws_open_world"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 25218,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 6788,
+      "stacks": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "chrono",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Chronomancer is inside Deadmines",
+      "actor": "chrono",
+      "metric": "map_id",
+      "equals": 36
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 25218,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Phase 4 control: Power Word: Shield in Deadmines with +234 PvE Power",
+      "actor": "chrono",
+      "spell": 25218,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 25218,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: +234 PvE Power scales Power Word: Shield by +4.68% in Deadmines",
+      "actor": "chrono",
+      "metric": "aura_amount",
+      "spell": 25218,
+      "ratio_to": "pws_open_world",
+      "min": 1.044,
+      "max": 1.050
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 25218,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 6788,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "chrono",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 560374,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "epoch_p4_before"
+    },
+    {
+      "action": "cast",
+      "label": "Phase 4: Self-cast Epoch Rank 8 in Deadmines with +234 PvE Power",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 5,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "epoch_p4_before",
+      "save_as": "epoch_p4_heal"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: PvE Power does not double-scale Protection in an instance",
+      "actor": "chrono",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "epoch_p4_heal",
+      "min": 0.530,
+      "max": 0.556
+    },
+    {
+      "action": "set_health",
+      "actor": "chrono",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "epoch_p4_before_2"
+    },
+    {
+      "action": "cast",
+      "label": "Phase 4: Second self-cast Epoch Rank 8 in Deadmines while Protection and PvE Power are active",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "chrono"
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 504575,
+      "equals": 6,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 560374,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "epoch_p4_before_2",
+      "save_as": "epoch_p4_heal_2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Second instance cast replaces without stacking or PvE Power compounding",
+      "actor": "chrono",
+      "metric": "aura_amount",
+      "spell": 560374,
+      "caster": "chrono",
+      "ratio_to": "epoch_p4_heal_2",
+      "min": 0.530,
+      "max": 0.556
+    }
+  ]
+}

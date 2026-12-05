@@ -290,9 +290,15 @@ class aura_ascension_ahead_of_the_game : public AuraScript
 
     bool Check(ProcEventInfo& event)
     {
-        return SecondaryChronomancer(GetTarget()) && event.GetActor() == GetTarget() &&
-            ((event.GetDamageInfo() && event.GetDamageInfo()->GetDamage()) ||
-                (event.GetHealInfo() && event.GetHealInfo()->GetEffectiveHeal()));
+        Unit* owner = GetTarget();
+        if (!SecondaryChronomancer(owner) || event.GetActor() != owner)
+            return false;
+        if (event.GetDamageInfo() && event.GetDamageInfo()->GetDamage())
+        {
+            Unit* victim = event.GetActionTarget();
+            return victim && victim != owner && !owner->IsFriendlyTo(victim);
+        }
+        return event.GetHealInfo() && event.GetHealInfo()->GetEffectiveHeal();
     }
 
     void Count(AuraEffect const*, ProcEventInfo&)
@@ -646,6 +652,8 @@ public:
             info->AttributesCu &= ~SPELL_ATTR0_CU_FORCE_AURA_SAVING;
             info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
         }
+        if (IsChromaticShardRank(info->Id))
+            info->InterruptFlags |= SPELL_INTERRUPT_FLAG_MOVEMENT;
     }
 };
 }

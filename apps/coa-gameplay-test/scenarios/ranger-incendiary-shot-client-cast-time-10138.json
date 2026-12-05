@@ -1,14 +1,13 @@
 {
   "schema": 1,
-  "name": "Ranger: Incendiary Shot's client tooltip shows the ranged-slot cast time the server uses (#10138)",
+  "name": "Ranger: Incendiary Shot streams its live 2000 ms row and casts with Auto Shot haste (#10138)",
   "contract": [
-    "Incendiary Shot 524870 is a ranged-slot spell (SPELL_ATTR0_USES_RANGED_SLOT 0x2, Attributes 0x400012) with",
-    "CastingTimeIndex 5 (SpellCastTimes 2000 ms). SpellInfo::CalcCastTime adds the 500 ms ranged preparation, so the",
-    "server casts it in 2500 ms before haste while the client's SpellCastTimes row keeps 2000 ms; the report saw a",
-    "1.63 s tooltip against a 2 s cast, which is the same mismatch the Witch Doctor and Barbarian ranged-slot fixes",
-    "answered. The client patch stream now publishes a Spell.dbc row for the ability whose CastingTimeIndex points at",
-    "the 2500 ms row (19), so the client's tooltip and cast bar use the time the server casts. The server's own cast",
-    "time is unchanged. Stock Hunter Steady Shot 34120 is not registered and receives no cast-time row."
+    "Incendiary Shot 524870 is a ranged-slot spell (SPELL_ATTR0_USES_RANGED_SLOT 0x2, Attributes 0x400012) whose live",
+    "CastingTimeIndex is 5 (SpellCastTimes 2000 ms). SpellInfo::CalcCastTime no longer adds the 500 ms ranged",
+    "preparation, SpellInfoCorrections restores CastTimeEntry 5 (2000 ms) over patch-ZG.MPQ's 2500 ms row, and the",
+    "client patch stream publishes CastTimeEntry 5 (2000 ms) so the client's base cast time matches. On a Ranger",
+    "with Auto Shot 75 (+33% ranged attack speed), the server cast time is int(2000 / 1.33) = 1503 ms. Stock Hunter",
+    "Steady Shot 34120 is not registered and receives no cast-time row."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -32,11 +31,11 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the client receives 2500 ms for Incendiary Shot",
+      "label": "DISCRIMINATING: the client receives the restored 2000 ms row for Incendiary Shot",
       "actor": "ranger",
       "metric": "client_cast_time_ms",
       "spell": 524870,
-      "equals": 2500,
+      "equals": 2000,
       "within_ms": 4000
     },
     {
@@ -49,11 +48,11 @@
     },
     {
       "action": "assert",
-      "label": "The server still casts Incendiary Shot in 2000 + 500 ms",
+      "label": "The server casts Incendiary Shot in 2000 / 1.33 = 1503 ms (no 500 ms prep, Auto Shot +33% haste)",
       "actor": "ranger",
       "metric": "spell_cast_time_ms",
       "spell": 524870,
-      "equals": 2500
+      "equals": 1503
     },
     {
       "action": "assert",

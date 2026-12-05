@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Light's Hope Chapel NPCs and pickup fit the rebuilt town (#14576)",
+  "contract": [
+    "#14576: patch-WB1.MPQ rebuilt Light's Hope Chapel with a two-story house and a blacksmith. Duke Nicholas",
+    "Zverenhoff (54754) stood 15.95 yd from his client quest turn-in point (SuperTrack 1686) inside the house, Dispatch",
+    "Commander Metz (54768) stood 0.97 yd from the new blacksmith, and the Loded Ring pickup (6975012) lay 2.575 yd",
+    "under the house floor. Expected: the Duke at his turn-in point under the house roof, Metz at his turn-in point",
+    "(SuperTrack 1962) clear of the smithy, and the pickup on the floor with the ceiling above it."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": 2262.0,
+    "y": -5330.0,
+    "z": 87.5,
+    "o": 0.0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Duke stands at his client turn-in point, not 15.95 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 54754,
+      "spawn_type": "creature",
+      "x": 2240.39,
+      "y": -5333.97,
+      "z": 87.13,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Duke stands under the house roof",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "guid": 54754,
+      "spawn_type": "creature",
+      "max": 5.0
+    },
+    {
+      "action": "assert",
+      "label": "the Duke stands on the house floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 54754,
+      "spawn_type": "creature",
+      "min": -0.1,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Metz stands clear of the blacksmith, not 0.97 yd from it",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 54768,
+      "spawn_type": "creature",
+      "min": 2.0
+    },
+    {
+      "action": "assert",
+      "label": "Metz stands on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 54768,
+      "spawn_type": "creature",
+      "min": -0.1,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Loded Ring lies on the house floor, not 1.2 yd above the terrain under it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6975012,
+      "spawn_type": "gameobject",
+      "min": -0.1,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Loded Ring has the ceiling above it, not the floor 2.27 yd up",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "guid": 6975012,
+      "spawn_type": "gameobject",
+      "min": 3.0
+    }
+  ]
+}

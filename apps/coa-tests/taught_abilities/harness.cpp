@@ -7,6 +7,7 @@
 #include <mutex>
 #include <set>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 using uint8 = std::uint8_t;
@@ -192,6 +193,59 @@ bool IsWildcardHero(Player const*) { return false; }
 
 struct AscensionClassService
 {
+    struct ClassProgressionIndex
+    {
+        std::vector<AscensionCompatData::TaughtAbility const*> taughtAbilities;
+        std::vector<AscensionCompatData::TalentReplacement const*> talentReplacements;
+    };
+    struct ProgressionTables
+    {
+        std::array<ClassProgressionIndex, 64> byClass{};
+        std::unordered_set<uint32> taughtParentSpells;
+        std::unordered_set<uint32> replacementParentSpells;
+        std::unordered_set<uint32> replacementOriginalRoots;
+    };
+    struct ActiveBatch
+    {
+        bool taughtDirty = false;
+        bool replacementsDirty = false;
+        bool proficienciesDirty = false;
+        bool echoesDirty = false;
+        bool fistsDirty = false;
+        bool primalistDirty = false;
+    };
+    static ProgressionTables const& GetProgressionTables()
+    {
+        static ProgressionTables const tables = []
+        {
+            ProgressionTables built;
+            for (auto const& entry : AscensionCompatData::TaughtAbilities)
+            {
+                if (entry.ClassId < built.byClass.size())
+                    built.byClass[entry.ClassId].taughtAbilities.push_back(&entry);
+                built.taughtParentSpells.insert(entry.ParentSpellId);
+            }
+            for (auto const& entry : AscensionCompatData::TalentReplacements)
+            {
+                if (entry.ClassId < built.byClass.size())
+                    built.byClass[entry.ClassId].talentReplacements.push_back(&entry);
+                built.replacementParentSpells.insert(entry.ParentSpellId);
+                built.replacementOriginalRoots.insert(entry.OriginalSpellId);
+            }
+            return built;
+        }();
+        return tables;
+    }
+    static ClassProgressionIndex const* ClassIndex(uint8 classId)
+    {
+        return classId < GetProgressionTables().byClass.size()
+            ? &GetProgressionTables().byClass[classId] : nullptr;
+    }
+    ActiveBatch* ActiveBatchFor(Player const*) const { return nullptr; }
+    bool IsReplacementOriginalSpell(uint32 spellId) const
+    {
+        return GetProgressionTables().replacementOriginalRoots.contains(sSpellMgr->GetFirstSpellInChain(spellId));
+    }
     mutable std::mutex _stateLock;
     std::unordered_map<uint32, uint32> _activeSpecializations;
     static AscensionClassService& Instance()

@@ -3,6 +3,7 @@
 #include "ManastormClientUIFixes.h"
 #include "ManastormMobilityClient.h"
 #include "ManastormPotionClient.h"
+#include "ManastormRewards.h"
 #include "ManastormMgr.h"
 
 #include "AllCreatureScript.h"
@@ -512,6 +513,7 @@ public:
             "manastorm_unitscript",
             true,
             {
+                UNITHOOK_DEAL_DAMAGE,
                 UNITHOOK_ON_DAMAGE,
                 UNITHOOK_ON_HEAL,
                 UNITHOOK_ON_AURA_APPLY,
@@ -526,6 +528,23 @@ public:
                 UNITHOOK_ON_UNIT_DEATH
             })
     {
+    }
+
+    uint32 DealDamage(
+        Unit* attacker,
+        Unit* victim,
+        uint32 damage,
+        DamageEffectType /*damageType*/,
+        std::optional<uint32>* /*scriptHealthLeechDamage*/) override
+    {
+        if (!ManastormModuleConfig::Enabled())
+            return damage;
+
+        ManastormMgr::Instance().OnBeforeDealDamage(
+            attacker,
+            victim);
+
+        return damage;
     }
 
     void OnDamage(
@@ -799,10 +818,13 @@ public:
     void OnPlayerLogout(Player* player) override
     {
         ManastormClientUIFixes::ResetObjectiveHighlight(player);
+        if (player)
+            ManastormRewards::Instance().InvalidateCharacterCache(player->GetGUID().GetCounter());
     }
 
     void OnPlayerDeleteFromDB(CharacterDatabaseTransaction transaction, uint32 guid) override
     {
+        ManastormRewards::Instance().InvalidateCharacterCache(guid);
         for (auto index : {CHAR_DEL_MANASTORM_COA_TOKEN_WINDOW, CHAR_DEL_MANASTORM_COA_TOKEN_CLEARS})
         {
             auto* statement = CharacterDatabase.GetPreparedStatement(index);
@@ -1173,44 +1195,14 @@ public:
             return;
         }
 
-        ManastormRun const* run =
-            ManastormMgr::Instance()
-                .GetRunFor(player);
+        SpellCastResult const gadgetResult =
+            ManastormMgr::Instance().CheckGadgetCast(
+                player,
+                gadget->spell,
+                Ascension::Manastorm::IsLoadoutGadget(*gadget));
 
-        if (!run ||
-            (run->GetState() !=
-                ManastormRunState::Preparing &&
-             run->GetState() !=
-                ManastormRunState::Active &&
-             run->GetState() !=
-                ManastormRunState::StageComplete))
-        {
-            result =
-                SPELL_FAILED_NOT_HERE;
-
-            return;
-        }
-
-        if (player->GetMapId() !=
-                run->GetSegment().MapId ||
-            player->GetInstanceId() !=
-                run->GetInstanceId())
-        {
-            result =
-                SPELL_FAILED_NOT_HERE;
-
-            return;
-        }
-
-        if (Ascension::Manastorm::IsLoadoutGadget(*gadget) &&
-            !run->IsGadgetEquipped(
-                player->GetGUID()
-                    .GetCounter(),
-                gadget->spell))
-        {
-            result =
-                SPELL_FAILED_NOT_READY;
-        }
+        if (gadgetResult != SPELL_CAST_OK)
+            result = gadgetResult;
     }
 };
 

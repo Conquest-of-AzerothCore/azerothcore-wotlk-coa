@@ -1,14 +1,10 @@
 {
   "schema": 1,
-  "name": "Templar Oaths held on the Oath Chain last as long as the refreshed chain (#9922)",
+  "name": "Templar Oaths held on the Oath Chain share its fixed remaining duration without refreshing it (#9922, ADR 1537)",
   "contract": [
-    "Every Oath grant refreshes Oath Chain 704576 to its 15000 ms duration (#9506), and the chain's removal clears",
-    "every Oath. The Oaths themselves last 10 min in Spell.dbc and hide their duration (SPELL_ATTR5_DO_NOT_DISPLAY_DURATION),",
-    "so they belong to the chain rather than timing out on their own. GrantOath gave only the newly granted Oath the",
-    "chain's duration, so an Oath of another type kept its older timer and expired while the refreshed chain stayed up.",
-    "Expected: after Righteous Lunge grants Oath: Righteous Lunge 804904 and Condemn grants Oath: Condemn 804922 6 s",
-    "later, 804904 carries the refreshed chain's remaining duration and is still held 10 s after Condemn, when its",
-    "original 15 s timer would have run out, together with the chain."
+    "Oath Chain 704576 runs on a fixed 15000 ms window (unless extended by Titanstrike or duration talents), and subsequent Follow Up Oath grants preserve 704576's remaining duration rather than refreshing it (superseding #9506; ADR 1537).",
+    "GrantOath calls SyncOaths so every held Oath (both older and newly granted mid-chain) aligns to Oath Chain's exact remaining timer and expires with it.",
+    "Expected: after Righteous Lunge grants Oath: Righteous Lunge 804904 and Condemn grants Oath: Condemn 804922 6000 ms later, 704576 keeps its ~9000 ms remaining duration, both 804904 and 804922 match 704576's remaining duration, and all three expire together after the original 15000 ms window (10500 ms later, before a fresh 15 s timer on Condemn would expire)."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -36,7 +32,7 @@
       "action": "assert", "label": "The Oath Chain starts",
       "actor": "templar", "metric": "aura", "spell": 704576, "equals": 1, "within_ms": 2000
     },
-    { "action": "wait", "label": "Let the first Oath's timer run down", "ms": 6000 },
+    { "action": "wait", "label": "Advance well into the fixed 15 s Oath Chain window", "ms": 6000 },
     { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
     { "action": "cast", "actor": "templar", "spell": 567541, "target": "dummy" },
     {
@@ -44,25 +40,30 @@
       "actor": "templar", "metric": "aura", "spell": 804922, "equals": 1, "within_ms": 2000
     },
     {
-      "action": "assert", "label": "Condemn refreshes the chain",
-      "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "min": 13000
+      "action": "assert", "label": "Oath Chain preserves its remaining duration without refreshing",
+      "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "min": 6000, "max": 10000
+    },
+    { "action": "snapshot", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "save_as": "chain_rem" },
+    {
+      "action": "assert", "label": "Older Lunge Oath matches Oath Chain remaining duration",
+      "actor": "templar", "metric": "aura_duration_ms", "spell": 804904, "relative_to": "chain_rem", "min": -300, "max": 300
     },
     {
-      "action": "assert", "label": "THE FIX: the older Oath follows the refreshed chain instead of its stale 9 s remainder",
-      "actor": "templar", "metric": "aura_duration_ms", "spell": 804904, "min": 13000
+      "action": "assert", "label": "New Condemn Oath matches Oath Chain remaining duration",
+      "actor": "templar", "metric": "aura_duration_ms", "spell": 804922, "relative_to": "chain_rem", "min": -300, "max": 300
     },
-    { "action": "wait", "label": "Outlast the first Oath's original 15 s timer", "ms": 10000 },
+    { "action": "wait", "label": "Expire the original 15 s chain (16.5 s total, only 10.5 s after Condemn)", "ms": 10500 },
     {
-      "action": "assert", "label": "The chain is still up",
-      "actor": "templar", "metric": "aura", "spell": 704576, "equals": 1
-    },
-    {
-      "action": "assert", "label": "THE FIX: the older Oath is still held while the chain is up",
-      "actor": "templar", "metric": "aura", "spell": 804904, "equals": 1
+      "action": "assert", "label": "Oath Chain expires on its original timer",
+      "actor": "templar", "metric": "aura", "spell": 704576, "equals": 0, "within_ms": 2000
     },
     {
-      "action": "assert", "label": "Condemn's Oath is still held",
-      "actor": "templar", "metric": "aura", "spell": 804922, "equals": 1
+      "action": "assert", "label": "Older Lunge Oath expired with the chain",
+      "actor": "templar", "metric": "aura", "spell": 804904, "equals": 0
+    },
+    {
+      "action": "assert", "label": "New Condemn Oath expired with the chain",
+      "actor": "templar", "metric": "aura", "spell": 804922, "equals": 0
     }
   ]
 }

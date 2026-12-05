@@ -1272,6 +1272,16 @@ class BatchTests(unittest.TestCase):
                          ('Beta', True, []))
         self.assertEqual(result['simulation']['exclusive'], ['beta'])
 
+    def test_lfg_mail_item_on_full_inventory_cases_run_exclusively_without_a_policy_entry(self):
+        self.write(self.definitions / 'scenarios' / 'beta.json',
+                   {**SCENARIOS['beta'], 'lfg_mail_item_on_full_inventory': 2})
+        code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        admissions = self.events('lanes.log')
+        self.assertEqual((admissions[0]['name'], admissions[0]['exclusive'], admissions[0]['running']),
+                         ('Beta', True, []))
+        self.assertEqual(result['simulation']['exclusive'], ['beta'])
+
     def test_game_event_cases_run_exclusively_without_a_policy_entry(self):
         self.write(self.definitions / 'scenarios' / 'beta.json',
                    {**SCENARIOS['beta'], 'steps': [{'action': 'game_event', 'event': 12, 'active': True},

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "name": "Templar Oaths stack independently to their DBC cap while Oath Chain keeps its fixed remaining duration",
+  "contract": [
+    "Oath Chain 704576 caps at its Spell.dbc StackAmount (10) and preserves its fixed remaining duration across subsequent Follow Up Oath grants (ADR 1537), keeping all held Oaths aligned via SyncOaths.",
+    "Each individual Oath continues stacking independently up to its own Spell.dbc StackAmount (10 for 804903/804904/804922/804924, 11 for Oath: Vindication 805332) even when total combined Oaths exceed 10."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "templar",
+      "race": 1,
+      "class": 19,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "templar",
+      "entry": 36,
+      "health": 10000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "templar", "spell": 570233 },
+    { "action": "learn", "actor": "templar", "spell": 567541 },
+    { "action": "learn", "actor": "templar", "spell": 573324 },
+    { "action": "learn", "actor": "templar", "spell": 503141 },
+    { "action": "add_item", "actor": "templar", "item": 2259 },
+    { "action": "equip", "actor": "templar", "item": 2259, "slot": 15 },
+    { "action": "set_skill", "actor": "templar", "skill": 54, "value": 400, "maximum": 400 },
+
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "assert", "actor": "templar", "metric": "global_cooldown_ms", "spell": 570233, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "actor": "templar", "spell": 570233, "target": "dummy" },
+    { "action": "assert", "actor": "templar", "metric": "aura_stacks", "spell": 804904, "equals": 1, "within_ms": 2000 },
+
+    { "action": "set_aura", "actor": "templar", "spell": 704576, "stacks": 10 },
+    { "action": "set_aura", "actor": "templar", "spell": 804904, "stacks": 9 },
+    { "action": "wait", "label": "Let Oath Chain tick down so non-refresh is unambiguous", "ms": 2500 },
+
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "assert", "actor": "templar", "metric": "global_cooldown_ms", "spell": 570233, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "actor": "templar", "spell": 570233, "target": "dummy" },
+    { "action": "assert", "label": "804904 advances to 10 even while Oath Chain is at 10", "actor": "templar", "metric": "aura_stacks", "spell": 804904, "equals": 10, "within_ms": 2000 },
+    { "action": "assert", "label": "Oath Chain stays at its 10-stack cap", "actor": "templar", "metric": "aura_stacks", "spell": 704576, "equals": 10 },
+    { "action": "assert", "label": "Oath Chain preserves remaining duration at 10 stacks without refreshing", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "min": 9500, "max": 13200 },
+    { "action": "snapshot", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "save_as": "chain_10" },
+    { "action": "assert", "label": "Held Oath syncs to Oath Chain remaining duration", "actor": "templar", "metric": "aura_duration_ms", "spell": 804904, "relative_to": "chain_10", "min": -300, "max": 300 },
+
+    { "action": "assert", "actor": "templar", "metric": "global_cooldown_ms", "spell": 570233, "equals": 0, "within_ms": 2000 },
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "templar", "spell": 570233, "target": "dummy" },
+    { "action": "assert", "label": "Righteous Lunge caps at 10 stacks (Wait settle)", "actor": "templar", "metric": "cast_failure", "spell": 570233, "equals": 0 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "804904 does not exceed its DBC StackAmount 10", "actor": "templar", "metric": "aura_stacks", "spell": 804904, "equals": 10 },
+
+    { "action": "assert", "actor": "templar", "metric": "global_cooldown_ms", "spell": 567541, "equals": 0, "within_ms": 2000 },
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "templar", "spell": 567541, "target": "dummy" },
+    { "action": "assert", "label": "Condemn grants its Oath alongside 10 Lunge stacks (total 11 > 10)", "actor": "templar", "metric": "aura_stacks", "spell": 804922, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "Lunge stays at 10 stacks", "actor": "templar", "metric": "aura_stacks", "spell": 804904, "equals": 10 },
+    { "action": "assert", "label": "Condemn at 10 chain stacks preserves fixed remaining Oath Chain duration", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "min": 6000, "max": 11500 },
+    { "action": "snapshot", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "save_as": "chain_11" },
+    { "action": "assert", "label": "SyncOaths keeps 804904 aligned on 11th+ grant", "actor": "templar", "metric": "aura_duration_ms", "spell": 804904, "relative_to": "chain_11", "min": -300, "max": 300 },
+    { "action": "assert", "label": "SyncOaths keeps 804922 aligned on 11th+ grant", "actor": "templar", "metric": "aura_duration_ms", "spell": 804922, "relative_to": "chain_11", "min": -300, "max": 300 },
+
+    { "action": "set_aura", "actor": "templar", "spell": 805332, "stacks": 10 },
+    { "action": "assert", "actor": "templar", "metric": "global_cooldown_ms", "spell": 573324, "equals": 0, "within_ms": 2000 },
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "templar", "spell": 573324, "target": "dummy" },
+    { "action": "assert", "label": "Oath: Vindication reaches its DBC StackAmount 11", "actor": "templar", "metric": "aura_stacks", "spell": 805332, "equals": 11, "within_ms": 2000 },
+
+    { "action": "assert", "actor": "templar", "metric": "global_cooldown_ms", "spell": 573324, "equals": 0, "within_ms": 2000 },
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "templar", "spell": 573324, "target": "dummy" },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "Oath: Vindication caps at its DBC StackAmount 11", "actor": "templar", "metric": "aura_stacks", "spell": 805332, "equals": 11 },
+
+    {
+      "action": "assert",
+      "label": "Chastise sees combined 10 Lunge + 1 Condemn + 11 Vindication additive bonus (+710%)",
+      "actor": "templar",
+      "metric": "spell_modifier",
+      "spell": 503141,
+      "op": 0,
+      "base": 1000,
+      "min": 8099.9,
+      "max": 8100.1
+    },
+    { "action": "assert", "actor": "templar", "metric": "global_cooldown_ms", "spell": 503141, "equals": 0, "within_ms": 2000 },
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "templar", "spell": 503141, "target": "dummy" },
+    { "action": "assert", "label": "Chastise consumes Oath Chain", "actor": "templar", "metric": "aura", "spell": 704576, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "Chastise consumes 804904", "actor": "templar", "metric": "aura", "spell": 804904, "equals": 0 },
+    { "action": "assert", "label": "Chastise consumes 804922", "actor": "templar", "metric": "aura", "spell": 804922, "equals": 0 },
+    { "action": "assert", "label": "Chastise consumes 805332", "actor": "templar", "metric": "aura", "spell": 805332, "equals": 0 },
+    { "action": "assert", "label": "Chastise modifier resets to 1000", "actor": "templar", "metric": "spell_modifier", "spell": 503141, "op": 0, "base": 1000, "equals": 1000 }
+  ]
+}

@@ -17,6 +17,8 @@ using uint64 = uint64_t;
 using int32 = int32_t;
 using Milliseconds = std::chrono::milliseconds;
 #define LOG_INFO(...) ((void)0)
+#define LOG_DEBUG(...) ((void)0)
+constexpr uint32 WORLD_TRIGGER = 12999;
 constexpr uint32 SPELL_SAFETY_BUBBLE_HELPER = 93307;
 constexpr uint32 SPELL_SAFETY_BUBBLE = 93306;
 constexpr uint32 NPC_STAGE_PORTAL = 80910;
@@ -110,6 +112,7 @@ bool mounted = false, inFlight = false;
 bool IsInFlight() const { return inFlight; }
  Aura aura, bubbleAura; bool shield=false, bubble=false; uint32 casts=0,heals=0,bubbleAdds=0;
  virtual ObjectGuid GetGUID() const { return {}; }
+ virtual uint32 GetEntry() const { return 0; }
  virtual Creature* ToCreature(){return nullptr;}
  bool IsAlive() const{return alive;} bool IsInWorld() const{return inworld;}
  uint32 GetMapId() const; uint32 GetInstanceId() const;
@@ -148,7 +151,7 @@ struct Creature:Unit {
  Creature* ToCreature() override{return this;} virtual Pet* ToPet(){return nullptr;}
  virtual TempSummon* ToTempSummon(){return nullptr;}
  bool IsGuardian() const{return guardian;} virtual bool IsPet() const{return false;}
- uint32 GetEntry() const{return entry;} ObjectGuid GetGUID() const{return guid;}
+ uint32 GetEntry() const override {return entry;} ObjectGuid GetGUID() const{return guid;}
  uint32 GetUInt32Value(uint32) const{return spell;}float GetHealthPct() const{return 100.0f*health/maxhealth;}
  int getPowerType() const{return 0;}uint32 GetPower(int) const{return power;}uint32 GetMaxPower(int) const{return maxpower;}
  ReactStates GetReactState() const{return react;}void SetReactState(ReactStates r){react=r;}
@@ -160,6 +163,8 @@ struct Creature:Unit {
 };
 struct TempSummon:Creature {
  SummonPropertiesEntry const* m_Properties=nullptr; uint32 timer=20000; TempSummonType type=TEMPSUMMON_TIMED_DESPAWN;
+ Unit* summoner=nullptr;
+ Unit* GetSummonerUnit() const {return summoner;}
  TempSummon* ToTempSummon() override{return this;}uint32 GetTimer(){return timer;}
  uint32 GetSummonType()const{return type;}void SetTempSummonType(TempSummonType t){type=t;}void SetTimer(uint32 t){timer=t;}
 };
@@ -280,6 +285,7 @@ uint32 previousInstanceId = 0;
 std::unordered_set<uint32> pendingTransfers;
 std::unordered_map<uint32, uint32> _cooldownResetInstances;
 uint32 ownerGuid = 1;
+bool stageCompletionPending = false;
 std::unordered_map<uint32, int> _returnLocations;
 std::unordered_map<uint32, int> _memberGadgetLoadouts;
 // ACTUAL_COOLDOWN_RESET
@@ -288,6 +294,7 @@ bool HasPreviousStage() const { return previousStage; }
 Segment const& GetPreviousSegment() const { return previousSegment; }
 uint32 GetPreviousInstanceId() const { return previousInstanceId; }
 bool IsPendingStageTransfer(uint32 guid) const { return pendingTransfers.count(guid) != 0; }
+bool IsStageCompletionPending() const { return stageCompletionPending; }
  uint32 GetPreparationProtectionRemainingMs()const{return remaining;}
  auto&GetActiveHeartGuids(){return hearts;}auto const&GetMembers()const{return members;}
 };
@@ -383,6 +390,14 @@ void CheckTransitionProtection()
     completed.id = 9;
     assert(!manager.IsPlayerProtectedDuringTransition(&waiting));
     completed.id = 1;
+
+    run.state = ManastormRunState::Active;
+    run.stageCompletionPending = true;
+    assert(manager.IsPlayerProtectedDuringTransition(&waiting));
+    assert(!manager.IsPlayerProtectedDuringTransition(&arrived));
+    assert(!manager.IsPlayerProtectedDuringTransition(&outsider));
+    run.stageCompletionPending = false;
+    assert(!manager.IsPlayerProtectedDuringTransition(&waiting));
 
     run.previousStage = true;
     run.previousInstanceId = 2;
@@ -698,4 +713,22 @@ int main(){
  map.creatures[101]=&sunkHeart;hearts.hearts[{101}]=0;player.distance=0.9f;mgr.UpdateHeartPickups(500);
  assert(player.heals==2&&sunkHeart.despawn);
  assert(player.measuredX==12&&player.measuredY==-7&&player.measuredZ==40+HEART_LANDING_DEPTH);
+ TempSummon trigger; trigger.entry = WORLD_TRIGGER; trigger.guid = {102}; trigger.map = &map;
+ TempSummon triggeredHeart; triggeredHeart.guid = {103}; triggeredHeart.entry = NPC_MANASTORM_HEART;
+ triggeredHeart.map = &map; triggeredHeart.summoner = &trigger;
+ map.creatures[103] = &triggeredHeart; hearts.hearts[{103}] = 0; player.distance = 0.9f;
+ mgr.UpdateHeartPickups(500);
+ assert(player.heals == 3 && triggeredHeart.despawn && trigger.despawn);
+ Creature staticTrigger; staticTrigger.entry = WORLD_TRIGGER; staticTrigger.guid = {106}; staticTrigger.map = &map;
+ TempSummon staticTriggerHeart; staticTriggerHeart.guid = {107}; staticTriggerHeart.entry = NPC_MANASTORM_HEART;
+ staticTriggerHeart.map = &map; staticTriggerHeart.summoner = &staticTrigger;
+ map.creatures[107] = &staticTriggerHeart; hearts.hearts[{107}] = 0;
+ mgr.UpdateHeartPickups(500);
+ assert(player.heals == 4 && staticTriggerHeart.despawn && !staticTrigger.despawn);
+ Creature normalOwner; normalOwner.entry = 42; normalOwner.guid = {104}; normalOwner.map = &map;
+ TempSummon bossHeart; bossHeart.guid = {105}; bossHeart.entry = NPC_MANASTORM_HEART;
+ bossHeart.map = &map; bossHeart.summoner = &normalOwner;
+ map.creatures[105] = &bossHeart; hearts.hearts[{105}] = 0;
+ mgr.UpdateHeartPickups(500);
+ assert(player.heals == 5 && bossHeart.despawn && !normalOwner.despawn);
 }

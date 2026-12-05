@@ -115,6 +115,15 @@
       "equals": 1
     },
     {
+      "action": "assert",
+      "label": "SETUP: the Prestige save finished before restoring boosts",
+      "actor": "prestiger",
+      "metric": "system_message_contains",
+      "text": "Chromie winds back time",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
       "action": "use_item",
       "actor": "prestiger",
       "item": 8263512,

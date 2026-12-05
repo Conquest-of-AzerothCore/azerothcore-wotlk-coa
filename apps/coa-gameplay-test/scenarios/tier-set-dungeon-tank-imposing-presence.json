@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "name": "Cadaverous and Deathbone 3-piece mark an enemy on the first hit only",
+  "contract": [
+    "Cadaverous 823724 and Deathbone 823742 3-piece read 'Hitting an enemy target for the first time will trigger",
+    "massive spike in threat and reduce its damage done by 15% for 4 sec.' Both proc dummies carried ProcFlags 0 and",
+    "no spell_proc row, so they never procced. With the any-damage row and",
+    "aura_ascension_tier_set_imposing_presence, a landed hit on a target that lacks the wearer's Imposing Presence",
+    "mark 823706 (threat plus a 2-minute marker) also applies Imposing Presence 823693 (-15% damage done, 4 s); a",
+    "later hit on the same target does not reapply it. The record's ProcChance is 100, so every check is",
+    "deterministic. A Mage casts Frostbolt 116: before the bonus nothing is applied (CONTROL); with 823724 the first",
+    "hit marks the dummy and applies 823693; after 823693 runs out a second hit leaves it off; Deathbone's 823742",
+    "behaves the same on a fresh dummy. Before the repair no hit applies either aura, so the discriminating checks",
+    "fail."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "m",
+      "race": 1,
+      "class": 8,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "control",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 8,
+      "stationary": true
+    },
+    {
+      "id": "cadaverous",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 10,
+      "stationary": true
+    },
+    {
+      "id": "deathbone",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 12,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI settle", "ms": 4000},
+    {"action": "learn", "actor": "m", "spell": 116},
+    {"action": "set_power", "actor": "m", "power": 0, "value": 20000},
+    {"action": "cast", "label": "Hit the control dummy without the bonus", "actor": "m", "spell": 116,
+      "target": "control"},
+    {"action": "assert", "label": "SETUP: the control dummy was hit", "actor": "m", "metric": "spell_damage_count",
+      "spell": 116, "target": "control", "equals": 1, "within_ms": 6000},
+    {"action": "assert", "label": "CONTROL: no Imposing Presence without the bonus", "actor": "control",
+      "metric": "aura", "spell": 823693, "equals": 0},
+    {"action": "set_aura", "label": "Cadaverous 3-piece bonus", "actor": "m", "spell": 823724, "stacks": 1},
+    {"action": "assert", "label": "SETUP: the Cadaverous bonus is active", "actor": "m", "metric": "aura",
+      "spell": 823724, "equals": 1},
+    {"action": "wait", "label": "Global cooldown", "ms": 1600},
+    {"action": "cast", "label": "First hit on the Cadaverous dummy", "actor": "m", "spell": 116,
+      "target": "cadaverous"},
+    {"action": "assert", "label": "DISCRIMINATING: the first hit marks the target", "actor": "cadaverous",
+      "metric": "aura", "spell": 823706, "equals": 1, "within_ms": 6000},
+    {"action": "assert", "label": "DISCRIMINATING: the first hit reduces its damage done", "actor": "cadaverous",
+      "metric": "aura", "spell": 823693, "equals": 1},
+    {"action": "wait", "label": "Let the 4 s damage reduction run out", "ms": 4500},
+    {"action": "assert", "label": "SETUP: the damage reduction ran out", "actor": "cadaverous", "metric": "aura",
+      "spell": 823693, "equals": 0},
+    {"action": "cast", "label": "Second hit on the marked dummy", "actor": "m", "spell": 116,
+      "target": "cadaverous"},
+    {"action": "assert", "label": "SETUP: the second hit landed", "actor": "m", "metric": "spell_damage_count",
+      "spell": 116, "target": "cadaverous", "equals": 2, "within_ms": 6000},
+    {"action": "assert", "label": "DISCRIMINATING: a later hit does not reapply it", "actor": "cadaverous",
+      "metric": "aura", "spell": 823693, "equals": 0},
+    {"action": "set_aura", "label": "Swap to the Deathbone 3-piece bonus", "actor": "m", "spell": 823724,
+      "stacks": 0},
+    {"action": "set_aura", "label": "Deathbone 3-piece bonus", "actor": "m", "spell": 823742, "stacks": 1},
+    {"action": "wait", "label": "Global cooldown", "ms": 1600},
+    {"action": "cast", "label": "First hit on the Deathbone dummy", "actor": "m", "spell": 116,
+      "target": "deathbone"},
+    {"action": "assert", "label": "DISCRIMINATING: Deathbone marks its first target", "actor": "deathbone",
+      "metric": "aura", "spell": 823706, "equals": 1, "within_ms": 6000},
+    {"action": "assert", "label": "DISCRIMINATING: Deathbone reduces its damage done", "actor": "deathbone",
+      "metric": "aura", "spell": 823693, "equals": 1}
+  ]
+}

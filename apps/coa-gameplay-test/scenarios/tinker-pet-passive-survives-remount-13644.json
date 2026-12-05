@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "name": "Tinker pets keep the player's Passive stance after a remount (#13644)",
+  "contract": "#13644: a Tinker pet set to Passive went back to Defensive after the player mounted, relogged or reloaded. Those paths resummon the pet through Pet::LoadPetFromDB, which restored the saved react state but left the pet bar's player stance (CharmInfo) at its default, and the Tinker pet AI promotes a passive pet to Defensive unless the player picked Passive. Expected: a pet set to Defensive stays Defensive across a mount and dismount (control, run first while the Tinker is out of combat); after the player picks Passive and mounts and dismounts again, the pet is still passive, its pet bar still shows Passive, and it neither swings at nor casts on the Tinker's target. A freshly built pet still starts Defensive (#4074, covered by tinker-pet-passive-stance-7475).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "t",
+      "race": 1,
+      "class": 28,
+      "level": 80
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d",
+      "owner": "t",
+      "entry": 299,
+      "level": 80,
+      "distance": 3
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks and class synchronisation settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "label": "Build: Mechano-Bear",
+      "actor": "t",
+      "spell": 803405
+    },
+    {
+      "action": "cast",
+      "label": "Build: Mechano-Bear",
+      "actor": "t",
+      "spell": 803405
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Mechano-Bear is built",
+      "actor": "t",
+      "metric": "pet_entry",
+      "equals": 60671,
+      "within_ms": 9000
+    },
+    {
+      "action": "set_skill",
+      "actor": "t",
+      "skill": 762,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "learn",
+      "actor": "t",
+      "spell": 458
+    },
+    {
+      "action": "pet_stance",
+      "label": "The player picks Defensive",
+      "actor": "t",
+      "stance": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 458,
+      "label": "Mount (Defensive)"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Tinker is mounted (Defensive)",
+      "actor": "t",
+      "metric": "aura",
+      "spell": 458,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Ride for a moment",
+      "ms": 2000
+    },
+    {
+      "action": "cancel_mount",
+      "actor": "t",
+      "label": "Dismount (Defensive)"
+    },
+    {
+      "action": "assert",
+      "label": "The Mechano-Bear is back after the dismount (Defensive)",
+      "actor": "t",
+      "metric": "pet_entry",
+      "equals": 60671,
+      "within_ms": 10000
+    },
+    {
+      "action": "wait",
+      "label": "Let the pet AI settle",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "A defensive pet stays defensive after the remount",
+      "actor": "t",
+      "metric": "pet_react_state",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The pet bar keeps the player-chosen Defensive after the remount",
+      "actor": "t",
+      "metric": "pet_player_react_state",
+      "equals": 1
+    },
+    {
+      "action": "pet_stance",
+      "label": "The player picks Passive",
+      "actor": "t",
+      "stance": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet is passive before the mount",
+      "actor": "t",
+      "metric": "pet_react_state",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "t",
+      "spell": 458,
+      "label": "Mount (Passive)"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Tinker is mounted (Passive)",
+      "actor": "t",
+      "metric": "aura",
+      "spell": 458,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Ride for a moment",
+      "ms": 2000
+    },
+    {
+      "action": "cancel_mount",
+      "actor": "t",
+      "label": "Dismount (Passive)"
+    },
+    {
+      "action": "assert",
+      "label": "The Mechano-Bear is back after the dismount (Passive)",
+      "actor": "t",
+      "metric": "pet_entry",
+      "equals": 60671,
+      "within_ms": 10000
+    },
+    {
+      "action": "wait",
+      "label": "Let the pet AI settle",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#13644: the pet react state stays passive after the remount",
+      "actor": "t",
+      "metric": "pet_react_state",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13644: the pet bar keeps the player-chosen Passive after the remount",
+      "actor": "t",
+      "metric": "pet_player_react_state",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Mechano-Bear attacks and spell hits before the Tinker attacks",
+      "actor": "t",
+      "metric": "owned_creature_attack_count",
+      "entry": 60671,
+      "save_as": "pet_attacks"
+    },
+    {
+      "action": "attack",
+      "label": "The Tinker attacks the dummy",
+      "actor": "t",
+      "target": "d"
+    },
+    {
+      "action": "wait",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "#13644: the remounted passive pet never joins the fight or casts",
+      "actor": "t",
+      "metric": "owned_creature_attack_count",
+      "entry": 60671,
+      "relative_to": "pet_attacks",
+      "equals": 0
+    }
+  ]
+}

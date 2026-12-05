@@ -143,6 +143,16 @@
       "kill": true
     },
     {
+      "action": "assert",
+      "label": "The stage portal spawns once the floor commits asynchronously",
+      "actor": "n1",
+      "metric": "nearest_creature_distance",
+      "entry": 80910,
+      "radius": 40,
+      "min": 0,
+      "within_ms": 3000
+    },
+    {
       "action": "gossip_hello",
       "label": "n1 clicks the stage portal and crosses first",
       "actor": "n1",

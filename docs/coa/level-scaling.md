@@ -278,11 +278,13 @@ exception: it is dispatched to every registered unit script.
 Not scaled, deliberately, and matching the reference implementation: the creature's **resistance values**
 (template-based and level-independent there too; only the level terms above follow the view) and **loot
 tables**, which are one corpse shared by everyone who tagged it. Scaling gear on that corpse takes the level
-of whoever loots it or wins the roll, a master looter's pick the receiver's. Inside a Dungeon Finder group's
+of whoever loots it or wins the roll, a master looter's pick the receiver's (including a roll reward mailed when the
+winner's bags are full, which carries the roll's preview level via `LocalLevelScaling::NotifyMailedRollReward`). Inside a Dungeon Finder group's
 scaled dungeon loot scales for every member, whatever their own or their leader's switch, up or down: the item takes the
 looter's level, with that ladder row's stats, armor and required level, as the corpse and roll frame
-preview it. In a scaled dungeon entered on foot loot keeps its authored stats like the creatures. Elsewhere,
-scaling gear from loot or a quest reward scales only for a
+preview it. In a scaled dungeon entered on foot, in Heroic/Mythic dungeons, raids, battlegrounds, arenas, or
+scripted private instances, loot keeps its authored stats like the creatures. Elsewhere (Dungeon Finder regular
+dungeons, and open-world maps while scaling is active), scaling gear from loot or a quest reward scales only for a
 character whose scaling is on, by the same answer the creature view asks (their choice, or their leader's
 in a group, and no challenge or open-world ruleset holding them to the authored world); everyone else
 receives the authored item, and their corpse and roll frame preview none.
@@ -296,7 +298,7 @@ The preview lets each character see the version they would receive before it is 
 
 | Where | What the server sends |
 |---|---|
-| Login | `0x578` field 87 = 1 on the character's guid, which switches the client's preview on |
+| Login, map change, and scaling changes | `0x578` field 87 = 1 when loot scales for the character, 0 otherwise |
 | Corpse | a lootable corpse's level field shows each viewer allowed to loot it their own drop level |
 | Roll frame | `0x73F {u32 level}` before each roll; the winner receives the level their frame showed |
 | Inspect | `0x716` with 19 levels, one per equipment slot |

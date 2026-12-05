@@ -53,6 +53,7 @@
 #include "SpellInfo.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
+#include "UnitScript.h"
 #include "../../../src/server/scripts/EasternKingdoms/ZulGurub/zulgurub.h"
 #include "zg_coa_common.h"
 
@@ -250,6 +251,11 @@ namespace
             Mark();
             events.ScheduleEvent(EVENT_VANISH, 0ms, 0, PHASE_TWO);
             events.ScheduleEvent(EVENT_STEP_TO_RAVAGE, FIRST_PANTHER_STEP, 0, PHASE_TWO);
+        }
+
+        bool CanBeSeen(Player const* /*seer*/) override
+        {
+            return !me->HasAura(SPELL_VANISH);
         }
 
         void Vanish()
@@ -493,6 +499,19 @@ namespace
         }
     };
 
+    class ArlokkVanishedOutOfReach final : public UnitScript
+    {
+    public:
+        ArlokkVanishedOutOfReach()
+            : UnitScript("ArlokkVanishedOutOfReach", true, { UNITHOOK_CAN_UNIT_ATTACK }) { }
+
+        bool CanUnitAttack(Unit const* attacker, Unit const* target, SpellInfo const* /*spell*/) override
+        {
+            return !target->IsCreature() || !target->HasAura(SPELL_VANISH)
+                || !attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
+        }
+    };
+
     class ArlokkVanishSurvivesSpellHits final : public GlobalScript
     {
     public:
@@ -513,4 +532,5 @@ void AddCoaArlokkScripts()
     RegisterSpellScript(spell_arlokk_coa_razor_claws);
     new ArlokkRazorClawsBleedsEndOnDeath();
     new ArlokkVanishSurvivesSpellHits();
+    new ArlokkVanishedOutOfReach();
 }

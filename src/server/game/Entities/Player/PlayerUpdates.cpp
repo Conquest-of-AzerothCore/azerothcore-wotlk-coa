@@ -16,6 +16,7 @@
  */
 
 #include "AchievementMgr.h"
+#include "AscensionAsyncSaveBridge.h"
 #include "AscensionQuestMarkers.h"
 #include "BattlefieldMgr.h"
 #include "CellImpl.h"
@@ -2561,6 +2562,13 @@ void Player::UpdateAdditionalSaves(uint32 p_time)
     if (m_additionalSaveTimer > p_time)
     {
         m_additionalSaveTimer -= p_time;
+        return;
+    }
+
+    if (AscensionAsyncSaveBridge::HasAnyPending &&
+        AscensionAsyncSaveBridge::HasAnyPending(GetGUID().GetCounter()))
+    {
+        m_additionalSaveTimer = 250;
         return;
     }
 

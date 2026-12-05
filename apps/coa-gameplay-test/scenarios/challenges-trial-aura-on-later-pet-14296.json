@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "name": "Challenges: a pet summoned after a trial starts gets the trial aura (#14296)",
+  "contract": [
+    "Trial auras reach summons made after the trial starts through CoAChallengesAllCreature::OnCreatureAddWorld, which",
+    "Creature::AddToWorld fires. Pet::AddToWorld calls Unit::AddToWorld directly and fires only OnPetAddToWorld, so a",
+    "real pet such as the Tinker's Clockwork Assistant 60070 (803436, SUMMON_PET) kept none of the trial's auras.",
+    "A PetScript now applies the active trial auras to pets the same way.",
+    "Expected: with Nightmare (61) active, the Tinker carries 93132 and a Clockwork Assistant built afterwards carries it too.",
+    "CONTROL: a Sentry Turret 50046 (a TempSummon, which goes through Creature::AddToWorld) already gets 93132."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 1
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "start_challenge",
+      "label": "Start Nightmare",
+      "actor": "tinker",
+      "challenge": 61,
+      "level": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nightmare activates",
+      "actor": "tinker",
+      "metric": "challenge_start_code",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Tinker carries the Nightmare aura",
+      "actor": "tinker",
+      "metric": "aura",
+      "spell": 93132,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 500239
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tinker",
+      "spell": 500239
+    },
+    {
+      "action": "cast",
+      "label": "Build a Sentry Turret",
+      "actor": "tinker",
+      "spell": 500239
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a turret built during the trial carries the Nightmare aura",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "spell": 93132,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 803436
+    },
+    {
+      "action": "cast",
+      "label": "Build: Clockwork Assistant",
+      "actor": "tinker",
+      "spell": 803436
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Clockwork Assistant is the Tinker's pet",
+      "actor": "tinker",
+      "metric": "pet_entry",
+      "equals": 60070,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pet built during the trial carries the Nightmare aura",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 60070,
+      "spell": 93132,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

@@ -22,31 +22,27 @@ class CastAppliesAuraRangedSlotTests(unittest.TestCase):
     def built(self, read_after_ms: int | None, **changes):
         return behaviour_scenario(load_class_file(26), {**HUNTRESS_SHOT, 'read_after_ms': read_after_ms, **changes})
 
-    def test_a_ranged_slot_cast_may_be_read_after_its_cast_time_plus_the_ranged_500_ms(self):
-        scenario, _ = self.built(3300, ranged_slot_cast=True)
-        run.validate(scenario, run.SIMULATED_CLOCK)
-        self.assertIn(f'The cast of 680589 takes 3000 ms {RANGED_NOTE}', scenario['contract'])
-        self.assertIn('waits 3300 ms from the start of the cast', scenario['contract'])
-        with self.assertRaisesRegex(ValueError, 'read_after_ms 3500 is not below the 3000 ms cast time of 680589'):
-            self.built(3500, ranged_slot_cast=True)
+    def test_obsolete_ranged_slot_cast_true_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'ranged_slot_cast is obsolete'):
+            self.built(3300, ranged_slot_cast=True)
 
-    def test_mutant_without_the_key_the_plain_bound_refuses_the_late_read(self):
-        with self.assertRaisesRegex(ValueError, 'read_after_ms 3300 is not below the 2500 ms cast time of 680589'):
-            self.built(3300)
+    def test_plain_bound_holds_without_ranged_slot_preparation(self):
+        with self.assertRaisesRegex(ValueError, 'read_after_ms 3000 is not below the 2500 ms cast time of 680589'):
+            self.built(3000)
         plain, _ = self.built(2900)
+        run.validate(plain, run.SIMULATED_CLOCK)
         self.assertIn('The cast of 680589 takes 2500 ms and', plain['contract'])
         self.assertNotIn(RANGED_NOTE, plain['contract'])
         self.assertEqual(self.built(2900, ranged_slot_cast=False), (plain, self.built(2900)[1]))
 
-    def test_a_spell_outside_the_ranged_slot_an_instant_one_or_no_read_after_is_refused(self):
-        refused = [(31, class_entry(31, 805867, 'duration')), (21, class_entry(21, 807330, 'silence')),
-                   (26, {**HUNTRESS_SHOT})]
-        for class_id, entry in refused:
-            with self.subTest(spell=entry['spell']), self.assertRaisesRegex(ValueError, 'ranged_slot_cast needs'):
+    def test_non_boolean_ranged_slot_cast_is_refused(self):
+        for class_id, spell, suffix in ((31, 805867, 'duration'), (21, 807330, 'silence')):
+            entry = class_entry(class_id, spell, suffix)
+            with self.subTest(spell=spell), self.assertRaisesRegex(ValueError, 'ranged_slot_cast is obsolete'):
                 behaviour_scenario(load_class_file(class_id), {**entry, 'ranged_slot_cast': True})
         for raw in (1, 'yes', None):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
-                self.built(3300, ranged_slot_cast=raw)
+                self.built(2900, ranged_slot_cast=raw)
 
 
 if __name__ == '__main__':

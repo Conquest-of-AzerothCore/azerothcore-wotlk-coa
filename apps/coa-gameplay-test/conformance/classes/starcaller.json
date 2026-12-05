@@ -221,7 +221,7 @@
   ],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1 on all 21 custom classes); no SkillLineAbility row, class-neutral tooltip, no Starcaller kit listing and no Starcaller code or SQL override; Necromancer owner ruling Q-n1 covers Necromancer only; excluded as Reaper (mentor ruling M-r1-14) and the other classes did"
     }
@@ -798,23 +798,23 @@
       "reducer_learn": true,
       "reducer_wait_ms": 500,
       "strike_spell": 41394,
-      "strike_at_ms": 1000,
+      "strike_at_ms": 700,
       "windows": [
         [
-          2440,
-          2480
+          1475,
+          1525
         ],
         [
-          2930,
-          2970
+          1950,
+          2010
         ],
         [
-          2440,
-          2480
+          1475,
+          1525
         ],
         [
-          2540,
-          2600
+          1590,
+          1645
         ]
       ],
       "expected_pct": 75,
@@ -835,23 +835,23 @@
       "reducer_learn": true,
       "reducer_wait_ms": 500,
       "strike_spell": 41394,
-      "strike_at_ms": 1000,
+      "strike_at_ms": 700,
       "windows": [
         [
-          3440,
-          3480
+          1850,
+          1900
         ],
         [
-          3930,
-          3970
+          2325,
+          2385
         ],
         [
-          2940,
-          2980
+          1475,
+          1525
         ],
         [
-          3040,
-          3100
+          1590,
+          1645
         ]
       ],
       "expected_pct": 75,
@@ -1005,9 +1005,9 @@
       "fields": {
         "spell": 804469
       },
-      "before_expected": 3500,
-      "expected": 3000,
-      "expected_gain": -500,
+      "before_expected": 1879,
+      "expected": 1503,
+      "expected_gain": -376,
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
@@ -1028,9 +1028,9 @@
       "fields": {
         "spell": 680589
       },
-      "before_expected": 3000,
-      "expected": 2700,
-      "expected_gain": -300,
+      "before_expected": 1503,
+      "expected": 1353,
+      "expected_gain": -150,
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
@@ -1051,9 +1051,9 @@
       "fields": {
         "spell": 803925
       },
-      "before_expected": 2500,
-      "expected": 2250,
-      "expected_gain": -250,
+      "before_expected": 1503,
+      "expected": 1353,
+      "expected_gain": -150,
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
@@ -11900,9 +11900,8 @@
       "applied_aura": 804378,
       "cast_spell": 563725,
       "cast_target": "dummy",
-      "read_after_ms": 2800,
-      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Arrow of the Goddess 563725 (2000 ms cast, Speed 60, RecoveryTime 60000, reset before each cast) applies one star per enemy hit (Abilities.cpp OnSpellHitResult star roots). A real cast at the dummy 10 yd away (about 167 ms of travel after the 2000 ms cast); T4-1 (ADR 1453): read_after_ms 2800 = ranged-slot cast (2500 ms incl. +500 CalcCastTime, USES_RANGED_SLOT) + travel (10 yd at Speed 60, about 167 ms) + about 133 ms, below the bound 3000; the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms.",
-      "ranged_slot_cast": true
+      "read_after_ms": 1900,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Arrow of the Goddess 563725 (2000 ms cast, Speed 60, RecoveryTime 60000, reset before each cast) applies one star per enemy hit (Abilities.cpp OnSpellHitResult star roots). A real cast at the dummy 10 yd away (about 167 ms of travel after the 2000 ms cast); T4-1 (ADR 1453): read_after_ms 2800 = ranged-slot cast (2500 ms incl. +500 CalcCastTime, USES_RANGED_SLOT) + travel (10 yd at Speed 60, about 167 ms) + about 133 ms, below the bound 3000; the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms."
     },
     {
       "kind": "metric_delta",
@@ -12026,9 +12025,8 @@
       "applied_aura": 804378,
       "cast_spell": 680589,
       "cast_target": "dummy",
-      "read_after_ms": 3450,
-      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Huntress Shot 680589 applies one star on its hit (Abilities.cpp:280-281). A real cast at the dummy; the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms. T4-1 (ADR 1453): read_after_ms 3450 = ranged-slot cast (3000 ms incl. +500 CalcCastTime) + travel (20 yd at Speed 60, about 333 ms) + about 117 ms, below the bound 3500.",
-      "ranged_slot_cast": true
+      "read_after_ms": 2000,
+      "observe_source": "Scattered Stars 804378: DurationIndex 9 = 30000 ms (SpellDuration.dbc, $804378d), StackAmount 4 ($804378u), applied to the target by Stars() through a cast of 804378 (AscensionStarcaller.cpp:209-215). Huntress Shot 680589 applies one star on its hit (Abilities.cpp:280-281). A real cast at the dummy; the aura is read absent before the cast and the expiry pair is timed from it around 30000 ms. T4-1 (ADR 1453): read_after_ms 3450 = ranged-slot cast (3000 ms incl. +500 CalcCastTime) + travel (20 yd at Speed 60, about 333 ms) + about 117 ms, below the bound 3500."
     },
     {
       "kind": "metric_delta",
@@ -13418,9 +13416,8 @@
       "caster_auras": [
         504004
       ],
-      "read_after_ms": 2900,
-      "observe_source": "504005 DurationIndex 29 = 12000 ms ($504005d), applied to the target by a Moon Arrow hit while 504004 is on the caster (Abilities.cpp, Named 801972 with 504004: Cast(player, target, 504005)); 504004 is set on the caster as the precondition fixture; a real Moon Arrow 803925 at the dummy; the debuff is read absent before the cast and the expiry pair times it from the cast. T4-1 (ADR 1453): read_after_ms 2900 = ranged-slot cast (2500 ms incl. +500 CalcCastTime) + travel (15 yd at Speed 60, about 250 ms) + about 150 ms, below the bound 3000.",
-      "ranged_slot_cast": true
+      "read_after_ms": 1900,
+      "observe_source": "504005 DurationIndex 29 = 12000 ms ($504005d), applied to the target by a Moon Arrow hit while 504004 is on the caster (Abilities.cpp, Named 801972 with 504004: Cast(player, target, 504005)); 504004 is set on the caster as the precondition fixture; a real Moon Arrow 803925 at the dummy; the debuff is read absent before the cast and the expiry pair times it from the cast. T4-1 (ADR 1453): read_after_ms 2900 = ranged-slot cast (2500 ms incl. +500 CalcCastTime) + travel (15 yd at Speed 60, about 250 ms) + about 150 ms, below the bound 3000."
     },
     {
       "kind": "metric_delta",
@@ -13517,8 +13514,8 @@
       "cast_in_before": false,
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 9000,
-      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469; 823764 removes resists. Aura 561122 on the dummy 9000 ms after the cast start (about 5.5 s old): present."
+      "wait_ms": 7400,
+      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469 (1879 ms cast time + travel, no +500 ms ranged prep, live 2500 ms DBC); 823764 removes resists. Aura 561122 on the dummy 7400 ms after the cast start (~5.0 s old): present."
     },
     {
       "kind": "metric_delta",
@@ -13661,8 +13658,8 @@
       "cast_in_before": false,
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 9000,
-      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469; 823764 removes resists. Aura 561122 on the dummy 9000 ms after the cast start (about 5.5 s old): present."
+      "wait_ms": 7400,
+      "observe_source": "The 561122 burn of ADR 0004 (DurationIndex 32 = 6000 ms, Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 119 + 1 = 120 every 1000 ms: 6 ticks, 720 in all, $561122o1 and $561122d) as the lunar_burn entry puts it on the dummy: S4 fixture (Lunar Phase 4 stacks, a real Lunar Eclipse 800386), Lo'sho Amplification 500205 learned, a star on the dummy as the precondition fixture, a real Starfire Shot 804469 (1879 ms cast time + travel, no +500 ms ranged prep, live 2500 ms DBC); 823764 removes resists. Aura 561122 on the dummy 7400 ms after the cast start (~5.0 s old): present."
     },
     {
       "kind": "metric_delta",
@@ -17909,15 +17906,14 @@
       "applied_aura": 680811,
       "cast_spell": 804469,
       "cast_target": "dummy",
-      "read_after_ms": 3950,
+      "read_after_ms": 2300,
       "target_auras": [
         [
           804378,
           1
         ]
       ],
-      "observe_source": "680811 DurationIndex = 8000 ms ($680811d). Abilities.cpp casts 680811 on the target at a Starfire Shot 804469 hit when the target carries a Scattered Star 804378 (lot S f01: without the star no 680811). T4-2 (ADR 1454): target_auras sets one caster-owned star on the dummy right before the cast. T4-1 (ADR 1453): read_after_ms 3950 = 3500 ms ranged-slot cast + about 333 ms travel (20 yd, Speed 60) + about 117 ms, below the 4000 ms bound.",
-      "ranged_slot_cast": true
+      "observe_source": "680811 DurationIndex = 8000 ms ($680811d). Abilities.cpp casts 680811 on the target at a Starfire Shot 804469 hit when the target carries a Scattered Star 804378 (lot S f01: without the star no 680811). T4-2 (ADR 1454): target_auras sets one caster-owned star on the dummy right before the cast. T4-1 (ADR 1453): read_after_ms 3950 = 3500 ms ranged-slot cast + about 333 ms travel (20 yd, Speed 60) + about 117 ms, below the 4000 ms bound."
     },
     {
       "kind": "metric_delta",
@@ -18215,15 +18211,16 @@
       "cast_target": "dummy",
       "dummy_distance": 20,
       "cast_power": 100,
+      "base_cast_ms": 1503,
       "expected_pct": 10,
       "windows": [
         [
-          2400,
-          2650
+          1400,
+          1600
         ],
         [
-          2150,
-          2400
+          1250,
+          1450
         ]
       ],
       "observe_source": "Ishnu-alah 524638 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -11 + 1 = -10% ($s2), class mask words 4 / 512 (Moon Arrow, Huntress Shot). SpellInfo::CalcCastTime adds 500 ms to a ranged-slot spell and then applies the caster's cast-time modifiers (SpellInfo.cpp:3151-3157). Moon Arrow 803925: CastingTimeIndex 5 = 2000 ms + 500 = 2500 ms; with 524638 known 2500 x 0.9 = 2250 ms (a 10 percent cut of the whole cast). Cast ends read by polling the casting state every millisecond (ADR 1457)."
@@ -18244,15 +18241,16 @@
       "cast_target": "dummy",
       "dummy_distance": 20,
       "cast_power": 2000,
+      "base_cast_ms": 1503,
       "expected_pct": 10,
       "windows": [
         [
-          2900,
-          3150
+          1400,
+          1600
         ],
         [
-          2600,
-          2850
+          1250,
+          1450
         ]
       ],
       "observe_source": "Ishnu-alah 524638 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -11 + 1 = -10% ($s2), class mask words 4 / 512 (Moon Arrow, Huntress Shot). SpellInfo::CalcCastTime adds 500 ms to a ranged-slot spell and then applies the caster's cast-time modifiers (SpellInfo.cpp:3151-3157). Huntress Shot 680589: CastingTimeIndex 19 = 2500 ms + 500 = 3000 ms; with 524638 known 3000 x 0.9 = 2700 ms. Cast ends read by polling the casting state every millisecond (ADR 1457)."
@@ -19497,8 +19495,8 @@
       "fields": {
         "hand": 2
       },
-      "before_expected": 1000.0,
-      "expected": 862.1,
+      "before_expected": 1800.0,
+      "expected": 1551.78,
       "expected_ratio": 0.8621
     },
     {
@@ -20522,23 +20520,23 @@
       "reducer_learn": true,
       "reducer_wait_ms": 500,
       "strike_spell": 41394,
-      "strike_at_ms": 1000,
+      "strike_at_ms": 700,
       "windows": [
         [
-          2440,
-          2480
+          1475,
+          1525
         ],
         [
-          2930,
-          2970
+          1950,
+          2010
         ],
         [
-          2440,
-          2480
+          1475,
+          1525
         ],
         [
-          2730,
-          2800
+          1775,
+          1835
         ]
       ],
       "expected_pct": 35,
@@ -20559,23 +20557,23 @@
       "reducer_learn": true,
       "reducer_wait_ms": 500,
       "strike_spell": 41394,
-      "strike_at_ms": 1000,
+      "strike_at_ms": 700,
       "windows": [
         [
-          2440,
-          2480
+          1475,
+          1525
         ],
         [
-          2930,
-          2970
+          1950,
+          2010
         ],
         [
-          2440,
-          2480
+          1475,
+          1525
         ],
         [
-          2560,
-          2630
+          1600,
+          1660
         ]
       ],
       "expected_pct": 70,
@@ -22747,15 +22745,16 @@
       "cast_target": "dummy",
       "cast_power": 2000,
       "dummy_distance": 20,
-      "expected_pct": 14.2857,
+      "base_cast_ms": 1879,
+      "expected_pct": 20,
       "windows": [
         [
-          3350,
-          3650
+          1780,
+          1980
         ],
         [
-          2850,
-          3150
+          1400,
+          1600
         ]
       ],
       "repeats": 3,
@@ -22768,7 +22767,7 @@
           1
         ]
       ],
-      "expected_source": "680801 Effect[0] aura 107 SPELLMOD_CASTING_TIME (misc 10) BasePoints -501 + 1 = -500 ms ($/1000;S1 sec = 0.5), class mask word 0 = 2048 (Starfire Shot 804469). Starfire Shot is 3000 ms plus the 500 ms of a ranged-slot cast (lot S note: 3500 to 3000 ms): a cut of 500/3500 = 14.2857%. Starfire Shot is refused without a Scattered Star 804378 on its target, so both arms set one on the dummy before every cast (cast_time_cut target_auras, ADR 1460, provisional). Not run: windows and repeats are the taking lot's to check; if the shot reads 3000 / 2500 (no ranged-slot 500), the windows move and expected_pct becomes 16.6667.",
+      "expected_source": "680801 Effect[0] -500 ms on Starfire Shot 804469 (2500 ms live DBC, no +500 ms ranged prep, 1879 -> 1503 ms with Auto Shot 75 +33%: a 20% cut).",
       "variant": "starfire_cast"
     },
     {
@@ -30619,6 +30618,13 @@
     "807741": "Warden",
     "807936": "Moon Guard"
   },
+  "value_reagents": [
+    {
+      "spell": 563725,
+      "cast_time_ms": 1503,
+      "reason": "Arrow of the Goddess 563725 has CastTimeEntry 5 (2000 ms) and casts in int(2000 / 1.33) = 1503 ms under Starcaller baseline Auto Shot 75 (+33% ranged haste)."
+    }
+  ],
   "value_links": [
     {
       "label": "680822 aura_amplitude_ms #4",

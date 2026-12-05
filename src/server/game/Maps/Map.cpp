@@ -88,15 +88,12 @@ Map::Map(uint32 id, uint32 InstanceId, uint8 SpawnMode, Map* _parent) :
 // Hook called after map is created AND after added to map list
 void Map::OnCreateMap()
 {
-    // Ordinary instances keep their historical eager grid loading. A scripted
-    // private copy of a world map loads grids lazily around its members; eager
-    // loading an entire continent would be wasteful and is not required for
-    // DB creature/gameobject fidelity.
-    if (GetInstanceId() &&
-        !(IsScriptedPrivateInstance() && !IsDungeon()))
-    {
+    // Ordinary instances keep their historical eager grid loading. Scripted
+    // private instances (both world maps and dungeons) load grids lazily or
+    // progressively under controller ownership instead of stalling map creation
+    // with a full-map LoadAllGrids() sweep.
+    if (GetInstanceId() && !IsScriptedPrivateInstance())
         LoadAllGrids();
-    }
 
     sScriptMgr->OnCreateMap(this);
 }
@@ -3682,6 +3679,42 @@ uint32 Map::GetCreatedCellsInGridCount(uint16 const x, uint16 const y)
 uint32 Map::GetCreatedCellsInMapCount()
 {
     return _mapGridManager.GetCreatedCellsInMapCount();
+}
+
+void Map::RegisterGameEventCreature(ObjectGuid const& guid)
+{
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    _gameEventCreatures.insert(guid);
+}
+
+void Map::UnregisterGameEventCreature(ObjectGuid const& guid)
+{
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    _gameEventCreatures.erase(guid);
+}
+
+void Map::RegisterGameEventGameObject(ObjectGuid const& guid)
+{
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    _gameEventGameObjects.insert(guid);
+}
+
+void Map::UnregisterGameEventGameObject(ObjectGuid const& guid)
+{
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    _gameEventGameObjects.erase(guid);
+}
+
+void Map::SnapshotGameEventSubscribers(std::vector<ObjectGuid>& creatures,
+    std::vector<ObjectGuid>& gameObjects) const
+{
+    creatures.clear();
+    gameObjects.clear();
+    std::lock_guard<std::mutex> guard(_gameEventSubscribersMutex);
+    if (!_gameEventCreatures.empty())
+        creatures.assign(_gameEventCreatures.begin(), _gameEventCreatures.end());
+    if (!_gameEventGameObjects.empty())
+        gameObjects.assign(_gameEventGameObjects.begin(), _gameEventGameObjects.end());
 }
 
 std::string InstanceMap::GetDebugInfo() const

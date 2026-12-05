@@ -9,7 +9,10 @@
     "learns Bless and does not",
     "cast it, so no 805360 energize happens; the plain caster blesses its ally and its first tick restores 5% of",
     "maximum mana; the taught caster knows 300357 and its first tick restores 10%. Mana is emptied before the tick",
-    "and only the energize events are read, so ordinary regeneration does not count."
+    "and only the energize events are read, so ordinary regeneration does not count.",
+    "#12436: the same tick heals the blessed ally for 5% of its maximum health, 10% with 300357, delivered as",
+    "Gavel of Light - Heal 707522 (AscensionSunClericAuras.cpp, Bless tick). Both allies are set to 1 health",
+    "first, so the whole heal is effective."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -42,6 +45,10 @@
     {"action": "set_power", "actor": "control", "power": 0, "value": 0},
     {"action": "set_power", "actor": "plain", "power": 0, "value": 0},
     {"action": "set_power", "actor": "taught", "power": 0, "value": 0},
+    {"action": "set_health", "actor": "plain_ally", "value": 1},
+    {"action": "set_health", "actor": "taught_ally", "value": 1},
+    {"action": "snapshot", "actor": "plain_ally", "metric": "max_health", "save_as": "plain_ally_max_health"},
+    {"action": "snapshot", "actor": "taught_ally", "metric": "max_health", "save_as": "taught_ally_max_health"},
     {"action": "snapshot", "actor": "plain", "metric": "max_power", "power": 0, "save_as": "plain_max_mana"},
     {"action": "snapshot", "actor": "taught", "metric": "max_power", "power": 0, "save_as": "taught_max_mana"},
     {"action": "wait", "ms": 10500},
@@ -66,6 +73,24 @@
       "action": "assert", "actor": "taught", "metric": "spell_energize_total", "spell": 805360, "target": "taught",
       "ratio_to": "taught_max_mana", "min": 0.099, "max": 0.101,
       "label": "Lead Me Not Astray doubles the tick to 10% of maximum mana"
+    },
+    {
+      "action": "assert", "actor": "plain", "metric": "spell_heal_count", "spell": 707522, "target": "plain_ally",
+      "equals": 1, "label": "#12436: the plain caster's first tick heals its ally once"
+    },
+    {
+      "action": "assert", "actor": "plain", "metric": "spell_heal_total", "spell": 707522, "target": "plain_ally",
+      "ratio_to": "plain_ally_max_health", "min": 0.049, "max": 0.051,
+      "label": "#12436: the tick heals 5% of the ally's maximum health"
+    },
+    {
+      "action": "assert", "actor": "taught", "metric": "spell_heal_count", "spell": 707522, "target": "taught_ally",
+      "equals": 1, "label": "#12436: the taught caster's first tick heals its ally once"
+    },
+    {
+      "action": "assert", "actor": "taught", "metric": "spell_heal_total", "spell": 707522, "target": "taught_ally",
+      "ratio_to": "taught_ally_max_health", "min": 0.099, "max": 0.101,
+      "label": "#12436: Lead Me Not Astray doubles the heal to 10% of maximum health"
     }
   ]
 }

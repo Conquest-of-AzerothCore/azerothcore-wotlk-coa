@@ -1315,6 +1315,9 @@ void PoolMgr::SpawnEventPool(uint32 pool_id)
 
     sMapMgr->DoForAllMapsWithMapId(uint32(poolTemplate->MapId), [pool_id](Map* map)
     {
+        if (!map->Instanceable() && map->GetInstanceId())
+            return;
+
         sPoolMgr->SpawnPool(map->GetPoolData(), pool_id);
     });
 }
@@ -1329,6 +1332,9 @@ void PoolMgr::DespawnEventPool(uint32 pool_id)
 
     sMapMgr->DoForAllMapsWithMapId(uint32(poolTemplate->MapId), [pool_id](Map* map)
     {
+        if (!map->Instanceable() && map->GetInstanceId())
+            return;
+
         sPoolMgr->DespawnPool(map->GetPoolData(), pool_id);
     });
 }
@@ -1337,8 +1343,11 @@ std::unique_ptr<SpawnedPoolData> PoolMgr::InitPoolsForMap(Map* map)
 {
     std::unique_ptr<SpawnedPoolData> spawnedPoolData = std::make_unique<SpawnedPoolData>(map);
 
-    // The MapInstanced container never holds spawns itself, only its child instances do
-    if (map->Instanceable() && !map->GetInstanceId())
+    // The MapInstanced container never holds spawns itself, only its child instances do.
+    // Scripted private world maps (non-instanceable maps with a non-zero instance ID)
+    // only load local stage grids and must not initialize continent-wide pools.
+    if ((map->Instanceable() && !map->GetInstanceId()) ||
+        (!map->Instanceable() && map->GetInstanceId()))
         return spawnedPoolData;
 
     if (std::vector<uint32> const* poolIds = Acore::Containers::MapGetValuePtr(mAutoSpawnPoolsPerMap, map->GetId()))

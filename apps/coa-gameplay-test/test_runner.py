@@ -969,6 +969,30 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
                 run.validate(bad)
 
+    def test_group_keeps_its_loot_checks_and_ignore_takes_another_player(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['players'].append({'id': 'mate', 'race': 1, 'class': 1, 'level': 20})
+        group = {'action': 'group', 'actor': 'caster', 'target': 'mate', 'loot_method': 2, 'master_looter': 'caster'}
+        ignore = {'action': 'ignore', 'actor': 'caster', 'target': 'mate'}
+        scenario['steps'][:0] = [group, ignore]
+        self.assertIs(run.validate(scenario), scenario)
+        for index, change, error in ((0, {'loot_method': 99}, 'loot_method'),
+                                     (0, {'master_looter': 'mate', 'loot_method': None}, 'master looter'),
+                                     (1, {'target': 'caster'}, 'ignore needs another player'),
+                                     (1, {'target': 'target'}, 'ignore needs another player')):
+            bad = copy.deepcopy(scenario)
+            bad['steps'][index].update(change)
+            bad['steps'][index] = {key: value for key, value in bad['steps'][index].items() if value is not None}
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
+                run.validate(bad)
+
+    def test_server_packet_u16_takes_a_row(self):
+        step = {'action': 'assert', 'actor': 'caster', 'metric': 'server_packet_u16', 'opcode': 2297, 'offset': 4,
+                'row': 1, 'equals': 3000}
+        self.assert_step_validates(step)
+        self.assert_step_rejected({**step, 'row': -1})
+        self.assert_step_rejected({**step, 'metric': 'server_packet_guid_of', 'target': 'caster'})
+
     def test_chat_log_cleanup_takes_a_day_count(self):
         step = {'action': 'chat_log_cleanup', 'actor': 'caster', 'days_ahead': 3650}
         scenario = copy.deepcopy(self.scenario)
@@ -1168,6 +1192,17 @@ class RunnerTests(unittest.TestCase):
             scenario = copy.deepcopy(self.scenario)
             scenario['max_player_level'] = value
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'max_player_level'):
+                run.validate(scenario)
+
+    def test_lfg_mail_item_on_full_inventory_accepts_modes(self):
+        for value in (0, 1, 2):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['lfg_mail_item_on_full_inventory'] = value
+            self.assertIs(run.validate(scenario), scenario)
+        for value in (-1, 3, '2', True):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['lfg_mail_item_on_full_inventory'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'lfg_mail_item_on_full_inventory'):
                 run.validate(scenario)
 
     def test_quest_abandon_takes_a_quest_and_an_optional_log_slot(self):

@@ -54,6 +54,8 @@ namespace
 
         uint8 const outcome = packet.read<uint8>();
         ReadSized(packet, detail, MaxResultText);
+        if (outcome == 5 || outcome == 6)
+            MarkAscensionClientLuaTokenRefused(session->GetAccountId(), patchId);
         LOG_INFO("coa.hotpatch", "Account {} hot patch {}: {}{}{}", session->GetAccountId(), patchId,
             outcome < std::size(OutcomeNames) ? OutcomeNames[outcome] : "unknown", detail.empty() ? "" : " - ", detail);
         return true;

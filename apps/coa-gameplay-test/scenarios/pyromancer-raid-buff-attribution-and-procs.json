@@ -1,0 +1,489 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Lucifron's Rage, Emberheart, and Inferno Barrier ally attribution, triggered-proc gating, and ICDs",
+  "contract": "Lucifron's Rage (524624 -> 524623) must credit ally, enforce its live 500 ms ICD, and ignore triggered procs lacking SPELL_ATTR3_NOT_A_PROC (Nanobot Swarm 573054). Emberheart (680378 -> 680366) must credit ally while keeping the Pyromancer's 0.35 Fire SP scaling, and ignore triggered procs (Body of Lightning 800406) and periodic ticks (Volt 501409). Inferno Barrier (504380) must credit the shielded ally under the Inferno Barrier rank ID rather than pyro under 524623.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "spell_power": 3000
+    },
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 80
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 16,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 3
+    },
+    {
+      "id": "d2",
+      "owner": "ally",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 4
+    },
+    {
+      "id": "attacker",
+      "owner": "pyro",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "pyro",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "pyro",
+      "target": "tinker"
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 524624
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 680378
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 504380
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 801709
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 1449
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 500041
+    },
+    {
+      "action": "learn",
+      "actor": "ally",
+      "spell": 501409
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "pyro",
+      "spell": 524624,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 524624,
+      "caster": "pyro",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 801709,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: triggered Nanobot Swarm hit enemies",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 573054,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: triggered Nanobot Swarm did not proc Lucifron's Rage",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 801709,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "pyro",
+      "spell": 524624,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 1449
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lucifron's Rage fires once on simultaneous 2-target AoE (500 ms ICD) and credits ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: pyro gets 0 Lucifron's Rage credit",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "save_as": "fb_in_lr_icd"
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire Blast hit d1 inside Lucifron's Rage 500 ms ICD",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "d1",
+      "relative_to": "fb_in_lr_icd",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: separate attack inside Lucifron's Rage 500 ms ICD does not proc 524623",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lucifron's Rage resumes after 500 ms ICD",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "equals": 2
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 524624,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "pyro",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "pyro",
+      "spell": 680378,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 680378,
+      "caster": "pyro",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 803102,
+      "stacks": 80
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 500041,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "ally",
+      "spell": 2136
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Blessed Resilience (33143) prevents a critical Emberheart roll",
+      "actor": "d1",
+      "spell": 33143
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 2136,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Body of Lightning hit both dummies",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 800406,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Emberheart fires once for Fire Blast (ignoring 800406) and credits ally",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 680366,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: non-crit Emberheart 680366 uses pyro's 3000 SP ((119..126)*1.6052 + 0.35*3000 = 1241..1252, *1.46 Stormbringer PvE tuning 887004, *1.019 Static Cowl 501973 PvE power 38 = 1845..1862)",
+      "actor": "ally",
+      "metric": "spell_damage_total",
+      "spell": 680366,
+      "target": "d1",
+      "critical": false,
+      "min": 1700,
+      "max": 1950
+    },
+    {
+      "action": "assert",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 680366,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "ally",
+      "spell": 501409,
+      "target": "d1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: periodic Volt + triggered 800406 do not proc Emberheart",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 680366,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 680378,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "pyro",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "pyro",
+      "spell": 504380,
+      "target": "ally",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 504380,
+      "caster": "pyro",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "attacker",
+      "spell": 638089,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Inferno Barrier retaliation credits shielded ally under 504380",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 504380,
+      "target": "attacker",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: pyro gets 0 Inferno Barrier retaliation credit",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 504380,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Inferno Barrier no longer casts 524623",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "equals": 2
+    }
+  ]
+}

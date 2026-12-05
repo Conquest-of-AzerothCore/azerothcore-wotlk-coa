@@ -36,6 +36,7 @@
 #include "WorldState.h"
 #include "WorldStatePackets.h"
 #include <chrono>
+#include <vector>
 
 GameEventMgr* GameEventMgr::instance()
 {
@@ -1280,7 +1281,7 @@ uint32 GameEventMgr::Update()                               // return the next e
         else
         {
             // If event is inactive, periodically clean up its worldstate
-            sWorldState->setWorldState(itr, 0);
+            sWorldState->clearWorldStateIfPresent(itr);
 
             if (IsActiveEvent(itr))
             {
@@ -1872,42 +1873,28 @@ void GameEventMgr::SendWorldStateUpdate(Player* player, uint16 eventId)
     }
 }
 
-class GameEventAIHookWorker
-{
-public:
-    GameEventAIHookWorker(uint16 eventId, bool activate) : _eventId(eventId), _activate(activate) { }
-
-    void Visit(std::unordered_map<ObjectGuid, Creature*>& creatureMap)
-    {
-        for (auto const& p : creatureMap)
-            if (p.second->IsInWorld() && !p.second->IsDuringRemoveFromWorld() && p.second->FindMap() && p.second->IsAIEnabled && p.second->AI())
-                p.second->AI()->sOnGameEvent(_activate, _eventId);
-    }
-
-    void Visit(std::unordered_map<ObjectGuid, GameObject*>& gameObjectMap)
-    {
-        for (auto const& p : gameObjectMap)
-            if (p.second->IsInWorld() && p.second->FindMap() && p.second->AI())
-                p.second->AI()->OnGameEvent(_activate, _eventId);
-    }
-
-    template<class T>
-    void Visit(std::unordered_map<ObjectGuid, T*>&) { }
-
-private:
-    uint16 _eventId;
-    bool _activate;
-};
-
 void GameEventMgr::RunSmartAIScripts(uint16 eventId, bool activate)
 {
-    //! Iterate over every supported source type (creature and gameobject)
-    //! Not entirely sure how this will affect units in non-loaded grids.
-    sMapMgr->DoForAllMaps([eventId, activate](Map* map)
+    std::vector<ObjectGuid> creatureGuids;
+    std::vector<ObjectGuid> gameObjectGuids;
+    sMapMgr->DoForAllMaps([eventId, activate, &creatureGuids, &gameObjectGuids](Map* map)
     {
-        GameEventAIHookWorker worker(eventId, activate);
-        TypeContainerVisitor<GameEventAIHookWorker, MapStoredObjectTypesContainer> visitor(worker);
-        visitor.Visit(map->GetObjectsStore());
+        map->SnapshotGameEventSubscribers(creatureGuids, gameObjectGuids);
+
+        for (ObjectGuid const& guid : creatureGuids)
+        {
+            if (Creature* creature = map->GetCreature(guid))
+                if (creature->IsInWorld() && !creature->IsDuringRemoveFromWorld() && creature->FindMap() &&
+                    creature->IsAIEnabled && creature->AI())
+                    creature->AI()->sOnGameEvent(activate, eventId);
+        }
+
+        for (ObjectGuid const& guid : gameObjectGuids)
+        {
+            if (GameObject* go = map->GetGameObject(guid))
+                if (go->IsInWorld() && go->FindMap() && go->AI())
+                    go->AI()->OnGameEvent(activate, eventId);
+        }
     });
 }
 

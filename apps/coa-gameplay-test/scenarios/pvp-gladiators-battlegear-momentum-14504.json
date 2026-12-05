@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "name": "Gladiator's Battlegear: melee abilities build Momentum, auto attacks do not (#14504)",
+  "contract": [
+    "Gladiator's Battlegear 954131 is the 6-piece bonus of the plate PvP set (Warlord's Battlegear, itemset 383): 'Your",
+    "melee abilities have a chance to give you Momentum, increasing your armor penetration by 2% for 12 seconds,",
+    "stacks up to 10 times. This power slowly wanes, causing you to lose one stack every 4 seconds.' Its only effect is",
+    "SPELL_AURA_PROC_TRIGGER_SPELL on Momentum 954132, but Spell.dbc gives it ProcFlags 0 and no spell_proc row existed,",
+    "so LoadSpellProcs built no proc entry and Momentum never appeared (#14504). The new row procs on damaging melee",
+    "class spells (PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS, hit phase) at the DBC chance of 100. Expected: auto attacks",
+    "alone give no Momentum; each landed Sinister Strike 1752 adds one stack; without further abilities a stack is lost",
+    "within one 4 s tick of Momentum's periodic 954188."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "rogue",
+      "race": 1,
+      "class": 4,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "wolf",
+      "owner": "rogue",
+      "entry": 299,
+      "level": 60,
+      "distance": 3,
+      "health": 1000000,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the character settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "rogue",
+      "spell": 1752
+    },
+    {
+      "action": "add_item",
+      "actor": "rogue",
+      "item": 2092
+    },
+    {
+      "action": "equip",
+      "actor": "rogue",
+      "item": 2092,
+      "slot": 15
+    },
+    {
+      "action": "set_aura",
+      "actor": "rogue",
+      "spell": 954131,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Rogue carries Gladiator's Battlegear",
+      "actor": "rogue",
+      "metric": "aura",
+      "spell": 954131,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "attack",
+      "label": "Auto attack the wolf",
+      "actor": "rogue",
+      "target": "wolf"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: auto attacks land",
+      "actor": "rogue",
+      "metric": "melee_damage_count",
+      "target": "wolf",
+      "min": 2,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: auto attacks give no Momentum",
+      "actor": "rogue",
+      "metric": "aura_stacks",
+      "spell": 954132,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "rogue",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Sinister Strike 1",
+      "actor": "rogue",
+      "spell": 1752,
+      "target": "wolf"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Sinister Strike 1 lands",
+      "actor": "rogue",
+      "metric": "spell_damage_count",
+      "spell": 1752,
+      "target": "wolf",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#14504: a landed melee ability gives Momentum",
+      "actor": "rogue",
+      "metric": "aura_stacks",
+      "spell": 954132,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1100
+    },
+    {
+      "action": "set_power",
+      "actor": "rogue",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Sinister Strike 2",
+      "actor": "rogue",
+      "spell": 1752,
+      "target": "wolf"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Sinister Strike 2 lands",
+      "actor": "rogue",
+      "metric": "spell_damage_count",
+      "spell": 1752,
+      "target": "wolf",
+      "min": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: each landed melee ability adds a stack",
+      "actor": "rogue",
+      "metric": "aura_stacks",
+      "spell": 954132,
+      "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "rogue"
+    },
+    {
+      "action": "snapshot",
+      "label": "Momentum stacks after the last ability",
+      "actor": "rogue",
+      "metric": "aura_stacks",
+      "spell": 954132,
+      "save_as": "stacks"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Momentum wanes by one stack within a 4 s tick",
+      "actor": "rogue",
+      "metric": "aura_stacks",
+      "spell": 954132,
+      "relative_to": "stacks",
+      "equals": -1,
+      "within_ms": 4500
+    }
+  ]
+}

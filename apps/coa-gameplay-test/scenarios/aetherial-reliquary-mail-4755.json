@@ -78,7 +78,8 @@
       "actor": "packed",
       "metric": "mail_has_item",
       "item": 8263512,
-      "equals": 1
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "snapshot",
@@ -110,6 +111,10 @@
       "metric": "aura",
       "spell": 818046,
       "equals": 0
+    },
+    {
+      "action": "relog",
+      "actor": "packed"
     },
     {
       "action": "assert",
