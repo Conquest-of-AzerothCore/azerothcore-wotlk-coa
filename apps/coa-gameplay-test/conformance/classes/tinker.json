@@ -15291,6 +15291,398 @@
       }
     },
     {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (one barrage at one dummy heals the pet once within 300 ms of its hit)",
+      "kind": "metric_delta",
+      "variant": "sst_heal_2300",
+      "label_suffix": "sst_heal_2300",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). One Hyperblast Barrage 500249 at one dummy (10 yd): 2300 ms after the cast step (300 ms after its hit) the pet has one heal of 561267 (uncast 0).",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (one barrage energizes the pet once within 300 ms of its hit)",
+      "kind": "metric_delta",
+      "variant": "sst_energize_2300",
+      "label_suffix": "sst_energize_2300",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). Same barrage: 2300 ms after the cast step the pet has one energize of 561267 (uncast 0).",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (no Sticky Bomb explosion inside the 300 ms window)",
+      "kind": "metric_delta",
+      "variant": "sst_bomb_2300",
+      "label_suffix": "sst_bomb_2300",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801009
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). Same barrage: no Sticky Bomb Explosion 801009 by 2300 ms, so a second heal there would have no second event.",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the barrage and its bomb explosion 3 sec later heal the pet twice)",
+      "kind": "metric_delta",
+      "variant": "sst_heal_5600",
+      "label_suffix": "sst_heal_5600",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 2,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). Same barrage read at 5600 ms: the barrage hit (about 2000 ms) and the 801009 explosion (about 5000 ms) are two events more than 1 s apart, both allowed: 2 heals.",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the barrage's bomb explodes once by 5.6 sec)",
+      "kind": "metric_delta",
+      "variant": "sst_bomb_5600",
+      "label_suffix": "sst_bomb_5600",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801009
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). Same barrage read at 5600 ms: one Sticky Bomb Explosion 801009 (the second event of sst_heal_5600).",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (one barrage on three dummies heals the pet once, cast_in_before false)",
+      "kind": "metric_delta",
+      "variant": "sst_heal_three",
+      "label_suffix": "sst_heal_three",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). The lot-i5 barrage at three dummies (9, 10, 11 yd), one hit instant with three damage events: one heal of 561267 at 3200 ms (1200 ms after the hit; uncast 0).",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "area_dummies": [
+        9,
+        11
+      ]
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (control: one Scrap Shot heals the pet once)",
+      "kind": "metric_delta",
+      "variant": "sst_scrap_control",
+      "label_suffix": "sst_scrap_control",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500549,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Control: one Scrap Shot 500549 (CastingTimeIndex 19 = 2500 ms, Speed 50: about 2700 ms to the dummy) instead of the barrage heals the pet once at 3000 ms (uncast 0).",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
       "spell": 801801,
       "name": "Overcharge: Restorative Beacon heal (max health 20000, bonus healing 0)",
       "kind": "metric_delta",
