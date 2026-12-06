@@ -254,6 +254,32 @@ class DebuffResistRateAddedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             debuff_resist_rate_spec({**RATE_ENTRY, 'added_chance_pct': 25})
 
+    def test_treatment_auras_are_held_before_every_strike_after_the_learn(self):
+        entry = {**ADDED_ENTRY, 'treatment_auras': [[802630, 1]]}
+        scenario, [expectation] = behaviour_scenario(load_class_file(21), entry)
+        steps = run.validate(scenario)['steps']
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step.get('spell') == 705044)
+        held, strikes = [], []
+        for index, step in enumerate(steps):
+            if step['action'] == 'set_aura' and step['spell'] == 802630:
+                self.assertEqual((step['actor'], step['stacks']), (CASTER, 1))
+                held.append(index)
+            elif step['action'] == 'cast' and step['actor'] == STRIKER:
+                strikes.append(index)
+        self.assertTrue(held and min(held) > learn)
+        after = [index for index in strikes if index > learn]
+        self.assertEqual(len(held), len(after))
+        previous = [max([learn, *(index for index in strikes if index < strike)]) for strike in after]
+        self.assertTrue(all(any(start < index < strike for index in held) for start, strike in zip(previous, after)))
+        self.assertIn('[[802630, 1]] (spell, stacks) are set on the caster before every strike', scenario['contract'])
+        plain, [plain_expectation] = self.scenario()
+        self.assertFalse([step for step in plain['steps'] if step['action'] == 'set_aura' and step['spell'] == 802630])
+        self.assertNotIn('After the learn', plain['contract'])
+        self.assertEqual(expectation.model, plain_expectation.model)
+        for wrong in ([[802630, 0]], [[802630]], [802630], [[802630, 1], [802630, 2]], [[993738, 1]], 802630):
+            with self.subTest(treatment_auras=wrong), self.assertRaises(ValueError):
+                debuff_resist_rate_spec({**ADDED_ENTRY, 'treatment_auras': wrong})
 
 if __name__ == '__main__':
     unittest.main()
