@@ -6,8 +6,9 @@
     "into the map, not a database spawn. On a wipe his Pursuit ends, he despawns and the map summons him",
     "again at his summon point 5 s later instead of him walking home. The hero joins phase 1 at the Edge of",
     "Madness, summons Gri'lek unowned (as the brazier does), pulls him and dies; the raid release lock",
-    "revives the hero at the instance start once the fight is over, and the hero runs back. A new Gri'lek",
-    "spawn after the wipe tells the summon from the old walk home. A second pull engages him."
+    "revives no one for free since round 14 (#14848); the wipe leaves the hero dead, a resurrection out of",
+    "Gri'lek's sight revives them and they run back. A new Gri'lek spawn after the wipe tells the summon from the old",
+    "walk home. A second pull engages him."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -102,12 +103,34 @@
       "actor": "hero"
     },
     {
+      "action": "wait",
+      "label": "Let the wipe end the fight",
+      "ms": 10000
+    },
+    {
       "action": "assert",
-      "label": "CONTROL: the wipe revives the hero at the instance start",
+      "label": "CONTROL: the wipe revives no one for free (#14848)",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "set_phase",
+      "label": "Leave the instance's phase so the new Gri'lek cannot pull the revived hero",
+      "actor": "hero"
+    },
+    {
+      "action": "console",
+      "label": "A resurrection brings the hero back",
+      "command": "revive Harnessa"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is alive again",
       "actor": "hero",
       "metric": "alive",
       "equals": 1,
-      "within_ms": 15000
+      "within_ms": 5000
     },
     {
       "action": "teleport",
