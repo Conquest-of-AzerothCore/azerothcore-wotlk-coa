@@ -30926,7 +30926,10 @@
       "expected_ms": 3000,
       "trials": 2,
       "wait_ms": 4500,
-      "observe_source": "500249 Effect[1] TRIGGER_SPELL 504667 lesser Sticky Bomb: Effect[1] PERIODIC_TRIGGER_SPELL 801009 with EffectAmplitude 3000 ms = $504667t2 sec (DurationIndex 582 = 3200 ms), so 801009 is the first tick, cast 3000 ms after the bomb is applied at the end of the 500249 cast. The first damage of 801009 on the dummy is stamped from the cast packet of 500249 and from the cast packet of 801009 itself; their difference is the time from the cast to the delayed cast, judged inside max(5% of 3000 ms, 50 ms)."
+      "caster_auras": [
+        823764
+      ],
+      "observe_source": "500249 Effect[1] TRIGGER_SPELL 504667 lesser Sticky Bomb: Effect[1] PERIODIC_TRIGGER_SPELL 801009 with EffectAmplitude 3000 ms = $504667t2 sec (DurationIndex 582 = 3200 ms), so 801009 is the first tick, cast 3000 ms after the bomb is applied at the end of the 500249 cast. The first damage of 801009 on the dummy is stamped from the cast packet of 500249 and from the cast packet of 801009 itself; their difference is the time from the cast to the delayed cast, judged inside max(5% of 3000 ms, 50 ms). Spell penetration 823764 is set on the caster before each cast: without it the dummy resists the lesser Sticky Bomb 504667 about 12% of the time and no 801009 follows (pair recovery, 12 of 100 trials; 60 of 60 with it)."
     },
     {
       "spell": 500612,

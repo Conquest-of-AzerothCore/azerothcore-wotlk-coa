@@ -197,6 +197,7 @@ TOME_OF_LIGHT = 805422
 RIGHTEOUS_CUSTODIAN = 572808
 NORGANNONS_WRATH = 524739
 NORGANNONS_WRATH_DAMAGE = 524740
+SPELL_PENETRATION = 823764
 
 
 def scarlet_judicator_entry() -> dict:
@@ -8583,6 +8584,41 @@ class EventDelayScenarioTests(unittest.TestCase):
     def test_a_delay_on_its_own_cast_is_refused(self):
         with self.assertRaises(ValueError):
             behaviour_scenario(CLASS_FILE, {**self.entry, 'observe_spell': NORGANNONS_WRATH})
+
+    def with_penetration(self) -> tuple[dict, Expectation]:
+        scenario, (expectation,) = behaviour_scenario(CLASS_FILE, {**self.entry, 'caster_auras': [SPELL_PENETRATION]})
+        return scenario, expectation
+
+    def test_caster_auras_are_set_before_every_cast(self):
+        scenario, expectation = self.with_penetration()
+        steps = run.validate(scenario)['steps']
+        casts = [index for index, step in enumerate(steps)
+                 if step['action'] == 'cast' and step['spell'] == NORGANNONS_WRATH]
+        self.assertEqual(len(casts), len(self.reads))
+        previous = first_index(steps, action='learn', spell=NORGANNONS_WRATH)
+        for cast in casts:
+            self.assertEqual([step for step in steps[previous:cast] if step['action'] == 'set_aura'],
+                             [{'action': 'set_aura', 'actor': 'caster', 'spell': SPELL_PENETRATION, 'stacks': 1}])
+            previous = cast
+        self.assertEqual(expectation.model['caster_auras'], [SPELL_PENETRATION])
+        self.assertIn(f'carries [{SPELL_PENETRATION}]', scenario['contract'])
+
+    def test_the_auras_only_add_their_set_aura_steps(self):
+        scenario, _ = self.with_penetration()
+        self.assertEqual([step for step in scenario['steps']
+                          if not (step['action'] == 'set_aura' and step['spell'] == SPELL_PENETRATION)],
+                         self.scenario['steps'])
+        self.assertNotIn('caster_auras', self.expectation.model)
+        self.assertNotIn('carries', self.scenario['contract'])
+
+    def test_seeded_resisted_cast_with_the_auras_still_alerts(self):
+        _, expectation = self.with_penetration()
+
+        def judged(hits: tuple[float, ...]) -> str:
+            return judge_behaviour(base_verdict(expectation), self.readings(1628.0, 125.0, hits), expectation).status
+
+        self.assertEqual(judged((1.0, 2.0, 3.0)), 'ok')
+        self.assertEqual(judged((1.0, 1.0, 2.0)), 'alert')
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')

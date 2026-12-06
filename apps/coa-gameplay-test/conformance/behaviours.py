@@ -6710,6 +6710,7 @@ class EventDelaySpec:
     observe_spell: int
     trials: int = EVENT_DELAY_TRIALS
     wait_ms: int = EVENT_DELAY_WAIT_MS
+    caster_auras: tuple[int, ...] = ()
 
 
 def event_delay_label(spec: EventDelaySpec, trial: int, reading: str) -> str:
@@ -6736,6 +6737,7 @@ def event_delay_scenario(class_file: dict, spec: EventDelaySpec) -> tuple[dict, 
         reads.append(labels)
         steps += ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.spell}]
                   + cast_gate_power_step(facts) + required_aura_steps(facts)
+                  + [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 1} for aura in spec.caster_auras]
                   + [{'action': 'cast', 'actor': CASTER, 'spell': spec.spell, 'target': TARGET},
                      {'action': 'wait', 'ms': facts.cast_time_ms + spec.wait_ms},
                      measurement(labels['since_cast'], CASTER, 'event_first_ms', **stamp, since_spell=spec.spell),
@@ -6756,6 +6758,9 @@ def event_delay_scenario(class_file: dict, spec: EventDelaySpec) -> tuple[dict, 
         'steps': steps}
     model = {'kind': 'event_delay', 'quote': entry.quote, 'expected_ms': spec.expected_ms, 'reads': reads,
              'observe_spell': spec.observe_spell}
+    if spec.caster_auras:
+        scenario['contract'] += f' Before each cast the caster carries {list(spec.caster_auras)}.'
+        model['caster_auras'] = list(spec.caster_auras)
     expectation = Expectation(f'{spec.spell} {BEHAVIOUR_EVENT_DELAY}', BEHAVIOUR_EVENT_DELAY, spec.spell,
                               spec.observe_spell, None, f'{spec.expected_ms:g}', prose_rule(entry.quote, spec.spell),
                               model)
@@ -6765,7 +6770,8 @@ def event_delay_scenario(class_file: dict, spec: EventDelaySpec) -> tuple[dict, 
 def event_delay_spec(entry: dict) -> EventDelaySpec:
     return EventDelaySpec(entry['spell'], entry['name'], entry['quote'], float(entry['expected_ms']),
                           entry['observe_spell'], entry.get('trials', EVENT_DELAY_TRIALS),
-                          entry.get('wait_ms', EVENT_DELAY_WAIT_MS))
+                          entry.get('wait_ms', EVENT_DELAY_WAIT_MS),
+                          tuple(int(aura) for aura in entry.get('caster_auras', ())))
 
 
 PROC_RESET_TRIALS = 100
