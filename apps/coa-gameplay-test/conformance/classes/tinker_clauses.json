@@ -333,7 +333,6 @@
     "clause": "At the end of the duration the bomb will explode, dealing ${$m2+0+$spfi*.407381+$AP*0.213} Fire damage to the target",
     "labels": [
       "502564 effect_value e1 #1",
-      "502564 aura_amount e1 #1",
       "502564 script_hit 801009 explosion"
     ],
     "kind": "claim",
@@ -3314,8 +3313,7 @@
     "spell": 707257,
     "clause": "Build an Oil-Spill Pylon at target location for $d,",
     "labels": [
-      "707257 behaviour_metric_delta pylon_life",
-      "707257 aura_duration_ms #0"
+      "707257 behaviour_metric_delta pylon_life"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -3327,8 +3325,7 @@
     "clause": "spilling oil in an $a1 yd radius that reduces enemies movement speed by $s1%",
     "labels": [
       "707257 behaviour_metric_delta zone_slow",
-      "707257 effect_value e0 #2",
-      "707257 aura_amount e0 #2"
+      "707257 effect_value e0 #2"
     ],
     "kind": "claim",
     "evidence": "behaviour",
