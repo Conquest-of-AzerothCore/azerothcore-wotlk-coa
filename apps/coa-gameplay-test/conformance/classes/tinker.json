@@ -7073,6 +7073,888 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "653247 duration 5000 ms (SpellDuration 28): one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack; the remaining duration read right after the second hit is the first application remaining, 5000 less the 1.5 to 2.6 s between the two hits (the first lands after its projectile flight): 2400..3600 ms (a refresh would read about 5000)."
+    },
+    {
+      "spell": 653130,
+      "name": "Aether Augmentation: the Arcane hit after a Scrap Shot",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "causing an additional ${$653274m1*$<scalingbp>+$SP*.155} Arcane damage with each shot.",
+      "hit_spell": 653274,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653130
+      ],
+      "casts": [
+        [
+          653130,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3200,
+      "dummy_distance": 20
+    },
+    {
+      "spell": 653234,
+      "name": "Piercing Augmentation: the Physical hit after a Scrap Shot",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "causing an additional ${$653268m1*$<scalingbp>+$RAP*0.11} Physical damage with each shot.",
+      "hit_spell": 653268,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653234
+      ],
+      "casts": [
+        [
+          653234,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3200,
+      "dummy_distance": 20
+    },
+    {
+      "spell": 653236,
+      "name": "Explosive Augmentation: the Fire explosion after a Scrap Shot",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "causing your ranged attacks to explode on your target dealing ${$653238m1*$<scalingbp>+$RAP*0.1+$spfi*0.25} Fire damage to them and nearby enemies.",
+      "hit_spell": 653238,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653236
+      ],
+      "casts": [
+        [
+          653236,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3200,
+      "dummy_distance": 20
+    },
+    {
+      "spell": 653242,
+      "name": "Magic Augmentation: the Magic hit after a Scrap Shot",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "causing an additional ${$653276m1+$RAP*0.045+$SP*.1} Magic damage with each shot.",
+      "hit_spell": 653276,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653242
+      ],
+      "casts": [
+        [
+          653242,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3200,
+      "dummy_distance": 20
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653130,
+      "quote": "Add an Aether Augmentation to your gun for 1 hour,",
+      "gate_spell": 653130,
+      "setup_casts": [
+        653130
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653274,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Aether Augmentation: hit per Scrap Shot",
+      "variant": "arm_scrap",
+      "label_suffix": "arm_scrap",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "wait_ms": 3200,
+      "observe_source": "One real Scrap Shot with the augmentation on the gun: exactly 1 hit of 653274 on the dummy (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653130,
+      "quote": "Add an Aether Augmentation to your gun for 1 hour,",
+      "gate_spell": 653130,
+      "setup_casts": [
+        653130
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653274,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Aether Augmentation: hits per Gatling Gun channel",
+      "variant": "arm_gatling",
+      "label_suffix": "arm_gatling",
+      "trigger_spell": 500213,
+      "learn": [
+        500213,
+        801384
+      ],
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 4,
+      "wait_ms": 3200,
+      "observe_source": "One Gatling Gun 500213 channel in the Mechsuit (4 hits of 500577, 500 ms amplitude over 2000 ms) with the augmentation on the gun: 4 hits of 653274 on the dummy (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653130,
+      "quote": "Add an Aether Augmentation to your gun for 1 hour,",
+      "gate_spell": 653130,
+      "setup_casts": [
+        653130
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653274,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Aether Augmentation: hit on Auto Shot",
+      "variant": "arm_auto",
+      "label_suffix": "arm_auto",
+      "trigger_spell": 75,
+      "learn": [
+        75
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 3000,
+      "observe_source": "Auto Shot 75 started at the dummy with the augmentation on the gun: at least 1 hit of 653274 on the dummy within 3 s (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653234,
+      "quote": "Add a Piercing Augmentation to your gun for 1 hour,",
+      "gate_spell": 653234,
+      "setup_casts": [
+        653234
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653268,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Piercing Augmentation: hit per Scrap Shot",
+      "variant": "arm_scrap",
+      "label_suffix": "arm_scrap",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "wait_ms": 3200,
+      "observe_source": "One real Scrap Shot with the augmentation on the gun: exactly 1 hit of 653268 on the dummy (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653234,
+      "quote": "Add a Piercing Augmentation to your gun for 1 hour,",
+      "gate_spell": 653234,
+      "setup_casts": [
+        653234
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653268,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Piercing Augmentation: hits per Gatling Gun channel",
+      "variant": "arm_gatling",
+      "label_suffix": "arm_gatling",
+      "trigger_spell": 500213,
+      "learn": [
+        500213,
+        801384
+      ],
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 4,
+      "wait_ms": 3200,
+      "observe_source": "One Gatling Gun 500213 channel in the Mechsuit (4 hits of 500577, 500 ms amplitude over 2000 ms) with the augmentation on the gun: 4 hits of 653268 on the dummy (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653234,
+      "quote": "Add a Piercing Augmentation to your gun for 1 hour,",
+      "gate_spell": 653234,
+      "setup_casts": [
+        653234
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653268,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Piercing Augmentation: hit on Auto Shot",
+      "variant": "arm_auto",
+      "label_suffix": "arm_auto",
+      "trigger_spell": 75,
+      "learn": [
+        75
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 3000,
+      "observe_source": "Auto Shot 75 started at the dummy with the augmentation on the gun: at least 1 hit of 653268 on the dummy within 3 s (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653242,
+      "quote": "Add a Magic Augmentation to your gun for 1 hour,",
+      "gate_spell": 653242,
+      "setup_casts": [
+        653242
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653276,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Magic Augmentation: hit per Scrap Shot",
+      "variant": "arm_scrap",
+      "label_suffix": "arm_scrap",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "wait_ms": 3200,
+      "observe_source": "One real Scrap Shot with the augmentation on the gun: exactly 1 hit of 653276 on the dummy (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653242,
+      "quote": "Add a Magic Augmentation to your gun for 1 hour,",
+      "gate_spell": 653242,
+      "setup_casts": [
+        653242
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653276,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Magic Augmentation: hits per Gatling Gun channel",
+      "variant": "arm_gatling",
+      "label_suffix": "arm_gatling",
+      "trigger_spell": 500213,
+      "learn": [
+        500213,
+        801384
+      ],
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 4,
+      "wait_ms": 3200,
+      "observe_source": "One Gatling Gun 500213 channel in the Mechsuit (4 hits of 500577, 500 ms amplitude over 2000 ms) with the augmentation on the gun: 4 hits of 653276 on the dummy (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653242,
+      "quote": "Add a Magic Augmentation to your gun for 1 hour,",
+      "gate_spell": 653242,
+      "setup_casts": [
+        653242
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653276,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Magic Augmentation: hit on Auto Shot",
+      "variant": "arm_auto",
+      "label_suffix": "arm_auto",
+      "trigger_spell": 75,
+      "learn": [
+        75
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 3000,
+      "observe_source": "Auto Shot 75 started at the dummy with the augmentation on the gun: at least 1 hit of 653276 on the dummy within 3 s (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "Add a Tracer Augmentation to your gun for 1 hour,",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation: mark per Scrap Shot",
+      "variant": "arm_scrap",
+      "label_suffix": "arm_scrap",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "wait_ms": 3200,
+      "observe_source": "One real Scrap Shot with Tracer on the gun: the mark 653247 reads 1 stack (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "Add a Tracer Augmentation to your gun for 1 hour,",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation: mark stacks per Gatling Gun channel",
+      "variant": "arm_gatling",
+      "label_suffix": "arm_gatling",
+      "trigger_spell": 500213,
+      "learn": [
+        500213,
+        801384
+      ],
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 4,
+      "wait_ms": 3200,
+      "observe_source": "One Gatling Gun channel in the Mechsuit (4 hits of 500577) with Tracer on the gun: the mark 653247 reads 4 stacks (stack cap 5; none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "Add a Tracer Augmentation to your gun for 1 hour,",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation: mark on Auto Shot",
+      "variant": "arm_auto",
+      "label_suffix": "arm_auto",
+      "trigger_spell": 75,
+      "learn": [
+        75
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 3000,
+      "observe_source": "Auto Shot 75 at the dummy with Tracer on the gun: the mark 653247 reads at least 1 stack within 3 s (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653236,
+      "quote": "Add an Explosive Augmentation to your gun for 1 hour,",
+      "gate_spell": 653236,
+      "setup_casts": [
+        653236
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653238,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Explosive Augmentation: explosion per Scrap Shot",
+      "variant": "arm_scrap",
+      "label_suffix": "arm_scrap",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "wait_ms": 3200,
+      "observe_source": "One real Scrap Shot with Explosive on the gun: exactly 1 explosion 653238 on the dummy (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653236,
+      "quote": "Add an Explosive Augmentation to your gun for 1 hour,",
+      "gate_spell": 653236,
+      "setup_casts": [
+        653236
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653238,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Explosive Augmentation: explosion on Auto Shot",
+      "variant": "arm_auto",
+      "label_suffix": "arm_auto",
+      "trigger_spell": 75,
+      "learn": [
+        75
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 1,
+      "after_at_least": 1,
+      "wait_ms": 3000,
+      "observe_source": "Auto Shot 75 at the dummy with Explosive on the gun: at least 1 explosion 653238 within 3 s (none without)."
+    },
+    {
+      "spell": 653273,
+      "name": "Innate Brilliance: Scrap Shot +15% damage",
+      "kind": "hit_ratio",
+      "variant": "scrap_shot",
+      "label_suffix": "scrap_shot",
+      "quote": "deals $s2% increased damage,",
+      "expected": 1.15,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653273,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 32,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected_source": "653273 Effect[1] aura 108 SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s2), class mask word 3 16 = Scrap Shot 500549 (Spell.dbc); Scrap Shot observed with and without Innate Brilliance on the caster."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "spell": 805314,
+      "name": "Rocket Engineering rank: Tracer lasts 7 s longer",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "and its duration by $/1000;s3 sec,",
+      "trigger_spell": 801005,
+      "gate_spell": 805314,
+      "learn": [
+        801005
+      ],
+      "setup_casts": [
+        653245
+      ],
+      "setup_wait_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 4600,
+      "expected": 11600,
+      "tolerance": 500,
+      "wait_ms": 1000,
+      "observe_source": "653247 lasts 5000 ms (SpellDuration 28); 805314 Effect[2] BasePoints 6999 + 1 = 7000 ms ($/1000;s3 = 7 sec): after one Bomb Toss with Tracer on the gun the mark's remaining duration reads 5000 ms less the 1 s read delay and the missile flight without the rank and 7000 ms more with it; the control mark is left to expire (expire_ms 6000) before the treatment phase, since an additional application never refreshes it."
     }
   ],
   "player_observations": [],
