@@ -414,8 +414,14 @@
   {
     "spell": 500241,
     "clause": "Activate your Rocket Boots, dispelling root effects and launching you forward.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500241 behaviour_metric_delta launch_speed",
+      "500241 behaviour_metric_delta launch_rise"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p4"
   },
   {
     "spell": 500242,
@@ -465,8 +471,13 @@
   {
     "spell": 500535,
     "clause": "Using Scrap Shot will redirect the Spider Bombs to your new target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500535 behaviour_metric_delta redirect_bomb"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p4"
   },
   {
     "spell": 500561,
@@ -588,9 +599,13 @@
     "spell": 503534,
     "clause": "Damage dealt by your summons now has a $h% chance to increase your attack power",
     "labels": [
-      "503534 effect_value #0"
+      "503534 effect_value #0",
+      "503534 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2b1"
   },
   {
     "spell": 503534,
@@ -706,12 +721,13 @@
     "spell": 504523,
     "clause": "Deals ${$504521m1+$504521ppl1} Fire Damage every $504521t1 sec",
     "labels": [
-      "504521 behaviour_metric_delta tick_period"
+      "504521 behaviour_metric_delta tick_period",
+      "504521 behaviour_metric_delta tick_spacing"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "m15"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p3"
   },
   {
     "spell": 504523,
@@ -1012,9 +1028,13 @@
     "spell": 520686,
     "clause": "Your Mechsuit: Combustion now has $s1% increased critical strike chance",
     "labels": [
-      "520686 effect_value e0 #0"
+      "520686 effect_value e0 #0",
+      "520686 behaviour_crit_rate combustion_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p4"
   },
   {
     "spell": 520686,
@@ -1124,9 +1144,13 @@
     "clause": "Damage dealt by Sentry Turrets now has a $801811h% chance to cause ${$706700m1*$<scalingbp>+$AP*.2} additional Nature damage",
     "labels": [
       "524979 effect_value #0",
-      "524979 effect_value 706700e0 #1"
+      "524979 effect_value 706700e0 #1",
+      "524979 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2b1"
   },
   {
     "spell": 524979,
@@ -1466,9 +1490,13 @@
     "spell": 560785,
     "clause": "Effective healing done now has a $h% chance to grant your mechanical pet Graftbolts.",
     "labels": [
-      "560785 effect_value #0"
+      "560785 effect_value #0",
+      "560785 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2b1"
   },
   {
     "spell": 560785,
@@ -1649,13 +1677,13 @@
     "spell": 653130,
     "clause": "Increases your damage and critical strike chance against Mechanicals by $653232s1%",
     "labels": [
-      "653130 script_hit 653274 hit_sp_off",
-      "653130 script_hit 653274 hit_sp_mech"
+      "653130 effect_value 653232e0 #1",
+      "653130 behaviour_crit_rate mechanical_crit_chance"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p4"
   },
   {
     "spell": 653130,
@@ -2309,9 +2337,13 @@
     "spell": 705803,
     "clause": "Casting Repair Shot or Emergency Heal now has a $h% chance to refresh a charge of Beacons.",
     "labels": [
-      "705803 effect_value #0"
+      "705803 effect_value #0",
+      "705803 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p2"
   },
   {
     "spell": 705805,
@@ -3318,8 +3350,14 @@
   {
     "spell": 801389,
     "clause": "Launch forward and slow your falling speed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801389 behaviour_metric_delta launch_speed",
+      "801389 behaviour_metric_delta launch_rise"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p4"
   },
   {
     "spell": 801389,
@@ -3454,8 +3492,13 @@
   {
     "spell": 801744,
     "clause": "This ability always critically strikes.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801744 behaviour_crit_rate always_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2e1"
   },
   {
     "spell": 803802,
@@ -3673,8 +3716,13 @@
   {
     "spell": 802052,
     "clause": "Using Scrap Shot will redirect the Spider Bombs to your new target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802052 behaviour_metric_delta redirect_factory"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p4"
   },
   {
     "spell": 803631,
@@ -4105,8 +4153,13 @@
   {
     "spell": 805656,
     "clause": "Guaranteed to critically strike against Mechanicals.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805656 behaviour_crit_rate mechanical_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2e1"
   },
   {
     "spell": 807291,
@@ -4192,8 +4245,13 @@
   {
     "spell": 806627,
     "clause": "Can occur only once every 10 seconds.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806627 behaviour_internal_cooldown_gate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2p4"
   },
   {
     "spell": 806629,
@@ -4357,9 +4415,13 @@
     "clause": "While in your Mechsuit, damage dealt by your summons now has a $h% chance to grant you $707579q1 Scrap",
     "labels": [
       "807499 effect_value #0",
-      "807499 effect_value #2"
+      "807499 effect_value #2",
+      "807499 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2b1"
   },
   {
     "spell": 807499,
