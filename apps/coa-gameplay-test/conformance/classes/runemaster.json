@@ -638,8 +638,8 @@
       "tooltip": "Your |cffffffffRuneblade|r now has a $802661h% chance, and |cffffffffWarpdagger|r a $h% chance, to reset the cooldown of |cffffffffSmolder|r, and increase the damage of your next |cffffffffSmolder|r by $801512s1%.",
       "trigger": {
         "action": "cast",
-        "spell": 500562,
-        "target": "dummy"
+        "spell": 500287,
+        "target": "self"
       },
       "trigger_text": "and Warpdagger a $h% chance",
       "trigger_spell_text": "Warpdagger",
@@ -649,9 +649,13 @@
       "observe_metric": "aura_apply_count",
       "per_trigger": 1,
       "per_trigger_text": "a $h% chance",
+      "observe_note": "AscensionRunemasterSecondary.cpp:187-197 rolls ProcChance of 801511 (100) on every completed untriggered cast whose chain root is SPELL_WARPDAGGER 500287 (the class Warpdagger, AscensionRunemasterTravel.cpp:24) and AddAura(801512) on the caster",
+      "trial_attempts_factor": 2,
+      "trial_attempts_reason": "after a throw StartTravel replaces Warpdagger 500287 with its reactivation Warp 500587 (SetTemporarySpellReplacement, AscensionRunemasterTravel.cpp:145), so every second cast is the reactivation, not a counted 500287 cast: p02 read 137 counted casts of 273 attempts, each with one 801512 application",
       "caster_power": {
         "power": 0,
-        "value": 1480
+        "value": 1480,
+        "source": "precondition fixture: base mana 1480 (class file base_mana) before every Warpdagger, whose cost is 12% of base mana"
       },
       "attempt_auras": [
         {
