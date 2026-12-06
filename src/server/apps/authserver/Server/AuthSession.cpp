@@ -691,6 +691,12 @@ bool AuthSession::HandleLogonProof()
 
             LOG_ERROR("server.authserver", "'{}:{}' [AuthChallenge] Could not record the login of account {}",
                 GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
+            if (!_hwidActive)
+            {
+                SendLogonProofSuccess(M2);
+                return;
+            }
+
             ByteBuffer packet;
             packet << uint8(AUTH_LOGON_PROOF);
             packet << uint8(WOW_FAIL_DB_BUSY);
@@ -924,6 +930,12 @@ bool AuthSession::HandleReconnectProof()
 
             LOG_ERROR("server.authserver", "'{}:{}' [ReconnectProof] Could not record the login of account {}",
                 GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
+            if (!_hwidActive)
+            {
+                SendReconnectProofSuccess();
+                return;
+            }
+
             ByteBuffer packet;
             packet << uint8(AUTH_RECONNECT_PROOF);
             packet << uint8(WOW_FAIL_DB_BUSY);
