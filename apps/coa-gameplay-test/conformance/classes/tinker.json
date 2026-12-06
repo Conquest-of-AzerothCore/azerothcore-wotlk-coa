@@ -10437,6 +10437,201 @@
       "tolerance": 0.01,
       "wait_ms": 500,
       "crit_field_refresh": true
+    },
+    {
+      "spell": 680200,
+      "name": "Mechanical Synergy (Mechsuit: Laser Beam +15%)",
+      "kind": "hit_ratio",
+      "variant": "mechsuit_laser",
+      "label_suffix": "mechsuit_laser",
+      "quote": "Increases the damage of Sticky Bomb Explosion and Mechsuit abilities by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 807291,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "learn": [
+          680200
+        ]
+      },
+      "critical": false,
+      "trials": 32,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "680200 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s1), class mask word 0 134217728 = SpellFamilyFlags[0] 134217728 of Mechsuit: Laser Beam 807291 (Spell.dbc, maskscan): the Laser Beam hit at the dummy inside the suit (801384 and Scrap 100 set, spell penetration 823764).",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 681482,
+      "name": "Mechanical Synergy (Mechsuit: Laser Beam +30%)",
+      "kind": "hit_ratio",
+      "variant": "mechsuit_laser",
+      "label_suffix": "mechsuit_laser",
+      "quote": "Increases the damage of Sticky Bomb Explosion and Mechsuit abilities by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 807291,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "learn": [
+          681482
+        ]
+      },
+      "critical": false,
+      "trials": 32,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "681482 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 29 + 1 = 30% ($s1), class mask word 0 134217728 = SpellFamilyFlags[0] 134217728 of Mechsuit: Laser Beam 807291 (Spell.dbc, maskscan): the Laser Beam hit at the dummy inside the suit (801384 and Scrap 100 set, spell penetration 823764).",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (the pet casts Overclocked Smash every 5 sec: 4 hits in the 20 s aura)",
+      "kind": "metric_delta",
+      "variant": "smash_count",
+      "label_suffix": "smash_count",
+      "quote": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806782,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "after_at_least": 4,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806778 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 5000 triggering 806782, applied to the pet by 806757 Effect[2] for its 20000 ms: the dummy takes 806782 exactly 4 times (20000 / 5000) over the aura; a 10 s period would read 2 and a 2.5 s period 8.",
+      "after_at_most": 4
+    },
+    {
+      "spell": 504594,
+      "name": "Gear Grind (reaches 40 yd with Mechanical Enhancements: Dynamite modifiers apply)",
+      "kind": "metric_delta",
+      "variant": "dynamite_range_cast",
+      "label_suffix": "dynamite_range_cast",
+      "quote": "Scales with modifiers to Makeshift Dynamite.",
+      "observe_source": "680975 Gear Grind 504594 RangeIndex 4 = 30 yd (SpellRange.dbc); the Dynamite family flag is copied onto it (AscensionTinkerContracts.cpp:83-86) so Mechanical Enhancements 706632 Effect[1] SPELLMOD_RANGE +10 reaches it: a cast at 35 yd (transform 681245 set) is refused OUT_OF_RANGE (97) before and accepted after the learn.",
+      "expire_ms": 500,
+      "trigger_spell": 504594,
+      "gate_spell": 706632,
+      "target": "dummy",
+      "dummy_distance": 35,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 504594
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          681245,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
