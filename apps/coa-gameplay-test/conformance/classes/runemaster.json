@@ -2322,6 +2322,48 @@
         },
         "increments": true
       }
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (the damage ticks every 3 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $807819t1 sec",
+      "amplitude": [
+        807819,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 807819,
+      "on": "dummy",
+      "trigger_spell": 502838,
+      "trigger_target": "dummy",
+      "learn": [
+        807323,
+        502838
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ],
+        [
+          808089,
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 807323,
+          "target": "caster",
+          "wait_ms": 1700
+        }
+      ],
+      "window_ms": 15000,
+      "poll_ms": 10,
+      "observe_source": "807819 Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000 ms, DurationIndex 29 (12000 ms). Palm Sigil: Arcane 807323 is cast for real with the marker 808089, then Elemental Burst 502838 at the dummy; the ticks of 807819 on the dummy are read as game-time events."
     }
   ],
   "player_observations": [],
