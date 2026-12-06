@@ -18,7 +18,6 @@ constexpr std::array<Chapter, 4> Chapters = {{{525327, 525601}, {525363, 525516}
 constexpr uint32 TRANSCRIBING = 525609;
 constexpr uint32 SELECTED_CHAPTER = 524952;
 constexpr uint32 CHAPTER_FIRED = 525616;
-constexpr uint32 FROST_GLYPH_TALENT = 500309;
 constexpr uint32 WATER_TATTOO_ENERGIZE = 504679;
 
 bool IsWaterTattoo(uint32 id)
@@ -174,7 +173,7 @@ public:
         Player* player = spell->GetCaster()->ToPlayer();
         if (!player || player->getClass() != CLASS_SPIRIT_MAGE || !IsPrimordialBlast(spell->GetSpellInfo()->Id) ||
             miss != SPELL_MISS_NONE || !target || target == player || spell->GetScriptValue(WATER_TATTOO_ENERGIZE) ||
-            !player->HasSpell(FROST_GLYPH_TALENT) || !HoldsWaterTattoo(player))
+            !HoldsWaterTattoo(player))
             return;
         spell->SetScriptValue(WATER_TATTOO_ENERGIZE, 1);
         player->CastSpell(player, WATER_TATTOO_ENERGIZE, true);
