@@ -49,6 +49,9 @@
  *     the fight after a wipe); the 250 yard reach is estimated;
  *   - a curse is the vision 2118511 and one damage tier, as in the live logs;
  *     the vision itself lets its target see the shades;
+ *   - a curse skips players in a healer specialization while another player
+ *     within 100 yards is free of the vision; the live logs curse anyone
+ *     (user, round 15: healers cannot kill the shades);
  *   - the Shade of Jin'do neither swings nor casts Shadow Shock: in the CoA logs
  *     of 2026-08-02 and 2026-08-24 it only casts Seeking Shadow Bolts (2118556,
  *     4s, interruptible) over and over, while every 4s each player takes a
@@ -60,6 +63,8 @@
  *     cursed player's pets and guardians (tester, round 14).
  */
 
+#include "AscensionBossControlRolesPolicy.h"
+#include "AscensionSpecialization.h"
 #include "CreatureScript.h"
 #include "GameTime.h"
 #include "PassiveAI.h"
@@ -245,6 +250,25 @@ namespace
                 summon->CastSpell(me, SPELL_HEALING_STREAM, false);
             else if (summon->GetEntry() == NPC_SACRIFICED_TROLL)
                 DoZoneInCombat(summon);
+        }
+
+        static bool HealsBySpecialization(Unit const* unit)
+        {
+            Player const* player = unit->ToPlayer();
+            if (!player)
+                return false;
+            uint32 const specialization = GetAscensionActiveSpecialization(player);
+            auto const& healers = BossControlRoles::HealerSpecializations;
+            return std::find(healers.begin(), healers.end(), specialization) != healers.end();
+        }
+
+        Unit* DelusionsTarget()
+        {
+            DefaultTargetSelector uncursed(me, 100.0f, true, true, -int32(SPELL_DELUSIONS_VISION));
+            if (Unit* target = SelectTarget(SelectTargetMethod::Random, 0,
+                [&](Unit* unit) { return uncursed(unit) && !HealsBySpecialization(unit); }))
+                return target;
+            return SelectTarget(SelectTargetMethod::Random, 0, uncursed);
         }
 
         Unit* BrainwashTarget(Creature const* totem)
@@ -535,7 +559,7 @@ namespace
                 switch (eventId)
                 {
                     case EVENT_DELUSIONS:
-                        if (Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true, true, -int32(SPELL_DELUSIONS_VISION)))
+                        if (Unit* target = DelusionsTarget())
                         {
                             _target = target->GetGUID();
                             DoCast(target, SPELL_DELUSIONS);
