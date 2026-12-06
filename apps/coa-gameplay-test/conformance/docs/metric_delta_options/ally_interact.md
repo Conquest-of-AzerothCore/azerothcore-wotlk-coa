@@ -20,11 +20,15 @@ the interaction distance of the creature with `ally_offsets`, so the step does n
 - `{"entry": N, "aura": A}` (aura read, ADR 1516): `cast_in_before: true` and the ally's `aura` or `aura_apply_count`
   of `A`. The before phase is the ungrouped control: the ally leaves the caster's group (`leave_group`), the caster
   casts the trigger and the ally interacts; the after phase groups the ally again (`group`) and repeats. Each
-  interaction waits the trigger's DBC cast time plus 1500 ms after the cast.
+  interaction waits the trigger's DBC cast time plus 1500 ms after the cast. The aura form may read a state of the
+  ally instead (ADR 1591, provisional): `run_speed_rate` without fields, for an aura `A` whose effect is that state.
 
 - `{"entry": N, "vehicle": true}` (vehicle, ADR 1585, provisional): the aura form's ungrouped control and grouped
   treatment, reading the ally's `vehicle_base_entry` without fields (the entry of the vehicle it rides, 0 on foot;
-  evidence class `state`, promised by "enter", "vehicle" or "ride").
+  evidence class `state`, promised by "enter", "vehicle" or "ride"). It may instead read a packet the server sent the
+  ally's session (ADR 1597, provisional): `server_packets` with `{"opcode"}` (the cumulative count) or
+  `server_packet_u32` with `{"opcode", "offset"}` (a field of the last one, -1 when none came), such as the
+  SMSG_PET_SPELLS action bar a seated passenger receives.
 
 - Repeats (ADR 1561, provisional): the aura form takes `"interactions": n` (2 to 5). In each phase, after the first
   interaction, each repeat waits 1500 ms, removes `A` from the ally and interacts again, so an accepted repeat would
@@ -47,3 +51,11 @@ ungrouped, 1 grouped, in both runs.
 
 Tinker (ADR 1585): Battle Turret X-13 504680 `ally_enters` (claim 66, "Allies can enter the turret"): the ally
 interacts with 457772 (VehicleId 116); `vehicle_base_entry` 0 ungrouped, 457772 grouped, in both runs.
+
+Tinker (ADR 1597): Battle Turret X-13 504680 `turret_abilities_sent` and `turret_ability_1` to `turret_ability_4`
+(claim 66, "giving them access to unique abilities"): the seated ally receives one SMSG_PET_SPELLS (377), whose slots
+1 to 4 hold 503600, 503604, 503606 and 503602 (creature_template_spell of 457772); none ungrouped, in both runs.
+
+Tinker (ADR 1591): Charged Battery 570716 `battery_speed`, `battery_held`, `battery_gone` (claim 395, "Movement speed
+increased by $s1% for $d."): the ally's `run_speed_rate` reads 1.0 ungrouped and, grouped, 1.3 at 3000 ms and 11000 ms
+after the interaction, then 1.1 at 13500 ms (570716 gone, the station's Depleting Battery 560774 back), in both runs.

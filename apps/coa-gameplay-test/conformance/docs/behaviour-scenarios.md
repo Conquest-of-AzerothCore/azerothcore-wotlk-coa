@@ -1875,6 +1875,10 @@ Chains 704987: "increased by $s2% on Humanoids"); the entry author cites the ent
 `multiplier` judges the mean hit against that share of the tooltip figure, for a script that splits the figure over
 several hits (0.5 for two hits per leap); `contract_note` adds the reason to the scenario contract (Houndmaster
 705450 `one_leap`: one cast, one hound, one leap, a window under the 20 s auto-leap).
+`creature_cast: true` (ADR 1594, provisional; with `caster_entry`, without `multiplier`) leaves the class file's
+`known_auras` out of the reference and measured models, for a hit cast by a creature: a class tuning aura modifies
+only the damage the player is credited with (Tinker M-5-1). Spider Bomb 500535 `bomb_hit` (801982 by 226012, 291) and
+Firepot Drone 500600 `drone_hit` (500601 by 226112, 221).
 
 `normalized_value: true` (ADR 0762, with `value_spell` and `value_effect`) models a strike with one
 SPELL_EFFECT_NORMALIZED_WEAPON_DMG and no school damage effect: the hand's weapon roll plus attack power / 14 x its
@@ -2550,6 +2554,11 @@ health against Soul Harvest 573050 hits (`ratio_to_metric` increments).
 A `strike` may set `melee_hit_bonus: true` (ADR 1471): the striker fixture carries `melee_hit_bonus` 100, so its
 melee-class strikes skip the miss roll (`spell_hit_bonus` 100 does not reach a melee spell's miss chance). Agitation
 705969: three strikes at a caster with dodge 100 must all reach the dodge roll.
+A `strike` may name `actors` (ADR 1592, provisional), distinct `ally_arm` allies struck instead of the caster: with
+`after_trigger_ms`, in the after phase only, each set to `health` of `max_health` right before the strikes; the before
+phase only sets their health (no `in_before`, `owned_entry`, `attack_after` or `dx`). Auto Resuscitation Device 520445
+`rescue_heal` (claim 99): ally (device) and ally2 (none) at 500 of 10000 struck by 41394, 4500 and 0; Cybernetic
+807748 `shield_cap_absorb` (claim 435): 41394 at ally2, absorbed 0 without the talent and 1000 (the 10% cap) with it.
 A `script_hit` entry may name `strike_owned_entry`: the striker casts `strike_spell` at that owned creature in the
 treatment arm only, after the arm's casts and one `settle_ms`, while the control arm waits the same time unstruck, so
 `control_casts` may repeat the casts (Raise: Abomination 500335: the cloud fires when the Abomination is attacked).
@@ -2777,8 +2786,13 @@ Options with a module:
   gate learn, through the named point `phase_steps` (ADR 0690)
 - [`moving_before_trigger`](metric_delta_options/moving_before_trigger.md): the caster's movement flag held from each
   trigger cast to the reading after it (ADR 0731)
+- [`airborne_before_reading`](metric_delta_options/airborne_before_reading.md): the caster's falling flag set, then
+  cleared, right before each judged reading, so the server sees it airborne and then landed (ADR 1593, provisional)
 - [`relocate_during_wait`](metric_delta_options/relocate_during_wait.md): the caster moved back and forth at fixed
   intervals after each trigger cast, through the named point `after_trigger_steps` (ADR 0993)
+- [`target_health_refresh`](metric_delta_options/target_health_refresh.md): the dummy's health set back to a percent
+  of its maximum at fixed intervals after each trigger cast, so a long reading outlasts the spell's own damage to it
+  (ADR 1596, provisional)
 - [`teleport_site`](metric_delta_options/teleport_site.md): the caster teleported once, right after the base steps,
   to cited coordinates, such as a flying area for a flight form (ADR 1474, provisional)
 - [`submerge_arms`](metric_delta_options/submerge_arms.md): pairs `teleport_site` at surface water with an identical

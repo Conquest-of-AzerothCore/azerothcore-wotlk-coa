@@ -13502,6 +13502,44 @@ class ScriptHitMultiplierTests(unittest.TestCase):
             behaviour_scenario(load_fixture_class_file(23), {**self.entry('one_disease'), 'multiplier': 0})
 
 
+class ScriptHitCreatureCastTests(unittest.TestCase):
+    def entry(self) -> dict:
+        return next(entry for entry in load_class_file(28)['behaviours']
+                    if entry['spell'] == 500535 and entry.get('label_suffix') == 'bomb_hit')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_a_creature_cast_hit_leaves_the_class_known_auras_out_of_the_model(self):
+        from hits import reference_script_hit_model
+        class_file = load_class_file(28)
+        _, [expectation] = behaviour_scenario(class_file, self.entry())
+        self.assertTrue(expectation.model['creature_cast'])
+        self.assertEqual(expectation.model['modifiers'], [])
+        self.assertIn('a creature-cast hit', expectation.rule)
+        credited = reference_script_hit_model(class_file, 500535, 801982, unresisted=True, hit_effect=0,
+                                              level_points=True)
+        self.assertEqual([modifier.spell_id for modifier in credited.modifiers], [887016])
+        self.assertLess(credited.mean, expectation.model['reference']['mean'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_measured_model_ignores_a_measured_known_aura_for_a_creature_cast_hit(self):
+        from hits import known_aura_label, measured_hit_model
+        class_file = load_class_file(28)
+        _, [expectation] = behaviour_scenario(class_file, self.entry())
+        measured = {**class_file['reference_stats'], known_aura_label(887016): 1.0}
+        for label in expectation.model['measurements'].values():
+            measured.setdefault(label, 60.0 if 'view_level' in label else 0.0)
+        model = measured_hit_model(class_file, expectation, measured)
+        self.assertEqual(model.modifiers, ())
+        self.assertEqual(model.mean, expectation.model['reference']['mean'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_creature_cast_needs_a_caster_entry_no_multiplier_and_a_boolean(self):
+        for changes in ({'caster_entry': None}, {'multiplier': 1.25}, {'creature_cast': 1}):
+            entry = {key: value for key, value in {**self.entry(), **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), entry)
+
+
 class MetricDeltaItemTests(unittest.TestCase):
     def entry(self) -> dict:
         return next(entry for entry in load_fixture_class_file(23)['behaviours']
@@ -13749,6 +13787,44 @@ class MetricDeltaGameTimeTests(unittest.TestCase):
 def cycle_one_entry(spell: int, suffix: str) -> dict:
     return next(entry for entry in load_fixture_class_file(23)['behaviours']
                 if entry['spell'] == spell and entry.get('label_suffix') == suffix)
+
+
+def rescue_entry() -> dict:
+    return next(entry for entry in load_class_file(28)['behaviours']
+                if entry['spell'] == 520445 and entry.get('label_suffix') == 'rescue_heal')
+
+
+class AllyStrikeTests(unittest.TestCase):
+    def test_strike_actors_are_distinct_allies_struck_after_the_trigger_only(self):
+        base = {'spell': 41394, 'health': 500, 'max_health': 10000, 'after_trigger_ms': 2000}
+        self.assertEqual(metric_delta_strike({**base, 'actors': ['ally', 'ally2']}).actors, ('ally', 'ally2'))
+        self.assertEqual(metric_delta_strike(base).actors, ())
+        for changes in ({'actors': []}, {'actors': ['ally', 'ally']}, {'actors': ['caster']}, {'actors': 'ally'},
+                        {'actors': ['ally'], 'after_trigger_ms': None}, {'actors': ['ally'], 'owned_entry': 50068},
+                        {'actors': ['ally'], 'attack_after': True}, {'actors': ['ally'], 'dx': 5.0}):
+            raw = {key: value for key, value in {**base, **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                metric_delta_strike(raw)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_allies_are_struck_in_the_after_phase_and_only_set_in_the_before_phase(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(28), rescue_entry())
+        steps = run.validate(scenario)['steps']
+        before = first_index(steps, label=expectation.model['before_label'])
+        strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['actor'] == 'striker']
+        self.assertEqual([steps[index]['target'] for index in strikes], ['ally', 'ally2'])
+        self.assertTrue(all(index > before for index in strikes))
+        self.assertLess(first_index(steps, action='cast', actor=CASTER, spell=520445), strikes[0])
+        health = [(index, step['actor']) for index, step in enumerate(steps) if step['action'] == 'set_health']
+        self.assertEqual([actor for _, actor in health], ['ally', 'ally2', 'ally', 'ally2'])
+        self.assertTrue(health[1][0] < before < health[2][0])
+        self.assertIn('The strikes land on ally, ally2 instead of the caster', scenario['contract'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_struck_actors_must_be_ally_arm_allies(self):
+        entry = rescue_entry()
+        with self.assertRaisesRegex(ValueError, 'ally2'):
+            behaviour_scenario(load_class_file(28), {**entry, 'ally_arm': {'allies': 1}})
 
 
 class OwnedCreatureStrikeTests(unittest.TestCase):

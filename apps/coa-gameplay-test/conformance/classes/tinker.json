@@ -5758,6 +5758,132 @@
       "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051 (DurationIndex 9 = 30000 ms); its sGossipHello charges a grouped interacting player (Charged Battery 570716) only when used.insert(guid) succeeds (AscensionTinkerSummons.cpp:623-642): once per player per station. The ally 3 yd from the station interacts twice per phase, 570716 removed before the second try: ungrouped (before phase) 0 applications, grouped (after phase) 1, not 2. The phases are 30500 ms apart so the before phase's station is gone."
     },
     {
+      "spell": 570716,
+      "name": "Battery Recharge Station (the station's charge gives the ally +30% movement speed)",
+      "kind": "metric_delta",
+      "variant": "battery_speed",
+      "label_suffix": "battery_speed",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "tolerance": 0.001,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "Charged Battery 570716 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 29 + 1 = 30 ($s1; Spell.dbc 4e4ed9ba). The Battery Recharge Station 506051 (805308 Effect[1]) casts it on a grouped player who interacts with it, after removing Depleting Battery 560774 (sGossipHello, AscensionTinkerSummons.cpp:623-642). Control: the ally 3 yd away leaves the group and interacts: the station refuses it (creator or raid member only) and its run_speed_rate stays 1.0. Treatment: grouped again, it interacts and reads 1.3 (1.0 x 1.30) 3000 ms later."
+    },
+    {
+      "spell": 570716,
+      "name": "Battery Recharge Station (Charged Battery lasts 12 sec: still +30% 11000 ms after the charge)",
+      "kind": "metric_delta",
+      "variant": "battery_held",
+      "label_suffix": "battery_held",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "tolerance": 0.001,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "570716 DurationIndex 29 = 12000 ms (SpellDuration.dbc, $d). The grouped ally's run_speed_rate still reads 1.3 11000 ms after its interaction (0.917 of $d, inside the 10% before the end); the ungrouped control reads 1.0."
+    },
+    {
+      "spell": 570716,
+      "name": "Battery Recharge Station (Charged Battery lasts 12 sec: the +30% is gone 13500 ms after the charge)",
+      "kind": "metric_delta",
+      "variant": "battery_gone",
+      "label_suffix": "battery_gone",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "tolerance": 0.001,
+      "wait_ms": 13500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "570716 DurationIndex 29 = 12000 ms (SpellDuration.dbc, $d). 13500 ms after the interaction (1.125 of $d) the +30% is gone: the station, alive for 30000 ms (805308 DurationIndex 9), pulses every 1000 ms and gives Depleting Battery 560774 (+10%, BasePoints 9 + 1) to a grouped ally without 570716 or 560774 (AscensionTinkerSummons.cpp:546,615-618), so the ally reads 1.1, not 1.3; the ungrouped control reads 1.0."
+    },
+    {
       "spell": 524834,
       "name": "Beacon Charging (Repair Shot on a Beacon overcharges it)",
       "kind": "metric_delta",
@@ -6253,6 +6379,177 @@
       "observe_source": "500236 Effects 0-2 each summon creature 226312 (SUMMON_TYPE 61): no Deathball owned before the cast, three owned 300 ms after it (count only; the line, speed ramp and explosion are other clauses)."
     },
     {
+      "spell": 500236,
+      "name": "Deathball (each ball explodes on contact with an enemy on its line)",
+      "kind": "metric_delta",
+      "variant": "deathball_contact",
+      "label_suffix": "deathball_contact",
+      "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806074,
+        "caster_entry": 226312,
+        "target": "dummy"
+      },
+      "measure_actor": "caster",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 8,
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Placed dummy area1 at (6, 8) on the roll line; the primary dummy at (20, 0) stands 8 yd off it. AscensionTinkerSummons.cpp:524-531: every 200 ms a 226312 explodes when Nearby(me, 2) holds a unit the owner can attack, casting 806074 at each enemy within its radius (:396-411) and despawning. Uncast 0 on both; 800 ms after the cast area1 has taken 806074 from the balls (caster_entry 226312) once per ball, 3, and the off-line dummy 0."
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (explosion amount, lowest hit)",
+      "kind": "metric_delta",
+      "variant": "deathball_amount_min",
+      "label_suffix": "deathball_amount_min",
+      "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 806074,
+        "caster_entry": 226312,
+        "target": "dummy"
+      },
+      "measure_actor": "caster",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 8,
+            "before_expected": 0,
+            "expected": 1267,
+            "tolerance": 33
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Amount per hit: 806074 EffectBasePoints 1025, DieSides 4, RealPointsPerLevel 2.1 (m1 + ppl1 = 1026..1029 + 126 at level 60) + 0.35 x RAP 236 (the caster's ranged_attack_power read, probe k5) = 1234.6..1237.6, times GetData(3)/1000 = 1 + travelled/40 (AscensionTinkerAbilities.cpp:412-414, AscensionTinkerSummons.cpp:384-385): every ball explodes at its first 200 ms check, after at most 2.5 yd, so the factor lies in [1.0, 1.0625] and each hit in [1234, 1300] (1267 +- 33). The hit is cast by the creature (Cast(me, ...)), so the class tuning aura 887016 (-20%, player-credited only, M-5-1) does not apply: with it every hit would be at most 1315 x 0.8 = 1052. Uncast 0."
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (explosion amount, highest hit)",
+      "kind": "metric_delta",
+      "variant": "deathball_amount_max",
+      "label_suffix": "deathball_amount_max",
+      "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 806074,
+        "caster_entry": 226312,
+        "target": "dummy"
+      },
+      "measure_actor": "caster",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 8,
+            "before_expected": 0,
+            "expected": 1267,
+            "tolerance": 33
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Same model as deathball_amount_min, read on the highest of the three hits: [1234, 1300], no 887016 (creature-cast). Uncast 0."
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (no enemy on the line: the three balls keep rolling)",
+      "kind": "metric_delta",
+      "variant": "deathball_side_control",
+      "label_suffix": "deathball_side_control",
+      "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 226312
+      },
+      "measure_actor": "caster",
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Control of deathball_contact: the dummy at (8, 0) lies 8 yd off the roll line, so no ball comes within reach of an enemy and the three balls still exist 800 ms after the cast (0 uncast)."
+    },
+    {
       "spell": 801718,
       "name": "Deploy Blast Mine (lasts 60 sec)",
       "kind": "metric_delta",
@@ -6433,6 +6730,54 @@
     },
     {
       "spell": 807846,
+      "name": "Control Mechanical (the charm holds a Mechanical for up to 5 min)",
+      "kind": "metric_delta",
+      "variant": "control_lasts",
+      "label_suffix": "control_lasts",
+      "quote": "forcing them to do your bidding for up to $d (8 sec vs players).",
+      "trigger_spell": 807846,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807846
+      },
+      "target_health_refresh": {
+        "every_ms": 60000,
+        "count": 4,
+        "pct": 100
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 36000,
+      "expiry_wait_ms": 45000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          273000,
+          300000
+        ],
+        "expired": [
+          306000,
+          333000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807846 DurationIndex 5 = 300000 ms ($d = 5 min), CastingTimeIndex 14 = 3000 ms: the charm lands about 3000 ms after the cast and ends about 303000 ms after it. Uncast control 0; after the cast the dummy holds 807846 inside game time [273000, 300000] ms (at least 90% of $d after the landing) and no longer inside [306000, 333000] ms (past $d, at most 110% of it). Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT takes 2% of the dummy's maximum health every 3000 ms and would kill it at about 150 s, so target_health_refresh sets the dummy back to full health every 60000 ms, 4 times (a precondition fixture; at most 81000 ms pass between the last refresh and the last reading, 54% of its health). The 8 sec versus players half needs a Mechanical enemy player and is not read. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 807846,
       "name": "Control Mechanical (short-circuit every 3 sec)",
       "kind": "metric_delta",
       "variant": "control_period",
@@ -6462,6 +6807,43 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "807846 Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT EffectAmplitude 3000 ($t3 = 3 sec): the charm's third effect period on the dummy. The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (one short-circuit tick deals 2% of the Mechanical's maximum health)",
+      "kind": "metric_delta",
+      "variant": "short_circuit_share",
+      "label_suffix": "short_circuit_share",
+      "quote": "taking $s3% of its maximum health as Nature damage every $t3 sec.",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807846,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {},
+        "actor": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.02,
+      "tolerance": 0.0001,
+      "wait_ms": 7500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT BasePoints 1 + 1 = 2 ($s3; Spell.dbc 4e4ed9ba), EffectAmplitude 3000 ($t3), Nature: each tick deals 2% of the target's maximum health (Unit::CountPctFromMaxHealth). The cast takes 3000 ms (SpellCastTimes 14), so the aura starts about 3000 ms after the cast and ticks first about 6000 ms after it; the reading at 7500 ms holds exactly that one tick (the next comes at 9000 ms). The caster's spell_damage_total of 807846 on the dummy is divided by the dummy's max_health read right after it: 0 uncast, 0.02 after the cast. Spell penetration 823764 on the caster."
     },
     {
       "spell": 502564,
@@ -7179,6 +7561,71 @@
         "allies": 1
       },
       "expected_source": "520445 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $d); CastingTimeIndex 16 = 1500 ms, so the aura starts at game time 1500 ms after the cast. Uncast control 0; present at 90% of the duration (19500 ms) up to just before its end (21400 ms), absent from 110% (23500 ms)."
+    },
+    {
+      "spell": 520445,
+      "name": "Auto Resuscitation Device (a lethal strike heals the ally for 50% of its maximum health instead)",
+      "kind": "metric_delta",
+      "variant": "rescue_heal",
+      "label_suffix": "rescue_heal",
+      "quote": "When the target would otherwise die, they are instead healed for $524780s1% of their maximum health.",
+      "learn": [
+        520445
+      ],
+      "trigger_spell": 520445,
+      "target": "ally",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 4500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "strike": {
+        "spell": 41394,
+        "health": 500,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 2000,
+        "actors": [
+          "ally",
+          "ally2"
+        ]
+      },
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 500,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 carries no device: the same 1100 Holy strike (41394 BasePoints 1099 + 1) at 500 of 10000 health kills it (control)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 887016
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the ally is a Tinker player (class file player fixture) and carries the class tuning aura 887016, whose Effect[2] (aura 136, BasePoints -1 + 1 + int(-0.4 x 50) = -20) lowers the healing it does, its own 524780 included"
+          }
+        ]
+      },
+      "observe_source": "520445 applies a SCHOOL_ABSORB aura on the ally (1500 ms cast, CastingTimeIndex 16). Its script absorbs a hit that would kill the target, then makes the target cast 524780 on itself (HEAL_PCT, BasePoints 49 + 1 = 50% of maximum health, SPELL_ATTR2_CANT_CRIT) and removes the device (AscensionTinkerAuras.cpp:186-216). The heal is credited to the ally, a Tinker player carrying the class tuning aura 887016 (-20% healing done, M-5-1 player-credited rule): 50% x 10000 x 0.8 = 4000. Both allies are set to 500 of 10000 health and struck once with 41394 (1100 Holy) 2000 ms after the device cast: the ally with the device reads 500 + 4000 = 4500, ally2 without it dies (health 0). Before phase: no device and no strike, both at 500."
     },
     {
       "spell": 505327,
@@ -10824,6 +11271,59 @@
     },
     {
       "kind": "metric_delta",
+      "spell": 807748,
+      "name": "Cybernetic: Stim shield capped at 10% of maximum health (a strike at ally2 is absorbed up to 1000)",
+      "variant": "shield_cap_absorb",
+      "label_suffix": "shield_cap_absorb",
+      "quote": "Up to 10% of their maximum health.",
+      "trigger_spell": 681298,
+      "gate_spell": 807748,
+      "learn": [
+        681298
+      ],
+      "setup_casts": [
+        653239
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "player_spell_power": 20000,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 1000,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "Same setup as shield_cap: Stim Augmentation 653239 on the gun, Zap! 681298 at the ally, 20000 spell power, ally and ally2 at 5000 of 10000 health; ally2 is the Stim target that is not the Zap! target, where the 50% share of the Stim heal exceeds the 10% cap. In the treatment phase (807748 learned) a striker hits ally2 once with Light of the Naaru 41394 (1100 Holy, more than the cap) 2000 ms after the Zap! cast; ally2's absorbed amount of it (spell_absorb_total) is 0 without the talent and 1000 = 10% x 10000 with it: the shield 653283 absorbs no more than the cap (AscensionTinkerAugmentationTalents.cpp:216-226, 253).",
+      "strike": {
+        "spell": 41394,
+        "health": 5000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 2000,
+        "actors": [
+          "ally2"
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
       "spell": 801821,
       "name": "Augmentor: ranged haste with Piercing active",
       "variant": "piercing",
@@ -14169,6 +14669,100 @@
       ]
     },
     {
+      "spell": 801389,
+      "name": "Mechsuit: Activate Jets (no blast while the caster never falls)",
+      "kind": "metric_delta",
+      "variant": "landing_no_fall",
+      "label_suffix": "landing_no_fall",
+      "quote": "When you hit the ground you blast nearby enemies",
+      "trigger_spell": 801389,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801390,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same suit, Scrap, penetration and dummy as landing_blast, without the falling flag fixture: 801389 is cast in the after phase and 2000 ms pass (eight 250 ms ticks of Effect[2]); the tick casts Jet Exhaust 801390 only after a tick saw the caster airborne (AscensionTinkerAuras.cpp:166-176), so the dummy takes 0 hits of 801390 in both phases: the landing_blast hit comes from the landing, not from the cast."
+    },
+    {
+      "spell": 801389,
+      "name": "Mechsuit: Activate Jets (the landing blasts a nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "landing_blast",
+      "label_suffix": "landing_blast",
+      "quote": "When you hit the ground you blast nearby enemies",
+      "trigger_spell": 801389,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801390,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "airborne_before_reading": {
+        "airborne_ms": 750,
+        "landed_ms": 750
+      },
+      "observe_source": "801389 Effect[2] aura 23 PERIODIC_TRIGGER_SPELL, EffectAmplitude 250. Its tick (AscensionTinkerAuras.cpp:166-176) marks the aura airborne while the player has MOVEMENTFLAG_FALLING or FALLING_FAR, and on the first tick after that without the flag casts Jet Exhaust 801390 (Effect[0] SCHOOL_DAMAGE, TARGET_UNIT_DEST_AREA_ENEMY, radius index 32 = 12 yd) and removes the aura. The socketless harness session sends no client fall, so the falling flag is a precondition fixture (set_moving falling 750 ms, cleared, 750 ms more: three ticks airborne, three landed). In the suit (Scrap 100, Mechsuit 801384), spell penetration 823764 on. Dummy 5 yd away. Control: the same airborne and landed fixture without 801389: 0 hits of 801390; after the 801389 cast: 1 hit."
+    },
+    {
       "spell": 802052,
       "kind": "metric_delta",
       "variant": "redirect_factory",
@@ -14692,6 +15286,398 @@
         "increments": true,
         "zero_base_before": true
       }
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (one barrage at one dummy heals the pet once within 300 ms of its hit)",
+      "kind": "metric_delta",
+      "variant": "sst_heal_2300",
+      "label_suffix": "sst_heal_2300",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). One Hyperblast Barrage 500249 at one dummy (10 yd): 2300 ms after the cast step (300 ms after its hit) the pet has one heal of 561267 (uncast 0).",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (one barrage energizes the pet once within 300 ms of its hit)",
+      "kind": "metric_delta",
+      "variant": "sst_energize_2300",
+      "label_suffix": "sst_energize_2300",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). Same barrage: 2300 ms after the cast step the pet has one energize of 561267 (uncast 0).",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (no Sticky Bomb explosion inside the 300 ms window)",
+      "kind": "metric_delta",
+      "variant": "sst_bomb_2300",
+      "label_suffix": "sst_bomb_2300",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801009
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). Same barrage: no Sticky Bomb Explosion 801009 by 2300 ms, so a second heal there would have no second event.",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the barrage and its bomb explosion 3 sec later heal the pet twice)",
+      "kind": "metric_delta",
+      "variant": "sst_heal_5600",
+      "label_suffix": "sst_heal_5600",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 2,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). Same barrage read at 5600 ms: the barrage hit (about 2000 ms) and the 801009 explosion (about 5000 ms) are two events more than 1 s apart, both allowed: 2 heals.",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the barrage's bomb explodes once by 5.6 sec)",
+      "kind": "metric_delta",
+      "variant": "sst_bomb_5600",
+      "label_suffix": "sst_bomb_5600",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801009
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). Same barrage read at 5600 ms: one Sticky Bomb Explosion 801009 (the second event of sst_heal_5600).",
+      "cast_in_before": false,
+      "setup_in_before": true
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (one barrage on three dummies heals the pet once, cast_in_before false)",
+      "kind": "metric_delta",
+      "variant": "sst_heal_three",
+      "label_suffix": "sst_heal_three",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Hyperblast Barrage 500249 has CastingTimeIndex 5 = 2000 ms and no missile speed, so its hit lands about 2000 ms after the cast step and its lesser Sticky Bomb 504667 (applied by Effect[1] on the hit; Amplitude 3000) explodes as 801009 about 5000 ms after it; the reading times count from the cast step (the D-240b times 300 / 3600 / 1200 ms were mid-cast; probes l1/l2, verdicts/l-probes). The lot-i5 barrage at three dummies (9, 10, 11 yd), one hit instant with three damage events: one heal of 561267 at 3200 ms (1200 ms after the hit; uncast 0).",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "area_dummies": [
+        9,
+        11
+      ]
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (control: one Scrap Shot heals the pet once)",
+      "kind": "metric_delta",
+      "variant": "sst_scrap_control",
+      "label_suffix": "sst_scrap_control",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500549,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 1,
+      "observe_source": "Self-Sustaining Technology 705817 'Each of these effects can only occur once per sec' (D-240b): cast_in_before false and setup_in_before, so ZIGGI-6K 524840 is summoned in both phases and only the treatment phase casts. Control: one Scrap Shot 500549 (CastingTimeIndex 19 = 2500 ms, Speed 50: about 2700 ms to the dummy) instead of the barrage heals the pet once at 3000 ms (uncast 0).",
+      "cast_in_before": false,
+      "setup_in_before": true
     },
     {
       "spell": 801801,
@@ -25540,6 +26526,77 @@
       "label_suffix": "drone_radius"
     },
     {
+      "spell": 500535,
+      "name": "Build: Spider Bomb (the explosion 801982 cast by the bomb deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "bomb_hit",
+      "label_suffix": "bomb_hit",
+      "quote": "detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage",
+      "hit_spell": 801982,
+      "hit_effect": 0,
+      "learn": [
+        500535
+      ],
+      "casts": [
+        [
+          500535,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 16,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 9000,
+      "dummy_distance": 20,
+      "caster_entry": 226012,
+      "level_points": true,
+      "creature_cast": true,
+      "observe_source": "500535 tooltip ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18}: the Spider Bomb 226012 runs to the dummy 20 yd away and casts Spider Bomb Explosion 801982 (Effect[0] SCHOOL_DAMAGE BasePoints 28, die 1, RealPointsPerLevel 4.5, BaseLevel 11, Fire). The hit is cast by the creature, so the Tinker tuning aura 887016 is left out of the model (M-5-1: it modifies only player-credited damage); spell penetration 823764 on the caster. Lot L-OTH f1 read a mean of 291 against the tooltip mean 291.98."
+    },
+    {
+      "spell": 500600,
+      "name": "Build: Firepot Drone (the bomb 500601 cast by the drone deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "drone_hit",
+      "label_suffix": "drone_hit",
+      "quote": "dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage",
+      "hit_spell": 500601,
+      "hit_effect": 0,
+      "learn": [
+        500600
+      ],
+      "casts": [
+        [
+          500600,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 16,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 8000,
+      "dummy_distance": 10,
+      "caster_entry": 226112,
+      "creature_cast": true,
+      "observe_source": "500600 tooltip ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45}: the Firepot Drone 226112 flies to the dummy 10 yd away and its bomb Firepot 500601 (Effect[0] SCHOOL_DAMAGE BasePoints 181, die 1, Fire) strikes it. The hit is cast by the creature, so the Tinker tuning aura 887016 is left out of the model (M-5-1); spell penetration 823764 on the caster. Lot L-OTH f1 read a mean of 221 against the tooltip mean 221.01."
+    },
+    {
       "spell": 807197,
       "name": "Discombobulate! damage_ends",
       "kind": "metric_delta",
@@ -27642,6 +28699,230 @@
         "vehicle": true
       },
       "observe_source": "Build: Battle Turret X-13 504680 summons 457772 (Effect 28, MiscValue 457772), a creature with VehicleId 116 and the device AI npc_ascension_tinker_device. Its sGossipHello (AscensionTinkerSummons.cpp:623-633) lets a living player within 5 yd who is the creator or in the creator's raid enter the vehicle (Player::EnterVehicle). The ally stands 3 yd from the caster. Control: the ally leaves the group, the caster builds the turret and the ally interacts: vehicle_base_entry 0. Treatment: the ally is grouped again and interacts with the turret: vehicle_base_entry 457772. The voiding of refused casts excepts two background casts that fail with SPELL_FAILED_DONT_REPORT (27) in prove f2: Self-Sustaining Technology 707698 (as in the 805308 interact_once entry) and the X-13 field 524935 the vehicle casts on nearby devices every tick (AscensionTinkerSummons.cpp:595-601)."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally receives the turret's action bar)",
+      "kind": "metric_delta",
+      "variant": "turret_abilities_sent",
+      "label_suffix": "turret_abilities_sent",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 377
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). The ally's count of SMSG_PET_SPELLS: 0 in the ungrouped control (no seat), 1 once seated."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally's action bar slot 1 is Z-9001 Round)",
+      "kind": "metric_delta",
+      "variant": "turret_ability_1",
+      "label_suffix": "turret_ability_1",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 377,
+        "offset": 18
+      },
+      "before_expected": -1,
+      "expected": 134721328,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). Slot 1 (offset 18) of the last SMSG_PET_SPELLS the ally received: -1 in the ungrouped control (no packet), 134721328 = 503600 Z-9001 Round | (8 << 24) once seated."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally's action bar slot 2 is Frozen Core Round)",
+      "kind": "metric_delta",
+      "variant": "turret_ability_2",
+      "label_suffix": "turret_ability_2",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 377,
+        "offset": 22
+      },
+      "before_expected": -1,
+      "expected": 151498548,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). Slot 2 (offset 22) of the last SMSG_PET_SPELLS the ally received: -1 in the ungrouped control (no packet), 151498548 = 503604 Frozen Core Round | (9 << 24) once seated."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally's action bar slot 3 is Blowin' off Steam)",
+      "kind": "metric_delta",
+      "variant": "turret_ability_3",
+      "label_suffix": "turret_ability_3",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 377,
+        "offset": 26
+      },
+      "before_expected": -1,
+      "expected": 168275766,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). Slot 3 (offset 26) of the last SMSG_PET_SPELLS the ally received: -1 in the ungrouped control (no packet), 168275766 = 503606 Blowin' off Steam | (10 << 24) once seated."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally's action bar slot 4 is Battery Round)",
+      "kind": "metric_delta",
+      "variant": "turret_ability_4",
+      "label_suffix": "turret_ability_4",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 377,
+        "offset": 30
+      },
+      "before_expected": -1,
+      "expected": 185052978,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). Slot 4 (offset 30) of the last SMSG_PET_SPELLS the ally received: -1 in the ungrouped control (no packet), 185052978 = 503602 Battery Round | (11 << 24) once seated."
     },
     {
       "spell": 804673,

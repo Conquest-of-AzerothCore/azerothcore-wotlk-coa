@@ -320,6 +320,27 @@ class VehicleTests(unittest.TestCase):
                 behaviour_scenario(load_class_file(28), changed(vehicle_entry(), **changes))
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_vehicle_form_reads_a_packet_the_ally_received(self):
+        for changes, words in (({'metric': 'server_packets', 'fields': {'opcode': 377}}, 'cumulative count'),
+                               ({'metric': 'server_packet_u32', 'fields': {'opcode': 377, 'offset': 18}},
+                                'a field of the last one')):
+            with self.subTest(changes=changes):
+                scenario, [expectation] = behaviour_scenario(load_class_file(28), changed(vehicle_entry(), **changes))
+                read = next(step for step in run.validate(scenario)['steps']
+                            if step.get('label') == expectation.model['after_label'])
+                self.assertEqual((read['actor'], read['metric'], read['opcode']), ('ally', changes['metric'], 377))
+                self.assertIn(words, scenario['contract'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_a_packet_read_needs_an_opcode_and_only_its_own_fields(self):
+        for changes in ({'metric': 'server_packets', 'fields': {}},
+                        {'metric': 'server_packets', 'fields': {'opcode': 377, 'offset': 18}},
+                        {'metric': 'server_packet_u16', 'fields': {'opcode': 377}},
+                        {'metric': 'server_packet_u32', 'fields': {'opcode': 377, 'row': 1}}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), changed(vehicle_entry(), **changes))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
     def test_riding_only_when_grouped_passes_and_riding_ungrouped_alerts(self):
         _, [expectation] = behaviour_scenario(load_class_file(28), vehicle_entry())
         before, after = expectation.model['before_label'], expectation.model['after_label']
@@ -328,6 +349,37 @@ class VehicleTests(unittest.TestCase):
             with self.subTest(values=values):
                 verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
                 self.assertEqual(verdict.status, status, verdict.explanation)
+
+
+def battery_speed_entry() -> dict:
+    return next(entry for entry in load_class_file(28)['behaviours']
+                if entry['spell'] == 570716 and entry.get('variant') == 'battery_speed')
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class StateReadTests(unittest.TestCase):
+    def test_the_aura_form_reads_the_allys_run_speed_after_the_interaction(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(28), battery_speed_entry())
+        steps = run.validate(scenario)['steps']
+        labels = [step.get('label') for step in steps if step['action'] == 'gossip_hello']
+        self.assertEqual(labels, [ally_interact.UNGROUPED_LABEL, ally_interact.GROUPED_LABEL])
+        self.assertEqual(expectation.model[ally_interact.NAME], {'aura': 570716, 'control': 'ungrouped'})
+        self.assertIn('run_speed_rate, the state 570716 changes when the interaction applies it', scenario['contract'])
+
+    def test_a_state_reading_takes_no_fields_and_other_metrics_are_refused(self):
+        for changes in ({'fields': {'spell': 570716}}, {'metric': 'position_x'}, {'cast_in_before': False}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), changed(battery_speed_entry(), **changes))
+
+    def test_thirty_percent_only_when_grouped_passes_and_no_charge_or_a_charge_ungrouped_alerts(self):
+        _, [expectation] = behaviour_scenario(load_class_file(28), battery_speed_entry())
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        for values, status in (({before: 1.0, after: 1.3}, 'ok'), ({before: 1.0, after: 1.1}, 'alert'),
+                               ({before: 1.3, after: 1.3}, 'alert')):
+            with self.subTest(values=values):
+                verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+                self.assertEqual(verdict.status, status, verdict.explanation)
+
 
 if __name__ == '__main__':
     unittest.main()
