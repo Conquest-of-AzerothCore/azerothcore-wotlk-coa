@@ -311,9 +311,8 @@ public:
         if (!session || session == issuer)
             return false;
 
-        bool const connected = !session->IsSocketClosed();
         session->KickPlayer("Ban HWID");
-        return connected;
+        return true;
     }
 
     // Login records every session hash in account_hwid, so only accounts holding a newly banned hash can change state.
@@ -348,8 +347,9 @@ public:
     }
 
     static bool BanHardwareIds(ChatHandler* handler, std::string const& target, std::string const& duration,
-        std::string const& reason, std::string const& author, std::string& accountName)
+        std::string const& reason, std::string const& author)
     {
+        std::string accountName;
         uint32 const accountId = ResolveHwidBanTarget(target, accountName);
         if (!accountId)
         {
@@ -392,18 +392,13 @@ public:
         LoginDatabase.DirectCommitTransaction(trans);
 
         uint32 const kicked = KickHardwareBannedSessions(accountId, bannable, handler->GetSession());
-        handler->PSendSysMessage("{} hardware IDs of account {} now banned, {} common hardware IDs skipped, "
-            "{} sessions kicked.", bannable.size(), accountName, skipped, kicked);
+        std::string const term = durationSecs > 0 ? "for " + secsToTimeString(durationSecs, true) : "permanently";
+        handler->PSendSysMessage("{} hardware IDs of account {} banned {}, reason: {}. {} common hardware IDs skipped, "
+            "{} sessions kicked.", bannable.size(), accountName, term, reason, skipped, kicked);
 
         if (sWorld->getBoolConfig(CONFIG_SHOW_BAN_IN_WORLD))
-        {
-            if (durationSecs > 0)
-                ChatHandler(nullptr).SendWorldText(LANG_BAN_ACCOUNT_YOUBANNEDMESSAGE_WORLD, author, accountName,
-                    secsToTimeString(durationSecs, true), reason);
-            else
-                ChatHandler(nullptr).SendWorldText(LANG_BAN_ACCOUNT_YOUPERMBANNEDMESSAGE_WORLD, author, accountName,
-                    reason);
-        }
+            ChatHandler(nullptr).SendWorldText("Server: {} has banned the hardware IDs of account {} {}, reason: {}",
+                author, accountName, term, reason);
 
         return true;
     }
@@ -461,15 +456,8 @@ public:
                 banReturn = sBan->BanAccountByPlayerName(nameOrIP, durationStr, reasonStr, handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console");
                 break;
             case BAN_HWID:
-            {
-                std::string accountName;
-                if (!BanHardwareIds(handler, nameOrIP, durationStr, reasonStr,
-                    handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console", accountName))
-                    return false;
-                nameOrIP = accountName;
-                banReturn = BAN_SUCCESS;
-                break;
-            }
+                return BanHardwareIds(handler, nameOrIP, durationStr, reasonStr,
+                    handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console");
             case BAN_IP:
             default:
                 banReturn = sBan->BanIP(nameOrIP, durationStr, reasonStr, handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console");
