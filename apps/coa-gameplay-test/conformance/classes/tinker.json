@@ -18798,6 +18798,56 @@
       "observe_source": "560788 StackAmount 10 ($560788u), DurationIndex 18 = 20000 ms: each non-critical heal of the caster (Proc case 300877 casts 560788 on itself) adds a stack; eleven real heals 574152 2500 ms apart (critical hits off) leave 10 (N+1 = 11 applications), and 0 in the control phase that makes the same eleven heals without 300877."
     },
     {
+      "spell": 300877,
+      "kind": "metric_delta",
+      "variant": "field_medic_reset",
+      "label_suffix": "field_medic_reset",
+      "name": "Fine Tuning (a critical heal removes the stacks of Field Medic)",
+      "quote": "stacking $560788u times, until your next effective critical heal.",
+      "trigger_spell": 574152,
+      "gate_spell": 300877,
+      "learn": [
+        574152
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          560788,
+          5,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 560788
+      },
+      "before_expected": 5,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1,
+          2000000000
+        ]
+      },
+      "observe_source": "300877 tooltip \"until your next effective critical heal\": with 560788 fixtured to 5 stacks on the caster and spell crits forced, one real heal 574152 removes the aura with 300877 learned (Proc case 300877, critical hit mask) and leaves 5 without it.",
+      "force_crit": "spell"
+    },
+    {
       "spell": 705831,
       "kind": "metric_delta",
       "variant": "mechaplating_cap",
