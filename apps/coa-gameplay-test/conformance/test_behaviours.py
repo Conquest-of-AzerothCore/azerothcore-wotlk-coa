@@ -5776,6 +5776,26 @@ class IcdGateScenarioTests(unittest.TestCase):
         self.assertEqual(scenario['creatures'][0]['reaction'], 0)
         self.assertTrue(scenario['creatures'][0]['stationary'])
 
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_striker_trigger_sets_the_caster_health_before_each_strike(self):
+        spec = IcdGateSpec(705810, 'Backup Fuel', 'Can occur only once every 3 min.', KARAZHAN_CHESS_FOOTMAN_MELEE,
+                           570189, 180000, target=None, trigger_actor=STRIKER, striker_entry=36, caster_health_pct=36)
+        scenario, _ = icd_gate_scenario(load_class_file(28), spec)
+        steps = run.validate(scenario)['steps']
+        strikes = [index for index, step in enumerate(steps) if step.get('actor') == STRIKER]
+        self.assertEqual(len(strikes), 3)
+        for index in strikes:
+            self.assertEqual(steps[index - 1], {'action': 'set_health', 'actor': 'caster', 'value': 3600,
+                                                'maximum': 10000})
+
+    def test_a_striker_trigger_refuses_the_caster_side_fixtures(self):
+        spec = IcdGateSpec(705810, 'Backup Fuel', 'Can occur only once every 3 min.', KARAZHAN_CHESS_FOOTMAN_MELEE,
+                           570189, 180000, target=None, trigger_actor=STRIKER, striker_entry=36)
+        for changes in ({'restore_charges': True}, {'force_crit': 'melee'}, {'forced_roll': 1},
+                        {'dummy_distance': 20.0}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                icd_gate_scenario(CLASS_FILE, replace(spec, **changes))
+
 
 class IcdGateForcedRollTests(unittest.TestCase):
     def spec(self, forced_roll=DISCIPLINED_BLOWS):

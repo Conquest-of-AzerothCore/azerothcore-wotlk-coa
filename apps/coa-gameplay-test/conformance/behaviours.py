@@ -4049,7 +4049,8 @@ def icd_gate_attempt_fixtures(spec: IcdGateSpec) -> list[dict]:
 
 
 def icd_gate_striker_attempt(spec: IcdGateSpec, gap_ms: int) -> list[dict]:
-    return [{'action': 'cast', 'actor': STRIKER, 'spell': spec.trigger_spell, 'target': CASTER},
+    health = [] if spec.caster_health_pct is None else [fixture_health_step(CASTER, spec.caster_health_pct)]
+    return [*health, {'action': 'cast', 'actor': STRIKER, 'spell': spec.trigger_spell, 'target': CASTER},
             {'action': 'wait', 'ms': gap_ms}]
 
 
@@ -4063,6 +4064,10 @@ def icd_gate_scenario(class_file: dict, spec: IcdGateSpec) -> tuple[dict, list[E
         raise ValueError(f'{spec.spell} internal_cooldown_gate closed_gap_ms {spec.closed_gap_ms} lies outside the '
                          f'{spec.internal_cooldown_ms} ms internal cooldown')
     kill = spec.trigger_actor == ICD_GATE_KILL
+    if spec.trigger_actor == STRIKER and (spec.restore_charges or spec.force_crit or spec.forced_roll is not None
+                                          or spec.dummy_distance is not None):
+        raise ValueError(f'{spec.spell} internal_cooldown_gate triggered by a striker takes caster_health_pct and no '
+                         f'restore_charges, force_crit, forced_roll or dummy_distance')
     if kill and (spec.trigger_spell or spec.target is not None or spec.forced_roll is not None
                  or spec.dummy_distance is not None or spec.force_crit or spec.restore_charges
                  or spec.caster_health_pct is not None or spec.closed_gap_ms is None):
@@ -4143,6 +4148,8 @@ def icd_gate_scenario(class_file: dict, spec: IcdGateSpec) -> tuple[dict, list[E
         forced_roll.fixtures(class_file, spec, forced_roll.ForcedRoll(spec.forced_roll), scenario)
         scenario['contract'] += ' With the roll forced, the first cast must fire exactly once.'
         model['forced_roll'] = {'talent': spec.forced_roll, 'released_label': forced_roll.released_label(spec)}
+    if waited_ms(scenario['steps']) + TIMEOUT_MARGIN_MS > RUN_DEFAULT_TIMEOUT_MS:
+        timed(scenario, waited_ms(scenario['steps']))
     expectation = Expectation(f'{spec.spell} behaviour_internal_cooldown_gate', BEHAVIOUR_INTERNAL_COOLDOWN_GATE,
                               spec.spell, spec.spell if kill else spec.trigger_spell, None, '1',
                               prose_rule(entry.quote, spec.spell), model)

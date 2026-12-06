@@ -687,6 +687,11 @@ ranged trigger.
 An optional `force_crit` (`melee`, `spell` or `ranged`; `ranged` added by ADR 1573, provisional) sets that crit
 rating to the forced value on the caster, for a proc that needs a critical hit (Tinker Scrapshielding 806627 with
 Scrap Shot 500549).
+`trigger_actor: "striker"` has a passive striker (`striker_entry`, `reaction` 0, stationary) cast `trigger_spell` at
+the caster for each attempt. With it, `caster_health_pct` (ADR 1582, provisional) sets the caster to that share of
+10000 health before every strike, for a proc that fires on falling below a health threshold (Tinker Backup Fuel
+705810: 36%, then a 1000 physical always-hit 32247 below 35%); `restore_charges`, `force_crit`, `forced_roll` and
+`dummy_distance` are refused there.
 
 The judge (`compare.behaviour_internal_cooldown_gate_verdict`) checks the delta between the first two readings
 first: nonzero is an immediate `alert` (fired again before the window closed). Only then does it check the delta
