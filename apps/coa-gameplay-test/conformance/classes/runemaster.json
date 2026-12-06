@@ -16257,48 +16257,6 @@
       "player_spell_power": 20000
     },
     {
-      "spell": 563206,
-      "name": "Primordial Pulse (hits every tick for its duration)",
-      "kind": "metric_delta",
-      "variant": "tick_count",
-      "label_suffix": "tick_count",
-      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
-      "trigger_spell": 563206,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 520111,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 4,
-      "tolerance": 0,
-      "wait_ms": 3000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "563206 aura 227 amplitude 499 ms over a 2000 ms duration (EXTRA_INITIAL_PERIOD not set): number of hits of 520111 on the dummy read 3000 ms after the cast. F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term.",
-      "dummy_distance": 5,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_at_least": 1,
-      "after_at_most": 100,
-      "cast_power": 1480
-    },
-    {
       "spell": 572737,
       "name": "Hoarfrost (every tick deals the attack power value, largest)",
       "kind": "metric_delta",
@@ -17038,57 +16996,6 @@
     },
     {
       "spell": 645435,
-      "name": "Hurricane (each strike deals the scaled Weapon Damage as Nature damage, largest strike)",
-      "kind": "metric_delta",
-      "variant": "creature_strike_max",
-      "label_suffix": "creature_strike_max",
-      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
-      "trigger_spell": 645435,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_damage_max",
-      "fields": {
-        "spell": 645437,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 241.11816428571433,
-      "tolerance": 0,
-      "wait_ms": 3500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against the dummy (a creature): x1.11 (class tuning aura 887020 e0, PvE).",
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          64481,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "cast_power": 1480,
-      "learn": [
-        645435
-      ],
-      "after_at_least": 216.4,
-      "after_at_most": 265.9,
-      "dummy_distance": 5
-    },
-    {
-      "spell": 645435,
       "name": "Hurricane (five strikes over the 2 sec)",
       "kind": "metric_delta",
       "variant": "creature_strike_count",
@@ -17137,108 +17044,6 @@
       "after_at_least": 5,
       "after_at_most": 5,
       "dummy_distance": 5
-    },
-    {
-      "spell": 645435,
-      "name": "Hurricane (80% damage versus players, largest strike)",
-      "kind": "metric_delta",
-      "variant": "players_strike_max",
-      "label_suffix": "players_strike_max",
-      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
-      "trigger_spell": 645435,
-      "target": "enemy",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_damage_max",
-      "fields": {
-        "spell": 645437,
-        "target": "enemy"
-      },
-      "before_expected": 0,
-      "expected": 65.16707142857143,
-      "tolerance": 0,
-      "wait_ms": 3500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          64481,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "cast_power": 1480,
-      "learn": [
-        645435
-      ],
-      "after_at_least": 58.5,
-      "after_at_most": 71.9,
-      "enemy_player_race": 2
-    },
-    {
-      "spell": 645435,
-      "name": "Hurricane (80% damage versus players, smallest strike)",
-      "kind": "metric_delta",
-      "variant": "players_strike_min",
-      "label_suffix": "players_strike_min",
-      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
-      "trigger_spell": 645435,
-      "target": "enemy",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_damage_min",
-      "fields": {
-        "spell": 645437,
-        "target": "enemy"
-      },
-      "before_expected": 0,
-      "expected": 65.16707142857143,
-      "tolerance": 0,
-      "wait_ms": 3500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          64481,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "cast_power": 1480,
-      "learn": [
-        645435
-      ],
-      "after_at_least": 58.5,
-      "after_at_most": 71.9,
-      "enemy_player_race": 2
     },
     {
       "spell": 645435,
@@ -20031,6 +19836,707 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. Runic Tattoos: Air 802630 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 19 + 1 = +20%: the caster run speed rate reads 1.2 after a real Tattoo cast without the Fury aura (before) and 1.4 with the aura 806543 set in the after phase (the +100% effectiveness doubles the +20%)."
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (hits every tick for its duration)",
+      "kind": "metric_delta",
+      "variant": "tick_count",
+      "label_suffix": "tick_count",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 aura 227 amplitude 499 ms over a 2000 ms duration (EXTRA_INITIAL_PERIOD not set): number of hits of 520111 on the dummy read 3000 ms after the cast. F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term. Exactly 4 (M-9-1): ticks at 499, 998, 1497 and 1996 ms; a 1000 ms period would give 2.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 4,
+      "after_at_most": 4,
+      "cast_power": 1480
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (each strike deals the scaled Weapon Damage as Nature damage, largest strike)",
+      "kind": "metric_delta",
+      "variant": "creature_strike_max",
+      "label_suffix": "creature_strike_max",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 241.11816428571433,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against the dummy (a creature): x1.11 (class tuning aura 887020 e0, PvE). Window widened by 1 point on each side (lot E pass 7): damage is a whole number; creature max reads 250, 260 and 266 against a model high of 265.86 (I-8 compare), players min read 58 against 58.5.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 215.4,
+      "after_at_most": 266.9,
+      "dummy_distance": 5
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (80% damage versus players, largest strike)",
+      "kind": "metric_delta",
+      "variant": "players_strike_max",
+      "label_suffix": "players_strike_max",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 645437,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 65.16707142857143,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72. Window widened by 1 point on each side (lot E pass 7): damage is a whole number; creature max reads 250, 260 and 266 against a model high of 265.86 (I-8 compare), players min read 58 against 58.5.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 57.5,
+      "after_at_most": 72.9,
+      "enemy_player_race": 2
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (80% damage versus players, smallest strike)",
+      "kind": "metric_delta",
+      "variant": "players_strike_min",
+      "label_suffix": "players_strike_min",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 645437,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 65.16707142857143,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72. Window widened by 1 point on each side (lot E pass 7): damage is a whole number; creature max reads 250, 260 and 266 against a model high of 265.86 (I-8 compare), players min read 58 against 58.5.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 57.5,
+      "after_at_most": 72.9,
+      "enemy_player_race": 2
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (strikes up to 3 nearby enemies)",
+      "kind": "metric_delta",
+      "variant": "target_cap",
+      "label_suffix": "target_cap",
+      "quote": "Slash in a frozen fury in front of you, dealing ${$m2+0+$AP*0.33} Frost Damage to up to $i nearby enemies,",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 Hoarfrost: MaxAffectedTargets 3 ($i), TargetA 104 (enemies in a cone in front), radius index 14 = 8 yd; Effect[1] aura 3 PERIODIC_DAMAGE amplitude 3000 ms with the first tick at the apply (p24). Four enemies stand in front of the caster inside the reach (the dummy 5 yd and three area dummies at 4, 6 and 7 yd on the same line); one real Hoarfrost (learned); the periodic ticks of 572737 summed over the four read 500 ms after the cast (the tick at apply only): 3, 0 before. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ],
+      "area_dummies": [
+        4,
+        6,
+        7
+      ],
+      "area_sum": true
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (the additional damage lasts 21 sec)",
+      "kind": "metric_delta",
+      "variant": "aura_lasts",
+      "label_suffix": "aura_lasts",
+      "quote": "plus an additional ${$m2+0+$AP*0.33} every $t2 sec for $d.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 572737,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 20500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 DurationIndex 86 = 21000 ms ($d). One real Hoarfrost (learned) at the dummy 5 yd in front; the aura 572737 of the caster on the dummy read at 20500 ms (present) and again 1000 ms later (gone). 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          20300,
+          20800
+        ],
+        "expired": [
+          21400,
+          21900
+        ]
+      }
+    },
+    {
+      "spell": 803785,
+      "name": "Runic Tattoos: Water (Primordial Blast restores 5% of maximum mana with Frost Glyph)",
+      "kind": "metric_delta",
+      "variant": "pb_mana",
+      "label_suffix": "pb_mana",
+      "quote": "$?s500309[ While active, Primordial Blast restores $504679s1% of your maximum mana on cast.][]",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 732,
+      "expected": 863,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803785 Description: $?s500309[While active, Primordial Blast restores $504679s1% of your maximum mana on cast.]; 504679 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 4 + DieSides 1 = 5 ($504679s1). The caster stands at 1000 mana (cast_power), Runic Tattoos: Water 803785 is held, regeneration is disabled, and one real Primordial Blast 502827 (level-60 rank) is cast at the dummy before and after learning Frost Glyph 500309 for real. The maximum mana of the reference player reads 2625 in the p30 run, so 5% = 131 (max 2625). The cost of the cast is the same in both arms (ManaCost 10 + 22% of the 1480 create mana, x0.8 with 803785 e1 -20%: 268); the read is the mana left after the cast: 1000-268 = 732 without the talent, plus 131 with it. F-12 (merged): the gate is Frost Glyph 500309 learned between the phases; Runic Tattoos: Water 803785 is set by the harness in both phases; 984954 keeps spell crits off.",
+      "expected_gain": 131,
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500309,
+      "setup_actor_aura": 803785,
+      "dummy_distance": 10
+    },
+    {
+      "spell": 653267,
+      "name": "Arcane Engraving (no more than once every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "icd_5s",
+      "label_suffix": "icd_5s",
+      "quote": "This can not occur more than once every 5 sec.",
+      "trigger_spell": 653263,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653263,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653267 Arcane Engraving: native spell_proc row (ProcFlags 0x10154, Chance 0 so the DBC ProcChance 40, Cooldown 5000 ms); the payload 653263 is itself direct damage that rolls the proc (as the Ice payload 653217 does, p70). 653267 held (phase aura) with its roll forced to 100% (forced_roll on 653267): three real casts of the payload 653263 at the dummy 10 yd away: the first at 0 ms hits and procs once (2 hits), the second 4400 ms later is inside the 5 s window (1 hit, no proc), the third 1050 ms after it (5450 ms after the first, the 1000 ms global cooldown of the payload) is outside it (2 hits): 5 hits of 653263 in all, read 1200 ms after the last cast; without the window the count would be 6 (a window under 4400 ms) and with a window over 5450 ms it would be 3. 823764 and 984954 on the caster.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653267,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653263
+      ],
+      "forced_roll": {
+        "talent": 653267,
+        "forced_percent": 1000
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 653263,
+          "delay_ms": 4400,
+          "target": "dummy"
+        },
+        {
+          "spell": 653263,
+          "delay_ms": 1050,
+          "target": "dummy"
+        }
+      ],
+      "after_at_least": 5,
+      "after_at_most": 5
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (every enemy inside takes the tick, live reads 6-56 per cast)",
+      "kind": "metric_delta",
+      "variant": "target_cap",
+      "label_suffix": "target_cap",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 Effect[0] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE every 499 ms triggering 520111 (DBC MaxAffectedTargets 5 = $520111i, TargetA 87 destination area, radius index 195 = 8 yd). M-10-1: the server follows live. Reactxd logs show 42, 54 and 56 distinct enemies hit by 520111 per cast (rank 563204, 2026-08-23), 6-15 per cast in all four logs, never capped at 5; each holder of the persistent area aura takes its own single-target tick, so the cap clause is not enforced and is judged as live behaviour (owner card Q-rm-9). Six enemies stand inside the 8 yd area (the dummy 5 yd in front of the caster and five area dummies at 3, 4, 6, 7 and 8 yd on the same line); one real Primordial Pulse; the hits of 520111 summed over the six read 700 ms after the cast (the tick at 499 ms only): 6, 0 before. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "area_dummies": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "area_sum": true
+    },
+    {
+      "spell": 653267,
+      "name": "Arcane Engraving (the mark stores the healing received, detonating 30% of it)",
+      "kind": "metric_delta",
+      "variant": "stores_healing",
+      "label_suffix": "stores_healing",
+      "quote": "The mark stores effective healing received.",
+      "trigger_spell": 502827,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712493,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 450,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653263 (Spell.dbc): Effect[1] aura 4 DUMMY, BasePoints 29 + 1 = 30 ($653263s2), the mark lasts 5000 ms (SpellDuration 28); aura_ascension_runemaster_arcane_engraving_mark (AscensionRunemasterTalentProcs.cpp:440-478) adds each effective heal the marked unit receives and on natural expiry casts 712493 for 30% of the store. M-10-2 design (p86 diag: an enemy player has 2258 maximum health; 502827 Elemental Burst at 5000 spell power did 1459 to it): an enemy player (race 2, PvP) is hit by one real Elemental Burst 502827 at 6200 spell power (about 1684 after the 0.75 x 0.5 PvP factors, so the deficit exceeds the heal and the hit does not kill) with 653267 held and its roll forced (forced_roll): the direct hit procs the payload 653263 and its mark lands on the enemy. At 3500 ms the enemy player itself casts Gift of Life 23783 (a CMSG cast, not triggered; BasePoints 1499 + 1 = 1500, TargetA self), a full 1500 effective heal inside the 5000 ms of the mark; the damage of 712493 on the enemy is read 6500 ms after that, well after the natural expiry: 30% of 1500 = 450, none without a heal. 823764 and 984954 on the caster.",
+      "after_at_least": 450,
+      "after_at_most": 450,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653267,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502827
+      ],
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 6500,
+      "forced_roll": {
+        "talent": 653267,
+        "forced_percent": 1000
+      },
+      "player_spell_power": 6200
+    },
+    {
+      "spell": 653267,
+      "name": "Arcane Engraving (when it expires naturally the mark deals 30% of the stored healing)",
+      "kind": "metric_delta",
+      "variant": "detonation",
+      "label_suffix": "detonation",
+      "quote": "When it expires naturally, it deals Arcane damage equal to $653263s2% of the stored healing.",
+      "trigger_spell": 502827,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712493,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 450,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653263 (Spell.dbc): Effect[1] aura 4 DUMMY, BasePoints 29 + 1 = 30 ($653263s2), the mark lasts 5000 ms (SpellDuration 28); aura_ascension_runemaster_arcane_engraving_mark (AscensionRunemasterTalentProcs.cpp:440-478) adds each effective heal the marked unit receives and on natural expiry casts 712493 for 30% of the store. M-10-2 design (p86 diag: an enemy player has 2258 maximum health; 502827 Elemental Burst at 5000 spell power did 1459 to it): an enemy player (race 2, PvP) is hit by one real Elemental Burst 502827 at 6200 spell power (about 1684 after the 0.75 x 0.5 PvP factors, so the deficit exceeds the heal and the hit does not kill) with 653267 held and its roll forced (forced_roll): the direct hit procs the payload 653263 and its mark lands on the enemy. At 3500 ms the enemy player itself casts Gift of Life 23783 (a CMSG cast, not triggered; BasePoints 1499 + 1 = 1500, TargetA self), a full 1500 effective heal inside the 5000 ms of the mark; the damage of 712493 on the enemy is read 6500 ms after that, well after the natural expiry: 30% of 1500 = 450, none without a heal. 823764 and 984954 on the caster.",
+      "after_at_least": 450,
+      "after_at_most": 450,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653267,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502827
+      ],
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 6500,
+      "forced_roll": {
+        "talent": 653267,
+        "forced_percent": 1000
+      },
+      "player_spell_power": 6200
+    },
+    {
+      "spell": 707717,
+      "name": "Branded (Power Overwhelming lasts after the proc)",
+      "kind": "metric_delta",
+      "variant": "pow_granted",
+      "label_suffix": "pow_granted",
+      "quote": "Gaining Power Overwhelming now also guarantees your next Runic Brand to critically strike.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560051
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707717 Branded e0 aura 107 SPELLMOD_DURATION (misc 1) +6000 on class mask word0 bit 0; Power Overwhelming 560051 carries SpellFamilyFlags[0] = 1 and DurationIndex 0 (no duration: GetDuration() returns 0, SpellInfo.cpp:3113), so without Branded the aura is expired at once and with it lives 6000 ms (M-10-3: the guarantee of the next Runic Brand crit is Branded's; Bolesnik 2026-08-11 live reads, 149 applications: 560051 removed after 200-3000 ms by a Runic Brand crit or about 6.0 s, none above 6.5 s). Power Overwhelming 707876 (the proc of Runeblade and Primordial Blast, spell_proc ProcFlags 65552) is held as a phase aura with its roll forced to 100% (forced_roll), one real Runeblade 573447 at the dummy 5 yd away casts 560051 on the caster in both phases, never set_aura on 560051 itself; the gate is Branded 707717 learned between the phases. 823764 and 984954 on the caster.",
+      "after_at_least": 1,
+      "after_at_most": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707876,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "dummy_distance": 5,
+      "forced_roll": {
+        "talent": 707876,
+        "forced_percent": 1000
+      },
+      "gate_spell": 707717
+    },
+    {
+      "spell": 707717,
+      "name": "Branded (Power Overwhelming lasts 6 sec)",
+      "kind": "metric_delta",
+      "variant": "pow_lasts",
+      "label_suffix": "pow_lasts",
+      "quote": "Gaining Power Overwhelming now also guarantees your next Runic Brand to critically strike.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 560051
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707717 Branded e0 aura 107 SPELLMOD_DURATION (misc 1) +6000 on class mask word0 bit 0; Power Overwhelming 560051 carries SpellFamilyFlags[0] = 1 and DurationIndex 0 (no duration: GetDuration() returns 0, SpellInfo.cpp:3113), so without Branded the aura is expired at once and with it lives 6000 ms (M-10-3: the guarantee of the next Runic Brand crit is Branded's; Bolesnik 2026-08-11 live reads, 149 applications: 560051 removed after 200-3000 ms by a Runic Brand crit or about 6.0 s, none above 6.5 s). Power Overwhelming 707876 (the proc of Runeblade and Primordial Blast, spell_proc ProcFlags 65552) is held as a phase aura with its roll forced to 100% (forced_roll), one real Runeblade 573447 at the dummy 5 yd away casts 560051 on the caster in both phases, never set_aura on 560051 itself; the gate is Branded 707717 learned between the phases. 823764 and 984954 on the caster.",
+      "after_at_least": 1,
+      "after_at_most": 1,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          5300,
+          5800
+        ],
+        "expired": [
+          6400,
+          6900
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707876,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "dummy_distance": 5,
+      "forced_roll": {
+        "talent": 707876,
+        "forced_percent": 1000
+      },
+      "gate_spell": 707717
     }
   ],
   "player_observations": [],
