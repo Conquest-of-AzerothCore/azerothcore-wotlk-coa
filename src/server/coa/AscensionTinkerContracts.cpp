@@ -12,6 +12,7 @@
 #include <cmath>
 namespace AscensionTinker
 {
+constexpr uint32 SpellRangeAnywhere = 13;
 uint32 SummonVulnerability(Player* player, Unit* attacker, Unit* target)
 {
     if (!player || !target || !attacker || !attacker->IsCreature() || !Owned(player,attacker))
@@ -260,7 +261,11 @@ void ApplyContracts(SpellInfo* info)
                 effect.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ALLY);
                 effect.TargetB = SpellImplicitTargetInfo();
             }
+    if (id == 560746)
+        info->RangeEntry = sSpellRangeStore.LookupEntry(SpellRangeAnywhere);
     if (id == 801256 || (id >= 803804 && id <= 803808))
+    {
+        info->RangeEntry = sSpellRangeStore.LookupEntry(SpellRangeAnywhere);
         for (auto& effect : info->Effects)
             if (effect.Effect == SPELL_EFFECT_PERSISTENT_AREA_AURA)
             {
@@ -268,6 +273,7 @@ void ApplyContracts(SpellInfo* info)
                 effect.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ALLY);
                 effect.TargetB = SpellImplicitTargetInfo();
             }
+    }
     if (id == 560709 || id == 560710)
         info->Effects[1].Effect = 0;
     if (id == 561267)
