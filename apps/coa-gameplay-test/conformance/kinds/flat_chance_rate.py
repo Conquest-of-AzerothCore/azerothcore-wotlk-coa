@@ -32,14 +32,17 @@ TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', '
 CHARGE_METRIC = 'spell_charges'
 CRITICAL_TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count')
 CERTAIN = 1.0
+AURA_STACKS = 'aura_stacks'
+AURA_EVENTS = ('aura', AURA_STACKS)
 EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count',
-                 'spell_cooldown_modify_count', 'spell_energize_count', CHARGE_METRIC, 'aura')
+                 'spell_cooldown_modify_count', 'spell_energize_count', CHARGE_METRIC, *AURA_EVENTS)
+MISS_PROBABILITY = 0.001
 CHARGE_LINK = ('SpellCharges', (2, 8), struct.Struct('<2I'))
 CHARGE_CATEGORY = ('SpellChargesCategory', (3, 12), struct.Struct('<3I'))
 OWNED_METRICS = ('owned_creature_spell_cast_count', *CREATURE_MELEE_METRICS)
 ENTRY_ONLY_METRICS = ('owned_creature_summon_count', *CREATURE_MELEE_METRICS)
 SUMMED_TRIAL_METRIC = 'spell_damage_count'
-READ_KEYS = frozenset({'metric', 'spell', 'entry', 'target', 'periodic', 'critical', 'also_spells'})
+READ_KEYS = frozenset({'metric', 'spell', 'entry', 'target', 'periodic', 'critical', 'also_spells', 'reset'})
 SETUP_KEYS = frozenset({'spell', 'target', 'power', 'every', 'auras', 'stop_aura', 'restore_charges', 'verify_aura'})
 TARGETS = (TARGET, CASTER)
 EDGES = ('start trials', 'start events', 'end trials', 'end events')
@@ -62,6 +65,7 @@ class Read:
     periodic: bool | None
     also_spells: tuple[int, ...] = ()
     critical: bool | None = None
+    reset: int | None = None
 
 
 @dataclass(frozen=True)
@@ -149,6 +153,7 @@ class FlatChanceSpec:
     out_of_combat_control: bool = False
     charge_slots: ChargeSlots | None = None
     bonus_pct: float | None = None
+    amount_only: bool = False
 
 
 def attempt_auras_of(entry: dict) -> tuple[AttemptAura, ...]:
@@ -250,6 +255,12 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
             raise ValueError(f'{spell} {KIND} {role} critical is a boolean filter of a {CRITICAL_TRIAL_METRICS} '
                              f'trial read, not {entry["critical"]!r}')
         read = replace(read, critical=entry['critical'])
+    if 'reset' in entry:
+        reset = entry['reset']
+        if role != 'event' or metric != AURA_STACKS or type(reset) is not int or reset < 0:
+            raise ValueError(f'{spell} {KIND} {role} reset is the whole stack count an {AURA_STACKS} event aura is '
+                             f'set to before each start read, not {reset!r}')
+        read = replace(read, reset=reset)
     if 'also_spells' in entry:
         return replace(read, also_spells=also_spells_of(entry['also_spells'], read, role, spell))
     return read
@@ -367,7 +378,7 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
         float(entry['dummy_distance']) if entry.get('dummy_distance') is not None else None,
         player_ratings=player_ratings_of(entry), rating_bonus=rating_bonus_of(entry), attack_time=attack_time_of(entry),
         out_of_combat_control=entry.get('out_of_combat_control', False), charge_slots=charge_slots_of(entry),
-        bonus_pct=bonus_pct_of(entry))
+        bonus_pct=bonus_pct_of(entry), amount_only=entry.get('amount_only', False))
     spec = replace(spec, isolation=isolation_of(entry, KIND, spec.dummy_distance))
     if spec.rating_bonus is not None and spec.isolation.streams > 1:
         raise ValueError(f'{spell} {KIND} reads a rating bonus on the first caster only, so it runs one stream')
@@ -375,6 +386,12 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
     chance = spec.chance_pct / 100
     if type(spec.out_of_combat_control) is not bool:
         raise ValueError(f'{spell} {KIND} out_of_combat_control is a boolean, not {spec.out_of_combat_control!r}')
+    if type(spec.amount_only) is not bool:
+        raise ValueError(f'{spell} {KIND} amount_only is a boolean, not {spec.amount_only!r}')
+    if spec.amount_only and (spec.event.metric != AURA_STACKS or spec.trials_per_cycle != 1 or spec.pilot
+                             or spec.bonus_pct is not None or spec.chance_pct >= 100):
+        raise ValueError(f'{spell} {KIND} amount_only judges the gain of an {AURA_STACKS} event per trial: it takes '
+                         f'that event, one trial per cycle, a chance below 100% and no pilot')
     if not 0 < chance <= CERTAIN or spec.events_per_proc < 1 or spec.trials_per_cycle <= 0:
         raise ValueError(f'{spell} {KIND} needs a chance up to 100%, a positive events_per_proc and trials_per_cycle')
     if (chance == CERTAIN) != (spec.bonus_pct is not None):
@@ -415,9 +432,9 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
     if planned < needed:
         raise ValueError(f'{spell} {KIND} plans {planned:g} trials over {spec.parts} part(s) and {streams} '
                          f'stream(s), fewer than the {needed} flip-proof trials the band of {spec.chance_pct:g}% needs')
-    if spec.unlearned_cycles * spec.trials_per_cycle * spec.parts * streams < CONTROL_MINIMUM_TRIALS:
-        raise ValueError(f'{spell} {KIND} unlearned arm plans fewer than {CONTROL_MINIMUM_TRIALS} trials')
-    if spec.event.metric == 'aura' and not per_cycle(spec):
+    if spec.unlearned_cycles * spec.trials_per_cycle * spec.parts * streams < control_trials_needed(spec):
+        raise ValueError(f'{spell} {KIND} unlearned arm plans fewer than {control_trials_needed(spec)} trials')
+    if spec.event.metric in AURA_EVENTS and not per_cycle(spec):
         raise ValueError(f'{spell} {KIND} aura events are read per cycle: include start and end in layout')
     if pool_charges(spec) and not per_cycle(spec):
         raise ValueError(f'{spell} {KIND} spell_charges events are read per cycle: include start and end in layout')
@@ -445,9 +462,19 @@ def certain_trials_needed(band: float) -> int:
     return math.ceil(Z_99 ** 2 * (1 - band) / band - FLOAT_EPSILON)
 
 
+def miss_proof_trials(chance: float) -> int:
+    return math.ceil(math.log(MISS_PROBABILITY) / math.log(1 - chance) - FLOAT_EPSILON)
+
+
+def control_trials_needed(spec: FlatChanceSpec) -> int:
+    return miss_proof_trials(spec.chance_pct / 100) if spec.amount_only else CONTROL_MINIMUM_TRIALS
+
+
 def treatment_trials_needed(spec: FlatChanceSpec) -> int:
     if spec.pilot:
         return PILOT_TRIALS
+    if spec.amount_only:
+        return miss_proof_trials(spec.chance_pct / 100)
     band = certain_band(spec)
     if band is not None:
         return certain_trials_needed(band)
@@ -472,7 +499,7 @@ def chance_mark(spec: FlatChanceSpec, mark: str) -> str:
 
 
 def read_step(label: str, read: Read, entry: int | None, stream: Stream) -> dict:
-    if read.metric == 'aura':
+    if read.metric in AURA_EVENTS:
         actor = read.target or CASTER
         fields = {'spell': read.spell}
         if actor != CASTER:
@@ -490,6 +517,22 @@ def read_step(label: str, read: Read, entry: int | None, stream: Stream) -> dict
     if read.critical is not None:
         fields['critical'] = read.critical
     return on_stream(measurement(label, CASTER, read.metric, **fields), stream)
+
+
+def reset_step(read: Read) -> dict:
+    step = {'action': 'set_aura', 'actor': CASTER, 'spell': read.spell, 'stacks': read.reset}
+    if read.target not in (None, CASTER):
+        step.update(target=read.target, caster=CASTER)
+    return step
+
+
+def stack_cap(records: Records, spec: FlatChanceSpec) -> int:
+    cap = int(records.field('Spell', spec.event.spell, 'StackAmount'))
+    if cap < 2 or (spec.event.reset is not None
+                   and spec.event.reset + spec.events_per_proc * math.ceil(spec.trials_per_cycle) >= cap):
+        raise ValueError(f'{spec.spell} {KIND} {AURA_STACKS} event {spec.event.spell} stacks to {cap}: a gain of '
+                         f'{spec.events_per_proc} from the reset {spec.event.reset} must stay below that cap')
+    return cap
 
 
 def costed(records: Records, spell: int) -> bool:
@@ -658,6 +701,8 @@ def arm_plan(records: Records, spec: FlatChanceSpec, role: str, cycles: int, str
                 segments.append(segment)
             else:
                 segments[position - len(streams)].update(segment)
+            if edge == START and spec.event.reset is not None:
+                out.append(on_stream(reset_step(spec.event), stream))
             out += ([read_step(segment[f'{edge} trials'], spec.trial, wards.entry, stream)]
                     + [read_step(label, replace(spec.trial, spell=spell), wards.entry, stream)
                        for label, spell in zip(added, spec.trial.also_spells)]
@@ -697,6 +742,7 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
             check_spacing(records, spec, setup)
     check_spacing(records, spec, None)
     charge_window = check_charge_window(records, spec) if spec.charge_slots is not None else None
+    cap = stack_cap(records, spec) if spec.event.metric == AURA_STACKS else None
     armed = armed_for(class_file, records, spec.trigger_spell)
     streams = streams_of(spec.isolation)
     chance = spec.chance_pct / 100
@@ -741,7 +787,7 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         raise ValueError(f'{spec.spell} {KIND} needs {len(steps)} steps, more than {MAX_SCENARIO_STEPS}: split the '
                          f'cycles over more parts')
     control = OUT_OF_COMBAT if spec.out_of_combat_control else UNLEARNED
-    arms = [{'name': control, 'role': UNLEARNED, 'minimum': CONTROL_MINIMUM_TRIALS, 'expected': 0.0,
+    arms = [{'name': control, 'role': UNLEARNED, 'minimum': control_trials_needed(spec), 'expected': 0.0,
              'segments': unlearned_segments,
              **({'setup_auras': unlearned_setup_auras} if unlearned_setup_auras else {})},
             {'name': TREATMENT, 'role': TREATMENT, 'minimum': needed, 'expected': chance,
@@ -827,6 +873,21 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
                                  f'{spec.attack_time.tolerance_ms:g}, else the part is not the stated arm')
     if spec.trial.also_spells:
         model['trial_spells'] = [spec.trial.spell, *spec.trial.also_spells]
+    if cap is not None:
+        model['gain'] = {'aura': spec.event.spell, 'amount': spec.events_per_proc, 'cap': cap}
+        reset = (f'set to {spec.event.reset} stacks (harness set_aura) right before each start read'
+                 if spec.event.reset is not None else 'not reset between cycles')
+        scenario['contract'] += (f'; {AURA_STACKS} event: the stacks of {spec.event.spell} are {reset} and read at '
+                                 f'each cycle start and end; every gain is exactly {spec.events_per_proc} stacks, so '
+                                 f'a segment whose stacks rise by other than a whole number of '
+                                 f'{spec.events_per_proc}-stack gains, or by more gains than trials, alerts; a '
+                                 f'segment whose stacks fall or end at the cap {cap} is unmeasured')
+    if spec.amount_only:
+        model['amount_only'] = True
+        scenario['contract'] += (f'; amount_only: the rate is not judged here; each arm needs '
+                                 f'{miss_proof_trials(chance)} trials, the count at which the stated '
+                                 f'{spec.chance_pct:g}% leaves no gain with probability below {MISS_PROBABILITY:g}: a '
+                                 f'gain without the talent alerts, and no gain with it alerts')
     if spec.isolation.streams > 1:
         model.update(streams=spec.isolation.streams, isolation=isolation_bounds(steps))
     if spec.out_of_combat_control:
@@ -888,7 +949,8 @@ def setup_aura_reading(runs: list[Run], arm: dict) -> str | None:
 
 
 def arm_counts(runs: list[Run], arm: dict, per_proc: int, event: str = '',
-               charge_pool: float | None = None, spent: int = 0) -> list[tuple[float, float]] | tuple[str, str]:
+               charge_pool: float | None = None, spent: int = 0,
+               cap: int | None = None) -> list[tuple[float, float]] | tuple[str, str]:
     parts = []
     for run in runs:
         events = trials = 0.0
@@ -907,6 +969,17 @@ def arm_counts(runs: list[Run], arm: dict, per_proc: int, event: str = '',
                     return 'unmeasured', (f'{arm["name"]}: aura event fell between reads '
                                           f'({values["start events"]:g} to {values["end events"]:g}) in '
                                           f'"{segment["end events"]}"')
+            elif event == AURA_STACKS:
+                if de < 0:
+                    return 'unmeasured', (f'{arm["name"]}: the event aura stacks fell between reads '
+                                          f'({values["start events"]:g} to {values["end events"]:g}) in '
+                                          f'"{segment["end events"]}"')
+                if cap is not None and values['end events'] >= cap:
+                    return 'unmeasured', (f'{arm["name"]}: the event aura reached its cap {cap} in '
+                                          f'"{segment["end events"]}", so a gain may be cut')
+                if de % per_proc:
+                    return 'alert', (f'{arm["name"]}: the event aura stacks rose by {de:g} in '
+                                     f'"{segment["end events"]}", not a whole number of {per_proc}-stack gains')
             elif event == CHARGE_METRIC and charge_pool is not None:
                 if values['start events'] >= charge_pool:
                     return 'unmeasured', (f'{arm["name"]}: spell charges not spent before trigger '
@@ -924,6 +997,9 @@ def arm_counts(runs: list[Run], arm: dict, per_proc: int, event: str = '',
                 dt += added[end] - added[start]
             if dt < 0:
                 return 'alert', f'{arm["name"]}: a count fell between its reads'
+            if event == AURA_STACKS and de > per_proc * dt:
+                return 'alert', (f'{arm["name"]}: the event aura stacks rose by {de:g} over {dt:g} trial(s) in '
+                                 f'"{segment["end events"]}", more than one {per_proc}-stack gain per trial')
             trials += dt
             events += de
         parts.append((events / per_proc, trials))
@@ -987,6 +1063,16 @@ def attack_time_reading(runs: list[Run], attack_time: dict) -> str | None:
     return None
 
 
+def gain_reading(arm: dict, gains: float, trials: float, amount: int) -> tuple[str, str]:
+    if trials < arm['minimum']:
+        return 'insufficient_trials', f'{arm["name"]}: {trials:g} trials, fewer than the {arm["minimum"]} it needs'
+    if not gains:
+        return 'alert', (f'{arm["name"]}: no {amount}-stack gain in {trials:g} trials, where the stated chance '
+                         f'leaves none with probability below {MISS_PROBABILITY:g}')
+    return 'ok', (f'{arm["name"]}: {gains:g} gains of exactly {amount} stacks in {trials:g} trials, each segment a '
+                  f'whole number of gains and at most one per trial')
+
+
 def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdict:
     isolation = isolation_reading(runs, model.get('isolation', []))
     if isolation:
@@ -1014,7 +1100,8 @@ def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdic
             return replace(base, status='unmeasured', explanation=setup_off)
         charges = model.get('charges') or {}
         parts = arm_counts(runs, arm, int(model['events_per_proc']), model.get('event', ''), pool,
-                           int(charges['spend']) if charges.get('own_trials') else 0)
+                           int(charges['spend']) if charges.get('own_trials') else 0,
+                           (model.get('gain') or {}).get('cap'))
         if isinstance(parts, tuple):
             return replace(base, status=parts[0], explanation=parts[1])
         events, trials = sum(count for count, _ in parts), sum(count for _, count in parts)
@@ -1022,6 +1109,11 @@ def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdic
         if arm['role'] == UNLEARNED:
             status, why = control_reading(arm, trials, events)
             controls_held = status == 'ok'
+        elif model.get('amount_only'):
+            status, why = gain_reading(arm, events, trials, int(model['events_per_proc']))
+            reading.update(expected=float(model['events_per_proc']), low=None, high=None,
+                           measured=float(model['events_per_proc']) if events else None)
+            deciding = reading
         else:
             certain = arm.get('certain_band') is not None
             status, low, high, why = (certain_reading(arm, events, trials) if certain

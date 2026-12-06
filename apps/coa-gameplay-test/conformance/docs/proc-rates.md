@@ -446,7 +446,9 @@ Minion rig options of the proc_rate kind only (ADR 1563-1566, provisional number
 `energize_amounts` (`{"power", "expected" or "percent_of_max", "source"}`) adds a `proc_energize_amount <power>`
 expectation per power: the summed `spell_energize_total` of the proc spell must equal its count times the stated
 amount, or times `floor(max_power x percent_of_max / 100)` read in the same part (Overwhelming Force 531128: 20
-Runic Power and 2% of maximum mana).
+Runic Power and 2% of maximum mana). `"recipient": "pet"` (ADR 1600, provisional) reads the energize logs whose caster
+is the current pet (`pet: true`) and its maximum as `pet_max_power` (Graftbolts 560785: ZIGGI-6K casts 808008 on
+itself, 15% of its maximum mana).
 
 `band: true` (ADR 0346) sizes the trials so the 99% half-width is half the G-19 band (the larger of 5% of the chance
 and 2 points) and judges the Wilson interval inside the band: `ok` inside, `alert` when it excludes the chance,

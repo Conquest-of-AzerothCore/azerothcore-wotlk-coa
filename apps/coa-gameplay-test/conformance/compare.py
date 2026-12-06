@@ -5390,6 +5390,7 @@ def behaviour_hit_ratio_verdict(base: Verdict, run: Run | list[Run], model: dict
         totals, counts = [], []
         for part in runs:
             found = (hit_ratio_paired_series(part, second_hit['first_pairs'][arm]) if second_hit
+                     else hit_ratio_paired_series(part, model['gate_pairs'][arm]) if 'gate_pairs' in model
                      else hit_ratio_series(part, model['reads'][arm]))
             if isinstance(found, str):
                 return replace(base, explanation=found)

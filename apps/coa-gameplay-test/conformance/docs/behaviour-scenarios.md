@@ -1325,6 +1325,18 @@ the casting ally removes its partial resists). Swing entries refuse them.
 `owned_auras` (`[[spell, stacks, entry], ...]`, ADR draft nf-e) need `caster_entry` and name it in every row: each aura is set on that
 owned creature (harness `set_aura` with `owned_entry`) before every observed cast in both arms, a precondition fixture on the
 creature whose hits are read (Witch Hunter 680255 `hound_crit`: 984954 forces the Shadowhound pet's 706332 crits).
+Per arm (ADR 1599, provisional), the `control` or `treatment` object takes three owned-creature fields, each naming the
+`caster_entry` and refused beside swings. `owned_auras` there sets its rows on that creature in that arm only, before
+every observed cast; 0 stacks removes the aura, so a treatment trial starts without the aura its own cast is about to
+apply (Machine Synergy 707278 on the Sentry Turret, 707277 `synergy_damage`). `gate` asserts that the creature holds a
+named aura (`owned_creature_count` with `spell`, `min` 1, `within_ms` up to 30000): once before the arm's first read
+after its `casts` (504680 `summon_damage`: the X-13's 524935 field on the turret), or with `each_trial_settle_ms` in
+every trial, where both arms wait that long after the observed cast and read their hits there, and the judge counts
+only the hits between that read and the trial's end read (`gate_pairs`). A once gate's `lasts_ms` is how long the
+gated aura stands after the gate; the trial limit then holds only the trials whose waits from the gate to the last
+read fit in it, so the pilot cannot size the arm past the aura. `retire` (`casts`, `entry`, `within_ms`) casts a
+toggle such as Build: Sentry Turret 500239 and asserts that no such creature remains before the arm's warmup builds a
+new one; the first arm refuses it, and it needs a `warmup`.
 `target_auras` (`[[spell, stacks], ...]`, ADR 0542) are set on the cast target by the caster before every observed
 cast in both arms: a precondition fixture on the unit that is hit, such as a frozen state for a crit claim "against
 Frozen targets" (Chilling Presence 300958: Ice Lock 22856 on the dummy before every Ice Barrage). Swing entries and a
@@ -1885,6 +1897,16 @@ SPELL_EFFECT_NORMALIZED_WEAPON_DMG and no school damage effect: the hand's weapo
 normalized speed, times 0.5 for an off-hand strike (`UNIT_MOD_DAMAGE_OFFHAND` TOTAL_PCT), plus the points the value
 spell's tooltip passes (halved and truncated on the off hand), then the hit's school mask mitigation. A non-physical
 off-hand strike is unmodelled (the engine skips the factor there; the expectation is not settled).
+`creature_weapon` (ADR 1603, provisional; with `creature_cast`, `normalized_value` and `caster_entry`) rolls the
+weapon of the casting creature in place of the player's: `{"min_per_level", "max_per_level", "rap", "intellect",
+"attack_time_ms", "source"}` give `Creature::CalculateMinMaxDamage` (level x per-level damage plus attack power / 14,
+times the attack time; damage modifier and variance 1), with the creature's attack power and attack time read after
+the hits (`owned_creature_attack_power`, `owned_creature_attack_time_ms`) and its weapon minimum
+(`owned_creature_weapon_damage_min`) read as a witness: a minimum that differs from the modelled one by more than 0.01
+leaves the hit unmodelled. The reference model sets the attack power to `int(rap x RAP + intellect x Intellect)`. A
+physical strike is unmodelled. `setup_casts` (`[[spell, target], ...]`) are cast once, after the learns and the
+target reads, before the control arm (a pet the trials need). Mechsuit: Laser Beam 807291 `pet_charge` (Sprocket
+Strike 805459 by ZIGGI-6K 500481, summoned once by 524840).
 `effective_school: true` (ADR 0810, only with `normalized_value`) is required for a raw mask that mixes the physical
 bit with a magic school, and refused otherwise: the engine loads such a mask without the physical bit
 (`SpellMgr.cpp:3936-3941`), so neither hand takes the off-hand factor and each hit loses min(resistance roll, armor
@@ -2900,6 +2922,8 @@ Options with a module:
   treatment phase only, for a spell that casts from the action bar (ADR 1113, provisional)
 - [`locked_item`](metric_delta_options/locked_item.md): a locked container granted, the treatment cast aimed at it
   and the container opened before each `loot_count` read (ADR 1590, provisional)
+- [`locked_gameobject`](metric_delta_options/locked_gameobject.md): a locked door or chest summoned in front of
+  the caster and the treatment cast aimed at it, read by its state or the loot window (ADR 1604, provisional)
 - [`step_out`](metric_delta_options/step_out.md): the caster stepped to one side of a range edge for a hold after the
   trigger, the layout read back, off its side unmeasured (ADR 1119, provisional)
 - [`target_order`](metric_delta_options/target_order.md): each target's plain damage and position read per cast,

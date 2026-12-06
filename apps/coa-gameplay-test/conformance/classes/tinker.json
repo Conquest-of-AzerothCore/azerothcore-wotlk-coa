@@ -439,7 +439,15 @@
         }
       },
       "internal_cooldown_ms": 0,
-      "base_mana_per_attempt": true
+      "base_mana_per_attempt": true,
+      "energize_amounts": [
+        {
+          "power": 0,
+          "percent_of_max": 15,
+          "recipient": "pet",
+          "source": "560785 tooltip \"Restores $808008s3% maximum mana to your pet\": 808008 Effect[2] 137 ENERGIZE_PCT MiscValue 0 (mana), BasePoints 14 + 1 = 15% (Spell.dbc 4e4ed9ba); every effect targets the casting ally (AscensionTinkerContracts.cpp:225-232) and ZIGGI-6K 500481 casts it on itself (PetCast, AscensionTinkerEvents.cpp:15-24, 196), so each energize restores floor(15% x the pet's maximum mana) (Spell::EffectEnergizePct, CalculatePct; SpellEffects.cpp:3058-3063)"
+        }
+      ]
     },
     {
       "aura": 807499,
@@ -32393,6 +32401,697 @@
       "expected_source": "805657 Effect[1] BasePoints 19 + 1 = 20 ($805657s2): SummonVulnerability adds that percent to the damage an owned creature deals to a target holding 805657 cast by the owner (AscensionTinkerContracts.cpp:16-25, 369-376). Firepot Drone explosion 500601 (the drone of Build: Firepot Drone 500600) observed with spell penetration 823764 in both arms; the treatment arm sets Sprocket Zap! 805657 on the dummy (target_aura_amounts, effect 1 = 20), the control arm none: expected 1.2.",
       "learn": [],
       "caster_entry": 226112
+    },
+    {
+      "spell": 504525,
+      "name": "Cogmaster (each ranged critical strike proc generates exactly 3 Scrap)",
+      "kind": "flat_chance_rate",
+      "variant": "scrap_gain",
+      "label_suffix": "scrap_gain",
+      "quote": "and gives ranged critical strikes a $h% chance to generate 3 Scrap.",
+      "chance_pct": 50,
+      "amount_only": true,
+      "talents": [
+        504525
+      ],
+      "learn": [
+        500561
+      ],
+      "trigger_spell": 500561,
+      "trigger_target": "dummy",
+      "cast_power": 1740,
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 3100
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 500561,
+        "target": "dummy",
+        "critical": true
+      },
+      "event": {
+        "metric": "aura_stacks",
+        "spell": 801816,
+        "reset": 10
+      },
+      "events_per_proc": 3,
+      "cycles": 16,
+      "unlearned_cycles": 12,
+      "trials_per_cycle": 1,
+      "parts": 1,
+      "player_ratings": {
+        "ranged_crit_rating": 100000
+      },
+      "observe_source": "504525 Cogmaster ProcChance 50 ($h); on a ranged-weapon critical damage event ClassMechanics26To32.cpp:80-86 casts 706535 Generate 3 Scrap: Effect[0] 175 SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS, EffectTriggerSpell 801816 Scrap, MiscValue 3 (Spell.dbc 4e4ed9ba); the tooltip states 3. Scrap 801816 (StackAmount 100) is set to 10 before each cycle's start read; every Scrap Shot crits (ranged_crit_rating forced), so each cycle holds one trial and its Scrap rises by 0 or exactly 3. 92141 (Scrap Shot generates Scrap) is not learned. The rate is the scrap_rate entry's.",
+      "dummy_distance": 7
+    },
+    {
+      "spell": 804154,
+      "name": "'Pick Lock' (opens a locked door)",
+      "kind": "metric_delta",
+      "variant": "pick_lock_door",
+      "label_suffix": "pick_lock_door",
+      "quote": "Allows opening of locked chests and doors.",
+      "trigger_spell": 804154,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "nearby_gameobject_state",
+      "fields": {
+        "entry": 150137
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "skill_line": {
+        "skill": 633,
+        "value": 300,
+        "maximum": 300
+      },
+      "locked_gameobject": {
+        "entry": 150137,
+        "distance": 3
+      },
+      "observe_source": "'Pick Lock' 804154 Effect[0] 33 SPELL_EFFECT_OPEN_LOCK, MiscValue 1 (LOCKTYPE_PICKLOCK), CastingTimeIndex 5 (2000 ms); SkillLineAbility 88835 binds it to Lockpicking 633 (rev_20260928_40), so Spell::CanOpenLock adds no effect bonus and the caster's 633 value alone meets the lock. Fixture: Lockpicking 633 at 300 of 300, as in route 377 until Q-tk-10 is answered. The gameobject is summoned 3 yards in front of the caster (harness summon_gameobject, 300 s) and the treatment cast targets it (target_gameobject); EffectOpenLock on a gameobject calls SendLoot (SpellEffects.cpp EffectOpenLock). Door 150137 (acore_world.gameobject_template type 0 GAMEOBJECT_TYPE_DOOR, Data1 lock 84; Lock.dbc 84 Type 2 LOCK_KEY_SKILL, Index 1 LOCKTYPE_PICKLOCK, Skill 225): a door's loot use is UseDoorOrButton, GO_STATE_READY 1 (closed) to GO_STATE_ACTIVE 0 (open). Uncast control: the summoned door reads state 1; after one cast it reads 0. T6-g diagnostic 2026-12-06 (verify-all 20261206-120503): 1 before, 0 at 2500 and 4000 ms after the cast, flags 34 (GO_FLAG_LOCKED | GO_FLAG_NODESPAWN)."
+    },
+    {
+      "spell": 804154,
+      "name": "'Pick Lock' (opens a locked chest)",
+      "kind": "metric_delta",
+      "variant": "pick_lock_chest",
+      "label_suffix": "pick_lock_chest",
+      "quote": "Allows opening of locked chests and doors.",
+      "trigger_spell": 804154,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "loot_count",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "skill_line": {
+        "skill": 633,
+        "value": 300,
+        "maximum": 300
+      },
+      "locked_gameobject": {
+        "entry": 75297,
+        "distance": 3
+      },
+      "observe_source": "'Pick Lock' 804154 Effect[0] 33 SPELL_EFFECT_OPEN_LOCK, MiscValue 1 (LOCKTYPE_PICKLOCK), CastingTimeIndex 5 (2000 ms); SkillLineAbility 88835 binds it to Lockpicking 633 (rev_20260928_40), so Spell::CanOpenLock adds no effect bonus and the caster's 633 value alone meets the lock. Fixture: Lockpicking 633 at 300 of 300, as in route 377 until Q-tk-10 is answered. The gameobject is summoned 3 yards in front of the caster (harness summon_gameobject, 300 s) and the treatment cast targets it (target_gameobject); EffectOpenLock on a gameobject calls SendLoot (SpellEffects.cpp EffectOpenLock). Large Iron Bound Chest 75297 (acore_world.gameobject_template type 3 GAMEOBJECT_TYPE_CHEST, Data0 lock 60, Data1 loot 4077; Lock.dbc 60 Type 2 LOCK_KEY_SKILL, Index 1 LOCKTYPE_PICKLOCK, Skill 125): opening fills the caster's loot window. Uncast control: no loot window, loot_count 0; after one cast loot_count at least 1. T6-g diagnostic 2026-12-06 (verify-all 20261206-120503): 0 before, 5 after."
+    },
+    {
+      "spell": 504680,
+      "name": "Build: Battle Turret X-13 (the X-13 aura: +10% Sentry Shot damage of the Sentry Turret)",
+      "kind": "hit_ratio",
+      "variant": "summon_damage",
+      "label_suffix": "summon_damage",
+      "quote": "Create the latest in turret technology, the Battle Turret X-13 for $d that emanates an aura that increases the damage of your summons by $s2%.",
+      "expected": 1.1,
+      "observe_spell": 706689,
+      "caster_entry": 50046,
+      "cast_spell": 500549,
+      "cast_power": 1740,
+      "cast_wait_ms": 4000,
+      "learn": [
+        500549,
+        500239,
+        504680
+      ],
+      "warmup": [
+        500239
+      ],
+      "control": {},
+      "treatment": {
+        "gate": {
+          "casts": [
+            504680
+          ],
+          "aura": 524935,
+          "entry": 50046,
+          "within_ms": 6000,
+          "lasts_ms": 28000
+        },
+        "retire": {
+          "casts": [
+            500239
+          ],
+          "entry": 50046,
+          "within_ms": 3000
+        }
+      },
+      "critical": false,
+      "trials": 3,
+      "dummy_distance": 10,
+      "expected_source": "504680 Effect[1] 190 SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS, aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 9 + 1 = 10% ($s2), DurationIndex 9 = 30000 ms (Spell.dbc 4e4ed9ba). The server delivers it through the X-13 vehicle 457772: while it stands, the player casts Battle Turret x-13 524935 (Effect[0] aura 79 MiscValue 127, BasePoints 9 + 1 = 10%; made a targeted-ally APPLY_AURA at AscensionTinkerContracts.cpp:138-143) on every device within 40 yd and holds it 2000 ms (AscensionTinkerSummons.cpp:594-601). A diagnostic run read the Sentry Turret 50046 holding 524935 and no 504680 aura on the caster or the turret. The Sentry Turret shoots Sentry Shot 706689 (physical, BasePoints 99) at the caster's focus, set by each trial's Scrap Shot 500549 (AscensionTinker.cpp:66-71; AscensionTinkerSummons.cpp:488-503). The treatment arm builds the X-13 once and waits until the turret holds 524935 (gate) before its first read, so every counted treatment shot is under the field; The X-13 stands 30000 ms from its summon at the end of its 3000 ms cast (CastingTimeIndex 14); the gate reads at least 1600 ms after that, so the gate states lasts_ms 28000 and the trials per arm are capped at those whose waits from the gate to the last read fit in it (3 trials of 8100 ms: the 4100 ms Scrap Shot cast step and 4000 ms of shots, plus the 3000 ms drain). Physical shots: no spell penetration fixture is needed (823764 lowers spell resistance only). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
+    },
+    {
+      "spell": 707277,
+      "name": "Machine Synergy (one stack: +5% Sentry Shot damage of the Sentry Turret)",
+      "kind": "hit_ratio",
+      "variant": "synergy_damage",
+      "label_suffix": "synergy_damage",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 1.05,
+      "observe_spell": 706689,
+      "caster_entry": 50046,
+      "cast_spell": 500549,
+      "cast_power": 1740,
+      "cast_wait_ms": 3500,
+      "learn": [
+        500549,
+        500239
+      ],
+      "warmup": [
+        500239
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          707277
+        ],
+        "owned_auras": [
+          [
+            707278,
+            0,
+            50046
+          ]
+        ],
+        "gate": {
+          "aura": 707278,
+          "entry": 50046,
+          "within_ms": 4000,
+          "each_trial_settle_ms": 600
+        },
+        "retire": {
+          "casts": [
+            500239
+          ],
+          "entry": 50046,
+          "within_ms": 3000
+        }
+      },
+      "critical": false,
+      "trials": 20,
+      "dummy_distance": 10,
+      "expected_source": "707278 Machine Synergy Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% ($s1), StackAmount 3, DurationIndex 32 = 6000 ms; its 190 effects become APPLY_AURA at a targeted ally (AscensionTinkerContracts.cpp:207-215). With 707277 learned, each Scrap Shot casts 707278 on the caster's Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret (0 stacks), casts Scrap Shot 500549 (2500 ms cast), waits its 4100 ms cast step and 600 ms more (shots launched before the aura land by then), asserts the turret holds 707278 and reads there, so the counted shots (launched after the read; damage is computed at launch) carry exactly one stack. The control arm has no 707277 and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). The window ends 8200 ms after the cast start, before the stack applied at its end (2500 ms) expires (6000 ms). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
+    },
+    {
+      "spell": 707259,
+      "name": "Rocket Turrets (Machine Synergy one stack: +5% Sentry Shot damage)",
+      "kind": "hit_ratio",
+      "variant": "synergy_damage",
+      "label_suffix": "synergy_damage",
+      "quote": "Allows Machine Synergy to stack $s1 additional times",
+      "expected": 1.05,
+      "observe_spell": 706689,
+      "caster_entry": 50046,
+      "cast_spell": 500549,
+      "cast_power": 1740,
+      "cast_wait_ms": 3500,
+      "learn": [
+        500549,
+        500239
+      ],
+      "warmup": [
+        500239
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          707277,
+          707259
+        ],
+        "owned_auras": [
+          [
+            707278,
+            0,
+            50046
+          ]
+        ],
+        "gate": {
+          "aura": 707278,
+          "entry": 50046,
+          "within_ms": 4000,
+          "each_trial_settle_ms": 600
+        },
+        "retire": {
+          "casts": [
+            500239
+          ],
+          "entry": 50046,
+          "within_ms": 3000
+        }
+      },
+      "critical": false,
+      "trials": 20,
+      "dummy_distance": 10,
+      "expected_source": "707259 Rocket Turrets tooltip embeds 707278 Effect[0] ('@s:707278:0@'): aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% per stack ($s1). With Rocket Turrets and Machine Synergy 707277 learned, each Scrap Shot casts 707278 on the Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret, casts Scrap Shot 500549, waits its 4100 ms cast step and 600 ms more (shots launched before the aura land by then), asserts the turret holds 707278 and reads there: one stack per counted shot. The control arm learns neither talent and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). The window ends 8200 ms after the cast start, before the stack applied at its end (2500 ms) expires (6000 ms). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 15% of the ally's maximum mana)",
+      "kind": "metric_delta",
+      "variant": "battery_mana",
+      "label_suffix": "battery_mana",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 13,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 15% ($570715s1, Effect[0] BasePoints 14 + 1) of maximum mana through Mana(), an energize of 561267 by the Tinker (AscensionTinker.cpp:247-251), each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.15). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 0 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 0 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.15 once grouped."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 50% of the ally's maximum Rage)",
+      "kind": "metric_delta",
+      "variant": "battery_rage",
+      "label_suffix": "battery_rage",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 1
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 13,
+        "ally_power": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2, Effect[1] BasePoints 49 + 1) of maximum Rage through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 1 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 1 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 50% of the ally's maximum Energy)",
+      "kind": "metric_delta",
+      "variant": "battery_energy",
+      "label_suffix": "battery_energy",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 3
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 13,
+        "ally_power": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Energy through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 3 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 3 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 50% of the ally's maximum Runic Power)",
+      "kind": "metric_delta",
+      "variant": "battery_runic",
+      "label_suffix": "battery_runic",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 6
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 13,
+        "ally_power": [
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Runic Power through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 6 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 6 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 50% of the ally's maximum Focus)",
+      "kind": "metric_delta",
+      "variant": "battery_focus",
+      "label_suffix": "battery_focus",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 2
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 21,
+        "ally_power": [
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Focus through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Ranger 21, a CoA class whose maximum of power 2 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 2 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (probe: strike the seated ally)",
+      "kind": "metric_delta",
+      "variant": "pool_probe",
+      "label_suffix": "pool_probe",
+      "quote": "the turret's health pool for the duration",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 10000,
+      "expected": 10000,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "strike": {
+        "spell": 32247,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 3000
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_health",
+            "fields": {
+              "entry": 457772
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 1000000000.0,
+            "source": "probe"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "vehicle_base_entry",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 1000000000.0,
+            "source": "probe"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true,
+        "strike_seated": true
+      },
+      "observe_source": "probe"
+    },
+    {
+      "spell": 807291,
+      "name": "Mechsuit: Laser Beam (the pet's Sprocket Strike 805459 charge deals its weapon damage plus the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "pet_charge",
+      "label_suffix": "pet_charge",
+      "quote": "forcing your pet to charge to the enemy for ${$805459m2+$805459ppl2} Physical Damage.",
+      "hit_spell": 805459,
+      "value_spell": 805459,
+      "value_effect": 1,
+      "normalized_value": true,
+      "learn": [
+        807291,
+        524840
+      ],
+      "setup_casts": [
+        [
+          524840,
+          "caster"
+        ]
+      ],
+      "casts": [
+        [
+          807291,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 32,
+      "minimum_hits": 16,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ],
+        [
+          801816,
+          100
+        ],
+        [
+          801384,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3500,
+      "dummy_distance": 20,
+      "caster_entry": 500481,
+      "creature_cast": true,
+      "creature_weapon": {
+        "min_per_level": 1.0,
+        "max_per_level": 1.5,
+        "rap": 0.4,
+        "intellect": 0.4,
+        "attack_time_ms": 2000,
+        "source": "Scale sets the device's attack power to 0.4 x RAP + 0.4 x Intellect and its base weapon damage to level x 1.0 .. x 1.5 (AscensionTinkerSummons.cpp:119-124); creature_template 500481 BaseAttackTime 0 loads as BASE_ATTACK_TIME 2000 (ObjectMgr.cpp:1302-1303), DamageModifier 1, BaseVariance 1 (world DB)"
+      },
+      "observe_source": "807291 tooltip 'forcing your pet to charge to the enemy for ${$805459m2+$805459ppl2} Physical Damage': the 805372 family script effect makes every Permanent device cast Sprocket Strike 805459 at the target (PetCast, AscensionTinkerAbilities.cpp:355-360). 805459 is CHARGE + NORMALIZED_WEAPON_DMG (BasePoints 23 + 1 = 24), DmgClass 2, SchoolMask 4 (Fire, the tooltip says Physical). ZIGGI-6K 500481 (Build: ZIGGI-6K 524840, SUMMON_PET) is summoned once before the arms; the Tinker device aura 707698 routes its damage through Creature::CalculateMinMaxDamage (StatSystem.cpp:1286-1340, 1547-1552): ((level x 1.0 .. x 1.5 + AP/14) x attack time) plus the 24 points, Fire, the dummy's Fire resistance read; spell penetration 823764 and the suit (Scrap 801816 at 100, Mechsuit 801384) on the caster every trial. Diagnostic 2026-12-06: AP 121 = int(0.4 x 236 + 0.4 x 68), weapon minimum 137.2857 = (60 + 121/14) x 2.0, 9 non-critical hits mean 188.9 against 191.29."
     }
   ],
   "player_observations": [],
@@ -32558,6 +33257,16 @@
         801384
       ],
       "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 572888,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "reason": "spell penetration on the caster for the Fire hit on the dummy (823764 aura 123 -9999 all magic schools); the model drops the resistance through unresisted_rank_hits"
     }
   ],
   "hit_casts": [],
@@ -34682,9 +35391,34 @@
         "807499 proc_energize_amount 0"
       ],
       "arithmetic": "lot L-END3B1: 520276 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 1 + 1 = 2 percent of the maximum mana: 49 per energize over 3004 energizes (130 of 130 parts); ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "572888 effect_value e2 #0",
+      "checked_by": [
+        "572888 hit_mean"
+      ],
+      "arithmetic": "lane T6: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "572888 effect_value e0 #1",
+      "checked_by": [
+        "572888 hit_mean"
+      ],
+      "arithmetic": "lane T6: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "807291 effect_value 805459e1 #2",
+      "checked_by": [
+        "807291 script_hit 805459 pet_charge"
+      ],
+      "arithmetic": "lane T6: the clause value is read by the entries checked_by, ok x2 in the final prove"
     }
   ],
-  "weapon_school_hits": [
+  "weapon_school_hits": [],
+  "charge_restored_hits": [
+    572888
+  ],
+  "unresisted_rank_hits": [
     572888
   ]
 }
