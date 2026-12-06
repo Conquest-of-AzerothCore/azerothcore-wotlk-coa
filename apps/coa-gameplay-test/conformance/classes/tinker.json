@@ -8360,6 +8360,41 @@
       "expected_source": "803663 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN (mana), BasePoints 32 + 1 = 33 mana per 5 seconds ($s1; C0 aura_amount reads 33), i.e. a flat regeneration rate of 6.6 mana per second on the recipient (UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER)."
     },
     {
+      "spell": 803663,
+      "name": "Mana Module (an ally gains 66 mana over 10 s: 33 every 5 s)",
+      "kind": "metric_delta",
+      "variant": "ally_mana",
+      "label_suffix": "ally_mana",
+      "quote": "Empower an ally with a mana module, restoring $s1 mana every 5 seconds for $d.",
+      "trigger_spell": 803663,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ],
+        "control_wait": true
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 66,
+      "expected_gain": 66,
+      "tolerance": 0,
+      "wait_ms": 10000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 33 mana every 5 seconds (803663 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN mana, BasePoints 32 + 1 die side, Spell.dbc 4e4ed9ba): 33 mana per 5 seconds is 6.6 mana per second on the ally, applied every 2000 ms regeneration tick. Both phases set the ally mana to 0 and wait 10000 ms with regeneration enabled (control_wait): the uncast control reads the ally's own regeneration, the treatment after the cast reads the same plus 33 x 10 / 5 = 66 mana. The gain of the ally's mana (power 0) is judged against 66."
+    },
+    {
       "spell": 803665,
       "name": "Greater Mana Module (an ally regenerates 33 mana every 5 seconds)",
       "kind": "metric_delta",
@@ -8388,6 +8423,41 @@
       },
       "void_on_cast_failure": true,
       "expected_source": "803665 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN (mana), BasePoints 32 + 1 = 33 mana per 5 seconds ($s1; C0 aura_amount reads 33), i.e. a flat regeneration rate of 6.6 mana per second on the recipient (UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER)."
+    },
+    {
+      "spell": 803665,
+      "name": "Greater Mana Module (a nearby party member gains 66 mana over 10 s: 33 every 5 s)",
+      "kind": "metric_delta",
+      "variant": "ally_mana",
+      "label_suffix": "ally_mana",
+      "quote": "Empower nearby party and raid members with a mana module, restoring $s1 mana every 5 seconds for $d.",
+      "trigger_spell": 803665,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ],
+        "control_wait": true
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 66,
+      "expected_gain": 66,
+      "tolerance": 0,
+      "wait_ms": 10000,
+      "expire_ms": 2000,
+      "void_on_cast_failure": true,
+      "observe_source": "$s1 = 33 mana every 5 seconds (803665 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN mana, BasePoints 32 + 1 die side, Spell.dbc 4e4ed9ba): 33 mana per 5 seconds is 6.6 mana per second on the ally, applied every 2000 ms regeneration tick. Both phases set the ally mana to 0 and wait 10000 ms with regeneration enabled (control_wait): the uncast control reads the ally's own regeneration, the treatment after the cast reads the same plus 33 x 10 / 5 = 66 mana. The gain of the ally's mana (power 0) is judged against 66."
     },
     {
       "spell": 502536,
@@ -10148,7 +10218,7 @@
       "kind": "metric_delta",
       "variant": "mine_targets",
       "label_suffix": "mine_targets",
-      "name": "Gazlowe's Wisdom (Shrapnel Mine blast hits up to 5 enemies)",
+      "name": "Gazlowe's Wisdom (Shrapnel Mine blast damages up to 5 enemies)",
       "quote": "You now spawn $850020s1 Shrapnel Mines under your target when Sticky Bomb explodes.",
       "trigger_spell": 801798,
       "gate_spell": 803074,
@@ -10172,10 +10242,10 @@
         7,
         8
       ],
-      "metric": "spell_go_count",
+      "metric": "spell_damage_count",
       "fields": {
         "spell": 706648,
-        "entry": 50600
+        "caster_entry": 50600
       },
       "before_expected": 0,
       "expected": 5,
@@ -10199,7 +10269,8 @@
           ]
         ]
       },
-      "observe_source": "Shrapnel Mine 706647 (embedded in the 803074 tooltip, mine 50600 one yard in front of the caster), Remote Detonation 801798: 706648 MaxAffectedTargets 5, radius index 13 = 10 yd. Six dummies stand within 10 yd of the mine; the mine casts 706648 once per struck enemy, so the spell go count of entry 50600 reads 5 (0 before the mine exists)."
+      "observe_source": "Shrapnel Mine 706647 (embedded in the 803074 tooltip, mine 50600 one yard in front of the caster), Remote Detonation 801798: 706648 MaxAffectedTargets 5, radius index 13 = 10 yd. Six dummies stand within 10 yd of the mine; the mine casts 706648 once per struck enemy, so the damage events of 706648 from creature entry 50600 (spell_damage_count, every target) read 5 (0 before the mine exists); the caster's spell hit rating 10000 leaves no miss.",
+      "measure_actor": "caster"
     },
     {
       "spell": 707249,
@@ -17141,7 +17212,6 @@
       "setup_casts": [
         653234
       ],
-      "setup_only_after": true,
       "setup_wait_ms": 1700,
       "target": "dummy",
       "dummy_distance": 20,
@@ -17188,7 +17258,10 @@
         "discrimination_share": 0.5,
         "source": "the shift is -(653235 Effect[1]) at caster level 60 (EffectBasePoints -21, EffectRealPointsPerLevel -0.25 from BaseLevel 10: int(50 x -0.25) = -12, one die side: -32); equality within 5% of the control span separates a penetration 10% off the shift under a resist chance linear in resistance, and at least half the span below the control excludes no penetration and any penetration of half the shift or less"
       },
-      "observe_source": "Tooltip 653234: 'grants you ${-($653235m2+$653235ppl2)} spell penetration.' Server DBC set 4e4ed9ba: Piercing Augmentation 653234 puts gun enchantment 9999 whose equip spell is 653235 (AscensionTinkerAugmentations.cpp:35-110); 653235 Effect[1] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (every magic school), EffectBasePoints -21 + 1 die side, EffectRealPointsPerLevel -0.25 from BaseLevel 10: -32 at level 60, i.e. 32 penetration. Both phases cast one Scrap Shot 500549 at the dummy (20 yd); the after phase first learns and casts 653234 on the gun. The dummy carries Shadow Protection 976 set to 150 Shadow resistance in both arms; the shifted control (ADR 1281) reads the caster's Shadow resist chance against it (spell_resist_chance, Unit::GetEffectiveResistChance) with the fixture lowered by 32. The treatment (augmentation on) must equal that shifted control: penetration 32, the server's CalcValue reading. The spell-penetration fixture 823764 is left out (it would floor every arm at 0). The tooltip sign question (ambiguous_tooltip: -(m2+ppl2) with m2 = -20 and ppl2 = -0.25 displays 20.25 or the level-scaled 32) stays open for the owner: this entry proves the server value at level 60."
+      "observe_source": "Tooltip 653234: 'grants you ${-($653235m2+$653235ppl2)} spell penetration.' Server DBC set 4e4ed9ba: Piercing Augmentation 653234 puts gun enchantment 9999 whose equip spell is 653235 (AscensionTinkerAugmentations.cpp:35-110); 653235 Effect[1] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (every magic school), EffectBasePoints -21 + 1 die side, EffectRealPointsPerLevel -0.25 from BaseLevel 10: -32 at level 60, i.e. 32 penetration. Both phases cast 653234 on the gun and then one Scrap Shot 500549 at the dummy (20 yd); unlearn_before takes 653234 away at the start of the before phase, so that cast is dropped (no cast failure is reported) and adds no augmentation, and 653234 is learned between the phases (learned contrast), so the after cast puts it on the gun. The dummy carries Shadow Protection 976 set to 150 Shadow resistance in both arms; the shifted control (ADR 1281) reads the caster's Shadow resist chance against it (spell_resist_chance, Unit::GetEffectiveResistChance) with the fixture lowered by 32. The treatment (augmentation on) must equal that shifted control: penetration 32, the server's CalcValue reading. The spell-penetration fixture 823764 is left out (it would floor every arm at 0). The tooltip sign question (ambiguous_tooltip: -(m2+ppl2) with m2 = -20 and ppl2 = -0.25 displays 20.25 or the level-scaled 32) stays open for the owner: this entry proves the server value at level 60.",
+      "unlearn_before": [
+        653234
+      ]
     },
     {
       "spell": 705796,
@@ -27315,6 +27388,50 @@
       "target": "dummy",
       "dummy_distance": 20,
       "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653247,
+        "target": "dummy",
+        "periodic": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation (the mark explodes as one damage event of 77 at ranged attack power 236, level 60)",
+      "variant": "tracer_explosion_236",
+      "label_suffix": "tracer_explosion_236",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 77,
+      "wait_ms": 8500,
+      "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at level 60 (scalingbp 0.98743) and ranged attack power 236 reads int(80 x 0.98743 + 0.08 x 236) = 97; 887016 multiplies the amount by 0.8 against the level 60 dummy (aura read exactly 77). The mark (DurationIndex 28, 5000 ms, one stack from one Scrap Shot) explodes through its periodic tick at expiry (aura_ascension_tinker_tracer, OneExplosion lets one tick through): the real damage event of 653247 on the dummy, read as spell_damage_total of the periodic non-critical events from the caster 8500 ms after the Scrap Shot (the mark, applied about 2 s after the cast, ends and explodes before 7500 ms), equals 77 (0 in the before phase, where no augmentation is on the gun)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
       "measure_actor": "dummy",
       "metric": "aura_amount",
       "fields": {
@@ -27345,6 +27462,51 @@
       "wait_ms": 3200,
       "player_ranged_attack_power": 2000,
       "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at level 60 (scalingbp 0.98743) and ranged attack power 2236 reads int(80 x 0.98743 + 0.08 x 2236) = 257; 887016 multiplies the aura amount by 0.8 against the level 60 dummy (creature-credited read, spell_damage_done 653247 at base 1000 = 800): int(257 x 0.8) = 205."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653247,
+        "target": "dummy",
+        "periodic": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation (the mark explodes as one damage event of 205 at ranged attack power 2236, level 60)",
+      "variant": "tracer_explosion_2236",
+      "label_suffix": "tracer_explosion_2236",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 205,
+      "wait_ms": 8500,
+      "player_ranged_attack_power": 2000,
+      "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at level 60 (scalingbp 0.98743) and ranged attack power 2236 reads int(80 x 0.98743 + 0.08 x 2236) = 257; 887016 multiplies the amount by 0.8 against the level 60 dummy (aura read exactly 205). The mark (DurationIndex 28, 5000 ms, one stack from one Scrap Shot) explodes through its periodic tick at expiry (aura_ascension_tinker_tracer, OneExplosion lets one tick through): the real damage event of 653247 on the dummy, read as spell_damage_total of the periodic non-critical events from the caster 8500 ms after the Scrap Shot (the mark, applied about 2 s after the cast, ends and explodes before 7500 ms), equals 205 (0 in the before phase, where no augmentation is on the gun)."
     },
     {
       "kind": "metric_delta",
@@ -34470,7 +34632,7 @@
       "checked_by": [
         "803074 behaviour_metric_delta mine_targets"
       ],
-      "arithmetic": "C0 read: unmodelled, count token without a no-combat metric (server DBC set 4e4ed9ba); mine_targets reads spell_go_count of 706648 cast by mine 50600 against 5 area dummies 0 -> 5 with tolerance 0 (entry name: the blast hits up to 5 enemies), ok x2 in lot D4 p12"
+      "arithmetic": "C0 read: unmodelled, count token without a no-combat metric (server DBC set 4e4ed9ba); mine_targets reads the spell_damage_count of 706648 from the mine (creature entry 50600) against 5 area dummies, 0 -> 5 with tolerance 0 (entry name: the blast damages up to 5 enemies), ok x2 in lot L-END7 prove m2 (it read the spell_go_count in lot D4 p12)"
     },
     {
       "label": "707249 effect_value 707250e0 #1",
