@@ -1067,6 +1067,56 @@
       },
       "internal_cooldown_ms": 3000,
       "base_mana_per_attempt": true
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand) with Master Engraver",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541. Master Engraver 705605 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 18 (SPELLMOD_CHANCE_OF_SUCCESS), BasePoints 4 + 1 = +5 ($s1), EffectSpellClassMask[0] 0x40000000 = SpellFamilyFlags[0] of the engraving auras (653211 carries 1073741824): the native roll of 30 reads 35.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ],
+      "chance_modifiers": [
+        [
+          705605,
+          "$s1"
+        ]
+      ]
     }
   ],
   "triggers": [
