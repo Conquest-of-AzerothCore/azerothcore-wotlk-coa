@@ -12311,6 +12311,95 @@
         "707257 behaviour_metric_delta pylon_life"
       ],
       "arithmetic": "$d = 10000 ms, the lifetime of the pylon 51204 summoned by 707257 (C0 read 0 against 10000: the duration is not an aura on the caster); pylon_life reads the pylon present in game time [8800, 9800] ms and gone in [10800, 11800] ms, ok x2 in lot D4 p20"
+    },
+    {
+      "label": "520445 aura_duration_ms #0",
+      "checked_by": [
+        "520445 behaviour_metric_delta duration"
+      ],
+      "arithmetic": "$d = 520445 DurationIndex 18 = SpellDuration 20000 ms (server DBC set 4e4ed9ba), applied at the 1500 ms cast end (CastingTimeIndex 16); duration reads the aura present at 20009 ms after the trigger cast (window 19500..21400, 92.5% of $d after the apply) and gone at 24018 ms (window 23500..25500, 112.6%); the lifecycle hook (AscensionTinkerAuras.cpp:186-190) sets the absorb amount, not the duration"
+    },
+    {
+      "label": "560750 aura_duration_ms #0",
+      "checked_by": [
+        "560750 behaviour_metric_delta duration"
+      ],
+      "arithmetic": "$d = 560750 DurationIndex 8 = 15000 ms (server DBC set 4e4ed9ba), the lifetime of the beacon 500360 summoned by Effect[1] 28; duration reads owned_creature_count 1 in game time [13600, 14800] ms and 0 in [15200, 16400] ms"
+    },
+    {
+      "label": "560750 aura_amplitude_ms #3",
+      "checked_by": [
+        "560750 behaviour_metric_delta pulse_rage_none",
+        "560750 behaviour_metric_delta pulse_rage",
+        "560750 behaviour_metric_delta pulse_rage_two"
+      ],
+      "arithmetic": "$560751T1 = 560751 EffectAmplitude 2500 ms (server DBC set 4e4ed9ba; the beacon AI pulses every 2500 ms, AscensionTinkerSummons.cpp:553-567); the ally's Rage reads 0 at 2200 ms, 50 at 3000 ms and 100 at 5600 ms, so the period lies in (2200, 2800] ms (2000 ms would pulse before 2200, 3000 ms would give one pulse by 5600)"
+    },
+    {
+      "label": "560754 aura_duration_ms #0",
+      "checked_by": [
+        "560754 behaviour_metric_delta duration"
+      ],
+      "arithmetic": "$d = 560754 DurationIndex 1 = 10000 ms (server DBC set 4e4ed9ba), the lifetime of the box 500361 summoned by Effect[1] 28; duration reads owned_creature_count 1 at 9309 ms (window 9000..9900) and 0 at 10318 ms (window 10100..11000)"
+    },
+    {
+      "label": "560754 aura_amplitude_ms #2",
+      "checked_by": [
+        "560754 behaviour_metric_delta alarm_one_pulse",
+        "560754 behaviour_metric_delta alarm_second_pulse"
+      ],
+      "arithmetic": "$560755t1 = 560755 EffectAmplitude[0] 1000 ms (server DBC set 4e4ed9ba); one feared ally of two is freed by 1500 ms and both by 2500 ms, one ally per pulse without 705811, so the period lies in (750, 1250] ms (500 ms frees both by 1500, 1500 ms frees one by 2500)"
+    },
+    {
+      "label": "680315 effect_value e0 #0",
+      "checked_by": [
+        "680315 behaviour_metric_delta ally_ap"
+      ],
+      "arithmetic": "$s1 = 680315 Effect[0] BasePoints 231 + 1 = 232 (server DBC set 4e4ed9ba); the shared lifecycle DoEffectCalcAmount hook (AscensionTinkerAuras.cpp:179-201) changes no 680315 amount; ally_ap reads the ally's attack power 285 -> 517 (+232) and ranged attack power 236 -> 468 (+232)"
+    },
+    {
+      "label": "707688 effect_value e0 #0",
+      "checked_by": [
+        "707688 behaviour_metric_delta ally_ap"
+      ],
+      "arithmetic": "$s1 = 707688 Effect[0] BasePoints 231 + 1 = 232 (server DBC set 4e4ed9ba); the shared lifecycle hook changes no 707688 amount; ally_ap reads the ally's attack power 285 -> 517 (+232) and ranged attack power 236 -> 468 (+232)"
+    },
+    {
+      "label": "502536 effect_value #0",
+      "checked_by": [
+        "502536 behaviour_metric_delta heal_total",
+        "502536 behaviour_metric_delta heal_total_sp"
+      ],
+      "arithmetic": "${($d*1000/$T1)*($m1+$SP*.2)}: $d 6000 ms (DurationIndex 32; C0 aura_duration_ms ok 5991/6000) over $T1 1000 ms (EffectAmplitude[0]) = 6 ticks; $m1 = BasePoints 199 + DieSides 1..4, rolled once per aura and shared by its ticks (AuraEffect::CalculateAmount); heal_total reads 996 in [996, 1008] = 6 x floor((208..211) x 0.8) with the 887016 -20% healing, heal_total_sp 5802 in [5796, 5808] at 5000 spell power (lot H j1, j2)"
+    },
+    {
+      "label": "803631 effect_value #3",
+      "checked_by": [
+        "803631 behaviour_cast_combat peaceful mana"
+      ],
+      "arithmetic": "$q1 = 803631 EffectMiscValue[0] 1030 (server DBC set 4e4ed9ba), the mana of SPELL_EFFECT_RESURRECT_NEW; peaceful_resurrect reads the raised ally's mana 1030 exactly out of combat (ADR 1390)"
+    },
+    {
+      "label": "803552 effect_value e0 #0",
+      "checked_by": [
+        "803552 behaviour_metric_delta tick1",
+        "803552 behaviour_metric_delta tick2"
+      ],
+      "arithmetic": "${$m1} = 803552 Effect[0] CalcValue 82 at 60 (C0 read; aura_amount e0 ok 82); the shared lifecycle hook changes no 803552 amount; spell_energize_total on the ally reads 82 at 5.5 s and 164 at 10.5 s (EffectAmplitude 5000 ms)"
+    },
+    {
+      "label": "803663 effect_value e0 #0",
+      "checked_by": [
+        "803663 behaviour_metric_delta ally_regen"
+      ],
+      "arithmetic": "$s1 = 803663 Effect[0] BasePoints 32 + 1 = 33 mana every 5 seconds (server DBC set 4e4ed9ba); the shared lifecycle hook changes no 803663 amount; mana_regen on the ally gains 6.6 per second (4.42203 -> 11.022) = 33 / 5, within 0.05"
+    },
+    {
+      "label": "803665 effect_value e0 #0",
+      "checked_by": [
+        "803665 behaviour_metric_delta ally_regen"
+      ],
+      "arithmetic": "$s1 = 803665 Effect[0] BasePoints 32 + 1 = 33 mana every 5 seconds (server DBC set 4e4ed9ba); the shared lifecycle hook changes no 803665 amount; mana_regen on the ally gains 6.6 per second (4.42203 -> 11.022) = 33 / 5, within 0.05"
     }
   ]
 }

@@ -971,9 +971,13 @@
     "spell": 520445,
     "clause": "Attach a resuscitation device to your target ally for $d.",
     "labels": [
-      "520445 aura_duration_ms #0"
+      "520445 aura_duration_ms #0",
+      "520445 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 520445,
@@ -1311,18 +1315,34 @@
     "clause": "Throw down a replenishment beacon for $d which projects a force field restoring $/10;560751s1 Rage,",
     "labels": [
       "560750 aura_duration_ms #0",
-      "560750 effect_value 560751e0 #1"
+      "560750 effect_value 560751e0 #1",
+      "560750 behaviour_metric_delta pulse_rage",
+      "560750 behaviour_metric_delta pulse_rage_two",
+      "560750 behaviour_metric_delta pulse_rage_none",
+      "560750 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560750,
     "clause": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
     "labels": [
       "560750 effect_value 560819e0 #2",
-      "560750 aura_amplitude_ms #3"
+      "560750 aura_amplitude_ms #3",
+      "560750 behaviour_metric_delta pulse_energy",
+      "560750 behaviour_metric_delta pulse_focus",
+      "560750 behaviour_metric_delta pulse_runic",
+      "560750 behaviour_metric_delta pulse_mana",
+      "560750 behaviour_metric_delta pulse_rage_two",
+      "560750 behaviour_metric_delta pulse_rage_none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560750,
@@ -1372,18 +1392,30 @@
     "spell": 560754,
     "clause": "Throw down an alarm beacon for $d,",
     "labels": [
-      "560754 aura_duration_ms #0"
+      "560754 aura_duration_ms #0",
+      "560754 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560754,
     "clause": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
     "labels": [
       "560754 effect_radius 560755e0 #1",
-      "560754 aura_amplitude_ms #2"
+      "560754 aura_amplitude_ms #2",
+      "560754 behaviour_metric_delta alarm_one_pulse",
+      "560754 behaviour_metric_delta alarm_second_pulse",
+      "560754 behaviour_metric_delta alarm_two_with_705811",
+      "560754 behaviour_metric_delta alarm_sleep",
+      "560754 behaviour_metric_delta alarm_charm"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560754,
@@ -1513,24 +1545,36 @@
   {
     "spell": 572545,
     "clause": "While Aether Augmentation is active, every 4th Scrap Shot now grants you Innate Brilliance.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572545 behaviour_metric_delta fourth",
+      "572545 behaviour_metric_delta third"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1"
   },
   {
     "spell": 572545,
     "clause": "Your next Scrap Shot has $s1 yds increased range,",
     "labels": [
-      "572545 effect_value 653273e0 #0"
+      "653273 behaviour_metric_delta range"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 572545,
     "clause": "deals $s2% increased damage,",
     "labels": [
-      "572545 effect_value 653273e1 #1"
+      "653273 behaviour_hit_ratio scrap_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 572545,
@@ -1544,21 +1588,34 @@
     "spell": 572545,
     "clause": "Lasts $d.",
     "labels": [
-      "572545 spell_duration 653273 #3"
+      "653273 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 573247,
     "clause": "Direct harmful ability critical strikes now apply an additional stack of Tracer Augmentation to the target while active on the enemy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "573247 behaviour_metric_delta crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 653130,
     "clause": "Add an Aether Augmentation to your gun for 1 hour,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653130 behaviour_metric_delta add"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e1"
   },
   {
     "spell": 653130,
@@ -1587,8 +1644,13 @@
   {
     "spell": 653234,
     "clause": "Add a Piercing Augmentation to your gun for 1 hour,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653234 behaviour_metric_delta add"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e1"
   },
   {
     "spell": 653234,
@@ -1617,28 +1679,46 @@
   {
     "spell": 653236,
     "clause": "Add an Explosive Augmentation to your gun for 1 hour,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653236 behaviour_metric_delta add"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e2"
   },
   {
     "spell": 653236,
     "clause": "causing your ranged attacks to explode on your target dealing ${$653238m1*$<scalingbp>+$RAP*0.1+$spfi*0.25} Fire damage to them and nearby enemies.",
     "labels": [
-      "653236 effect_value 653238e0 #0"
+      "653236 script_hit 653238 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e2"
   },
   {
     "spell": 653236,
     "clause": "Can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653236 behaviour_metric_delta icd"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e2"
   },
   {
     "spell": 653239,
     "clause": "Add a Stim Augmentation to your gun for 1 hour,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653239 behaviour_metric_delta add"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b2"
   },
   {
     "spell": 653239,
@@ -1651,14 +1731,24 @@
   {
     "spell": 653239,
     "clause": "Healing done by this can critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653239 behaviour_metric_delta crit_heal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b2"
   },
   {
     "spell": 653242,
     "clause": "Add a Magic Augmentation to your gun for 1 hour,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653242 behaviour_metric_delta add"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e1"
   },
   {
     "spell": 653242,
@@ -1672,23 +1762,34 @@
     "spell": 653242,
     "clause": "Increases the range of your ranged abilities by $653243s3 yds.",
     "labels": [
-      "653242 effect_value 653243e2 #1"
+      "653242 behaviour_metric_delta range"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "e1"
   },
   {
     "spell": 653245,
     "clause": "Add a Tracer Augmentation to your gun for 1 hour,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653245 behaviour_metric_delta add"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 653245,
     "clause": "causing your ranged attacks to mark enemies for $653247d,",
     "labels": [
-      "653245 spell_duration 653247 #0"
+      "653245 behaviour_metric_delta mark_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 653245,
@@ -1710,17 +1811,23 @@
     "spell": 653245,
     "clause": "Marked enemies are prevented from entering stealth or invisibility for $653252d.",
     "labels": [
-      "653245 spell_duration 653252 #3"
+      "653245 behaviour_metric_delta reveal_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 653245,
     "clause": "@ext:Additional applications do not refresh the duration.:ext@",
     "labels": [
-      "653245 effect_value #4"
+      "653245 behaviour_metric_delta no_refresh"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 675204,
@@ -1771,9 +1878,13 @@
     "labels": [
       "680315 effect_value e0 #0",
       "680315 aura_amount e0 #0",
-      "680315 aura_duration_ms #1"
+      "680315 aura_duration_ms #1",
+      "680315 behaviour_metric_delta ally_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 680315,
@@ -2023,8 +2134,13 @@
   {
     "spell": 705780,
     "clause": "Healing from Stim Augmentation now affects 2 additional allies near the primary target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705780 behaviour_metric_delta stim_five"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c2"
   },
   {
     "spell": 705781,
@@ -2217,9 +2333,12 @@
     "spell": 705815,
     "clause": "Fire damage dealt has a $h% chance to grant you Sparked and Ready!.",
     "labels": [
-      "705815 effect_value #0"
+      "705815 behaviour_metric_delta grant_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "grant-rate"
   },
   {
     "spell": 705815,
@@ -2425,9 +2544,13 @@
     "labels": [
       "707688 effect_value e0 #0",
       "707688 aura_amount e0 #0",
-      "707688 aura_duration_ms #1"
+      "707688 aura_duration_ms #1",
+      "707688 behaviour_metric_delta ally_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 707688,
@@ -3024,9 +3147,15 @@
     "clause": "Toss a med pack to an ally, healing for ${($d*1000/$T1)*($m1+$SP*.2)} over $d and cleanses all bleed, poison and disease effects.",
     "labels": [
       "502536 effect_value #0",
-      "502536 aura_duration_ms #1"
+      "502536 aura_duration_ms #1",
+      "502536 behaviour_metric_delta heal_total",
+      "502536 behaviour_metric_delta cleanse",
+      "502536 behaviour_metric_delta heal_total_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 800349,
@@ -3274,9 +3403,13 @@
     "clause": "Throw down a shield beacon for $d which projects a force field in a $706829a yd radius,",
     "labels": [
       "803802 aura_duration_ms #0",
-      "803802 effect_value #2"
+      "803802 effect_value #2",
+      "803802 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803802,
@@ -3390,9 +3523,15 @@
     "spell": 801821,
     "clause": "While Piercing Augmentation or Aether Augmentation is active, your ranged haste is increased by $s1%.",
     "labels": [
-      "801821 effect_value e0 #0"
+      "801821 behaviour_metric_delta piercing",
+      "801821 behaviour_metric_delta aether",
+      "801821 behaviour_metric_delta magic",
+      "801821 behaviour_metric_delta none"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1"
   },
   {
     "spell": 801827,
@@ -3450,17 +3589,25 @@
     "labels": [
       "803631 effect_value #0",
       "803631 effect_radius e0 #1",
-      "803631 effect_value e0 #2"
+      "803631 effect_value e0 #2",
+      "803631 behaviour_cast_combat peaceful health"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803631,
     "clause": "and $q1 mana.",
     "labels": [
-      "803631 effect_value #3"
+      "803631 effect_value #3",
+      "803631 behaviour_cast_combat peaceful mana"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803631,
@@ -3560,9 +3707,15 @@
       "803552 effect_value e0 #0",
       "803552 aura_amount e0 #0",
       "803552 aura_amplitude_ms #1",
-      "803552 aura_duration_ms #2"
+      "803552 aura_duration_ms #2",
+      "803552 behaviour_metric_delta tick1",
+      "803552 behaviour_metric_delta tick2",
+      "803552 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803552,
@@ -3576,9 +3729,13 @@
     "labels": [
       "803663 effect_value e0 #0",
       "803663 aura_amount e0 #0",
-      "803663 aura_duration_ms #1"
+      "803663 aura_duration_ms #1",
+      "803663 behaviour_metric_delta ally_regen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803663,
@@ -3597,9 +3754,13 @@
     "labels": [
       "803665 effect_value e0 #0",
       "803665 aura_amount e0 #0",
-      "803665 aura_duration_ms #1"
+      "803665 aura_duration_ms #1",
+      "803665 behaviour_metric_delta ally_regen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803665,
@@ -3801,15 +3962,24 @@
     "spell": 805314,
     "clause": "and its duration by $/1000;s3 sec,",
     "labels": [
-      "805314 effect_value e2 #1"
+      "805314 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f4"
   },
   {
     "spell": 805314,
     "clause": "and causes damage dealt by Bomb Toss on enemies with 10 stacks to launch a Rocket Barrage at their location.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805314 behaviour_metric_delta ten",
+      "805314 behaviour_metric_delta nine"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f4"
   },
   {
     "spell": 805314,
@@ -4174,8 +4344,13 @@
   {
     "spell": 807748,
     "clause": "Up to 10% of their maximum health.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807748 behaviour_metric_delta shield_cap"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1"
   },
   {
     "spell": 807846,
