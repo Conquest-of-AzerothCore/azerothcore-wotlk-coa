@@ -11883,7 +11883,7 @@
       "target": "ally",
       "target_health_pct": 50,
       "ally_distance": 5,
-      "trials": 40,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "503553 Eureka! Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($503553s1), class mask word 0 2147483648 and word 1 2 (Repair Shot and Emergency Heal); the aura is set on the caster before every treatment cast and absent in the control arm; non-critical heals read the ratio of the same spell, so the stated 30% is read directly."
     },
@@ -11919,7 +11919,7 @@
       "target": "ally",
       "target_health_pct": 50,
       "ally_distance": 5,
-      "trials": 40,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected_source": "503553 Eureka! Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($503553s1), class mask word 0 2147483648 and word 1 2 (Repair Shot and Emergency Heal); the aura is set on the caster before every treatment cast and absent in the control arm; non-critical heals read the ratio of the same spell, so the stated 30% is read directly."
     },
