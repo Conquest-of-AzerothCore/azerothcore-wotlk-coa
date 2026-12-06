@@ -22,6 +22,10 @@ the interaction distance of the creature with `ally_offsets`, so the step does n
   casts the trigger and the ally interacts; the after phase groups the ally again (`group`) and repeats. Each
   interaction waits the trigger's DBC cast time plus 1500 ms after the cast.
 
+- `{"entry": N, "vehicle": true}` (vehicle, ADR 1585, provisional): the aura form's ungrouped control and grouped
+  treatment, reading the ally's `vehicle_base_entry` without fields (the entry of the vehicle it rides, 0 on foot;
+  evidence class `state`, promised by "enter", "vehicle" or "ride").
+
 - Repeats (ADR 1561, provisional): the aura form takes `"interactions": n` (2 to 5). In each phase, after the first
   interaction, each repeat waits 1500 ms, removes `A` from the ally and interacts again, so an accepted repeat would
   apply `A` again; read `aura_apply_count` for a single-use claim. `expire_ms` must be at least the trigger's DBC
@@ -40,3 +44,6 @@ read of a draft entry (lot T6, 2026-12-03) gave 0 ungrouped and 1 grouped; the e
 Tinker (ADR 1561): Battery Recharge Station 805308 `interact_once` (claim 390, "allies can interact with once"): two
 interactions per phase with the station 506051, Charged Battery 570716 removed before the second; 0 applications
 ungrouped, 1 grouped, in both runs.
+
+Tinker (ADR 1585): Battle Turret X-13 504680 `ally_enters` (claim 66, "Allies can enter the turret"): the ally
+interacts with 457772 (VehicleId 116); `vehicle_base_entry` 0 ungrouped, 457772 grouped, in both runs.
