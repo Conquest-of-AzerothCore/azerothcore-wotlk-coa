@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "name": "Runemaster Hoarfrost ticks scale with 0.33 of attack power",
+  "contract": "Hoarfrost 572737 tooltip: 'dealing ${$m2+0+$AP*0.33} Frost Damage to up to $i nearby enemies, plus an additional ${$m2+0+$AP*0.33} every $t2 sec'. Effect 1 is aura 3 periodic damage, $m2 = 146 at level 60, 3000 ms amplitude, starting at apply; the DBC EffectBonusMultiplier 0.214 sits on effect 0 (the freeze trigger). The spell_bonus_data row of the chain's first rank 801104 (ap_dot 0.33; the lookup falls back to the first rank) gives the stated term. One cast at the dummy 5 yd in front: at attack power 239 every one of the 3 ticks is (146 + int(0.33 x 239)) x 1.11 = 248 (class tuning aura 887020 effect 0); at attack power 5239 it is (146 + 1728) x 1.11 = 2080, where no row gave 162. Penetration 823764 removes partial resists; 984954 removes spell crits and its effect 0 is set to -100 so no melee crit is forced (Hoarfrost is melee damage class).",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "attack_power": 5000
+    },
+    {
+      "id": "caster_zero",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 5,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster_zero",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "caster_zero",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_zero",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_zero",
+      "skill": 116,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_zero",
+      "skill": 117,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_zero",
+      "skill": 119,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster_zero",
+      "spell": 572737
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 116,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 117,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 119,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572737
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 239",
+      "actor": "caster_zero",
+      "metric": "attack_power",
+      "min": 238,
+      "max": 240
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 5239",
+      "actor": "caster",
+      "metric": "attack_power",
+      "min": 5238,
+      "max": 5240
+    },
+    {
+      "action": "set_power",
+      "actor": "caster_zero",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "cast",
+      "label": "Hoarfrost at attack power 239",
+      "actor": "caster_zero",
+      "spell": 572737,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: three periodic ticks at 0, 3 and 6 s",
+      "actor": "caster_zero",
+      "metric": "spell_damage_count",
+      "spell": 572737,
+      "target": "dummy",
+      "periodic": true,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: every tick carries 0.33 of attack power, (146 + 78) x 1.11 = 248 (162 without the term)",
+      "actor": "caster_zero",
+      "metric": "spell_damage_min",
+      "spell": 572737,
+      "target": "dummy",
+      "periodic": true,
+      "min": 245,
+      "max": 252
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: largest tick 248 at attack power 239",
+      "actor": "caster_zero",
+      "metric": "spell_damage_max",
+      "spell": 572737,
+      "target": "dummy",
+      "periodic": true,
+      "min": 245,
+      "max": 252
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "cast",
+      "label": "Hoarfrost at attack power 5239",
+      "actor": "caster",
+      "spell": 572737,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: three periodic ticks at attack power 5239",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572737,
+      "target": "dummy",
+      "periodic": true,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: (146 + 1728) x 1.11 = 2080 per tick at attack power 5239",
+      "actor": "caster",
+      "metric": "spell_damage_min",
+      "spell": 572737,
+      "target": "dummy",
+      "periodic": true,
+      "min": 2075,
+      "max": 2085
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: largest tick 2080 at attack power 5239",
+      "actor": "caster",
+      "metric": "spell_damage_max",
+      "spell": 572737,
+      "target": "dummy",
+      "periodic": true,
+      "min": 2075,
+      "max": 2085
+    }
+  ]
+}
