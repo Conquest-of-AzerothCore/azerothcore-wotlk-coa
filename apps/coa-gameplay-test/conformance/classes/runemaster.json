@@ -17470,6 +17470,296 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 520269,
+      "name": "Leyfeed (steals 2 beneficial magic effects)",
+      "kind": "dispel_count",
+      "variant": "steal_base",
+      "label_suffix": "steal_base",
+      "quote": "Feed off the latent magic of an enemy, stealing $s1 beneficial magic effects from them.",
+      "cast_spell": 520269,
+      "target": "dummy",
+      "debuffs": [
+        [
+          1,
+          [
+            1459,
+            21562,
+            1126
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "observe_source": "520269 Effect[0] SPELL_EFFECT_STEAL_BENEFICIAL_BUFF, BasePoints 1 + 1 = 2 ($s1), MiscValue 1 (magic). Three magic buffs (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126) on the dummy; a cast takes exactly 2 of them in each of three trials, a no-cast arm none."
+    },
+    {
+      "spell": 803679,
+      "name": "Resonance Rune (dispels 3 harmful magic effects from allies)",
+      "kind": "dispel_count",
+      "variant": "allies_dispelled",
+      "label_suffix": "allies_dispelled",
+      "quote": "Place an arcane rune on the ground that dispels $s1 harmful magic effects from allies in the radius,",
+      "cast_spell": 803679,
+      "target": "ally",
+      "debuffs": [
+        [
+          1,
+          [
+            118,
+            122,
+            5782,
+            339
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "observe_source": "803679 Effect[1] SPELL_EFFECT_DISPEL on TARGET_UNIT_DEST_AREA_ALLY, BasePoints 2 + 1 = 3 (the tooltip's $s1 reads the first effect, also 3), MiscValue 1 (magic). Four harmful magic effects on the grouped ally (Polymorph 118, Frost Nova 122, Fear 5782, Entangling Roots 339, all Dispel 1); a cast takes exactly 3 in each trial."
+    },
+    {
+      "spell": 803679,
+      "name": "Resonance Rune (purges 3 beneficial magic effects from enemies)",
+      "kind": "dispel_count",
+      "variant": "enemy_purged",
+      "label_suffix": "enemy_purged",
+      "quote": "and purges $s2 beneficial magic effects from enemies.",
+      "cast_spell": 803679,
+      "target": "dummy",
+      "debuffs": [
+        [
+          1,
+          [
+            1459,
+            21562,
+            1126,
+            19740
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "observe_source": "803679 Effect[0] SPELL_EFFECT_DISPEL on TARGET_UNIT_DEST_AREA_ENEMY, BasePoints 2 + 1 = 3 ($s2 reads the second effect, also 3), MiscValue 1 (magic). Four beneficial magic buffs on the dummy (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126, Blessing of Might 19740); a cast takes exactly 3 in each trial."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (a 5 sec tick restores 5% of the maximum mana)",
+      "kind": "metric_delta",
+      "variant": "ally_tick",
+      "label_suffix": "ally_tick",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 653261,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670,
+        "target": "ally",
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 131.0,
+      "after_at_least": 130.0,
+      "after_at_most": 132.0,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5.0
+      },
+      "observe_source": "1257670 Effect[0] aura 24 PERIODIC_ENERGIZE every 5000 ms, BasePoints 4 + 1 = 5 ($s1% of maximum mana). The ally (a Runemaster, maximum mana 2625: the reference level 60 pool, F-12 notes) is granted the aura by the Water Engraving proc as in ally_grant; the caster's energize total of 1257670 at the ally 5600 ms later is one tick: 5% of 2625 = 131.25, 131 as an integer amount (window 130..132)."
+    },
+    {
+      "spell": 560295,
+      "name": "Etching of the Magi (resource costs reduced by 5%, read on a real cast)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "Enhance an ally, reducing their resource costs by $s2%.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502834
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          560295,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1303,
+      "expected": 1311.5,
+      "after_at_least": 1311,
+      "after_at_most": 1312,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "observe_source": "Elemental Burst 502834 costs ManaCostPercentage 12 of the base mana 1480 (player_class_stats class 32 level 60) = int(177.6) = 177: the caster's mana after one real cast from 1480 is 1303 without the aura (regeneration off). 560295 Effect aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 (all schools), BasePoints -6 + 1 = -5% ($s2): 5% of 177 = 8.85, so the cost is 168 or 169 (rounding of the engine's integer percent) and the mana after the cast 1311 or 1312. The aura is set on the caster for the second phase only (the effect of a real cast of 560295 on its holder)."
+    },
+    {
+      "spell": 561243,
+      "name": "Greater Etching of the Magi (resource costs reduced by 5%, read on a real cast)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "Enhance all party and raid members, reducing their resource costs by $s2%.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502834
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          561243,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1303,
+      "expected": 1311.5,
+      "after_at_least": 1311,
+      "after_at_most": 1312,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "observe_source": "Elemental Burst 502834 costs ManaCostPercentage 12 of the base mana 1480 (player_class_stats class 32 level 60) = int(177.6) = 177: the caster's mana after one real cast from 1480 is 1303 without the aura (regeneration off). 561243 Effect aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 (all schools), BasePoints -6 + 1 = -5% ($s2): 5% of 177 = 8.85, so the cost is 168 or 169 (rounding of the engine's integer percent) and the mana after the cast 1311 or 1312. The aura is set on the caster for the second phase only (the effect of a real cast of 561243 on its holder)."
     }
   ],
   "player_observations": [],
