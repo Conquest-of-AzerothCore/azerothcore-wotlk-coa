@@ -4641,6 +4641,312 @@
         "reach_source": "Med Pack 502536 targets are single friendly (ImplicitTargetA 21); the extra targets come from Medical Degree 505327 Effect[1] aura 107 SPELLMOD_JUMP_TARGETS (misc 17) +4: ally5 and ally6 stand in raid subgroups outside the caster's party, so only a spell that reaches the raid (not the party) counts them; the entry reads their auras as part of the total."
       },
       "expected_source": "Without the talent one Med Pack aura (on the target ally); with it up to 4 additional targets around the ally (BasePoints 4 + 1... per tooltip 'up to 4 additional targets'): 1 + 4 = 5 auras among the caster and six grouped allies (7 candidates)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a Warrior ally gains 5 Rage (50) per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_rage",
+      "label_suffix": "pulse_rage",
+      "quote": "Throw down a replenishment beacon for $d which projects a force field restoring $/10;560751s1 Rage,",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 1,
+        "power": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (two pulses by 5.6 s give a Warrior ally 10 Rage)",
+      "kind": "metric_delta",
+      "variant": "pulse_rage_two",
+      "label_suffix": "pulse_rage_two",
+      "quote": "Throw down a replenishment beacon for $d which projects a force field restoring $/10;560751s1 Rage,",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 1,
+        "power": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10). A third pulse would need 7500 ms."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (no pulse before 2.2 s: a Warrior ally still has 0 Rage)",
+      "kind": "metric_delta",
+      "variant": "pulse_rage_none",
+      "label_suffix": "pulse_rage_none",
+      "quote": "Throw down a replenishment beacon for $d which projects a force field restoring $/10;560751s1 Rage,",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2200,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 1,
+        "power": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10). The first pulse falls at 2500 ms."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a Rogue ally gains 5 Energy per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_energy",
+      "label_suffix": "pulse_energy",
+      "quote": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 4,
+        "power": 3
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a Ranger ally gains 5 Focus per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_focus",
+      "label_suffix": "pulse_focus",
+      "quote": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 21,
+        "power": 2
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a Tinker ally gains 5% base mana (87) per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_mana",
+      "label_suffix": "pulse_mana",
+      "quote": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 87,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 28,
+        "power": 0
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Beacon Replenishment 560819 Effect[0] BasePoints 4 + 1 = 5 % ($560819s1); the beacon grants CalculatePct(base mana 1740 at level 60, 5) = 87 mana (base_mana of the class file, read in player_class_stats) to every ally in 15 yd each pulse."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (a class 23 ally gains 5 Runic Power (50) per pulse)",
+      "kind": "metric_delta",
+      "variant": "pulse_runic",
+      "label_suffix": "pulse_runic",
+      "quote": "Energy, Focus, Runic Power and $560819s1% base mana every $560751T1 sec to allies.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "before_expected": 0,
+      "expected": 50,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_player": {
+        "class": 23,
+        "power": 6
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "Replenishment Beacon 500360 pulses every 2500 ms (AscensionTinkerSummons.cpp:364, 500360 first event at 2500 ms; Beacon Replenishment 560751 Effect[0..2] amplitude 2500 = $560751T1). Effect[0] BasePoints 49 + 1 = 50 internal Rage units = $/10;560751s1 = 5 Rage; the tooltip lists the same amount for Energy, Focus and Runic Power (5 each; Rage and Runic Power are stored x10)."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (summons beacon 500360 for 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "for $d",
+      "trigger_spell": 560750,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500360
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 14000,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          13600,
+          14800
+        ],
+        "expired": [
+          15200,
+          16400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "560750 Effect[1] SPELL_EFFECT_SUMMON MiscValue 500360, DurationIndex 8 = 15000 ms (SpellDuration.dbc, $d). Uncast control 0; owned_creature_count(500360) reads 1 inside game_time [13600, 14800] ms and 0 inside [15200, 16400] ms."
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (Overcharge restores 10% of the maximum mana of an ally)",
+      "kind": "metric_delta",
+      "variant": "overcharge_mana",
+      "label_suffix": "overcharge_mana",
+      "quote": "Overcharge: Restores $560753s1% maximum mana to all allies within 15 yds.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        560750
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "setup_casts": [
+        560750
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.1,
+      "tolerance": 0.003,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 gives each ally within 15 yd of a Replenishment Beacon CalculatePct(max mana, Amount(560753)) = 10% (560753 Effect[0] BasePoints 9 + 1 = 10, AscensionTinkerSummons.cpp:209-221); the beacon is built first (before the gate is learned the Overcharge is refused and the ally's mana, set to 0 each phase, stays 0). The grouped ally's mana reads 0 before and 10% of its maximum after; the beacon's own mana pulse (first at 2.5 s) falls after the 1.5 s read. The beacon's own pulse (87 mana, first at 2.5 s from the cast) lands in both phases before the read (about 0.04 of the maximum), so the entry judges the gain of the Overcharge: after less before, 0.1.",
+      "expected_gain": 0.1
     }
   ],
   "player_observations": [],
