@@ -7911,6 +7911,27 @@
       "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Shield Beacon 560709 on every ally within Radius(706829) of a Shield Beacon (AscensionTinkerSummons.cpp:209-221). Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB BasePoints 814 + 1d12 = 815..826 (Spell.dbc, the tooltip $560709m1) x ScalingBase(60) 0.98744 (0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600; tinker-scalingbp-single-curve) = 804..815, plus the ally's Stamina 92 (reference stat 2) x 1, plus 1.5 x healing power 0 = 896..907 truncated. Before the gate is learned Overcharge is refused (0)."
     },
     {
+      "spell": 803802,
+      "kind": "summon_edge",
+      "variant": "field_edge",
+      "label_suffix": "field_edge",
+      "name": "Build: Shield Beacon (the force field reaches a grouped ally 0.5 yd inside its 10 yd edge, not one 0.5 yd beyond)",
+      "quote": "Throw down a shield beacon for $d which projects a force field in a $706829a yd radius,",
+      "summon_spell": 803802,
+      "summon_entry": 55036,
+      "radius": 10,
+      "role": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803807
+      },
+      "inside_yd": -0.5,
+      "beyond_yd": 0.5,
+      "settle_ms": 1000,
+      "wait_ms": 4500,
+      "observe_source": "Build: Shield Beacon 803802 summons the beacon 55036 for 15000 ms. Every 1000 ms the beacon AI casts the helper aura 803807 on each unit of Allies(player, me, Radius(706829)) (AscensionTinkerSummons.cpp:363, :552-553, :580-586) and sets it to 2000 ms. Radius(706829) is 706829 EffectRadiusIndex 13 = 10 yd ($706829a; server DBC set 4e4ed9ba). Allies() is Nearby(me, 10): Cell::VisitObjects over the 10 yd square and AnyUnitInObjectRangeCheck, i.e. WorldObject::IsWithinDistInMap with both combat reaches, 3D (Object.cpp _IsWithinDist), then raid members of the caster. ApplyContracts turns the helpers' PERSISTENT_AREA_AURA into APPLY_AURA at TARGET_UNIT_TARGET_ALLY with range entry 13 (no range limit; F-tk-3), so the search alone decides who carries it. Layout (kind summon_edge, role ally): 1000 ms after the cast two grouped allies are placed by the harness at the beacon on one line along the world x axis, at its height, 10 + the beacon's reach + the ally's reach - 0.5 yd (inside) and + 0.5 yd (beyond); both stood at the caster before, so either may carry the field once (2000 ms), and the read comes 4500 ms after the move, past that. Positions and reaches are read at the start and the end of the window; a margin under 0.25 yd, a z offset or an unvisited grid cell makes the verdict unmeasured. Expected at the end: 803807 on the inside ally (1), none on the beyond ally (0). Before F-tk-3 the helpers kept RangeIndex 2 (melee, Spell::CheckRange) and the field ended near 6.0 yd centre to centre (lot G2: present at 5.7 yd, absent at 6.5 and 7.37 yd), so the inside ally read 0. Claim 342 radius half."
+    },
+    {
       "kind": "metric_delta",
       "target": "dummy",
       "dummy_distance": 20,
@@ -14509,6 +14530,20 @@
         "560744 behaviour_metric_delta mgi_heal_max"
       ],
       "arithmetic": "${$560746ppl1+$560746m1+$BH*.65}: 560746 Effect[0] BasePoints 750 + 1..33 (DieSides 33) + int32(60 x RealPointsPerLevel 1.2) = 823..855 at the invention's level 60 (AscensionTinkerSummons.cpp:100), plus 0.65 x the owner's bonus healing (TinkerCoefficients row 560746, AscensionTinkerData.h:47): at 20000 bonus healing 13823..13855 per heal, no 887016 (the heal is cast by the creature); mgi_heal_min and mgi_heal_max read the smallest and largest non-critical heal of four pulses inside that band (lane F2, after F-tk-2)"
+    },
+    {
+      "label": "803802 effect_value #2",
+      "checked_by": [
+        "803802 behaviour_metric_delta field_edge"
+      ],
+      "arithmetic": "$706829a = 706829 EffectRadiusIndex 13 = 10 yd (server DBC set 4e4ed9ba), the beacon's Allies() radius (AscensionTinkerSummons.cpp:553); field_edge reads the helper aura 803807 on a grouped ally 0.5 yd inside 10 yd + both combat reaches from the beacon 55036 and not on one 0.5 yd beyond (lane F2, after F-tk-3)"
+    },
+    {
+      "label": "803802 aura_duration_ms #0",
+      "checked_by": [
+        "803802 behaviour_metric_delta duration"
+      ],
+      "arithmetic": "$d = 803802 DurationIndex 8 = SpellDuration 15000 ms (server DBC set 4e4ed9ba), the lifetime of the beacon 55036 summoned by Effect[1] (C0 read unmodelled: the spell applies no aura on the caster); duration reads it present in game time [13600, 14800] ms and gone in [15200, 16400] ms (+-10%)"
     }
   ]
 }
