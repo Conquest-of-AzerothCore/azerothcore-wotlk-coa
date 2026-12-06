@@ -6026,14 +6026,16 @@ void ManastormMgr::ScheduleStageCreatureActivation(
         if (entry.WithinImmediateRange &&
             immediateActivated < STAGE_ACTIVATION_IMMEDIATE_CAP)
         {
-            if (Creature* creature = map->GetCreature(entry.Guid))
-            {
-                if (ActivateStageCreature(creature, run))
-                    ++healthScaledCount;
-
-                ++immediateActivated;
+            Creature* creature = map->GetCreature(entry.Guid);
+            if (!creature)
                 continue;
+
+            if (ActivateStageCreature(creature, run))
+            {
+                ++healthScaledCount;
+                ++immediateActivated;
             }
+            continue;
         }
 
         run.EnqueuePendingActivationCreature(entry.Guid);

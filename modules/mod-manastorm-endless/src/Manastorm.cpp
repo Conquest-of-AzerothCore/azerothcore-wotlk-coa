@@ -1094,7 +1094,7 @@ namespace
     constexpr std::size_t MAX_ACTIVE_AFFIX_HELPERS_PER_ENTRY = 16;
     constexpr uint64 OVERWHELMING_ENERGY_MIN_INTERVAL_MS = 250;
     constexpr uint64 COLD_SNAP_EFFECT_MIN_INTERVAL_MS = 450;
-    constexpr uint64 CHAOTIC_DISCHARGE_MIN_INTERVAL_MS = 4500;
+    constexpr uint64 WILD_MAGICS_SEQUENCE_MIN_INTERVAL_MS = 4500;
 
     struct ManastormAffixThrottleState final : DataMap::Base
     {
@@ -1102,8 +1102,8 @@ namespace
         uint64 LastOverwhelmingMs = 0;
         bool HasColdSnap = false;
         uint64 LastColdSnapMs = 0;
-        bool HasChaoticDischarge = false;
-        uint64 LastChaoticDischargeMs = 0;
+        bool HasWildMagicsSequence = false;
+        uint64 LastWildMagicsSequenceMs = 0;
     };
 
     uint32 HelperEntryForAffixSpell(uint32 spellId)
@@ -1129,6 +1129,8 @@ namespace
                 return 663025;
             case 93404:
                 return 663026;
+            case 93364:
+                return 663028;
             case 93382:
                 return 663029;
             default:
@@ -1138,6 +1140,14 @@ namespace
 
     bool IsCombatGatedLivingAffixSpell(uint32 spellId)
     {
+        if ((spellId >= 115391 && spellId <= 115410) ||
+            (spellId >= 115471 && spellId <= 115490) ||
+            (spellId >= 115551 && spellId <= 115570) ||
+            (spellId >= 115571 && spellId <= 115590))
+        {
+            return true;
+        }
+
         switch (spellId)
         {
             case 93378:
@@ -1162,7 +1172,7 @@ namespace
             case 93447:
                 return COLD_SNAP_EFFECT_MIN_INTERVAL_MS;
             case 93427:
-                return CHAOTIC_DISCHARGE_MIN_INTERVAL_MS;
+                return WILD_MAGICS_SEQUENCE_MIN_INTERVAL_MS;
             default:
                 return 0;
         }
@@ -1204,42 +1214,49 @@ public:
             return;
         }
 
-        Creature* caster =
-            spell->GetCaster()->ToCreature();
+        Unit* casterUnit = spell->GetCaster();
+        Creature* casterCreature = casterUnit->ToCreature();
 
-        if (!caster ||
-            caster->IsPet() ||
-            caster->IsControlledByPlayer())
+        if (casterCreature)
         {
-            return;
+            if (casterCreature->IsPet() ||
+                casterCreature->IsControlledByPlayer())
+            {
+                return;
+            }
+
+            // Recovered Fungal gate:
+            //
+            // 93378 also applies 293370 "Fungal Eruption" (enabled window).
+            // At its terminal tick 293370 applies 293371, the disabled window.
+            // Without the original server gate, 93377's one-second periodic
+            // trigger refreshes 293370 forever and summons a mushroom every
+            // second. Suppress the summon while either gate marker is active.
+            if (isFungal &&
+                casterCreature->HasAura(93377) &&
+                (casterCreature->HasAura(293370) ||
+                 casterCreature->HasAura(293371)))
+            {
+                result = SPELL_FAILED_DONT_REPORT;
+                return;
+            }
         }
-
-        // Recovered Fungal gate:
-        //
-        // 93378 also applies 293370 "Fungal Eruption" (enabled window).
-        // At its terminal tick 293370 applies 293371, the disabled window.
-        // Without the original server gate, 93377's one-second periodic
-        // trigger refreshes 293370 forever and summons a mushroom every
-        // second. Suppress the summon while either gate marker is active.
-        if (isFungal &&
-            caster->HasAura(93377) &&
-            (caster->HasAura(293370) ||
-             caster->HasAura(293371)))
+        else if (!casterUnit->ToPlayer() || !helperEntry)
         {
-            result = SPELL_FAILED_DONT_REPORT;
             return;
         }
 
         ManastormRun const* run =
-            ManastormMgr::Instance().FindActiveRunForMap(caster->FindMap());
+            ManastormMgr::Instance().FindActiveRunForMap(casterUnit->FindMap());
         if (!run)
         {
             return;
         }
 
-        if (isCombatGated &&
-            run->IsStageCreature(caster->GetGUID()) &&
-            !caster->IsInCombat())
+        if (casterCreature &&
+            isCombatGated &&
+            run->IsStageCreature(casterCreature->GetGUID()) &&
+            !casterCreature->IsInCombat())
         {
             result = SPELL_FAILED_DONT_REPORT;
             return;
@@ -1257,11 +1274,11 @@ public:
             }
         }
 
-        if (minIntervalMs)
+        if (casterCreature && minIntervalMs)
         {
             uint64 const nowMs = uint64(GameTime::GetGameTimeMS().count());
             auto* throttle =
-                caster->CustomData.GetDefault<ManastormAffixThrottleState>(
+                casterCreature->CustomData.GetDefault<ManastormAffixThrottleState>(
                     MANASTORM_AFFIX_THROTTLE_KEY);
             bool* hasLast = nullptr;
             uint64* lastMs = nullptr;
@@ -1277,8 +1294,8 @@ public:
                     lastMs = &throttle->LastColdSnapMs;
                     break;
                 case 93427:
-                    hasLast = &throttle->HasChaoticDischarge;
-                    lastMs = &throttle->LastChaoticDischargeMs;
+                    hasLast = &throttle->HasWildMagicsSequence;
+                    lastMs = &throttle->LastWildMagicsSequenceMs;
                     break;
                 default:
                     break;
