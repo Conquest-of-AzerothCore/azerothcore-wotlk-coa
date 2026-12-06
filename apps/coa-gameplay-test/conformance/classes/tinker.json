@@ -16560,6 +16560,151 @@
       "observe_source": "800349 Upgrade!: its dummy effect casts 706692 on each owned Sentry Turret within 40 yd (AscensionTinkerAbilities.cpp:361-374); 706692 DurationIndex 3 = 60000 ms ($706692d). A Sentry Turret 50046 (Build: Sentry Turret 500239, DurationIndex 5, 300 s) is summoned before the first read and bound as owned_turret; aura 706692 on it reads 0 before Upgrade!, 1 at 55000 ms after the cast (91.7% of $d) and 0 at 66000 ms (110%)."
     },
     {
+      "spell": 524979,
+      "kind": "metric_delta",
+      "quote": "and increase critical strike chance of the turret by $573269s1%,",
+      "trigger_spell": 800349,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_crit_chance",
+      "fields": {
+        "entry": 50046,
+        "target": "dummy"
+      },
+      "after_auras": [
+        [
+          573269,
+          5,
+          "owned_turret",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "name": "Turret Upgrade Z-15 (5 stacks of 573269 raise the Sentry Turret's critical strike chance by 5)",
+      "variant": "z15_crit",
+      "label_suffix": "z15_crit",
+      "observe_source": "573269 Effect[0] BasePoints 0, DieSides 1 = $573269s1 = 1 per stack, StackAmount 5 = $573269u; the server turns its aura 197 into SPELL_AURA_MOD_CRIT_PCT (AscensionTinkerContracts.cpp:283-284), which Unit::GetUnitCriticalChance adds for a creature (Unit.cpp:4676-4679). A Sentry Turret 50046 (Build: Sentry Turret 500239) is summoned before the before reading and bound as owned_turret; the before reading is its crit chance against the dummy without 573269; the after phase sets 573269 at its 5-stack cap on the turret (harness set_aura, caster the player, as the 30% roll of AscensionTinkerEvents.cpp:58-62 casts it) before Upgrade! 800349 (no crit term: 706692 haste, transform, cast speed) and reads it again: a gain of 5 x 1 = 5 points. The roll itself is proven by 524979 proc_rate."
+    },
+    {
+      "spell": 524979,
+      "kind": "metric_delta",
+      "quote": "stacking $573269u times,",
+      "trigger_spell": 706689,
+      "target": "dummy",
+      "attack_swings": 16,
+      "measure_actor": "owned_turret",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 573269
+      },
+      "phase_auras": [
+        [
+          706692,
+          0,
+          "owned_turret",
+          "caster"
+        ],
+        [
+          706692,
+          1,
+          "owned_turret",
+          "caster"
+        ],
+        [
+          573269,
+          0,
+          "owned_turret",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "aura_timeline": {
+        "aura": 573269,
+        "holder": "owned_turret",
+        "judge": "cap",
+        "cap": 5,
+        "source": "573269 StackAmount 5 = $573269u; every 30% roll of a turret damage event casts it on the turret (AscensionTinkerEvents.cpp:56-62); with Molten Grenade 706694 every 1667 ms (2000 ms less the 20% haste of 706692) and four rolls per shot (the hit and three 500 ms ticks of its 1500 ms periodic damage), the 40000 ms window holds 96 rolls at 30%: the chance that the stacks never reach 5 and take one more application, counting an expiry after 16 rolls without one, is 8.7e-6 per run"
+      },
+      "name": "Turret Upgrade Z-15 (573269 stacks to 5 on the Sentry Turret and no further)",
+      "variant": "z15_cap",
+      "label_suffix": "z15_cap",
+      "observe_source": "524979 learned between the phases; the caster auto-attacks the dummy (the turret shoots the caster's focus, AscensionTinkerSummons.cpp:473-503) for 16 x 2500 ms per phase. The turret 50046 (Build: Sentry Turret 500239) is summoned before the first phase and bound as owned_turret; each phase sets Molten Grenade Turret 706692 on it afresh (cleared, then set, so its 60000 ms run from the phase start) (UpdateTurret then casts Molten Grenade 706694: a direct hit plus three 500 ms ticks per shot, each a turret damage event that rolls 801811 ProcChance 30) and clears 573269. Control: no 573269 application. Treatment: the timeline records each roll's application with its stack count: the stacks reach 5 and further applications at 5 leave them at 5."
+    },
+    {
+      "spell": 524979,
+      "kind": "metric_delta",
+      "quote": "for $573269d.",
+      "trigger_spell": 706689,
+      "target": "dummy",
+      "attack_swings": 24,
+      "post_swing_wait_ms": 10000,
+      "measure_actor": "owned_turret",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 573269
+      },
+      "phase_auras": [
+        [
+          573269,
+          0,
+          "owned_turret",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "aura_timeline": {
+        "aura": 573269,
+        "holder": "owned_turret",
+        "judge": "expiry",
+        "window": [
+          7600,
+          8400
+        ],
+        "stop_aura": 7056,
+        "source": "573269 DurationIndex 31 = 8000 ms = $573269d, G-19 band 7600..8400 ms (excludes 7000 and 9000 ms); the 60000 ms window holds 30 Sentry Shots at 30%: no application at all is 0.7^30 = 2.3e-5 per run"
+      },
+      "name": "Turret Upgrade Z-15 (573269 on the Sentry Turret lasts 8 sec after its last application)",
+      "variant": "z15_lasts",
+      "label_suffix": "z15_lasts",
+      "observe_source": "524979 learned between the phases; the caster auto-attacks the dummy (the turret shoots Sentry Shot 706689 at the caster's focus every 2000 ms, AscensionTinkerSummons.cpp:473-503) for 24 x 2500 ms per phase. The turret 50046 is summoned before the first phase and bound as owned_turret; each phase clears 573269 on it. Control: no application. Treatment: right after the swings the turret is pacified (Pacified 7056, SPELL_AURA_MOD_PACIFY, which UpdateTurret obeys, AscensionTinkerSummons.cpp:490-493), so the last 30% roll's application is followed by its expiry within the 10000 ms wait; the timeline stamps every application and the removal by AURA_REMOVE_BY_EXPIRE (natural expiries inside the window too), each 8000 ms after the last application before it."
+    },
+    {
       "spell": 805315,
       "name": "Napalm (healing received by the target -3%)",
       "kind": "metric_delta",
