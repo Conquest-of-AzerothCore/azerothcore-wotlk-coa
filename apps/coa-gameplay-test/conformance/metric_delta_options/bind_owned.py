@@ -43,11 +43,22 @@ def parse(raw) -> BoundOwned:
     return BoundOwned(entry, unit, float(radius), summon, wait)
 
 
+def owned_aura_holders(spec) -> set[str]:
+    return {aura[2] for aura in (*spec.phase_auras, *spec.after_auras) if ID_PATTERN.match(aura[2])}
+
+
 def check(spec, bound: BoundOwned | None):
+    holders = owned_aura_holders(spec)
     if bound is None:
+        if holders:
+            raise ValueError(f'{spec.spell} sets phase auras on {sorted(holders)} without a {NAME} creature')
         return
-    if bound.unit not in (spec.measure_actor, spec.fields.get('target')):
-        raise ValueError(f'{spec.spell} {NAME} {bound.unit} is read by the entry: measure_actor or fields target')
+    if holders - {bound.unit}:
+        raise ValueError(f'{spec.spell} sets phase auras on {sorted(holders - {bound.unit})}, not on the {NAME} '
+                         f'creature {bound.unit}')
+    if bound.unit not in (spec.measure_actor, spec.fields.get('target')) and not holders:
+        raise ValueError(f'{spec.spell} {NAME} {bound.unit} is read by the entry (measure_actor or fields target) '
+                         f'or holds its phase auras')
 
 
 def references(step: dict, unit: str) -> bool:
@@ -56,8 +67,11 @@ def references(step: dict, unit: str) -> bool:
 
 def fixtures(class_file: dict, spec, bound: BoundOwned, scenario: dict):
     from profile import CASTER
+    from behaviours import BEFORE, metric_delta_label
     steps = scenario['steps']
-    first = next(index for index, step in enumerate(steps) if references(step, bound.unit))
+    before = metric_delta_label(spec, BEFORE)
+    first = next(index for index, step in enumerate(steps)
+                 if references(step, bound.unit) or step.get('label') == before)
     bind = {'action': 'bind_nearby', 'actor': CASTER, 'as': bound.unit, 'entry': bound.entry}
     if bound.radius != DEFAULT_RADIUS_YD:
         bind['radius'] = bound.radius
@@ -73,3 +87,6 @@ def fixtures(class_file: dict, spec, bound: BoundOwned, scenario: dict):
     scenario['contract'] += (f' Right before its first read, the caster\'s creature {bound.entry} (the nearest living '
                              f'one within {bound.radius:g} yd, the harness bind_nearby step) is named {bound.unit}, '
                              f'so unit reads (aura presence and stacks) are taken on it.')
+    if owned_aura_holders(spec):
+        scenario['contract'] += (f' The phase auras listed on {bound.unit} are set on that creature by the harness '
+                                 f'set_aura step, with the listed caster.')

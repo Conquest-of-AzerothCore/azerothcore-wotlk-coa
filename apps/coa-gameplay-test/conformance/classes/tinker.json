@@ -26938,6 +26938,844 @@
       ],
       "quote": "The Mechanical has greatly increased melee and ranged attack speed, but will short-circuit over time, taking $s3% of its maximum health as Nature damage every $t3 sec.",
       "label_suffix": "short_circuit_spacing"
+    },
+    {
+      "spell": 805305,
+      "name": "Combat Symbiosis (the aura ends after 20 attacks of the ally)",
+      "kind": "metric_delta",
+      "variant": "charges_end",
+      "label_suffix": "charges_end",
+      "quote": "or 20 attacks.",
+      "trigger_spell": 805305,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1740,
+      "void_on_cast_failure": true,
+      "select_dummy": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805305,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 16000,
+      "after_auras": [
+        [
+          62531,
+          1,
+          "ally",
+          "ally"
+        ],
+        [
+          27995,
+          1,
+          "ally",
+          "ally"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_swings": {
+          "ms": 10000,
+          "source": "The ally swings at the dummy for 10000 ms after the cast of 805305 (15000 ms duration, DurationIndex 8). Control: 805305's own 20% haste on a 1900 ms weapon gives a 1583 ms swing, at most 7 swings per hand plus the opening one (16 or fewer). Treatment: Molten 62531 (+100% melee haste, no duration) and Unholy Frenzy 27995 (+100%, 20000 ms) set on the ally give a 396 ms swing, about 25 swings per hand."
+        }
+      },
+      "observe_source": "Combat Symbiosis 805305 has ProcCharges normalised to 20 (AscensionTinkerCombatSymbiosis.cpp NormalizeCombatSymbiosisCharges); spell_proc 805305 has ProcFlags 349524 (melee auto attacks included), HitMask 9283 and Charges 20 (rev_20260907_33, rev_20260910_15), and CheckDamage accepts any DIRECT_DAMAGE, SPELL_DIRECT_DAMAGE or DOT dealt by the holder to an enemy. The charges_per_attack entry reads 18 charges after two attacks. Both phases cast 805305 on the ally, which then swings at the dummy for 10000 ms; the aura (cast by the caster) is read 500 ms later, inside its 15000 ms duration. The control lands at most 16 swings: the aura holds (1). The treatment, with the ally hasted to about 25 swings per hand, lands 20 or more: the charges run out and the aura is gone (0)."
+    },
+    {
+      "spell": 808008,
+      "kind": "metric_delta",
+      "quote": "stacking $u times.",
+      "trigger_spell": 502536,
+      "gate_spell": 560785,
+      "target": "ally",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 500481,
+        "spell": 808008,
+        "cumulative": true
+      },
+      "phase_auras": [
+        [
+          808008,
+          0,
+          "owned_ziggi",
+          "owned_ziggi"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "bind_owned": {
+        "entry": 500481,
+        "as": "owned_ziggi",
+        "summon": 524840,
+        "summon_wait_ms": 7000
+      },
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": [
+          1,
+          10000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally2",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally3",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally4",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally5",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally6",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally2",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally3",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally4",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally5",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally6",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally2",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally3",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally4",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally5",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally6",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "aura_timeline": {
+        "aura": 808008,
+        "holder": "owned_ziggi",
+        "judge": "cap",
+        "cap": 3,
+        "source": "808008 StackAmount 3 = $u; each 25% roll of an effective heal makes ZIGGI cast it on itself (AscensionTinkerEvents.cpp:194, 196 and 15-23); 18 Med Packs 502536 on six allies held at 1 of 10000 health, 1600 ms apart, tick 108 times (one roll per effective periodic heal), with 808008 lasting 6000 ms: the stacks never reaching 3 and taking one more application was 7e-05 per run in 200000 simulated runs of two rounds, 0 of 200000 with the three rounds used"
+      },
+      "name": "Graftbolts (808008 stacks to 3 on ZIGGI-6K and no further)",
+      "variant": "graftbolts_cap",
+      "label_suffix": "graftbolts_cap",
+      "observe_source": "560785 learned between the phases. ZIGGI-6K 500481 (Build: ZIGGI-6K 524840) is summoned before the first phase and bound as owned_ziggi; each phase clears its Graftbolts 808008 (set_aura on ZIGGI with ZIGGI as caster, the caster of the proc's PetCast) and the six grouped allies are set to 1 of 10000 health; the caster then casts Med Pack 502536 (200 + 2.02 per level + 20% SP per 1000 ms tick for 6000 ms) at each ally, three rounds, 1600 ms apart. Control: ZIGGI casts no 808008. Treatment: the timeline records each 808008 application on ZIGGI with its stack count: the stacks reach 3 and further applications at 3 leave them at 3."
+    },
+    {
+      "spell": 705810,
+      "kind": "internal_cooldown_gate",
+      "variant": "icd",
+      "label_suffix": "icd",
+      "name": "Backup Fuel (once every 3 min)",
+      "quote": "Can occur only once every 3 min.",
+      "trigger_spell": 32247,
+      "trigger_actor": "striker",
+      "striker_entry": 36,
+      "observe_spell": 570189,
+      "internal_cooldown_ms": 180000,
+      "closed_gap_ms": 171000,
+      "target": null,
+      "caster_health_pct": 36,
+      "observe_source": "Backup Fuel 705810: the Check case is IsAlive && HealthBelowPct(35) && health + damage >= 35% of maximum && Chance(player,705810,180000) (AscensionTinkerEvents.cpp:108-111): ProcChance 100 and a 180000 ms per-player timer (AscensionTinker.cpp:210-218); the Proc case casts 570189 on the caster (AscensionTinkerEvents.cpp:189). Before each attempt the caster is set to 3600 of 10000 health (36%), then a passive striker (entry 36) casts 32247 at it (a flat 1000 physical SPELL_ATTR3_ALWAYS_HIT hit, the Templar 705306 striker), which takes it below 35%. Attempts 171000 ms (95%, G-19) then 9500 ms apart: the 570189 casts read +0 then +1."
+    },
+    {
+      "spell": 803449,
+      "name": "Nanobot Swarm (sent to an ally 25 yd away, the ticks strike the enemies near that ally)",
+      "kind": "metric_delta",
+      "variant": "swarm_ally",
+      "label_suffix": "swarm_ally",
+      "quote": "Send Nanobots to an ally, dealing ${$m1+0+$SP*0.171} damage to nearby enemies",
+      "trigger_spell": 803449,
+      "target": "ally",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "learn": [
+        803449
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573054,
+        "target": "dummy",
+        "caster": "ally"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 25
+      },
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 26.5,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 1
+          }
+        ]
+      },
+      "observe_source": "Nanobot Swarm 803449 (range 40 yd) puts its periodic aura on the ally; each 4000 ms tick makes the ally cast 573054 at up to 5 living enemies within Radius(573054) = 5 yd of the ally (AscensionTinkerAuras.cpp:127-139: Nearby(ally, ...), CastCustomSpell from the ally with the ally as original caster), so the hits are the ally's spell damage events, read from the caster's combat log with the harness caster filter (fields.caster ally). The ally stands 25 yd from the caster; area1 stands 1.5 yd beyond it (dx 26.5) and the dummy 3 yd from the caster, 22 yd from the ally. One tick 4000 ms after the cast (wait 4600 ms): area1 takes 1 hit, the dummy none; the control phase (uncast) reads 0 on both."
+    },
+    {
+      "spell": 706692,
+      "name": "Molten Grenade Turret (Molten Grenade 706694 strikes within 8 yd of its target)",
+      "kind": "metric_delta",
+      "variant": "grenade_radius",
+      "label_suffix": "grenade_radius",
+      "quote": "Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal ${$706694m1+$706694ppl1} Fire Damage in an $706694a1 yd radius,",
+      "trigger_spell": 800349,
+      "gate_spell": 800349,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706694,
+        "caster_entry": 50046,
+        "target": "dummy",
+        "periodic": false
+      },
+      "setup_casts": [
+        500470,
+        547209,
+        500239
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 8,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "area_dummies": {
+        "edge": {
+          "radius": 8,
+          "reach": 1.275,
+          "center": "dummy",
+          "leeway": false,
+          "source": "706694 EffectRadiusIndex[0] 14 = SpellRadius 14 RadiusMin/RadiusMax 8 yd; TargetA 16 (TARGET_UNIT_DEST_AREA_ENEMY), cast by the turret at its target's position (AscensionTinkerSummons.cpp:498)",
+          "reach_source": "creature_template_model 36 -> display 367, creature_model_info CombatReach 1.275; the turret is player-controlled (AscensionTinkerSummons.cpp:321-324), so Spell.cpp:9497-9501 adds the target's reach"
+        }
+      },
+      "observe_source": "The Sentry Turret 50046 with Molten Grenade Turret 706692 casts Molten Grenade 706694 at the position of its focus, the dummy (AscensionTinkerSummons.cpp:496-498); 706694's area is TARGET_UNIT_DEST_AREA_ENEMY with SpellRadius 14 (8 yd), and the turret is player-controlled (AscensionTinkerSummons.cpp:321-324), so a non-player-controlled target counts when its 3D distance to the cast position is at most 8 yd plus its combat reach (Spell.cpp:9497-9506): 9.275 yd for a dummy of entry 36. The before phase sets up nothing and reads no 706694 hit on the dummy; the after phase rebuilds the turret, tosses a bomb at the dummy for the focus and casts Upgrade! 800349: at least one 706694 hit on the dummy, area1 (90% of 9.275 yd beyond the dummy) struck and area2 (110%) never."
+    },
+    {
+      "spell": 524979,
+      "kind": "metric_delta",
+      "quote": "and increase critical strike chance of the turret by $573269s1%,",
+      "trigger_spell": 800349,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "caster",
+      "metric": "owned_creature_crit_chance",
+      "fields": {
+        "entry": 50046,
+        "target": "dummy"
+      },
+      "after_auras": [
+        [
+          573269,
+          5,
+          "owned_turret",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "name": "Turret Upgrade Z-15 (5 stacks of 573269 raise the Sentry Turret's critical strike chance by 5)",
+      "variant": "z15_crit",
+      "label_suffix": "z15_crit",
+      "observe_source": "573269 Effect[0] BasePoints 0, DieSides 1 = $573269s1 = 1 per stack, StackAmount 5 = $573269u; the server turns its aura 197 into SPELL_AURA_MOD_CRIT_PCT (AscensionTinkerContracts.cpp:283-284), which Unit::GetUnitCriticalChance adds for a creature (Unit.cpp:4676-4679). A Sentry Turret 50046 (Build: Sentry Turret 500239) is summoned before the before reading and bound as owned_turret; the before reading is its crit chance against the dummy without 573269; the after phase sets 573269 at its 5-stack cap on the turret (harness set_aura, caster the player, as the 30% roll of AscensionTinkerEvents.cpp:58-62 casts it) before Upgrade! 800349 (no crit term: 706692 haste, transform, cast speed) and reads it again: a gain of 5 x 1 = 5 points. The roll itself is proven by 524979 proc_rate."
+    },
+    {
+      "spell": 524979,
+      "kind": "metric_delta",
+      "quote": "stacking $573269u times,",
+      "trigger_spell": 706689,
+      "target": "dummy",
+      "attack_swings": 16,
+      "measure_actor": "owned_turret",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 573269
+      },
+      "phase_auras": [
+        [
+          706692,
+          0,
+          "owned_turret",
+          "caster"
+        ],
+        [
+          706692,
+          1,
+          "owned_turret",
+          "caster"
+        ],
+        [
+          573269,
+          0,
+          "owned_turret",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "aura_timeline": {
+        "aura": 573269,
+        "holder": "owned_turret",
+        "judge": "cap",
+        "cap": 5,
+        "source": "573269 StackAmount 5 = $573269u; every 30% roll of a turret damage event casts it on the turret (AscensionTinkerEvents.cpp:56-62); with Molten Grenade 706694 every 1667 ms (2000 ms less the 20% haste of 706692) and four rolls per shot (the hit and three 500 ms ticks of its 1500 ms periodic damage), the 40000 ms window holds 96 rolls at 30%: the chance that the stacks never reach 5 and take one more application, counting an expiry after 16 rolls without one, is 8.7e-6 per run"
+      },
+      "name": "Turret Upgrade Z-15 (573269 stacks to 5 on the Sentry Turret and no further)",
+      "variant": "z15_cap",
+      "label_suffix": "z15_cap",
+      "observe_source": "524979 learned between the phases; the caster auto-attacks the dummy (the turret shoots the caster's focus, AscensionTinkerSummons.cpp:473-503) for 16 x 2500 ms per phase. The turret 50046 (Build: Sentry Turret 500239) is summoned before the first phase and bound as owned_turret; each phase sets Molten Grenade Turret 706692 on it afresh (cleared, then set, so its 60000 ms run from the phase start) (UpdateTurret then casts Molten Grenade 706694: a direct hit plus three 500 ms ticks per shot, each a turret damage event that rolls 801811 ProcChance 30) and clears 573269. Control: no 573269 application. Treatment: the timeline records each roll's application with its stack count: the stacks reach 5 and further applications at 5 leave them at 5."
+    },
+    {
+      "spell": 524979,
+      "kind": "metric_delta",
+      "quote": "for $573269d.",
+      "trigger_spell": 706689,
+      "target": "dummy",
+      "attack_swings": 24,
+      "post_swing_wait_ms": 10000,
+      "measure_actor": "owned_turret",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 573269
+      },
+      "phase_auras": [
+        [
+          573269,
+          0,
+          "owned_turret",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 3000,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "aura_timeline": {
+        "aura": 573269,
+        "holder": "owned_turret",
+        "judge": "expiry",
+        "window": [
+          7600,
+          8400
+        ],
+        "stop_aura": 7056,
+        "source": "573269 DurationIndex 31 = 8000 ms = $573269d, G-19 band 7600..8400 ms (excludes 7000 and 9000 ms); the 60000 ms window holds 30 Sentry Shots at 30%: no application at all is 0.7^30 = 2.3e-5 per run"
+      },
+      "name": "Turret Upgrade Z-15 (573269 on the Sentry Turret lasts 8 sec after its last application)",
+      "variant": "z15_lasts",
+      "label_suffix": "z15_lasts",
+      "observe_source": "524979 learned between the phases; the caster auto-attacks the dummy (the turret shoots Sentry Shot 706689 at the caster's focus every 2000 ms, AscensionTinkerSummons.cpp:473-503) for 24 x 2500 ms per phase. The turret 50046 is summoned before the first phase and bound as owned_turret; each phase clears 573269 on it. Control: no application. Treatment: right after the swings the turret is pacified (Pacified 7056, SPELL_AURA_MOD_PACIFY, which UpdateTurret obeys, AscensionTinkerSummons.cpp:490-493), so the last 30% roll's application is followed by its expiry within the 10000 ms wait; the timeline stamps every application and the removal by AURA_REMOVE_BY_EXPIRE (natural expiries inside the window too), each 8000 ms after the last application before it."
+    },
+    {
+      "spell": 806157,
+      "name": "Freeze Ray (damage dealt ends the root)",
+      "kind": "metric_delta",
+      "variant": "ray_damage_breaks",
+      "label_suffix": "ray_damage_breaks",
+      "quote": "Damage dealt may end this effect.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        806157
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          13055,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 806160,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806160 Freeze Ray: Effect[0] and [1] aura 26 SPELL_AURA_MOD_ROOT, ProcFlags 139944 (damage taken from melee, ranged and spell hits), ProcChance 100, AuraInterruptFlags 0. A root with ProcFlags is a breakable crowd control with a damage budget per effect (AuraEffect::CalculateAmount, SpellAuraEffects.cpp:548-562: the level 60 warrior base health 4979 (creature_classlevelstats BaseHP1, the expansion 2 value 1 falls back to it, ObjectMgr.cpp:11020-11030) / 4.75 = 1048); HandleBreakableCCAuraProc (SpellAuraEffects.cpp:7249-7257) removes the aura once the damage taken reaches it. Freeze Ray 806157 at the dummy in the before phase (root read 1); in the after phase one Scrap Shot 500549 (2500 ms cast, SpellCastTimes 19; read 3500 ms after the cast starts) with a ranged attack power fixture of 20000 and QA Test 10000% Increased Frost Damage 13055 (Effect[2] aura 79 +1000% all schools) on the caster, far above the budget (the plain hit read 62 and 67 on the ray_below_budget entry, the 13055 hit alone stayed below it in prove i2), removes it (0). Spell penetration 823764 and Reduce Critical Strike Chance -100% 64481 (aura 52, -1000% weapon crit: Scrap Shot is a ranged weapon hit, DmgClass 3) in both phases.",
+      "player_ranged_attack_power": 20000
+    },
+    {
+      "spell": 806157,
+      "name": "Freeze Ray (damage below the budget keeps the root)",
+      "kind": "metric_delta",
+      "variant": "ray_below_budget",
+      "label_suffix": "ray_below_budget",
+      "quote": "Damage dealt may end this effect.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        806157
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 806160,
+        "effect": 0
+      },
+      "before_expected": 1048,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same root and budget as ray_damage_breaks (1048 per effect, read on Effect[0] with aura_amount), without the damage fixture: one Scrap Shot 500549 hit lands below the budget, so the amount drops below 1048 and stays above 0 with the root still on the dummy (a missing aura reads 0): damage ends the root only once it reaches the budget (\"may\"). Spell penetration 823764 and Reduce Critical Strike Chance -100% 64481 (aura 52, -1000% weapon crit: Scrap Shot is a ranged weapon hit, DmgClass 3) in both phases.",
+      "after_at_least": 1,
+      "after_at_most": 1047
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (a grouped ally enters the turret)",
+      "kind": "metric_delta",
+      "variant": "ally_enters",
+      "label_suffix": "ally_enters",
+      "quote": "Allies can enter the turret",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "vehicle_base_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 457772,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons 457772 (Effect 28, MiscValue 457772), a creature with VehicleId 116 and the device AI npc_ascension_tinker_device. Its sGossipHello (AscensionTinkerSummons.cpp:623-633) lets a living player within 5 yd who is the creator or in the creator's raid enter the vehicle (Player::EnterVehicle). The ally stands 3 yd from the caster. Control: the ally leaves the group, the caster builds the turret and the ally interacts: vehicle_base_entry 0. Treatment: the ally is grouped again and interacts with the turret: vehicle_base_entry 457772. The voiding of refused casts excepts two background casts that fail with SPELL_FAILED_DONT_REPORT (27) in prove f2: Self-Sustaining Technology 707698 (as in the 805308 interact_once entry) and the X-13 field 524935 the vehicle casts on nearby devices every tick (AscensionTinkerSummons.cpp:595-601)."
+    },
+    {
+      "spell": 804673,
+      "kind": "metric_delta",
+      "quote": "Build a Destructo-Bot that you can see through and directly control.",
+      "trigger_spell": 804673,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "fields": {},
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Build: Destructo-Bot (the caster sees through the bot)",
+      "variant": "bot_viewpoint",
+      "label_suffix": "bot_viewpoint",
+      "metric": "viewpoint_entry",
+      "expected": 50300,
+      "observe_source": "Build: Destructo-Bot 804673 (3000 ms cast) summons 50300 with SummonProperties 65 (SUMMON_CATEGORY_PUPPET); Puppet::InitSummon calls SetCharmedBy(owner, CHARM_TYPE_POSSESS), so the caster's charm, mover and viewpoint become the bot. Control (uncast): viewpoint_entry 0; treatment, 4000 ms after the cast starts: 50300."
+    },
+    {
+      "spell": 804673,
+      "kind": "metric_delta",
+      "quote": "Build a Destructo-Bot that you can see through and directly control.",
+      "trigger_spell": 804673,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "fields": {},
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Build: Destructo-Bot (the caster controls the bot)",
+      "variant": "bot_charm",
+      "label_suffix": "bot_charm",
+      "metric": "charm_entry",
+      "expected": 50300,
+      "observe_source": "Build: Destructo-Bot 804673 (3000 ms cast) summons 50300 with SummonProperties 65 (SUMMON_CATEGORY_PUPPET); Puppet::InitSummon calls SetCharmedBy(owner, CHARM_TYPE_POSSESS), so the caster's charm, mover and viewpoint become the bot. Control (uncast): charm_entry 0; treatment, 4000 ms after the cast starts: 50300."
+    },
+    {
+      "spell": 804673,
+      "kind": "metric_delta",
+      "quote": "Build a Destructo-Bot that you can see through and directly control.",
+      "trigger_spell": 804673,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "fields": {},
+      "before_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Build: Destructo-Bot (the caster's movement controller is the bot)",
+      "variant": "bot_mover",
+      "label_suffix": "bot_mover",
+      "metric": "controls_self",
+      "expected": 0,
+      "observe_source": "Build: Destructo-Bot 804673 (3000 ms cast) summons 50300 with SummonProperties 65 (SUMMON_CATEGORY_PUPPET); Puppet::InitSummon calls SetCharmedBy(owner, CHARM_TYPE_POSSESS), so the caster's charm, mover and viewpoint become the bot. Control (uncast): controls_self 1 (the caster moves itself); treatment, 4000 ms after the cast starts: 0."
+    },
+    {
+      "spell": 804673,
+      "kind": "metric_delta",
+      "quote": "The bot is capable of exploding, dealing massive Fire damage to enemies nearby and disorienting them for $802176d.",
+      "trigger_spell": 804673,
+      "target": "caster",
+      "measure_actor": "dummy",
+      "fields": {
+        "spell": 802176
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "select_dummy": true,
+      "after_trigger_casts": [
+        {
+          "spell": 802176,
+          "delay_ms": 3500,
+          "charm": true
+        }
+      ],
+      "name": "Build: Destructo-Bot (Self-Destruct disorients nearby enemies for 3 sec)",
+      "variant": "bot_disorient",
+      "label_suffix": "bot_disorient",
+      "metric": "aura",
+      "expected": 1,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "observe_source": "Self-Destruct 802176 (DurationIndex 27 = 3000 ms; Effect[1] SPELL_AURA_MOD_CONFUSE on TARGET_UNIT_SRC_AREA_ENEMY, SpellRadius 14 = 8 yd) is the bot's spell (creature_template_spell 50300). 3500 ms after the cast of 804673 starts (3000 ms cast), the controlled bot casts it (the harness cast_charm, CMSG_PET_CAST_SPELL); the dummy holds 802176 2700 ms later (90% of 3000 ms) and no longer 600 ms after that (110%). Control (uncast, no bot): 0.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 804673,
+      "kind": "metric_delta",
+      "quote": "The bot is capable of exploding, dealing massive Fire damage to enemies nearby and disorienting them for $802176d.",
+      "trigger_spell": 804673,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "fields": {
+        "spell": 802176,
+        "caster_entry": 50300,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "select_dummy": true,
+      "after_trigger_casts": [
+        {
+          "spell": 802176,
+          "delay_ms": 3500,
+          "charm": true
+        }
+      ],
+      "name": "Build: Destructo-Bot (Self-Destruct deals Fire damage to nearby enemies)",
+      "variant": "bot_explodes",
+      "label_suffix": "bot_explodes",
+      "metric": "spell_damage_count",
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "Self-Destruct 802176 Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE (SchoolMask 4, Fire) on TARGET_UNIT_SRC_AREA_ENEMY within 8 yd of the bot. 3500 ms after the cast of 804673 starts, the controlled bot casts it (cast_charm); the dummy takes at least one 802176 hit from creature 50300. Control (uncast, no bot): 0."
     }
   ],
   "player_observations": [],

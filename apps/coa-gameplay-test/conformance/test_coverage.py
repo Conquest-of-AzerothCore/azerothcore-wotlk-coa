@@ -607,6 +607,14 @@ class EvidenceStatusTest(unittest.TestCase):
                 with self.subTest(metric=metric, name=name):
                     self.assertRegex(name, rf'(?i)\b(?:{STATE_PROMISES[metric]})\b')
 
+    def test_control_and_sight_reads_are_state_promised_by_their_words(self):
+        quote = 'Build a Destructo-Bot that you can see through and directly control.'
+        for metric in ('charm_entry', 'controls_self', 'viewpoint_entry'):
+            with self.subTest(metric=metric):
+                self.assertEqual(METRIC_EVIDENCE[metric], STATE)
+                self.assertRegex(quote, rf'(?i)\b(?:{STATE_PROMISES[metric]})\b')
+        self.assertNotRegex('Summon a bot nearby.', rf'(?i)\b(?:{STATE_PROMISES["charm_entry"]})\b')
+
     def test_immunity_and_threat_slope_checks_are_behaviour(self):
         self.assertEqual(EVIDENCE[BEHAVIOUR_IMMUNITY], BEHAVIOUR)
         self.assertEqual(EVIDENCE[BEHAVIOUR_THREAT_SLOPE], BEHAVIOUR)

@@ -7,7 +7,8 @@ NAME = 'after_trigger_casts'
 ORDER = 28
 UNITS = ('caster', 'dummy')
 ALLY = 'ally'
-TARGETS = (*UNITS, ALLY)
+FURTHER_ALLIES = tuple(f'ally{index}' for index in range(2, 17))
+TARGETS = (*UNITS, ALLY, *FURTHER_ALLIES)
 ALLY_OPTIONS = ('ally_arm', 'grouped_ally')
 PET_OPTIONS = ('summoned_pet', 'tamed_pet')
 MAX_RELOCATE_YD = 20
@@ -30,6 +31,7 @@ class AfterTriggerCast:
     target_owned_entry: int | None = None
     pet: bool = False
     in_pet_window: bool = False
+    charm: bool = False
 
 
 def parse(raw) -> tuple[AfterTriggerCast, ...]:
@@ -39,22 +41,24 @@ def parse(raw) -> tuple[AfterTriggerCast, ...]:
     for item in raw:
         if not isinstance(item, dict) or not {'spell', 'delay_ms'} <= set(item) \
                 or set(item) - {'spell', 'target', 'destination_unit', 'delay_ms', 'in_before', 'reset_cooldown',
-                                'relocate_dx', 'set_power', 'target_owned_entry', 'pet', 'in_pet_window'} \
+                                'relocate_dx', 'set_power', 'target_owned_entry', 'pet', 'in_pet_window', 'charm'} \
                 or type(item['spell']) is not int or item['spell'] < 1 \
                 or type(item['delay_ms']) is not int or item['delay_ms'] < 0 \
                 or item.get('target', 'caster') not in TARGETS \
                 or item.get('destination_unit', 'caster') not in UNITS \
                 or type(item.get('in_before', False)) is not bool \
                 or type(item.get('reset_cooldown', True)) is not bool \
-                or type(item.get('pet', False)) is not bool or type(item.get('in_pet_window', False)) is not bool:
+                or type(item.get('pet', False)) is not bool or type(item.get('in_pet_window', False)) is not bool \
+                or type(item.get('charm', False)) is not bool:
             raise ValueError(f'after_trigger_casts item is {{"spell": id, "delay_ms": n, optional "target" of '
                              f'{TARGETS} and "destination_unit" of {UNITS}, optional booleans "in_before", '
-                             f'"reset_cooldown", "pet" and "in_pet_window"}}, not {item!r}')
+                             f'"reset_cooldown", "pet", "in_pet_window" and "charm"}}, not {item!r}')
         pet = pet_cast(item)
+        charm = charm_cast(item)
         casts.append(AfterTriggerCast(item['spell'], item.get('target', 'caster'), item.get('destination_unit'),
                                       item['delay_ms'], item.get('in_before', False),
-                                      item.get('reset_cooldown', not pet), relocate_dx(item), set_power(item),
-                                      target_owned_entry(item), pet, in_pet_window(item)))
+                                      item.get('reset_cooldown', not (pet or charm)), relocate_dx(item),
+                                      set_power(item), target_owned_entry(item), pet, in_pet_window(item), charm))
     return tuple(casts)
 
 
@@ -66,6 +70,15 @@ def pet_cast(item: dict) -> bool:
         raise ValueError(f'after_trigger_casts pet is a cast by the pet at the dummy, with target "dummy" and '
                          f'without destination_unit, reset_cooldown, relocate_dx, set_power or target_owned_entry, '
                          f'not {item!r}')
+    return True
+
+
+def charm_cast(item: dict) -> bool:
+    if not item.get('charm', False):
+        return False
+    if set(item) - {'spell', 'delay_ms', 'charm', 'in_before'}:
+        raise ValueError(f'after_trigger_casts charm is a cast by the caster\'s charmed unit at itself, with only '
+                         f'spell, delay_ms and in_before, not {item!r}')
     return True
 
 
@@ -118,6 +131,10 @@ def check(spec, casts):
         raise ValueError(f'{spec.spell} after_trigger_casts names the dummy without the dummy in its scenario')
     if ALLY in units and not any(name in dict(spec.options) for name in ALLY_OPTIONS):
         raise ValueError(f'{spec.spell} after_trigger_casts casts at the ally only with {" or ".join(ALLY_OPTIONS)}')
+    further = sorted(units & set(FURTHER_ALLIES))
+    arm = dict(spec.options).get('ally_arm') if further else None
+    if further and (arm is None or set(further) - set(arm.ally_ids)):
+        raise ValueError(f'{spec.spell} after_trigger_casts casts at {further}, which are only allies of its ally_arm')
     if any(cast.pet for cast in casts) and not any(dict(spec.options).get(name) is not None for name in PET_OPTIONS):
         raise ValueError(f'{spec.spell} after_trigger_casts pet casts need {" or ".join(PET_OPTIONS)}')
     window = [cast for cast in casts if cast.in_pet_window]
@@ -157,6 +174,9 @@ def cast_label(cast: AfterTriggerCast) -> str:
 
 def cast_steps(cast: AfterTriggerCast) -> list[dict]:
     from profile import CASTER
+    if cast.charm:
+        return [{'action': 'wait', 'label': f'before the cast of {cast.spell}', 'ms': cast.delay_ms},
+                {'action': 'cast_charm', 'label': cast_label(cast), 'actor': CASTER, 'spell': cast.spell}]
     if cast.pet:
         return [{'action': 'wait', 'label': f'before the cast of {cast.spell}', 'ms': cast.delay_ms},
                 {'action': 'cast_charm', 'label': cast_label(cast), 'actor': CASTER, 'spell': cast.spell,
@@ -187,7 +207,7 @@ def after_trigger_steps(spec, casts: tuple[AfterTriggerCast, ...], after: bool) 
             continue
         if cast.in_pet_window:
             continue
-        if cast.pet:
+        if cast.pet or cast.charm:
             steps += cast_steps(cast)
             continue
         step = {'action': 'cast', 'label': cast_label(cast), 'actor': CASTER, 'spell': cast.spell}
@@ -219,7 +239,7 @@ def fixtures(class_file: dict, spec, casts: tuple[AfterTriggerCast, ...], scenar
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     prep = {}
     for cast in casts:
-        if cast.pet:
+        if cast.pet or cast.charm:
             continue
         facts = facts_of(records, cast.spell)
         power = ([{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': spec.cast_power}]
@@ -231,7 +251,8 @@ def fixtures(class_file: dict, spec, casts: tuple[AfterTriggerCast, ...], scenar
             steps += prep[step['label']]
         steps.append(step)
     scenario['steps'] = steps
-    described = '; '.join(f'{cast.spell}{" by the pet" if cast.pet else ""} at {target_text(cast)}'
+    described = '; '.join(f'{cast.spell}{" by the pet" if cast.pet else ""}'
+                          + (' by the charmed unit at itself' if cast.charm else f' at {target_text(cast)}')
                           + (f' with the {cast.destination_unit}\'s position as its destination'
                              if cast.destination_unit else '') + f' {cast.delay_ms} ms after the previous step'
                           + moved_text(cast) for cast in casts)
@@ -254,6 +275,10 @@ def pet_text(casts: tuple[AfterTriggerCast, ...]) -> str:
     window = [cast.spell for cast in casts if cast.in_pet_window]
     text = (f' {pet} are cast by the pet (a pet cast request, CMSG_PET_CAST_SPELL), never by the caster, with no '
             f'cooldown reset.' if pet else '')
+    charm = [cast.spell for cast in casts if cast.charm]
+    if charm:
+        text += (f' {charm} are cast by the unit the caster controls (the harness cast_charm, a pet cast request '
+                 f'CMSG_PET_CAST_SPELL from the charmed unit), never by the caster, with no cooldown reset.')
     if window:
         text += (f' {window} are made inside the pet attack window: after the pet is sent at the dummy, each delay '
                  f'counts from the previous step and the window keeps its length.')

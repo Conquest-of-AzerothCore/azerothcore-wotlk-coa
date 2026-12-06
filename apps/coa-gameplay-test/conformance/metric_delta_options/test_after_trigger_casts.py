@@ -73,6 +73,17 @@ class AfterTriggerCastsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
 
+    def test_a_cast_at_a_further_ally_needs_that_ally_in_the_ally_arm(self):
+        raw = [{'spell': 801661, 'delay_ms': 1700, 'target': 'ally3', 'reset_cooldown': False}]
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23),
+                                         channel_entry(after_trigger_casts=raw, ally_arm={'allies': 3}))
+        run.validate(scenario)
+        cast = next(step for step in scenario['steps'] if step['action'] == 'cast' and step['spell'] == 801661)
+        self.assertEqual(cast['target'], 'ally3')
+        for options in ({'ally_arm': {'allies': 2}}, {'grouped_ally': {}}, {}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw, **options))
+
     def test_a_cast_at_an_owned_creature_names_its_entry_and_no_target(self):
         raw = [{'spell': 801661, 'delay_ms': 1700, 'target_owned_entry': 50037}]
         scenario, _ = behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
@@ -298,6 +309,35 @@ class AfterTriggerPetCastTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_class_file(TINKER), no_pet)
 
+
+
+class AfterTriggerCharmCastTests(unittest.TestCase):
+    def test_a_charm_cast_parses_only_with_its_spell_delay_and_phase(self):
+        [cast] = option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True}])
+        self.assertTrue(cast.charm)
+        self.assertFalse(cast.reset_cooldown)
+        for extra in ({'target': 'dummy'}, {'pet': True}, {'reset_cooldown': True}, {'relocate_dx': 1.0},
+                      {'charm': 1}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True, **extra}])
+
+    def test_a_charm_cast_is_a_cast_charm_step_at_the_charmed_unit(self):
+        [cast] = option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True}])
+        steps = option.after_trigger_steps(SimpleNamespace(), (cast,), True)
+        self.assertEqual(steps, [{'action': 'wait', 'label': 'before the cast of 802176', 'ms': 3500},
+                                 {'action': 'cast_charm', 'label': option.cast_label(cast), 'actor': 'caster',
+                                  'spell': 802176}])
+        self.assertEqual(option.after_trigger_steps(SimpleNamespace(), (cast,), False), [])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_destructo_bot_entry_explodes_through_the_charmed_unit(self):
+        entry = next(entry for entry in load_class_file(28)['behaviours']
+                     if entry['spell'] == 804673 and entry.get('variant') == 'bot_disorient')
+        scenario, _ = behaviour_scenario(load_class_file(28), entry)
+        run.validate(scenario)
+        charmed = [step for step in scenario['steps'] if step['action'] == 'cast_charm']
+        self.assertEqual([(step['spell'], 'target' in step) for step in charmed], [(802176, False)])
+        self.assertIn('cast by the unit the caster controls', scenario['contract'])
 
 if __name__ == '__main__':
     unittest.main()

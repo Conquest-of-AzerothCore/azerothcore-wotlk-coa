@@ -286,5 +286,48 @@ class RepeatedInteractionTests(unittest.TestCase):
         self.assertFalse(any(step.get('label') == ally_interact.REPEAT_LABEL for step in scenario['steps']))
 
 
+
+def vehicle_entry() -> dict:
+    return next(entry for entry in load_class_file(28)['behaviours']
+                if entry['spell'] == 504680 and entry.get('variant') == 'ally_enters')
+
+
+class VehicleTests(unittest.TestCase):
+    def test_the_vehicle_form_parses_alone_with_the_entry(self):
+        self.assertTrue(ally_interact.parse({'entry': 457772, 'vehicle': True}).vehicle)
+        for raw in ({'entry': 457772, 'vehicle': False}, {'entry': 457772, 'vehicle': 1},
+                    {'entry': 457772, 'vehicle': True, 'aura': 5}, {'entry': 457772, 'vehicle': True,
+                                                                     'interactions': 2}):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                ally_interact.parse(raw)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_ally_interacts_ungrouped_before_and_grouped_after_and_reads_the_vehicle(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(28), vehicle_entry())
+        steps = run.validate(scenario)['steps']
+        actions = [step['action'] for step in steps]
+        self.assertLess(actions.index('leave_group'), steps.index(next(
+            step for step in steps if step.get('label') == ally_interact.UNGROUPED_LABEL)))
+        self.assertIn(ally_interact.GROUPED_LABEL, [step.get('label') for step in steps])
+        self.assertEqual(expectation.model[ally_interact.NAME], {'vehicle': 457772, 'control': 'ungrouped'})
+        self.assertIn('vehicle_base_entry (the entry of the vehicle it rides, 0 on foot)', scenario['contract'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_vehicle_form_needs_both_phase_casts_and_the_vehicle_reading(self):
+        for changes in ({'cast_in_before': False}, {'metric': 'aura', 'fields': {'spell': 1}},
+                        {'fields': {'spell': 1}}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), changed(vehicle_entry(), **changes))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_riding_only_when_grouped_passes_and_riding_ungrouped_alerts(self):
+        _, [expectation] = behaviour_scenario(load_class_file(28), vehicle_entry())
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        for values, status in (({before: 0.0, after: 457772.0}, 'ok'), ({before: 457772.0, after: 457772.0}, 'alert'),
+                               ({before: 0.0, after: 0.0}, 'alert')):
+            with self.subTest(values=values):
+                verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+                self.assertEqual(verdict.status, status, verdict.explanation)
+
 if __name__ == '__main__':
     unittest.main()

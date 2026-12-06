@@ -5776,6 +5776,26 @@ class IcdGateScenarioTests(unittest.TestCase):
         self.assertEqual(scenario['creatures'][0]['reaction'], 0)
         self.assertTrue(scenario['creatures'][0]['stationary'])
 
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_striker_trigger_sets_the_caster_health_before_each_strike(self):
+        spec = IcdGateSpec(705810, 'Backup Fuel', 'Can occur only once every 3 min.', KARAZHAN_CHESS_FOOTMAN_MELEE,
+                           570189, 180000, target=None, trigger_actor=STRIKER, striker_entry=36, caster_health_pct=36)
+        scenario, _ = icd_gate_scenario(load_class_file(28), spec)
+        steps = run.validate(scenario)['steps']
+        strikes = [index for index, step in enumerate(steps) if step.get('actor') == STRIKER]
+        self.assertEqual(len(strikes), 3)
+        for index in strikes:
+            self.assertEqual(steps[index - 1], {'action': 'set_health', 'actor': 'caster', 'value': 3600,
+                                                'maximum': 10000})
+
+    def test_a_striker_trigger_refuses_the_caster_side_fixtures(self):
+        spec = IcdGateSpec(705810, 'Backup Fuel', 'Can occur only once every 3 min.', KARAZHAN_CHESS_FOOTMAN_MELEE,
+                           570189, 180000, target=None, trigger_actor=STRIKER, striker_entry=36)
+        for changes in ({'restore_charges': True}, {'force_crit': 'melee'}, {'forced_roll': 1},
+                        {'dummy_distance': 20.0}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                icd_gate_scenario(CLASS_FILE, replace(spec, **changes))
+
 
 class IcdGateForcedRollTests(unittest.TestCase):
     def spec(self, forced_roll=DISCIPLINED_BLOWS):
@@ -9470,7 +9490,7 @@ class PhaseAuraTests(unittest.TestCase):
         self.assertEqual(scenario['creatures'][0]['id'], 'dummy')
 
     def test_phase_aura_refuses_an_unknown_unit(self):
-        entry = {**FEARED_CASTER_FLEE, 'phase_auras': [[12096, 1, 'caster', 'ally']]}
+        entry = {**FEARED_CASTER_FLEE, 'phase_auras': [[12096, 1, 'caster', 'nobody']]}
         with self.assertRaises(ValueError):
             metric_delta_spec(entry)
 
@@ -15076,6 +15096,29 @@ class PhaseAuraStrikerTests(unittest.TestCase):
         with mock.patch('behaviours.PHASE_AURA_UNITS', frozenset({'caster', 'dummy'})):
             with self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), entry)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PhaseAuraAllyTests(unittest.TestCase):
+    def charges_end_entry(self) -> dict:
+        return next(entry for entry in load_class_file(28)['behaviours']
+                    if entry['spell'] == 805305 and entry.get('variant') == 'charges_end')
+
+    def test_an_after_aura_on_the_ally_is_set_on_the_ally_in_the_after_phase_only(self):
+        scenario, _ = behaviour_scenario(load_class_file(28), self.charges_end_entry())
+        run.validate(scenario)
+        steps = scenario['steps']
+        hastes = [index for index, step in enumerate(steps)
+                  if step.get('action') == 'set_aura' and step.get('spell') in (62531, 27995)]
+        self.assertEqual(len(hastes), 2)
+        self.assertTrue(all(steps[index].get('target') == ALLY and 'caster' not in steps[index] for index in hastes))
+        before = next(index for index, step in enumerate(steps) if step.get('label') == '805305 aura before')
+        self.assertLess(before, hastes[0])
+
+    def test_an_ally_aura_without_an_ally_arm_is_refused(self):
+        entry = {key: value for key, value in self.charges_end_entry().items() if key != 'ally_arm'}
+        with self.assertRaisesRegex(ValueError, 'on or by the ally without an ally_arm ally'):
+            behaviour_scenario(load_class_file(28), entry)
 
 
 def rooted_titanstrike_entry(**changes) -> dict:

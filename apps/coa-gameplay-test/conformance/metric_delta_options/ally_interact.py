@@ -24,6 +24,9 @@ RELOCATE_STEP_YD = 20.0
 RECORD_LABEL = 'record'
 REPEAT_LABEL = 'ally interact repeat'
 MAX_INTERACTIONS = 5
+VEHICLE_METRIC = 'vehicle_base_entry'
+METRIC_EVIDENCE = {VEHICLE_METRIC: 'state'}
+STATE_PROMISES = {VEHICLE_METRIC: r'enter\w*|vehicle\w*|ride\w*'}
 
 
 @dataclass(frozen=True)
@@ -36,6 +39,7 @@ class AllyInteract:
     judged_spell: int | None = None
     aura: int | None = None
     interactions: int = 1
+    vehicle: bool = False
 
 
 def number(raw, key: str) -> float:
@@ -46,11 +50,16 @@ def number(raw, key: str) -> float:
 
 def parse(raw) -> AllyInteract:
     keys = {'entry', 'lockout_aura', 'return_yd', 'bearing', 'bearing_tolerance', 'judged_spell', 'aura',
-            'interactions'}
+            'interactions', 'vehicle'}
     if not isinstance(raw, dict) or not set(raw) <= keys or isinstance(raw.get('entry'), bool) \
             or not isinstance(raw.get('entry'), int) or raw['entry'] <= 0:
         raise ValueError(f'ally_interact is {{"entry": creature, "lockout_aura"?, "return_yd"?, "bearing"?, '
-                         f'"bearing_tolerance"?, "judged_spell"?, "aura"?, "interactions"?}}, not {raw!r}')
+                         f'"bearing_tolerance"?, "judged_spell"?, "aura"?, "interactions"?, "vehicle"?}}, not '
+                         f'{raw!r}')
+    if 'vehicle' in raw:
+        if set(raw) != {'entry', 'vehicle'} or raw['vehicle'] is not True:
+            raise ValueError(f'ally_interact vehicle is true, alone with the entry, not {raw!r}')
+        return AllyInteract(raw['entry'], vehicle=True)
     if 'interactions' in raw and 'aura' not in raw:
         raise ValueError(f'ally_interact interactions goes with the aura form, not {raw!r}')
     if 'aura' in raw:
@@ -99,6 +108,10 @@ def aura_read(value: AllyInteract) -> bool:
     return value.aura is not None
 
 
+def grouped_control(value: AllyInteract) -> bool:
+    return aura_read(value) or value.vehicle
+
+
 def judged_spell(value: AllyInteract) -> int | None:
     return value.lockout_aura if value.judged_spell is None else value.judged_spell
 
@@ -122,7 +135,10 @@ def check(spec, value):
                              or spec.fields != {'spell': value.aura}):
         raise ValueError(f'{spec.spell} ally_interact aura casts in both phases and reads the {ACTOR}\'s '
                          f'{" or ".join(AURA_METRICS)} of {value.aura}')
-    if aura_read(value):
+    if value.vehicle and (not spec.cast_in_before or spec.metric != VEHICLE_METRIC or spec.fields):
+        raise ValueError(f'{spec.spell} ally_interact vehicle casts in both phases and reads the {ACTOR}\'s '
+                         f'{VEHICLE_METRIC} without fields')
+    if grouped_control(value):
         return
     if lockout(value) and (not spec.cast_in_before or spec.cast_power is None or spec.metric != 'aura_apply_count'
                            or spec.fields != {'spell': judged_spell(value)}):
@@ -148,7 +164,7 @@ def relocated(actor: str, distance: float) -> list[dict]:
 
 def phase_steps(spec, value: AllyInteract, after: bool) -> list[dict]:
     from profile import CASTER
-    if aura_read(value):
+    if grouped_control(value):
         return ([{'action': 'group', 'actor': CASTER, 'target': ACTOR}] if after
                 else [{'action': 'leave_group', 'actor': ACTOR}])
     if not lockout(value) or after:
@@ -165,7 +181,7 @@ def phase_steps(spec, value: AllyInteract, after: bool) -> list[dict]:
 def after_trigger_steps(spec, value: AllyInteract, after: bool) -> list[dict]:
     from profile import CASTER
     steps = [{'action': 'wait', 'label': GATE_LABEL, 'ms': SETTLE_MS}]
-    if aura_read(value):
+    if grouped_control(value):
         first = GROUPED_LABEL if after else UNGROUPED_LABEL
         return steps + [gossip(value, first)] + repeated_steps(value, first)
     if not lockout(value):
@@ -295,8 +311,8 @@ def aura_fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
         f' In the before phase the grouped {ACTOR} leaves the caster\'s group (native group disband), the caster casts '
         f'and, {gate_ms} ms later (cast time plus {SETTLE_MS} ms), the {ACTOR} interacts with {value.entry} (native '
         f'gossip_hello within the interaction distance, no walk): the ungrouped control. In the after phase the {ACTOR} '
-        f'is grouped again and interacts the same way. The judged readings are the {ACTOR}\'s {spec.metric} of '
-        f'{value.aura}.')
+        f'is grouped again and interacts the same way. The judged readings are the {ACTOR}\'s {spec.metric}'
+        + (f' (the entry of the vehicle it rides, 0 on foot).' if value.vehicle else f' of {value.aura}.'))
     if value.interactions > 1:
         repeat_fixtures(class_file, spec, value, scenario)
 
@@ -316,7 +332,7 @@ def repeat_fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict)
 
 def fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
     from hits import MAX_ACCELERATED_SCENARIO_MS, timed
-    if aura_read(value):
+    if grouped_control(value):
         aura_fixtures(class_file, spec, value, scenario)
     elif lockout(value):
         lockout_fixtures(class_file, spec, value, scenario)
@@ -328,6 +344,8 @@ def fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
 
 
 def model(spec, value: AllyInteract) -> dict:
+    if value.vehicle:
+        return {NAME: {'vehicle': value.entry, 'control': 'ungrouped'}}
     if aura_read(value):
         repeats = {'interactions': value.interactions} if value.interactions > 1 else {}
         return {NAME: {'aura': value.aura, 'control': 'ungrouped', **repeats}}

@@ -10,6 +10,12 @@ spell, its cooldown is reset, it casts it at itself and waits `summon_wait_ms` b
 phases do not summon (a turret) exists at the first read. The id must be read by the entry; the creature must still
 be alive at every read (the harness refuses a read on a creature that disappeared). Absent, the scenario is unchanged.
 
+The creature may also hold the entry's `phase_auras` and `after_auras` (ADR 1579, provisional): `on` names the `as` id
+and the harness `set_aura` step sets the aura on it, with the listed caster; `by` may also be that `owned_<name>`
+id, so the creature is the aura's caster (no `caster` sent), as for an aura it casts on itself (ADR 1581). The creature is then bound before the
+before reading at the latest, so a read of an owned-creature stat taken by the caster (`owned_creature_crit_chance`)
+finds it in both phases. An aura on an `owned_<name>` id needs a `bind_owned` of that id.
+
 Use it for an aura on a summon: presence before and after a stated duration (with `gate_timing` `start` and
 `expiry_wait_ms`), or a stack cap after N+1 applications.
 
@@ -19,3 +25,5 @@ Tinker: Haywired State! 707395 `haywired_lasts` (805519 on the Scrapmaw for 6000
 `junker_one` (705787 on the Scrapmaw, 2 stacks after 3 Scrap Shots, 1 after one), Upgrade! 800349 `grenade_lasts`
 (706692 on a Sentry Turret summoned by `summon` 500239 for 60000 ms), Gear Grind 504594 `summon_buff_lasts` (505161 on
 the Scrapmaw for 8000 ms).
+Turret Upgrade Z-15 524979 `z15_crit` (573269 set at 5 stacks on the turret: its crit chance against the dummy rises
+by 5 points).

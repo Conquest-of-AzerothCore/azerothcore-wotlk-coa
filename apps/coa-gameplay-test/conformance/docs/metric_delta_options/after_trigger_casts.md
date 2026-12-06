@@ -43,6 +43,8 @@ Strikes 501732 from in front of the dummy after the granting strike from behind,
 Ally target (ADR 1493, provisional): `target: "ally"` casts at the grouped ally, only on an entry with `ally_arm` or
 `grouped_ally` (refused otherwise). Venomancer: Parasite 800921 `cooldown_refused` (a recast at the ally 2000 ms after
 Parasite: Unburrow, its cooldown left running, is refused with SPELL_FAILED_NOT_READY 67).
+`target` may also name a further ally of the entry's `ally_arm` (`ally2` .. `ally16`, within its `allies`; ADR 1581,
+provisional): Graftbolts 808008 `graftbolts_cap` casts Med Pack at six allies in turn.
 
 Owned creature target (ADR 1562, provisional): `target_owned_entry` (a creature entry) casts at the caster's own living
 creature of that entry (the harness `target_owned_entry` of the player `cast` step), without `target` or
@@ -62,3 +64,9 @@ reset and fixtures. Both default to false; absent, the steps and the contract ar
 704449 `mark_consumed`, `mark_consumed_control`, `mark_amount` (claim 212): Makeshift Dynamite marks the dummy, the
 Scrapmaw is sent at it, and 3000 ms later the pet is asked to cast Missile Swarm 807386; one 524903 hit reads with the
 passive, none without.
+
+Charm casts (ADR 1586, provisional): `charm: true` makes the cast a pet cast request from the unit the caster controls
+(the harness `cast_charm` step without `pet` or `target`, CMSG_PET_CAST_SPELL, the charmed unit as its own target),
+with only `spell`, `delay_ms` and `in_before`; its cooldown is never reset and no caster fixture is set for it.
+Tinker: Build: Destructo-Bot 804673 `bot_disorient`, `bot_explodes` (claim 379): 3500 ms after the build starts, the
+possessed bot casts Self-Destruct 802176.

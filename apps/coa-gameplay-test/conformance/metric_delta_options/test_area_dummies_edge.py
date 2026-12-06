@@ -104,5 +104,59 @@ class AreaDummiesEdgeTests(unittest.TestCase):
         self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status, 'alert')
 
 
+
+def grenade_entry(**changes) -> dict:
+    tinker = json.load(open(Path(__file__).resolve().parents[1] / 'classes' / 'tinker.json'))
+    entry = next(entry for entry in tinker['behaviours']
+                 if entry['spell'] == 706692 and entry.get('label_suffix') == 'grenade_radius')
+    return {**entry, **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AreaDummiesEdgeOnTheDummyTests(unittest.TestCase):
+    def build(self, **changes):
+        from profile import load_class_file
+        return behaviour_scenario(load_class_file(28), grenade_entry(**changes))
+
+    def test_the_arms_stand_beyond_the_dummy_and_read_the_creature_hits(self):
+        scenario, [expectation] = self.build()
+        steps = run.validate(scenario)['steps']
+        plan = expectation.model['area_dummies']['edge']['plan']
+        self.assertAlmostEqual(plan['edge'], 8 + 1.275)
+        distances = {creature['id']: creature['distance'] for creature in scenario['creatures']}
+        self.assertAlmostEqual(distances['area1'], 8 + plan['edge'] * 0.9, places=3)
+        self.assertAlmostEqual(distances['area2'], 8 + plan['edge'] * 1.1, places=3)
+        hits = [step for step in steps if step.get('label', '').endswith(' hits')]
+        self.assertEqual([step['caster_entry'] for step in hits], [50046, 50046])
+        self.assertIn('706692 edge dummy x', [step.get('label') for step in steps])
+        self.assertIn('from the dummy', scenario['contract'])
+
+    def test_a_centred_edge_refuses_leeway_and_a_missing_creature_caster(self):
+        good = grenade_entry()['area_dummies']['edge']
+        for edge in ({**good, 'leeway': True}, {**good, 'center': 'ally'}):
+            with self.subTest(edge=edge), self.assertRaises(ValueError):
+                self.build(area_dummies={'edge': edge})
+        fields = {key: value for key, value in grenade_entry()['fields'].items() if key != 'caster_entry'}
+        with self.assertRaises(ValueError):
+            self.build(fields=fields)
+
+    def test_distances_are_judged_from_the_dummy(self):
+        _, [expectation] = self.build()
+        model = expectation.model['area_dummies']
+        plan, labels = model['edge']['plan'], model['labels']
+        x, y, z = ORIGIN
+        values = {expectation.model['before_label']: 0.0, expectation.model['after_label']: 3.0}
+        for unit, offset in {'caster': 0.0, 'dummy': 8.0, 'area1': 8.0 + plan['area1'],
+                             'area2': 8.0 + plan['area2']}.items():
+            for axis, value in zip(labels['positions'][unit], (x + offset, y, z)):
+                values[axis] = value
+        for unit in ('caster', 'area1', 'area2'):
+            values[labels['reach'][unit]] = 1.275
+        values[labels['hits']['area1']], values[labels['hits']['area2']] = 4.0, 0.0
+        verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        values[labels['hits']['area2']] = 1.0
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status, 'alert')
+
 if __name__ == '__main__':
     unittest.main()

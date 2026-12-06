@@ -687,6 +687,11 @@ ranged trigger.
 An optional `force_crit` (`melee`, `spell` or `ranged`; `ranged` added by ADR 1573, provisional) sets that crit
 rating to the forced value on the caster, for a proc that needs a critical hit (Tinker Scrapshielding 806627 with
 Scrap Shot 500549).
+`trigger_actor: "striker"` has a passive striker (`striker_entry`, `reaction` 0, stationary) cast `trigger_spell` at
+the caster for each attempt. With it, `caster_health_pct` (ADR 1582, provisional) sets the caster to that share of
+10000 health before every strike, for a proc that fires on falling below a health threshold (Tinker Backup Fuel
+705810: 36%, then a 1000 physical always-hit 32247 below 35%); `restore_charges`, `force_crit`, `forced_roll` and
+`dummy_distance` are refused there.
 
 The judge (`compare.behaviour_internal_cooldown_gate_verdict`) checks the delta between the first two readings
 first: nonzero is an immediate `alert` (fired again before the window closed). Only then does it check the delta
@@ -2130,7 +2135,12 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   Crusader's Brand 300513: Courage 707754 on the dummy before and after a brand cast (`speed_cap`), and a fear 12096
   set on the caster by the dummy in both phases with the brand set on it in the second (`flee`). `on` and `by` may
   also be `striker` when the entry has a `strike` (ADR 1228; refused otherwise): Heaven's Appraisal 300353 sets QA
-  Test 100% Parry 10019 on an aggressive striker that turns to the caster.
+  Test 100% Parry 10019 on an aggressive striker that turns to the caster. `on` may also be the `as` id of the
+  entry's [`bind_owned`](metric_delta_options/bind_owned.md) creature (ADR 1579, provisional): Turret Upgrade Z-15
+  524979 sets 573269 at 5 stacks on the bound Sentry Turret (`z15_crit`). `on` and `by` may also be `ally` when the
+  entry's `ally_arm` has that ally (ADR 1583, provisional; refused otherwise): Combat Symbiosis 805305 hastes the ally
+  with Molten 62531 and Unholy Frenzy 27995 in the after phase, so its swings spend the 20 charges inside the
+  aura's duration (`charges_end`).
 - `fixed_count` `auras`: `[spell, stacks]` set on the caster before every cast. Libram of Consecration 803893 is held
   before each Chastise, so 804148 strikes the primary and 4 nearby enemies.
 - `absorb_pierce_ratio` `target_auras`: `[spell, stacks]` set on the dummy before both casts. Blessed Resilience
@@ -2837,6 +2847,9 @@ Options with a module:
   trigger, at a unit or at a unit's position (ADR 1028, provisional); per cast also in the control phase and with
   its cooldown left running (ADR 1161, provisional); a cast by the pet, and a cast inside the pet attack window
   (ADR 1575, provisional)
+- [`after_trigger_casts_landed`](metric_delta_options/after_trigger_casts_landed.md): the SMSG_SPELL_GO count of
+  each `after_trigger_casts` spell, marked before the trigger and read after the after reading; fewer than the casts
+  made is unmeasured (ADR 1587, provisional)
 - [`ally_player`](metric_delta_options/ally_player.md): a grouped ally player of another class as the trigger target
   and measured unit, its power emptied per phase (ADR 1162, provisional)
 - [`phase_since`](metric_delta_options/phase_since.md): each judged reading and its ratio base counted from right
@@ -2859,7 +2872,10 @@ Options with a module:
   reference read, the summon count 0 before and 1 at the after read (ADR 1172, provisional)
 - [`bind_owned`](metric_delta_options/bind_owned.md): an owned creature named by the harness `bind_nearby` step
   right before its first read, optionally summoned by one real cast first, so aura and stack reads are taken on it
-  (ADR 1576, provisional)
+  (ADR 1576, provisional); its creature may hold the entry's phase and after auras (ADR 1579, provisional)
+- [`aura_timeline`](metric_delta_options/aura_timeline.md): an encounter timeline opened in the after phase judges
+  the recorded applications and expiries of one aura on one unit, a stack cap held or a duration from the last
+  application (ADR 1580, provisional)
 - [`dummy_power_after_trigger`](metric_delta_options/dummy_power_after_trigger.md): the dummy's power set after each
   trigger cast, for a regeneration read (ADR 1173, provisional)
 - [`grouped_ally`](metric_delta_options/grouped_ally.md): a second friendly player beside the caster, grouped or
