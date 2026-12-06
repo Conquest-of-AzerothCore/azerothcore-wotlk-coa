@@ -589,6 +589,285 @@
       ],
       "trigger_lands_no_hit": "Unit.cpp:7799 Unit::ProcSkillsAndAuras rolls the proc once per landed damage event of 712322",
       "trigger_spells_source": "Runic Brand 712299 strikes with each weapon: the brand_weapons script casts Brand weapon hit 712322 twice per cast (regression scenario runemaster-elemental-mastery: 38-40 landed 712322 hits in 20 casts). Each landed hit of 712322 is a rolling hit of 806711 (triggered spells can proc, W2); the 712299 cast itself deals no damage. Unit.cpp:7799 (Unit::ProcSkillsAndAuras) rolls each proc once per landed damage event of 712322 (one ProcEventInfo per hit). Residual failure per pair 0.001."
+    },
+    {
+      "aura": 653211,
+      "name": "Fire Engraving (Firebrand)",
+      "tooltip": "Your direct damage has a $h% chance to proc: Firebrand 653210 applied to the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 801179
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653211 (aura 42 PROC_TRIGGER_SPELL): 653210; Firebrand 653210 applied to the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653211 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653211 (roller 653211): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653211": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653211": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ]
+    },
+    {
+      "aura": 653214,
+      "name": "Water Engraving (drain)",
+      "tooltip": "Your direct damage has a $653216h% chance to proc: Water payload 653261 cast on the target.",
+      "chance_token": "$653216h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653261,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653214 (aura 42 PROC_TRIGGER_SPELL): 653261; Water payload 653261 cast on the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653214 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 30, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653214 (roller 653216): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653214": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "653216": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653216": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653214,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653214 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ]
+    },
+    {
+      "aura": 653219,
+      "name": "Earth Engraving (Nature burst)",
+      "tooltip": "Your direct damage has a $653221h% chance to proc: Earth burst 653272 cast at the target.",
+      "chance_token": "$653221h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653272,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653219 (aura 42 PROC_TRIGGER_SPELL): 653272; Earth burst 653272 cast at the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653219 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 15, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653219 (roller 653221): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653219": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "653221": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653221": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653219,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653219 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ]
+    },
+    {
+      "aura": 653223,
+      "name": "Air Engraving (replicate)",
+      "tooltip": "Your direct damage has a $653225h% chance to proc: Air replica 653226 cast on the target.",
+      "chance_token": "$653225h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653226,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653223 (aura 42 PROC_TRIGGER_SPELL): 653226; Air replica 653226 cast on the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653223 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 15, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653223 (roller 653225): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653223": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "653225": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653225": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653223,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653223 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ]
+    },
+    {
+      "aura": 653266,
+      "name": "Ice Engraving (Frost strike)",
+      "tooltip": "Your direct damage has a $h% chance to proc: Ice strike 653217 cast on the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653217,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653266 (aura 42 PROC_TRIGGER_SPELL): 653217; Ice strike 653217 cast on the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653266 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 40, Cooldown 0). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653266 (roller 653266): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653266": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653266": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653266,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653266 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ]
+    },
+    {
+      "aura": 653267,
+      "name": "Arcane Engraving (Arcane strike and mark)",
+      "tooltip": "Your direct damage has a $h% chance to proc: Arcane strike and mark 653263 cast on the target.",
+      "chance_token": "$h",
+      "band": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653263,
+      "proc_spell_source": "EffectTriggerSpell[0] of 653267 (aura 42 PROC_TRIGGER_SPELL): 653263; Arcane strike and mark 653263 cast on the target",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 653267 (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 40, Cooldown 5000). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast. Held by harness set_aura of 653267 (roller 653267): the engraving enchant cast waits for ADR 1541.",
+      "dbc": {
+        "653267": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "653267": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 5000,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 5000,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653267,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653267 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ]
     }
   ],
   "triggers": [],
@@ -7356,6 +7635,1018 @@
       "settle_ms": 1500,
       "cast_power": 1000,
       "observe_source": "Wild Steam 803737 cast directly at the dummy: the hit read against the tooltip of 706531 (embedded @s:803737:0@)."
+    },
+    {
+      "spell": 803758,
+      "name": "Runic Tattoos: Earth (armor +710)",
+      "kind": "metric_delta",
+      "variant": "armor",
+      "label_suffix": "armor",
+      "quote": "Attune yourself with the earth, increasing your armor by $s1",
+      "trigger_spell": 803758,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 710,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803758 Effect[0] aura 22 MOD_RESISTANCE MiscValue 1 (physical, armor), BasePoints 709 + DieSides 1 = 710 ($s1). One real self cast of 803758; the armor read before the cast and after it, gain 710.",
+      "expected_gain": 710
+    },
+    {
+      "spell": 803758,
+      "name": "Runic Tattoos: Earth (Nature resistance +30)",
+      "kind": "metric_delta",
+      "variant": "nature_resist",
+      "label_suffix": "nature_resist",
+      "quote": "and your Nature resistance by $s2.",
+      "trigger_spell": 803758,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "resistance",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803758 Effect[1] aura 22 MOD_RESISTANCE MiscValue 8 (Nature), BasePoints 29 + DieSides 1 = 30 ($s2). Nature resistance read before and after one real self cast, gain 30.",
+      "expected_gain": 30
+    },
+    {
+      "spell": 803752,
+      "name": "Runic Tattoos: Fire (Fire resistance +25)",
+      "kind": "metric_delta",
+      "variant": "fire_resist",
+      "label_suffix": "fire_resist",
+      "quote": "Attune yourself to fire, increasing your Fire resistance by $s1.",
+      "trigger_spell": 803752,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "resistance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803752 Effect[0] aura 22 MOD_RESISTANCE MiscValue 4 (Fire), BasePoints 24 + DieSides 1 = 25 ($s1). Fire resistance read before and after one real self cast, gain 25.",
+      "expected_gain": 25
+    },
+    {
+      "spell": 803762,
+      "name": "Runic Tattoos: Arcane (Arcane resistance +25)",
+      "kind": "metric_delta",
+      "variant": "arcane_resist",
+      "label_suffix": "arcane_resist",
+      "quote": "Attune yourself to arcane, increasing your Arcane resistance by $s1",
+      "trigger_spell": 803762,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "resistance",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803762 Effect[0] aura 22 MOD_RESISTANCE MiscValue 64 (Arcane), BasePoints 24 + DieSides 1 = 25 ($s1). Arcane resistance read before and after one real self cast, gain 25.",
+      "expected_gain": 25
+    },
+    {
+      "spell": 807838,
+      "name": "Runic Tattoos: Frost (Frost resistance +25)",
+      "kind": "metric_delta",
+      "variant": "frost_resist",
+      "label_suffix": "frost_resist",
+      "quote": "Attune yourself to frost, increasing your Frost resistance by $s1",
+      "trigger_spell": 807838,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "resistance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807838 Effect[0] aura 22 MOD_RESISTANCE MiscValue 16 (Frost), BasePoints 24 + DieSides 1 = 25 ($s1). Frost resistance read before and after one real self cast, gain 25.",
+      "expected_gain": 25
+    },
+    {
+      "spell": 802630,
+      "name": "Runic Tattoos: Air (movement speed +20%)",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Attune yourself with air, increasing your movement speed by $s1%",
+      "trigger_spell": 802630,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "tolerance": 1e-05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802630 Effect[0] aura 31 MOD_INCREASE_SPEED, BasePoints 19 + DieSides 1 = 20 ($s1). run_speed_rate read before (1.0) and after one real self cast (1.2)."
+    },
+    {
+      "spell": 561240,
+      "name": "Etching of the Dextrous (Agility +77 on ally)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Enhance an ally, increasing their Agility by $s1.",
+      "trigger_spell": 561240,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561240 Effect[0] aura 29 MOD_STAT MiscValue 1 (Agility), BasePoints 76 + DieSides 1 = 77 ($s1). Ally Agility read before the cast and after one real cast, gain 77.",
+      "expected_gain": 77,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 561241,
+      "name": "Greater Etching of the Dextrous (Agility +77 on ally)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Enhance all party and raid members, increasing their Agility by $s1.",
+      "trigger_spell": 561241,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561241 Effect[0] aura 29 MOD_STAT MiscValue 1 (Agility), BasePoints 76 + DieSides 1 = 77 ($s1). Ally Agility read before the cast and after one real cast, gain 77.",
+      "expected_gain": 77,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      }
+    },
+    {
+      "spell": 561240,
+      "name": "Etching of the Dextrous (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 561240,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 561240
+      },
+      "before_expected": 0,
+      "expected": 1799500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561240 DurationIndex 30 = 1800000 ms ($d). The remaining time of 561240 on the ally read right after one real cast: under 1800000 and above 1799000; 0 before the cast.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "after_at_least": 1799000,
+      "after_at_most": 1800000
+    },
+    {
+      "spell": 561241,
+      "name": "Greater Etching of the Dextrous (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 561241,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 561241
+      },
+      "before_expected": 0,
+      "expected": 1799500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561241 DurationIndex 30 = 1800000 ms ($d). The remaining time of 561241 on the ally read right after one real cast: under 1800000 and above 1799000; 0 before the cast.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      },
+      "after_at_least": 1799000,
+      "after_at_most": 1800000
+    },
+    {
+      "spell": 561236,
+      "name": "Etching of the Leylines (total stats +10% on ally)",
+      "kind": "metric_delta",
+      "variant": "total_stats",
+      "label_suffix": "total_stats",
+      "quote": "Enhance an ally, increasing their total stats by $s1%.",
+      "trigger_spell": 561236,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 59,
+      "expected": 64,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561236 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats), BasePoints 9 + DieSides 1 = 10 ($s1). Ally Agility read before and after one real cast: gain 5: the reference Agility 59 becomes int(59 x 1.10) = 64 (64.9 truncated by the engine stat total, measured 59 then 64); +5% would give 61 and +15% 67.",
+      "expected_gain": 5,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 561242,
+      "name": "Greater Etching of the Leylines (total stats +10% on ally)",
+      "kind": "metric_delta",
+      "variant": "total_stats",
+      "label_suffix": "total_stats",
+      "quote": "Enhance all party and raid members, increasing their total stats by $s1%.",
+      "trigger_spell": 561242,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 59,
+      "expected": 64,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561242 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats), BasePoints 9 + DieSides 1 = 10 ($s1). Ally Agility read before and after one real cast: gain 5: the reference Agility 59 becomes int(59 x 1.10) = 64 (64.9 truncated by the engine stat total, measured 59 then 64); +5% would give 61 and +15% 67.",
+      "expected_gain": 5,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      }
+    },
+    {
+      "spell": 560295,
+      "name": "Etching of the Magi (resource costs -5% on ally)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Enhance an ally, reducing their resource costs by $s2%.",
+      "trigger_spell": 560295,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 380,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560295 Effect[1] aura 72 MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -6 + DieSides 1 = -5 ($s2). The ally's cost of the 400 mana probe spell 501518 read before and after one real cast (400 then 380, the Knight of Xoroth Mark of Zeliek 803671 probe).",
+      "expected_gain": -20,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 561243,
+      "name": "Greater Etching of the Magi (resource costs -5% on ally)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Enhance all party and raid members, reducing their resource costs by $s2%.",
+      "trigger_spell": 561243,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 380,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561243 Effect[1] aura 72 MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -6 + DieSides 1 = -5 ($s2). The ally's cost of the 400 mana probe spell 501518 read before and after one real cast (400 then 380, the Knight of Xoroth Mark of Zeliek 803671 probe).",
+      "expected_gain": -20,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      }
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving (magic damage +20% aura on the caster inside it)",
+      "kind": "metric_delta",
+      "variant": "damage_value",
+      "label_suffix": "damage_value",
+      "quote": "granting $s1% increased Magic Damage dealt",
+      "trigger_spell": 500296,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500296,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + DieSides 1 = 20 ($s1) on the persistent area aura (effect 27) laid beneath the caster: the amount of effect 0 on the caster is 0 before the cast and 20 1500 ms after it.",
+      "expected_gain": 20
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving (critical strike chance +20% aura on the caster inside it)",
+      "kind": "metric_delta",
+      "variant": "crit_value",
+      "label_suffix": "crit_value",
+      "quote": "and $s2% increased critical strike chance to up to $i allies standing in the area.",
+      "trigger_spell": 500296,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500296,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 Effect[1] aura 290 MOD_CRIT_PERCENT_VERSUS_UNIT_STATE? (read: aura 290 MOD_ALL_CRIT_CHANCE), BasePoints 19 + DieSides 1 = 20 ($s2) on the persistent area aura laid beneath the caster: the amount of effect 1 on the caster is 0 before the cast and 20 1500 ms after it.",
+      "expected_gain": 20
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving (lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Create a Power Engraving beneath you for $d,",
+      "trigger_spell": 500296,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 500296
+      },
+      "before_expected": 0,
+      "expected": 19000,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 DurationIndex 18 = 20000 ms ($d). The remaining time of the engraving aura on the caster 1000 ms after the cast: under 20000 and above 18000; 0 before the cast.",
+      "after_at_least": 18000,
+      "after_at_most": 20000
+    },
+    {
+      "spell": 803752,
+      "name": "Runic Tattoos: Fire (spell critical damage +15%)",
+      "kind": "metric_delta",
+      "variant": "crit_damage",
+      "label_suffix": "crit_damage",
+      "quote": "and your critical damage by $s2%.",
+      "trigger_spell": 803752,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_critical_damage",
+      "fields": {
+        "spell": 502628,
+        "target": "caster"
+      },
+      "before_expected": 2000,
+      "expected": 2150,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803752 Effect[1] aura 163 MOD_CRIT_DAMAGE_BONUS MiscValue 127 (all schools), BasePoints 14 + DieSides 1 = 15 ($s2). Unit::SpellCriticalDamageBonus of a 1000 Smolder 502628 hit reads 2000 (the 1000 hit plus the 1000 crit bonus) before the cast and 2150 (bonus x 1.15) after one real self cast: gain 150 (measured 2000 then 2150 in p04; Felsworn Chaotic Intuition 300483 reads +10 on 500 for +2%).",
+      "expected_gain": 150
+    },
+    {
+      "spell": 803785,
+      "name": "Runic Tattoos: Water (resource costs -20%)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "and reduces the mana cost of your spells and abilities by $s2%$?s300581[ and increases the mana restored through Leystone Springs by $/2;s2%][].",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 320,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803785 Effect[1] aura 72 MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -21 + DieSides 1 = -20 ($s2). The cost of the 400 mana probe spell 501518 read on the caster before and after one real self cast (400 then 320, the Mark of Zeliek 803671 probe).",
+      "expected_gain": -80
+    },
+    {
+      "spell": 803785,
+      "name": "Runic Tattoos: Water (mana restored every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "mana_per_5",
+      "label_suffix": "mana_per_5",
+      "quote": "Attune yourself with water, restoring ${$m1} mana every 5 seconds",
+      "trigger_spell": 803785,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803785,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 185,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803785 Effect[0] aura 85 MOD_POWER_REGEN, BasePoints 145 + DieSides 1 = 146 plus the per-level 3.3 x 12 levels = 185.6 ($m1, the C0 value read 185 ok). The aura amount of effect 0 on the caster is 0 before and 185 after one real self cast.",
+      "expected_gain": 185
+    },
+    {
+      "spell": 802630,
+      "name": "Runic Tattoos: Air (20% chance to resist movement impairing effects)",
+      "kind": "metric_delta",
+      "variant": "resist_impair",
+      "label_suffix": "resist_impair",
+      "quote": "and gives you a $s2% chance to resist movement impairing effects.",
+      "trigger_spell": 802630,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 802630,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "802630 Effect[1] aura 117 MOD_MECHANIC_RESISTANCE MiscValue 7 (root), BasePoints 19 + DieSides 1 = 20 ($s2; Effect[2] misc 11 snare). The aura amount of effect 1 on the caster is 0 before and 20 after one real self cast.",
+      "expected_gain": 20
+    },
+    {
+      "spell": 803762,
+      "name": "Runic Tattoos: Arcane (harmful magic and curse durations -20%)",
+      "kind": "metric_delta",
+      "variant": "magic_duration",
+      "label_suffix": "magic_duration",
+      "quote": "and reducing the duration of harmful magic and curse effects against you by $s2%.",
+      "trigger_spell": 803762,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 803762,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": -20,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803762 Effect[1] aura 245 MOD_AURA_DURATION_BY_DISPEL MiscValue 1 (magic), BasePoints -21 + DieSides 1 = -20 ($s2; Effect[2] misc 2 curse). The aura amount of effect 1 on the caster is 0 before and -20 after one real self cast.",
+      "expected_gain": -20
+    },
+    {
+      "spell": 712325,
+      "name": "Zenith (lasts 6 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "For $d,",
+      "trigger_spell": 712325,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 712325
+      },
+      "before_expected": 0,
+      "expected": 5500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712325 DurationIndex 32 = 6000 ms ($d). The remaining time of Zenith on the caster read right after one real cast: under 6000 and above 5000; 0 before the cast.",
+      "after_at_least": 5000,
+      "after_at_most": 6000
+    },
+    {
+      "spell": 712325,
+      "name": "Zenith (+100% chance to trigger Weapon Engravings)",
+      "kind": "metric_delta",
+      "variant": "chance_bonus",
+      "label_suffix": "chance_bonus",
+      "quote": "your runic tattoos flare up, increasing your chance to trigger your Weapon Engravings by $s1%.",
+      "trigger_spell": 712325,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 712325,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712325 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 18 (SPELLMOD_CHANCE_OF_SUCCESS), BasePoints 99 + DieSides 1 = 100 ($s1; the aura amount of effect 0 on the caster is 0 before and 100 after one real self cast.",
+      "expected_gain": 100
+    },
+    {
+      "spell": 561263,
+      "name": "Inscription: Leyline (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 561263,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 561263
+      },
+      "before_expected": 0,
+      "expected": 1799500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561263 DurationIndex 30 = 1800000 ms ($d). The remaining time of 561263 on the ally read right after one real cast: under 1800000 and above 1799000; 0 before the cast.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "after_at_least": 1799000,
+      "after_at_most": 1800000
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (enemies hit are frozen for 3 sec)",
+      "kind": "metric_delta",
+      "variant": "freeze_duration",
+      "label_suffix": "freeze_duration",
+      "quote": "Enemies hit by the initial strike are frozen in place for $803780d.",
+      "trigger_spell": 801104,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 803780
+      },
+      "before_expected": 0,
+      "expected": 2750,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803780 DurationIndex 27 = 3000 ms ($803780d), Effect[0] and Effect[1] aura 26 MOD_ROOT. One real Hoarfrost 801104 at the dummy 5 yd in front of the caster; the remaining time of 803780 on the dummy 500 ms after the cast: under 3000 and above 2000; 0 before the cast.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "after_at_least": 2000,
+      "after_at_most": 3000
+    },
+    {
+      "spell": 712307,
+      "name": "Runic Brand (marks the enemy for 8 sec)",
+      "kind": "metric_delta",
+      "variant": "mark_duration",
+      "label_suffix": "mark_duration",
+      "quote": "and marking the enemy for $712323d.",
+      "trigger_spell": 712299,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 712323
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712323 DurationIndex 31 = 8000 ms ($712323d). One real Runic Brand 712299 at the dummy; the remaining time of Marked: Runic Brand 712323 on the dummy 500 ms after the cast: under 8000 and above 7000; 0 before the cast.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "after_at_least": 7000,
+      "after_at_most": 8000
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (strikes over 2 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Strike an enemy $?s706672[7][5] times over $d,",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 645435
+      },
+      "before_expected": 0,
+      "expected": 1800,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645435 DurationIndex 39 = 2000 ms ($d), Effect[0] aura 226 PERIODIC_DUMMY every 500 ms. One real Hurricane at the dummy; the remaining time of 645435 on the caster 300 ms after the cast: under 2000 and above 1500; 0 before the cast.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "after_at_least": 1500,
+      "after_at_most": 2000
+    },
+    {
+      "spell": 800736,
+      "name": "Runic Tattoos (resource costs -10%)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Reduces the resource costs of your spells and abilities by $s3%.",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 360,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800736 Effect[2] aura 72 MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -11 + DieSides 1 = -10 ($s3). The cost of the 400 mana probe spell 501518 read on the caster before and after 800736 is learned (400 then 360, the Mark of Zeliek 803671 probe).",
+      "expected_gain": -40,
+      "gate_spell": 800736
+    },
+    {
+      "spell": 653266,
+      "name": "Ice Engraving (movement speed reduced by 50%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "and reduce the target's movement speed by ${0-$653231m1}% for $653231d.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653231,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -50,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653231 Effect[0] aura 33 MOD_DECREASE_SPEED, BasePoints -51 + 1 = -50 ($653231m1). Ice Engraving 653266 held by the harness (the enchant cast waits for ADR 1541); one real cast of Weapon Engraving: Ice 653217 at the dummy 5 yd away; the slow aura 653231 amount on the dummy reads -50; 0 before the cast.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 653266,
+      "name": "Ice Engraving (slow lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "slow_duration",
+      "label_suffix": "slow_duration",
+      "quote": "and reduce the target's movement speed by ${0-$653231m1}% for $653231d.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653231
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653231 DurationIndex 31 = 8000 ms ($653231d). One real 653217 with 653266 held: the remaining time of 653231 on the dummy 500 ms after the cast is under 8000 and above 7000; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 7000,
+      "after_at_most": 8000
+    },
+    {
+      "spell": 712490,
+      "name": "Ice Engraving (Icebound Momentum lasts 12 sec)",
+      "kind": "metric_delta",
+      "variant": "momentum_duration",
+      "label_suffix": "momentum_duration",
+      "quote": "and lasts $d.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 712490
+      },
+      "before_expected": 0,
+      "expected": 11500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712490 DurationIndex 29 = 12000 ms ($d). The remaining time of 712490 on the dummy 500 ms after one trigger is under 12000 and above 11000; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 11000,
+      "after_at_most": 12000
+    },
+    {
+      "spell": 653214,
+      "name": "Water Engraving (also grants nearby allies Replenishment)",
+      "kind": "metric_delta",
+      "variant": "ally_grant",
+      "label_suffix": "ally_grant",
+      "quote": "Also grants nearby allies Replenishment.",
+      "trigger_spell": 653261,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653261 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 1257670 (Replenishment, aura 24 PERIODIC_ENERGIZE). One real Weapon Engraving: Water payload 653261 at the dummy with Water Engraving 653214 held by the harness (the enchant cast waits for ADR 1541) and one ally in the party 5 yd away: 1257670 reads 1 stack on the ally; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5.0
+      }
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (5% of maximum mana per 5 sec)",
+      "kind": "metric_delta",
+      "variant": "ally_amount",
+      "label_suffix": "ally_amount",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 653261,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 1257670,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "1257670 Effect[0] aura 24 PERIODIC_ENERGIZE MiscValueB 1 (mana percent), BasePoints 4 + 1 = 5 ($s1), amplitude 5000 ms. The amount of 1257670 on the ally after one real 653261 reads 5; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5.0
+      }
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "ally_duration",
+      "label_suffix": "ally_duration",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 653261,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 14500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "1257670 DurationIndex 8 = 15000 ms ($1257669d). The remaining time of 1257670 on the ally 500 ms after one real 653261 is under 15000 and above 14000; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5.0
+      },
+      "after_at_least": 14000,
+      "after_at_most": 15000
     }
   ],
   "player_observations": [],
