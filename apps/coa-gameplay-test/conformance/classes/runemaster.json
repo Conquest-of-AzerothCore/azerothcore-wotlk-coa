@@ -15327,6 +15327,46 @@
       ],
       "gate_spell": 807204,
       "force_crit": "melee"
+    },
+    {
+      "spell": 712308,
+      "name": "Leyfrost (a critical Hoarfrost tick gives the 15 sec Frozen-treatment aura)",
+      "kind": "metric_delta",
+      "variant": "crit_tick_aura",
+      "label_suffix": "crit_tick_aura",
+      "quote": "Critical strikes with Hoarfrost now cause your next spell within $712464d to cast as if the target were Frozen.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 712464
+      },
+      "before_expected": 0,
+      "expected": 14500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712308 proc 712464 (spell_proc row rev_20260927_53: a critical Hoarfrost periodic tick casts Leyfrost 712464 on the caster, DurationIndex 8 = 15000 ms, $712464d). Runic Invocation 807204 (learned in both arms) lets Hoarfrost ticks crit, melee crit forced, 823764 on the caster. One real Hoarfrost at the dummy 5 yd in front; the remaining time of 712464 on the caster read 500 ms after the cast (first tick at the apply): 0 without 712308 (before arm), 14000-15000 with it learned between the arms.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        572737,
+        807204
+      ],
+      "force_crit": "melee",
+      "after_at_least": 14000,
+      "after_at_most": 15000
     }
   ],
   "player_observations": [],
