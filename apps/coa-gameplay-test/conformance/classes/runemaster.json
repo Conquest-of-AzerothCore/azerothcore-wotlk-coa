@@ -7282,6 +7282,311 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "802630 Effect[0] aura 31 MOD_INCREASE_SPEED, BasePoints 19 + DieSides 1 = 20 ($s1). run_speed_rate read before (1.0) and after one real self cast (1.2)."
+    },
+    {
+      "spell": 561240,
+      "name": "Etching of the Dextrous (Agility +77 on ally)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Enhance an ally, increasing their Agility by $s1.",
+      "trigger_spell": 561240,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561240 Effect[0] aura 29 MOD_STAT MiscValue 1 (Agility), BasePoints 76 + DieSides 1 = 77 ($s1). Ally Agility read before the cast and after one real cast, gain 77.",
+      "expected_gain": 77,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 561241,
+      "name": "Greater Etching of the Dextrous (Agility +77 on ally)",
+      "kind": "metric_delta",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Enhance all party and raid members, increasing their Agility by $s1.",
+      "trigger_spell": 561241,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 77,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561241 Effect[0] aura 29 MOD_STAT MiscValue 1 (Agility), BasePoints 76 + DieSides 1 = 77 ($s1). Ally Agility read before the cast and after one real cast, gain 77.",
+      "expected_gain": 77,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      }
+    },
+    {
+      "spell": 561240,
+      "name": "Etching of the Dextrous (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 561240,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 561240
+      },
+      "before_expected": 0,
+      "expected": 1799500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561240 DurationIndex 30 = 1800000 ms ($d). The remaining time of 561240 on the ally read right after one real cast: under 1800000 and above 1799000; 0 before the cast.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "after_at_least": 1799000,
+      "after_at_most": 1800000
+    },
+    {
+      "spell": 561241,
+      "name": "Greater Etching of the Dextrous (lasts 30 min)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 561241,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 561241
+      },
+      "before_expected": 0,
+      "expected": 1799500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561241 DurationIndex 30 = 1800000 ms ($d). The remaining time of 561241 on the ally read right after one real cast: under 1800000 and above 1799000; 0 before the cast.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      },
+      "after_at_least": 1799000,
+      "after_at_most": 1800000
+    },
+    {
+      "spell": 561236,
+      "name": "Etching of the Leylines (total stats +10% on ally)",
+      "kind": "metric_delta",
+      "variant": "total_stats",
+      "label_suffix": "total_stats",
+      "quote": "Enhance an ally, increasing their total stats by $s1%.",
+      "trigger_spell": 561236,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 59,
+      "expected": 64,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561236 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats), BasePoints 9 + DieSides 1 = 10 ($s1). Ally Agility read before and after one real cast: gain 5: the reference Agility 59 becomes int(59 x 1.10) = 64 (64.9 truncated by the engine stat total, measured 59 then 64); +5% would give 61 and +15% 67.",
+      "expected_gain": 5,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 561242,
+      "name": "Greater Etching of the Leylines (total stats +10% on ally)",
+      "kind": "metric_delta",
+      "variant": "total_stats",
+      "label_suffix": "total_stats",
+      "quote": "Enhance all party and raid members, increasing their total stats by $s1%.",
+      "trigger_spell": 561242,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 59,
+      "expected": 64,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561242 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats), BasePoints 9 + DieSides 1 = 10 ($s1). Ally Agility read before and after one real cast: gain 5: the reference Agility 59 becomes int(59 x 1.10) = 64 (64.9 truncated by the engine stat total, measured 59 then 64); +5% would give 61 and +15% 67.",
+      "expected_gain": 5,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      }
+    },
+    {
+      "spell": 560295,
+      "name": "Etching of the Magi (resource costs -5% on ally)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Enhance an ally, reducing their resource costs by $s2%.",
+      "trigger_spell": 560295,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 380,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560295 Effect[1] aura 72 MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -6 + DieSides 1 = -5 ($s2). The ally's cost of the 400 mana probe spell 501518 read before and after one real cast (400 then 380, the Knight of Xoroth Mark of Zeliek 803671 probe).",
+      "expected_gain": -20,
+      "ally_arm": {
+        "allies": 1
+      }
+    },
+    {
+      "spell": 561243,
+      "name": "Greater Etching of the Magi (resource costs -5% on ally)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Enhance all party and raid members, reducing their resource costs by $s2%.",
+      "trigger_spell": 561243,
+      "target": "caster",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 380,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "561243 Effect[1] aura 72 MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -6 + DieSides 1 = -5 ($s2). The ally's cost of the 400 mana probe spell 501518 read before and after one real cast (400 then 380, the Knight of Xoroth Mark of Zeliek 803671 probe).",
+      "expected_gain": -20,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 10.0
+      }
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving (magic damage +20% aura on the caster inside it)",
+      "kind": "metric_delta",
+      "variant": "damage_value",
+      "label_suffix": "damage_value",
+      "quote": "granting $s1% increased Magic Damage dealt",
+      "trigger_spell": 500296,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500296,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 19 + DieSides 1 = 20 ($s1) on the persistent area aura (effect 27) laid beneath the caster: the amount of effect 0 on the caster is 0 before the cast and 20 1500 ms after it.",
+      "expected_gain": 20
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving (critical strike chance +20% aura on the caster inside it)",
+      "kind": "metric_delta",
+      "variant": "crit_value",
+      "label_suffix": "crit_value",
+      "quote": "and $s2% increased critical strike chance to up to $i allies standing in the area.",
+      "trigger_spell": 500296,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500296,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0.01,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 Effect[1] aura 290 MOD_CRIT_PERCENT_VERSUS_UNIT_STATE? (read: aura 290 MOD_ALL_CRIT_CHANCE), BasePoints 19 + DieSides 1 = 20 ($s2) on the persistent area aura laid beneath the caster: the amount of effect 1 on the caster is 0 before the cast and 20 1500 ms after it.",
+      "expected_gain": 20
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving (lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Create a Power Engraving beneath you for $d,",
+      "trigger_spell": 500296,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 500296
+      },
+      "before_expected": 0,
+      "expected": 19000,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500296 DurationIndex 18 = 20000 ms ($d). The remaining time of the engraving aura on the caster 1000 ms after the cast: under 20000 and above 18000; 0 before the cast.",
+      "after_at_least": 18000,
+      "after_at_most": 20000
     }
   ],
   "player_observations": [],
