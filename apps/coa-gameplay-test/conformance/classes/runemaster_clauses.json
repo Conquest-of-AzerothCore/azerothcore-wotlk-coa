@@ -512,8 +512,13 @@
   {
     "spell": 500501,
     "clause": "accumulating 50% of your damage dealt,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500501 behaviour_metric_delta accumulate_release"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35"
   },
   {
     "spell": 500501,
@@ -526,8 +531,13 @@
   {
     "spell": 500501,
     "clause": "When this deals damage, it triggers your Weapon Engraving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500501 behaviour_metric_delta release_engraving"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p35"
   },
   {
     "spell": 500639,
@@ -822,9 +832,15 @@
     "clause": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
     "labels": [
       "520237 effect_value 520238e0 #0",
-      "520237 spell_duration 520238 #1"
+      "520237 spell_duration 520238 #1",
+      "520237 behaviour_metric_delta blade_rift_amount",
+      "520237 behaviour_metric_delta blade_rift_duration",
+      "520237 behaviour_metric_delta blade_rift_unstealthed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p43"
   },
   {
     "spell": 520269,
@@ -1529,8 +1545,14 @@
   {
     "spell": 653022,
     "clause": "Engrave a fire rune onto your weapon for 1 hour, granting Fire Engraving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653022 behaviour_metric_delta engrave",
+      "653022 behaviour_metric_delta grants_engraving",
+      "653022 behaviour_metric_delta engrave_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 653022,
@@ -1572,8 +1594,14 @@
   {
     "spell": 653213,
     "clause": "Engrave a water rune onto your weapon for 1 hour, granting Water Engraving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653213 behaviour_metric_delta engrave",
+      "653213 behaviour_metric_delta grants_engraving",
+      "653213 behaviour_metric_delta engrave_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 653213,
@@ -1619,8 +1647,14 @@
   {
     "spell": 653218,
     "clause": "Engrave an earth rune onto your weapon for 1 hour, granting Earth Engraving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653218 behaviour_metric_delta engrave",
+      "653218 behaviour_metric_delta grants_engraving",
+      "653218 behaviour_metric_delta engrave_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 653218,
@@ -1642,8 +1676,14 @@
   {
     "spell": 653222,
     "clause": "Engrave an air rune onto your weapon for 1 hour, granting Air Engraving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653222 behaviour_metric_delta engrave",
+      "653222 behaviour_metric_delta grants_engraving",
+      "653222 behaviour_metric_delta engrave_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 653222,
@@ -1678,8 +1718,14 @@
   {
     "spell": 653264,
     "clause": "Engrave an ice rune onto your weapon for 1 hour, granting Ice Engraving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653264 behaviour_metric_delta engrave",
+      "653264 behaviour_metric_delta grants_engraving",
+      "653264 behaviour_metric_delta engrave_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 653264,
@@ -1751,8 +1797,14 @@
   {
     "spell": 653265,
     "clause": "Engrave an arcane rune onto your weapon for 1 hour, granting Arcane Engraving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653265 behaviour_metric_delta engrave",
+      "653265 behaviour_metric_delta grants_engraving",
+      "653265 behaviour_metric_delta engrave_duration"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 653265,
@@ -2171,10 +2223,13 @@
     "spell": 705575,
     "clause": "Enemies in the area take an additional ${$707153m1+$707153ppl1+$AP*0.135} Nature Damage every $707153t1 sec.",
     "labels": [
-      "705575 effect_value 707153e0 #6",
-      "705575 aura_amplitude_ms #7"
+      "705575 behaviour_metric_delta spiral_tick_ap",
+      "705575 behaviour_metric_delta tick_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p41"
   },
   {
     "spell": 705577,
@@ -2500,15 +2555,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p27"
+    "source_prove": "p32"
   },
   {
     "spell": 705625,
     "clause": "Unleash: Deals ${$520097m1*$<scalingbp>+$spfi*0.35} Fire Damage",
     "labels": [
-      "705625 effect_value 520097e0 #0"
+      "705625 behaviour_metric_delta flame_unleash_direct",
+      "705625 behaviour_metric_delta flame_unleash_direct_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p32"
   },
   {
     "spell": 705625,
@@ -2601,9 +2660,13 @@
     "spell": 705636,
     "clause": "Granite Resolve now reduces damage taken by an additional $s1%.",
     "labels": [
-      "705636 effect_value e0 #0"
+      "705636 effect_value e0 #0",
+      "705636 behaviour_hit_ratio granite_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p42"
   },
   {
     "spell": 706458,
@@ -2672,9 +2735,14 @@
     "spell": 706670,
     "clause": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
     "labels": [
-      "706670 effect_value e0 #0"
+      "706670 effect_value e0 #0",
+      "706670 behaviour_hit_ratio crit_hit_smolder",
+      "706670 behaviour_hit_ratio crit_hit_hurricane"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p32"
   },
   {
     "spell": 706671,
@@ -2815,15 +2883,19 @@
   {
     "spell": 707150,
     "clause": "Each strike from Hurricane is now guaranteed to apply Weapon Engraving: Water or Weapon Engraving: Ice to your target while they are active.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707150 behaviour_metric_delta water_per_strike",
+      "707150 behaviour_metric_delta ice_per_strike"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707157,
     "clause": "While in Runic Tattoos: Earth, you now heal for $712337s1% of your maximum health every $712310t1 sec and you become immune to knockbacks.",
     "labels": [
       "707157 effect_value 712337e0 #0",
-      "707157 aura_amplitude_ms #1",
       "707157 behaviour_metric_delta heal_one_tick",
       "707157 behaviour_metric_delta heal_two_ticks",
       "707157 behaviour_metric_delta knockback_immune"
@@ -2876,9 +2948,12 @@
     "spell": 707463,
     "clause": "Rift Clones periodically explode dealing ${$707465m1+$707465ppl1+$AP*.195} Arcane damage to all enemies within 5 yds of them.",
     "labels": [
-      "707463 effect_value 707465e0 #2"
+      "707463 behaviour_metric_delta clone_explosion"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p39"
   },
   {
     "spell": 707653,
@@ -3067,7 +3142,6 @@
     "spell": 712307,
     "clause": "dealing an additional ${$712324m1+$712324ppl1+$AP*0.185} Spellfire Damage to nearby enemies.",
     "labels": [
-      "712307 effect_value 712324e0 #2",
       "712323 behaviour_metric_delta explosion_hit"
     ],
     "kind": "claim",
@@ -3118,7 +3192,6 @@
     "spell": 712334,
     "clause": "dealing ${$m1+0+$AP*.55+$SP*0.2} Elemental Damage and triggering your Weapon Engraving.",
     "labels": [
-      "712334 effect_value e0 #0",
       "712334 behaviour_metric_delta sp_hit"
     ],
     "kind": "claim",
@@ -3136,7 +3209,6 @@
     "spell": 502827,
     "clause": "Launch a primordial missile at an enemy, dealing ${$m1+0+$SP*.66+$AP*.22} Elemental Damage$?s500309[ and generates a Glyph][].",
     "labels": [
-      "502827 effect_value e0 #0",
       "502827 behaviour_metric_delta sp_hit"
     ],
     "kind": "claim",
@@ -3202,7 +3274,6 @@
     "spell": 800995,
     "clause": "Interrupt your target's spellcasting, preventing any spell in that school from being cast for $d.",
     "labels": [
-      "800995 aura_duration_ms #0",
       "800995 behaviour_expiry lockout"
     ],
     "kind": "claim",
@@ -3458,7 +3529,6 @@
     "spell": 572120,
     "clause": "Unleash your active Glyph effect on an enemy and deal ${$m1+0+$SP*1} Elemental Damage.",
     "labels": [
-      "572120 effect_value e0 #0",
       "572120 behaviour_metric_delta sp_hit"
     ],
     "kind": "claim",
@@ -3498,15 +3568,18 @@
     "spell": 801511,
     "clause": "to reset the cooldown of Smolder, and increase the damage of your next Smolder by $801512s1%.",
     "labels": [
-      "801511 effect_value 801512e0 #2"
+      "801511 effect_value 801512e0 #2",
+      "801511 behaviour_hit_ratio next_smolder"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p48"
   },
   {
     "spell": 502834,
     "clause": "Blasts an enemy for ${$m1+0+$SP*.55+$AP*.05} Elemental Damage$?s500309[ and generates a Glyph][].",
     "labels": [
-      "502834 effect_value e0 #0",
       "502834 behaviour_metric_delta sp_hit"
     ],
     "kind": "claim",
@@ -3741,9 +3814,14 @@
     "spell": 804094,
     "clause": "While Weapon Engraving: Air is active, the damage of each strike of your Hurricane is increased by $s1%.",
     "labels": [
-      "804094 effect_value e0 #0"
+      "804094 effect_value e0 #0",
+      "804094 behaviour_hit_ratio air_hurricane",
+      "804094 behaviour_hit_ratio no_air_hurricane"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p46"
   },
   {
     "spell": 804232,
@@ -4218,8 +4296,12 @@
   {
     "spell": 805743,
     "clause": "Can only occur once every 3 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805743 behaviour_internal_cooldown_gate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 805743,
@@ -4376,9 +4458,16 @@
     "spell": 806718,
     "clause": "Reduces the duration of harmful magic and curse effects on you by $s1%.",
     "labels": [
-      "806718 effect_value e0 #0"
+      "806718 effect_value e0 #0",
+      "806718 behaviour_duration_ratio magic",
+      "806718 behaviour_duration_ratio curse",
+      "806718 behaviour_expiry magic",
+      "806718 behaviour_expiry curse"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p42"
   },
   {
     "spell": 806737,
@@ -4412,9 +4501,13 @@
     "spell": 806795,
     "clause": "Reduces all Fire, Nature, Frost, and Arcane damage taken by $s1%.",
     "labels": [
-      "806795 effect_value e0 #0"
+      "806795 effect_value e0 #0",
+      "806795 behaviour_hit_ratio arcane_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p42"
   },
   {
     "spell": 806797,
@@ -4460,7 +4553,6 @@
     "spell": 806996,
     "clause": "While Runic Tattoos: Earth is active, you now periodically gain Granite Shield every $t1 sec.",
     "labels": [
-      "806996 aura_amplitude_ms #0",
       "806996 behaviour_metric_delta tick_period",
       "806996 behaviour_metric_delta tick_period_control"
     ],
@@ -4590,7 +4682,6 @@
     "clause": "While Runic Tattoos: Air is active, the remaining cooldown of Rune spells is reduced by $807529s1% every $t1 sec.",
     "labels": [
       "807376 effect_value 807529e0 #0",
-      "807376 aura_amplitude_ms #1",
       "807376 behaviour_metric_delta rune_cooldown",
       "807376 behaviour_metric_delta no_air_contrast"
     ],
@@ -4874,9 +4965,13 @@
     "spell": 807921,
     "clause": "Reduces all Fire, Nature, Frost, and Arcane damage taken by $s1%.",
     "labels": [
-      "807921 effect_value e0 #0"
+      "807921 effect_value e0 #0",
+      "807921 behaviour_hit_ratio arcane_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p42"
   },
   {
     "spell": 807922,
