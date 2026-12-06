@@ -27059,6 +27059,93 @@
       "setup_wait_ms": 1700
     },
     {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653247,
+        "effect": 2,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation (the mark explosion amount is 77 at ranged attack power 236, level 60)",
+      "variant": "tracer_amount_236",
+      "label_suffix": "tracer_amount_236",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 77,
+      "wait_ms": 3200,
+      "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at level 60 (scalingbp 0.98743) and ranged attack power 236 reads int(80 x 0.98743 + 0.08 x 236) = 97; 887016 multiplies the aura amount by 0.8 against the level 60 dummy (creature-credited read, spell_damage_done 653247 at base 1000 = 800): int(97 x 0.8) = 77."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653247,
+        "effect": 2,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation (the mark explosion amount is 205 at ranged attack power 2236, level 60)",
+      "variant": "tracer_amount_2236",
+      "label_suffix": "tracer_amount_2236",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 205,
+      "wait_ms": 3200,
+      "player_ranged_attack_power": 2000,
+      "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at level 60 (scalingbp 0.98743) and ranged attack power 2236 reads int(80 x 0.98743 + 0.08 x 2236) = 257; 887016 multiplies the aura amount by 0.8 against the level 60 dummy (creature-credited read, spell_damage_done 653247 at base 1000 = 800): int(257 x 0.8) = 205."
+    },
+    {
       "spell": 805314,
       "name": "Rocket Engineering rank (the Tracer mark lasts 12 sec: 5 sec and 7 sec more) (still there at 11280 ms after it is applied)",
       "kind": "metric_delta",
@@ -33463,6 +33550,14 @@
         "801718 behaviour_metric_delta blast_below"
       ],
       "arithmetic": "lot L-END3A: the radius cap of 8 targets: 8 struck of 9 enemies in 8 yd and 7 struck of 7 (blast_cap, blast_below); ok x2 in the final prove f1"
+    },
+    {
+      "label": "653245 effect_value 653247e2 #2",
+      "checked_by": [
+        "653245 behaviour_metric_delta tracer_amount_236",
+        "653245 behaviour_metric_delta tracer_amount_2236"
+      ],
+      "arithmetic": "${$653247m3*$<scalingbp>+$RAP*0.08} = 653247 Effect[2] PERIODIC_DAMAGE BasePoints 79 + 1 = 80 (server DBC set 4e4ed9ba), scalingbp(60) = 0.98743: int(80 x 0.98743 + 0.08 x RAP) = 97 at ranged attack power 236 and 257 at 2236; 887016 multiplies the aura amount by 0.8 against the level 60 dummy: tracer_amount_236 reads exactly 77 and tracer_amount_2236 exactly 205 (ADR 0008)"
     }
   ],
   "weapon_school_hits": [
