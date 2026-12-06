@@ -2521,6 +2521,58 @@
       "dummy_distance": 7
     },
     {
+      "spell": 504525,
+      "name": "Cogmaster (each ranged critical strike proc generates exactly 3 Scrap)",
+      "kind": "flat_chance_rate",
+      "variant": "scrap_gain",
+      "label_suffix": "scrap_gain",
+      "quote": "and gives ranged critical strikes a $h% chance to generate 3 Scrap.",
+      "chance_pct": 50,
+      "amount_only": true,
+      "talents": [
+        504525
+      ],
+      "learn": [
+        500561
+      ],
+      "trigger_spell": 500561,
+      "trigger_target": "dummy",
+      "cast_power": 1740,
+      "layout": [
+        {
+          "do": "start"
+        },
+        {
+          "do": "trigger",
+          "wait_ms": 3100
+        },
+        {
+          "do": "end"
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 500561,
+        "target": "dummy",
+        "critical": true
+      },
+      "event": {
+        "metric": "aura_stacks",
+        "spell": 801816,
+        "reset": 10
+      },
+      "events_per_proc": 3,
+      "cycles": 16,
+      "unlearned_cycles": 12,
+      "trials_per_cycle": 1,
+      "parts": 1,
+      "player_ratings": {
+        "ranged_crit_rating": 100000
+      },
+      "observe_source": "504525 Cogmaster ProcChance 50 ($h); on a ranged-weapon critical damage event ClassMechanics26To32.cpp:80-86 casts 706535 Generate 3 Scrap: Effect[0] 175 SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS, EffectTriggerSpell 801816 Scrap, MiscValue 3 (Spell.dbc 4e4ed9ba); the tooltip states 3. Scrap 801816 (StackAmount 100) is set to 10 before each cycle's start read; every Scrap Shot crits (ranged_crit_rating forced), so each cycle holds one trial and its Scrap rises by 0 or exactly 3. 92141 (Scrap Shot generates Scrap) is not learned. The rate is the scrap_rate entry's.",
+      "dummy_distance": 7
+    },
+    {
       "spell": 681358,
       "name": "Nano-Repair Tech (regenerate 2% of maximum health every 8 sec)",
       "kind": "metric_delta",
