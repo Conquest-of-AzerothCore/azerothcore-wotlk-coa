@@ -1325,9 +1325,17 @@
       "560744 effect_radius 560746e0 #0",
       "560744 aura_amplitude_ms #1",
       "560744 aura_duration_ms #2",
-      "560744 effect_value #3"
+      "560744 effect_value #3",
+      "560744 behaviour_metric_delta mgi_lifetime",
+      "560744 behaviour_metric_delta mgi_pulses_5600",
+      "560744 behaviour_metric_delta mgi_pulses_6200",
+      "560744 behaviour_metric_delta mgi_heal_min",
+      "560744 behaviour_metric_delta mgi_heal_max"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f2 f2-final-1"
   },
   {
     "spell": 560750,
@@ -1526,9 +1534,12 @@
     "spell": 560787,
     "clause": "Zap! now causes your active Build abilities to zap the lowest health nearby ally, healing them for ${$681513m1+$681513ppl1+$BH*.9}.",
     "labels": [
-      "560787 effect_value #0"
+      "560787 behaviour_metric_delta enhancer_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 560789,
@@ -1840,7 +1851,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": "f1"
   },
   {
     "spell": 653245,
@@ -1851,7 +1862,7 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": "f1"
   },
   {
     "spell": 653245,
@@ -1878,18 +1889,22 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": "f1"
   },
   {
     "spell": 653245,
     "clause": "@ext:Additional applications do not refresh the duration.:ext@",
     "labels": [
+      "653245 behaviour_metric_delta norefresh_stacks",
+      "653245 behaviour_metric_delta norefresh_remaining",
+      "653245 behaviour_metric_delta norefresh_present",
+      "653245 behaviour_metric_delta norefresh_gone",
       "653245 behaviour_metric_delta no_refresh"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": "f1"
   },
   {
     "spell": 675204,
@@ -1990,17 +2005,23 @@
     "spell": 680975,
     "clause": "Toss gears at an enemy 4 times over $d,",
     "labels": [
-      "680975 spell_duration 504594 #2"
+      "504594 behaviour_metric_delta toss_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 680975,
     "clause": "each dealing ${$505160m1+$505160ppl1+$RAP*.16} Nature damage",
     "labels": [
-      "680975 effect_value 505160e0 #3"
+      "504594 script_hit 505160 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 680975,
@@ -2204,9 +2225,12 @@
     "spell": 704475,
     "clause": "Reduces the cast time of Build abilities by $s1%.",
     "labels": [
-      "704475 effect_value e0 #0"
+      "704475 behaviour_metric_delta firepot_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 705780,
@@ -2264,17 +2288,23 @@
     "spell": 705789,
     "clause": "Increases the detonation speed of Sticky Bomb by $/1000;S2 sec",
     "labels": [
-      "705789 effect_value e1 #0"
+      "705789 behaviour_metric_delta detonation"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 705789,
     "clause": "and reduces its cooldown by $/1000;s1 sec.",
     "labels": [
-      "705789 effect_value e0 #1"
+      "705789 behaviour_metric_delta cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 705792,
@@ -2447,9 +2477,12 @@
     "spell": 705817,
     "clause": "Damage or healing done by your pet or summons now heals you equal to $s1% of the value.",
     "labels": [
-      "705817 effect_value e0 #0"
+      "705817 behaviour_metric_delta pet_summon_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 705817,
@@ -2531,11 +2564,16 @@
     "spell": 705846,
     "clause": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
     "labels": [
-      "705846 effect_value #0",
-      "705846 effect_radius 705847e0 #1",
-      "705846 effect_value #2"
+      "705846 behaviour_metric_delta radiator_cap",
+      "705846 behaviour_metric_delta radiator_near",
+      "705846 behaviour_metric_delta radiator_far",
+      "705846 behaviour_metric_delta radiator_amount_0",
+      "705846 behaviour_metric_delta radiator_amount_bh"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 706375,
@@ -3286,7 +3324,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane-f1 f1-grenade-ap-3"
+    "source_prove": "f1"
   },
   {
     "spell": 547209,
@@ -3528,12 +3566,13 @@
     "labels": [
       "803802 aura_duration_ms #0",
       "803802 effect_value #2",
-      "803802 behaviour_metric_delta duration"
+      "803802 behaviour_metric_delta duration",
+      "803802 behaviour_metric_delta field_edge"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": "lane-f2 f2-final-1"
   },
   {
     "spell": 803802,
@@ -3574,7 +3613,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b4"
+    "source_prove": "f1"
   },
   {
     "spell": 801801,
@@ -3585,7 +3624,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b4"
+    "source_prove": "f1"
   },
   {
     "spell": 801801,
@@ -3617,8 +3656,15 @@
   {
     "spell": 801801,
     "clause": "$?s524834[\r\n\r\nOvercharge: Heals all allies within 15 yds for $560710s1% of their maximum health plus ${$560710m3+$560710ppl3+$BH*.8}.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801801 behaviour_metric_delta overcharge_pct_20000",
+      "801801 behaviour_metric_delta overcharge_pct_40000",
+      "801801 behaviour_metric_delta overcharge_bh_20000"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 801801,
@@ -3627,9 +3673,9 @@
       "801801 behaviour_metric_delta shared_pool"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b4"
+    "source_prove": "f1"
   },
   {
     "spell": 502561,
@@ -4353,9 +4399,13 @@
     "spell": 806758,
     "clause": "Unleash a devastating haymaker that deals ${$m1+0+$RAP*.15} Fire Damage.",
     "labels": [
-      "806758 effect_value 806781e0 #4"
+      "806757 behaviour_metric_delta haymaker_min",
+      "806757 behaviour_metric_delta haymaker_max"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 806762,

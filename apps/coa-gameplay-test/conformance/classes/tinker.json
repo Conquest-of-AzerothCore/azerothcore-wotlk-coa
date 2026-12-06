@@ -16279,6 +16279,86 @@
         "803802 behaviour_metric_delta duration"
       ],
       "arithmetic": "$d = 803802 DurationIndex 8 = SpellDuration 15000 ms (server DBC set 4e4ed9ba), the lifetime of the beacon 55036 summoned by Effect[1] (C0 read unmodelled: the spell applies no aura on the caster); duration reads it present in game time [13600, 14800] ms and gone in [15200, 16400] ms (+-10%)"
+    },
+    {
+      "label": "560787 effect_value #0",
+      "checked_by": [
+        "560787 behaviour_metric_delta enhancer_amount"
+      ],
+      "arithmetic": "${$681513m1+$681513ppl1+$BH*.9}: enhancer_amount reads the heal of the Emergency Enhancer 560787 beacon zap as 0.7724 of the Zap! heal (tolerance 0.004; final prove reads 0.7733 and 0.7736, ok x2; lot V1)"
+    },
+    {
+      "label": "806758 effect_value 806781e0 #4",
+      "checked_by": [
+        "806757 behaviour_metric_delta haymaker_min",
+        "806757 behaviour_metric_delta haymaker_max"
+      ],
+      "arithmetic": "806781 Effect[0] school damage BasePoints 49 + 1..16 (DieSides 16) + RealPointsPerLevel 1.0 (server DBC set 4e4ed9ba); the behaviour label includes the +20% pet damage of 806757 that the bare formula lacks (M-4-4, M-5-2); haymaker_min and haymaker_max read the non-critical band 104..123 (reads 104, 118, 108, 122, 121, ok x2; lot V1)"
+    },
+    {
+      "label": "705817 effect_value e0 #0",
+      "checked_by": [
+        "705817 behaviour_metric_delta pet_summon_share"
+      ],
+      "arithmetic": "705817 Effect[0] BasePoints 14 + 1 = 15, the share of the pet or summon damage returned as healing (server DBC set 4e4ed9ba); pet_summon_share reads the heals of 560786 over the pet melee damage as 0.1484 against 0.15 +-0.01, ok x2 (lot V1)"
+    },
+    {
+      "label": "705846 effect_value #0",
+      "checked_by": [
+        "705846 behaviour_metric_delta radiator_amount_0"
+      ],
+      "arithmetic": "705847 Effect[0] heal BasePoints 2 + 1..2 (DieSides 2) + RealPointsPerLevel 0.5 (server DBC set 4e4ed9ba); radiator_amount_0 reads the radiator heal at band 20..22 (reads 20 and 21), ok x2 (lot V1)"
+    },
+    {
+      "label": "705846 effect_value #2",
+      "checked_by": [
+        "705846 behaviour_metric_delta radiator_amount_bh"
+      ],
+      "arithmetic": "$bh*0.0402857 added to the 705847 heal; radiator_amount_bh reads 664 and 665 inside the band 662..670 (computed 665.8..666.6 before the engine truncation of the level term and heal), ok x2 (lot V1)"
+    },
+    {
+      "label": "705846 effect_radius 705847e0 #1",
+      "checked_by": [
+        "705846 behaviour_metric_delta radiator_cap",
+        "705846 behaviour_metric_delta radiator_near",
+        "705846 behaviour_metric_delta radiator_far"
+      ],
+      "arithmetic": "705847 Effect[0] EffectRadiusIndex 13 (server DBC set 4e4ed9ba); radiator_near heals the ally in range (1), radiator_far at 16 yd reads 0, radiator_cap heals 5 of 6 damaged allies and neither the 6th nor the Tinker, ok x2 (lot V1)"
+    },
+    {
+      "label": "680975 spell_duration 504594 #2",
+      "checked_by": [
+        "504594 behaviour_metric_delta toss_count"
+      ],
+      "arithmetic": "504594 Effect[0] periodic trigger of 505160 every 500 ms (EffectAmplitude 500), DurationIndex 65 (server DBC set 4e4ed9ba); toss_count reads 4 hits of 505160 in one cast, ok x2 (lot V1)"
+    },
+    {
+      "label": "680975 effect_value 505160e0 #3",
+      "checked_by": [
+        "504594 script_hit 505160 hit"
+      ],
+      "arithmetic": "505160 Effect[0] BasePoints 73 + 1..9 (DieSides 9) + RealPointsPerLevel 5.0 (server DBC set 4e4ed9ba); script_hit reads 20 usable hits of mean 223.556 = 0.8 x the tooltip 279.4 (887016 applied), ok x2 (lot V1)"
+    },
+    {
+      "label": "704475 effect_value e0 #0",
+      "checked_by": [
+        "704475 behaviour_metric_delta firepot_cast"
+      ],
+      "arithmetic": "704475 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints -51 + 1 = -50 (server DBC set 4e4ed9ba); firepot_cast reads the Build: Firepot Drone cast time 2004 -> 1004 ms (-49.9%), ok x2 (lot V1)"
+    },
+    {
+      "label": "705789 effect_value e1 #0",
+      "checked_by": [
+        "705789 behaviour_metric_delta detonation"
+      ],
+      "arithmetic": "705789 Effect[1] aura 107 ADD_FLAT_MODIFIER BasePoints -1001 + 1 = -1000 ms (server DBC set 4e4ed9ba); detonation reads the aura of 502564 at 4725 -> 3740 ms, ok x2 (lot V1)"
+    },
+    {
+      "label": "705789 effect_value e0 #1",
+      "checked_by": [
+        "705789 behaviour_metric_delta cooldown"
+      ],
+      "arithmetic": "705789 Effect[0] aura 107 ADD_FLAT_MODIFIER BasePoints -2001 + 1 = -2000 ms (server DBC set 4e4ed9ba); cooldown reads the Sticky Bomb cooldown 11494 -> 9494 ms, ok x2 (lot V1)"
     }
   ]
 }
