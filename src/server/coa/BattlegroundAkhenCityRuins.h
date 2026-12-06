@@ -23,7 +23,7 @@ namespace AkhenCityRuins
 
     constexpr uint32 MaxTeamScore = 2;
     constexpr uint32 TotalGameTime = 27 * MINUTE * IN_MILLISECONDS;
-    constexpr uint32 FlagRespawnTime = 23 * IN_MILLISECONDS;
+    constexpr uint32 FlagRespawnTime = 10 * IN_MILLISECONDS;
     constexpr Milliseconds FlagDropTime = 10s;
     constexpr Milliseconds FocusedAssaultTime = 600s;
     constexpr Milliseconds BrutalAssaultTime = 900s;

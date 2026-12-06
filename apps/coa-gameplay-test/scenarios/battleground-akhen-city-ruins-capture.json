@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "Akhen City Ruins queues one player per faction, lets the Alliance take the Horde flag and scores a capture",
+  "name": "Akhen City Ruins queues one player per faction, scores a capture and returns the flags 10 seconds later",
   "contract": [
     "Joining battleground type 836 (BattlemasterList 836) admits one Alliance and one Horde player to map 1911, and",
     "the match reaches in progress. The Alliance capture counter (world state 1581) starts at 0 as the negative",
@@ -8,7 +8,11 @@
     "stand 400103 at its spawn point: the Horde flag state (world state 2339) goes from 1 to 2 and the player carries",
     "the Horde flag aura 23333, which SpellInfo::CheckLocation must allow on map 1911. Back at the Alliance stand",
     "with the Alliance flag at home the capture scores, so world state 1581 becomes 1 and the carried flag aura is",
-    "gone. Max score is 2, so one capture leaves the match in progress."
+    "gone. Max score is 2, so one capture leaves the match in progress. Live respawns both flags about 10 seconds",
+    "after a capture (video oQsJG8XrpmE: capture at 3:39-3:40, 'The flags are now placed at their bases.' at",
+    "3:49-3:50). Back at the Horde stand the despawned stand 400103 is not in the player's client-visible set about",
+    "2 and about 7 seconds after the capture (negative control), is visible again within about 13 seconds of it,",
+    "where Warsong's 23 seconds would still keep it away, and can be taken again (aura 23333)."
   ],
   "timeout_ms": 300000,
   "location": {"map": 0, "x": -8914, "y": -133, "z": 80.6},
@@ -52,6 +56,19 @@
     {"action": "assert", "label": "The captured flag leaves the carrier", "actor": "alliance", "metric": "aura",
      "spell": 23333, "equals": 0, "within_ms": 5000},
     {"action": "assert", "label": "One capture of two keeps the match in progress", "actor": "alliance",
-     "metric": "battleground_status", "equals": 3}
+     "metric": "battleground_status", "equals": 3},
+    {"action": "teleport", "actor": "alliance", "map": 1911, "x": 4395.5, "y": 1784.25, "z": 6.79, "o": 3.141523},
+    {"action": "wait", "ms": 1500},
+    {"action": "assert", "label": "CONTROL: the captured Horde flag is not back on its stand yet", "actor": "alliance",
+     "metric": "nearby_gameobject_at_client", "entry": 400103, "equals": 0},
+    {"action": "wait", "ms": 5000},
+    {"action": "assert", "label": "CONTROL: the Horde flag is still away about 7 seconds after the capture",
+     "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 400103, "equals": 0},
+    {"action": "assert", "label": "The Horde flag is back on its stand about 10 seconds after the capture",
+     "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 400103, "equals": 1,
+     "within_ms": 6000},
+    {"action": "use_nearby_gameobject", "actor": "alliance", "entry": 400103},
+    {"action": "assert", "label": "The respawned Horde flag can be taken again", "actor": "alliance",
+     "metric": "aura", "spell": 23333, "equals": 1, "within_ms": 5000}
   ]
 }
