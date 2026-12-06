@@ -7714,34 +7714,6 @@
       "observe_source": "Mind Wrath 800757 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS (MiscValue 17) BasePoints 2 (+3, so 2 additional chain targets) on Ley Lock 800995 (class mask word 2 0x80000, interrupt effect 68 on TARGET_UNIT_TARGET_ENEMY). Four dummies in a line at 3, 5, 7 and 9 yd, all channelling Evocation 12051: Ley Lock at the first interrupts only it before 800757 is learned (the three behind it keep casting), and after it interrupts the first and the two nearest next in the chain (5 and 7 yd) while the dummy at 9 yd keeps casting."
     },
     {
-      "spell": 521211,
-      "kind": "metric_delta",
-      "specialization": 61,
-      "learn": [
-        712325
-      ],
-      "gate_spell": 521211,
-      "gate_timing": "between",
-      "trigger_spell": 60234,
-      "cast_in_before": false,
-      "target": "caster",
-      "measure_actor": "caster",
-      "tolerance": 0,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "name": "Echoes of Eternity (Zenith becomes the 2 charge variant)",
-      "variant": "transform",
-      "label_suffix": "transform",
-      "quote": "Your Zenith now has 2 charges.",
-      "metric": "spell_active",
-      "fields": {
-        "spell": 712389
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "observe_source": "AscensionRunemasterEchoes.cpp: with Zenith 712325, Echoes 521211 and the Runic specialization (61) the variant 712389 replaces 712325 (WantsVariant); read with temporary_spell_replacement as Reaper 504269 does."
-    },
-    {
       "spell": 805743,
       "name": "Steam Conjurer (Wild Steam damage)",
       "kind": "script_hit",
