@@ -439,7 +439,15 @@
         }
       },
       "internal_cooldown_ms": 0,
-      "base_mana_per_attempt": true
+      "base_mana_per_attempt": true,
+      "energize_amounts": [
+        {
+          "power": 0,
+          "percent_of_max": 15,
+          "recipient": "pet",
+          "source": "560785 tooltip \"Restores $808008s3% maximum mana to your pet\": 808008 Effect[2] 137 ENERGIZE_PCT MiscValue 0 (mana), BasePoints 14 + 1 = 15% (Spell.dbc 4e4ed9ba); every effect targets the casting ally (AscensionTinkerContracts.cpp:225-232) and ZIGGI-6K 500481 casts it on itself (PetCast, AscensionTinkerEvents.cpp:15-24, 196), so each energize restores floor(15% x the pet's maximum mana) (Spell::EffectEnergizePct, CalculatePct; SpellEffects.cpp:3058-3063)"
+        }
+      ]
     },
     {
       "aura": 807499,
