@@ -17426,6 +17426,113 @@
       "cast_power": 1740
     },
     {
+      "spell": 806157,
+      "name": "Freeze Ray (damage dealt ends the root)",
+      "kind": "metric_delta",
+      "variant": "ray_damage_breaks",
+      "label_suffix": "ray_damage_breaks",
+      "quote": "Damage dealt may end this effect.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        806157
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          13055,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 806160,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806160 Freeze Ray: Effect[0] and [1] aura 26 SPELL_AURA_MOD_ROOT, ProcFlags 139944 (damage taken from melee, ranged and spell hits), ProcChance 100, AuraInterruptFlags 0. A root with ProcFlags is a breakable crowd control with a damage budget per effect (AuraEffect::CalculateAmount, SpellAuraEffects.cpp:548-562: the level 60 warrior base health 4979 (creature_classlevelstats BaseHP1, the expansion 2 value 1 falls back to it, ObjectMgr.cpp:11020-11030) / 4.75 = 1048); HandleBreakableCCAuraProc (SpellAuraEffects.cpp:7249-7257) removes the aura once the damage taken reaches it. Freeze Ray 806157 at the dummy in the before phase (root read 1); in the after phase one Scrap Shot 500549 (2500 ms cast, SpellCastTimes 19; read 3500 ms after the cast starts) with a ranged attack power fixture of 20000 and QA Test 10000% Increased Frost Damage 13055 (Effect[2] aura 79 +1000% all schools) on the caster, far above the budget (the plain hit read 62 and 67 on the ray_below_budget entry, the 13055 hit alone stayed below it in prove i2), removes it (0). Spell penetration 823764 and Reduce Critical Strike Chance -100% 64481 (aura 52, -1000% weapon crit: Scrap Shot is a ranged weapon hit, DmgClass 3) in both phases.",
+      "player_ranged_attack_power": 20000
+    },
+    {
+      "spell": 806157,
+      "name": "Freeze Ray (damage below the budget keeps the root)",
+      "kind": "metric_delta",
+      "variant": "ray_below_budget",
+      "label_suffix": "ray_below_budget",
+      "quote": "Damage dealt may end this effect.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_casts": [
+        806157
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 806160,
+        "effect": 0
+      },
+      "before_expected": 1048,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same root and budget as ray_damage_breaks (1048 per effect, read on Effect[0] with aura_amount), without the damage fixture: one Scrap Shot 500549 hit lands below the budget, so the amount drops below 1048 and stays above 0 with the root still on the dummy (a missing aura reads 0): damage ends the root only once it reaches the budget (\"may\"). Spell penetration 823764 and Reduce Critical Strike Chance -100% 64481 (aura 52, -1000% weapon crit: Scrap Shot is a ranged weapon hit, DmgClass 3) in both phases.",
+      "after_at_least": 1,
+      "after_at_most": 1047
+    },
+    {
       "spell": 503569,
       "name": "Engine Augmentation (lasts 8 sec after activating the Mechsuit)",
       "kind": "metric_delta",
