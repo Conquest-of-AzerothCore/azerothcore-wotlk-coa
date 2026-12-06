@@ -394,6 +394,15 @@ TEST(Hwid, Tail_MalformedWhenEnabled)
     EXPECT_EQ(Evaluate(WithKind(0), true, false).decision, TailDecision::Malformed);
 }
 
+TEST(Hwid, Growth_CappedPerAccount)
+{
+    EXPECT_EQ(BanGrowthAllowance(0), MaxBanRowsPerAccount);
+    EXPECT_EQ(BanGrowthAllowance(10), MaxBanRowsPerAccount - 10);
+    EXPECT_EQ(BanGrowthAllowance(MaxBanRowsPerAccount), 0u);
+    EXPECT_EQ(BanGrowthAllowance(MaxBanRowsPerAccount + 5), 0u);
+    EXPECT_EQ(MaxBanRowsPerAccount, 16u);
+}
+
 TEST(Hwid, Threshold_ClampedToOne)
 {
     EXPECT_EQ(EffectiveMatchThreshold(-5), 1u);

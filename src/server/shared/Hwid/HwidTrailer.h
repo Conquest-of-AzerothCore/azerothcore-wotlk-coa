@@ -42,6 +42,7 @@ namespace Acore::Hwid
     constexpr uint8 KindPrimaryMac = 5;
     constexpr uint8 KindHostDisk = 6;
     constexpr uint8 KindHostMac = 7;
+    constexpr uint64 MaxBanRowsPerAccount = 16;
 
     struct Component
     {
@@ -93,6 +94,7 @@ namespace Acore::Hwid
     bool IsBanned(Trailer const& trailer, std::function<bool(Component const&)> const& isBannedHash, uint32 threshold);
     bool IsTrailerAccepted(std::optional<Trailer> const& trailer, bool required);
     TailEvaluation EvaluateTail(uint8 const* tail, int32 tailLength, bool enabled, bool required);
+    uint64 BanGrowthAllowance(uint64 activeBanRows);
     uint32 EffectiveMatchThreshold(int32 configured);
     bool CountsAsMatch(uint64 accountsWithHash, uint32 commonHashLimit);
     std::vector<Component> WithoutCommonHashes(std::vector<Component> const& components,

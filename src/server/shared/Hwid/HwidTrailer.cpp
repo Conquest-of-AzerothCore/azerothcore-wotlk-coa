@@ -181,6 +181,11 @@ namespace Acore::Hwid
         return evaluation;
     }
 
+    uint64 BanGrowthAllowance(uint64 activeBanRows)
+    {
+        return activeBanRows >= MaxBanRowsPerAccount ? 0 : MaxBanRowsPerAccount - activeBanRows;
+    }
+
     uint32 EffectiveMatchThreshold(int32 configured)
     {
         return uint32(std::max<int32>(configured, 1));

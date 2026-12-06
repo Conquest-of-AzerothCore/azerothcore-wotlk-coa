@@ -55,6 +55,12 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "FROM (SELECT 1 AS present) AS probe LEFT JOIN hwid_banned hb ON hb.active = 1 "
         "AND (hb.unbandate = hb.bandate OR hb.unbandate > UNIX_TIMESTAMP()) "
         "AND hb.hash IN (?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_BOTH);
+    PrepareStatement(LOGIN_SEL_HWID_BAN_GROWTH,
+        "SELECT source_bans.active_rows, ah.hash, COUNT(DISTINCT ah.account_id) "
+        "FROM (SELECT COUNT(*) AS active_rows FROM hwid_banned WHERE account_id = ? AND active = 1 "
+        "AND (unbandate = bandate OR unbandate > UNIX_TIMESTAMP())) AS source_bans "
+        "LEFT JOIN account_hwid ah ON ah.hash IN (?, ?, ?, ?, ?, ?, ?, ?) "
+        "GROUP BY source_bans.active_rows, ah.hash", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_INS_HWID_BANNED,
         "INSERT IGNORE INTO hwid_banned (kind, hash, account_id, bandate, unbandate, bannedby, banreason, active) "
         "VALUES (?, ?, ?, UNIX_TIMESTAMP(), UNIX_TIMESTAMP() + ?, ?, ?, 1)", CONNECTION_BOTH);

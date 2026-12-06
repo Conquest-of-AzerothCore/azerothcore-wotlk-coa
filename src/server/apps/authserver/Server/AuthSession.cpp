@@ -168,32 +168,41 @@ std::vector<HwidBanRow> LoadHwidBanRows(PreparedQueryResult const& result)
     return rows;
 }
 
-using HwidAccountCounts = std::map<std::array<uint8, Acore::Hwid::HashSize>, uint64>;
-
-HwidAccountCounts LoadHwidAccountCounts(PreparedQueryResult const& result)
+struct HwidBanGrowthState
 {
-    HwidAccountCounts counts;
-    if (!result)
-        return counts;
+    uint64 ActiveBanRows = 0;
+    Acore::Hwid::HashAccountCounts AccountsWithHash;
+};
 
+HwidBanGrowthState LoadHwidBanGrowthState(PreparedQueryResult const& result)
+{
+    HwidBanGrowthState state;
     do
     {
         Field* fields = result->Fetch();
-        counts[fields[0].Get<Binary, Acore::Hwid::HashSize>()] = fields[1].Get<uint64>();
+        state.ActiveBanRows = fields[0].Get<uint64>();
+        if (!fields[1].IsNull())
+            state.AccountsWithHash[fields[1].Get<Binary, Acore::Hwid::HashSize>()] = fields[2].Get<uint64>();
     } while (result->NextRow());
 
-    return counts;
+    return state;
 }
 
-void ExtendHwidBan(std::vector<Acore::Hwid::Component> const& unbanned, HwidBanRow const& source,
-    HwidAccountCounts const& accountCounts, uint32 commonHashLimit)
+std::size_t ExtendHwidBan(std::vector<Acore::Hwid::Component> const& unbanned, HwidBanRow const& source,
+    HwidBanGrowthState const& growth, uint32 commonHashLimit)
 {
+    uint64 allowance = Acore::Hwid::BanGrowthAllowance(growth.ActiveBanRows);
     LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
     for (Acore::Hwid::Component const& component : unbanned)
     {
-        auto const recorded = accountCounts.find(component.hash);
-        if (!Acore::Hwid::CountsAsMatch(recorded == accountCounts.end() ? 0 : recorded->second, commonHashLimit))
+        auto const recorded = growth.AccountsWithHash.find(component.hash);
+        if (!Acore::Hwid::CountsAsMatch(recorded == growth.AccountsWithHash.end() ? 0 : recorded->second, commonHashLimit))
             continue;
+
+        if (allowance == 0)
+            break;
+
+        --allowance;
 
         LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_HWID_BANNED_EXTEND);
         stmt->SetData(0, component.kind);
@@ -206,8 +215,10 @@ void ExtendHwidBan(std::vector<Acore::Hwid::Component> const& unbanned, HwidBanR
         trans->Append(stmt);
     }
 
-    if (trans->GetSize())
+    std::size_t const grown = trans->GetSize();
+    if (grown)
         LoginDatabase.CommitTransaction(trans);
+    return grown;
 }
 
 std::string_view ChallengeLogTag(uint8 challengeCmd)
@@ -1217,22 +1228,35 @@ void AuthSession::HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult resu
         if (std::none_of(banRows.begin(), banRows.end(), [&](HwidBanRow const& row) { return row.Hash == component.hash; }))
             unbanned.push_back(component);
 
-    if (unbanned.empty() || commonHashLimit == 0)
+    if (unbanned.empty())
     {
-        ExtendHwidBan(unbanned, *sourceBan, {}, commonHashLimit);
         SendChallengeFailure(challengeCmd, refusal);
         return;
     }
 
     std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
-    LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_ACCOUNT_COUNTS);
+    LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BAN_GROWTH);
+    stmt->SetData(0, sourceBan->AccountId);
     for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
-        stmt->SetData(slot, slot < unbanned.size() ? unbanned[slot].hash : unusedSlot);
+        stmt->SetData(slot + 1, slot < unbanned.size() ? unbanned[slot].hash : unusedSlot);
 
     _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt).WithPreparedCallback(
-        [this, challengeCmd, refusal, unbanned, source = *sourceBan, commonHashLimit](PreparedQueryResult countResult)
+        [this, challengeCmd, refusal, unbanned, source = *sourceBan, commonHashLimit](PreparedQueryResult growthResult)
     {
-        ExtendHwidBan(unbanned, source, LoadHwidAccountCounts(countResult), commonHashLimit);
+        if (!growthResult)
+        {
+            LOG_ERROR("server.authserver", "'{}:{}' {} Account {}: the hardware ID ban growth lookup failed; the ban of account {} was not extended",
+                GetRemoteIpAddress().to_string(), GetRemotePort(), ChallengeLogTag(challengeCmd), _accountInfo.Login, source.AccountId);
+            SendChallengeFailure(challengeCmd, refusal);
+            return;
+        }
+
+        HwidBanGrowthState const growth = LoadHwidBanGrowthState(growthResult);
+        if (!ExtendHwidBan(unbanned, source, growth, commonHashLimit) && !Acore::Hwid::BanGrowthAllowance(growth.ActiveBanRows))
+            LOG_INFO("server.authserver.banned", "'{}:{}' {} Account {}: the hardware ID ban of account {} already holds {} active rows; not extended",
+                GetRemoteIpAddress().to_string(), GetRemotePort(), ChallengeLogTag(challengeCmd), _accountInfo.Login, source.AccountId,
+                growth.ActiveBanRows);
+
         SendChallengeFailure(challengeCmd, refusal);
     }));
 }
