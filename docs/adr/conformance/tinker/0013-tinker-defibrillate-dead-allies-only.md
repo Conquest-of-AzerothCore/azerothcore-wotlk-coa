@@ -14,8 +14,8 @@ living units it drew. With six dead allies and the living caster among the 7 can
 five are dead in only 2 casts of 7: lane T2 and the step 0 read of lane F7 (4 runs) raised 4, 5, 4, 4 allies, never
 the ally 20 yd away.
 
-All seven ranks read (802175 through 803632) share these fields; `spell_ranks` chains 802175, 803627, 803628, 803629,
-803630, 803631, 803632.
+All eight ranks read share these fields (SpellRank.dbc chain 802175, rank 8 is 803633 at SpellLevel 80);
+`spell_ranks` chains 802175, 803627, 803628, 803629, 803630, 803631, 803632.
 
 ## Options
 

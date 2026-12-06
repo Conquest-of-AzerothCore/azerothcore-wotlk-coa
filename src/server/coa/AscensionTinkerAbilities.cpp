@@ -114,7 +114,7 @@ public:
             if (!spell->IsTriggered())
                 for (uint32 module : TinkerModules)
                     if (info->Id == module)
-                        ActivateModule(player,info->Id);
+                        ActivateModule(player);
         }
     }
     void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
