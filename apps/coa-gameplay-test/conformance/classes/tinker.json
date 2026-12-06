@@ -11927,6 +11927,80 @@
       "tolerance": 700,
       "wait_ms": 1000,
       "observe_source": "653252 DurationIndex 18 = 20000 ms: the reveal aura read 1000 ms after a Bomb Toss with Tracer on the gun has about 20000 ms less the flight and the delay (none without the augmentation)."
+    },
+    {
+      "spell": 805656,
+      "name": "Spanner Smash (guaranteed critical strike against Mechanicals, non-Mechanical control)",
+      "kind": "crit_rate",
+      "variant": "mechanical_crit",
+      "label_suffix": "mechanical_crit",
+      "quote": "Guaranteed to critically strike against Mechanicals.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 805656,
+      "learn": [
+        805656
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_entry": 6
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "cast_power": 1740,
+      "trials": 32,
+      "parts": 5,
+      "expected_source": "OnSpellCritChance sets the crit chance to 100 for a Spanner Smash rank (chain 805351) at a target of CREATURE_TYPE_MECHANICAL (AscensionTinkerAbilities.cpp:120-129). Treatment: the default dummy, creature 36 Harvest Golem, creature_template.type 9 (Mechanical); control: creature 6 Kobold Vermin, type 7 (Humanoid), the causal contrast of the clause. Spell penetration 823764 on the caster in both arms."
+    },
+    {
+      "spell": 801744,
+      "name": "Air Strike (always critically strikes, Bomb Toss control at the same ranged crit chance)",
+      "kind": "crit_rate",
+      "variant": "always_crit",
+      "label_suffix": "always_crit",
+      "quote": "This ability always critically strikes.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 801745,
+      "learn": [
+        801744,
+        547209
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "observe_spell": 547209
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "cast_spell": 801744,
+        "wait_ms": 7500
+      },
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "trials": 32,
+      "parts": 5,
+      "expected_source": "801744 marks the location and its aura (Effect[0] aura 23, EffectAmplitude 7000, DurationIndex 165 = 7000 ms) has the script cast 801745 at each enemy in the blast (AscensionTinkerAbilities.cpp:314-338); OnSpellCritChance sets 801745's crit chance to 100 (AscensionTinkerAbilities.cpp:126). Control: Bomb Toss 547209, a direct Fire hit of the same damage class (DmgClass 3, SchoolMask 4) as 801745, cast at the same dummy: the caster's natural ranged crit share. Spell penetration 823764 on the caster in both arms; the treatment waits 7500 ms after each cast for the strike."
     }
   ],
   "player_observations": [],
