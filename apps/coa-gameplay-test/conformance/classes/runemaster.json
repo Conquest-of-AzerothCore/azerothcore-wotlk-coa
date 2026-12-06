@@ -1032,6 +1032,451 @@
         "amount": 20000,
         "hit_arm": true
       }
+    },
+    {
+      "spell": 705627,
+      "name": "Glyph Seeker (Primordial Blast +20%)",
+      "kind": "hit_ratio",
+      "variant": "pb",
+      "label_suffix": "pb",
+      "quote": "Increases the damage of Primordial Blast and Thaumaturgy by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 800732,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705627
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705627 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 (+20%, $s1), class mask on Primordial Blast / Thaumaturgy. Non-critical hits of Primordial Blast 800732 without (control) and with 705627 learned, 823764 on the caster in both arms (no partial resist): expected mean ratio 1.2."
+    },
+    {
+      "spell": 705627,
+      "name": "Glyph Seeker (Thaumaturgy +20%)",
+      "kind": "hit_ratio",
+      "variant": "thaum",
+      "label_suffix": "thaum",
+      "quote": "Increases the damage of Primordial Blast and Thaumaturgy by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 804550,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705627
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705627 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 (+20%, $s1), class mask on Primordial Blast / Thaumaturgy. Non-critical hits of Thaumaturgy 804550 without (control) and with 705627 learned, 823764 on the caster in both arms (no partial resist): expected mean ratio 1.2."
+    },
+    {
+      "spell": 500121,
+      "name": "Eye of the Beholder (Primordial Blast +25%)",
+      "kind": "hit_ratio",
+      "variant": "pb",
+      "label_suffix": "pb",
+      "quote": "While active, the damage of your Glyphic Ruin and Primordial Blast is increased by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 800732,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500121
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "500121 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 24 (+25%, $s1) while Eye of the Beholder is active (real cast of 500121 in the treatment arm, no cast in the control arm), on Primordial Blast 800732. Non-critical hits, 823764 on the caster in both arms: expected mean ratio 1.25."
+    },
+    {
+      "spell": 500121,
+      "name": "Eye of the Beholder (Glyphic Ruin +25%)",
+      "kind": "hit_ratio",
+      "variant": "gr",
+      "label_suffix": "gr",
+      "quote": "While active, the damage of your Glyphic Ruin and Primordial Blast is increased by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 801179,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500121
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "500121 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 24 (+25%, $s1) while Eye of the Beholder is active (real cast of 500121 in the treatment arm, no cast in the control arm), on Glyphic Ruin 801179. Non-critical hits, 823764 on the caster in both arms: expected mean ratio 1.25."
+    },
+    {
+      "spell": 804557,
+      "name": "Advanced Magi (Elemental Burst spell power scaling +25%)",
+      "kind": "hit_ratio",
+      "variant": "sp_scaling",
+      "label_suffix": "sp_scaling",
+      "quote": "Increases the spell power scaling of Elemental Burst by $s2%.",
+      "expected": 1.2477,
+      "observe_spell": 802202,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804557
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "804557 Effect[1] aura 108 ADD_PCT_MODIFIER SpellModOp 41 (BonusMultiplier), BasePoints 24 (+25%, $s2) on Elemental Burst 802202. Spell power 20000 (harness fixture) so the SP term dominates: damage = B + 0.55 x 20000 x (1 + 0.25 with the talent); B = 44.5 (C0 effect_value read 802202 e0) + 0.05 x 239 attack power = 56.5. Expected mean ratio (56.5 + 13750) / (56.5 + 11000) = 1.2477 (a no-op talent reads 1.0, an extra +25% on the whole hit 1.25 only without the base part). Non-critical hits, 823764 on the caster in both arms.",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 500121,
+      "name": "Eye of the Beholder (spell crit +25%)",
+      "kind": "metric_delta",
+      "variant": "crit",
+      "label_suffix": "crit",
+      "quote": "Increases your spell critical strike chance by $s2% for $d.",
+      "trigger_spell": 500121,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "expected_gain": 25,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "500121 Effect[1] aura 71 MOD_SPELL_CRIT_CHANCE_SCHOOL MiscValue 126 (magic schools), BasePoints 24 (+25%, $s2). Fire spell crit chance read before and after one real cast of Eye of the Beholder.",
+      "cast_in_before": false,
+      "cast_power": 1480
+    },
+    {
+      "spell": 500121,
+      "name": "Eye of the Beholder (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Increases your spell critical strike chance by $s2% for $d.",
+      "trigger_spell": 500121,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 500121
+      },
+      "before_expected": 0,
+      "expected": 14800,
+      "expected_gain": null,
+      "tolerance": 500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "500121 DurationIndex 8 = 15000 ms (SpellDuration). The remaining time of the aura read 500 ms after one real cast, about 14.4-15 s (0 before the cast).",
+      "cast_in_before": false,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520156,
+      "name": "Glyph God (Glyphic Overload cooldown -15 sec)",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Reduces the cooldown of Glyphic Overload by $/1000;s1 sec.",
+      "trigger_spell": 520099,
+      "gate_spell": 520156,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 520099
+      },
+      "before_expected": 43000,
+      "expected": 28000,
+      "expected_gain": -15000,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520156 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -15001 = -15000 ms ($/1000;s1 = 15 s). Glyphic Overload 520099 RecoveryTime 45000 ms: its cooldown read 500 ms after one real cast is about 44.4 s without 520156 and 29.4 s with it; gain -15000.",
+      "cast_power": 1480
+    },
+    {
+      "spell": 805724,
+      "name": "Phase Rush (movement speed +25%)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Casting Thaumaturgy now grants you $805725s1% increased movement speed for $805725d.",
+      "trigger_spell": 804550,
+      "gate_spell": 805724,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.25,
+      "expected_gain": 0.25,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805725 Effect[0] aura 31 MOD_INCREASE_SPEED, BasePoints 24 (+25%, $805725s1), cast on the caster by the Thaumaturgy script (AscensionRunemasterGlyphs.cpp AfterSuccessfulCast, gated by 805724 learned); run speed rate read after a real Thaumaturgy 804550 at the dummy, 1.0 in the control arm (same cast without 805724).",
+      "dummy_distance": 10,
+      "cast_power": 1480
+    },
+    {
+      "spell": 805724,
+      "name": "Phase Rush (lasts 5 sec)",
+      "kind": "metric_delta",
+      "variant": "speed_duration",
+      "label_suffix": "speed_duration",
+      "quote": "Casting Thaumaturgy now grants you $805725s1% increased movement speed for $805725d.",
+      "trigger_spell": 804550,
+      "gate_spell": 805724,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 805725
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "expected_gain": null,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805725 DurationIndex 28 = 5000 ms (SpellDuration). Remaining time of the speed aura read 500 ms after a real Thaumaturgy at the dummy: about 4.4-5 s; 0 in the control arm without 805724.",
+      "dummy_distance": 10,
+      "cast_power": 1480
+    },
+    {
+      "spell": 707654,
+      "name": "Frigid Elements (Frigid Blast cast time +1 sec)",
+      "kind": "metric_delta",
+      "variant": "cast_time",
+      "label_suffix": "cast_time",
+      "quote": "but the cast time is increased by $/1000;S1 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 707654,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 1500,
+      "expected": 2500,
+      "expected_gain": 1000,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707654 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME), BasePoints 999 = +1000 ms ($/1000;S1 = 1 s). Frigid Blast 500118 CastingTimeIndex 16 = 1500 ms (SpellCastTimes): read before and after 707654 is learned."
+    },
+    {
+      "spell": 804580,
+      "name": "Ley Magician (spell damage 30% of Spirit and 10% of Intellect)",
+      "kind": "metric_delta",
+      "variant": "spell_power",
+      "label_suffix": "spell_power",
+      "quote": "Increases your spell damage by $s3% of Spirit",
+      "trigger_spell": 60229,
+      "gate_spell": 804580,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_power",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 39.75,
+      "expected_gain": 39.75,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804580 Effect[1] aura 174 MOD_SPELL_DAMAGE_OF_STAT_PERCENT MiscValue 127 (Intellect part, BasePoints 9 = 10%, $s2) and Effect[2] (Spirit part, BasePoints 29 = 30%, $s3). Reference Intellect 95 and Spirit 100.94 (stat_exact reads of this lot, p02): +0.30 x 100.94 + 0.10 x 95 = 39.78 Fire spell power (judged as 39.75, tolerance 1), read before and after 804580 is learned."
+    },
+    {
+      "spell": 804580,
+      "name": "Ley Magician (spell hit rating 6% of Spirit)",
+      "kind": "metric_delta",
+      "variant": "hit_rating",
+      "label_suffix": "hit_rating",
+      "quote": "and spell hit rating by $s1% of your Spirit.",
+      "trigger_spell": 60229,
+      "gate_spell": 804580,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "before_expected": 0,
+      "expected": 6.0,
+      "expected_gain": 6.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804580 Effect[0] aura 220 MOD_RATING_FROM_STAT MiscValue 128 (spell hit rating), BasePoints 5 = 6% ($s1) of Spirit 100.94 = 6.06, judged as 6.0, read as the integer rating gain (6) with a tolerance of 1."
+    },
+    {
+      "spell": 705564,
+      "name": "Focusing Crystals Rank 1 (magic damage +3%)",
+      "kind": "metric_delta",
+      "variant": "magic_damage",
+      "label_suffix": "magic_damage",
+      "quote": "Increases your Magic Damage dealt by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 705564,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 802202,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1.03,
+      "expected_gain": null,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705564 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126 (magic schools), BasePoints 2 (+3%, $s1). The caster's damage done multiplier for Elemental Burst 802202 at the dummy read before and after the passive is learned: ratio 1.03.",
+      "expected_ratio": 1.03
+    },
+    {
+      "spell": 707879,
+      "name": "Focusing Crystals Rank 2 (magic damage +6%)",
+      "kind": "metric_delta",
+      "variant": "magic_damage",
+      "label_suffix": "magic_damage",
+      "quote": "Increases your Magic Damage dealt by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 707879,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 802202,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1.06,
+      "expected_gain": null,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707879 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126 (magic schools), BasePoints 5 (+6%, $s1). The caster's damage done multiplier for Elemental Burst 802202 at the dummy read before and after the passive is learned: ratio 1.06.",
+      "expected_ratio": 1.06
+    },
+    {
+      "spell": 560527,
+      "name": "Runes of Quickness (spell haste +3%)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 560527,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 802202
+      },
+      "before_expected": 2000,
+      "expected": 1941.75,
+      "expected_gain": -58.25,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560527 Effect[0] aura 216 HASTE_SPELLS (area aura on the caster's party and raid, includes the caster), BasePoints 2 (+3%, $s1): Elemental Burst 802202 base cast time 2000 ms (CastingTimeIndex 5) divided by 1.03 = 1941.75 (rounded to a quarter ms) after 560527 is learned."
     }
   ],
   "player_observations": [],
