@@ -8635,10 +8635,9 @@
       },
       "before_expected": 50,
       "expected": 38,
-      "after_at_least": 37,
-      "after_at_most": 39,
+      "tolerance": 0,
       "wait_ms": 3200,
-      "observe_source": "500213 EffectAmplitude[0] 500 ms for 2000 ms: Scrap 1 per tick = +4; the suit drains 5 per sec (scrap_drain: 100 -> 85 in 3000 ms), so from Scrap 50 the read 3200 ms after the cast is 50 + 4 - 16 = 38 (37..39, one 200 ms drain tick); cast speed read 1.0 (the channel lasts 2000 ms, 4 ticks, see gatling_ticks)."
+      "observe_source": "500213 EffectAmplitude[0] 500 ms for 2000 ms: Scrap 1 per tick = +4; the suit drains 5 per sec (scrap_drain: 100 -> 85 in 3000 ms), so from Scrap 50 the read 3200 ms after the cast is 50 + 4 - 16 = 38 exactly (a gain of 3 or 5 reads 37 or 39); cast speed read 1.0 (the channel lasts 2000 ms, 4 ticks, see gatling_ticks)."
     },
     {
       "kind": "metric_delta",
