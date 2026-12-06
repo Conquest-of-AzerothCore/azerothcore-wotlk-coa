@@ -11422,6 +11422,162 @@
       "void_on_cast_failure": true,
       "observe_source": "520237 Effect[0] aura 42 PROC_TRIGGER_SPELL (passive) triggering 520238 Blade Rift (Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 9 + 1 = +10% ($520238s1), DurationIndex 31 = 8000 ms). AscensionRunemasterTravel.cpp:244-245: an untriggered Warpdagger 500287 cast by a stealthed caster (HasStealthAura) that holds 520237 casts 520238 on itself. Control arm without Runeshroud: Warpdagger 500287 is cast out of stealth before and after the learn and 520238 stays absent (0 and 0). The harness casts Warpdagger once, in the treatment phase only (cast_in_before false): a first cast creates the dagger marker and replaces 500287 with the reactivation Warp 500587 (StartTravel, AscensionRunemasterTravel.cpp:121-153), so a second cast in the after phase would be the Warp and cast no 520238.",
       "cast_in_before": false
+    },
+    {
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Smolder critical chance +25% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "smolder_frozen_crit",
+      "label_suffix": "smolder_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 25,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 26,
+      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
+    },
+    {
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Primordial Blast critical chance +25% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "blast_frozen_crit",
+      "label_suffix": "blast_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 25,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 36,
+      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
+    },
+    {
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Smolder critical chance +50% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "smolder_frozen_crit",
+      "label_suffix": "smolder_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 50,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 22,
+      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
+    },
+    {
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Primordial Blast critical chance +50% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "blast_frozen_crit",
+      "label_suffix": "blast_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 50,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 26,
+      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
     }
   ],
   "player_observations": [],
