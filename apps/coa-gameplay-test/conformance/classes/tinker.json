@@ -1742,25 +1742,6 @@
     },
     {
       "spell": 572888,
-      "name": "probe cast speed",
-      "kind": "metric_delta",
-      "variant": "probe_cs",
-      "label_suffix": "probe_cs",
-      "quote": "Usable while moving.",
-      "trigger_spell": 572888,
-      "target": "dummy",
-      "dummy_distance": 20,
-      "cast_in_before": false,
-      "metric": "cast_speed_multiplier",
-      "fields": {},
-      "before_expected": 1,
-      "expected": 1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "probe"
-    },
-    {
-      "spell": 572888,
       "name": "Makeshift Dynamite (generates 10 Scrap)",
       "kind": "metric_delta",
       "variant": "scrap_gain",
@@ -6724,6 +6705,74 @@
         "ally4": 20.4
       },
       "observe_source": "706255 EffectRadiusIndex 14 = 8 yd ($706255a, SpellRadius RadiusMax 8.0). The Zap! target ally stands 10 yd from the caster and ally3 11.6 yd beyond it on the same line (read by the distance arm), all damaged; the engine area test adds the two combat reaches (read 3.0), so the edge lies at 11.0 yd; a forced-critical Zap! at the first ally; Rejuvenating Gas 706255 on ally3 1200 ms after the cast reads 0."
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (three Scrap Shots 2.5 sec apart heal the pet three times)",
+      "kind": "metric_delta",
+      "variant": "pet_three_shots",
+      "label_suffix": "pet_three_shots",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500561,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500561
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 3,
+      "after_trigger_casts": [
+        {
+          "spell": 500561,
+          "delay_ms": 2500,
+          "in_before": true,
+          "target": "dummy"
+        },
+        {
+          "spell": 500561,
+          "delay_ms": 2500,
+          "in_before": true,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "Contrast of pet_once_barrage: the same effect lands once per second, so three Scrap Shots 500561 2.5 s apart (each its own direct damage event, in both phases) heal the pet three times with 705817 and none without it."
     }
   ],
   "player_observations": [],
