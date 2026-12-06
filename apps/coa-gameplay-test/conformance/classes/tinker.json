@@ -11658,107 +11658,6 @@
       "observe_source": "653273 DurationIndex 1 = 10000 ms: the aura put on the caster reads about 10000 ms of duration 100 ms later (none before)."
     },
     {
-      "spell": 653273,
-      "name": "Innate Brilliance (the next Scrap Shot drains the target's mana)",
-      "kind": "metric_delta",
-      "variant": "mana_drain",
-      "label_suffix": "mana_drain",
-      "quote": "and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana.",
-      "trigger_spell": 500549,
-      "learn": [
-        500549
-      ],
-      "gate_spell": 572545,
-      "after_auras": [
-        [
-          653273,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "target": "enemy",
-      "measure_actor": "enemy",
-      "enemy_player_race": 2,
-      "cast_power": 1740,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "relocate_before_trigger": {
-        "dx": -8
-      },
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "cast_in_before": true,
-      "before_expected": 2435,
-      "expected": 2332,
-      "tolerance": 1,
-      "wait_ms": 3200,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "enemy_regeneration_off": true,
-      "expected_gain": -103,
-      "observe_source": "Tooltip 572545 (claim 156): \"and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana\". 653244 Effect[0] SPELL_EFFECT_POWER_DRAIN BasePoints 4, DieSides 1, RealPointsPerLevel 3.0, BaseLevel = SpellLevel 20 (Spell.dbc, /srv/coa/server-data/dbc, sha 4e4ed9ba): 4 + 40 x 3 + 1 = 125 at level 60, plus int(0.1 x RAP). The drain then takes the caster's done and the target's taken multipliers; m = 0.70 is the slope read before the fix (F-tk-4 step 0, two RAP arms 236 and 2236: drains 187 and 327, (327 - 187) / (223 - 23) = 0.70, intercept 187 / 0.70 - 23 = 244, the per-level points counted twice). Enemy player (race 2, class 28, no regeneration) at full mana 2435; the before phase (Scrap Shot without Innate Brilliance 653273) is the control and drains nothing. Tolerance 1 absorbs the integer truncation of the two multipliers. RAP 236: 0.70 x (125 + 23) = 103.6, read 103: 2435 - 103 = 2332."
-    },
-    {
-      "spell": 653273,
-      "name": "Innate Brilliance (the next Scrap Shot drains the target's mana, ranged attack power +2000)",
-      "kind": "metric_delta",
-      "variant": "mana_drain_rap",
-      "label_suffix": "mana_drain_rap",
-      "quote": "and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana.",
-      "trigger_spell": 500549,
-      "learn": [
-        500549
-      ],
-      "gate_spell": 572545,
-      "after_auras": [
-        [
-          653273,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "target": "enemy",
-      "measure_actor": "enemy",
-      "enemy_player_race": 2,
-      "cast_power": 1740,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "relocate_before_trigger": {
-        "dx": -8
-      },
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "cast_in_before": true,
-      "before_expected": 2435,
-      "expected": 2192,
-      "tolerance": 1,
-      "wait_ms": 3200,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "enemy_regeneration_off": true,
-      "player_ranged_attack_power": 2000,
-      "expected_gain": -243,
-      "observe_source": "Tooltip 572545 (claim 156): \"and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana\". 653244 Effect[0] SPELL_EFFECT_POWER_DRAIN BasePoints 4, DieSides 1, RealPointsPerLevel 3.0, BaseLevel = SpellLevel 20 (Spell.dbc, /srv/coa/server-data/dbc, sha 4e4ed9ba): 4 + 40 x 3 + 1 = 125 at level 60, plus int(0.1 x RAP). The drain then takes the caster's done and the target's taken multipliers; m = 0.70 is the slope read before the fix (F-tk-4 step 0, two RAP arms 236 and 2236: drains 187 and 327, (327 - 187) / (223 - 23) = 0.70, intercept 187 / 0.70 - 23 = 244, the per-level points counted twice). Enemy player (race 2, class 28, no regeneration) at full mana 2435; the before phase (Scrap Shot without Innate Brilliance 653273) is the control and drains nothing. Tolerance 1 absorbs the integer truncation of the two multipliers. RAP 236 + 2000 = 2236: 0.70 x (125 + 223) = 243.6, read 243: 2435 - 243 = 2192."
-    },
-    {
       "kind": "metric_delta",
       "spell": 653245,
       "gate_spell": 653245,
@@ -25642,6 +25541,402 @@
       "quote": "Build a Firepot Drone that flies towards your target, dropping a bomb along its path and exploding upon landing, dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage in a $500601a1 yd radius,",
       "kind": "metric_delta",
       "label_suffix": "drone_radius"
+    },
+    {
+      "spell": 807197,
+      "name": "Discombobulate! damage_ends",
+      "kind": "metric_delta",
+      "variant": "damage_ends",
+      "label_suffix": "damage_ends",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 807197,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807197,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        572888
+      ],
+      "dummy_distance": 8,
+      "after_trigger_casts": [
+        {
+          "spell": 572888,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 807197,
+      "name": "Discombobulate! damage_ends_control",
+      "kind": "metric_delta",
+      "variant": "damage_ends_control",
+      "label_suffix": "damage_ends_control",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 807197,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807197,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        572888
+      ],
+      "dummy_distance": 8
+    },
+    {
+      "spell": 807197,
+      "name": "Discombobulate! damage_ends_hit",
+      "kind": "metric_delta",
+      "variant": "damage_ends_hit",
+      "label_suffix": "damage_ends_hit",
+      "quote": "Damage dealt will end the effect.",
+      "trigger_spell": 807197,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572888,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "learn": [
+        572888
+      ],
+      "dummy_distance": 8,
+      "after_trigger_casts": [
+        {
+          "spell": 572888,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_lands",
+      "kind": "metric_delta",
+      "variant": "echo_lands",
+      "label_suffix": "echo_lands",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 500579,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ]
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_not_yet",
+      "kind": "metric_delta",
+      "variant": "echo_not_yet",
+      "label_suffix": "echo_not_yet",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 500579,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ]
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_turret_control",
+      "kind": "metric_delta",
+      "variant": "echo_turret_control",
+      "label_suffix": "echo_turret_control",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 706689,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ]
+    },
+    {
+      "spell": 653273,
+      "name": "Innate Brilliance (the next Scrap Shot drains the target's mana)",
+      "kind": "metric_delta",
+      "variant": "mana_drain",
+      "label_suffix": "mana_drain",
+      "quote": "and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana.",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "gate_spell": 572545,
+      "after_auras": [
+        [
+          653273,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_in_before": true,
+      "before_expected": 2435,
+      "expected": 2331.5,
+      "tolerance": 1,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "enemy_regeneration_off": true,
+      "expected_gain": -103.5,
+      "observe_source": "653244 Magic Augmentation: Effect[0] POWER_DRAIN, BasePoints 4 + 1 (DieSides 1) + RealPointsPerLevel 3.0 x (60 - BaseLevel 20) = 125, plus 0.1 x ranged attack power (AscensionTinkerAbilities.cpp:288-289: Amount(653244) + int32(RAP * .1)): RAP 236 reads 23 -> 148 (tooltip ${$653244m1+$653244ppl1+$RAP*.1} = 148.6). The drain goes through Spell::EffectPowerDrain, which applies SpellDamageBonusDone: the caster 823764 fixture and class tuning 887016 (-20% vs creatures) and 887116 (SPELL_AURA_ASCENSION_MOD_PVP_DAMAGE_DONE_PCT, BasePoints -11 + 1 = -10, RealPointsPerLevel -0.4 x (60 - BaseLevel 10) = -20: -30% on damage done to a player). Readbacks spell_damage_done at a base of 1000 (probes v2_156_done_*): 700 on the enemy player for the Arcane drain 653244, the Fire 653247 periodic and the physical Scrap Shot 500549; 800 on both creature targets (887016). So the drain on an enemy player is 0.7 x amount, not the 0.8 x 0.875 of the earlier note: (125 + 23.6) x 0.7 = 104.0 before the server truncates the amount to an integer (148 x 0.7 = 103.6 -> 103); resilience reads 0 (combat_rating 16) and spell_damage_taken on the enemy 1000. At the reference ranged attack power 236: -103.6, stated as -103.5 (the engine truncates 148 x 0.7 = 103.6 to 103; tolerance 1)."
+    },
+    {
+      "spell": 653273,
+      "name": "Innate Brilliance (the next Scrap Shot drains the target's mana, ranged attack power +2000)",
+      "kind": "metric_delta",
+      "variant": "mana_drain_rap",
+      "label_suffix": "mana_drain_rap",
+      "quote": "and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana.",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "gate_spell": 572545,
+      "after_auras": [
+        [
+          653273,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_in_before": true,
+      "before_expected": 2435,
+      "expected": 2191.5,
+      "tolerance": 1,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "enemy_regeneration_off": true,
+      "player_ranged_attack_power": 2000,
+      "expected_gain": -243.5,
+      "observe_source": "653244 Magic Augmentation: Effect[0] POWER_DRAIN, BasePoints 4 + 1 (DieSides 1) + RealPointsPerLevel 3.0 x (60 - BaseLevel 20) = 125, plus 0.1 x ranged attack power (AscensionTinkerAbilities.cpp:288-289: Amount(653244) + int32(RAP * .1)): RAP 236 reads 23 -> 148 (tooltip ${$653244m1+$653244ppl1+$RAP*.1} = 148.6). The drain goes through Spell::EffectPowerDrain, which applies SpellDamageBonusDone: the caster 823764 fixture and class tuning 887016 (-20% vs creatures) and 887116 (SPELL_AURA_ASCENSION_MOD_PVP_DAMAGE_DONE_PCT, BasePoints -11 + 1 = -10, RealPointsPerLevel -0.4 x (60 - BaseLevel 10) = -20: -30% on damage done to a player). Readbacks spell_damage_done at a base of 1000 (probes v2_156_done_*): 700 on the enemy player for the Arcane drain 653244, the Fire 653247 periodic and the physical Scrap Shot 500549; 800 on both creature targets (887016). So the drain on an enemy player is 0.7 x amount, not the 0.8 x 0.875 of the earlier note: (125 + 23.6) x 0.7 = 104.0 before the server truncates the amount to an integer (148 x 0.7 = 103.6 -> 103); resilience reads 0 (combat_rating 16) and spell_damage_taken on the enemy 1000. Ranged attack power +2000: (125 + 0.1 x 2236) x 0.7  = 243.6, stated as -243.5 (the engine truncates to 243; tolerance 1)."
     }
   ],
   "player_observations": [],
