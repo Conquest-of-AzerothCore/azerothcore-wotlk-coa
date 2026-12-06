@@ -377,6 +377,174 @@
       },
       "internal_cooldown_ms": 0,
       "sized_attempts": 29079
+    },
+    {
+      "aura": 560785,
+      "name": "Graftbolts (effective heal, Graftbolts cast by ZIGGI-6K)",
+      "tooltip": "Effective healing done now has a $h% chance to grant your mechanical pet |cffffffffGraftbolts|r@s:808008:0@.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 574152,
+        "target": "ally"
+      },
+      "trigger_text": "Effective healing done",
+      "trial": "effective_heal",
+      "event_metric": "owned_creature_total_cast_count",
+      "event_actor": "minion",
+      "proc_spell": 808008,
+      "event_minion": {
+        "spell": 524840,
+        "entry": 500481,
+        "source": "Build: ZIGGI-6K 524840 Effect[0] 56 SUMMON_PET MiscValue 500481, no duration (until dismissed); 500481 is a Permanent device (AscensionTinkerSummons.cpp:32-35), the mechanical pet PetCast reaches"
+      },
+      "proc_spell_source": "the Proc case 560785 calls PetCast(player, nullptr, 808008): every owned Permanent device casts 808008 on itself (AscensionTinkerEvents.cpp:15-24, 196); 808008 has no SpellVisual, so the triggered cast sends no SMSG_SPELL_GO (Spell::IsNeedSendToClient, Spell.cpp:8450-8456): the events are read as owned_creature_total_cast_count (cumulative, triggered casts included)",
+      "events_per_proc": 1,
+      "handler": "aura_ascension_tinker_event Check case 560785: healing (GetEffectiveHeal) && Chance(player, 560785) (AscensionTinkerEvents.cpp:130); Chance rolls the DBC ProcChance 25 (AscensionTinker.cpp:210-219); the spell_proc row 560785 is Chance 100, ProcFlags 1048575",
+      "dbc": {
+        "560785": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560785": {
+          "ProcFlags": 1048575,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 807499,
+      "name": "Combat Crafter (Sentry Turret damage in the Mechsuit)",
+      "tooltip": "|cFF66DDFFLevel 20 Passive|r\nWhile in your |cFFFFFFFFMechsuit|r, damage dealt by your summons now has a $h% chance to grant you $707579q1 |cffc7c7c7Scrap|r and $520276s1% of your maximum mana.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "minion",
+        "spell": 500239,
+        "entry": 50046,
+        "swing_ms": 2000,
+        "swing_source": "creature_template 50046 RangeAttackTime 0, set to BASE_ATTACK_TIME 2000 at load (ObjectMgr.cpp:1305-1306); UpdateTurret shoots Sentry Shot 706689 at the caster's focus whenever isAttackReady(RANGED_ATTACK) and resets the ranged timer (AscensionTinkerSummons.cpp:488-503); the caster's attack sets the focus (AscensionTinker.cpp:66-71, 81-92)"
+      },
+      "trigger_text": "While in your Mechsuit, damage dealt by your summons",
+      "caster_auras": [
+        {
+          "spell": 801384,
+          "stacks": 1,
+          "source": "Mechsuit aura: DeviceEvent rolls 807499 only while player->HasAura(Mechsuit 801384) (AscensionTinkerEvents.cpp:40)"
+        },
+        {
+          "spell": 801816,
+          "stacks": 100,
+          "source": "Scrap at 100 at every refresh: the suit drains 5 Scrap a second (801384 Effect[2] aura 23 every 200 ms, tooltip) and Refresh ejects at 0 Scrap (AscensionTinker.cpp:349-350)"
+        }
+      ],
+      "minion_aura_refresh_ms": 10000,
+      "trial_metric": "owned_creature_damage_count",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 707579,
+      "proc_spell_source": "the roll casts Cast(player, player, 707579) (the $707579q1 Scrap grant) and Cast(player, player, 520276) (AscensionTinkerEvents.cpp:40-44)",
+      "events_per_proc": 1,
+      "handler": "DeviceEvent runs for each damage event of an owned device that carries 707698 (given at summon, AscensionTinkerSummons.cpp:101-102; Check case 707698, AscensionTinkerEvents.cpp:98-100): damage > 0 and a spell not in TinkerCopies (AscensionTinkerEvents.cpp:27-28, 39-40); with the Mechsuit aura, Chance(player, 807499) rolls the DBC ProcChance 20 (AscensionTinker.cpp:210-219); 807499 has no spell_proc row",
+      "dbc": {
+        "807499": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "807499": {}
+      },
+      "internal_cooldown_ms": 0,
+      "minion_lifetime_ms": 300000,
+      "minion_lifetime_source": "Build: Sentry Turret 500239 DurationIndex 5 = 300000 ms ($d = 5 min, the turret_lasts entry reads it gone at 310 s); a part longer than that loses the turret before its reads"
+    },
+    {
+      "aura": 503534,
+      "name": "I'm The Creator Now (Sentry Turret damage)",
+      "tooltip": "Damage dealt by your summons now has a $h% chance to increase your attack power and spell power by ${$503549m1} for $503549d, stacking $503549u times.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "minion",
+        "spell": 500239,
+        "entry": 50046,
+        "swing_ms": 2000,
+        "swing_source": "creature_template 50046 RangeAttackTime 0, set to BASE_ATTACK_TIME 2000 at load (ObjectMgr.cpp:1305-1306); UpdateTurret shoots Sentry Shot 706689 at the caster's focus whenever isAttackReady(RANGED_ATTACK) and resets the ranged timer (AscensionTinkerSummons.cpp:488-503); the caster's attack sets the focus (AscensionTinker.cpp:66-71, 81-92)"
+      },
+      "trigger_text": "Damage dealt by your summons",
+      "trial_metric": "owned_creature_damage_count",
+      "event_metric": "owned_creature_total_cast_count",
+      "event_actor": "minion",
+      "proc_spell": 503549,
+      "proc_spell_source": "the roll has the device cast 503549 on its owner: device->CastSpell(player, 503549, true, nullptr, nullptr, player->GetGUID()) (AscensionTinkerEvents.cpp:45-46); 503549 has no SpellVisual, so the triggered cast sends no SMSG_SPELL_GO (Spell::IsNeedSendToClient, Spell.cpp:8450-8456): the events are read as owned_creature_total_cast_count (cumulative, triggered casts included)",
+      "events_per_proc": 1,
+      "handler": "DeviceEvent runs for each damage event of an owned device that carries 707698 (given at summon, AscensionTinkerSummons.cpp:101-102; Check case 707698, AscensionTinkerEvents.cpp:98-100): damage > 0 and a spell not in TinkerCopies (AscensionTinkerEvents.cpp:27-28, 39-40); Chance(player, 503534) rolls the DBC ProcChance 40 (AscensionTinker.cpp:210-219) while the player is alive; 503534 has no spell_proc row",
+      "dbc": {
+        "503534": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "503534": {}
+      },
+      "internal_cooldown_ms": 0,
+      "minion_lifetime_ms": 300000,
+      "minion_lifetime_source": "Build: Sentry Turret 500239 DurationIndex 5 = 300000 ms ($d = 5 min, the turret_lasts entry reads it gone at 310 s); a part longer than that loses the turret before its reads"
+    },
+    {
+      "aura": 524979,
+      "name": "Turret Upgrade Z-15 (Sentry Turret damage)",
+      "tooltip": "Damage dealt by |cffffffffSentry Turrets|r now has a $801811h% chance to cause ${$706700m1*$<scalingbp>+$AP*.2} additional Nature damage and increase critical strike chance of the turret by $573269s1%, stacking $573269u times, for $573269d.",
+      "chance_token": "$801811h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "minion",
+        "spell": 500239,
+        "entry": 50046,
+        "swing_ms": 2000,
+        "swing_source": "creature_template 50046 RangeAttackTime 0, set to BASE_ATTACK_TIME 2000 at load (ObjectMgr.cpp:1305-1306); UpdateTurret shoots Sentry Shot 706689 at the caster's focus whenever isAttackReady(RANGED_ATTACK) and resets the ranged timer (AscensionTinkerSummons.cpp:488-503); the caster's attack sets the focus (AscensionTinker.cpp:66-71, 81-92)"
+      },
+      "trigger_text": "Damage dealt by Sentry Turrets",
+      "trial_metric": "owned_creature_damage_count",
+      "trial_excluded_spells": [
+        706700
+      ],
+      "trial_excluded_reason": "706700 (Speed 0, instant) is cast inside the handler while State(player).event is set (AscensionTinkerEvents.cpp:156-157), so its own damage event is refused by the Check (AscensionTinkerEvents.cpp:91) and never rolls",
+      "event_metric": "spell_go_count",
+      "event_actor": "minion",
+      "proc_spell": 706700,
+      "proc_spell_source": "the roll casts Cast(device, target, 706700) and Cast(player, device, 573269) (AscensionTinkerEvents.cpp:58-62)",
+      "events_per_proc": 1,
+      "handler": "DeviceEvent runs for each damage event of an owned device that carries 707698 (given at summon, AscensionTinkerSummons.cpp:101-102; Check case 707698, AscensionTinkerEvents.cpp:98-100): damage > 0 and a spell not in TinkerCopies (AscensionTinkerEvents.cpp:27-28, 39-40); for a Turret device with 524979 known, roll_chance_i(801811 ProcChance 30) (AscensionTinkerEvents.cpp:56-58); 524979 has no spell_proc row",
+      "dbc": {
+        "801811": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "524979": {}
+      },
+      "internal_cooldown_ms": 0,
+      "minion_lifetime_ms": 300000,
+      "minion_lifetime_source": "Build: Sentry Turret 500239 DurationIndex 5 = 300000 ms ($d = 5 min, the turret_lasts entry reads it gone at 310 s); a part longer than that loses the turret before its reads"
     }
   ],
   "triggers": [
