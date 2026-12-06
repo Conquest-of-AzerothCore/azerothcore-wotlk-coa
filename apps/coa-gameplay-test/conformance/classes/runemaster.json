@@ -20537,6 +20537,1135 @@
         "forced_percent": 1000
       },
       "gate_spell": 707717
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502827,
+      "wait_ms": 300,
+      "expire_ms": 16500,
+      "spell": 806698,
+      "name": "Eternal Magic (the client is told all 3 Runeblade charges are back after Primordial Blast)",
+      "variant": "charges_restored",
+      "label_suffix": "charges_restored",
+      "quote": "and it now refreshes $800192s1 charges of Runeblade.",
+      "cast_in_before": true,
+      "learn": [
+        573447,
+        502827
+      ],
+      "setup_casts": [
+        573447,
+        573447,
+        573447
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1000,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 2501,
+        "index": 2
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          806698,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Eternal Magic 806698 tooltip: 'it now refreshes $800192s1 charges of Runeblade' (800192 Effect[0] SPELL_EFFECT_ASCENSION_RESTORE_SPELL_CHARGES, BasePoints 2 + 1 = 3, MiscValue 110). Runeblade 573447 has 3 charges (SpellCharges category 110, MaxCharges 3, RecoveryTime 5000 ms). Three Runeblades are cast in both phases (every charge spent), then Primordial Blast 502827 at the dummy. Every charge change sends the client SMSG_SET_SPELL_CHARGES (0x09C5 = 2501: u32 category, u32 remaining ms, u32 missing charges; Player::SendSpellChargeState). The last such packet's third word is the missing count: 3 after the three casts and no restore (control, read 300 ms after the blast, before the first 5000 ms recovery), 0 after the blast restores them (Eternal Magic set on the caster for the second phase only, the aura AscensionRunemasterSecondary.cpp:168 reads). The packet is an event the client receives, not a stored value; the amount is the restored count, so a refresh of 1 or 2 would read 2 or 1."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502827,
+      "wait_ms": 300,
+      "expire_ms": 11500,
+      "spell": 92154,
+      "name": "Riftblade (Primordial Blast restores exactly one Runeblade charge, as the client is told)",
+      "variant": "pb_charge_packet",
+      "label_suffix": "pb_charge_packet",
+      "quote": "now refresh a charge of Runeblade",
+      "cast_in_before": true,
+      "learn": [
+        573447,
+        502827
+      ],
+      "setup_casts": [
+        573447,
+        573447
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1000,
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 2501,
+        "index": 2
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          92154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Riftblade 92154 tooltip: 'Your Primordial Blast and Smolder now refresh a charge of Runeblade.' Runeblade 573447 has 3 charges (category 110, 5000 ms recovery). Two Runeblades are cast in both phases (2 charges spent), then Primordial Blast at the dummy. The client is sent SMSG_SET_SPELL_CHARGES (2501: category, remaining ms, missing charges) at each charge change; the last packet's third word is the missing count read 300 ms after the cast: 2 without Riftblade, 1 with it (exactly one charge back; Riftblade 92154 is an aura read by AscensionRunemasterSecondary.cpp:167, set on the caster for the second phase only)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502628,
+      "wait_ms": 300,
+      "expire_ms": 11500,
+      "spell": 92154,
+      "name": "Riftblade (Smolder restores exactly one Runeblade charge, as the client is told)",
+      "variant": "smolder_charge_packet",
+      "label_suffix": "smolder_charge_packet",
+      "quote": "now refresh a charge of Runeblade",
+      "cast_in_before": true,
+      "learn": [
+        573447,
+        502628
+      ],
+      "setup_casts": [
+        573447,
+        573447
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1000,
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 2501,
+        "index": 2
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          92154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Riftblade 92154 tooltip: 'Your Primordial Blast and Smolder now refresh a charge of Runeblade.' Runeblade 573447 has 3 charges (category 110, 5000 ms recovery). Two Runeblades are cast in both phases (2 charges spent), then Smolder at the dummy. The client is sent SMSG_SET_SPELL_CHARGES (2501: category, remaining ms, missing charges) at each charge change; the last packet's third word is the missing count read 300 ms after the cast: 2 without Riftblade, 1 with it (exactly one charge back; Riftblade 92154 is an aura read by AscensionRunemasterSecondary.cpp:167, set on the caster for the second phase only)."
+    },
+    {
+      "spell": 653211,
+      "name": "Weapon Engraving: Fire (Firebrand stacks stop at 100)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking up to $653210u times.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "learn": [
+        653210
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 653210,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          653210,
+          99,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653210
+      },
+      "before_expected": 2,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Weapon Engraving: Fire (StackAmount 100, DurationIndex 27 = 3000 ms) StackAmount 100 ($u). Two real casts of 653210 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 99 stacks set on the dummy first (after_auras, caster = the player) the first cast reaches 100 and the second would make 101: the read is 100 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 712490,
+      "name": "Ice Engraving (Icebound Momentum stacks stop at 8)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Stacks up to $u times and lasts $d.",
+      "trigger_spell": 712490,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "learn": [
+        712490
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 712490,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          712490,
+          7,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 712490
+      },
+      "before_expected": 2,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 12500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "712490 Icebound Momentum (StackAmount 8, DurationIndex 29 = 12000 ms) StackAmount 8 ($u). Two real casts of 712490 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 7 stacks set on the dummy first (after_auras, caster = the player) the first cast reaches 8 and the second would make 9: the read is 8 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 520015,
+      "name": "Scroll of Magic (stacks stop at 3)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $520077u times.",
+      "trigger_spell": 520077,
+      "target": "caster",
+      "measure_actor": "caster",
+      "learn": [
+        520077
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 520077,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          520077,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520077
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 15500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "520077 Scroll of Magic (StackAmount 3, DurationIndex 8) StackAmount 3 ($u). Two real casts of 520077 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 2 stacks set on the caster first (after_auras, caster = the player) the first cast reaches 3 and the second would make 4: the read is 3 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura."
+    },
+    {
+      "spell": 802204,
+      "name": "Scroll of Magic (stacks stop at 3)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $520077u times.",
+      "trigger_spell": 520077,
+      "target": "caster",
+      "measure_actor": "caster",
+      "learn": [
+        520077
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 520077,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          520077,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520077
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 15500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "520077 Scroll of Magic (StackAmount 3, DurationIndex 8) StackAmount 3 ($u). Two real casts of 520077 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 2 stacks set on the caster first (after_auras, caster = the player) the first cast reaches 3 and the second would make 4: the read is 3 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura."
+    },
+    {
+      "spell": 805796,
+      "name": "Fists of Power (Earthen Fists stacks stop at 5)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $806982u times.",
+      "trigger_spell": 806982,
+      "target": "caster",
+      "measure_actor": "caster",
+      "learn": [
+        806982
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 806982,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          806982,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806982
+      },
+      "before_expected": 2,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 10500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "806982 Earthen Fists (StackAmount 5, DurationIndex 1) StackAmount 5 ($u). Two real casts of 806982 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 4 stacks set on the caster first (after_auras, caster = the player) the first cast reaches 5 and the second would make 6: the read is 5 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura."
+    },
+    {
+      "spell": 804316,
+      "name": "Harnessed Leylines (5 stacks raise Elemental Burst damage by 15%, landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_5_stacks",
+      "label_suffix": "damage_5_stacks",
+      "quote": "by $s1%, stacking up to $u times.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 14582.7,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804316 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 2 + 1 = +3% per stack ($s1 = 3), StackAmount 10, SPELLMOD_DAMAGE (Unit::SpellDamageBonusDone applies it to (base + coefficient terms) x damage-done modifiers, Unit.cpp:10116). Elemental Burst 502834 landed hit at 20000 spell power, spell penetration 823764 and spell crits off 984954 on the caster: 12680.6 without the aura (entry sp_hit: (412.0 + 11.95 + 0.55 x 20000) x 1.11, window +-28), so 5 stacks set on the caster before the cast give 12680.6 x (1 + 0.03 x 5) = 14582.7 (window +-32.2). Read once per phase: the aura is set once, not before every trial (a hit_ratio arm that re-sets it before each trial read only +12.1% for 5 stacks and +24.2% for 10 at 0, 2000 and 20000 spell power while this read and the spell_modifier read give +15% and +30%; see fix-notes).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 14550.5,
+      "after_at_most": 14614.9,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502834
+      ],
+      "after_auras": [
+        [
+          804316,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 804316,
+      "name": "Harnessed Leylines (10 stacks raise Elemental Burst damage by 30%, landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_10_stacks",
+      "label_suffix": "damage_10_stacks",
+      "quote": "by $s1%, stacking up to $u times.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 16484.8,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804316 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 2 + 1 = +3% per stack ($s1 = 3), StackAmount 10, SPELLMOD_DAMAGE (Unit::SpellDamageBonusDone applies it to (base + coefficient terms) x damage-done modifiers, Unit.cpp:10116). Elemental Burst 502834 landed hit at 20000 spell power, spell penetration 823764 and spell crits off 984954 on the caster: 12680.6 without the aura (entry sp_hit: (412.0 + 11.95 + 0.55 x 20000) x 1.11, window +-28), so 10 stacks set on the caster before the cast give 12680.6 x (1 + 0.03 x 10) = 16484.8 (window +-36.4). Read once per phase: the aura is set once, not before every trial (a hit_ratio arm that re-sets it before each trial read only +12.1% for 5 stacks and +24.2% for 10 at 0, 2000 and 20000 spell power while this read and the spell_modifier read give +15% and +30%; see fix-notes).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 16448.4,
+      "after_at_most": 16521.2,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502834
+      ],
+      "after_auras": [
+        [
+          804316,
+          10,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801086,
+      "name": "Convergence (one bonus hit deals the stated amount at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "bonus_amount",
+      "label_suffix": "bonus_amount",
+      "quote": "the next 10 Weapon Engravings you trigger will now deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage.",
+      "trigger_spell": 801086,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560241,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7121.9,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Convergence 801086 tooltip: the next 10 Weapon Engravings deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage. 560241 Effect[0] SCHOOL_DAMAGE BasePoints 347 + die 51 = 348..398 at level 60 x scalingbp 0.98743 = 343.6..393.0; spell power term 0.3 x 20000 = 6000, attack power term 0.2 x 239 (reference attack power) = 47.8; x 1.11 (class tuning aura 887020, PvE). One engraving trigger (653272 at the dummy 1700 ms after Convergence) lands one 560241 hit: total in [(343.0 + 6047.8) x 1.11 - 1, (393.5 + 6047.8) x 1.11 + 1]. Spell penetration 823764 and spell crits off 984954 on the caster (no partial resist, no crit). No spell_bonus_data row exists for 560241 (data/sql grep, M-9-1): a read near 409 (no SP and AP terms) would be a defect note.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653272
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 653272,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "after_at_least": 7092.8,
+      "after_at_most": 7150.8,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 300581,
+      "name": "Leystone Springs (the mana restored with Runic Tattoos: Water held)",
+      "kind": "metric_delta",
+      "variant": "water_amount",
+      "label_suffix": "water_amount",
+      "quote": "While Runic Tattoos: Water is active, the mana restored is increased by $s2%.",
+      "trigger_spell": 520866,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "gate_spell": 300581,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 520866
+      },
+      "before_expected": 74,
+      "expected": 333,
+      "expected_gain": 259,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          803785,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Leystone Springs 300581 tooltip: the mana restored, ${$520866m1*$<scalingbp>} = int(75 x 0.98743) = 74, is increased by $s2% while Runic Tattoos: Water is active; $s2 of 300581 is Effect[1] aura 107, BasePoints 249 + 1 = 250 (Spell.dbc). Expected with Water: int(74.06 x (1 + 250/100)) = 259. The energize spell 520866 itself is cast for real twice (the harness casts it as the proc would): once with 300581 learned and no tattoo (74), once with the Water tattoo aura 803785 set on the caster after the first phase; the sum of the energizes read is 74 then 74 + 259. The tooltip of Runic Tattoos: Water 803785 says the increase is $/2;s2 = 10%; the two texts disagree (question Q-p2-1)."
+    },
+    {
+      "spell": 712490,
+      "name": "Icebound Momentum (present just before 12 sec, gone just after)",
+      "kind": "metric_delta",
+      "variant": "expires",
+      "label_suffix": "expires",
+      "quote": "Stacks up to $u times and lasts $d.",
+      "trigger_spell": 712490,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 712490,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 11000,
+      "expiry_wait_ms": 1800,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10800,
+          11450
+        ],
+        "expired": [
+          12500,
+          13250
+        ]
+      },
+      "void_on_cast_failure": true,
+      "dummy_distance": 5,
+      "observe_source": "712490 Icebound Momentum DurationIndex 29 = 12000 ms ($d). A real cast of the aura spell at the dummy (as in stack_cap): the aura is read present about 11050 ms after the cast and gone about 12900 ms after it, windows in game time [10800, 11450] and [12500, 13250] (G-19 band around 12000: 5% = 600 ms); 0 before the cast."
+    },
+    {
+      "spell": 653266,
+      "name": "Ice Engraving (the slow is present just before 8 sec, gone just after)",
+      "kind": "metric_delta",
+      "variant": "slow_expires",
+      "label_suffix": "slow_expires",
+      "quote": "and reduce the target's movement speed by ${0-$653231m1}% for $653231d.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653231,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7400,
+      "void_on_cast_failure": true,
+      "observe_source": "653231 DurationIndex 31 = 8000 ms ($653231d). The slow is applied by the Ice Engraving payload hit (653217 cast at the dummy with the Ice Engraving aura 653266 held, as in slow_duration): present about 7450 ms after the cast, gone about 8550 ms after it, windows in game time [7200, 7650] and [8300, 8850] (5% of 8000 = 400 ms).",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1100,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7200,
+          7650
+        ],
+        "expired": [
+          8300,
+          8850
+        ]
+      },
+      "expire_ms": 500
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune (the stun is present just before 4 sec, gone just after)",
+      "kind": "metric_delta",
+      "variant": "stun_expires",
+      "label_suffix": "stun_expires",
+      "quote": "Unleash a frost rune at an enemy, stunning them for $d.",
+      "trigger_spell": 524930,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 524930,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3700,
+      "expiry_wait_ms": 400,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3600,
+          3850
+        ],
+        "expired": [
+          4100,
+          4450
+        ]
+      },
+      "void_on_cast_failure": true,
+      "dummy_distance": 8,
+      "observe_source": "524930 Ice Rune DurationIndex 35 = 4000 ms ($d); the cast requires a Frozen target (cast_gate frozen_gate), so Frost Nova's root aura 122 is set on the dummy by the caster in both phases (the existing considered_frozen entry freezes the target with the same spell). The stun aura 524930 is read present about 3750 ms after the cast and gone about 4250 ms after it, windows in game time [3600, 3850] and [4100, 4450] (5% of 4000 = 200 ms); 0 before the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_target_item": 2529,
+      "cast_in_before": false,
+      "target": "caster",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 653223,
+      "trigger_spell": 653222,
+      "quote": "Increases your melee, ranged, and spell casting speed by $s3%.",
+      "name": "Air Engraving (casting speed increased by 10%)",
+      "variant": "cast_speed",
+      "label_suffix": "cast_speed",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.909091,
+      "tolerance": 0.001,
+      "observe_source": "653223 Effect[2] aura 349 (melee, ranged and spell speed), BasePoints 9 + 1 = 10% ($s3). The engraving cast (653222 on the worn main-hand weapon) puts the aura 653223 on the caster (grants_engraving); the caster's cast speed multiplier reads 1 / 1.10 = 0.909091 after it, 1.0 before (the form the Blood Mage haste entries use)."
+    },
+    {
+      "kind": "metric_delta",
+      "cast_in_before": false,
+      "target": "dummy",
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 653223,
+      "trigger_spell": 502834,
+      "quote": "Increases your melee, ranged, and spell casting speed by $s3%.",
+      "name": "Air Engraving (the aura alone raises casting speed by 10%)",
+      "variant": "cast_speed_aura",
+      "label_suffix": "cast_speed_aura",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.909091,
+      "tolerance": 0.001,
+      "observe_source": "653223 Effect[2] (aura 349, rewritten to melee and ranged haste by ApplyAirEngravingHaste in the C++ spell corrections) BasePoints 9 + 1 = 10% ($s3). The aura set on the caster for the second phase only, then one real Elemental Burst: the caster's cast speed multiplier reads 1 / 1.10 = 0.909091 (1.0 in the first phase). Control for cast_speed, which reaches the aura through the real engraving cast and reads 1 / 1.21.",
+      "learn": [
+        502834
+      ],
+      "dummy_distance": 10,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 520269,
+      "name": "Leyfeed (steals 2 beneficial magic effects)",
+      "kind": "dispel_count",
+      "variant": "steal_base",
+      "label_suffix": "steal_base",
+      "quote": "Feed off the latent magic of an enemy, stealing $s1 beneficial magic effects from them.",
+      "cast_spell": 520269,
+      "target": "dummy",
+      "debuffs": [
+        [
+          1,
+          [
+            1459,
+            21562,
+            1126
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "observe_source": "520269 Effect[0] SPELL_EFFECT_STEAL_BENEFICIAL_BUFF, BasePoints 1 + 1 = 2 ($s1), MiscValue 1 (magic). Three magic buffs (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126) on the dummy; a cast takes exactly 2 of them in each of three trials, a no-cast arm none."
+    },
+    {
+      "spell": 803679,
+      "name": "Resonance Rune (dispels 3 harmful magic effects from allies)",
+      "kind": "dispel_count",
+      "variant": "allies_dispelled",
+      "label_suffix": "allies_dispelled",
+      "quote": "Place an arcane rune on the ground that dispels $s1 harmful magic effects from allies in the radius,",
+      "cast_spell": 803679,
+      "target": "ally",
+      "debuffs": [
+        [
+          1,
+          [
+            118,
+            122,
+            5782,
+            339
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "observe_source": "803679 Effect[1] SPELL_EFFECT_DISPEL on TARGET_UNIT_DEST_AREA_ALLY, BasePoints 2 + 1 = 3 (the tooltip's $s1 reads the first effect, also 3), MiscValue 1 (magic). Four harmful magic effects on the grouped ally (Polymorph 118, Frost Nova 122, Fear 5782, Entangling Roots 339, all Dispel 1); a cast takes exactly 3 in each trial."
+    },
+    {
+      "spell": 803679,
+      "name": "Resonance Rune (purges 3 beneficial magic effects from enemies)",
+      "kind": "dispel_count",
+      "variant": "enemy_purged",
+      "label_suffix": "enemy_purged",
+      "quote": "and purges $s2 beneficial magic effects from enemies.",
+      "cast_spell": 803679,
+      "target": "dummy",
+      "debuffs": [
+        [
+          1,
+          [
+            1459,
+            21562,
+            1126,
+            19740
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "cast",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "observe_source": "803679 Effect[0] SPELL_EFFECT_DISPEL on TARGET_UNIT_DEST_AREA_ENEMY, BasePoints 2 + 1 = 3 ($s2 reads the second effect, also 3), MiscValue 1 (magic). Four beneficial magic buffs on the dummy (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126, Blessing of Might 19740); a cast takes exactly 3 in each trial."
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (a 5 sec tick restores 5% of the maximum mana)",
+      "kind": "metric_delta",
+      "variant": "ally_tick",
+      "label_suffix": "ally_tick",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 653261,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 1257670,
+        "target": "ally",
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 131.0,
+      "after_at_least": 130.0,
+      "after_at_most": 132.0,
+      "tolerance": 0,
+      "wait_ms": 5600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5.0
+      },
+      "observe_source": "1257670 Effect[0] aura 24 PERIODIC_ENERGIZE every 5000 ms, BasePoints 4 + 1 = 5 ($s1% of maximum mana). The ally (a Runemaster, maximum mana 2625: the reference level 60 pool, F-12 notes) is granted the aura by the Water Engraving proc as in ally_grant; the caster's energize total of 1257670 at the ally 5600 ms later is one tick: 5% of 2625 = 131.25, 131 as an integer amount (window 130..132)."
+    },
+    {
+      "spell": 560295,
+      "name": "Etching of the Magi (resource costs reduced by 5%, read on a real cast)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "Enhance an ally, reducing their resource costs by $s2%.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502834
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          560295,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1303,
+      "expected": 1311.5,
+      "after_at_least": 1311,
+      "after_at_most": 1312,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "observe_source": "Elemental Burst 502834 costs ManaCostPercentage 12 of the base mana 1480 (player_class_stats class 32 level 60) = int(177.6) = 177: the caster's mana after one real cast from 1480 is 1303 without the aura (regeneration off). 560295 Effect aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 (all schools), BasePoints -6 + 1 = -5% ($s2): 5% of 177 = 8.85, so the cost is 168 or 169 (rounding of the engine's integer percent) and the mana after the cast 1311 or 1312. The aura is set on the caster for the second phase only (the effect of a real cast of 560295 on its holder)."
+    },
+    {
+      "spell": 561243,
+      "name": "Greater Etching of the Magi (resource costs reduced by 5%, read on a real cast)",
+      "kind": "metric_delta",
+      "variant": "cost_cast",
+      "label_suffix": "cost_cast",
+      "quote": "Enhance all party and raid members, reducing their resource costs by $s2%.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        502834
+      ],
+      "disable_regeneration": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          561243,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1303,
+      "expected": 1311.5,
+      "after_at_least": 1311,
+      "after_at_most": 1312,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "observe_source": "Elemental Burst 502834 costs ManaCostPercentage 12 of the base mana 1480 (player_class_stats class 32 level 60) = int(177.6) = 177: the caster's mana after one real cast from 1480 is 1303 without the aura (regeneration off). 561243 Effect aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 (all schools), BasePoints -6 + 1 = -5% ($s2): 5% of 177 = 8.85, so the cost is 168 or 169 (rounding of the engine's integer percent) and the mana after the cast 1311 or 1312. The aura is set on the caster for the second phase only (the effect of a real cast of 561243 on its holder)."
     }
   ],
   "player_observations": [],
