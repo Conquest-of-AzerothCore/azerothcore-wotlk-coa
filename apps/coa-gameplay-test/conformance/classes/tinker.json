@@ -6272,6 +6272,46 @@
       "wait_ms": 300,
       "expire_ms": 500,
       "observe_source": "503549 Effect[0] aura 344 and Effect[1] aura 345, BasePoints 8 + 1 die, RealPointsPerLevel 0.25: plan C1 states the server amount 20 at level 60; the aura is set on the caster after the control read (the proc itself is the rate claim 56) and its effect amount read."
+    },
+    {
+      "spell": 502561,
+      "name": "Nanobot Reconstruction single target limit",
+      "kind": "single_target",
+      "quote": "can only be sent to 1 target at a time",
+      "observe_source": "502561 aura cast on a first grouped ally then a second must leave only the second."
+    },
+    {
+      "spell": 502561,
+      "name": "Nanobot Reconstruction (survives a hostile Magic dispel)",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "undispellable",
+      "label_suffix": "undispellable",
+      "quote": "cannot be dispelled",
+      "buff_spell": 502561,
+      "buff_source": "Nanobot Reconstruction 502561 itself (Dispel 0 in Spell.dbc, no spell_dbc override)",
+      "control_buff_spell": 48161,
+      "target": "ally",
+      "observe_source": "502561 has Dispel 0 (DISPEL_NONE) in Spell.dbc; Unit::GetDispellableAuraList (Unit.cpp:6834-6873) keeps only auras whose GetDispelMask() meets the dispel mask (Magic = 2 for Dispel Magic 527). A passive hostile striker casts 527 at a grouped ally: control 48161 Power Word: Fortitude (Dispel 1) alone survives 0 of 50 per run; after the real learn of 502561 the ally holds 502561 and 48161 together in each trial: 502561 survives 50 of 50 while 48161 is dispelled in the same trial (0 of 50)."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger single target limit",
+      "kind": "single_target",
+      "quote": "can only be sent to 1 target at a time",
+      "observe_source": "803552 aura cast on a first grouped ally then a second must leave only the second."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger (survives a hostile Magic dispel)",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "undispellable",
+      "label_suffix": "undispellable",
+      "quote": "cannot be dispelled",
+      "buff_spell": 803552,
+      "buff_source": "Nanobot Recharger 803552 itself (Dispel 0 in Spell.dbc, no spell_dbc override)",
+      "control_buff_spell": 48161,
+      "target": "ally",
+      "observe_source": "803552 has Dispel 0 (DISPEL_NONE) in Spell.dbc; Unit::GetDispellableAuraList (Unit.cpp:6834-6873) keeps only auras whose GetDispelMask() meets the dispel mask (Magic = 2 for Dispel Magic 527). A passive hostile striker casts 527 at a grouped ally: control 48161 Power Word: Fortitude (Dispel 1) alone survives 0 of 50 per run; after the real learn of 803552 the ally holds 803552 and 48161 together in each trial: 803552 survives 50 of 50 while 48161 is dispelled in the same trial (0 of 50)."
     }
   ],
   "player_observations": [],
