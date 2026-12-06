@@ -3009,6 +3009,235 @@
       "observe_source": "Same sequence as reset_jets with Mechsuit: Laser Beam 805372 (RecoveryTime 10000): its cooldown reads 0 after Makeshift Dynamite with 807500 learned."
     },
     {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 801389,
+          "delay_ms": 3000,
+          "target": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "gate_spell": 807500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "name": "Sprocket Loaded (second Activate Jets accepted after Makeshift Dynamite)",
+      "variant": "reset_recast",
+      "label_suffix": "reset_recast",
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots on a Makeshift Dynamite cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy, then Activate Jets again 3000 ms later with its cooldown left running (after_trigger_casts reset_cooldown false). With 807500 learned the second Activate Jets is accepted: cast_failure reason 0 (SMSG_CAST_FAILED not sent)."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 801389,
+          "delay_ms": 3000,
+          "target": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "gate_spell": 706632,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801389
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "name": "Sprocket Loaded control (second Activate Jets refused without the passive)",
+      "variant": "reset_recast_control",
+      "label_suffix": "reset_recast_control",
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots on a Makeshift Dynamite cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy, then Activate Jets again 3000 ms later with its cooldown left running (after_trigger_casts reset_cooldown false). Control with an unrelated passive (706632) learned instead: the second cast is refused with SPELL_FAILED_NOT_READY 67 (SharedDefines.h)."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 801389,
+          "delay_ms": 3000,
+          "target": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "gate_spell": 807500,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 801389
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "name": "Sprocket Loaded (second Activate Jets goes off after Makeshift Dynamite)",
+      "variant": "reset_recast_go",
+      "label_suffix": "reset_recast_go",
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots on a Makeshift Dynamite cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy, then Activate Jets again 3000 ms later with its cooldown left running (after_trigger_casts reset_cooldown false). With 807500 learned both Activate Jets casts go off: spell_go_count 801389 reads 2."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 801389,
+          "delay_ms": 3000,
+          "target": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801389,
+            67
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "gate_spell": 706632,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 801389
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "name": "Sprocket Loaded control (only the first Activate Jets goes off without the passive)",
+      "variant": "reset_recast_go_control",
+      "label_suffix": "reset_recast_go_control",
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots on a Makeshift Dynamite cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy, then Activate Jets again 3000 ms later with its cooldown left running (after_trigger_casts reset_cooldown false). Control with 706632 learned instead: only the first Activate Jets goes off, spell_go_count 801389 reads 1."
+    },
+    {
       "spell": 807635,
       "name": "Regeneration Enhancement (20% base mana on entering and every 20 sec inside)",
       "kind": "metric_delta",
