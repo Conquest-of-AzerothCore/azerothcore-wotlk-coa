@@ -2364,6 +2364,176 @@
       "window_ms": 15000,
       "poll_ms": 10,
       "observe_source": "807819 Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000 ms, DurationIndex 29 (12000 ms). Palm Sigil: Arcane 807323 is cast for real with the marker 808089, then Elemental Burst 502838 at the dummy; the ticks of 807819 on the dummy are read as game-time events."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (one_charge)",
+      "kind": "metric_delta",
+      "variant": "one_charge",
+      "label_suffix": "one_charge",
+      "quote": "causing your next instance of direct Magic damage within $d to deal $s1% of the damage dealt as Frost damage",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805381,
+        502838
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2300,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807825,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "W1 (one charge): the sigil 805381 is cast, then two Elemental Burst 502838 hits land on the dummy (the setup Burst and the trigger Burst, 2300 ms apart, inside the 6000 ms window). The helper 807825 hits the dummy exactly once over the two Bursts (before, with one Burst and no sigil: 0)."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (one_charge)",
+      "kind": "metric_delta",
+      "variant": "one_charge",
+      "label_suffix": "one_charge",
+      "quote": "causing your next instance of direct Magic damage within $d to stun a target enemy for $807824d.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805382,
+        502838
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2300,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807824
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "W1 (one charge): the sigil 805382 is cast, then two Elemental Burst 502838 hits land on the dummy 2300 ms apart inside the 6000 ms window. The stun 807824 is cast exactly once (before, one Burst and no sigil: 0)."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (periodic_kept)",
+      "kind": "metric_delta",
+      "variant": "periodic_kept",
+      "label_suffix": "periodic_kept",
+      "quote": "causing your next instance of direct Magic damage within $d to deal $s1% of the damage dealt as Frost damage",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        589,
+        805381
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 3500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807825,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "tolerance": 0.005,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "W7 (periodic damage does not consume): Shadow Word: Pain 589 is applied to the dummy first, its ticks land while the sigil 805381 is up (589 applied 3500 ms before the sigil cast; ticks every 3000 ms), then Elemental Burst 502838: the helper 807825 still copies 30% of the Burst (a consumed sigil would read 0).",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502838,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 589,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 1,
+            "source": "Confirms the periodic damage landed while the sigil was up: Shadow Word: Pain 589 (ticks every 3000 ms from its cast) shows 2 to 4 ticks on the dummy when the Burst has landed, the first of them (6 sec after the cast) 1500 ms after the sigil is on."
+          }
+        ]
+      }
     }
   ],
   "player_observations": [],
