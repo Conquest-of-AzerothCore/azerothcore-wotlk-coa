@@ -16843,6 +16843,1382 @@
       "expire_ms": 19000,
       "void_on_cast_failure": true,
       "observe_source": "803736 AttributesEx6 0x100 SPELL_ATTR6_DO_NOT_CHAIN_TO_CROWD_CONTROLLED_TARGETS, Effect[0..2] TargetA 6 with EffectChainTarget 25, DmgClass 2 (Spell.dbc): SpellInfo::CheckTarget (SpellInfo.cpp:2138) refuses an implicit (chain) target with UNIT_STATE_CONTROLLED; the melee chain jumps 10 yd (Spell.cpp:2220). 705579 and 803736 learned throughout (gate_timing start learns the trigger); each phase casts Runeblade 573447 three times at the dummy (3 stacks of 572358 arm the transform as in play, claim 197) and then 803736 at the dummy, with area1 1 yd behind it. Control: area1 free, the chain hits it once (count 1). Treatment: Stun 2880 (aura 12 MOD_STUN, 10000 ms) set on area1 by the caster; the cumulative count stays 1 (2 would mean the stunned enemy was chained). The 19000 ms between phases lets the 3 Runeblade charges (6 s recharge) come back."
+    },
+    {
+      "spell": 807204,
+      "name": "Runic Invocation (Hoarfrost periodic damage can critically strike)",
+      "kind": "metric_delta",
+      "variant": "periodic_crit",
+      "label_suffix": "periodic_crit",
+      "quote": "Increases the critical strike chance of Hoarfrost by $s1% and allows its periodic damage to critically strike.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807204 Effect[1] aura 286 ABILITY_PERIODIC_CRIT on Hoarfrost 572737 (SpellFamilyFlags[0] 0x800000, M-7-2); CalcPeriodicCritChance gives a periodic tick a crit roll only with such an aura. Melee crit forced (melee_crit_rating fixture, spell crit untouched), 823764 on the caster. One real Hoarfrost at the dummy 5 yd in front (3 ticks at 0, 3, 6 s, read 7000 ms later): critical periodic 572737 ticks without 807204 (before arm) and with 807204 learned between the arms (after arm).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ],
+      "gate_spell": 807204,
+      "force_crit": "melee"
+    },
+    {
+      "spell": 712308,
+      "name": "Leyfrost (a critical Hoarfrost tick gives the 15 sec Frozen-treatment aura)",
+      "kind": "metric_delta",
+      "variant": "crit_tick_aura",
+      "label_suffix": "crit_tick_aura",
+      "quote": "Critical strikes with Hoarfrost now cause your next spell within $712464d to cast as if the target were Frozen.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 712464
+      },
+      "before_expected": 0,
+      "expected": 14500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712308 proc 712464 (spell_proc row rev_20260927_53: a critical Hoarfrost periodic tick casts Leyfrost 712464 on the caster, DurationIndex 8 = 15000 ms, $712464d). Runic Invocation 807204 (learned in both arms) lets Hoarfrost ticks crit, melee crit forced, 823764 on the caster. One real Hoarfrost at the dummy 5 yd in front; the remaining time of 712464 on the caster read 500 ms after the cast (first tick at the apply): 0 without 712308 (before arm), 14000-15000 with it learned between the arms.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        572737,
+        807204
+      ],
+      "force_crit": "melee",
+      "after_at_least": 14000,
+      "after_at_most": 15000
+    },
+    {
+      "spell": 807838,
+      "name": "Runic Tattoos: Frost (melee attackers are slowed)",
+      "kind": "metric_delta",
+      "variant": "thorns_slow",
+      "label_suffix": "thorns_slow",
+      "quote": "and causing melee and ranged attacks against you to slow the attackers movement speed and attack speed by $707731s1% for $707731d.",
+      "trigger_spell": 807838,
+      "target": "caster",
+      "measure_actor": "striker",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 707731
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807838 Effect[1] aura 42 PROC_TRIGGER_SPELL 707731 (Runic Tattoos: Frost, ProcChance 100; 707731 Effect[0] aura 192 MOD_MELEE_RANGED_HASTE and Effect[1] aura 33 MOD_DECREASE_SPEED on the attacker, BasePoints -21 + 1 = -20%, DurationIndex 31 = 8000 ms). Tattoo 807838 cast on the caster; an armed striker (entry 94, hit bonus) then melees the caster, dodge and parry 0, 3000 ms; 707731 read on the striker. Before the cast: no tattoo, no aura.",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0
+      }
+    },
+    {
+      "spell": 807838,
+      "name": "Runic Tattoos: Frost (the slow lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "thorns_slow_duration",
+      "label_suffix": "thorns_slow_duration",
+      "quote": "and causing melee and ranged attacks against you to slow the attackers movement speed and attack speed by $707731s1% for $707731d.",
+      "trigger_spell": 807838,
+      "target": "caster",
+      "measure_actor": "striker",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 707731
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807838 Effect[1] aura 42 PROC_TRIGGER_SPELL 707731 (Runic Tattoos: Frost, ProcChance 100; 707731 Effect[0] aura 192 MOD_MELEE_RANGED_HASTE and Effect[1] aura 33 MOD_DECREASE_SPEED on the attacker, BasePoints -21 + 1 = -20%, DurationIndex 31 = 8000 ms). Tattoo 807838 cast on the caster; an armed striker (entry 94, hit bonus) then melees the caster, dodge and parry 0, 3000 ms; 707731 read on the striker. Before the cast: no tattoo, no aura.",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0
+      },
+      "after_at_least": 6500,
+      "after_at_most": 8000
+    },
+    {
+      "spell": 803225,
+      "name": "Frigid Fusion (only the damage dealt inside the 6 s duration is accumulated)",
+      "kind": "metric_delta",
+      "variant": "fusion_window",
+      "label_suffix": "fusion_window",
+      "quote": "Accumulate $?s707654[30%][20%] of your damage dealt to the target over $d.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572338,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2536.1,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Real Frigid Blast 502858 at the dummy applies Frigid Fusion 803225 (DurationIndex 32 = 6000 ms, Effect[1] aura 69 MiscValueB 20; AscensionRunemasterBrand.cpp aura_ascension_runemaster_frigid_fusion casts 572338 on expiry with the accumulated damage x (20% + the Frigid Elements 707654 Effect[2] amount 10 when learned)). Elemental Burst 502834 at 20000 spell power is the known probe hit (landed hit 12680.6 +-28, level-60 design of p16: 392 + die mean 20 + 0.05 x 239 AP + 0.55 x 20000, times 1.11 for 887020 e0); 823764 and 984954 on the caster. Release read 11000 ms after the cast: spell_damage_total of 572338. Two probes: one at 5000 ms (inside the window) and one at 6800 ms (after the expiry at 6000 ms): the release is 20% of one probe, not of two (2536.1 against 5072).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 5000,
+          "target": "dummy"
+        },
+        {
+          "spell": 502834,
+          "delay_ms": 6800,
+          "target": "dummy"
+        }
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 2530.1,
+      "after_at_most": 2542.1,
+      "learn": [
+        502858,
+        502834
+      ]
+    },
+    {
+      "spell": 803225,
+      "name": "Frigid Fusion (30% with Frigid Elements)",
+      "kind": "metric_delta",
+      "variant": "fusion_elements",
+      "label_suffix": "fusion_elements",
+      "quote": "Accumulate $?s707654[30%][20%] of your damage dealt to the target over $d.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572338,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3804.2,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Real Frigid Blast 502858 at the dummy applies Frigid Fusion 803225 (DurationIndex 32 = 6000 ms, Effect[1] aura 69 MiscValueB 20; AscensionRunemasterBrand.cpp aura_ascension_runemaster_frigid_fusion casts 572338 on expiry with the accumulated damage x (20% + the Frigid Elements 707654 Effect[2] amount 10 when learned)). Elemental Burst 502834 at 20000 spell power is the known probe hit (landed hit 12680.6 +-28, level-60 design of p16: 392 + die mean 20 + 0.05 x 239 AP + 0.55 x 20000, times 1.11 for 887020 e0); 823764 and 984954 on the caster. Release read 11000 ms after the cast: spell_damage_total of 572338. Frigid Elements 707654 learned in both arms; the probe at 4000 ms (2500 ms was refused SPELL_IN_PROGRESS with the talent learned).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 4000,
+          "target": "dummy"
+        }
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 3795.2,
+      "after_at_most": 3813.2,
+      "learn": [
+        502858,
+        502834,
+        707654
+      ]
+    },
+    {
+      "spell": 502628,
+      "name": "Smolder (landed hit: weapon damage and the flat Fire Damage)",
+      "kind": "metric_delta",
+      "variant": "landed_hit",
+      "label_suffix": "landed_hit",
+      "quote": "Ignite your blade and strike an enemy, dealing $s3% Weapon Damage plus ${$m1+0} Fire Damage.",
+      "trigger_spell": 502628,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502628,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 752.6,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502628 Smolder (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG BasePoints 328 + 1, die 22 (329..350, mean 339.5, $m1), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 139 + 1 = 140% ($s3), the normalized effect before the percent effect: the engine applies the percent to the weapon damage plus the flat bonus (SpellEffects.cpp 'Sequence is important', hits.py script_flat_then_percent_model, tests test_hits.py). Riftblade 2529 main hand 73.62-103.34 (mean 88.48), normalized speed 3.3, attack power 239 of the reference stats: AP bonus 239/14 x 3.3 = 56.3; (88.48 + 56.3 + 339.5) x 1.4 x 1.11 (887020 e0, PvE) = 752.6, window +-42 (weapon roll and die). The tooltip arithmetic (140% of the weapon damage plus the flat Fire Damage unscaled) would read 601.9: text/DBC divergence recorded as text-align, the server follows the DBC effect order. 823764 (no partial resist), 984954 and 64481 (no spell or melee crit) on the caster; one real Smolder at the dummy 5 yd in front, Riftblade.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502628
+      ],
+      "after_at_least": 710.6,
+      "after_at_most": 794.6
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (each strike deals the scaled Weapon Damage as Nature damage, largest strike)",
+      "kind": "metric_delta",
+      "variant": "creature_strike_max",
+      "label_suffix": "creature_strike_max",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 241.11816428571433,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against the dummy (a creature): x1.11 (class tuning aura 887020 e0, PvE).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 216.4,
+      "after_at_most": 265.9,
+      "dummy_distance": 5
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (five strikes over the 2 sec)",
+      "kind": "metric_delta",
+      "variant": "creature_strike_count",
+      "label_suffix": "creature_strike_count",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5.0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against the dummy (a creature): x1.11 (class tuning aura 887020 e0, PvE).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 5,
+      "after_at_most": 5,
+      "dummy_distance": 5
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (80% damage versus players, largest strike)",
+      "kind": "metric_delta",
+      "variant": "players_strike_max",
+      "label_suffix": "players_strike_max",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 645437,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 65.16707142857143,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 58.5,
+      "after_at_most": 71.9,
+      "enemy_player_race": 2
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (80% damage versus players, smallest strike)",
+      "kind": "metric_delta",
+      "variant": "players_strike_min",
+      "label_suffix": "players_strike_min",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 645437,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 65.16707142857143,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 58.5,
+      "after_at_most": 71.9,
+      "enemy_player_race": 2
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (80% damage versus players, five strikes)",
+      "kind": "metric_delta",
+      "variant": "players_total",
+      "label_suffix": "players_total",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 645437,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 325.83535714285716,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 292.4,
+      "after_at_most": 359.3,
+      "enemy_player_race": 2
+    },
+    {
+      "spell": 801086,
+      "name": "Convergence (the next 10 Weapon Engravings deal the additional damage)",
+      "kind": "metric_delta",
+      "variant": "ten_bonus_hits",
+      "label_suffix": "ten_bonus_hits",
+      "quote": "the next 10 Weapon Engravings you trigger will now deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage.",
+      "trigger_spell": 801086,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560241,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801086 Convergence (spell_proc row rev_20260930_77: ProcFlags 0x10000, family 38 mask0 0x20000, phase hit, Charges 10; aura_ascension_runemaster_convergence limits the proc to the six engraving payloads 653210 653261 653217 653263 653272 653226 hitting a hostile target) casts 560241 (Effect[0] SCHOOL_DAMAGE, DmgClass magic) on each engraving it consumes a charge of. One real Convergence 801086 on the caster, then twelve real casts of the Earth engraving payload 653272 at the dummy (the first 1700 ms after the cast, then 1050 ms apart (the 1000 ms global cooldown of the payload): the harness waits each delay after the previous step, 10 yd, no engraving held so no proc roll of its own; each payload is one engraving trigger): 560241 hits on the dummy read 1200 ms after the last payload cast (14.5 s after the Convergence cast, inside its 15 s): exactly 10 of the 12 triggers, and the 12 payload hits all landed (second entry). 823764 and 984954 on the caster. 0 before the cast. Read: the count of 560241 hits.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653272
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 653272,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        }
+      ],
+      "after_at_least": 10,
+      "after_at_most": 10
+    },
+    {
+      "spell": 801086,
+      "name": "Convergence (twelve engraving triggers land, ten of them carry the bonus)",
+      "kind": "metric_delta",
+      "variant": "twelve_triggers",
+      "label_suffix": "twelve_triggers",
+      "quote": "the next 10 Weapon Engravings you trigger will now deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage.",
+      "trigger_spell": 801086,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653272,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801086 Convergence (spell_proc row rev_20260930_77: ProcFlags 0x10000, family 38 mask0 0x20000, phase hit, Charges 10; aura_ascension_runemaster_convergence limits the proc to the six engraving payloads 653210 653261 653217 653263 653272 653226 hitting a hostile target) casts 560241 (Effect[0] SCHOOL_DAMAGE, DmgClass magic) on each engraving it consumes a charge of. One real Convergence 801086 on the caster, then twelve real casts of the Earth engraving payload 653272 at the dummy (the first 1700 ms after the cast, then 1050 ms apart (the 1000 ms global cooldown of the payload): the harness waits each delay after the previous step, 10 yd, no engraving held so no proc roll of its own; each payload is one engraving trigger): 560241 hits on the dummy read 1200 ms after the last payload cast (14.5 s after the Convergence cast, inside its 15 s): exactly 10 of the 12 triggers, and the 12 payload hits all landed (second entry). 823764 and 984954 on the caster. 0 before the cast. Read: the count of 653272 hits.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653272
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 653272,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        }
+      ],
+      "after_at_least": 12,
+      "after_at_most": 12
+    },
+    {
+      "spell": 712334,
+      "name": "Fist of the Ancients (smashes an enemy and 1 nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "two_targets",
+      "label_suffix": "two_targets",
+      "quote": "Smash an enemy and 1 nearby enemy with your rune-engraved fists,",
+      "trigger_spell": 712334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 712334,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712334 Fist of the Ancients (Spell.dbc): Effect[0] SCHOOL_DAMAGE, EffectChainTarget[0] 2 and MaxAffectedTargets 2 (the enemy and 1 nearby enemy); damage class melee, off-hand weapon required (dual wield Engravement set). Three enemies: the dummy 5 yd in front and two area dummies 3 yd from the caster; one real Fist of the Ancients at the dummy; the hits of 712334 summed over the three read 1500 ms later: 2 (a third enemy is not struck), 0 before the cast. 823764, 984954 and 64481 on the caster (no resist, no spell or melee crit).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        712334
+      ],
+      "weapon_set": "Engravement",
+      "area_dummies": [
+        3,
+        3
+      ],
+      "area_sum": true
+    },
+    {
+      "spell": 712334,
+      "name": "Fist of the Ancients (the engraving chance bonus lasts 5 sec)",
+      "kind": "metric_delta",
+      "variant": "chance_duration",
+      "label_suffix": "chance_duration",
+      "quote": "$?s567233[ Upon cast, your chance to trigger your Weapon Engravings is increased by $712403s1% for $/1000;567233s1 sec.][]",
+      "trigger_spell": 712334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 712403
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712334 Effect[1] TRIGGER_SPELL 712403 (Effect[0] apply aura on the caster, MiscValue 18 = SPELLMOD_CHANCE_OF_SUCCESS, BasePoints 19 + 1 = +20 ($712403s1), SpellClassMask[0] 0x40000000); its duration comes from Uncovered Engravings 567233 (Effect[0] SPELLMOD_DURATION flat, BasePoints 4999 + 1 = 5000 ms, class mask [2] 1024 which 712403 SpellFamilyFlags[2] 33792 carries; $/1000;567233s1 = 5 sec). The claim text is shown only with 567233 ($?s567233): the talent is the gate spell, learned between the arms, so the before arm has no aura. One real Fist of the Ancients at the dummy 5 yd in front (dual wield Engravement set); the aura read on the caster 500 ms after the cast.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        712334
+      ],
+      "weapon_set": "Engravement",
+      "gate_spell": 567233,
+      "after_at_least": 4000,
+      "after_at_most": 5000
+    },
+    {
+      "spell": 712334,
+      "name": "Fist of the Ancients (the engraving chance is increased by 20%)",
+      "kind": "metric_delta",
+      "variant": "chance_amount",
+      "label_suffix": "chance_amount",
+      "quote": "$?s567233[ Upon cast, your chance to trigger your Weapon Engravings is increased by $712403s1% for $/1000;567233s1 sec.][]",
+      "trigger_spell": 712334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 712403,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712334 Effect[1] TRIGGER_SPELL 712403 (Effect[0] apply aura on the caster, MiscValue 18 = SPELLMOD_CHANCE_OF_SUCCESS, BasePoints 19 + 1 = +20 ($712403s1), SpellClassMask[0] 0x40000000); its duration comes from Uncovered Engravings 567233 (Effect[0] SPELLMOD_DURATION flat, BasePoints 4999 + 1 = 5000 ms, class mask [2] 1024 which 712403 SpellFamilyFlags[2] 33792 carries; $/1000;567233s1 = 5 sec). The claim text is shown only with 567233 ($?s567233): the talent is the gate spell, learned between the arms, so the before arm has no aura. One real Fist of the Ancients at the dummy 5 yd in front (dual wield Engravement set); the aura read on the caster 500 ms after the cast.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        712334
+      ],
+      "weapon_set": "Engravement",
+      "gate_spell": 567233
+    },
+    {
+      "spell": 653210,
+      "name": "Weapon Engraving: Fire (additional applications do not refresh Firebrand)",
+      "kind": "metric_delta",
+      "variant": "no_refresh",
+      "label_suffix": "no_refresh",
+      "quote": "Additional applications do not refresh its duration.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653210
+      },
+      "before_expected": 0,
+      "expected": 1200,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Firebrand (Spell.dbc): DurationIndex 27 = 3000 ms, StackAmount 100. Fire Engraving 653211 held on the caster (phase aura), its proc roll forced to 100% (forced_roll on 653211, the spell-mod mutant fixture). Two real Runeblade casts 573447 (instant, one charge each) at the dummy, the second 1500 ms after the first: the first proc applies Firebrand, the second adds a stack with no duration refresh (aura_ascension_runemaster_fire_engraving: ModStackAmount and the old duration restored). Read 200 ms after the second cast, 1700-1900 ms after the first application: a refresh would read about 2800 ms remaining, no refresh about 1100-1300. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653211,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "forced_roll": {
+        "talent": 653211,
+        "forced_percent": 1000
+      },
+      "after_at_least": 800,
+      "after_at_most": 1600
+    },
+    {
+      "spell": 653210,
+      "name": "Weapon Engraving: Fire (additional applications add a stack)",
+      "kind": "metric_delta",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "Additional applications do not refresh its duration.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653210
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Firebrand (Spell.dbc): DurationIndex 27 = 3000 ms, StackAmount 100. Fire Engraving 653211 held on the caster (phase aura), its proc roll forced to 100% (forced_roll on 653211, the spell-mod mutant fixture). Two real Runeblade casts 573447 (instant, one charge each) at the dummy, the second 1500 ms after the first: the first proc applies Firebrand, the second adds a stack with no duration refresh (aura_ascension_runemaster_fire_engraving: ModStackAmount and the old duration restored). Read 200 ms after the second cast, 1700-1900 ms after the first application: a refresh would read about 2800 ms remaining, no refresh about 1100-1300. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653211,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "forced_roll": {
+        "talent": 653211,
+        "forced_percent": 1000
+      },
+      "after_at_least": 2,
+      "after_at_most": 2
+    },
+    {
+      "spell": 653266,
+      "name": "Weapon Engraving: Ice (each trigger applies one stack of Icebound Momentum)",
+      "kind": "metric_delta",
+      "variant": "two_triggers_stacks",
+      "label_suffix": "two_triggers_stacks",
+      "quote": "Each trigger can apply one stack of Icebound Momentum.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 712490
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653264 Ice Engraving: runemaster_ice_engraving_hits (AscensionRunemasterTalentProcs.cpp) casts the slow and one Icebound Momentum 712490 on the target of each landed damaging 653217 hit while the Ice Engraving proc aura 653266 is held. 653266 held (phase aura) with its 40% roll forced to 100% (forced_roll on 653266, the spell-mod mutant fixture): one real cast of the payload 653217 at the dummy 10 yd away is itself direct damage that rolls the proc once (the proc's own hit does not roll again), so exactly two 653217 hits land (entry two_triggers_hits) and the dummy carries exactly two stacks of 712490 (entry two_triggers_stacks), one per trigger, read 1500 ms later. 823764 and 984954 on the caster.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653217
+      ],
+      "forced_roll": {
+        "talent": 653266,
+        "forced_percent": 1000
+      }
+    },
+    {
+      "spell": 653266,
+      "name": "Weapon Engraving: Ice (two triggers land two payload hits)",
+      "kind": "metric_delta",
+      "variant": "two_triggers_hits",
+      "label_suffix": "two_triggers_hits",
+      "quote": "Each trigger can apply one stack of Icebound Momentum.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653217,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653264 Ice Engraving: runemaster_ice_engraving_hits (AscensionRunemasterTalentProcs.cpp) casts the slow and one Icebound Momentum 712490 on the target of each landed damaging 653217 hit while the Ice Engraving proc aura 653266 is held. 653266 held (phase aura) with its 40% roll forced to 100% (forced_roll on 653266, the spell-mod mutant fixture): one real cast of the payload 653217 at the dummy 10 yd away is itself direct damage that rolls the proc once (the proc's own hit does not roll again), so exactly two 653217 hits land (entry two_triggers_hits) and the dummy carries exactly two stacks of 712490 (entry two_triggers_stacks), one per trigger, read 1500 ms later. 823764 and 984954 on the caster.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653217
+      ],
+      "forced_roll": {
+        "talent": 653266,
+        "forced_percent": 1000
+      }
+    },
+    {
+      "spell": 712490,
+      "name": "Icebound Momentum (1% additional Frost damage per stack, 8 stacks)",
+      "kind": "metric_delta",
+      "variant": "per_stack_damage",
+      "label_suffix": "per_stack_damage",
+      "quote": "The Runemaster deals $s1% additional damage per stack as Frost damage.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712491,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1014.4,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712490 Icebound Momentum (Spell.dbc): Effect[0] aura (script aura_ascension_runemaster_icebound_momentum) BasePoints 0 + 1 = 1 ($s1), StackAmount 8; each damaging hit of the Runemaster on the afflicted enemy casts 712491 for amount (1 per stack) % of the damage (AscensionRunemasterTalentProcs.cpp CopyDamage). 8 stacks set on the dummy by the caster (phase aura); one real Elemental Burst 502834 at 20000 spell power is the known probe hit (landed hit 12680.6 +-28, level-60 design of p16); the Frost damage 712491 on the dummy read 1500 ms after the cast: 8 x 1% = 8% of the probe = 1014.4 +-4 (the Frigid Fusion read showed no further done factor on a script-cast damage spell); 823764 and 984954 on the caster. 0 before the cast.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712490,
+          8,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502834
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 1010.4,
+      "after_at_most": 1018.4
+    },
+    {
+      "spell": 653223,
+      "name": "Air Engraving (the replicated damage ignores armor)",
+      "kind": "metric_delta",
+      "variant": "replica_armor",
+      "label_suffix": "replica_armor",
+      "quote": "Replicated damage ignores armor.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653226,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 138.4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653225 Air Engraving proc aura held on the caster (phase aura), its 15% roll forced to 100% (forced_roll on 653225); one real Runeblade 573447 at the dummy 5 yd in front (landed hit 461.4 +-3 at 0 spell power: p50 arithmetic (344 + 71.7) x 1.11 with 984954 and 64481, no crit) makes the proc copy 30% ($s of 653225 Effect[0] BasePoints 29 + 1) of the damage dealt as 653226 (aura_ascension_runemaster_air_engraving.CopyDamage, int(461 x 30 / 100) = 138): the replica, school Normal+Nature, carries SPELL_ATTR0_CU_IGNORE_ARMOR and ignores caster modifiers (AscensionRunemasterDamageModifiers.cpp), so it reads 138 whatever the target's armor. 823764 on the caster.  Read: the 653226 damage on the dummy (window 135-142 = 30% of the Runeblade hit 448-473 truncated).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653225,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "forced_roll": {
+        "talent": 653225,
+        "forced_percent": 1000
+      },
+      "after_at_least": 135,
+      "after_at_most": 142
+    },
+    {
+      "spell": 653223,
+      "name": "Air Engraving (the dummy that takes the replica has armor)",
+      "kind": "metric_delta",
+      "variant": "dummy_armor",
+      "label_suffix": "dummy_armor",
+      "quote": "Replicated damage ignores armor.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 528,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653225 Air Engraving proc aura held on the caster (phase aura), its 15% roll forced to 100% (forced_roll on 653225); one real Runeblade 573447 at the dummy 5 yd in front (landed hit 461.4 +-3 at 0 spell power: p50 arithmetic (344 + 71.7) x 1.11 with 984954 and 64481, no crit) makes the proc copy 30% ($s of 653225 Effect[0] BasePoints 29 + 1) of the damage dealt as 653226 (aura_ascension_runemaster_air_engraving.CopyDamage, int(461 x 30 / 100) = 138): the replica, school Normal+Nature, carries SPELL_ATTR0_CU_IGNORE_ARMOR and ignores caster modifiers (AscensionRunemasterDamageModifiers.cpp), so it reads 138 whatever the target's armor. 823764 on the caster.  Control read of the dummy's armor (528, diag p72): without IGNORE_ARMOR a Normal-school hit of 138 would lose about 9% (about 126), under the 135 floor of the replica entry.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653225,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "forced_roll": {
+        "talent": 653225,
+        "forced_percent": 1000
+      },
+      "after_at_least": 528,
+      "after_at_most": 528
     }
   ],
   "player_observations": [],
