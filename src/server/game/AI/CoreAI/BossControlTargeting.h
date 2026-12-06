@@ -14,14 +14,15 @@ class SpellInfo;
 // tanks and healers from their targets (except the splash of Doctor Theolen Krastinov's Ghoulish Potion), and a boss
 // does not start one aimed at itself unless another player qualifies.
 // A boss can replace these rules, or limit them to some dungeon modes (DungeonMode.h), with SetRules: Archmage
-// Arugal's curses take tanks and healers but never a player who fights him alone, for example.
+// Arugal's curses take any player, except in Manastorm, where they take nobody, for example.
 namespace BossControl
 {
     enum RuleFlags : uint8
     {
         RULE_SPARE_TANKS_AND_HEALERS = 0x01,
         RULE_SPARE_LONE_PLAYER = 0x02,
-        RULE_ALL = RULE_SPARE_TANKS_AND_HEALERS | RULE_SPARE_LONE_PLAYER,
+        RULE_SPARE_EVERY_PLAYER = 0x04,
+        RULE_ALL = RULE_SPARE_TANKS_AND_HEALERS | RULE_SPARE_LONE_PLAYER | RULE_SPARE_EVERY_PLAYER,
     };
 
     struct Rules

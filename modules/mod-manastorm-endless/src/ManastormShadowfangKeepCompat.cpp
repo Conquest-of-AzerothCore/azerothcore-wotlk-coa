@@ -2,6 +2,7 @@
 #include "ManastormMgr.h"
 
 #include "Creature.h"
+#include "DungeonMode.h"
 #include "Map.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -57,9 +58,32 @@ namespace
                 SPELL_AURA_MOD_CHARM, AURA_EFFECT_HANDLE_REAL);
         }
     };
+
+    class manastorm_arugal_stays_at_his_desk : public UnitScript
+    {
+    public:
+        manastorm_arugal_stays_at_his_desk()
+            : UnitScript("manastorm_arugal_stays_at_his_desk", true, {UNITHOOK_ON_UNIT_ENTER_COMBAT})
+        {
+        }
+
+        void OnUnitEnterCombat(Unit* unit, Unit* /*victim*/) override
+        {
+            Creature* boss = unit->ToCreature();
+            if (!boss || boss->GetEntry() != NPC_ARCHMAGE_ARUGAL || !ManastormModuleConfig::Enabled())
+                return;
+
+            if (DungeonMode::Of(boss->GetMap()) != DungeonMode::Manastorm)
+                return;
+
+            if (SmartAI* smartAI = CAST_AI(SmartAI, boss->AI()))
+                smartAI->SetCombatMovement(false, true);
+        }
+    };
 }
 
 void AddSC_manastorm_shadowfang_keep_compat()
 {
     RegisterSpellScript(spell_manastorm_arugals_curse);
+    new manastorm_arugal_stays_at_his_desk();
 }

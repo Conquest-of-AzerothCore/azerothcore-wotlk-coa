@@ -143,8 +143,9 @@ not reach the others:
 
 <!-- coderabbit-ai-generated-section:v1:db1c44744d739621d46f9cecfcd56a5234b2b6b02e7565d0e959f75258808cd5 -->
 
-`coa_dungeon_boss_control.rules` is 1 to spare tanks and healers, 2 to spare a player who fights the boss alone, 3 for
-both. A boss without a `coa_dungeon_boss_control` row spares tanks and healers on every mode.
+`coa_dungeon_boss_control.rules` is a mask: 1 spares tanks and healers, 2 spares a player who fights the boss alone, 4
+spares every player, and 3 is both 1 and 2. A boss without a `coa_dungeon_boss_control` row spares tanks and
+healers on every mode.
 
 A spell reach row for every mode changes the spell when spells load. A row for some modes keeps the shorter maximum
 for each target type on the spell so creature AI casts from close enough everywhere. A widening row applies its
