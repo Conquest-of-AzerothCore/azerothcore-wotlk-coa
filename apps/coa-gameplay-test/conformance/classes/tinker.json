@@ -6204,6 +6204,213 @@
         ]
       },
       "observe_source": "707237 Flamethrowing tooltip: Bomb Toss makes the Sentry Turret (50046) deal 707238 Fire damage to the target. A Bomb Toss with the turret up and 707237 unlearned (before) makes 0 casts of 707238 (spell go packets by the turret, which also counts a missed ranged hit); one with 707237 learned makes 1."
+    },
+    {
+      "spell": 803074,
+      "kind": "metric_delta",
+      "variant": "mine_targets",
+      "label_suffix": "mine_targets",
+      "name": "Gazlowe's Wisdom (Shrapnel Mine blast hits up to 5 enemies)",
+      "quote": "You now spawn $850020s1 Shrapnel Mines under your target when Sticky Bomb explodes.",
+      "trigger_spell": 801798,
+      "gate_spell": 803074,
+      "learn": [
+        706647,
+        801798
+      ],
+      "setup_casts": [
+        706647
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "target": "dummy",
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 706648,
+        "entry": 50600
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ],
+          [
+            801798,
+            22
+          ]
+        ]
+      },
+      "observe_source": "Shrapnel Mine 706647 (embedded in the 803074 tooltip, mine 50600 one yard in front of the caster), Remote Detonation 801798: 706648 MaxAffectedTargets 5, radius index 13 = 10 yd. Six dummies stand within 10 yd of the mine; the mine casts 706648 once per struck enemy, so the spell go count of entry 50600 reads 5 (0 before the mine exists)."
+    },
+    {
+      "spell": 707249,
+      "kind": "metric_delta",
+      "variant": "boom_granted",
+      "label_suffix": "boom_granted",
+      "name": "Boomshot (the 4th Scrap Shot grants BOOM!)",
+      "quote": "Every 4th Scrap Shot now causes your next Scrap Shot within $707250d to deal $707250s1% increased damage.",
+      "trigger_spell": 500549,
+      "gate_spell": 707249,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy",
+          "in_before": true
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707250
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707249 Boomshot tooltip: every 4th Scrap Shot grants BOOM! 707250 (15 s). Four real Scrap Shots with 707249 unlearned leave no 707250 (0); with 707249 learned the aura is present after the 4th shot (1)."
+    },
+    {
+      "spell": 707249,
+      "kind": "hit_ratio",
+      "variant": "boom_bonus",
+      "label_suffix": "boom_bonus",
+      "name": "Boomshot (BOOM! makes the next Scrap Shot deal 25% more)",
+      "quote": "Every 4th Scrap Shot now causes your next Scrap Shot within $707250d to deal $707250s1% increased damage.",
+      "expected": 1.25,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            707250,
+            1
+          ]
+        ]
+      },
+      "expected_source": "707250 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($707250s1), granted by 707249; the BOOM! aura is set on the caster in the treatment arm before each Scrap Shot 500549, spell penetration 823764 in both arms.",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707249,
+      "kind": "hit_ratio",
+      "variant": "boom_spent",
+      "label_suffix": "boom_spent",
+      "name": "Boomshot (BOOM! is spent by the next Scrap Shot)",
+      "quote": "Every 4th Scrap Shot now causes your next Scrap Shot within $707250d to deal $707250s1% increased damage.",
+      "expected": 1.125,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500549
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            707250,
+            1
+          ]
+        ],
+        "casts": [
+          500549
+        ]
+      },
+      "expected_source": "707250 is consumed by the next Scrap Shot (TinkerFinite, one use): with the BOOM! aura set on the caster, a first Scrap Shot spends it and the second deals the unchanged damage; the judged mean covers both hits of the trial: (1.25 + 1.00) / 2 = 1.125, against 1.25 if the aura were not spent.",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
