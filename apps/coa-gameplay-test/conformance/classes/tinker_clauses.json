@@ -262,16 +262,25 @@
   {
     "spell": 502564,
     "clause": "$?s92141[Generates 10 Scrap][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "502564 behaviour_metric_delta scrap_10"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 502564,
     "clause": "Throw a bomb that sticks to the enemy for $d.",
     "labels": [
-      "502564 aura_duration_ms #0"
+      "502564 behaviour_metric_delta sticky_lasts",
+      "502564 behaviour_metric_delta sticky_remaining"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 502564,
@@ -307,8 +316,13 @@
   {
     "spell": 500236,
     "clause": "Launch 3 Deathballs in a line, increasing in speed the further they travel.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500236 behaviour_metric_delta three_deathballs"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 500236,
@@ -330,9 +344,12 @@
     "spell": 500239,
     "clause": "Build a Sentry Turret for $d that shoots bullets at enemies,",
     "labels": [
-      "500239 aura_duration_ms #0"
+      "500239 behaviour_metric_delta sentry_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 500239,
@@ -345,26 +362,46 @@
   {
     "spell": 500239,
     "clause": "Activate again to deconstruct your Sentry Turret.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500239 behaviour_metric_delta deconstruct"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 500239,
     "clause": "Can only have 1 Sentry Turret up at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500239 behaviour_metric_delta deconstruct"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p16"
   },
   {
     "spell": 500241,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500241 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500241,
     "clause": "30 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500241 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500241,
@@ -426,8 +463,13 @@
   {
     "spell": 500561,
     "clause": "$?s92141[Generates 3 Scrap\r\n][]Shoot an enemy with scrap debris,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500561 behaviour_metric_delta scrap_3"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 500561,
@@ -548,10 +590,12 @@
     "spell": 503534,
     "clause": "and spell power by ${$503549m1} for $503549d,",
     "labels": [
-      "503534 effect_value 503549e0 #1",
-      "503534 spell_duration 503549 #2"
+      "503534 behaviour_metric_delta creator_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p21"
   },
   {
     "spell": 503534,
@@ -1863,8 +1907,13 @@
   {
     "spell": 704107,
     "clause": "Your Spanner Smash will now apply Concussion to the target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704107 behaviour_metric_delta concussion"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 704107,
@@ -2051,8 +2100,13 @@
   {
     "spell": 705810,
     "clause": "Falling below 35% health now refreshes all charges of Rocket Boots.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705810 behaviour_metric_delta refresh_charges"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 705810,
@@ -2321,40 +2375,56 @@
     "spell": 706904,
     "clause": "Build a Repulsion Unit that periodically knocks nearby enemies back every 5 sec for $d.",
     "labels": [
-      "706904 aura_duration_ms #0"
+      "706904 behaviour_metric_delta repulsion_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 707104,
     "clause": "Create a macro-gravity zone at target location for $d.",
     "labels": [
-      "707104 aura_duration_ms #0"
+      "707104 behaviour_metric_delta zone_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 707104,
     "clause": "Enemies within the zone have their movement speed slowed by $s1%",
     "labels": [
-      "707104 effect_value e0 #1",
-      "707104 aura_amount e0 #1"
+      "707104 behaviour_metric_delta zone_slow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 707104,
     "clause": "and gain 1 stack of Macro-Gravity every $t2 sec.",
     "labels": [
-      "707104 aura_amplitude_ms #2"
+      "707104 behaviour_metric_delta zone_stack_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 707104,
     "clause": "At 6 stacks,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712289 behaviour_metric_delta zone_stun_at_six"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 707104,
@@ -2999,9 +3069,12 @@
     "spell": 801718,
     "clause": "Place down a Blast Mine, lasting $d.",
     "labels": [
-      "801718 aura_duration_ms #0"
+      "801718 behaviour_metric_delta mine_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 801718,
@@ -3021,9 +3094,13 @@
     "spell": 801744,
     "clause": "After $d,",
     "labels": [
-      "801744 aura_duration_ms #0"
+      "801744 behaviour_metric_delta strike_not_early",
+      "801744 behaviour_metric_delta strike_lands"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 801744,
@@ -3276,20 +3353,35 @@
   {
     "spell": 803405,
     "clause": "Construct a Mechano-Bear to accompany the Tinker until dismissed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803405 behaviour_metric_delta until_dismissed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 803436,
     "clause": "Construct a Clockwork Assistant to accompany the Tinker until dismissed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803436 behaviour_metric_delta until_dismissed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 803437,
     "clause": "Construct a Rusthound to accompany the Tinker until dismissed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803437 behaviour_metric_delta until_dismissed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 803552,
@@ -3372,8 +3464,13 @@
   {
     "spell": 804707,
     "clause": "Summons a compact Portable Sawmill at your location.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804707 behaviour_metric_delta sawmill_created"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 804707,
@@ -3385,9 +3482,12 @@
     "spell": 804707,
     "clause": "The Portable Sawmill will dissipate after $d.",
     "labels": [
-      "804707 aura_duration_ms #0"
+      "804707 behaviour_metric_delta sawmill_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 805303,
@@ -3617,8 +3717,15 @@
   {
     "spell": 806224,
     "clause": "Usable while stunned.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806224 cast_state control",
+      "806224 cast_state state",
+      "806224 cast_state allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 806627,
@@ -3750,9 +3857,12 @@
     "spell": 807197,
     "clause": "Discombobulate an enemy, disorienting them for $d.",
     "labels": [
-      "807197 aura_duration_ms #0"
+      "807197 behaviour_metric_delta disco_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p17"
   },
   {
     "spell": 807197,
@@ -3898,19 +4008,23 @@
     "spell": 807846,
     "clause": "forcing them to do your bidding for up to $d (8 sec vs players).",
     "labels": [
-      "807846 aura_duration_ms #1"
+      "807846 behaviour_metric_delta control_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 807846,
     "clause": "The Mechanical has greatly increased melee and ranged attack speed, but will short-circuit over time, taking $s3% of its maximum health as Nature damage every $t3 sec.",
     "labels": [
-      "807846 effect_value e2 #2",
-      "807846 aura_amount e2 #2",
-      "807846 aura_amplitude_ms #3"
+      "807846 behaviour_metric_delta control_period"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 807897,
