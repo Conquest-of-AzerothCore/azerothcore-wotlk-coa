@@ -15235,6 +15235,57 @@
       "learn": [
         653210
       ]
+    },
+    {
+      "spell": 573447,
+      "name": "Runeblade (landed hit at 0 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp0_hit",
+      "label_suffix": "sp0_hit",
+      "quote": "Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 461.4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "573447 Runeblade (Spell.dbc): Effect[0] SCHOOL_DAMAGE BasePoints 343 (BaseLevel 60: no per-level term), die 1 (+1 = 344 = $m1); tooltip $m1+0+$SP*0.3+$AP*0.3 with spell power 0 and attack power 239 of the reference stats (0.3 x 239 = 71.7), times 1.11 (class tuning aura 887020 e0, PvE) = 461.4. One real Runeblade at the dummy 5 yd in front with the 3 charges full; 823764 (no partial resist), 984954 and 64481 (no spell crit, no melee crit) on the caster. This is the absolute spell-power-0 arm of claim 247; the slopes are the ap_slope and sp_slope hit_ratio entries.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "after_at_least": 458.4,
+      "after_at_most": 464.4
     }
   ],
   "player_observations": [],
