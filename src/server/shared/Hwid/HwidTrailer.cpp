@@ -130,14 +130,6 @@ namespace Acore::Hwid
         return candidate.IsPermanent() || candidate.unbandate > current.unbandate;
     }
 
-    uint32 ExtensionDuration(BanTerm const& ban, uint32 now)
-    {
-        if (ban.IsPermanent())
-            return 0;
-
-        return ban.unbandate > now ? ban.unbandate - now : 1;
-    }
-
     std::vector<uint8> EncodeSessionHashes(Trailer const& trailer)
     {
         std::vector<uint8> bytes;

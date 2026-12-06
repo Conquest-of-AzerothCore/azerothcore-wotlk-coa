@@ -268,22 +268,6 @@ TEST(Hwid, Extend_LaterUnbandateOutlasts)
     EXPECT_FALSE(OutlastsBan(BanTerm{ 200, 400 }, BanTerm{ 100, 500 }));
 }
 
-TEST(Hwid, Extend_PermanentDurationIsZero)
-{
-    EXPECT_EQ(ExtensionDuration(BanTerm{ 100, 100 }, 5000), 0u);
-}
-
-TEST(Hwid, Extend_TemporaryDurationIsRemainder)
-{
-    EXPECT_EQ(ExtensionDuration(BanTerm{ 100, 1000 }, 400), 600u);
-}
-
-TEST(Hwid, Extend_TemporaryDurationAtLeastOne)
-{
-    EXPECT_EQ(ExtensionDuration(BanTerm{ 100, 1000 }, 1000), 1u);
-    EXPECT_EQ(ExtensionDuration(BanTerm{ 100, 1000 }, 5000), 1u);
-}
-
 TEST(Hwid, SessionHashes_KindThenHash)
 {
     std::vector<uint8> const encoded = EncodeSessionHashes(MakeTrailer({ MakeComponent(1, 0x11), MakeComponent(7, 0xAB) }));

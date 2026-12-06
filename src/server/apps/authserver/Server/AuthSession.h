@@ -96,6 +96,7 @@ private:
     void RealmListCallback(PreparedQueryResult result);
 
     bool ReadHwidTrailer(uint8 const* tail, int32 tailLength);
+    bool RefuseUnacceptedTrailer(uint8 challengeCmd, std::string const& login);
     void CheckHwidThen(uint8 challengeCmd, std::function<void()> proceed);
     void HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult result, std::function<void()> const& proceed);
     void SendChallengeFailure(uint8 challengeCmd, AuthResult error);

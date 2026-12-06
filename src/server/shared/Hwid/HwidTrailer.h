@@ -71,7 +71,6 @@ namespace Acore::Hwid
     uint32 EffectiveMatchThreshold(int32 configured);
     bool CountsAsMatch(uint64 accountsWithHash, uint32 commonHashLimit);
     bool OutlastsBan(BanTerm const& candidate, BanTerm const& current);
-    uint32 ExtensionDuration(BanTerm const& ban, uint32 now);
     std::vector<uint8> EncodeSessionHashes(Trailer const& trailer);
 }
 

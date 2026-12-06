@@ -34,6 +34,7 @@
 #include <boost/lexical_cast.hpp>
 #include <algorithm>
 #include <ctime>
+#include <map>
 #include <utility>
 
 using boost::asio::ip::tcp;
@@ -118,8 +119,7 @@ static_assert(sizeof(sAuthReconnectProof_C) == (1 + 16 + 20 + 20 + 1));
 
 std::array<uint8, 16> VersionChallenge = { { 0xBA, 0xA3, 0x1E, 0x99, 0xA0, 0x0B, 0x21, 0x57, 0xFC, 0x37, 0x3F, 0xB3, 0x69, 0xCD, 0xD2, 0xF1 } };
 
-#define MAX_LEGACY_CHALLENGE_SIZE (sizeof(AUTH_LOGON_CHALLENGE_C) + 16)
-#define MAX_ACCEPTED_CHALLENGE_SIZE (MAX_LEGACY_CHALLENGE_SIZE + Acore::Hwid::MaxTrailerSize)
+#define MAX_ACCEPTED_CHALLENGE_SIZE (sizeof(AUTH_LOGON_CHALLENGE_C) + 16 + Acore::Hwid::MaxTrailerSize)
 
 #define AUTH_LOGON_CHALLENGE_INITIAL_SIZE 4
 #define REALM_LIST_PACKET_SIZE 5
@@ -163,6 +163,53 @@ std::vector<HwidBanRow> LoadHwidBanRows(PreparedQueryResult const& result)
     } while (result->NextRow());
 
     return rows;
+}
+
+using HwidAccountCounts = std::map<std::array<uint8, Acore::Hwid::HashSize>, uint64>;
+
+HwidAccountCounts LoadHwidAccountCounts(PreparedQueryResult const& result)
+{
+    HwidAccountCounts counts;
+    if (!result)
+        return counts;
+
+    do
+    {
+        Field* fields = result->Fetch();
+        counts[fields[0].Get<Binary, Acore::Hwid::HashSize>()] = fields[1].Get<uint64>();
+    } while (result->NextRow());
+
+    return counts;
+}
+
+void ExtendHwidBan(std::vector<Acore::Hwid::Component> const& unbanned, HwidBanRow const& source,
+    HwidAccountCounts const& accountCounts, uint32 commonHashLimit)
+{
+    LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
+    for (Acore::Hwid::Component const& component : unbanned)
+    {
+        auto const recorded = accountCounts.find(component.hash);
+        if (!Acore::Hwid::CountsAsMatch(recorded == accountCounts.end() ? 0 : recorded->second, commonHashLimit))
+            continue;
+
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_HWID_BANNED_EXTEND);
+        stmt->SetData(0, component.kind);
+        stmt->SetData(1, component.hash);
+        stmt->SetData(2, source.AccountId);
+        stmt->SetData(3, source.Term.IsPermanent());
+        stmt->SetData(4, source.Term.unbandate);
+        stmt->SetData(5, source.BannedBy);
+        stmt->SetData(6, source.Reason);
+        trans->Append(stmt);
+    }
+
+    if (trans->GetSize())
+        LoginDatabase.CommitTransaction(trans);
+}
+
+std::string_view ChallengeLogTag(uint8 challengeCmd)
+{
+    return challengeCmd == AUTH_LOGON_CHALLENGE ? "[AuthChallenge]" : "[ReconnectChallenge]";
 }
 
 template <typename Container>
@@ -307,8 +354,7 @@ SocketReadCallbackResult AuthSession::ReadHandler()
         {
             sAuthLogonChallenge_C* challenge = reinterpret_cast<sAuthLogonChallenge_C*>(packet.GetReadPointer());
             size += challenge->size;
-            std::size_t const maxChallengeSize = IsHwidEnabled() ? MAX_ACCEPTED_CHALLENGE_SIZE : MAX_LEGACY_CHALLENGE_SIZE;
-            if (size > maxChallengeSize && !IsAscensionAuthChallenge(challenge))
+            if (size > MAX_ACCEPTED_CHALLENGE_SIZE && !IsAscensionAuthChallenge(challenge))
             {
                 CloseSocket();
                 return SocketReadCallbackResult::Stop;
@@ -383,6 +429,9 @@ bool AuthSession::HandleLogonChallenge()
     LOG_DEBUG("server.authserver", "[AuthChallenge] '{}'", login);
 
     _expversion = uint8(AuthHelper::IsPostBCAcceptedClientBuild(_build) ? POST_BC_EXP_FLAG : (AuthHelper::IsPreBCAcceptedClientBuild(_build) ? PRE_BC_EXP_FLAG : NO_VALID_EXP_FLAG));
+
+    if (RefuseUnacceptedTrailer(AUTH_LOGON_CHALLENGE, login))
+        return true;
 
     // Get the account details from the account table
     LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_LOGONCHALLENGE);
@@ -784,6 +833,9 @@ bool AuthSession::HandleReconnectChallenge()
     for (int i = 0; i < 4; ++i)
         _localizationName[i] = challenge->country[4 - i - 1];
 
+    if (RefuseUnacceptedTrailer(AUTH_RECONNECT_CHALLENGE, login))
+        return true;
+
     // Get the account details from the account table
     LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_RECONNECTCHALLENGE);
     stmt->SetData(0, GetRemoteIpAddress().to_string());
@@ -1082,11 +1134,11 @@ bool AuthSession::ReadHwidTrailer(uint8 const* tail, int32 tailLength)
 {
     _hwid.reset();
     _hwidActive = IsHwidEnabled();
-    if (!_hwidActive)
-        return tailLength == 0;
-
     if (tailLength < 0)
         return false;
+
+    if (!_hwidActive)
+        return std::size_t(tailLength) <= Acore::Hwid::MaxTrailerSize;
 
     Acore::Hwid::Trailer trailer;
     switch (Acore::Hwid::ParseTrailer(tail, std::size_t(tailLength), trailer))
@@ -1103,23 +1155,20 @@ bool AuthSession::ReadHwidTrailer(uint8 const* tail, int32 tailLength)
     }
 }
 
+bool AuthSession::RefuseUnacceptedTrailer(uint8 challengeCmd, std::string const& login)
+{
+    if (!_hwidActive || Acore::Hwid::IsTrailerAccepted(_hwid, sConfigMgr->GetOption<bool>("HWID.Required", true)))
+        return false;
+
+    LOG_INFO("server.authserver", "'{}:{}' {} Account {} refused: the client sent no usable hardware ID trailer",
+        GetRemoteIpAddress().to_string(), GetRemotePort(), ChallengeLogTag(challengeCmd), login);
+    SendChallengeFailure(challengeCmd, WOW_FAIL_VERSION_INVALID);
+    return true;
+}
+
 void AuthSession::CheckHwidThen(uint8 challengeCmd, std::function<void()> proceed)
 {
-    if (!_hwidActive)
-    {
-        proceed();
-        return;
-    }
-
-    if (!Acore::Hwid::IsTrailerAccepted(_hwid, sConfigMgr->GetOption<bool>("HWID.Required", true)))
-    {
-        LOG_INFO("server.authserver", "'{}:{}' Account {} refused: the client sent no usable hardware ID trailer",
-            GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
-        SendChallengeFailure(challengeCmd, WOW_FAIL_VERSION_INVALID);
-        return;
-    }
-
-    if (!_hwid || _hwid->components.empty())
+    if (!_hwidActive || !_hwid || _hwid->components.empty())
     {
         proceed();
         return;
@@ -1171,31 +1220,32 @@ void AuthSession::HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult resu
             sourceBan = ban;
     }
 
-    uint32 const duration = Acore::Hwid::ExtensionDuration(sourceBan->Term, uint32(time(nullptr)));
-    LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
-    for (Acore::Hwid::Component const& component : _hwid->components)
-    {
-        bool const alreadyBanned = std::any_of(banRows.begin(), banRows.end(),
-            [&](HwidBanRow const& row) { return row.Hash == component.hash; });
-        if (alreadyBanned)
-            continue;
+    LOG_INFO("server.authserver.banned", "'{}:{}' {} Account {} refused: {} hardware IDs match the hardware ID ban of account {}",
+        GetRemoteIpAddress().to_string(), GetRemotePort(), ChallengeLogTag(challengeCmd), _accountInfo.Login, matches, sourceBan->AccountId);
 
-        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_HWID_BANNED);
-        stmt->SetData(0, component.kind);
-        stmt->SetData(1, component.hash);
-        stmt->SetData(2, sourceBan->AccountId);
-        stmt->SetData(3, duration);
-        stmt->SetData(4, sourceBan->BannedBy);
-        stmt->SetData(5, sourceBan->Reason);
-        trans->Append(stmt);
+    std::vector<Acore::Hwid::Component> unbanned;
+    for (Acore::Hwid::Component const& component : _hwid->components)
+        if (std::none_of(banRows.begin(), banRows.end(), [&](HwidBanRow const& row) { return row.Hash == component.hash; }))
+            unbanned.push_back(component);
+
+    if (unbanned.empty() || commonHashLimit == 0)
+    {
+        ExtendHwidBan(unbanned, *sourceBan, {}, commonHashLimit);
+        SendChallengeFailure(challengeCmd, WOW_FAIL_BANNED);
+        return;
     }
 
-    if (trans->GetSize())
-        LoginDatabase.CommitTransaction(trans);
+    std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
+    LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_ACCOUNT_COUNTS);
+    for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
+        stmt->SetData(slot, slot < unbanned.size() ? unbanned[slot].hash : unusedSlot);
 
-    LOG_INFO("server.authserver.banned", "'{}:{}' [AuthChallenge] Account {} refused: {} hardware IDs match the hardware ID ban of account {}",
-        GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login, matches, sourceBan->AccountId);
-    SendChallengeFailure(challengeCmd, WOW_FAIL_BANNED);
+    _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt).WithPreparedCallback(
+        [this, challengeCmd, unbanned, source = *sourceBan, commonHashLimit](PreparedQueryResult countResult)
+    {
+        ExtendHwidBan(unbanned, source, LoadHwidAccountCounts(countResult), commonHashLimit);
+        SendChallengeFailure(challengeCmd, WOW_FAIL_BANNED);
+    }));
 }
 
 void AuthSession::SendChallengeFailure(uint8 challengeCmd, AuthResult error)
