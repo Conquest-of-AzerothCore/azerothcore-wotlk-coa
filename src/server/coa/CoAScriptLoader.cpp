@@ -67,6 +67,7 @@ void AddSC_AscensionDungeonRelease();
 void AddSC_AscensionBattlegroundCatchUp();
 void AddSC_AscensionBattlegroundSpiritQueue();
 void AddSC_CoABattlegroundRewards();
+void AddSC_BattlegroundAkhenCityRuins();
 void AddSC_AscensionRaidRelease();
 void AddSC_AscensionPvPVendorRelease();
 void AddSC_AscensionThreatRedirect();
@@ -941,6 +942,7 @@ void AddCoAScripts()
     AddSC_AscensionBloodmageInfuse();
     AddSC_AscensionBattlegroundSpiritQueue();
     AddSC_CoABattlegroundRewards();
+    AddSC_BattlegroundAkhenCityRuins();
     AddSC_AscensionRaidRelease();
     AddSC_AscensionPvPVendorRelease();
     AddSC_AscensionThreatRedirect();
