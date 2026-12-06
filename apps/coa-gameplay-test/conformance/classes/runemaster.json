@@ -9542,6 +9542,50 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "AscensionRunemasterHurricane.cpp:155-156: a Hurricane that ends with Waveforged 705565 (passive aura, learned) casts the window aura 500469 on the caster. 500469 DurationIndex 35 = 4000 ms ($500469d); Hurricane lasts 2000 ms, read 2300 ms after the cast: about 3700 ms remain (tolerance 500), 0 before the learn (control)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 806737,
+      "name": "Elemental Inscription 806737 (Smolder reduces the cooldown of Primordial Fury by 10 sec)",
+      "variant": "primordial_fury_cd",
+      "label_suffix": "primordial_fury_cd",
+      "quote": "Casting Smolder now reduces the cooldown of Primordial Fury by $/1000;706522s2 s",
+      "gated_spell": 806543,
+      "resource": "cooldown",
+      "reduction": 10000,
+      "after_casts": [
+        [
+          502628,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "after_cast_gap_ms": 6500,
+      "margin_ms": 400,
+      "target": "dummy",
+      "observe_source": "806737 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 706522; 706522 Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (165), MiscValue 806543, BasePoints -10001 + 1 = -10000 ms. Primordial Fury 806543 RecoveryTime 90000 ms: after a Smolder 502628 cast the recast is refused before 80000 ms and allowed after it (pattern of Blood Mage The Council Assembled 504103, cost_gate cooldown after_casts). Reference search 2026-12-06: nothing found beyond the tooltip."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 806737,
+      "name": "Elemental Inscription 806737 (Smolder reduces the cooldown of Zenith by 5 sec)",
+      "variant": "zenith_cd",
+      "label_suffix": "zenith_cd",
+      "quote": "and Zenith by $/1000;706522s1 sec",
+      "gated_spell": 712325,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "after_casts": [
+        [
+          502628,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "after_cast_gap_ms": 6500,
+      "margin_ms": 400,
+      "target": "dummy",
+      "observe_source": "806737 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 706522; 706522 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (165), MiscValue 712325, BasePoints -5001 + 1 = -5000 ms. Zenith 712325 RecoveryTime 45000 ms: after a Smolder 502628 cast the recast is refused before 40000 ms and allowed after it (pattern of Blood Mage The Council Assembled 504103, cost_gate cooldown after_casts). Reference search 2026-12-06: nothing found beyond the tooltip."
     }
   ],
   "player_observations": [],
