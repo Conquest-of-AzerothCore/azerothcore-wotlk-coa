@@ -6380,7 +6380,7 @@
     },
     {
       "spell": 500236,
-      "name": "Deathball (each ball explodes on contact with an enemy on its line)",
+      "name": "Deathball (each ball explodes on contact with an enemy on the caster's line)",
       "kind": "metric_delta",
       "variant": "deathball_contact",
       "label_suffix": "deathball_contact",
@@ -6401,7 +6401,7 @@
         "placed": [
           {
             "dx": 6,
-            "dy": 8,
+            "dy": 0,
             "before_expected": 0,
             "expected": 3,
             "tolerance": 0
@@ -6422,7 +6422,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Placed dummy area1 at (6, 8) on the roll line; the primary dummy at (20, 0) stands 8 yd off it. AscensionTinkerSummons.cpp:524-531: every 200 ms a 226312 explodes when Nearby(me, 2) holds a unit the owner can attack, casting 806074 at each enemy within its radius (:396-411) and despawning. Uncast 0 on both; 800 ms after the cast area1 has taken 806074 from the balls (caster_entry 226312) once per ball, 3, and the off-line dummy 0."
+      "observe_source": "Geometry (lane T5 probes k0-k5, verdicts/k-probes, before the fix): the balls appeared 1 yd ahead and 8 yd to the caster's left and rolled along that offset line, so a dummy on the caster's facing line was never struck. 500236's Summon now starts the column at the caster (AscensionTinkerSummons.cpp, ADR 0009): ball n stands 1 + 1.5 n yd ahead on the caster's line (y = 0) and rolls 40 yd along it. AscensionTinkerSummons.cpp:524-531: every 200 ms a 226312 explodes when Nearby(me, 2) holds a unit the owner can attack, casting 806074 at each enemy within its radius and despawning. Placed dummy area1 at (6, 0) on the line: uncast 0 on both; 800 ms after the cast area1 has taken 806074 from the balls (caster_entry 226312) once per ball, 3; the primary dummy at (20, 0), behind it on the same line, 0 because every ball has already exploded."
     },
     {
       "spell": 500236,
@@ -6440,14 +6440,15 @@
       "fields": {
         "spell": 806074,
         "caster_entry": 226312,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
       "measure_actor": "caster",
       "area_dummies": {
         "placed": [
           {
             "dx": 6,
-            "dy": 8,
+            "dy": 0,
             "before_expected": 0,
             "expected": 1267,
             "tolerance": 33
@@ -6468,7 +6469,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Amount per hit: 806074 EffectBasePoints 1025, DieSides 4, RealPointsPerLevel 2.1 (m1 + ppl1 = 1026..1029 + 126 at level 60) + 0.35 x RAP 236 (the caster's ranged_attack_power read, probe k5) = 1234.6..1237.6, times GetData(3)/1000 = 1 + travelled/40 (AscensionTinkerAbilities.cpp:412-414, AscensionTinkerSummons.cpp:384-385): every ball explodes at its first 200 ms check, after at most 2.5 yd, so the factor lies in [1.0, 1.0625] and each hit in [1234, 1300] (1267 +- 33). The hit is cast by the creature (Cast(me, ...)), so the class tuning aura 887016 (-20%, player-credited only, M-5-1) does not apply: with it every hit would be at most 1315 x 0.8 = 1052. Uncast 0."
+      "observe_source": "Geometry (lane T5 probes k0-k5, verdicts/k-probes, before the fix): the balls appeared 1 yd ahead and 8 yd to the caster's left and rolled along that offset line, so a dummy on the caster's facing line was never struck. 500236's Summon now starts the column at the caster (AscensionTinkerSummons.cpp, ADR 0009): ball n stands 1 + 1.5 n yd ahead on the caster's line (y = 0) and rolls 40 yd along it. Amount per hit: 806074 EffectBasePoints 1025, DieSides 4, RealPointsPerLevel 2.1 (m1 + ppl1 = 1026..1029 + 126 at level 60) + 0.35 x RAP 236 (the caster's ranged_attack_power read, probe k5) = 1234.6..1237.6, times GetData(3)/1000 = 1 + travelled/40 (AscensionTinkerAbilities.cpp:412-414, AscensionTinkerSummons.cpp:384-385): every ball explodes at its first 200 ms check, after at most 2.5 yd, so the factor lies in [1.0, 1.0625] and each hit in [1234, 1300] (1267 +- 33). The hit is cast by the creature (Cast(me, ...)), so the class tuning aura 887016 (-20%, player-credited only, M-5-1) does not apply: with it every hit would be at most 1315 x 0.8 = 1052. Uncast 0. Critical hits are excluded (field critical false): the creature-cast hit rolls its own critical chance and a critical reads 1.5 x the amount."
     },
     {
       "spell": 500236,
@@ -6486,14 +6487,15 @@
       "fields": {
         "spell": 806074,
         "caster_entry": 226312,
-        "target": "dummy"
+        "target": "dummy",
+        "critical": false
       },
       "measure_actor": "caster",
       "area_dummies": {
         "placed": [
           {
             "dx": 6,
-            "dy": 8,
+            "dy": 0,
             "before_expected": 0,
             "expected": 1267,
             "tolerance": 33
@@ -6514,27 +6516,29 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Same model as deathball_amount_min, read on the highest of the three hits: [1234, 1300], no 887016 (creature-cast). Uncast 0."
+      "observe_source": "Geometry (lane T5 probes k0-k5, verdicts/k-probes, before the fix): the balls appeared 1 yd ahead and 8 yd to the caster's left and rolled along that offset line, so a dummy on the caster's facing line was never struck. 500236's Summon now starts the column at the caster (AscensionTinkerSummons.cpp, ADR 0009): ball n stands 1 + 1.5 n yd ahead on the caster's line (y = 0) and rolls 40 yd along it. Same model as deathball_amount_min, read on the highest of the three hits: [1234, 1300], no 887016 (creature-cast). Uncast 0. Critical hits are excluded (field critical false): the creature-cast hit rolls its own critical chance and a critical reads 1.5 x the amount."
     },
     {
       "spell": 500236,
-      "name": "Deathball (no enemy on the line: the three balls keep rolling)",
+      "name": "Deathball (a dummy on the old line 8 yd to the caster's left is not struck, the one on the caster's line is)",
       "kind": "metric_delta",
       "variant": "deathball_side_control",
       "label_suffix": "deathball_side_control",
       "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
       "trigger_spell": 500236,
       "target": "dummy",
-      "dummy_distance": 8,
+      "dummy_distance": 20,
       "cast_in_before": false,
       "cast_power": 1740,
-      "metric": "owned_creature_count",
+      "metric": "spell_damage_count",
       "fields": {
-        "entry": 226312
+        "spell": 806074,
+        "caster_entry": 226312,
+        "target": "dummy"
       },
       "measure_actor": "caster",
       "before_expected": 0,
-      "expected": 3,
+      "expected": 0,
       "tolerance": 0,
       "wait_ms": 800,
       "expire_ms": 500,
@@ -6547,7 +6551,25 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Control of deathball_contact: the dummy at (8, 0) lies 8 yd off the roll line, so no ball comes within reach of an enemy and the three balls still exist 800 ms after the cast (0 uncast)."
+      "observe_source": "Geometry (lane T5 probes k0-k5, verdicts/k-probes, before the fix): the balls appeared 1 yd ahead and 8 yd to the caster's left and rolled along that offset line, so a dummy on the caster's facing line was never struck. 500236's Summon now starts the column at the caster (AscensionTinkerSummons.cpp, ADR 0009): ball n stands 1 + 1.5 n yd ahead on the caster's line (y = 0) and rolls 40 yd along it. Control of deathball_contact: the placed dummy at (6, 0) on the caster's line takes 806074 from all 3 balls (3); the placed dummy at (30, 8), on the line the balls rolled along before the fix (8 yd to the caster's left) and far outside the explosions' 8 yd radius (SpellRadius 14 = 8 yd; dummies at (6, 8) and (12, 8) are inside the blast of balls stopping near the line dummy: measured 3 and 1 hits), takes none (0); the primary dummy at (20, 0) behind them reads 0; all read 0 uncast.",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0
+          },
+          {
+            "dx": 30,
+            "dy": 8,
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0
+          }
+        ]
+      }
     },
     {
       "spell": 801718,
@@ -27059,6 +27081,93 @@
       "setup_wait_ms": 1700
     },
     {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653247,
+        "effect": 2,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation (the mark explosion amount is 77 at ranged attack power 236, level 60)",
+      "variant": "tracer_amount_236",
+      "label_suffix": "tracer_amount_236",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 77,
+      "wait_ms": 3200,
+      "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at level 60 (scalingbp 0.98743) and ranged attack power 236 reads int(80 x 0.98743 + 0.08 x 236) = 97; 887016 multiplies the aura amount by 0.8 against the level 60 dummy (creature-credited read, spell_damage_done 653247 at base 1000 = 800): int(97 x 0.8) = 77."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653247,
+        "effect": 2,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation (the mark explosion amount is 205 at ranged attack power 2236, level 60)",
+      "variant": "tracer_amount_2236",
+      "label_suffix": "tracer_amount_2236",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 205,
+      "wait_ms": 3200,
+      "player_ranged_attack_power": 2000,
+      "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at level 60 (scalingbp 0.98743) and ranged attack power 2236 reads int(80 x 0.98743 + 0.08 x 2236) = 257; 887016 multiplies the aura amount by 0.8 against the level 60 dummy (creature-credited read, spell_damage_done 653247 at base 1000 = 800): int(257 x 0.8) = 205."
+    },
+    {
       "spell": 805314,
       "name": "Rocket Engineering rank (the Tracer mark lasts 12 sec: 5 sec and 7 sec more) (still there at 11280 ms after it is applied)",
       "kind": "metric_delta",
@@ -33463,6 +33572,14 @@
         "801718 behaviour_metric_delta blast_below"
       ],
       "arithmetic": "lot L-END3A: the radius cap of 8 targets: 8 struck of 9 enemies in 8 yd and 7 struck of 7 (blast_cap, blast_below); ok x2 in the final prove f1"
+    },
+    {
+      "label": "653245 effect_value 653247e2 #2",
+      "checked_by": [
+        "653245 behaviour_metric_delta tracer_amount_236",
+        "653245 behaviour_metric_delta tracer_amount_2236"
+      ],
+      "arithmetic": "${$653247m3*$<scalingbp>+$RAP*0.08} = 653247 Effect[2] PERIODIC_DAMAGE BasePoints 79 + 1 = 80 (server DBC set 4e4ed9ba), scalingbp(60) = 0.98743: int(80 x 0.98743 + 0.08 x RAP) = 97 at ranged attack power 236 and 257 at 2236; 887016 multiplies the aura amount by 0.8 against the level 60 dummy: tracer_amount_236 reads exactly 77 and tracer_amount_2236 exactly 205 (ADR 0008)"
     }
   ],
   "weapon_school_hits": [

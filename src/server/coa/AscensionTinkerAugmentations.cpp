@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionScalingBaseData.h"
 #include "DBCStores.h"
 #include "Item.h"
 #include "Player.h"
@@ -11,6 +12,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <limits>
@@ -157,6 +159,23 @@ double AugmentationBaseMultiplier(uint8 level)
     return 0.0267291844060354 + 0.0048541098014737 * level + 0.0001859597762293 * level * level;
 }
 
+bool ScalingBaseHookApplies(uint32 spellId, uint8 effectIndex)
+{
+    auto const entry = std::lower_bound(AscensionCompatData::ScalingBaseSpells.begin(),
+        AscensionCompatData::ScalingBaseSpells.end(), spellId,
+        [](AscensionCompatData::ScalingBaseEntry const& row, uint32 id) { return row.Spell < id; });
+    return entry != AscensionCompatData::ScalingBaseSpells.end() && entry->Spell == spellId &&
+        (entry->EffectMask & (1 << effectIndex));
+}
+
+int32 ScalingBaseHookPreImage(int32 wanted, double multiplier)
+{
+    int64 value = int64(std::ceil(double(wanted) / multiplier));
+    while (value < std::numeric_limits<int32>::max() && float(double(value) * multiplier) < float(wanted))
+        ++value;
+    return int32(std::min<int64>(value, std::numeric_limits<int32>::max()));
+}
+
 class spell_ascension_tinker_augmentation_damage : public SpellScript
 {
     PrepareSpellScript(spell_ascension_tinker_augmentation_damage);
@@ -257,11 +276,16 @@ class spell_ascension_tinker_tracer : public SpellScript
 
         float attackPower = player->GetTotalAttackPowerValue(RANGED_ATTACK) +
             target->GetTotalAuraModifier(SPELL_AURA_RANGED_ATTACK_POWER_ATTACKER_BONUS);
-        double value = (double(effect.BasePoints) + 1.0) * AugmentationBaseMultiplier(player->GetLevel()) +
-            double(0.08f * attackPower);
-        if (std::isfinite(value) && value >= std::numeric_limits<int32>::min() &&
-            value <= std::numeric_limits<int32>::max())
-            GetSpell()->SetSpellValue(SPELLVALUE_BASE_POINT2, int32(value));
+        double const multiplier = AugmentationBaseMultiplier(player->GetLevel());
+        double value = (double(effect.BasePoints) + 1.0) * multiplier + double(0.08f * attackPower);
+        if (!std::isfinite(value) || value < std::numeric_limits<int32>::min() ||
+            value > std::numeric_limits<int32>::max())
+            return;
+
+        int32 amount = int32(value);
+        if (multiplier > 0.0 && amount > 0 && ScalingBaseHookApplies(spellInfo->Id, EFFECT_2))
+            amount = ScalingBaseHookPreImage(amount, multiplier);
+        GetSpell()->SetSpellValue(SPELLVALUE_BASE_POINT2, amount);
     }
 
     void CaptureTimer(SpellMissInfo)
