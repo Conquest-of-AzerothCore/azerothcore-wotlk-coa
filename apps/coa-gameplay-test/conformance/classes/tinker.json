@@ -24052,6 +24052,249 @@
       "quote": "Applies Depleting Battery to party and raid members within $570717a1 yds.",
       "kind": "metric_delta",
       "label_suffix": "battery_radius"
+    },
+    {
+      "spell": 707832,
+      "name": "Modulator (the Power Module attack power +20%: 232 to 278)",
+      "kind": "effectiveness_delta",
+      "variant": "power_module_ap",
+      "learn": [
+        707688
+      ],
+      "trigger_spell": 707688,
+      "gate_spell": 707832,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 517,
+      "expected": 563,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "707832 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_ALL_EFFECTS (misc 8) BasePoints 19 + 1 = 20 ($s1; Spell.dbc 4e4ed9ba), class mask word 0 = 524288 = the Module spells (maskscan: Power Module 707688 and the other Modules). Power Module 707688 Effect[0] aura 99 MOD_ATTACK_POWER BasePoints 231 + 1 = 232: with the Modulator the amount is 232 x 1.20 = 278.4, truncated 278. The ally reads attack power 285 + 232 = 517 after the first cast (without Modulator) and 285 + 278 = 563 after the same cast again with 707832 learned (the Module aura is refreshed by the second cast).",
+      "quote": "Increases the effectiveness of your Modules by $s1%.",
+      "label_suffix": "power_module_ap"
+    },
+    {
+      "spell": 707115,
+      "name": "Turbo Upgrade! (the Mechsuit armor +100%: 800 to 1600)",
+      "kind": "metric_delta",
+      "variant": "suit_armor_turbo",
+      "trigger_spell": 801384,
+      "gate_spell": 707115,
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1073,
+      "expected": 1873,
+      "tolerance": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "707115 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_ALL_EFFECTS (misc 8) BasePoints 99 + 1 = 100 ($s1; Spell.dbc 4e4ed9ba), class mask word 2 = 131088 = SpellFamilyFlags[2] 16 and 131072 (maskscan: Build: Mechsuit 801384, Mechsuit 801385 and 803329). Mechsuit 801385 Effect[0] aura 22 MOD_RESISTANCE armor: 99 + 1 = 100 + 14 x 50 levels = 800 (the Mechsuit lot L-STA read 273 to 1073): with the +100% the armor gain is 1600: armor 273 + 1600 = 1873, read in the suit before (1073) and after (1873) learning 707115.",
+      "quote": "Increases the effectiveness of your Mechsuit by $s1%.",
+      "label_suffix": "suit_armor_turbo"
+    },
+    {
+      "spell": 572538,
+      "name": "Function Over Form (Aether Augmentation reduces Magic damage taken by 15% instead of 10%)",
+      "kind": "taken_hit",
+      "variant": "aether_more",
+      "judge": "damage_ratio",
+      "expected": 0.9444444,
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            653130
+          ],
+          "opening_casts": [
+            [
+              653130,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            653130,
+            572538
+          ],
+          "opening_casts": [
+            [
+              653130,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        }
+      ],
+      "cast_power": 1740,
+      "observe_source": "572538 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_EFFECT1 (misc 3) BasePoints 49 + 1 = 50 ($s1; Spell.dbc 4e4ed9ba), class mask word 0 = 8 = Aether Augmentation 653232 and 653275. Aether Augmentation 653130 gives the caster 653275 whose Effect[0] is aura 87 MOD_DAMAGE_TAKEN_PCT (school 126, all magic) BasePoints -11 + 1 = -10 (the tooltip $653275s1 = 10): with +50% it is -15. Both arms cast the real Aether Augmentation 653130, the treatment learns 572538 first: Holy damage taken of Light of the Naaru 41394 falls from 90% to 85%, ratio 0.85 / 0.90 = 0.94444.",
+      "quote": "Increases the effectiveness of Aether Augmentation by $s1%.",
+      "label_suffix": "aether_more"
+    },
+    {
+      "spell": 500535,
+      "name": "Build: Spider Bomb (the explosion radius is 8 yd: 5 yd inside, 12 yd outside)",
+      "variant": "bomb_radius",
+      "trigger_spell": 500535,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 20.0,
+            "dy": 5.0,
+            "before_expected": 0,
+            "expected": 1.5,
+            "tolerance": 0.5
+          },
+          {
+            "dx": 20.0,
+            "dy": -12.0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801982,
+        "caster_entry": 226012,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1.5,
+      "tolerance": 0.5,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "801982 Effect[0] EffectRadiusIndex 14 = SpellRadius 14 RadiusMin 8 yd ($801982a1; Spell.dbc 4e4ed9ba), TargetA 6 TARGET_UNIT_TARGET_ENEMY, TargetB 16: the Spider Bomb 226012 runs to the primary dummy 20 yd away and explodes; the area edge is 8 yd plus at most the 1.275 yd combat reach of the dummy, and the bomb explodes within about 2 yd of the target. Placed dummies 5 yd (inside any model) and 12 yd (beyond 8 + 1.275 + 2) from the primary: the first is struck, the second is not. The explosion damage events of 801982 read 2 per bomb in earlier runs (the redirect_bomb entry notes it as not explained), so a struck dummy is judged as 1.5 within 0.5; the unstruck one as 0.",
+      "quote": "Build a Spider Bomb that will immediately run towards your target and detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage in an $801982a1 yd radius.",
+      "kind": "metric_delta",
+      "label_suffix": "bomb_radius"
+    },
+    {
+      "spell": 500600,
+      "name": "Build: Firepot Drone (the bomb radius is 5 yd: 4 yd inside, 8 yd outside)",
+      "variant": "drone_radius",
+      "trigger_spell": 500600,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 10.0,
+            "dy": 4.0,
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "dx": 10.0,
+            "dy": -8.0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500601,
+        "caster_entry": 226112,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "500601 Effect[0] EffectRadiusIndex 8 = SpellRadius 8 RadiusMin 5 yd ($500601a1; Spell.dbc 4e4ed9ba), TargetA 87 TARGET_DEST_DEST, TargetB 16 (MaxAffectedTargets 5): the Firepot Drone 226112 flies to the primary dummy 10 yd away and drops the bomb on landing; the area edge is 5 yd plus at most the 1.275 yd reach, and the drone lands within about 2 yd of the target. Placed dummies 4 yd (inside any model) and 8 yd (beyond 5 + 1.275 + 1.5) from the primary: the first is struck, the second is not.",
+      "quote": "Build a Firepot Drone that flies towards your target, dropping a bomb along its path and exploding upon landing, dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage in a $500601a1 yd radius,",
+      "kind": "metric_delta",
+      "label_suffix": "drone_radius"
     }
   ],
   "player_observations": [],
