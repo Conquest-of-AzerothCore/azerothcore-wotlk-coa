@@ -286,7 +286,7 @@ public:
             }
         if (damage && brilliance)
             player->CastCustomSpell(653244,SPELLVALUE_BASE_POINT0,
-                Amount(653244,0,player) + int32(player->GetTotalAttackPowerValue(RANGED_ATTACK) * .1f),target,true);
+                Amount(653244) + int32(player->GetTotalAttackPowerValue(RANGED_ATTACK) * .1f),target,true);
     }
 };
 class spell_ascension_tinker_ability : public SpellScript
