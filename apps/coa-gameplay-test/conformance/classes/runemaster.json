@@ -462,6 +462,133 @@
       },
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true
+    },
+    {
+      "aura": 300581,
+      "name": "Leystone Springs",
+      "tooltip": "Your melee auto attacks now have a $h% chance to restore ${$520866m1*$<scalingbp>} mana. \r\n\r\nWhile |cFFFFFFFFRunic Tattoos: Water|r is active, the mana restored is increased by $s2%.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "attack",
+        "spell": 0
+      },
+      "trigger_text": "Your melee auto attacks",
+      "event_metric": "spell_energize_count",
+      "proc_spell": 520866,
+      "proc_spell_source": "EffectTriggerSpell[0] of 300581 (aura 42 PROC_TRIGGER_SPELL): Leystone Springs 520866 (Effect[0] ENERGIZE mana, BasePoints 74 + 1 = 75) on the caster",
+      "events_per_proc": 1,
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 300581 ProcFlags 4 (melee auto attack done), Chance 0 so DBC ProcChance 15, no Cooldown",
+      "dbc": {
+        "300581": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "300581": {
+          "ProcFlags": 4,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "trial_hand": "both",
+      "energize_amounts": [
+        {
+          "power": 0,
+          "expected": 74,
+          "source": "520866 Effect[0] SPELL_EFFECT_ENERGIZE (30) mana, BasePoints 74 + 1 = 75 times scalingbp 0.98743 at level 60, int(74.06) = 74 (lot G unleash arithmetic)"
+        }
+      ]
+    },
+    {
+      "aura": 707876,
+      "name": "Power Overwhelming (Primordial Blast)",
+      "tooltip": "|cFF66DDFFLevel 40 Passive|r\r\nYour |cffffffffRuneblade|r and |cffffffffPrimordial Blast|r now have a $h% chance to grant you |cffffffffPower Overwhelming|r, resetting the cooldown of |cffffffffRunic Brand|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 800732
+      },
+      "trigger_text": "Your Runeblade and Primordial Blast",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 560051,
+      "proc_spell_source": "EffectTriggerSpell[0] of 707876 (aura 42 PROC_TRIGGER_SPELL): Power Overwhelming 560051 on the caster (the crit buff); Effect[1] triggers 561055, the Runic Brand cooldown reset",
+      "events_per_proc": 1,
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 707876 ProcFlags 65552, family 38 masks Primordial Blast and Runeblade, Chance 0 so DBC ProcChance 35, no Cooldown. W4 chance, W5 one roll per cast, W1 no charges",
+      "dbc": {
+        "707876": {
+          "ProcChance": 35,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "707876": {
+          "ProcFlags": 65552,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 806711,
+      "name": "Elemental Mastery",
+      "tooltip": "Damage dealt by |cffffffffRunic Brand|r now has a $h% chance to transform your |cffffffffPrimordial Blast|r into a random unique elemental version of itself.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 712299
+      },
+      "trigger_text": "Damage dealt by Runic Brand",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 725391,
+      "proc_spell_source": "EffectTriggerSpell[0] of 806711 (aura 42 PROC_TRIGGER_SPELL): Elemental Mastery 725391 on the caster",
+      "events_per_proc": 1,
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 806711 family 38 mask0 32, ProcFlags 16, Chance 33 (DBC ProcChance 33), no Cooldown. W2 triggered-can-proc, W4 chance",
+      "dbc": {
+        "806711": {
+          "ProcChance": 33,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "806711": {
+          "ProcFlags": 16,
+          "Chance": 33,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "trigger_spells": [
+        712299,
+        712322
+      ],
+      "trigger_lands_no_hit": "Unit.cpp:7799 Unit::ProcSkillsAndAuras rolls the proc once per landed damage event of 712322",
+      "trigger_spells_source": "Runic Brand 712299 strikes with each weapon: the brand_weapons script casts Brand weapon hit 712322 twice per cast (regression scenario runemaster-elemental-mastery: 38-40 landed 712322 hits in 20 casts). Each landed hit of 712322 is a rolling hit of 806711 (triggered spells can proc, W2); the 712299 cast itself deals no damage. Unit.cpp:7799 (Unit::ProcSkillsAndAuras) rolls each proc once per landed damage event of 712322 (one ProcEventInfo per hit). Residual failure per pair 0.001."
     }
   ],
   "triggers": [],
@@ -7143,6 +7270,92 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Mind Wrath 800757 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS (MiscValue 17) BasePoints 2 (+3, so 2 additional chain targets) on Ley Lock 800995 (class mask word 2 0x80000, interrupt effect 68 on TARGET_UNIT_TARGET_ENEMY). Four dummies in a line at 3, 5, 7 and 9 yd, all channelling Evocation 12051: Ley Lock at the first interrupts only it before 800757 is learned (the three behind it keep casting), and after it interrupts the first and the two nearest next in the chain (5 and 7 yd) while the dummy at 9 yd keeps casting."
+    },
+    {
+      "spell": 521211,
+      "kind": "metric_delta",
+      "specialization": 61,
+      "learn": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "gate_timing": "between",
+      "trigger_spell": 60234,
+      "cast_in_before": false,
+      "target": "caster",
+      "measure_actor": "caster",
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "name": "Echoes of Eternity (Zenith becomes the 2 charge variant)",
+      "variant": "transform",
+      "label_suffix": "transform",
+      "quote": "Your Zenith now has 2 charges.",
+      "metric": "spell_active",
+      "fields": {
+        "spell": 712389
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "observe_source": "AscensionRunemasterEchoes.cpp: with Zenith 712325, Echoes 521211 and the Runic specialization (61) the variant 712389 replaces 712325 (WantsVariant); read with temporary_spell_replacement as Reaper 504269 does."
+    },
+    {
+      "spell": 805743,
+      "name": "Steam Conjurer (Wild Steam damage)",
+      "kind": "script_hit",
+      "variant": "wild_steam",
+      "label_suffix": "wild_steam",
+      "quote": "@s:803737:0@",
+      "hit_spell": 803737,
+      "hit_effect": 0,
+      "casts": [
+        [
+          803737,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "trials": 8,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 1500,
+      "cast_power": 1000,
+      "observe_source": "Wild Steam 803737 cast directly at the dummy: the hit read against the tooltip of 805743 (embedded @s:803737:0@)."
+    },
+    {
+      "spell": 706531,
+      "name": "Earth, Wind, and Fire (Wild Steam damage)",
+      "kind": "script_hit",
+      "variant": "wild_steam",
+      "label_suffix": "wild_steam",
+      "quote": "@s:803737:0@",
+      "hit_spell": 803737,
+      "hit_effect": 0,
+      "casts": [
+        [
+          803737,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "trials": 8,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 1500,
+      "cast_power": 1000,
+      "observe_source": "Wild Steam 803737 cast directly at the dummy: the hit read against the tooltip of 706531 (embedded @s:803737:0@)."
     }
   ],
   "player_observations": [],
