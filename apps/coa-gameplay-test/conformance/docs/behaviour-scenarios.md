@@ -1582,6 +1582,14 @@ entry is refused when a fixture's SpellDuration is not longer than the longest a
 (TARGET_UNIT_CASTER_AREA_RAID 56) read one "removal" per cast without grouping: Hammer of Justice 853 (3000 ms) expiring
 in its 6200 ms window.
 
+`target` (ADR 1566, provisional) is `ally` (the default, above) or `dummy`, for a spell that steals or purges
+beneficial effects from an enemy. With `dummy` no ally is spawned or grouped (`group: true` is refused): the fixtures
+are the dummy's own buffs (`set_aura` without a caster, so the dummy owns them), read on the dummy before and after
+each cast of `cast_spell` at it, and the verdict counts the buffs it lost (the model carries `holder: "dummy"`).
+Magic Feeder 705546: Leyfeed 520269 takes 2 of Arcane Intellect 1459, Prayer of Fortitude 21562 and Mark of the
+Wild 1126 per cast without the talent and all 3 with it, a no-cast arm none. Leyfeed is a binary spell (a resist
+removes the whole cast), so both cast arms carry spell penetration 823764.
+
 ### Threat-tick periods
 
 A `threat_tick_ratio` entry may set `ticks` (default 1) and `label_suffix`: the wait then lets that many periodic ticks

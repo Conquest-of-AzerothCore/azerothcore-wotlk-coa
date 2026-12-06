@@ -9070,6 +9070,73 @@
       "poll_ms": 500,
       "control": true,
       "observe_source": "Control arm of the tick_period entry: the same talent with Runic Tattoos: Air 802630 cast instead of Earth; the script prevents every tick, so no application of 520822 is read over three periods."
+    },
+    {
+      "spell": 705546,
+      "name": "Magic Feeder (Leyfeed steals one more magic effect)",
+      "kind": "dispel_count",
+      "variant": "steal",
+      "label_suffix": "steal",
+      "quote": "Your Leyfeed now steals 1 additional magic effect from the target.",
+      "cast_spell": 520269,
+      "target": "dummy",
+      "debuffs": [
+        [
+          1,
+          [
+            1459,
+            21562,
+            1126
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "without",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "name": "with",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "learns": [
+            705546
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Leyfeed 520269 Effect[0] 126 SPELL_EFFECT_STEAL_BENEFICIAL_BUFF (MiscValue 1 magic, EffectBasePoints 1 + EffectDieSides 1 = 2 auras, Spell::EffectStealBeneficialBuff steals that many); Magic Feeder 705546 Effect[0] aura 107 (Spell.dbc) adds one. The dummy carries three of its own magic buffs (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126; Dispel 1, 30-60 min); dispel_count target dummy (ADR 1566) reads how many it lost per Leyfeed: 2 without the talent, 3 with it, three casts per arm. Lot S p26 saw both of two buffs go. Leyfeed is a binary spell (Effect 126 with a non-zero value: SPELL_ATTR0_CU_BINARY_SPELL, SpellMgr.cpp), so the dummy's resistance can resist it whole: p11 run 1 lost 0 buffs on one cast of 18. Both cast arms carry spell penetration 823764; the no_cast arm is the control (no buff lost without Leyfeed)."
     }
   ],
   "player_observations": [],

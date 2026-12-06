@@ -11053,6 +11053,7 @@ def behaviour_scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expect
 
 
 DISPEL_COUNT_TARGET = ALLY
+DISPEL_COUNT_TARGETS = (ALLY, TARGET)
 DISPEL_COUNT_TRIALS = 3
 DISPEL_COUNT_WAIT_MS = 800
 SPELL_EFFECT_DISPEL = 38
@@ -11081,6 +11082,7 @@ class DispelCountSpec:
     label_suffix: str = ''
     group: bool | None = None
     matched_wait: bool = False
+    target: str = DISPEL_COUNT_TARGET
 
 
 def dispel_count_check(spec: DispelCountSpec) -> str:
@@ -11102,6 +11104,10 @@ def dispel_reaches_group_only(records: Records, spell: int) -> bool:
 
 
 def dispel_count_grouped(records: Records, spec: DispelCountSpec) -> bool:
+    if spec.target != DISPEL_COUNT_TARGET:
+        if spec.group:
+            raise ValueError(f'{spec.spell} dispel_count group needs the ally as the target, not {spec.target!r}')
+        return False
     if spec.group is False and dispel_reaches_group_only(records, spec.cast_spell):
         raise ValueError(f'{spec.spell} dispel_count group is false, but {spec.cast_spell} dispels party or raid '
                          f'members only')
@@ -11109,7 +11115,7 @@ def dispel_count_grouped(records: Records, spec: DispelCountSpec) -> bool:
 
 
 def dispel_count_cast_steps(records: Records, spec: DispelCountSpec) -> list[dict]:
-    return hit_ratio_cast(records, spec.cast_spell, CASTER, DISPEL_COUNT_TARGET)
+    return hit_ratio_cast(records, spec.cast_spell, CASTER, spec.target)
 
 
 def dispel_count_wait_ms(records: Records, spec: DispelCountSpec, arm: DispelCountArm) -> int:
@@ -11172,6 +11178,14 @@ def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict
     grouped = dispel_count_grouped(records, spec)
     entry = behaviour_entry(records, spec.spell, spec.name, 'dispel_count', spec.quote, 0.0)
     debuffs = [debuff for _, group in spec.debuffs for debuff in group]
+    holder = spec.target
+    on_ally = holder == DISPEL_COUNT_TARGET
+
+    def held_aura(debuff: int, stacks: int) -> dict:
+        if on_ally:
+            return {'action': 'set_aura', 'actor': DISPEL_COUNT_TARGET, 'spell': debuff, 'stacks': stacks}
+        return {'action': 'set_aura', 'actor': CASTER, 'target': holder, 'spell': debuff, 'stacks': stacks}
+
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spec.cast_spell}]
     if grouped:
         steps.append({'action': 'group', 'actor': CASTER, 'target': DISPEL_COUNT_TARGET})
@@ -11180,17 +11194,15 @@ def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict
         steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
                   for spell, stacks in arm.auras]
         for trial in range(1, spec.trials + 1):
-            steps += [{'action': 'set_aura', 'actor': DISPEL_COUNT_TARGET, 'spell': debuff, 'stacks': 1}
-                      for debuff in debuffs]
-            steps += [measurement(dispel_count_read_label(spec, arm.name, trial, debuff, BEFORE), DISPEL_COUNT_TARGET,
+            steps += [held_aura(debuff, 1) for debuff in debuffs]
+            steps += [measurement(dispel_count_read_label(spec, arm.name, trial, debuff, BEFORE), holder,
                                   'aura', spell=debuff) for debuff in debuffs]
             if arm.cast:
                 steps += dispel_count_cast_steps(records, spec)
             steps.append({'action': 'wait', 'ms': dispel_count_wait_ms(records, spec, arm)})
-            steps += [measurement(dispel_count_read_label(spec, arm.name, trial, debuff, AFTER), DISPEL_COUNT_TARGET,
+            steps += [measurement(dispel_count_read_label(spec, arm.name, trial, debuff, AFTER), holder,
                                   'aura', spell=debuff) for debuff in debuffs]
-            steps += [{'action': 'set_aura', 'actor': DISPEL_COUNT_TARGET, 'spell': debuff, 'stacks': 0}
-                      for debuff in debuffs]
+            steps += [held_aura(debuff, 0) for debuff in debuffs]
         steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0} for spell, _ in arm.auras]
         steps += [{'action': 'unlearn', 'actor': CASTER, 'spell': spell} for spell in arm.learns]
     waited = waited_ms(steps)
@@ -11203,18 +11215,28 @@ def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict
                       f'only.')
     if spec.matched_wait:
         arm_notes += ' A no-cast arm waits as long as a cast arm, the cast\'s own waits included.'
+    contract = (f'The ally carries {[list(group) for _, group in spec.debuffs]} (dispel types '
+                f'{[dispel_type for dispel_type, _ in spec.debuffs]}); the caster casts {spec.cast_spell} on it '
+                f'{spec.trials} times per arm {[arm.name for arm in spec.arms]}, each arm setting its auras first; '
+                f'each debuff is read before and {spec.wait_ms} ms after every cast, and the removals are counted '
+                f'per dispel type.')
+    if not on_ally:
+        contract = (f'The {holder} carries its own beneficial auras {[list(group) for _, group in spec.debuffs]} '
+                    f'(dispel types {[dispel_type for dispel_type, _ in spec.debuffs]}); the caster casts '
+                    f'{spec.cast_spell} at it {spec.trials} times per arm {[arm.name for arm in spec.arms]}, each arm '
+                    f'setting its auras first; each aura is read on the {holder} before and {spec.wait_ms} ms after '
+                    f'every cast, and the auras it lost are counted per dispel type.')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour dispel count'
                 + (f' {spec.label_suffix}' if spec.label_suffix else ''),
-        'contract': f'The ally carries {[list(group) for _, group in spec.debuffs]} (dispel types '
-                    f'{[dispel_type for dispel_type, _ in spec.debuffs]}); the caster casts {spec.cast_spell} on it '
-                    f'{spec.trials} times per arm {[arm.name for arm in spec.arms]}, each arm setting its auras first; '
-                    f'each debuff is read before and {spec.wait_ms} ms after every cast, and the removals are counted '
-                    f'per dispel type.' + arm_notes,
+        'contract': contract + arm_notes,
         'players': [player_fixture(class_file), {**player_fixture(class_file), 'id': DISPEL_COUNT_TARGET}],
         'steps': base_steps(class_file) + steps,
         'timeout_ms': waited + TIMEOUT_MARGIN_MS}
+    if not on_ally:
+        scenario['players'] = [player_fixture(class_file)]
+        scenario['creatures'] = [creature_fixture(class_file)]
     expectations = []
     for arm in spec.arms:
         for dispel_type, count in arm.expected:
@@ -11223,7 +11245,8 @@ def dispel_count_scenario(class_file: dict, spec: DispelCountSpec) -> tuple[dict
                        dispel_count_read_label(spec, arm.name, trial, debuff, AFTER)] for debuff in group]
                      for trial in range(1, spec.trials + 1)]
             model = {'kind': 'dispel_count', 'arm': arm.name, 'dispel_type': dispel_type, 'reads': reads,
-                     'expected': count, 'quote': entry.quote, **({} if arm.cast else {'cast': False})}
+                     'expected': count, 'quote': entry.quote, **({} if arm.cast else {'cast': False}),
+                     **({} if on_ally else {'holder': holder})}
             expectations.append(Expectation(dispel_count_label(spec, arm.name, dispel_type), BEHAVIOUR_DISPEL_COUNT,
                                             spec.spell, spec.cast_spell, None, str(count),
                                             prose_rule(entry.quote, spec.spell), model))
@@ -11241,9 +11264,13 @@ def dispel_count_spec(entry: dict) -> DispelCountSpec:
         if key in entry and type(entry[key]) is not bool:
             raise ValueError(f'{entry["spell"]} dispel_count {key} is true or false')
     debuffs = tuple((int(kind), tuple(int(debuff) for debuff in group)) for kind, group in entry['debuffs'])
+    target = entry.get('target', DISPEL_COUNT_TARGET)
+    if target not in DISPEL_COUNT_TARGETS:
+        raise ValueError(f'{entry["spell"]} dispel_count target is one of {list(DISPEL_COUNT_TARGETS)}, not {target!r}')
     return DispelCountSpec(entry['spell'], entry['name'], entry['quote'], entry['cast_spell'], debuffs, arms,
                            entry.get('trials', DISPEL_COUNT_TRIALS), entry.get('wait_ms', DISPEL_COUNT_WAIT_MS),
-                           entry.get('label_suffix', ''), entry.get('group'), entry.get('matched_wait', False))
+                           entry.get('label_suffix', ''), entry.get('group'), entry.get('matched_wait', False),
+                           target)
 
 
 def behaviour_entries(class_file: dict, spell_ids: list[int] | None) -> list[dict]:

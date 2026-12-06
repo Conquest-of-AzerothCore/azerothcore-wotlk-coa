@@ -5715,16 +5715,18 @@ def behaviour_dispel_count_verdict(base: Verdict, run: Run, model: dict) -> Verd
         removed.append(sum(1 for before, after in values if before > 0 and after <= 0))
     kind = DISPEL_TYPE_NAMES[model['dispel_type']]
     expected = model['expected']
+    holder = model.get('holder', 'ally')
+    auras = 'debuffs' if holder == 'ally' else 'buffs'
     if any(count != len(model['reads'][0]) for count in carried):
         return replace(base, status='unmeasured', explanation=(
-            f'{model["arm"]}: the ally carried {carried} {kind} debuffs before the casts, not '
+            f'{model["arm"]}: the {holder} carried {carried} {kind} {auras} before the casts, not '
             f'{len(model["reads"][0])} each time; the removals cannot be counted'))
     faults = [f'trial {index}: {count} removed' for index, count in enumerate(removed, 1) if count != expected]
     status = 'alert' if faults else 'ok'
     mean = sum(removed) / len(removed)
     return replace(base, status=status, measured=float(mean), expected=float(expected), low=float(expected),
                    high=float(expected), explanation=(
-                       f'{model["arm"]}: {kind} debuffs removed per '
+                       f'{model["arm"]}: {kind} {auras} removed per '
                        + ('cast' if model.get('cast', True) else 'wait with no cast') + f' {removed} of {carried[0]} '
                        f'carried, against '
                        f'{expected}; ' + ('; '.join(faults) if faults else 'every cast matches')
