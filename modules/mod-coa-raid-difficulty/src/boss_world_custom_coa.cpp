@@ -615,14 +615,15 @@ namespace
     constexpr float RING_THROW_Z      = 4.0f;
     constexpr uint8 GRASP_RINGS       = 6;
     constexpr uint32 GO_STALACTITE    = 978099;
-    constexpr float STALACTITE_GRID   = 12.0f;
+    constexpr float STALACTITE_GRID   = 14.0f;
+    constexpr float STALACTITE_SCALE  = 1.5f;
     constexpr float STALACTITE_REACH  = 115.0f;
     constexpr float CEILING_SEARCH    = 90.0f;
-    constexpr float STALACTITE_SINK   = 4.0f;
+    constexpr float STALACTITE_SINK   = 6.0f;
     constexpr Milliseconds ICICLE_IMPACT = 4000ms;
     constexpr uint32 NPC_FALLING_ICICLE = 978100;
     constexpr float CAVE_FLOOR_STEP   = 10.0f;
-    constexpr float STALACTITE_PICK   = 10.0f;
+    constexpr float STALACTITE_PICK   = 13.0f;
     constexpr float SNOWGRAVE_LEASH   = 120.0f;
 
     struct boss_snowgrave_coa : public custom_world_boss_coa
@@ -697,13 +698,14 @@ namespace
                         continue;
                     float rx, ry, rz;
                     if (!tree.GetObjectHitPos(x, y, ground + 2.0f, x, y, ground + CEILING_SEARCH, rx, ry, rz, -0.5f) ||
-                        rz >= ground + CEILING_SEARCH - 1.0f)
+                        rz >= ground + CEILING_SEARCH - 1.0f || rz - STALACTITE_SINK <= ground + 2.0f)
                         continue;
                     float const turn = frand(0.0f, 2 * float(M_PI));
                     if (GameObject* hanging = me->SummonGameObject(GO_STALACTITE, x, y, rz - STALACTITE_SINK, turn,
                             0, 0, 0, 0, 0))
                     {
                         hanging->SetTransportPathRotation(1.0f, 0.0f, 0.0f, 0.0f);
+                        hanging->SetObjectScale(hanging->GetObjectScale() * STALACTITE_SCALE);
                         _stalactites.push_back({ Position(x, y, ground), rz - STALACTITE_SINK, hanging->GetGUID() });
                     }
                 }
@@ -744,6 +746,7 @@ namespace
             if (Creature* falling = me->SummonCreature(NPC_FALLING_ICICLE, ground.GetPositionX(), ground.GetPositionY(),
                     ceiling, frand(0.0f, 2 * float(M_PI)), TEMPSUMMON_TIMED_DESPAWN, 6000))
             {
+                falling->SetObjectScale(falling->GetObjectScale() * STALACTITE_SCALE);
                 falling->GetMotionMaster()->MoveFall();
                 _falling.push_back(falling->GetGUID());
             }
@@ -801,6 +804,7 @@ namespace
                     {
                         // Less further out: full next to him, a fifth at 40 yards and beyond.
                         float const falloff = std::clamp(1.0f - me->GetDistance(p) / 50.0f, 0.2f, 1.0f);
+                        p->RemoveAurasDueToSpell(SPELL_FROZEN_SOLID);
                         Hit(me, p, SPELL_STOMP_DAMAGE, int32(base * falloff) - 1);
                         me->CastSpell(p, SPELL_STOMP_KNOCKBACK, true);
                     }
@@ -886,7 +890,10 @@ namespace
                         CastAt(pos, SPELL_WATER_SPIKE);
                         if (GameObject* icicle = me->SummonGameObject(GO_FALLEN_ICICLE, pos.GetPositionX(),
                                 pos.GetPositionY(), pos.GetPositionZ(), frand(0.0f, 2 * float(M_PI)), 0, 0, 0, 0, 0))
+                        {
+                            icicle->SetObjectScale(icicle->GetObjectScale() * STALACTITE_SCALE);
                             _fallen.push_back(icicle->GetGUID());
+                        }
                     }
                     break;
                 case TW_HAIL:
