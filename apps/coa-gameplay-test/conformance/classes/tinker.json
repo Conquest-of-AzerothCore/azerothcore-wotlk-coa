@@ -11580,7 +11580,7 @@
         ]
       },
       "critical": false,
-      "trials": 32,
+      "trials": 40,
       "parts": 2,
       "void_on_cast_failure": true,
       "fixture": {
@@ -28972,6 +28972,47 @@
         "500600 behaviour_metric_delta drone_radius"
       ],
       "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "500249 spell_duration 707298 #3",
+      "checked_by": [
+        "500249 behaviour_metric_delta echo_lands",
+        "500249 behaviour_metric_delta echo_not_yet",
+        "500249 behaviour_metric_delta echo_turret_control"
+      ],
+      "arithmetic": "lot L-V2: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "572545 spell_duration 653273 #3",
+      "checked_by": [
+        "653273 behaviour_metric_delta brilliance_held",
+        "653273 behaviour_metric_delta brilliance_gone"
+      ],
+      "arithmetic": "lot L-RB: the clause value (Innate Brilliance lasts 10 sec) is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "653245 spell_duration 653247 #0",
+      "checked_by": [
+        "653245 behaviour_metric_delta mark_held",
+        "653245 behaviour_metric_delta mark_gone"
+      ],
+      "arithmetic": "lot L-RB: the clause value (the Tracer mark lasts 5 sec) is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "653245 spell_duration 653252 #3",
+      "checked_by": [
+        "653245 behaviour_metric_delta reveal_held",
+        "653245 behaviour_metric_delta reveal_gone"
+      ],
+      "arithmetic": "lot L-RB: the clause value (the reveal lasts 20 sec) is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805314 effect_value e2 #1",
+      "checked_by": [
+        "805314 behaviour_metric_delta mark_long_held",
+        "805314 behaviour_metric_delta mark_long_gone"
+      ],
+      "arithmetic": "lot L-RB: the clause value (the Tracer mark lasts 12 sec) is read by the entries checked_by, ok x2 in the final prove"
     }
   ],
   "weapon_school_hits": [

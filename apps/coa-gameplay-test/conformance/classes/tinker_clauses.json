@@ -509,9 +509,14 @@
     "spell": 500249,
     "clause": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
     "labels": [
-      "500249 spell_duration 707298 #3"
+      "500249 behaviour_metric_delta echo_lands",
+      "500249 behaviour_metric_delta echo_not_yet",
+      "500249 behaviour_metric_delta echo_turret_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 500535,
@@ -944,12 +949,14 @@
     "spell": 505327,
     "clause": "Increases the cooldown of Med Pack by 30 sec,",
     "labels": [
-      "505327 behaviour_metric_delta cooldown"
+      "505327 cost_gate 502536 cooldown_gate without",
+      "505327 cost_gate 502536 cooldown_gate with",
+      "505327 cost_gate 502536 cooldown_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": "f1"
   },
   {
     "spell": 505327,
@@ -1192,12 +1199,13 @@
     "spell": 520809,
     "clause": "Reduces the cast time of your Mechsuit: Combustion by 0.25 sec",
     "labels": [
-      "520809 behaviour_metric_delta cast_time"
+      "520809 behaviour_metric_delta cast_held",
+      "520809 behaviour_metric_delta cast_ended"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "m06"
+    "source_prove": "f1"
   },
   {
     "spell": 520809,
@@ -1819,25 +1827,25 @@
     "spell": 572545,
     "clause": "and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana.",
     "labels": [
-      "572545 effect_value 653244e0 #2",
       "653273 behaviour_metric_delta mana_drain",
       "653273 behaviour_metric_delta mana_drain_rap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/c1/lane-f3/verdicts/f3p1"
+    "source_prove": "f3"
   },
   {
     "spell": 572545,
     "clause": "Lasts $d.",
     "labels": [
-      "653273 behaviour_metric_delta duration"
+      "653273 behaviour_metric_delta brilliance_held",
+      "653273 behaviour_metric_delta brilliance_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": "f1"
   },
   {
     "spell": 573247,
@@ -2055,10 +2063,11 @@
     "spell": 653245,
     "clause": "causing your ranged attacks to mark enemies for $653247d,",
     "labels": [
-      "653245 behaviour_metric_delta mark_duration"
+      "653245 behaviour_metric_delta mark_held",
+      "653245 behaviour_metric_delta mark_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "f1"
   },
@@ -2085,10 +2094,11 @@
     "spell": 653245,
     "clause": "Marked enemies are prevented from entering stealth or invisibility for $653252d.",
     "labels": [
-      "653245 behaviour_metric_delta reveal_duration"
+      "653245 behaviour_metric_delta reveal_held",
+      "653245 behaviour_metric_delta reveal_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "f1"
   },
@@ -2568,23 +2578,26 @@
     "spell": 705789,
     "clause": "Increases the detonation speed of Sticky Bomb by $/1000;S2 sec",
     "labels": [
-      "705789 behaviour_metric_delta detonation"
+      "705789 behaviour_metric_delta blast_early",
+      "705789 behaviour_metric_delta blast_not_before"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": "f2"
   },
   {
     "spell": 705789,
     "clause": "and reduces its cooldown by $/1000;s1 sec.",
     "labels": [
-      "705789 behaviour_metric_delta cooldown"
+      "705789 cost_gate 502564 cooldown_gate without",
+      "705789 cost_gate 502564 cooldown_gate with",
+      "705789 cost_gate 502564 cooldown_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": "f2"
   },
   {
     "spell": 705792,
@@ -2695,12 +2708,12 @@
     "spell": 705810,
     "clause": "Falling below 35% health now refreshes all charges of Rocket Boots.",
     "labels": [
-      "705810 behaviour_metric_delta refresh_charges"
+      "705810 behaviour_metric_delta refresh_fourth_cast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p07"
+    "source_prove": "f2"
   },
   {
     "spell": 705810,
@@ -3530,13 +3543,13 @@
     "spell": 707277,
     "clause": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
     "labels": [
-      "707277 behaviour_metric_delta turret_one",
-      "707277 behaviour_metric_delta pet_one"
+      "707277 behaviour_metric_delta turret_stack_one",
+      "707277 behaviour_metric_delta pet_stack_one"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p05"
+    "source_prove": "f2"
   },
   {
     "spell": 707277,
@@ -4006,12 +4019,12 @@
     "spell": 803802,
     "clause": "$?s524834[\r\n\r\nOvercharge: Applies a shield to allies within $706829a yds, absorbing ${$560709m1*$<scalingbp>+$STA*1+$bh*1.5} damage, scaling with the ally's Stamina.][]",
     "labels": [
-      "803802 behaviour_metric_delta overcharge_shield"
+      "803802 behaviour_metric_delta overcharge_absorb"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": "f2"
   },
   {
     "spell": 803802,
@@ -4090,10 +4103,10 @@
     "spell": 801801,
     "clause": "@ext:Shares a cooldown with other Beacons:ext@",
     "labels": [
-      "801801 behaviour_metric_delta shared_pool"
+      "801801 behaviour_metric_delta pool_block"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "f1"
   },
@@ -4617,12 +4630,13 @@
     "spell": 805314,
     "clause": "and its duration by $/1000;s3 sec,",
     "labels": [
-      "805314 behaviour_metric_delta duration"
+      "805314 behaviour_metric_delta mark_long_held",
+      "805314 behaviour_metric_delta mark_long_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f4"
+    "source_prove": "f1"
   },
   {
     "spell": 805314,
@@ -4903,8 +4917,15 @@
   {
     "spell": 807197,
     "clause": "Damage dealt will end the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807197 behaviour_metric_delta damage_ends",
+      "807197 behaviour_metric_delta damage_ends_control",
+      "807197 behaviour_metric_delta damage_ends_hit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 807388,
@@ -5064,12 +5085,12 @@
     "spell": 807846,
     "clause": "Control a Mechanical enemy up to level ${1*$PL},",
     "labels": [
-      "807846 behaviour_metric_delta control_level"
+      "807846 behaviour_metric_delta level_cap"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "b1"
+    "source_prove": "f2"
   },
   {
     "spell": 807846,
@@ -5086,12 +5107,12 @@
     "spell": 807846,
     "clause": "The Mechanical has greatly increased melee and ranged attack speed, but will short-circuit over time, taking $s3% of its maximum health as Nature damage every $t3 sec.",
     "labels": [
-      "807846 behaviour_metric_delta control_period"
+      "807846 behaviour_metric_delta short_circuit_spacing"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18"
+    "source_prove": "f2"
   },
   {
     "spell": 807897,
