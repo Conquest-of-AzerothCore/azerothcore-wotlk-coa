@@ -94,7 +94,7 @@
       "92154 behaviour_metric_delta smolder_charge_packet"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p54"
   },
@@ -400,18 +400,20 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s08"
   },
   {
     "spell": 500287,
     "clause": "Upon reactivation, you instantly teleport to the location of the dagger and deal ${$500495m1+$500495ppl1+$SP*.44+$AP*.2} Elemental Damage to nearby enemies.",
     "labels": [
-      "500287 effect_value 500495e0 #0",
-      "500287 script_hit 500495 warp_hit"
+      "500287 script_hit 500495 warp_hit",
+      "500287 behaviour_metric_delta warp_hit_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s08"
   },
   {
     "spell": 500287,
@@ -424,7 +426,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s08"
   },
   {
     "spell": 500288,
@@ -492,13 +495,13 @@
     "labels": [
       "500296 effect_value e1 #2",
       "500296 aura_amount e1 #2",
-      "500296 effect_value #3",
-      "500296 behaviour_metric_delta crit_value"
+      "500296 behaviour_metric_delta crit_value",
+      "500296 behaviour_metric_delta ally_cap"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p02"
+    "source_prove": "s02"
   },
   {
     "spell": 500464,
@@ -613,15 +616,18 @@
     "dropped_labels": [
       "500639 effect_value #2"
     ],
-    "reason": "$?a500288[][]Requires Runeshroud is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked, caster_aura_allowed and real_runeshroud labels."
+    "reason": "$?a500288[][]Requires Runeshroud is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked, caster_aura_allowed and real_runeshroud labels.",
+    "source_prove": "s11"
   },
   {
     "spell": 500639,
     "clause": "Engrave a water rune into your palm, causing your next instance of direct Magic damage within $d to drain the target's mana equal to $s1% of the damage dealt.",
     "labels": [
-      "500639 aura_duration_ms #0",
       "500639 effect_value e0 #1",
-      "500639 aura_amount e0 #1"
+      "500639 aura_amount e0 #1",
+      "500639 behaviour_metric_delta drain_half",
+      "500639 behaviour_cast_applies_aura duration",
+      "500639 behaviour_expiry duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -633,7 +639,10 @@
       "ruling": null,
       "spell": 500639,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s11"
   },
   {
     "spell": 500639,
@@ -654,7 +663,8 @@
       "dbc_differs": "no field differs from Spell.dbc"
     },
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s11"
   },
   {
     "spell": 500671,
@@ -1290,11 +1300,15 @@
     "spell": 560053,
     "clause": "Damage dealt by Weapon Engraving: Air and Weapon Engraving: Earth now have a $h% chance to increase your melee haste for your next 10 attacks within $653228d by $653228s1%.",
     "labels": [
-      "560053 effect_value #0",
       "560053 spell_duration 653228 #1",
-      "560053 effect_value 653228e0 #2"
+      "560053 effect_value 653228e0 #2",
+      "560053 proc_rate 653228 653272",
+      "560053 proc_rate 653228 653226"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s12"
   },
   {
     "spell": 560295,
@@ -1552,12 +1566,14 @@
     "spell": 561265,
     "clause": "Adjust the leylines beneath you, causing them to redirect the threat you generate for $d to the targeted party member.",
     "labels": [
-      "561265 aura_duration_ms #0",
-      "561265 behaviour_threat_redirect"
+      "561265 behaviour_threat_redirect",
+      "561265 behaviour_cast_applies_aura duration",
+      "561265 behaviour_expiry duration"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s08"
   },
   {
     "spell": 561350,
@@ -1719,12 +1735,15 @@
     "clause": "Your direct damage has a $653216h% chance to drain up to $653261s1% of your maximum mana from the target, restoring the amount drained and dealing Frost damage based on how much mana was drained.",
     "labels": [
       "653213 effect_value 653261e0 #1",
-      "653214 proc_rate"
+      "653214 proc_rate",
+      "653214 behaviour_metric_delta frost_damage",
+      "653214 behaviour_metric_delta restore_amount",
+      "653214 behaviour_metric_delta drain_amount"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12",
+    "source_prove": "s14",
     "dropped_labels": [
       "653213 effect_value #0"
     ],
@@ -1739,7 +1758,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "s14"
   },
   {
     "spell": 653213,
@@ -1772,14 +1791,14 @@
     "spell": 653218,
     "clause": "Your direct damage has a $653221h% chance to deal ${$653272m1*$<scalingbp>+$AP*0.0875+$spn*0.115} Nature damage to enemies within $653272a1 yds of your target.",
     "labels": [
-      "653218 effect_value 653272e0 #1",
       "653218 effect_radius 653272e0 #2",
-      "653219 proc_rate"
+      "653219 proc_rate",
+      "653219 behaviour_metric_delta payload_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12",
+    "source_prove": "s07",
     "dropped_labels": [
       "653218 effect_value #0"
     ],
@@ -1801,7 +1820,8 @@
     "spell": 653222,
     "clause": "Increases your melee, ranged, and spell casting speed by $s3%.",
     "labels": [
-      "653222 effect_value 653223e2 #0"
+      "653222 effect_value 653223e2 #0",
+      "653223 behaviour_metric_delta cast_speed"
     ],
     "kind": "claim"
   },
@@ -1849,13 +1869,13 @@
     "spell": 653264,
     "clause": "Your direct damage has a $h% chance to deal ${$653217m1+$653217ppl1+$SP*.36+$AP*.24} Frost damage",
     "labels": [
-      "653264 effect_value 653217e0 #1",
-      "653266 proc_rate"
+      "653266 proc_rate",
+      "653266 behaviour_metric_delta payload_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p13",
+    "source_prove": "s07",
     "dropped_labels": [
       "653264 effect_value #0"
     ],
@@ -1889,7 +1909,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p70"
+    "source_prove": "s07"
   },
   {
     "spell": 653264,
@@ -1943,13 +1963,13 @@
     "spell": 653265,
     "clause": "Your direct damage has a $h% chance to deal ${$653263m1+$653263ppl1+$SP*.3+$AP*.05} Arcane damage",
     "labels": [
-      "653265 effect_value 653263e0 #1",
-      "653267 proc_rate"
+      "653267 proc_rate",
+      "653267 behaviour_metric_delta payload_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p13",
+    "source_prove": "s07",
     "dropped_labels": [
       "653265 effect_value #0"
     ],
@@ -1995,7 +2015,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p89"
+    "source_prove": "s07"
   },
   {
     "spell": 704139,
@@ -2472,9 +2492,14 @@
     "clause": "Strike an enemy and all nearby enemies with a rune-infused weapon, dealing $s3% Weapon Damage plus ${$m1+$ppl1} Elemental Damage, dealing less damage with each bounce.",
     "labels": [
       "705579 effect_value 803736e2 #1",
-      "705579 effect_value 803736e0 #2"
+      "705579 effect_value 803736e0 #2",
+      "705579 behaviour_metric_delta slash_hit_base",
+      "705579 behaviour_metric_delta bounce_ratio"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s01b"
   },
   {
     "spell": 705579,
@@ -2485,7 +2510,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p64"
+    "source_prove": "s01b"
   },
   {
     "spell": 705580,
@@ -3892,12 +3917,14 @@
     "labels": [
       "802630 effect_value e1 #1",
       "802630 aura_amount e1 #1",
-      "802630 behaviour_metric_delta resist_impair"
+      "802630 behaviour_metric_delta resist_impair",
+      "802630 behaviour_metric_delta snare_resist",
+      "802630 behaviour_metric_delta root_resist"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p04"
+    "source_prove": "s13"
   },
   {
     "spell": 802631,
@@ -3965,9 +3992,12 @@
     "spell": 803018,
     "clause": "and burning ${$m3+0+$AP*.35} of the target's mana.",
     "labels": [
-      "803018 effect_value e2 #1"
+      "803018 behaviour_metric_delta mana_burn_creature"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s10"
   },
   {
     "spell": 803018,
@@ -3977,13 +4007,16 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s10"
   },
   {
     "spell": 803679,
     "clause": "Place an arcane rune on the ground that dispels $s1 harmful magic effects from allies in the radius,",
     "labels": [
-      "803679 effect_value e0 #0"
+      "803679 effect_value e0 #0",
+      "803679 behaviour_dispel_count allies_dispelled no_cast magic",
+      "803679 behaviour_dispel_count allies_dispelled cast magic"
     ],
     "kind": "claim"
   },
@@ -5016,8 +5049,15 @@
   {
     "spell": 807496,
     "clause": "Your Weapon Engravings are empowered:",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807496 behaviour_metric_delta earth_first",
+      "807496 behaviour_metric_delta earth_second_ratio",
+      "807496 behaviour_metric_delta earth_no_air"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s05"
   },
   {
     "spell": 807496,
@@ -5046,14 +5086,25 @@
   {
     "spell": 807496,
     "clause": "Earth: While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807496 behaviour_metric_delta earth_first",
+      "807496 behaviour_metric_delta earth_no_air"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s05"
   },
   {
     "spell": 807496,
     "clause": "plus an additional 10% for each subsequent target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807496 behaviour_metric_delta earth_second_ratio"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "s05"
   },
   {
     "spell": 807504,
@@ -5152,9 +5203,12 @@
     "spell": 807823,
     "clause": "Create a gust of wind at target location, shifting the wind in a $a1 yd radius,",
     "labels": [
-      "807823 effect_radius e0 #0"
+      "807823 effect_radius e0 #0",
+      "807823 behaviour_metric_delta radius"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807823,
@@ -5197,9 +5251,12 @@
     "spell": 807828,
     "clause": "Enemies that walk through the fire are revealed from stealth or invisibility and marked for $535213d, allowing you to track them on your minimap and see them even while stealthed or invisible.",
     "labels": [
-      "807828 spell_duration 535213 #1"
+      "807828 spell_duration 535213 #1",
+      "807828 behaviour_metric_delta mark_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807828,
