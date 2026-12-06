@@ -15465,162 +15465,6 @@
       "cast_in_before": false
     },
     {
-      "spell": 560039,
-      "name": "Frost Spectre 560039 (Smolder critical chance +25% against Frozen)",
-      "kind": "crit_rate",
-      "variant": "smolder_frozen_crit",
-      "label_suffix": "smolder_frozen_crit",
-      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
-      "expected": 25,
-      "observe_spell": 502628,
-      "cast_power": 1400,
-      "target_auras": [
-        [
-          122,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          560039
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "trials": 130,
-      "parts": 26,
-      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
-    },
-    {
-      "spell": 560039,
-      "name": "Frost Spectre 560039 (Primordial Blast critical chance +25% against Frozen)",
-      "kind": "crit_rate",
-      "variant": "blast_frozen_crit",
-      "label_suffix": "blast_frozen_crit",
-      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
-      "expected": 25,
-      "observe_spell": 502827,
-      "cast_power": 1400,
-      "target_auras": [
-        [
-          122,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          560039
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "trials": 130,
-      "parts": 36,
-      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
-    },
-    {
-      "spell": 561350,
-      "name": "Frost Spectre 561350 (Smolder critical chance +50% against Frozen)",
-      "kind": "crit_rate",
-      "variant": "smolder_frozen_crit",
-      "label_suffix": "smolder_frozen_crit",
-      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
-      "expected": 50,
-      "observe_spell": 502628,
-      "cast_power": 1400,
-      "target_auras": [
-        [
-          122,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          561350
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "trials": 130,
-      "parts": 22,
-      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
-    },
-    {
-      "spell": 561350,
-      "name": "Frost Spectre 561350 (Primordial Blast critical chance +50% against Frozen)",
-      "kind": "crit_rate",
-      "variant": "blast_frozen_crit",
-      "label_suffix": "blast_frozen_crit",
-      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
-      "expected": 50,
-      "observe_spell": 502827,
-      "cast_power": 1400,
-      "target_auras": [
-        [
-          122,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          561350
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "trials": 130,
-      "parts": 26,
-      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
-    },
-    {
       "spell": 804094,
       "name": "Windbreaker 804094 (Hurricane strike damage +30% with Weapon Engraving: Air)",
       "kind": "hit_ratio",
@@ -16843,6 +16687,601 @@
       "expire_ms": 19000,
       "void_on_cast_failure": true,
       "observe_source": "803736 AttributesEx6 0x100 SPELL_ATTR6_DO_NOT_CHAIN_TO_CROWD_CONTROLLED_TARGETS, Effect[0..2] TargetA 6 with EffectChainTarget 25, DmgClass 2 (Spell.dbc): SpellInfo::CheckTarget (SpellInfo.cpp:2138) refuses an implicit (chain) target with UNIT_STATE_CONTROLLED; the melee chain jumps 10 yd (Spell.cpp:2220). 705579 and 803736 learned throughout (gate_timing start learns the trigger); each phase casts Runeblade 573447 three times at the dummy (3 stacks of 572358 arm the transform as in play, claim 197) and then 803736 at the dummy, with area1 1 yd behind it. Control: area1 free, the chain hits it once (count 1). Treatment: Stun 2880 (aura 12 MOD_STUN, 10000 ms) set on area1 by the caster; the cumulative count stays 1 (2 would mean the stunned enemy was chained). The 19000 ms between phases lets the 3 Runeblade charges (6 s recharge) come back."
+    },
+    {
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Smolder critical chance +25% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "smolder_frozen_crit",
+      "label_suffix": "smolder_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 25,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 100,
+      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts (mentor M-8-5, pass 6: 100 / 128 / 84 / 96 parts, a 99% half-width of half the 2 / 2.5 point band)."
+    },
+    {
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Primordial Blast critical chance +25% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "blast_frozen_crit",
+      "label_suffix": "blast_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 25,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 128,
+      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts (mentor M-8-5, pass 6: 100 / 128 / 84 / 96 parts, a 99% half-width of half the 2 / 2.5 point band)."
+    },
+    {
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Smolder critical chance +50% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "smolder_frozen_crit",
+      "label_suffix": "smolder_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 50,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 84,
+      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts (mentor M-8-5, pass 6: 100 / 128 / 84 / 96 parts, a 99% half-width of half the 2 / 2.5 point band)."
+    },
+    {
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Primordial Blast critical chance +50% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "blast_frozen_crit",
+      "label_suffix": "blast_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 50,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 96,
+      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts (mentor M-8-5, pass 6: 100 / 128 / 84 / 96 parts, a 99% half-width of half the 2 / 2.5 point band)."
+    },
+    {
+      "kind": "hit_ratio",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Smolder critical hits +25% of the critical bonus against Frozen)",
+      "variant": "smolder_frozen_crit_damage",
+      "label_suffix": "smolder_frozen_crit_damage",
+      "expected": 1.125,
+      "observe_spell": 502628,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "560039 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 25% (AddPct on crit_bonus): Smolder 502628 is DmgClass 2 (melee): a 100% critical bonus, so a critical hit is 2.00x and with the mod 2.25x: whole-hit ratio 1.1250. Smolder cast at the dummy held Frozen by Frost Nova 122 before every cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 560039.",
+      "force_crit": "melee"
+    },
+    {
+      "kind": "hit_ratio",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Primordial Blast critical hits +25% of the critical bonus against Frozen)",
+      "variant": "blast_frozen_crit_damage",
+      "label_suffix": "blast_frozen_crit_damage",
+      "expected": 1.0833,
+      "observe_spell": 502827,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "560039 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 25% (AddPct on crit_bonus): Primordial Blast 502827 is DmgClass 1 (magic): a 50% critical bonus (default branch of SpellCriticalDamageBonus), a critical hit is 1.50x and with the mod 1.6250x: whole-hit ratio 1.0833 (the class's own critical damage auras are not traced, the contrast arm shows them: expected assumes none). Primordial Blast cast at the dummy held Frozen, critical hits only (forced spell crits, spell_crit_rating), spell penetration 823764, without and with a real learn of 560039.",
+      "force_crit": "spell"
+    },
+    {
+      "kind": "hit_ratio",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Smolder critical hits +50% of the critical bonus against Frozen)",
+      "variant": "smolder_frozen_crit_damage",
+      "label_suffix": "smolder_frozen_crit_damage",
+      "expected": 1.25,
+      "observe_spell": 502628,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "561350 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 50% (AddPct on crit_bonus): Smolder 502628 is DmgClass 2 (melee): a 100% critical bonus, so a critical hit is 2.00x and with the mod 2.50x: whole-hit ratio 1.2500. Smolder cast at the dummy held Frozen by Frost Nova 122 before every cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 561350.",
+      "force_crit": "melee"
+    },
+    {
+      "kind": "hit_ratio",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Primordial Blast critical hits +50% of the critical bonus against Frozen)",
+      "variant": "blast_frozen_crit_damage",
+      "label_suffix": "blast_frozen_crit_damage",
+      "expected": 1.1667,
+      "observe_spell": 502827,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "561350 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 50% (AddPct on crit_bonus): Primordial Blast 502827 is DmgClass 1 (magic): a 50% critical bonus (default branch of SpellCriticalDamageBonus), a critical hit is 1.50x and with the mod 1.7500x: whole-hit ratio 1.1667 (the class's own critical damage auras are not traced, the contrast arm shows them: expected assumes none). Primordial Blast cast at the dummy held Frozen, critical hits only (forced spell crits, spell_crit_rating), spell penetration 823764, without and with a real learn of 561350.",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Hoarfrost direct hit critical hits +15% of the critical bonus)",
+      "kind": "hit_ratio",
+      "variant": "crit_hit_hoarfrost",
+      "label_suffix": "crit_hit_hoarfrost",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 572737,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706670
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 on family 38 (F-4 c8219575d1 adds the Hurricane strike 645437). Hoarfrost direct hit 572737 is DmgClass 2 (melee): Unit::SpellCriticalDamageBonus gives a melee spell a 100% critical bonus (a critical hit is 2.00x), and the modifier raises the bonus by 15% (2.15x): whole-hit ratio 2.15 / 2.00 = 1.075 (mentor M-4-2, M-5-5). Hoarfrost 572737 (the level-60 rank, learned) cast at the dummy 5 yd in front; its Effect[1] periodic damage (aura 3, 3000 ms, first tick at the apply, ticks at 0, 3 and 6 s) is the damage: the first tick is read 500 ms after the cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 706670. Runic Invocation 807204 (e1 aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT, mask word 0 0x800000 = Hoarfrost's SpellFamilyFlags[0]) is learned in both arms so that the periodic ticks can critically strike (CalcPeriodicCritChance, SpellAuraEffects.cpp:1180-1210; mentor M-7-2); the Hoarfrost reads count its ticks (no periodic filter).",
+      "dummy_distance": 5,
+      "learn": [
+        572737,
+        807204
+      ]
+    },
+    {
+      "spell": 520237,
+      "name": "Blade Rift 520237 (a stealthed Warpdagger raises the next magic hit by 10%)",
+      "kind": "metric_delta",
+      "variant": "blade_rift_hit",
+      "label_suffix": "blade_rift_hit",
+      "quote": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        500287
+      ],
+      "setup_wait_ms": 300,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 13948.7,
+      "tolerance": 0,
+      "after_at_least": 13917.9,
+      "after_at_most": 13979.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        520237,
+        502834
+      ],
+      "observe_source": "520238 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 126 (magic schools), +10% ($520238s1), applied to the caster by an untriggered Warpdagger 500287 cast while stealthed with 520237 known (AscensionRunemasterTravel.cpp:244-245), 8000 ms. One landed Elemental Burst 502834 (level-60 rank, no stock level penalty, M-3-5) at 20000 spell power on the dummy: the lot E sp_hit model value 12680.6 +-28 (m1 412.0 incl. the die mean, AP term 11.95, 0.55 x 20000 SP, times 1.11 for the class tuning aura 887020 e0; 823764 and 984954 on the caster: no partial resist, no crit). Treatment: Runeshroud 500288 (stealth) on the caster, Warpdagger cast, Elemental Burst 2000 ms later: 12680.6 x 1.10 = 13948.7 (window +-31, the die range x 1.1). Paired with blade_rift_hit_unstealthed (the same hit without stealth reads the unmodified value)."
+    },
+    {
+      "spell": 520237,
+      "name": "Blade Rift 520237 (control: an unstealthed Warpdagger leaves the magic hit unchanged)",
+      "kind": "metric_delta",
+      "variant": "blade_rift_hit_unstealthed",
+      "label_suffix": "blade_rift_hit_unstealthed",
+      "quote": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        500287
+      ],
+      "setup_wait_ms": 300,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12680.6,
+      "tolerance": 0,
+      "after_at_least": 12652.6,
+      "after_at_most": 12708.6,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        520237,
+        502834
+      ],
+      "observe_source": "520238 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 126 (magic schools), +10% ($520238s1), applied to the caster by an untriggered Warpdagger 500287 cast while stealthed with 520237 known (AscensionRunemasterTravel.cpp:244-245), 8000 ms. One landed Elemental Burst 502834 (level-60 rank, no stock level penalty, M-3-5) at 20000 spell power on the dummy: the lot E sp_hit model value 12680.6 +-28 (m1 412.0 incl. the die mean, AP term 11.95, 0.55 x 20000 SP, times 1.11 for the class tuning aura 887020 e0; 823764 and 984954 on the caster: no partial resist, no crit). Control: the same Warpdagger and hit without Runeshroud: no 520238, the hit reads the sp_hit value 12680.6 (window +-28)."
+    },
+    {
+      "spell": 807376,
+      "name": "Wind Walker (the Rune is castable before its nominal cooldown ends)",
+      "kind": "metric_delta",
+      "variant": "rune_ready_early",
+      "label_suffix": "rune_ready_early",
+      "quote": "While Runic Tattoos: Air is active, the remaining cooldown of Rune spells is reduced by $807529s1% every $t1 sec.",
+      "trigger_spell": 802630,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "setup_casts": [
+        801103
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801103,
+          "delay_ms": 90000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801103
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "expected_gain": -67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807376 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL Amplitude 5000 triggers 807529; 807529 Effect[2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT (192) on Speed Rune 801103, 5% of the cooldown remaining at each tick (EffectAscensionModifyCooldownPct, SpellEffects.cpp:982-1000: change = CalculatePct(remaining, 5)). Speed Rune 801103 (cooldown 120000 ms) is cast right before Runic Tattoos: Air 802630 (indefinite). Remaining time model (mentor M-8-6): r(k) = (r(k-1) - 5000) x 0.95 from 120000 reaches 0 after about 16 ticks (75-85 s). A second Speed Rune cast 90000 ms later is refused SPELL_FAILED_NOT_READY 67 without 807376 (30000 ms left of the nominal cooldown) and goes through with it (the learn between the arms); reset_cooldown false keeps the running cooldown for the second cast (ADR 1161); the refused control attempt is the measurement, so void_on_cast_failure is false."
+    },
+    {
+      "spell": 560037,
+      "name": "Glyph of Disappearance (a second Phase Out right after the first is refused without the talent and accepted with it)",
+      "kind": "metric_delta",
+      "variant": "second_cast_allowed",
+      "label_suffix": "second_cast_allowed",
+      "quote": "Your Phase Out can now be used 1 additional time within $561059d before incurring a cooldown.",
+      "trigger_spell": 500671,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 500671,
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 0,
+            "value": 2600
+          }
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500671
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "expected_gain": -67,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "cast_power": 2600,
+      "observe_source": "560037 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Glyph of Disappearance 561059 (DurationIndex 8 = 15 s window) whose Effect[0] is SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of Phase Out 500671 (RecoveryTime 120000); AscensionRunemasterDisappearance.cpp:57-80 keeps the deferred cooldown on the window: a second cast inside the window removes the window and keeps the normal cooldown (mentor M-7-5). Real Phase Out 500671 cast (reset by the harness before the trigger) and a second Phase Out 1600 ms later with the cooldown kept (reset_cooldown false, ADR 1161): refused SPELL_FAILED_NOT_READY 67 without the talent, accepted with it (the learn between the arms); cast_failure is read after the last cast."
+    },
+    {
+      "spell": 560037,
+      "name": "Glyph of Disappearance (a third Phase Out is refused with the talent too: one additional use only)",
+      "kind": "metric_delta",
+      "variant": "third_cast_refused",
+      "label_suffix": "third_cast_refused",
+      "quote": "Your Phase Out can now be used 1 additional time within $561059d before incurring a cooldown.",
+      "trigger_spell": 500671,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 500671,
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 0,
+            "value": 2600
+          }
+        },
+        {
+          "spell": 500671,
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 0,
+            "value": 2600
+          }
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500671
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "cast_power": 2600,
+      "observe_source": "560037 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Glyph of Disappearance 561059 (DurationIndex 8 = 15 s window) whose Effect[0] is SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of Phase Out 500671 (RecoveryTime 120000); AscensionRunemasterDisappearance.cpp:57-80 keeps the deferred cooldown on the window: a second cast inside the window removes the window and keeps the normal cooldown (mentor M-7-5). Real Phase Out 500671 cast (reset by the harness before the trigger) and a second Phase Out 1600 ms later with the cooldown kept (reset_cooldown false, ADR 1161): refused SPELL_FAILED_NOT_READY 67 without the talent, accepted with it (the learn between the arms); cast_failure is read after the last cast. Third cast: the window is gone after the second, so the cooldown applies and the last cast is refused in both arms."
     }
   ],
   "player_observations": [],
