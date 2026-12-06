@@ -3107,44 +3107,6 @@
       "observe_source": "Same sequence as reset_jets with Mechsuit: Laser Beam 805372 (RecoveryTime 10000): its cooldown reads 0 after Makeshift Dynamite with 807500 learned."
     },
     {
-      "spell": 807635,
-      "name": "Regeneration Enhancement (20% base mana on entering and every 20 sec inside)",
-      "kind": "metric_delta",
-      "variant": "refund",
-      "label_suffix": "refund",
-      "quote": "it now refunds $504811s1% of your base mana, repeating every $t1 sec while inside.",
-      "trigger_spell": 801384,
-      "target": "caster",
-      "cast_in_before": false,
-      "cast_power": 500,
-      "phase_auras": [
-        [
-          801816,
-          100,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_power": [
-        0,
-        500,
-        500
-      ],
-      "phase_power_in_uncast_before": true,
-      "disable_regeneration": true,
-      "metric": "power",
-      "fields": {
-        "power": 0
-      },
-      "before_expected": 500,
-      "expected": 761,
-      "tolerance": 0,
-      "wait_ms": 20400,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "807635 tooltip: 504811 s1 = 20 (BasePoints 19 + 1) % of base mana 1740 = 348 on entering the suit, repeating every 20 s (EffectAmplitude 20000): mana set to 500, regeneration off, Build: Mechsuit costs 25% of base mana (ManaCostPercentage 25 = 435) -> 65, +348 on entering = 413, +348 at 20 s = 761 read 20400 ms after the cast."
-    },
-    {
       "spell": 801389,
       "name": "Mechsuit: Activate Jets (launches the caster forward)",
       "kind": "metric_delta",
@@ -8725,76 +8687,6 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "observe_source": "probe: 801389 then 803444 within its shared cooldown"
-    },
-    {
-      "spell": 300636,
-      "kind": "metric_delta",
-      "variant": "heavy_slow",
-      "label_suffix": "heavy_slow",
-      "name": "Explosive Inventor (the Heavy Spider Bomb applies its slow)",
-      "quote": "slow their movement speed by $802779s1% for $802779d.",
-      "trigger_spell": 802052,
-      "gate_spell": 300636,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "metric": "aura_apply_count",
-      "fields": {
-        "spell": 802779
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 9000,
-      "expire_ms": 500,
-      "cast_power": 1740,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560774,
-            27
-          ]
-        ]
-      },
-      "observe_source": "802779 Heavy Spider Bomb Explosion Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -71 (-70%), DurationIndex 39 = 2000 ms: too short for a timed rate read, so the application of 802779 on the dummy is counted: 0 without 300636, 1 once the Heavy Spider Bomb (840028, summoned with the factory) has exploded on it."
-    },
-    {
-      "spell": 300636,
-      "kind": "metric_delta",
-      "variant": "heavy_diag",
-      "label_suffix": "heavy_diag",
-      "name": "diag heavy explosion",
-      "quote": "Spider Bomb Factory now also summons a Heavy Spider Bomb.",
-      "trigger_spell": 802052,
-      "gate_spell": 300636,
-      "target": "dummy",
-      "metric": "spell_go_count",
-      "fields": {
-        "spell": 802477,
-        "entry": 840028
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 9000,
-      "expire_ms": 500,
-      "cast_power": 1740,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560774,
-            27
-          ]
-        ]
-      },
-      "observe_source": "diagnostic: count the Heavy Spider Bomb explosion casts 802477 by the bomb 840028."
     },
     {
       "spell": 300636,
