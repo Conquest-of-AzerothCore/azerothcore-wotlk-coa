@@ -997,6 +997,38 @@
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true,
       "restore_charges": true
+    },
+    {
+      "aura": 560053,
+      "name": "Sky and Stone (Earth damage)",
+      "tooltip": "Damage dealt by |cFFFFFFFFWeapon Engraving: Air|r and |cffffffffWeapon Engraving: Earth|r now have a $h% chance to increase your melee haste for your next 10 attacks within $653228d by $653228s1%.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 653272
+      },
+      "trigger_text": "Damage dealt by Weapon Engraving: Air and Weapon Engraving: Earth",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653228,
+      "proc_spell_source": "EffectTriggerSpell[0] of 560053 (aura 42 PROC_TRIGGER_SPELL): Sky and Stone 653228 (Effect[0] aura 138 MOD_MELEE_HASTE, BasePoints 9 + 1 = 10%) on the caster",
+      "events_per_proc": 1,
+      "handler": "Spell.dbc ProcFlags 0 and no spell_proc row for 560053; ProcChance 10. W4 chance per damage event of Weapon Engraving: Earth 653272 (cast directly at the dummy: the engraving proc 653221 that normally casts it is not the subject), W2 triggered damage not tested",
+      "dbc": {
+        "560053": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560053": {}
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
     }
   ],
   "triggers": [
