@@ -94,23 +94,31 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p27"
+    "source_prove": "p54"
   },
   {
     "spell": 92154,
     "clause": "In addition, every 3rd Runeblade now restores ${$500466m1+$500466ppl1+$AP*.3} mana,",
     "labels": [
-      "92154 effect_value 500466e0 #0"
+      "92154 effect_value 500466e0 #0",
+      "92154 behaviour_metric_delta runeblade_mana"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p54"
   },
   {
     "spell": 92154,
     "clause": "increased by $802645s3% while Runic Tattoos: Water is active.",
     "labels": [
-      "92154 effect_value 802645e2 #1"
+      "92154 effect_value 802645e2 #1",
+      "92154 behaviour_metric_delta runeblade_mana_water"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p54"
   },
   {
     "spell": 300576,
@@ -214,9 +222,13 @@
     "spell": 300944,
     "clause": "Increases all damage dealt by party and raid members by $s1%.",
     "labels": [
-      "300944 effect_value e0 #0"
+      "300944 effect_value e0 #0",
+      "300944 behaviour_hit_ratio party_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 300944,
@@ -229,7 +241,7 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p22",
+    "source_prove": "p56",
     "note": "evidence data: spell_damage_done is a modifier probe; the group_stack_cap arm is ok x2 (p19); no hit_ratio arm",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
@@ -238,9 +250,13 @@
     "clause": "In addition, Primordial Blast now increases the chance for the target to be critically struck by your spells by $561056s1% for $561056d.",
     "labels": [
       "300944 effect_value 561056e0 #1",
-      "300944 spell_duration 561056 #2"
+      "300944 spell_duration 561056 #2",
+      "300944 behaviour_metric_delta blast_crit_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 301149,
@@ -854,12 +870,14 @@
       "520237 spell_duration 520238 #1",
       "520237 behaviour_metric_delta blade_rift_amount",
       "520237 behaviour_metric_delta blade_rift_duration",
-      "520237 behaviour_metric_delta blade_rift_unstealthed"
+      "520237 behaviour_metric_delta blade_rift_unstealthed",
+      "520237 behaviour_metric_delta blade_rift_hit",
+      "520237 behaviour_metric_delta blade_rift_hit_unstealthed"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p43"
+    "source_prove": "p50"
   },
   {
     "spell": 520269,
@@ -1187,17 +1205,29 @@
     "spell": 560037,
     "clause": "Your Phase Out can now be used 1 additional time within $561059d before incurring a cooldown.",
     "labels": [
-      "560037 spell_duration 561059 #0"
+      "560037 spell_duration 561059 #0",
+      "560037 behaviour_metric_delta second_cast_allowed",
+      "560037 behaviour_metric_delta third_cast_refused"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p50"
   },
   {
     "spell": 560039,
     "clause": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
     "labels": [
-      "560039 effect_value e0 #0"
+      "560039 effect_value e0 #0",
+      "560039 behaviour_crit_rate smolder_frozen_crit",
+      "560039 behaviour_crit_rate blast_frozen_crit",
+      "560039 behaviour_hit_ratio smolder_frozen_crit_damage",
+      "560039 behaviour_hit_ratio blast_frozen_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p52"
   },
   {
     "spell": 560040,
@@ -1211,9 +1241,13 @@
     "spell": 560040,
     "clause": "and increases the attack speed granted by $s2%.",
     "labels": [
-      "560040 effect_value e1 #1"
+      "560040 effect_value e1 #1",
+      "560040 behaviour_metric_delta air_haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p54"
   },
   {
     "spell": 560050,
@@ -1498,9 +1532,16 @@
     "spell": 561350,
     "clause": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
     "labels": [
-      "561350 effect_value e0 #0"
+      "561350 effect_value e0 #0",
+      "561350 behaviour_crit_rate smolder_frozen_crit",
+      "561350 behaviour_crit_rate blast_frozen_crit",
+      "561350 behaviour_hit_ratio smolder_frozen_crit_damage",
+      "561350 behaviour_hit_ratio blast_frozen_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p52"
   },
   {
     "spell": 561351,
@@ -1988,15 +2029,21 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p01"
+    "source_prove": "p56",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705541,
     "clause": "your spell critical strike chance by $s1% of your Agility,",
     "labels": [
-      "705541 effect_value e0 #1"
+      "705541 effect_value e0 #1",
+      "705541 behaviour_metric_delta spell_crit_rating",
+      "705541 behaviour_metric_delta spell_crit_pct"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 705541,
@@ -2009,7 +2056,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p01"
+    "source_prove": "p56",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705543,
@@ -2065,15 +2113,21 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p02"
+    "source_prove": "p53",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705554,
     "clause": "and reduces the mana cost of your Runic Tattoos by $s2%.",
     "labels": [
-      "705554 effect_value e1 #1"
+      "705554 effect_value e1 #1",
+      "705554 behaviour_metric_delta tattoo_cost",
+      "705554 behaviour_metric_delta tattoo_cost_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p53"
   },
   {
     "spell": 705556,
@@ -2336,9 +2390,13 @@
     "spell": 705579,
     "clause": "Every 3rd cast of Runeblade now transforms your next Runeblade within $572358d into Surging Slash.",
     "labels": [
-      "705579 spell_duration 572358 #0"
+      "705579 spell_duration 572358 #0",
+      "705579 behaviour_metric_delta surging_slash_transform"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p55"
   },
   {
     "spell": 705579,
@@ -2363,18 +2421,28 @@
     "spell": 705580,
     "clause": "Every 3rd cast of Runeblade now deals $705596s1% increased damage.",
     "labels": [
-      "705580 effect_value 705596e0 #0"
+      "705580 effect_value 705596e0 #0",
+      "705580 behaviour_metric_delta omen_third",
+      "705580 behaviour_metric_delta omen_fourth"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 705581,
     "clause": "Casting Phase Out now increases your movement speed by $705582s1% for the first $705582d of its duration.",
     "labels": [
       "705581 effect_value 705582e0 #0",
-      "705581 spell_duration 705582 #1"
+      "705581 spell_duration 705582 #1",
+      "705581 behaviour_metric_delta phase_out_speed",
+      "705581 behaviour_metric_delta phase_out_speed_expiry"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p54"
   },
   {
     "spell": 705583,
@@ -2796,12 +2864,13 @@
     "labels": [
       "706670 effect_value e0 #0",
       "706670 behaviour_hit_ratio crit_hit_smolder",
-      "706670 behaviour_hit_ratio crit_hit_hurricane"
+      "706670 behaviour_hit_ratio crit_hit_hurricane",
+      "706670 behaviour_hit_ratio crit_hit_hoarfrost"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p32"
+    "source_prove": "p51"
   },
   {
     "spell": 706671,
@@ -2812,15 +2881,20 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p06"
+    "source_prove": "p56",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 706671,
     "clause": "and adds $s2% to the attack power scaling of Runeblade.",
     "labels": [
-      "706671 effect_value e1 #1"
+      "706671 effect_value e1 #1",
+      "706671 behaviour_metric_delta ap_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 706672,
@@ -3000,9 +3074,13 @@
     "clause": "Casting Phase Out now summons $707464s1 clones of yourself that run in a random direction for $707464d.",
     "labels": [
       "707463 effect_value 707464e0 #0",
-      "707463 spell_duration 707464 #1"
+      "707463 spell_duration 707464 #1",
+      "707463 behaviour_metric_delta clones_summoned"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 707463,
@@ -3013,15 +3091,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p39"
+    "source_prove": "p56"
   },
   {
     "spell": 707653,
     "clause": "Swapping to Runic Tattoos: Air now instantly dispels $712452s1 movement slowing effect on you.",
     "labels": [
-      "707653 effect_value 712452e0 #0"
+      "707653 effect_value 712452e0 #0",
+      "707653 behaviour_metric_delta air_swap_dispel"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 707654,
@@ -3073,15 +3155,21 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "source_prove": "p02"
+    "source_prove": "p53",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707746,
     "clause": "and reduces the mana cost of your Runic Tattoos by $s2%.",
     "labels": [
-      "707746 effect_value e1 #1"
+      "707746 effect_value e1 #1",
+      "707746 behaviour_metric_delta tattoo_cost",
+      "707746 behaviour_metric_delta tattoo_cost_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p53"
   },
   {
     "spell": 707875,
@@ -3760,7 +3848,9 @@
     "spell": 803013,
     "clause": "Weapon Engraving: Fire now deals $s1% increased damage against Frozen enemies.",
     "labels": [
-      "803013 effect_value e0 #0"
+      "803013 effect_value e0 #0",
+      "803013 behaviour_metric_delta melting_frozen",
+      "803013 behaviour_metric_delta melting_not_frozen"
     ],
     "kind": "claim"
   },
@@ -3888,15 +3978,24 @@
     "clause": "Dealing damage with Hurricane now also reduces the targets Magic damage dealt by $704430s3% for $704430d",
     "labels": [
       "804061 effect_value 704430e2 #0",
-      "804061 spell_duration 704430 #1"
+      "804061 spell_duration 704430 #1",
+      "804061 behaviour_metric_delta magebreaker_debuff"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 804061,
     "clause": "and dispels 1 harmful magic effect from you with each strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804061 behaviour_metric_delta magebreaker_dispel"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p56"
   },
   {
     "spell": 804094,
@@ -4471,27 +4570,39 @@
     "spell": 806543,
     "clause": "Your runic tattoos flare up for $d,",
     "labels": [
-      "806543 aura_duration_ms #0"
+      "806543 aura_duration_ms #0",
+      "806543 behaviour_metric_delta fury_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p59"
   },
   {
     "spell": 806543,
     "clause": "causing Runeblade to strike up to $s3 additional enemies.",
     "labels": [
       "806543 effect_value e2 #1",
-      "806543 aura_amount e2 #1"
+      "806543 aura_amount e2 #1",
+      "806543 behaviour_metric_delta fury_runeblade_targets"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p59"
   },
   {
     "spell": 806543,
     "clause": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
     "labels": [
       "806543 effect_value e0 #2",
-      "806543 aura_amount e0 #2"
+      "806543 aura_amount e0 #2",
+      "806543 behaviour_metric_delta fury_tattoo_air"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p59"
   },
   {
     "spell": 806698,
@@ -4783,12 +4894,13 @@
     "labels": [
       "807376 effect_value 807529e0 #0",
       "807376 behaviour_metric_delta rune_cooldown",
-      "807376 behaviour_metric_delta no_air_contrast"
+      "807376 behaviour_metric_delta no_air_contrast",
+      "807376 behaviour_metric_delta rune_ready_early"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p34"
+    "source_prove": "p51"
   },
   {
     "spell": 807496,
