@@ -3565,7 +3565,7 @@
     "spell": 801086,
     "clause": "the next 10 Weapon Engravings you trigger will now deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage.",
     "labels": [
-      "801086 effect_value 560241e0 #1",
+      "801086 behaviour_metric_delta bonus_amount",
       "801086 behaviour_metric_delta ten_bonus_hits",
       "801086 behaviour_metric_delta twelve_triggers"
     ],
