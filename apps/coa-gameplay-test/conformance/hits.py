@@ -58,6 +58,7 @@ CLASS_MASK_WORDS = 3
 MAGIC_SCHOOLS = range(1, 7)
 NO_MITIGATION = MitigationModel(mean=1.0, variance=0.0)
 UNRESISTED_RANK_HITS = 'unresisted_rank_hits'
+CHARGE_RESTORED_HITS = 'charge_restored_hits'
 RANK_HIT_EFFECTS = 'rank_hit_effects'
 HIT_ROLES = ('hit_mean', 'periodic_total')
 HIT_LOCATION = 'hit_location'
@@ -719,6 +720,14 @@ def learned_weapon_part(readout: Readout, effects: Sequence[int], caster: Caster
     return weapon_hit(remapped, effects, caster, weapon)
 
 
+def cast_unfit_reason(class_file: dict, records: Records, rank_id: int) -> str | None:
+    reason = unfit_reason(class_file.get('weapon'), equip_requirement(records, rank_id, class_file))
+    if reason is None or 'weapon_set' not in class_file or not ranged_weapon_attack(records, rank_id):
+        return reason
+    hands = class_file['weapon_sets'][class_file['weapon_set']]
+    return None if weapon_set_unfit_reason(hands, weapon_requirement(records, rank_id, class_file)) is None else reason
+
+
 def rank_hit(class_file: dict, rank_id: int, caster: CasterStats, target: TargetProfile,
              auras: Sequence[int], learned: int | None = None, check: str = 'hit_mean',
              flat: Mapping[int, float] | None = None, percent_part: float | None = None) -> RankHit:
@@ -728,7 +737,7 @@ def rank_hit(class_file: dict, rank_id: int, caster: CasterStats, target: Target
     facts = facts_of(records, rank_id)
     if facts.passive:
         raise Unmodelled(NEVER_CAST)
-    unfit = unfit_reason(class_file.get('weapon'), equip_requirement(records, rank_id, class_file))
+    unfit = cast_unfit_reason(class_file, records, rank_id)
     if unfit:
         raise Unmodelled(unfit)
     triggered = triggered_spells(records, rank_id, facts)
@@ -1295,6 +1304,14 @@ def cast_steps(facts: RankFacts, rank_id: int, target: str | None, interval_ms: 
     return steps
 
 
+def charge_restore_steps(class_file: dict, rank_id: int) -> list[dict]:
+    listed = class_file.get(CHARGE_RESTORED_HITS, [])
+    if (not isinstance(listed, list) or len(set(listed)) != len(listed)
+            or any(type(spell) is not int or spell <= 0 for spell in listed)):
+        raise ValueError(f'{CHARGE_RESTORED_HITS} must be a list of distinct positive rank ids, not {listed!r}')
+    return [{'action': 'restore_charges', 'actor': CASTER, 'spell': rank_id}] if rank_id in listed else []
+
+
 def hit_location(class_file: dict, rank_id: int) -> dict | None:
     entries = [entry for entry in class_file.get(HIT_LOCATION, []) if entry['spell'] == rank_id]
     if len(entries) > 1:
@@ -1520,12 +1537,15 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
                     if learned is not None else '')
     resist_note = (f'; listed in {UNRESISTED_RANK_HITS}: the measured target resistance is not subtracted'
                    if hostile and rank_id in class_file.get(UNRESISTED_RANK_HITS, ()) else '')
+    charge_steps = charge_restore_steps(class_file, rank_id)
+    charge_note = (f'; listed in {CHARGE_RESTORED_HITS}: its native charges are restored before every cast'
+                   if charge_steps else '')
     location = hit_location(class_file, rank_id)
     if location is not None and not hostile:
         raise ValueError(f'{rank_id} {HIT_LOCATION} needs a hostile hit model, got {model.kind!r}')
     rule = (f'{model.kind} hit{source}{order}, integer steps modelled'
             f'{weapon_note(class_file, armed_file, records, rank_id)}{gate_note}{learned_note}{resist_note}'
-            f'{factor_note}'
+            f'{charge_note}{factor_note}'
             + (f'; listed in {HIT_LOCATION}: cast at map {location["map"]} ({location["x"]:g}, {location["y"]:g}, '
                f'{location["z"]:g})' if location is not None else '')
             + (heal_pct_text(class_file, records, rank_id) if percent_steps else ''))
@@ -1536,7 +1556,8 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
         if (ally and closes_distance(hit.facts)) or (gap_closing and cast_target) else []
     if gate is not None:
         cast_fixtures = cast_fixtures + gate_fixture_steps(gate[0], stacks, label)
-    cast_fixtures = cast_fixtures + cast_aura_steps(class_file, rank_id) + base_mana_steps(class_file, hit.facts)
+    cast_fixtures = (cast_fixtures + cast_aura_steps(class_file, rank_id) + base_mana_steps(class_file, hit.facts)
+                     + charge_steps)
     dual = dual_target_entry(class_file, rank_id) if not hostile else None
     if dual and model.kind != 'heal':
         raise ValueError(f'{rank_id} dual_target_effects needs a heal-kind model, got {model.kind!r}')

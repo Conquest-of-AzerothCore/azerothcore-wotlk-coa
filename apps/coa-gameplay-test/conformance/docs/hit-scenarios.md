@@ -274,6 +274,15 @@ scenario of that rank schedules at least N casts (N x 1.5 scheduled, the usual o
 least N hits, even where the model's own sizing asks for fewer. Ranks without an entry are unchanged. Sacred Swing
 572769: the model's sigma 1.9 on a mean of 472.6 asked for 2 casts; the floor is 40.
 
+## Ranged weapon ranks and native charges (`charge_restored_hits`, ADR 1602)
+
+For a class file with weapon sets, a ranged weapon attack (DmgClass 3 and a ranged weapon spell) checks its equip
+requirement against every hand of the selected set, as the server does (`cast_unfit_reason`): Makeshift Dynamite
+572888 requires a one-hand or main-hand weapon, met by the Truncheon, and rolls the gun of the ranged slot. Other
+ranks keep the check against the attack-hand weapon. A class file may list ranks in `charge_restored_hits`: their
+native charges are restored (`restore_charges`) before every cast of the hit scenario, since `reset_cooldown` leaves
+charges spent; the hit rule names the list. A malformed list (not distinct positive rank ids) is refused.
+
 ## A start location for a hit scenario (`hit_location`, ADR 0940)
 
 A class file may list `hit_location` entries `{"spell": <max rank>, "location": {"map", "x", "y", "z", "o"},
