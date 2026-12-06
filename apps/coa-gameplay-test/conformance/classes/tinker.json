@@ -32850,7 +32850,7 @@
       "caster_entry": 50046,
       "cast_spell": 500549,
       "cast_power": 1740,
-      "cast_wait_ms": 3500,
+      "cast_wait_ms": 4400,
       "learn": [
         500549,
         500239
@@ -32875,7 +32875,7 @@
           "aura": 707278,
           "entry": 50046,
           "within_ms": 4000,
-          "each_trial_settle_ms": 600
+          "each_trial_settle_ms": 300
         },
         "retire": {
           "casts": [
@@ -32888,7 +32888,14 @@
       "critical": false,
       "trials": 20,
       "dummy_distance": 10,
-      "expected_source": "707259 Rocket Turrets tooltip embeds 707278 Effect[0] ('@s:707278:0@'): aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% per stack ($s1). With Rocket Turrets and Machine Synergy 707277 learned, each Scrap Shot casts 707278 on the Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret, casts Scrap Shot 500549, waits its 4100 ms cast step and 600 ms more (shots launched before the aura land by then), asserts the turret holds 707278 and reads there: one stack per counted shot. The control arm learns neither talent and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). The window ends 8200 ms after the cast start, before the stack applied at its end (2500 ms) expires (6000 ms). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
+      "owned_auras": [
+        [
+          25,
+          1,
+          50046
+        ]
+      ],
+      "expected_source": "707259 Rocket Turrets tooltip embeds 707278 Effect[0] ('@s:707278:0@'): aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% per stack ($s1). With Rocket Turrets and Machine Synergy 707277 learned, each Scrap Shot casts 707278 on the Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret, casts Scrap Shot 500549, waits its 4100 ms cast step and 300 ms more, asserts the turret holds 707278 and reads there: one stack per counted shot. The control arm learns neither talent and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). Timing fixture: both arms set Stun 25 (Spell.dbc 4e4ed9ba: Effect[0] aura 12 MOD_STUN, DurationIndex 5000 ms, no other effect) on the turret before every observed cast (AscensionTinkerSummons.cpp UpdateTurret returns while the turret is stunned), so every Sentry Shot is launched after 5000 ms of the trial and the first read, 4400 ms after the cast start, precedes them all: no shot is in flight when the stack lands (2500 ms). The shots then follow at a fixed cadence (a diagnostic sweep of the window length put the second shot about 3.2 s and the third about 5.0 s after the first read, 4400 ms after the cast start), so the window holds the two shots launched while the stack stands (it expires 8500 ms after the cast start) and ends 8800 ms after the cast start, between the second and the third shot. Without the stun the shots arrived at random phases against the reads: a shot landing between the total read and the count read of one pair (consecutive steps, two pairs per trial) put its damage in one window and its count in none, which read as a hit of 226 (f1 run 2 and g1 run 1 of lot L-END4) and left 2 of 4 counted runs insufficient_trials. The read of the last trial adds the 3000 ms drain and falls between the fourth and fifth shot. The two last shots of the treatment arm are launched after the stack expired and carry no stack (108), a known pull of about 0.2 points on the bonus. Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
     },
     {
       "spell": 805308,
@@ -33317,6 +33324,491 @@
         "source": "Scale sets the device's attack power to 0.4 x RAP + 0.4 x Intellect and its base weapon damage to level x 1.0 .. x 1.5 (AscensionTinkerSummons.cpp:119-124); creature_template 500481 BaseAttackTime 0 loads as BASE_ATTACK_TIME 2000 (ObjectMgr.cpp:1302-1303), DamageModifier 1, BaseVariance 1 (world DB)"
       },
       "observe_source": "807291 tooltip 'forcing your pet to charge to the enemy for ${$805459m2+$805459ppl2} Physical Damage': the 805372 family script effect makes every Permanent device cast Sprocket Strike 805459 at the target (PetCast, AscensionTinkerAbilities.cpp:355-360). 805459 is CHARGE + NORMALIZED_WEAPON_DMG (BasePoints 23 + 1 = 24), DmgClass 2, SchoolMask 4 (Fire, the tooltip says Physical). ZIGGI-6K 500481 (Build: ZIGGI-6K 524840, SUMMON_PET) is summoned once before the arms; the Tinker device aura 707698 routes its damage through Creature::CalculateMinMaxDamage (StatSystem.cpp:1286-1340, 1547-1552): ((level x 1.0 .. x 1.5 + AP/14) x attack time) plus the 24 points, Fire, the dummy's Fire resistance read; spell penetration 823764 and the suit (Scrap 801816 at 100, Mechsuit 801384) on the caster every trial. Diagnostic 2026-12-06: AP 121 = int(0.4 x 236 + 0.4 x 68), weapon minimum 137.2857 = (60 + 121/14) x 2.0, 9 non-critical hits mean 188.9 against 191.29."
+    },
+    {
+      "spell": 504680,
+      "name": "Build: Battle Turret X-13 (lasts 30 sec)",
+      "kind": "metric_delta",
+      "variant": "x13_lasts",
+      "label_suffix": "x13_lasts",
+      "quote": "the Battle Turret X-13 for $d",
+      "trigger_spell": 504680,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 457772
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 31500,
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          31000,
+          32000
+        ],
+        "expired": [
+          34000,
+          35000
+        ]
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "observe_source": "504680 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $d) and Effect[0] 28 SPELL_EFFECT_SUMMON MiscValue 457772; the cast takes 3000 ms (CastingTimeIndex 14), so the turret stands from about 3000 ms after the cast starts: no X-13 owned before the cast, one at 31000..32000 ms of game time after it (28000..29000 ms of life, between 0.9 and 1.0 x 30 s) and none at 34000..35000 ms (31000..32000 ms of life, between 1.0 and 1.1 x 30 s)."
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (held at 19100 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "overclock_held",
+      "label_suffix": "overclock_held",
+      "quote": "Overclock your pet for for $d,",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "owned_scrapmaw",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 806757
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          18600,
+          19700
+        ]
+      },
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "observe_source": "806757 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $d), cast instantly (CastingTimeIndex 1) at the pet (Effect[0] aura 79 on TARGET_UNIT_PET): the Scrapmaw 50048 carries 806757 at about 19 s of its 20 s (0.93 to 0.99 x $d); the aura read is the event \"806757 on the pet\", no remaining duration readback. Control: the before phase casts nothing and reads 0."
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (gone at 21100 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "overclock_gone",
+      "label_suffix": "overclock_gone",
+      "quote": "Overclock your pet for for $d,",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "owned_scrapmaw",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 806757
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 21100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "game_time": {
+        "after": [
+          20500,
+          21700
+        ]
+      },
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "observe_source": "806757 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $d), cast instantly (CastingTimeIndex 1) at the pet (Effect[0] aura 79 on TARGET_UNIT_PET): the Scrapmaw 50048 carries 806757 no more at about 21 s (1.03 to 1.09 x $d); the aura read is the event \"806757 on the pet\", no remaining duration readback. Control: the before phase casts nothing and reads 0."
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Overclocked Smash strikes 8 of 9 enemies inside its 10 yd radius)",
+      "kind": "metric_delta",
+      "variant": "smash_cap",
+      "label_suffix": "smash_cap",
+      "quote": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806782,
+        "target": "dummy",
+        "pet": true
+      },
+      "area_dummies": [
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        13.0,
+        14.0,
+        15.0,
+        16.0
+      ],
+      "area_sum": true,
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          51799,
+          1,
+          "owned_scrapmaw",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 7000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "observe_source": "806782 MaxAffectedTargets 8 = $i (Spell.dbc 4e4ed9ba), Effect[0] TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 45 = SpellRadius.dbc 10 yd: the Scrapmaw (pet, the caster of 806782 under owner ruling Q-tk-6 B) casts Overclocked Smash every 5000 ms (806778 EffectAmplitude 5000) and melees the dummy at 12 yd; the pet attacks for 7000 ms, so exactly one Smash fires (at 5000 ms). The dummy and the 8 dummies placed 8 to 16 yd from the caster on its line all stand within 10 yd of the pet (distances measured from the caster, the pet melees the first at 12 yd). The summed 806782 damage events of the pet read 8 (the cap; nine enemies stand inside, one struck too many reads 9). Control: the before phase casts nothing (0). Runic Intellect 51799 (Effect[1] aura 55 MOD_SPELL_HIT_CHANCE, BasePoints 12 + 1 = +13%) set on the Scrapmaw lifts its spell hit chance above 100% (Unit.cpp:4132-4146 clamps it at 10000), so no struck enemy escapes by a spell miss: a precondition fixture, the same in both phases."
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Overclocked Smash strikes 7 of 7 enemies inside its 10 yd radius)",
+      "kind": "metric_delta",
+      "variant": "smash_below",
+      "label_suffix": "smash_below",
+      "quote": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "dummy_distance": 12,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806782,
+        "target": "dummy",
+        "pet": true
+      },
+      "area_dummies": [
+        9.0,
+        10.0,
+        11.0,
+        13.0,
+        14.0,
+        15.0
+      ],
+      "area_sum": true,
+      "before_expected": 0,
+      "expected": 7,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          51799,
+          1,
+          "owned_scrapmaw",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 7000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "observe_source": "806782 MaxAffectedTargets 8 = $i (Spell.dbc 4e4ed9ba), Effect[0] TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY, EffectRadiusIndex 45 = SpellRadius.dbc 10 yd: the Scrapmaw (pet, the caster of 806782 under owner ruling Q-tk-6 B) casts Overclocked Smash every 5000 ms (806778 EffectAmplitude 5000) and melees the dummy at 12 yd; the pet attacks for 7000 ms, so exactly one Smash fires (at 5000 ms). The dummy and the 6 dummies placed 8 to 16 yd from the caster on its line all stand within 10 yd of the pet (distances measured from the caster, the pet melees the first at 12 yd). The summed 806782 damage events of the pet read 7 (below the cap every enemy inside is struck; eight would read 8). Control: the before phase casts nothing (0). Runic Intellect 51799 (Effect[1] aura 55 MOD_SPELL_HIT_CHANCE, BasePoints 12 + 1 = +13%) set on the Scrapmaw lifts its spell hit chance above 100% (Unit.cpp:4132-4146 clamps it at 10000), so no struck enemy escapes by a spell miss: a precondition fixture, the same in both phases."
+    },
+    {
+      "spell": 681306,
+      "name": "Blazewrought Titan (the penetration at 14500 ms after it is set)",
+      "kind": "metric_delta",
+      "variant": "titan_held",
+      "label_suffix": "titan_held",
+      "quote": "Increases your magic penetration by $s1 for $d,",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 681306
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_auras": [
+        [
+          681306,
+          14,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          14300,
+          14800
+        ]
+      },
+      "observe_source": "681306 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $d): the Blazewrought Titan aura is set at 14 stacks on the caster right after an instant Air Strike 801744 (CastingTimeIndex 1, the cast stamp), and 681001 is not learned, so nothing refreshes it. The aura is still on the caster at about 14.5 s (0.97 x $d). Control: the before phase casts nothing and reads 0."
+    },
+    {
+      "spell": 681306,
+      "name": "Blazewrought Titan (the penetration at 15500 ms after it is set)",
+      "kind": "metric_delta",
+      "variant": "titan_gone",
+      "label_suffix": "titan_gone",
+      "quote": "Increases your magic penetration by $s1 for $d,",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 681306
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 15500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_auras": [
+        [
+          681306,
+          14,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          15300,
+          15800
+        ]
+      },
+      "observe_source": "681306 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $d): the Blazewrought Titan aura is set at 14 stacks on the caster right after an instant Air Strike 801744 (CastingTimeIndex 1, the cast stamp), and 681001 is not learned, so nothing refreshes it. The aura is gone at about 15.5 s (1.03 x $d). Control: the before phase casts nothing and reads 0."
+    },
+    {
+      "spell": 707115,
+      "name": "Turbo Upgrade! (the Mechsuit mounted speed bonus doubled)",
+      "kind": "effectiveness_delta",
+      "variant": "suit_speed_turbo",
+      "label_suffix": "suit_speed_turbo",
+      "quote": "Increases the effectiveness of your Mechsuit by $s1%.",
+      "trigger_spell": 801384,
+      "gate_spell": 707115,
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1,
+      "expected": 1.2,
+      "tolerance": 0.001,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "803329 Effect[0] aura 32 SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED, BasePoints 9 + 1 = 10% (Spell.dbc 4e4ed9ba): the Mechsuit 801384 cast adds it, so the player's run speed rate reads 1.10 in the suit (step 0 read: 1.1 before 707115, no other speed aura on the reference character); 707115 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 99 + 1 = +100% ($s1), class mask word 2 = 131088 matching Mechsuit 803329 (maskscan in suit_armor_turbo) doubles the 10% to 20%: 1.20 with 707115 learned between the two casts. The real Mechsuit 801384 is cast in both phases (Scrap 100 by phase_auras, expire_ms 500 lets the first suit end its cast), the run speed rate is read 800 ms after each cast. A server that leaves the speed bonus at 10% reads 1.1 again and alerts."
+    },
+    {
+      "spell": 806762,
+      "name": "Goblin Depravity (Air Strike creates a Crash Site that ticks every 2 sec for 12 sec)",
+      "kind": "metric_delta",
+      "variant": "crash_ticks",
+      "label_suffix": "crash_ticks",
+      "quote": "Air Strike now creates a Crash Site, dealing ${$806763m1+$806763ppl1+$spn*0.11+$AP*.1} Fire damage every $806763t1 sec for $806763d.",
+      "trigger_spell": 801744,
+      "gate_spell": 806762,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806763,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "expiry_wait_ms": 500,
+      "after_expiry_expected": 6,
+      "wait_ms": 18800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          18700,
+          18950
+        ],
+        "expired": [
+          19200,
+          19450
+        ]
+      },
+      "observe_source": "806763 Effect[0] 27 PERSISTENT_AREA_AURA, aura 3 PERIODIC_DAMAGE, EffectAmplitude 2000 ($806763t1), DurationIndex 29 = 12000 ms ($806763d), radius index 14 = 8 yd; Air Strike 801744 (DurationIndex 165 = 7000 ms) casts 806763 at its target position 7000 ms after the cast when the caster has 806762 (AscensionTinkerAbilities.cpp:331-340, a code reading only). Six ticks fit the aura (12000 / 2000): the sixth falls at 7000 + 12000 = 19000 ms after the Air Strike cast. The dummy's 806763 damage events read 5 at 18809 ms of game time after the cast (window 18700..18950, the sixth tick not yet) and 6 at 19318 ms (window 19200..19450): a period of 1.9 s would put the sixth tick at 18400 ms (6 read at the first stamp), 2.1 s at 19600 ms (5 read at the second). Learned at the start (gate_timing start); the before phase casts nothing (0). Excluded: a period more than 5% off 2000 ms."
+    },
+    {
+      "spell": 806762,
+      "name": "Goblin Depravity (without it Air Strike creates no Crash Site)",
+      "kind": "metric_delta",
+      "variant": "crash_off",
+      "label_suffix": "crash_off",
+      "quote": "Air Strike now creates a Crash Site, dealing ${$806763m1+$806763ppl1+$spn*0.11+$AP*.1} Fire damage every $806763t1 sec for $806763d.",
+      "trigger_spell": 801744,
+      "gate_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806763,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 18800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          18700,
+          18950
+        ]
+      },
+      "observe_source": "Control of crash_ticks: Air Strike 801744 cast with Goblin Depravity 806762 never learned (the gate is Air Strike itself, learned between the phases) at the same stamp, 18809 ms after the cast: the dummy takes no 806763 damage, the strike alone creating no Crash Site (0 in both phases)."
+    },
+    {
+      "spell": 681306,
+      "name": "Blazewrought Titan (14 stacks lower the dummy Fire resist chance)",
+      "kind": "metric_delta",
+      "variant": "titan_resist",
+      "label_suffix": "titan_resist",
+      "quote": "Increases your magic penetration by $s1",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "metric": "spell_resist_chance",
+      "fields": {
+        "school": 2,
+        "target": "dummy"
+      },
+      "before_expected": 12.0,
+      "expected": 6.4,
+      "tolerance": 0.05,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_auras": [
+        [
+          681306,
+          14,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "681306 Effect[0] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE MiscValue 4 (Fire), BasePoints -3 + 1 = -2 per stack ($s1), StackAmount 15 (Spell.dbc 4e4ed9ba): 14 stacks set on the caster right after an instant Air Strike 801744 lower the target resistance by 28 (Unit::GetEffectiveResistChance, Unit.cpp:2686, player->GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_TARGET_RESISTANCE, school)). The dummy is a level 60 creature: CoA.MonsterResistance (PerLevel 1.0, PerPercent 5.0, coa.conf.dist:146-149) gives it 60 Fire resistance (Unit.cpp:2656-2670), an average resist of 60 / 5 / 100 = 12% (Unit.cpp:2696), the chance CalcAbsorbResist draws its resisted tenths from (Unit.cpp:2745-2785). The read is the server's own average resist chance of the caster against the dummy for the Fire school (spell_resist_chance, school 2, Unit::GetEffectiveResistChance): 12 before the stacks, (60 - 28) / 5 = 6.4 after them. A penetration that raised the resistance by 28 reads 17.6, one that lowered it by 14 only reads 9.2. Hit-damage design D1 (hit_ratio on Rocket Launcher 500220, 44 parts) measured +3.9% and +4.4% against the +6.36% this chance gives: gaps.md."
     }
   ],
   "player_observations": [],
