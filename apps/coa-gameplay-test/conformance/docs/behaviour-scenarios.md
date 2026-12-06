@@ -2130,7 +2130,9 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   Crusader's Brand 300513: Courage 707754 on the dummy before and after a brand cast (`speed_cap`), and a fear 12096
   set on the caster by the dummy in both phases with the brand set on it in the second (`flee`). `on` and `by` may
   also be `striker` when the entry has a `strike` (ADR 1228; refused otherwise): Heaven's Appraisal 300353 sets QA
-  Test 100% Parry 10019 on an aggressive striker that turns to the caster.
+  Test 100% Parry 10019 on an aggressive striker that turns to the caster. `on` may also be the `as` id of the
+  entry's [`bind_owned`](metric_delta_options/bind_owned.md) creature (ADR 1579, provisional): Turret Upgrade Z-15
+  524979 sets 573269 at 5 stacks on the bound Sentry Turret (`z15_crit`).
 - `fixed_count` `auras`: `[spell, stacks]` set on the caster before every cast. Libram of Consecration 803893 is held
   before each Chastise, so 804148 strikes the primary and 4 nearby enemies.
 - `absorb_pierce_ratio` `target_auras`: `[spell, stacks]` set on the dummy before both casts. Blessed Resilience
@@ -2859,7 +2861,10 @@ Options with a module:
   reference read, the summon count 0 before and 1 at the after read (ADR 1172, provisional)
 - [`bind_owned`](metric_delta_options/bind_owned.md): an owned creature named by the harness `bind_nearby` step
   right before its first read, optionally summoned by one real cast first, so aura and stack reads are taken on it
-  (ADR 1576, provisional)
+  (ADR 1576, provisional); its creature may hold the entry's phase and after auras (ADR 1579, provisional)
+- [`aura_timeline`](metric_delta_options/aura_timeline.md): an encounter timeline opened in the after phase judges
+  the recorded applications and expiries of one aura on one unit, a stack cap held or a duration from the last
+  application (ADR 1580, provisional)
 - [`dummy_power_after_trigger`](metric_delta_options/dummy_power_after_trigger.md): the dummy's power set after each
   trigger cast, for a regeneration read (ADR 1173, provisional)
 - [`grouped_ally`](metric_delta_options/grouped_ally.md): a second friendly player beside the caster, grouped or

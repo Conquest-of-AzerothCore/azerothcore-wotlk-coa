@@ -1,0 +1,30 @@
+# Aura timeline (`metric_delta` `aura_timeline`, ADR 1580, provisional)
+
+`aura_timeline` is `{"aura": spell, "holder": unit, "judge": "cap" | "expiry", "source": text}` with `"cap": N`
+(at least 2) for the cap judge, or `"window": [low, high]` (ms) and an optional `"stop_aura": spell` for the expiry
+judge. The holder is the measured unit (a `bind_owned` creature), the caster or the dummy; the entry keeps the dummy
+(no `target_entry`) and opens no other timeline (`game_time`, `apply_stamp`).
+
+At the start of the after phase, after its phase auras, the harness `encounter_start` step opens an encounter
+timeline on the dummy entry. It records every application of the aura (`aura_applied`, each new aura, added stack and
+refresh, with the stack count) and every removal (`aura_removed`, with the native `AuraRemoveMode`) on the holder, in
+game time; `compare` reads the run's recorded timeline (`result.json` `timeline`).
+
+- `cap`: the recorded stack counts stay at or below N (above alerts), reach N, and at least one application at N
+  follows another at N without a removal between, so a further application left the stacks at N. Otherwise the
+  reading is `unmeasured`.
+- `expiry`: each removal by expiry (`AURA_REMOVE_BY_EXPIRE`, 4) lies `low..high` ms after the last application before
+  it (one outside alerts). No expiry is `unmeasured`. `stop_aura` is set on the holder right after the after phase's
+  trigger (the harness `set_aura` step, caster the player), so a summon that would keep applying the aura stops (a
+  pacify aura on a turret) and its last application expires inside the reading's wait.
+
+The option keeps an `alert` or `unmeasured` base verdict. The timeline is process global, so the scenario runs
+exclusive in a batch. Rolls it cannot force are driven to a stated residual: the entry's `source` states the chance
+that the window holds no qualifying event.
+
+Named points: `phase_steps` and `attack_phase_steps` (the opening), `after_trigger_steps` (the stop aura), `fixtures`
+(the contract), `model`, `verdict`.
+
+Tinker: Turret Upgrade Z-15 524979 `z15_cap` (573269 on the bound Sentry Turret, cap 5, with Molten Grenade Turret
+706692 set so that each shot rolls four times) and `z15_lasts` (573269, 8000 ms after its last application, the turret
+pacified by Pacified 7056 after the swings).

@@ -1889,9 +1889,12 @@ PHASE_AURA_UNITS = frozenset({CASTER, TARGET, STRIKER})
 
 
 def phase_aura(raw) -> tuple[int, int, str, str]:
+    from metric_delta_options.bind_owned import ID_PATTERN as OWNED_ID
     spell, stacks, on, by = raw
-    if on not in PHASE_AURA_UNITS or by not in PHASE_AURA_UNITS:
-        raise ValueError(f'aura {spell} is set on {on!r} by {by!r}, not on and by {sorted(PHASE_AURA_UNITS)}')
+    held_by_owned = isinstance(on, str) and OWNED_ID.match(on) is not None
+    if (on not in PHASE_AURA_UNITS and not held_by_owned) or by not in PHASE_AURA_UNITS:
+        raise ValueError(f'aura {spell} is set on {on!r} by {by!r}, not on {sorted(PHASE_AURA_UNITS)} or a bound '
+                         f'owned creature ({OWNED_ID.pattern}) and by {sorted(PHASE_AURA_UNITS)}')
     return int(spell), int(stacks), str(on), str(by)
 
 

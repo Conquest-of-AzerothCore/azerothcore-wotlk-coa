@@ -84,6 +84,30 @@ class BindOwnedTests(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 bind_owned.parse(raw)
 
+    def test_a_phase_aura_on_the_bound_creature_is_set_on_it_and_binds_it_before_the_before_reading(self):
+        entry = turret_entry(measure_actor='caster', metric='owned_creature_crit_chance',
+                             fields={'entry': TURRET, 'target': 'dummy'}, expiry_wait_ms=None,
+                             after_expiry_expected=None, wait_ms=500,
+                             after_auras=[[573269, 5, 'owned_turret', 'caster']])
+        scenario, _ = behaviour_scenario(load_class_file(TINKER), entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        bind = next(index for index, step in enumerate(steps) if step['action'] == 'bind_nearby')
+        before = next(index for index, step in enumerate(steps)
+                      if step.get('label') == f'{UPGRADE} owned_creature_crit_chance before')
+        aura = next(index for index, step in enumerate(steps) if step.get('spell') == 573269)
+        self.assertLess(bind, before)
+        self.assertLess(before, aura)
+        self.assertEqual(steps[aura], {'action': 'set_aura', 'actor': 'caster', 'spell': 573269, 'stacks': 5,
+                                       'target': 'owned_turret', 'caster': 'caster'})
+        self.assertIn('phase auras listed on owned_turret', scenario['contract'])
+
+    def test_a_phase_aura_on_an_owned_creature_needs_that_bound_creature(self):
+        aura = [[573269, 5, 'owned_turret', 'caster']]
+        for entry in (junker_entry(after_auras=aura), turret_entry(after_auras=[[573269, 5, 'owned_other', 'caster']])):
+            with self.subTest(entry=entry.get('after_auras')), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(TINKER), entry)
+
     def test_the_bound_unit_must_be_read(self):
         entry = junker_entry(**{bind_owned.NAME: {'entry': SCRAPMAW, 'as': 'owned_other'}})
         with self.assertRaises(ValueError):
