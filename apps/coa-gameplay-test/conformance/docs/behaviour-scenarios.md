@@ -2854,6 +2854,9 @@ Options with a module:
   each phase as an ordinary, untriggered cast (ADR 1112, provisional)
 - [`before_reference`](metric_delta_options/before_reference.md): the before read of an absent summon replaced by a
   reference read, the summon count 0 before and 1 at the after read (ADR 1172, provisional)
+- [`bind_owned`](metric_delta_options/bind_owned.md): an owned creature named by the harness `bind_nearby` step
+  right before its first read, optionally summoned by one real cast first, so aura and stack reads are taken on it
+  (ADR 1576, provisional)
 - [`dummy_power_after_trigger`](metric_delta_options/dummy_power_after_trigger.md): the dummy's power set after each
   trigger cast, for a regeneration read (ADR 1173, provisional)
 - [`grouped_ally`](metric_delta_options/grouped_ally.md): a second friendly player beside the caster, grouped or
