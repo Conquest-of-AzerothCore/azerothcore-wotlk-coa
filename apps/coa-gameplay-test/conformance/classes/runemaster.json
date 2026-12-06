@@ -2398,6 +2398,32 @@
       "setup_only_after": true,
       "setup_wait_ms": 1700,
       "cast_power": 1480
+    },
+    {
+      "spell": 560527,
+      "name": "Runes of Quickness (does not stack with Visions 560526)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60229,
+      "gate_spell": 560527,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 802202
+      },
+      "before_expected": 1941.75,
+      "expected": 1941.75,
+      "expected_gain": 0,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560527 Effect[0] and Visions 560526 Effect[0] are both SPELL_EFFECT_APPLY_AREA_AURA_RAID with aura 216 HASTE_SPELLS, BasePoints 2 (+3%), and both are in spell_group 2000182 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, rev_20260908_05_guardian_completion.sql:345-346). Visions is learned up front as a fixture (its other effect, aura 79 damage done, does not touch cast time): Elemental Burst 802202 reads 2000 / 1.03 = 1941.75 ms before; after also learning 560527 it must stay 1941.75 (the group keeps the single highest +3%), while summing would read 2000 / 1.0609 = 1885.3.",
+      "learn": [
+        560526
+      ]
     }
   ],
   "player_observations": [],
