@@ -23496,6 +23496,48 @@
       ],
       "quote": "Your Scrap Shot now ignores $s1% of the target's Armor when damaging Burning targets.",
       "label_suffix": "armor_ignore_cold"
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (a grouped ally enters the turret)",
+      "kind": "metric_delta",
+      "variant": "ally_enters",
+      "label_suffix": "ally_enters",
+      "quote": "Allies can enter the turret",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "vehicle_base_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 457772,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons 457772 (Effect 28, MiscValue 457772), a creature with VehicleId 116 and the device AI npc_ascension_tinker_device. Its sGossipHello (AscensionTinkerSummons.cpp:623-633) lets a living player within 5 yd who is the creator or in the creator's raid enter the vehicle (Player::EnterVehicle). The ally stands 3 yd from the caster. Control: the ally leaves the group, the caster builds the turret and the ally interacts: vehicle_base_entry 0. Treatment: the ally is grouped again and interacts with the turret: vehicle_base_entry 457772. The voiding of refused casts excepts two background casts that fail with SPELL_FAILED_DONT_REPORT (27) in prove f2: Self-Sustaining Technology 707698 (as in the 805308 interact_once entry) and the X-13 field 524935 the vehicle casts on nearby devices every tick (AscensionTinkerSummons.cpp:595-601)."
     }
   ],
   "player_observations": [],
