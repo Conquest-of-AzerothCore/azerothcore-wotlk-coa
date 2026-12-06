@@ -101,7 +101,6 @@
     "challenges-cache-toctou": "Toggles process-global challenge cache guards and hooks (.coa cachetoctou) shared by other challenge cases",
     "ctf-akhen-city-ruins-flag-capture": "Enables the process-global CTF battleground 836 (.ctfbattleground) and uses set_phase 1 inside the battleground",
     "warsong-gulch-flag-capture-unchanged": "set_phase 1 inside a battleground shared with every case that queues for Warsong Gulch",
-    "random-battleground-skips-an-unfillable-map": "Joins the process-global Random Battleground queue and turns on a CTF map for the whole server",
     "random-battleground-still-starts": "Joins the process-global Random Battleground queue, which would match players of other running cases"
   }
 }

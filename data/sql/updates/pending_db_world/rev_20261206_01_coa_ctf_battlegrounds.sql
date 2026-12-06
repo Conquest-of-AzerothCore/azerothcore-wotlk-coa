@@ -50,7 +50,7 @@ DELETE FROM `battleground_template` WHERE `ID` = 836;
 INSERT INTO `battleground_template` (`ID`, `MinPlayersPerTeam`, `MaxPlayersPerTeam`, `MinLvl`, `MaxLvl`,
     `AllianceStartLoc`, `AllianceStartO`, `HordeStartLoc`, `HordeStartO`, `StartMaxDist`, `Weight`, `ScriptName`,
     `Comment`) VALUES
-(836, 2, 5, 10, 80, 7100, 0, 7101, 3.14159, 75, 1, '', 'Akhen City Ruins (battleground)');
+(836, 1, 5, 10, 80, 7100, 0, 7101, 3.14159, 75, 1, '', 'Akhen City Ruins (battleground)');
 
 DELETE FROM `broadcast_text` WHERE `ID` IN (9991911, 9991912);
 INSERT INTO `broadcast_text` (`ID`, `LanguageID`, `MaleText`, `FemaleText`, `EmoteID1`, `EmoteID2`, `EmoteID3`,
@@ -76,7 +76,7 @@ INSERT INTO `coa_ctf_battleground` (`BattlemasterListId`, `Enabled`, `InRandom`,
     `AllianceFlagY`, `AllianceFlagZ`, `AllianceFlagO`, `HordeFlagX`, `HordeFlagY`, `HordeFlagZ`, `HordeFlagO`,
     `CaptureRadius`, `CapturesToWin`, `FlagReturnAfterCaptureSeconds`, `AllianceRezLoc`, `HordeRezLoc`,
     `StartTextOneMinute`, `StartTextHalfMinute`, `Comment`) VALUES
-(836, 0, 1, 1, 4048.165, 1783.2023, 6.113423, 3.178061, 4352.7866, 1783.2495, 6.44887, 3.1191788, 5, 3, 10, 7102,
+(836, 0, 1, 13, 4048.165, 1783.2023, 6.113423, 3.178061, 4352.7866, 1783.2495, 6.44887, 3.1191788, 5, 3, 10, 7102,
     7103, 9991911, 9991912, 'Akhen City Ruins');
 
 DELETE FROM `coa_ctf_battleground_object` WHERE `BattlemasterListId` = 836;
