@@ -16268,6 +16268,536 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "707150 Effect[1] PROC_TRIGGER_SPELL 653261 and Effect[2] 653217 (Spell.dbc); its ProcFlags 4 are cleared (AscensionRunemasterHurricane.cpp:232-233), so the only casts it triggers are ApplyWaterRunes (:56-66), called after each Hurricane strike hit (:193-197, AfterHit), which casts the Effect[1] trigger when Water Engraving 653214 is on the player and the Effect[2] trigger when Ice Engraving 653266 is, passing the 707150 effect as the triggering aura. spell_proc_count of 707150 counts the casts whose triggering aura is 707150 (CoAGameplayTest.cpp ProcCounter, GetTriggeredByAuraSpellInfo), so natural engraving procs (triggered by 653266) are not counted (lot R gap 5). With 653266 set: 0 before 707150 is learned, 5 after it, one per strike of the 5 strikes of Hurricane 645435 ($?s706672[7][5]). Hurricane is cast for real at the dummy."
+    },
+    {
+      "spell": 803225,
+      "name": "Frigid Fusion (deals the accumulated 20% as Frost damage after the duration)",
+      "kind": "metric_delta",
+      "variant": "fusion_release",
+      "label_suffix": "fusion_release",
+      "quote": "After the duration, deal it as Frost Damage to the target.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572338,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2536.1,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803225 Frigid Fusion (Spell.dbc): DurationIndex 32 = 6000 ms, Effect[1] aura 69 MiscValueB 20 (the 20% of the Description); AscensionRunemasterBrand.cpp aura_ascension_runemaster_frigid_fusion casts 572338 (Effect[0] SCHOOL_DAMAGE, SchoolMask Frost 16) on expiry. Real Frigid Blast 502858 at the dummy applies the aura; 2500 ms later one real Elemental Burst 502834 lands as the known probe hit inside the 6 s window at 20000 spell power (landed hit expected 12680.6 +-28, the level-60 design of p16: m1 392 + die mean 20 + AP 0.05 x 239 + 0.55 x 20000, times 1.11 for the class tuning aura 887020 e0); 823764 and 984954 on the caster. After 11 s the aura has expired: 572338 deals 20% of the probe = 2536.1 (window +-6). The diag run read 2535 and 2534 against probes of 12677 and 12660: the ratio is 0.2000 (no done factor), and the Frigid Blast hit itself (496-529) is not part of the sum (the aura is applied after its damage). The before arm casts nothing and reads 0.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502858,
+        502834
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 2530.1,
+      "after_at_most": 2542.1
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "tick_damage",
+      "label_suffix": "tick_damage",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6787.7,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 Effect[0] BasePoints 114, die 1 (+1 = 115 = $m1, no per-level change at level 60), tooltip $m1+0+$SP*0.3: (115 + 0.3 x 20000) x 1.11 (class tuning aura 887020 e0, PvE) = 6787.65 per hit of 520111 on the dummy inside the area; 823764 and 984954 on the caster (no partial resist, no crit); spell_damage_max read 3000 ms after the cast (after the first ticks). F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 6784,
+      "after_at_most": 6791,
+      "cast_power": 1480,
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (every tick deals the same damage)",
+      "kind": "metric_delta",
+      "variant": "tick_min",
+      "label_suffix": "tick_min",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6787.7,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same read as tick_damage with spell_damage_min: the smallest of the hits of 520111 on the dummy equals the largest (no die), so every tick deals the stated value. F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 6784,
+      "after_at_most": 6791,
+      "cast_power": 1480,
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (hits every tick for its duration)",
+      "kind": "metric_delta",
+      "variant": "tick_count",
+      "label_suffix": "tick_count",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 aura 227 amplitude 499 ms over a 2000 ms duration (EXTRA_INITIAL_PERIOD not set): number of hits of 520111 on the dummy read 3000 ms after the cast. F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1,
+      "after_at_most": 100,
+      "cast_power": 1480
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (every tick deals the attack power value, largest)",
+      "kind": "metric_delta",
+      "variant": "tick_max",
+      "label_suffix": "tick_max",
+      "quote": "Slash in a frozen fury in front of you, dealing ${$m2+0+$AP*0.33} Frost Damage to up to $i nearby enemies,",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 248.6,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 139 + 6 per-level at level 60 + 1 (die 1) = 146 = $m2, amplitude 3000 ms, first tick at apply (SPELL_ATTR5 start-periodic-at-apply, p24: ticks at 0, 3, 6 s); tooltip $m2+0+$AP*0.33 with attack power 239 of the reference stats (the AP term 78.87 is an integer in the engine arithmetic: 78; the p46 read 248): (146 + 78) x 1.11 (class tuning aura 887020 e0, PvE) = 248.6 per tick; F-8 (rev_20261206_03): spell_bonus_data row 801104 ap_dot_bonus 0.33. 823764 and 984954 on the caster (no resist, no crit); one real cast at the dummy 5 yd in front, read 7000 ms later.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 247.0,
+      "after_at_most": 250.0,
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ]
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (every tick deals the attack power value, smallest)",
+      "kind": "metric_delta",
+      "variant": "tick_min",
+      "label_suffix": "tick_min",
+      "quote": "plus an additional ${$m2+0+$AP*0.33} every $t2 sec for $d.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 248.6,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 139 + 6 per-level at level 60 + 1 (die 1) = 146 = $m2, amplitude 3000 ms, first tick at apply (SPELL_ATTR5 start-periodic-at-apply, p24: ticks at 0, 3, 6 s); tooltip $m2+0+$AP*0.33 with attack power 239 of the reference stats (the AP term 78.87 is an integer in the engine arithmetic: 78; the p46 read 248): (146 + 78) x 1.11 (class tuning aura 887020 e0, PvE) = 248.6 per tick; F-8 (rev_20261206_03): spell_bonus_data row 801104 ap_dot_bonus 0.33. 823764 and 984954 on the caster (no resist, no crit); one real cast at the dummy 5 yd in front, read 7000 ms later.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 247.0,
+      "after_at_most": 250.0,
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ]
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (strikes at once and every 3 sec for the duration)",
+      "kind": "metric_delta",
+      "variant": "tick_count",
+      "label_suffix": "tick_count",
+      "quote": "plus an additional ${$m2+0+$AP*0.33} every $t2 sec for $d.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 139 + 6 per-level at level 60 + 1 (die 1) = 146 = $m2, amplitude 3000 ms, first tick at apply (SPELL_ATTR5 start-periodic-at-apply, p24: ticks at 0, 3, 6 s); tooltip $m2+0+$AP*0.33 with attack power 239 of the reference stats (the AP term 78.87 is an integer in the engine arithmetic: 78; the p46 read 248): (146 + 78) x 1.11 (class tuning aura 887020 e0, PvE) = 248.6 per tick; F-8 (rev_20261206_03): spell_bonus_data row 801104 ap_dot_bonus 0.33. 823764 and 984954 on the caster (no resist, no crit); one real cast at the dummy 5 yd in front, read 7000 ms later.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 3,
+      "after_at_most": 3,
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ]
+    },
+    {
+      "spell": 653219,
+      "name": "Weapon Engraving: Earth (payload hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "payload_hit",
+      "label_suffix": "payload_hit",
+      "quote": "Your direct damage has a $653221h% chance to deal ${$653272m1*$<scalingbp>+$AP*0.0875+$spn*0.115} Nature damage to enemies within $653272a1 yds of your target.",
+      "trigger_spell": 653272,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653272,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2590.5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653272 Effect[0] SCHOOL_DAMAGE BasePoints 12, die 1, Nature; spell_bonus_data row 653272 (direct 0.115, AP 0.0875). Payload 653272 cast directly at the dummy (no engraving held, so no proc roll); m1 = BasePoints plus the per-level term at level 60 plus the die mean = 13.0, times the scaling factor 0.98743; plus 0.0875 x attack power 239 plus 0.115 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster. Expected 2590.5 +-3.5.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "after_at_least": 2587.0,
+      "after_at_most": 2594.0,
+      "learn": [
+        653272
+      ]
+    },
+    {
+      "spell": 653210,
+      "name": "Firebrand (explodes when it expires, one stack)",
+      "kind": "metric_delta",
+      "variant": "one_stack",
+      "label_suffix": "one_stack",
+      "quote": "When this effect expires, it explodes, dealing ${$m1+$AP*.075+$spfi*.2} Fire damage per stack.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 4538.8,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Firebrand (Spell.dbc): Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 15 + 0.97 per level (58 levels = 56) + die 1 = 72 ($m1), amplitude 3000 ms, DurationIndex 27 = 3000 ms, StackAmount 100, so the single tick is at expiry; spell_bonus_data row 653210 dot_bonus 0.2, ap_dot_bonus 0.075 (tooltip $AP*.075+$spfi*.2); attack power 239 (AP term int 17) and 20000 spell power: (72 + 17 + 4000) x 1.11 (class tuning aura 887020 e0, PvE) = 4538.8 per stack (diag p48: 4538 and 9076 for two stacks, one damage event each). 823764 and 984954 on the caster; Firebrand cast directly at the dummy (the engraving proc is claim 135).",
+      "after_at_least": 4535.8,
+      "after_at_most": 4541.8,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        653210
+      ]
+    },
+    {
+      "spell": 653210,
+      "name": "Firebrand (explodes dealing its damage per stack, two stacks)",
+      "kind": "metric_delta",
+      "variant": "two_stacks",
+      "label_suffix": "two_stacks",
+      "quote": "When this effect expires, it explodes, dealing ${$m1+$AP*.075+$spfi*.2} Fire damage per stack.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 9077.6,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Firebrand (Spell.dbc): Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 15 + 0.97 per level (58 levels = 56) + die 1 = 72 ($m1), amplitude 3000 ms, DurationIndex 27 = 3000 ms, StackAmount 100, so the single tick is at expiry; spell_bonus_data row 653210 dot_bonus 0.2, ap_dot_bonus 0.075 (tooltip $AP*.075+$spfi*.2); attack power 239 (AP term int 17) and 20000 spell power: (72 + 17 + 4000) x 1.11 (class tuning aura 887020 e0, PvE) = 4538.8 per stack (diag p48: 4538 and 9076 for two stacks, one damage event each). 823764 and 984954 on the caster; Firebrand cast directly at the dummy (the engraving proc is claim 135). A second cast 1700 ms after the first adds a stack (aura_stacks 2): the explosion is twice the single stack.",
+      "after_at_least": 9071.6,
+      "after_at_most": 9083.6,
+      "after_trigger_casts": [
+        {
+          "spell": 653210,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        653210
+      ]
+    },
+    {
+      "spell": 573447,
+      "name": "Runeblade (landed hit at 0 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp0_hit",
+      "label_suffix": "sp0_hit",
+      "quote": "Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 461.4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "573447 Runeblade (Spell.dbc): Effect[0] SCHOOL_DAMAGE BasePoints 343 (BaseLevel 60: no per-level term), die 1 (+1 = 344 = $m1); tooltip $m1+0+$SP*0.3+$AP*0.3 with spell power 0 and attack power 239 of the reference stats (0.3 x 239 = 71.7), times 1.11 (class tuning aura 887020 e0, PvE) = 461.4. One real Runeblade at the dummy 5 yd in front with the 3 charges full; 823764 (no partial resist), 984954 and 64481 (no spell crit, no melee crit) on the caster. This is the absolute spell-power-0 arm of claim 247; the slopes are the ap_slope and sp_slope hit_ratio entries.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "after_at_least": 458.4,
+      "after_at_most": 464.4
     }
   ],
   "player_observations": [],
