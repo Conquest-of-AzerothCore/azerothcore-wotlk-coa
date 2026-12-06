@@ -4947,6 +4947,325 @@
       },
       "observe_source": "Overcharge 524835 with Beacon Charging 524834 gives each ally within 15 yd of a Replenishment Beacon CalculatePct(max mana, Amount(560753)) = 10% (560753 Effect[0] BasePoints 9 + 1 = 10, AscensionTinkerSummons.cpp:209-221); the beacon is built first (before the gate is learned the Overcharge is refused and the ally's mana, set to 0 each phase, stays 0). The grouped ally's mana reads 0 before and 10% of its maximum after; the beacon's own mana pulse (first at 2.5 s) falls after the 1.5 s read. The beacon's own pulse (87 mana, first at 2.5 s from the cast) lands in both phases before the read (about 0.04 of the maximum), so the entry judges the gain of the Overcharge: after less before, 0.1.",
       "expected_gain": 0.1
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (one feared ally of two is freed by the first pulse)",
+      "kind": "metric_delta",
+      "variant": "alarm_one_pulse",
+      "label_suffix": "alarm_one_pulse",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            5782,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            5782,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). Two allies carry Fear 5782 (10 s); at 1.5 s one pulse (at 1 s) has run."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (both feared allies are freed by the second pulse)",
+      "kind": "metric_delta",
+      "variant": "alarm_second_pulse",
+      "label_suffix": "alarm_second_pulse",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            5782,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            5782,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). Two pulses (1 s and 2 s) free one ally each."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (with Cybernetic Revivification both feared allies are freed by the first pulse)",
+      "kind": "metric_delta",
+      "variant": "alarm_two_with_705811",
+      "label_suffix": "alarm_two_with_705811",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754,
+        705811
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            5782,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            5782,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). Cybernetic Revivification 705811 raises the limit to 2."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (a sleeping ally is freed)",
+      "kind": "metric_delta",
+      "variant": "alarm_sleep",
+      "label_suffix": "alarm_sleep",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 2637
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            2637,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). One ally carries Hibernate 2637 (Sleep mechanic, 20 s)."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (a charmed ally is freed)",
+      "kind": "metric_delta",
+      "variant": "alarm_charm",
+      "label_suffix": "alarm_charm",
+      "quote": "removing fear, charm and sleep effects from up to $?s705811[2][1] all$?s705811[ies][y] within $560755a1 yds every $560755t1 sec.",
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 605
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            605,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "expected_source": "Alarm Beacon 500361 pulses every 1000 ms (Alarm Field 560755 amplitude 1000, radius 20 yd) and each pulse removes the Fear, Charm and Sleep mechanics from at most 1 ally, 2 with Cybernetic Revivification 705811 (AscensionTinkerSummons.cpp:569-579, the limit resets each pulse). One ally carries Mind Control 605 (Charm mechanic, 60 s)."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (Overcharge dispels one harmful magic effect of two)",
+      "kind": "metric_delta",
+      "variant": "overcharge_magic",
+      "label_suffix": "overcharge_magic",
+      "quote": "Overcharge: Dispels $560757s1 harmful magic and curse effect from all allies within 15 yds.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        560754
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "setup_casts": [
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "aura",
+      "fields": {
+        "spell": 770
+      },
+      "fields_sum": {
+        "spell": 116
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            770,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            116,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Alarm 560757 (AscensionTinkerSummons.cpp:209-221): Effect[0] SPELL_EFFECT_DISPEL MiscValue 1 (magic) and Effect[1] MiscValue 2 (curse), BasePoints 0 + 1 = one effect each ($560757s1). Without the gate Overcharge is refused (before reading). The ally carries Faerie Fire 770 and Frostbolt 116 (Dispel 1 magic): exactly one is removed."
+    },
+    {
+      "spell": 560754,
+      "name": "Build: Alarm Beacon (Overcharge dispels a curse)",
+      "kind": "metric_delta",
+      "variant": "overcharge_curse",
+      "label_suffix": "overcharge_curse",
+      "quote": "Overcharge: Dispels $560757s1 harmful magic and curse effect from all allies within 15 yds.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        560754
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "setup_casts": [
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "aura",
+      "fields": {
+        "spell": 1490
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            1490,
+            1,
+            "ally",
+            "ally"
+          ]
+        ]
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Alarm 560757 (AscensionTinkerSummons.cpp:209-221): Effect[0] SPELL_EFFECT_DISPEL MiscValue 1 (magic) and Effect[1] MiscValue 2 (curse), BasePoints 0 + 1 = one effect each ($560757s1). Without the gate Overcharge is refused (before reading). The ally carries Curse of the Elements 1490 (Dispel 2 curse): removed."
     }
   ],
   "player_observations": [],
