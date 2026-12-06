@@ -9611,6 +9611,58 @@
       "setup_wait_ms": 1700,
       "gate_spell": 712307,
       "weapon_set": "Engravement"
+    },
+    {
+      "spell": 712323,
+      "name": "Runic Brand (the next Runeblade on the marked enemy causes one Runic Explosion)",
+      "kind": "metric_delta",
+      "variant": "explosion_cast",
+      "label_suffix": "explosion_cast",
+      "quote": "Your next$?s705609[ 3][] Runeblade$?s705609[s][] on the enemy causes a Runic Explosion,",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712324
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712323 Description: 'Your next Runeblade on the enemy causes a Runic Explosion'; 712324 cast count read as in the leyborn regression scenario. Before arm: Runeblade 573447 at the dummy without the mark (0 casts of 712324); after arm: Runic Brand 712299 marks the dummy, the next Runeblade casts 712324 once (1 charge, no Leyborn).",
+      "dummy_distance": 5,
+      "setup_casts": [
+        712299
+      ],
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "setup_wait_ms": 1700,
+      "gate_spell": 712307,
+      "weapon_set": "Engravement"
     }
   ],
   "player_observations": [],
