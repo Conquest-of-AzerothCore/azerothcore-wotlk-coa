@@ -15222,6 +15222,51 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "707150 Effect[1] PROC_TRIGGER_SPELL 653261 and Effect[2] 653217 (Spell.dbc); its ProcFlags 4 are cleared (AscensionRunemasterHurricane.cpp:232-233), so the only casts it triggers are ApplyWaterRunes (:56-66), called after each Hurricane strike hit (:193-197, AfterHit), which casts the Effect[1] trigger when Water Engraving 653214 is on the player and the Effect[2] trigger when Ice Engraving 653266 is, passing the 707150 effect as the triggering aura. spell_proc_count of 707150 counts the casts whose triggering aura is 707150 (CoAGameplayTest.cpp ProcCounter, GetTriggeredByAuraSpellInfo), so natural engraving procs (triggered by 653266) are not counted (lot R gap 5). With 653266 set: 0 before 707150 is learned, 5 after it, one per strike of the 5 strikes of Hurricane 645435 ($?s706672[7][5]). Hurricane is cast for real at the dummy."
+    },
+    {
+      "spell": 705579,
+      "name": "Surging Slash (the chain skips a stunned enemy)",
+      "kind": "metric_delta",
+      "variant": "stunned_area",
+      "label_suffix": "stunned_area",
+      "quote": "@s:803736:0@",
+      "trigger_spell": 803736,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "learn": [
+        573447
+      ],
+      "setup_casts": [
+        573447,
+        573447,
+        573447
+      ],
+      "setup_wait_ms": 1100,
+      "cast_power": 2000,
+      "area_dummies": [
+        4.0
+      ],
+      "after_auras": [
+        [
+          2880,
+          1,
+          "area1",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803736,
+        "target": "area1"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 19000,
+      "void_on_cast_failure": true,
+      "observe_source": "803736 AttributesEx6 0x100 SPELL_ATTR6_DO_NOT_CHAIN_TO_CROWD_CONTROLLED_TARGETS, Effect[0..2] TargetA 6 with EffectChainTarget 25, DmgClass 2 (Spell.dbc): SpellInfo::CheckTarget (SpellInfo.cpp:2138) refuses an implicit (chain) target with UNIT_STATE_CONTROLLED; the melee chain jumps 10 yd (Spell.cpp:2220). 705579 and 803736 learned throughout (gate_timing start learns the trigger); each phase casts Runeblade 573447 three times at the dummy (3 stacks of 572358 arm the transform as in play, claim 197) and then 803736 at the dummy, with area1 1 yd behind it. Control: area1 free, the chain hits it once (count 1). Treatment: Stun 2880 (aura 12 MOD_STUN, 10000 ms) set on area1 by the caster; the cumulative count stays 1 (2 would mean the stunned enemy was chained). The 19000 ms between phases lets the 3 Runeblade charges (6 s recharge) come back."
     }
   ],
   "player_observations": [],
