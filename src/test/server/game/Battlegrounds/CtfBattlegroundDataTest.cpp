@@ -180,3 +180,13 @@ TEST(CtfRandom, OnlyEnabledRandomMapsAreCandidates)
     EXPECT_EQ(candidates[0].Weight, 1u);
     Ctf::ResetForTest();
 }
+
+TEST(CtfBattlegroundData, LoadedMapsAreCaptureTheFlagMaps)
+{
+    Ctf::ResetForTest();
+    Ctf::RegisterForTest(AkhenData());
+    EXPECT_TRUE(Ctf::IsCaptureTheFlagMap(1911));
+    EXPECT_FALSE(Ctf::IsCaptureTheFlagMap(489));
+    EXPECT_FALSE(Ctf::IsCaptureTheFlagMap(529));
+    Ctf::ResetForTest();
+}

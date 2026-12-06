@@ -53,6 +53,7 @@ namespace Ctf
     AC_GAME_API MapData const* Find(BattlegroundTypeId typeId);
     AC_GAME_API std::vector<MapData const*> All();
     AC_GAME_API bool IsCaptureTheFlagType(BattlegroundTypeId typeId);
+    AC_GAME_API bool IsCaptureTheFlagMap(uint32 mapId);
     AC_GAME_API bool IsEnabled(BattlegroundTypeId typeId);
     AC_GAME_API void SetEnabled(BattlegroundTypeId typeId, bool enabled);
     AC_GAME_API bool InCaptureRange(Position const& carrier, Position const& stand, float radius);

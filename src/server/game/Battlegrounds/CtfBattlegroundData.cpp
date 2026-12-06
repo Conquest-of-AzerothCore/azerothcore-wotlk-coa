@@ -219,6 +219,11 @@ bool Ctf::IsCaptureTheFlagType(BattlegroundTypeId typeId)
     return typeId == BATTLEGROUND_WS || Find(typeId);
 }
 
+bool Ctf::IsCaptureTheFlagMap(uint32 mapId)
+{
+    return std::any_of(Maps.begin(), Maps.end(), [mapId](auto const& entry) { return entry.second->MapId == mapId; });
+}
+
 bool Ctf::IsEnabled(BattlegroundTypeId typeId)
 {
     MapData const* data = Find(typeId);
