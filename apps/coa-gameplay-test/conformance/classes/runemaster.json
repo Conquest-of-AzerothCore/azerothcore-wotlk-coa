@@ -2577,6 +2577,68 @@
       "learn": [
         560526
       ]
+    },
+    {
+      "spell": 520138,
+      "kind": "metric_delta",
+      "gate_spell": 520138,
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "forced_roll": 520138,
+      "cast_power": 1480,
+      "wait_ms": 2600,
+      "expire_ms": 600,
+      "void_on_cast_failure": true,
+      "name": "Cold Elements (Frigid Blast cooldown reset)",
+      "variant": "reset",
+      "label_suffix": "reset",
+      "quote": "reset the cooldown of Frigid Blast",
+      "setup_casts": [
+        500118
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 12200,
+      "expected": 0,
+      "tolerance": 1500,
+      "observe_source": "Cold Elements 520138 (ProcChance 20, proven by 520138 proc_rate) is forced for the scenario (forced_roll, the 20% roll is the proc_rate claim, here only the effect is read); a landed Elemental Burst 802202 on the dummy then casts Cold Elements 802648 on the caster. 802648 Effect[1] (effect 165, MiscValue 500118) resets Frigid Blast 500118 (CategoryRecoveryTime 15000). A real Frigid Blast is cast first in both arms; its remaining cooldown is read after the Elemental Burst: 15000 less the 1700 ms setup wait, the 2600 ms read wait and the Elemental Burst cast start: about 12200 without the talent (12191 measured), 0 with it.",
+      "learn": [
+        500118
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 520138,
+      "kind": "metric_delta",
+      "gate_spell": 520138,
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "forced_roll": 520138,
+      "cast_power": 1480,
+      "wait_ms": 2600,
+      "expire_ms": 600,
+      "void_on_cast_failure": true,
+      "name": "Cold Elements (next Frigid Blast is instant)",
+      "variant": "instant",
+      "label_suffix": "instant",
+      "quote": "make its next use within $802648d instant cast",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 1500,
+      "expected": 0,
+      "tolerance": 2,
+      "observe_source": "Cold Elements 520138 (ProcChance 20, proven by 520138 proc_rate) is forced for the scenario (forced_roll, the 20% roll is the proc_rate claim, here only the effect is read); a landed Elemental Burst 802202 on the dummy then casts Cold Elements 802648 on the caster. 802648 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 (-100%) on the Frigid Blast mask: the cast time of Frigid Blast 500118 (CastingTimeIndex 16 = 1500 ms) reads 1500 without and 0 with the aura."
     }
   ],
   "player_observations": [],
