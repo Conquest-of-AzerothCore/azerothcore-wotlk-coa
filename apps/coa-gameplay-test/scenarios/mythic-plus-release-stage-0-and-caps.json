@@ -27,7 +27,8 @@
     {
       "action": "console",
       "label": "SETUP: release stage 0",
-      "command": "mythic stage 0"
+      "command": "mythic stage 0",
+      "restore": "mythic stage"
     },
     {
       "action": "wait",
@@ -262,11 +263,6 @@
       "metric": "gossip_options",
       "equals": 5,
       "within_ms": 1000
-    },
-    {
-      "action": "console",
-      "label": "CLEANUP: back to the configured stage",
-      "command": "mythic stage"
     }
   ]
 }

@@ -227,7 +227,9 @@ namespace
 
     uint32 MaxKeystoneLevel() { return ReleaseStage() * 10; }
 
-    bool Enabled() { return sConfigMgr->GetOption<bool>("MythicPlus.Enable", true) && ReleaseStage() > 0; }
+    bool Enabled() { return sConfigMgr->GetOption<bool>("MythicPlus.Enable", true); }
+    bool CanStartRuns() { return Enabled() && ReleaseStage() > 0; }
+    bool EdrimWaitingForRelease() { return Enabled() && ReleaseStage() == 0; }
     int32 RequiredDifficulty() { return sConfigMgr->GetOption<int32>("MythicPlus.RequiredDifficulty", 2); }
     uint32 MaxExpansion() { return sConfigMgr->GetOption<uint32>("MythicPlus.MaxExpansion", 0); }
 
@@ -381,7 +383,8 @@ namespace
     // A random keystone at this level. 0 when no dungeon has a key for it.
     uint32 RandomKeystone(uint32 level)
     {
-        level = std::min(level, MaxKeystoneLevel());
+        if (Enabled())
+            level = std::min(level, MaxKeystoneLevel());
         std::vector<uint32> pool = Data::Instance().GetKeyPool(level, MaxExpansion());
         std::set<uint32> const excluded = ExcludedDungeons();
         std::erase_if(pool, [&excluded](uint32 lfgId) { return excluded.count(lfgId) != 0; });
@@ -1111,7 +1114,7 @@ namespace
         run.state = timed ? STATE_TIMED : STATE_OVERTIME;
         // Out of time: no cache and no coins.
         uint32 caches = upgrade;
-        uint32 const newLevel = timed ? std::max(run.level, std::min(run.level + upgrade, MaxKeystoneLevel()))
+        uint32 const newLevel = timed ? std::min(run.level + upgrade, MaxKeystoneLevel())
             : std::max<uint32>(1, run.level - 1);
         float const timeLeft = limit && timed ? float(limit - run.elapsedMs) / limit : 0.0f;
         bool const firstTime = timed && run.level > GetBestLevel(run.owner);
@@ -1162,6 +1165,9 @@ namespace
                     if (timed && newLevel == run.level)
                         ChatHandler(player->GetSession()).PSendSysMessage(
                             "Mythic+: your keystone stays at level {}, the highest level for now.", newLevel);
+                    else if (timed && newLevel < run.level)
+                        ChatHandler(player->GetSession()).PSendSysMessage(
+                            "Mythic+: you finished in time, but the current release stage lowers your keystone to level {}.", newLevel);
                     else if (timed)
                         ChatHandler(player->GetSession()).PSendSysMessage(
                             "Mythic+: keystone upgraded +{}, now level {}.", newLevel - run.level, newLevel);
@@ -1337,7 +1343,7 @@ namespace
     bool HandleActivate(WorldSession* session, WorldPacket const& /*packet*/)
     {
         Player* player = session->GetPlayer();
-        if (!player || !Enabled())
+        if (!player || !CanStartRuns())
             return true;
         LOG_INFO("module", "Mythic+: {} pressed Start Keystone (CMSG 0x0527) on map {}", player->GetName(), player->GetMapId());
 
@@ -1884,7 +1890,7 @@ private:
     // The final boss of a Mythic dungeon gives a +1 key to those without one.
     static void FirstKey(Map* map, DungeonEncounter const* encounter)
     {
-        if (!encounter || !encounter->lastEncounterDungeon)
+        if (!encounter || !encounter->lastEncounterDungeon || ReleaseStage() == 0)
             return;
         if (!sConfigMgr->GetOption<bool>("MythicPlus.FirstKey.Enable", true))
         {
@@ -2012,7 +2018,7 @@ public:
         Player* player = caster ? caster->ToPlayer() : nullptr;
         if (!player || !spellInfo || spellInfo->Id != SPELL_ACTIVATE_KEYSTONE)
             return;
-        if (!Enabled())
+        if (!CanStartRuns())
         {
             ChatHandler(player->GetSession()).SendSysMessage("Mythic+: keystones cannot be used yet.");
             return;
@@ -2358,7 +2364,8 @@ namespace
 
     uint32 UpgradeCap(Player* player)
     {
-        return std::min(GetBestLevel(player->GetGUID()), MaxKeystoneLevel());
+        uint32 const best = GetBestLevel(player->GetGUID());
+        return Enabled() ? std::min(best, MaxKeystoneLevel()) : best;
     }
 
     uint32 CarriedKeystone(Player* player)
@@ -2392,7 +2399,7 @@ public:
 
     bool OnGossipHello(Player* player, Creature* creature) override
     {
-        if (!ReleaseStage())
+        if (EdrimWaitingForRelease())
         {
             ClearGossipMenuFor(player);
             SendGossipMenuFor(player, TEXT_EDRIM_NOT_YET, creature->GetGUID());
@@ -2404,7 +2411,7 @@ public:
 
     bool OnGossipSelect(Player* player, Creature* creature, uint32 sender, uint32 action) override
     {
-        if (!ReleaseStage())
+        if (EdrimWaitingForRelease())
             return OnGossipHello(player, creature);
         ClearGossipMenuFor(player);
         std::lock_guard<std::recursive_mutex> guard(g_lock);
@@ -2766,7 +2773,7 @@ public:
 
     bool OnPlayerCanSellItem(Player* player, Item* item, Creature* creature) override
     {
-        if (!creature || creature->GetEntry() != NPC_EDRIM || !ReleaseStage())
+        if (!creature || creature->GetEntry() != NPC_EDRIM || EdrimWaitingForRelease())
             return true;
         std::lock_guard<std::recursive_mutex> guard(g_lock);
         auto itr = g_chainOf.find(item->GetEntry());

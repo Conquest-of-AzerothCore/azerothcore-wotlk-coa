@@ -25,7 +25,8 @@
     {
       "action": "console",
       "label": "SETUP: release stage 1, keystones up to level 10",
-      "command": "mythic stage 1"
+      "command": "mythic stage 1",
+      "restore": "mythic stage"
     },
     {
       "action": "wait",
@@ -614,11 +615,6 @@
       "metric": "item_count",
       "item": 1233153,
       "equals": 0
-    },
-    {
-      "action": "console",
-      "label": "CLEANUP: back to the configured stage",
-      "command": "mythic stage"
     }
   ]
 }
