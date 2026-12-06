@@ -14185,142 +14185,6 @@
     },
     {
       "spell": 807496,
-      "name": "Expansive Engraver (Earth Engraving deals 10% more to the first target while Air Engraving is active)",
-      "kind": "metric_delta",
-      "variant": "earth_first",
-      "label_suffix": "earth_first",
-      "quote": "Earth: While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit,",
-      "trigger_spell": 653272,
-      "gate_spell": 807496,
-      "target": "dummy",
-      "area_dummies": [
-        5
-      ],
-      "measure_actor": "caster",
-      "cast_power": 1000,
-      "phase_since": true,
-      "phase_auras": [
-        [
-          34640,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          803393,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          653223,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          34640,
-          0,
-          -100000
-        ],
-        [
-          34640,
-          1,
-          -100000
-        ]
-      ],
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 653272,
-        "target": "dummy"
-      },
-      "before_expected": 1,
-      "expected": 1.1,
-      "expected_ratio": 1.1,
-      "tolerance": 0.02,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Expansive Engraver 807496 (Effect[0..2] SPELL_AURA_DUMMY, BasePoints 29 / 59 / 29; no script or SQL names 807496) Earth text: \"While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit, plus an additional 10% for each subsequent target.\" Weapon Engraving: Earth damage 653272 (TARGET_UNIT_DEST_AREA_ENEMY around the primary, family 38 mask1 0x20000) is cast directly at the dummy with one enemy 5 yd beside it (area1); Air Engraving 653223 held as a phase aura; crits suppressed (34640 amounts -100000) and misses prevented (803393), spell penetration 823764, phase_since isolates the single hit of each phase (Elemental Berserker 706338 shape). Expected ratio of the after hit to the before hit on the primary: 1.10."
-    },
-    {
-      "spell": 807496,
-      "name": "Expansive Engraver (Earth Engraving deals 20% more to the second target while Air Engraving is active)",
-      "kind": "metric_delta",
-      "variant": "earth_second",
-      "label_suffix": "earth_second",
-      "quote": "plus an additional 10% for each subsequent target.",
-      "trigger_spell": 653272,
-      "gate_spell": 807496,
-      "target": "dummy",
-      "area_dummies": [
-        5
-      ],
-      "measure_actor": "caster",
-      "cast_power": 1000,
-      "phase_since": true,
-      "phase_auras": [
-        [
-          34640,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          803393,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          653223,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "phase_aura_amounts": [
-        [
-          34640,
-          0,
-          -100000
-        ],
-        [
-          34640,
-          1,
-          -100000
-        ]
-      ],
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 653272,
-        "target": "area1"
-      },
-      "before_expected": 1,
-      "expected": 1.2,
-      "expected_ratio": 1.2,
-      "tolerance": 0.02,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Expansive Engraver 807496 (Effect[0..2] SPELL_AURA_DUMMY, BasePoints 29 / 59 / 29; no script or SQL names 807496) Earth text: \"While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit, plus an additional 10% for each subsequent target.\" Weapon Engraving: Earth damage 653272 (TARGET_UNIT_DEST_AREA_ENEMY around the primary, family 38 mask1 0x20000) is cast directly at the dummy with one enemy 5 yd beside it (area1); Air Engraving 653223 held as a phase aura; crits suppressed (34640 amounts -100000) and misses prevented (803393), spell penetration 823764, phase_since isolates the single hit of each phase (Elemental Berserker 706338 shape). Expected ratio on the second enemy hit (area1): 1.10 + 0.10 = 1.20."
-    },
-    {
-      "spell": 807496,
       "name": "Expansive Engraver (control: no increase without Air Engraving)",
       "kind": "metric_delta",
       "variant": "earth_no_air",
@@ -21856,6 +21720,144 @@
       "area_dummies": [
         4.0
       ]
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver (Earth Engraving deals 10% more to its only target while Air Engraving is active)",
+      "kind": "metric_delta",
+      "variant": "earth_first",
+      "label_suffix": "earth_first",
+      "quote": "Earth: While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit,",
+      "trigger_spell": 653272,
+      "gate_spell": 807496,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_since": true,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653272,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1.1,
+      "expected_ratio": 1.1,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expansive Engraver 807496 (Effect[0..2] SPELL_AURA_DUMMY, BasePoints 29 / 59 / 29) Earth text: \"While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit, plus an additional 10% for each subsequent target.\" Weapon Engraving: Earth damage 653272 is cast directly at the dummy alone, so the dummy is the first target whatever order the server walks its target list (runemaster_expansive_engraver_earth, AscensionRunemasterTalentMechanics.cpp: the n-th landed target takes 1 + 0.10 n; the grid search order of several targets is not fixed, F-11 note), Air Engraving 653223 held as a phase aura; crits suppressed (34640 amounts -100000) and misses prevented (803393), spell penetration 823764, spell power 5000 so that the 10% step is whole (a hit of about 700 instead of 35), phase_since isolates the single hit of each phase (Elemental Berserker 706338 shape). Expected ratio of the after hit to the before hit: 1.10.",
+      "player_spell_power": 5000
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver (Earth Engraving: the second target takes 10% more than the first)",
+      "kind": "metric_delta",
+      "variant": "earth_second_ratio",
+      "label_suffix": "earth_second_ratio",
+      "quote": "plus an additional 10% for each subsequent target.",
+      "trigger_spell": 653272,
+      "gate_spell": 807496,
+      "target": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 653272
+      },
+      "before_expected": 1,
+      "expected": 1.2,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expansive Engraver 807496 Earth text: \"...Earth Engraving deals 10% increased damage to the first target hit, plus an additional 10% for each subsequent target.\" The server walks the targets of Earth 653272 in grid search order (F-11 note: the dummy and the enemy beside it swap places between fixtures), so the entry reads the cast without naming which target is second. One cast at the dummy with one enemy 5 yd beside it before the learn of 807496 (both hits at the base amount B, so the largest hit divided by the smallest reads 1.0), and the same cast after the learn with Air Engraving 653223 held: the reading is the largest hit of 653272 so far (the second target, B x 1.20) divided by the smallest so far (B, the pre-learn hits and nothing below, since the first target takes B x 1.10): 1.20. A flat +10% on every target would read 1.10, no increase 1.0. Crits suppressed (34640 amounts -100000), misses prevented (803393), spell penetration 823764, spell power 5000 so that the hits are whole numbers of about 700.",
+      "player_spell_power": 5000,
+      "ratio_to_metric": {
+        "metric": "spell_damage_min",
+        "fields": {
+          "spell": 653272
+        }
+      }
     }
   ],
   "player_observations": [],
