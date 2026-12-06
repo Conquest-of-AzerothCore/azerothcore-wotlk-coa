@@ -3765,6 +3765,132 @@
       ]
     },
     {
+      "spell": 503569,
+      "name": "Engine Augmentation (+3 Scrap for each of two damage events inside the window)",
+      "kind": "metric_delta",
+      "variant": "scrap_per_damage_two",
+      "label_suffix": "scrap_per_damage_two",
+      "quote": "all damage dealt will now generate 3 Scrap.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          50,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 26,
+      "expected_gain": 6,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 9000,
+      "observe_source": "503569 tooltip: for $504749d after activating the Mechsuit all damage dealt generates 3 Scrap (504749 -> 706535 Generate 3 Scrap MiscValue 3). Both phases enter the suit with Scrap 50 and cast Makeshift Dynamite at the dummy twice (two damage events inside the 8000 ms window, submitted at about 1.7 s and 4.7 s, landing 2000 ms later (cast time 2000 ms), +10 Scrap each in both phases, below the 100 cap); only the second phase has 503569 learned, so the Scrap read differs by exactly 6: +3 once per window would read 3, +3 per event reads 6. Makeshift Dynamite is in charge category 160 (SpellChargesCategory: 3 charges, 15000 ms recovery), and the harness cooldown reset does not restore charges: the 9000 ms wait between phases lets the first phase's two used charges recover far enough for the second phase's two casts, and after_trigger_casts_landed requires both casts to have sent their SMSG_SPELL_GO.",
+      "after_trigger_casts": [
+        {
+          "spell": 572888,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 572888,
+          "target": "dummy",
+          "delay_ms": 3000,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "learn": [
+        572888
+      ],
+      "after_trigger_casts_landed": true
+    },
+    {
+      "spell": 503569,
+      "name": "Engine Augmentation (no Scrap for damage after the 8 sec window)",
+      "kind": "metric_delta",
+      "variant": "scrap_per_damage_after_window",
+      "label_suffix": "scrap_per_damage_after_window",
+      "quote": "all damage dealt will now generate 3 Scrap.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          80,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 23,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "503569 tooltip: for $504749d (DurationIndex 31 = 8000 ms) after activating the Mechsuit all damage dealt generates 3 Scrap. Both phases enter the suit with Scrap 80 and cast Makeshift Dynamite at the dummy twice, once inside the window (submitted at about 1.7 s) and once after it (submitted at about 9.7 s, landing 2000 ms later: cast time 2000 ms), +10 Scrap each in both phases, below the 100 cap; only the second phase has 503569 learned, so the Scrap read differs by exactly 3: the event after the window adds nothing (a read of 6 would mean it still generated 3). Makeshift Dynamite has 3 charges per 15000 ms (SpellChargesCategory 160) and the harness cooldown reset does not restore them; the four casts of the two phases spread over more than 15 s, and after_trigger_casts_landed requires every cast to have sent its SMSG_SPELL_GO, so a refused post-window cast cannot read as the expected +0.",
+      "after_trigger_casts": [
+        {
+          "spell": 572888,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 572888,
+          "target": "dummy",
+          "delay_ms": 8000,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "learn": [
+        572888
+      ],
+      "after_trigger_casts_landed": true
+    },
+    {
       "spell": 504523,
       "name": "Flame Jets (living_flame)",
       "kind": "metric_delta",
