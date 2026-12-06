@@ -264,7 +264,782 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 500639 Palm Sigil: Water has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 500639 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 500639,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500639
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 500639 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500639
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 500639 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 500639 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 500639,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500639
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 500639 opens, so 500639 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 534807 Palm Sigil: Fire has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 534807 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 534807,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 534807
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 534807 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 534807
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 534807 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 534807 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 534807,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 534807
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 534807 opens, so 534807 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 807323 Palm Sigil: Arcane has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 807323 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 807323,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807323
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 807323 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807323
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 807323 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 807323 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 807323,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807323
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 807323 opens, so 807323 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 805381 Palm Sigil: Frost has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 805381 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 805381,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805381
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 805381 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805381
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 805381 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 805381 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 805381,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805381
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 805381 opens, so 805381 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 805382 Palm Sigil: Earth has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 805382 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 805382,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805382
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 805382 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805382
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 805382 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 805382 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 805382,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805382
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 805382 opens, so 805382 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 807013 Palm Sigil: Wind has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 807013 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 807013,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807013
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 807013 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807013
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 807013 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 807013 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 807013,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807013
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 807013 opens, so 807013 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
