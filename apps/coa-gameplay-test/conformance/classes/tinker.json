@@ -5756,6 +5756,454 @@
       "expected": 1,
       "dummy_distance": 20,
       "observe_source": "707259 Effect[1] aura 42 triggers 707295 on Rocket Launcher (code observation AscensionTinkerAbilities.cpp:207-208 is not an expectation); the turret cast count of 500235 is read after one Rocket Launcher with 707259 unlearned (0) and learned (1)."
+    },
+    {
+      "spell": 707258,
+      "kind": "metric_delta",
+      "variant": "duobombers",
+      "label_suffix": "duobombers",
+      "name": "Duobombers (Build: Spider Bomb creates an additional Spider Bomb)",
+      "quote": "now creates an additional",
+      "trigger_spell": 500535,
+      "gate_spell": 707258,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 226012
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707258 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 12 (EFFECT2 of Build: Spider Bomb 500535, BasePoints 0 + 1 = 1 additional). Spider Bomb 226012 summon count of the caster after one Build: Spider Bomb without 707258 (1) and after a second cast with 707258 learned: 1 more plus 1 additional = 3 cumulative."
+    },
+    {
+      "spell": 300636,
+      "kind": "metric_delta",
+      "variant": "heavy_bomb",
+      "label_suffix": "heavy_bomb",
+      "name": "Explosive Inventor (the Spider Bomb Factory also summons a Heavy Spider Bomb)",
+      "quote": "Spider Bomb Factory now also summons a Heavy Spider Bomb.",
+      "trigger_spell": 802052,
+      "gate_spell": 300636,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 840028
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "300636 Explosive Inventor tooltip: Build: Spider Bomb Factory 802052 also summons a Heavy Spider Bomb; creature 840028 is the Heavy Spider Bomb of 802477 (summon count of the caster, 0 before 300636, 1 after)."
+    },
+    {
+      "spell": 802052,
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "name": "Build: Spider Bomb Factory (summons factory 467073 for 20 sec)",
+      "quote": "Build a Spider Bomb Factory in front of you for $d.",
+      "trigger_spell": 802052,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 467073
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 19000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18600,
+          19600
+        ],
+        "expired": [
+          20800,
+          21800
+        ]
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "802052 Effect[0] 28 SPELL_EFFECT_SUMMON MiscValue 467073, DurationIndex 18 = 20000 ms (SpellDuration.dbc, $d). Uncast control 0; after the cast owned_creature_count(467073) reads 1 inside game_time [18600, 19600] ms (above 18000 ms, -10%) and 0 inside [20800, 21800] ms (below 22000 ms, +10%)."
+    },
+    {
+      "spell": 802052,
+      "kind": "metric_delta",
+      "variant": "factory_bomb_toss",
+      "label_suffix": "factory_bomb_toss",
+      "name": "Spider Bomb Factory (Bomb Toss summons 3 Spider Bombs)",
+      "quote": "For the duration, Bomb Toss and Rocket Launcher will summon 3 Spider Bombs,",
+      "trigger_spell": 547209,
+      "observe_source": "802052 tooltip: with the factory up Bomb Toss 547209 summons 3 Spider Bombs (226012); the caster summon count is 0 after a Bomb Toss without the factory and 3 after a Bomb Toss with the factory built (cumulative).",
+      "gate_spell": 802052,
+      "setup_casts": [
+        802052
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 226012
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 802052,
+      "kind": "metric_delta",
+      "variant": "factory_rocket",
+      "label_suffix": "factory_rocket",
+      "name": "Spider Bomb Factory (Rocket Launcher summons 3 Spider Bombs)",
+      "quote": "For the duration, Bomb Toss and Rocket Launcher will summon 3 Spider Bombs,",
+      "trigger_spell": 500235,
+      "observe_source": "802052 tooltip: with the factory up Rocket Launcher 500235 summons 3 Spider Bombs (226012); the caster summon count is 0 after a Rocket Launcher without the factory and 3 after one with the factory built (cumulative).",
+      "gate_spell": 802052,
+      "setup_casts": [
+        802052
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 226012
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          537247,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801827,
+      "kind": "metric_delta",
+      "variant": "six_shots",
+      "label_suffix": "six_shots",
+      "name": "Rockadier (the next 6 Scrap Shots deal additional Fire damage)",
+      "quote": "Empowers the next $?a805314[10][6] Scrap Shots or Rocket Launchers within $d",
+      "expected": 6,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "801827 Rockadier aura 354 (scripted, C-3), ProcCharges 6 without Rocket Barrage 805314: 8 real Scrap Shots after the cast produce 6 Rockadier hits 805979 on the dummy.",
+      "trigger_spell": 801827,
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 805979,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801827,
+      "kind": "metric_delta",
+      "variant": "ten_shots",
+      "label_suffix": "ten_shots",
+      "name": "Rockadier (the next 10 Scrap Shots with Rocket Barrage)",
+      "quote": "Empowers the next $?a805314[10][6] Scrap Shots or Rocket Launchers within $d",
+      "expected": 10,
+      "learn": [
+        805314
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "801827 tooltip $?a805314[10][6]: with Rocket Barrage 805314 known 12 real Scrap Shots after the cast produce 10 Rockadier hits 805979 on the dummy.",
+      "trigger_spell": 801827,
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 805979,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707237,
+      "kind": "metric_delta",
+      "variant": "flames",
+      "label_suffix": "flames",
+      "name": "Flamethrowing (the Sentry Turret flames the target after Bomb Toss)",
+      "quote": "When you Bomb Toss, your Sentry Turret unleashes flames on your target",
+      "trigger_spell": 547209,
+      "gate_spell": 707237,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        500239,
+        547209
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 707238,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707237 Flamethrowing tooltip: Bomb Toss makes the Sentry Turret (50046) deal 707238 Fire damage to the target. A Bomb Toss with the turret up and 707237 unlearned (before) makes 0 casts of 707238 (spell go packets by the turret, which also counts a missed ranged hit); one with 707237 learned makes 1."
     }
   ],
   "player_observations": [],
