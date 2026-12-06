@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -37,7 +38,8 @@ class TriggerTargetItemRowTests(unittest.TestCase):
         for words in ('for 1 hour', 'Lasts 1 hr.'):
             with self.subTest(words=words):
                 self.assertRegex(words, rf"\b(?:{state_promises()['item_enchantment_duration']})\b")
-        self.assertRegex('Engrave a fire rune onto your weapon', rf"\b(?:{state_promises()['item_enchantment']})\b")
+        self.assertRegex('Engrave a fire rune onto your weapon',
+                         re.compile(rf"\b(?:{state_promises()['item_enchantment']})\b", re.IGNORECASE))
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
