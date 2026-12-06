@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "name": "Runemaster Convergence bonus hit scales with spell power and attack power",
+  "contract": [
+    "Convergence 801086 tooltip '${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage' on the next 10 Weapon Engravings; 560241 Effect[0] SCHOOL_DAMAGE BasePoints 347 + die 51 (348..398), EffectBonusMultiplier 0 and no spell_bonus_data row existed, so the hit carried no spell power or attack power term (reads 391 and 399 at spell power 20000, closing pass 2 d09). The row 560241 (direct 0.3, ap 0.2, M-11-1) gives the stated terms.",
+    "Two Runemasters with the same weapon: caster_sp at spell power 20000 and attack power 239, caster_ap at spell power 0 and attack power 5239. Each casts Convergence, then one Weapon Engraving: Earth payload 653272 at the dummy, which triggers exactly one 560241 hit (the Earth payload carries its own row 653272). Penetration 823764 removes partial resists, 984954 spell crits; every hit carries the class tuning aura 887020 (+11% against creatures). Hit range: (343.0..393.5 + 0.3 x SP + 0.2 x AP) x 1.11: 7092..7151 at caster_sp, 1542..1599 at caster_ap (345..437 without the row)."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster_sp",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "caster_ap",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "attack_power": 5000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster_sp",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster_sp",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "caster_sp",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_sp",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_sp",
+      "skill": 116,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_sp",
+      "skill": 117,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_sp",
+      "skill": 119,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster_sp",
+      "spell": 801086
+    },
+    {
+      "action": "learn",
+      "actor": "caster_sp",
+      "spell": 653272
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_sp",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_sp",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "caster_ap",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "caster_ap",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_ap",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_ap",
+      "skill": 116,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_ap",
+      "skill": 117,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_ap",
+      "skill": 119,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster_ap",
+      "spell": 801086
+    },
+    {
+      "action": "learn",
+      "actor": "caster_ap",
+      "spell": 653272
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_ap",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_ap",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 239 with spell power 20000",
+      "actor": "caster_sp",
+      "metric": "attack_power",
+      "min": 238,
+      "max": 240
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 5239 with spell power 0",
+      "actor": "caster_ap",
+      "metric": "attack_power",
+      "min": 5238,
+      "max": 5240
+    },
+    {
+      "action": "set_power",
+      "actor": "caster_sp",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Convergence by caster_sp",
+      "actor": "caster_sp",
+      "spell": 801086
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "cast",
+      "label": "Earth Engraving payload by caster_sp",
+      "actor": "caster_sp",
+      "spell": 653272,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "caster_ap",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Convergence by caster_ap",
+      "actor": "caster_ap",
+      "spell": 801086
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "cast",
+      "label": "Earth Engraving payload by caster_ap",
+      "actor": "caster_ap",
+      "spell": 653272,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Convergence bonus hit landed at caster_sp",
+      "actor": "caster_sp",
+      "metric": "spell_damage_count",
+      "spell": 560241,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Convergence hit (343.0..393.5 + 0.3 x 20000 + int(0.2 x 239)) x 1.11 = 7092..7151 (391..399 without the row)",
+      "actor": "caster_sp",
+      "metric": "spell_damage_min",
+      "spell": 560241,
+      "target": "dummy",
+      "min": 7090,
+      "max": 7153
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Convergence hit (largest) (343.0..393.5 + 0.3 x 20000 + int(0.2 x 239)) x 1.11 = 7092..7151 (391..399 without the row)",
+      "actor": "caster_sp",
+      "metric": "spell_damage_max",
+      "spell": 560241,
+      "target": "dummy",
+      "min": 7090,
+      "max": 7153
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Convergence bonus hit landed at caster_ap",
+      "actor": "caster_ap",
+      "metric": "spell_damage_count",
+      "spell": 560241,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Convergence hit (343.0..393.5 + int(0.2 x 5239)) x 1.11 = 1542..1599 (345..437 without the row)",
+      "actor": "caster_ap",
+      "metric": "spell_damage_min",
+      "spell": 560241,
+      "target": "dummy",
+      "min": 1540,
+      "max": 1601
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Convergence hit (largest) (343.0..393.5 + int(0.2 x 5239)) x 1.11 = 1542..1599 (345..437 without the row)",
+      "actor": "caster_ap",
+      "metric": "spell_damage_max",
+      "spell": 560241,
+      "target": "dummy",
+      "min": 1540,
+      "max": 1601
+    }
+  ]
+}
