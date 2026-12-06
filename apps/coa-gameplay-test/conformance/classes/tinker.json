@@ -13169,6 +13169,54 @@
       ]
     },
     {
+      "spell": 504594,
+      "kind": "metric_delta",
+      "quote": "Increases the damage dealt by your summons by $505161s1% for $505161d.",
+      "trigger_spell": 504594,
+      "gate_spell": 680975,
+      "target": "dummy",
+      "dummy_distance": 7,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "owned_scrapmaw",
+      "metric": "aura",
+      "fields": {
+        "spell": 505161
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7300,
+      "expiry_wait_ms": 1400,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          681245,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "name": "Gear Grind (the summon damage buff 505161 lasts 8 sec on the pet)",
+      "variant": "summon_buff_lasts",
+      "label_suffix": "summon_buff_lasts",
+      "observe_source": "680975 transforms Makeshift Dynamite into Gear Grind 504594 (fixtured by its aura 681245); a Gear Grind cast casts 505161 on every owned device (AscensionTinkerAbilities.cpp:228-230); 505161 DurationIndex 31 = 8000 ms ($505161d). The Scrapmaw 50048 is bound as owned_scrapmaw; aura 505161 reads 0 before the cast, 1 at 7400 ms after it (92.5% of $d) and 0 at 8800 ms (110%)."
+    },
+    {
       "spell": 653130,
       "name": "Aether Augmentation: the Arcane hit after a Scrap Shot on a non-Mechanical target",
       "kind": "script_hit",
@@ -14600,6 +14648,201 @@
       "variant": "mark_amount",
       "label_suffix": "mark_amount",
       "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Amount of the one 524903 hit (non-critical): EffectBasePoints[0] 61 + DieSides 1 = 62, RealPointsPerLevel 9.33 x (pet level 60 - BaseLevel 14) = 429.18, plus 0.2 x the owner's RAP 236 = 47.2 (AscensionTinkerData.h:39, sp 0.2 on spell power 0): 538.38; the pet casts it (AscensionTinkerEvents.cpp:72), so no 887016; Fire, dummy resistance 0."
+    },
+    {
+      "spell": 707395,
+      "kind": "metric_delta",
+      "quote": "Casting Mechsuit abilities now causes your pet to enter a haywired state for $805519d.",
+      "trigger_spell": 801384,
+      "gate_spell": 707395,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "owned_scrapmaw",
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805519
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "name": "Haywired State! (the pet is haywired for 6 sec after a Mechsuit ability)",
+      "variant": "haywired_lasts",
+      "label_suffix": "haywired_lasts",
+      "wait_ms": 5300,
+      "expiry_wait_ms": 1200,
+      "after_expiry_expected": 0,
+      "observe_source": "707395: a Mechsuit ability (Activate Jets 801389, in the suit 801384 at Scrap 100) makes the pet cast 805519 on itself (AscensionTinkerAbilities.cpp:172-173, PetCast); 805519 DurationIndex 32 = 6000 ms ($805519d). The Scrapmaw (50048) is bound as owned_scrapmaw; with 707395 learned throughout, aura 805519 reads 0 before any Mechsuit ability, 1 at 5400 ms after the Activate Jets cast (90% of $d) and 0 at 6600 ms (110%).",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 705786,
+      "kind": "metric_delta",
+      "quote": "stacking $705787u times.",
+      "trigger_spell": 500549,
+      "gate_spell": 705786,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "owned_scrapmaw",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705787
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "name": "Junker (three Scrap Shots leave 2 stacks on the pet)",
+      "variant": "junker_cap",
+      "label_suffix": "junker_cap",
+      "expected": 2,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 3000,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 3000,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "705786 Junker: each Scrap Shot 500549 cast makes the pet cast 705787 on itself (AscensionTinkerAbilities.cpp:170-171, PetCast); 705787 StackAmount 2 ($705787u), DurationIndex 8 = 15000 ms. The Scrapmaw (50048) is bound as owned_scrapmaw and its 705787 stacks read before 705786 is learned (0) and after three real Scrap Shots 3000 ms apart (CastingTimeIndex 19, 2500 ms): 2 (N+1 = 3 applications leave the cap 2)."
+    },
+    {
+      "spell": 705786,
+      "kind": "metric_delta",
+      "quote": "stacking $705787u times.",
+      "trigger_spell": 500549,
+      "gate_spell": 705786,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "owned_scrapmaw",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705787
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "name": "Junker (one Scrap Shot leaves 1 stack on the pet)",
+      "variant": "junker_one",
+      "label_suffix": "junker_one",
+      "expected": 1,
+      "observe_source": "705786 Junker: each Scrap Shot 500549 cast makes the pet cast 705787 on itself (AscensionTinkerAbilities.cpp:170-171, PetCast); 705787 StackAmount 2 ($705787u), DurationIndex 8 = 15000 ms. The Scrapmaw (50048) is bound as owned_scrapmaw and its 705787 stacks read before 705786 is learned (0) and after one real Scrap Shot: 1 (each application adds one stack below the cap)."
+    },
+    {
+      "spell": 800349,
+      "kind": "metric_delta",
+      "quote": "Upgrade nearby Sentry Turrets to a Molten Grenade Turret for $706692d.",
+      "trigger_spell": 800349,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "owned_turret",
+      "metric": "aura",
+      "fields": {
+        "spell": 706692
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 55000,
+      "expiry_wait_ms": 11000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "name": "Upgrade! (the Sentry Turret is a Molten Grenade Turret for 60 sec)",
+      "variant": "grenade_lasts",
+      "label_suffix": "grenade_lasts",
+      "observe_source": "800349 Upgrade!: its dummy effect casts 706692 on each owned Sentry Turret within 40 yd (AscensionTinkerAbilities.cpp:361-374); 706692 DurationIndex 3 = 60000 ms ($706692d). A Sentry Turret 50046 (Build: Sentry Turret 500239, DurationIndex 5, 300 s) is summoned before the first read and bound as owned_turret; aura 706692 on it reads 0 before Upgrade!, 1 at 55000 ms after the cast (91.7% of $d) and 0 at 66000 ms (110%)."
     }
   ],
   "player_observations": [],
