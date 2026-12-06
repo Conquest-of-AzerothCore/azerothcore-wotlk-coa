@@ -31839,6 +31839,66 @@
         "strike_seated": true
       },
       "observe_source": "probe"
+    },
+    {
+      "spell": 807291,
+      "name": "Mechsuit: Laser Beam (the pet's Sprocket Strike 805459 charge deals its weapon damage plus the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "pet_charge",
+      "label_suffix": "pet_charge",
+      "quote": "forcing your pet to charge to the enemy for ${$805459m2+$805459ppl2} Physical Damage.",
+      "hit_spell": 805459,
+      "value_spell": 805459,
+      "value_effect": 1,
+      "normalized_value": true,
+      "learn": [
+        807291,
+        524840
+      ],
+      "setup_casts": [
+        [
+          524840,
+          "caster"
+        ]
+      ],
+      "casts": [
+        [
+          807291,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 32,
+      "minimum_hits": 16,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ],
+        [
+          801816,
+          100
+        ],
+        [
+          801384,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3500,
+      "dummy_distance": 20,
+      "caster_entry": 500481,
+      "creature_cast": true,
+      "creature_weapon": {
+        "min_per_level": 1.0,
+        "max_per_level": 1.5,
+        "rap": 0.4,
+        "intellect": 0.4,
+        "attack_time_ms": 2000,
+        "source": "Scale sets the device's attack power to 0.4 x RAP + 0.4 x Intellect and its base weapon damage to level x 1.0 .. x 1.5 (AscensionTinkerSummons.cpp:119-124); creature_template 500481 BaseAttackTime 0 loads as BASE_ATTACK_TIME 2000 (ObjectMgr.cpp:1302-1303), DamageModifier 1, BaseVariance 1 (world DB)"
+      },
+      "observe_source": "807291 tooltip 'forcing your pet to charge to the enemy for ${$805459m2+$805459ppl2} Physical Damage': the 805372 family script effect makes every Permanent device cast Sprocket Strike 805459 at the target (PetCast, AscensionTinkerAbilities.cpp:355-360). 805459 is CHARGE + NORMALIZED_WEAPON_DMG (BasePoints 23 + 1 = 24), DmgClass 2, SchoolMask 4 (Fire, the tooltip says Physical). ZIGGI-6K 500481 (Build: ZIGGI-6K 524840, SUMMON_PET) is summoned once before the arms; the Tinker device aura 707698 routes its damage through Creature::CalculateMinMaxDamage (StatSystem.cpp:1286-1340, 1547-1552): ((level x 1.0 .. x 1.5 + AP/14) x attack time) plus the 24 points, Fire, the dummy's Fire resistance read; spell penetration 823764 and the suit (Scrap 801816 at 100, Mechsuit 801384) on the caster every trial. Diagnostic 2026-12-06: AP 121 = int(0.4 x 236 + 0.4 x 68), weapon minimum 137.2857 = (60 + 121/14) x 2.0, 9 non-critical hits mean 188.9 against 191.29."
     }
   ],
   "player_observations": [],
@@ -34061,6 +34121,13 @@
       "label": "572888 effect_value e0 #1",
       "checked_by": [
         "572888 hit_mean"
+      ],
+      "arithmetic": "lane T6: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "807291 effect_value 805459e1 #2",
+      "checked_by": [
+        "807291 script_hit 805459 pet_charge"
       ],
       "arithmetic": "lane T6: the clause value is read by the entries checked_by, ok x2 in the final prove"
     }
