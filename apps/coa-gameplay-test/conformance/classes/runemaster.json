@@ -11578,6 +11578,88 @@
       "trials": 130,
       "parts": 26,
       "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
+    },
+    {
+      "spell": 804094,
+      "name": "Windbreaker 804094 (Hurricane strike damage +30% with Weapon Engraving: Air)",
+      "kind": "hit_ratio",
+      "variant": "air_hurricane",
+      "label_suffix": "air_hurricane",
+      "quote": "While Weapon Engraving: Air is active, the damage of each strike of your Hurricane is increased by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 645437,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653223,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804094
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653223,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "cast_wait_ms": 2600,
+      "cast_spell": 645435,
+      "expected_source": "804094 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, SpellMod 12, BasePoints 29 + 1 = +30 ($s1). Non-critical Hurricane strike 645437 hits (cast through 645435) on the dummy with spell penetration 823764 and Weapon Engraving: Air 653223 set on the caster in both arms, without and with 804094 learned: expected mean ratio 1.30 (observation, expected_source of Cinderstorm Runes 706458 for the Hurricane read)."
+    },
+    {
+      "spell": 804094,
+      "name": "Windbreaker 804094 (control: no change without Weapon Engraving: Air)",
+      "kind": "hit_ratio",
+      "variant": "no_air_hurricane",
+      "label_suffix": "no_air_hurricane",
+      "quote": "While Weapon Engraving: Air is active, the damage of each strike of your Hurricane is increased by $s1%.",
+      "expected": 1.0,
+      "observe_spell": 645437,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804094
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "cast_wait_ms": 2600,
+      "cast_spell": 645435,
+      "expected_source": "Control: the same reads without Weapon Engraving: Air 653223 on the caster, 804094 must not change the Hurricane strike damage (expected ratio 1.00)."
     }
   ],
   "player_observations": [],
