@@ -8797,6 +8797,111 @@
       "observe_source": "diagnostic: count the Heavy Spider Bomb explosion casts 802477 by the bomb 840028."
     },
     {
+      "spell": 300636,
+      "kind": "metric_delta",
+      "trigger_spell": 802052,
+      "gate_spell": 300636,
+      "target": "dummy",
+      "dummy_distance": 6,
+      "measure_actor": "dummy",
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "setup_casts": [
+        500549
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 3200,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1428571429,
+      "tolerance": 0.001,
+      "expire_ms": 500,
+      "quote": "and slow their movement speed by $802779s1% for $802779d.",
+      "name": "Explosive Inventor (the Heavy Spider Bomb slows by 70%)",
+      "variant": "heavy_slow_speed",
+      "label_suffix": "heavy_slow_speed",
+      "expected": 0.3428571429,
+      "wait_ms": 1200,
+      "observe_source": "802779 Heavy Spider Bomb Explosion Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -71 + DieSides 1 = -70, DurationIndex 39 = 2000 ms (Spell.dbc 4e4ed9ba): the dummy's run speed rate reads 1.142857 in the phase without the bomb (control) and 1.142857 x 0.3 = 0.342857 1200 ms after the factory cast that summons the Heavy Spider Bomb, the bomb having exploded on the dummy before 800 ms."
+    },
+    {
+      "spell": 300636,
+      "kind": "metric_delta",
+      "trigger_spell": 802052,
+      "gate_spell": 300636,
+      "target": "dummy",
+      "dummy_distance": 6,
+      "measure_actor": "dummy",
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "setup_casts": [
+        500549
+      ],
+      "setup_wait_ms": 3200,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1428571429,
+      "tolerance": 0.001,
+      "expire_ms": 500,
+      "quote": "and slow their movement speed by $802779s1% for $802779d.",
+      "name": "Explosive Inventor (the Heavy Spider Bomb slow lasts 2 sec)",
+      "variant": "heavy_slow_lasts",
+      "label_suffix": "heavy_slow_lasts",
+      "expected": 0.3428571429,
+      "wait_ms": 1200,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 1.1428571429,
+      "observe_source": "802779 DurationIndex 39 = 2000 ms: the slow is on the dummy 1200 ms after the cast (run speed rate 0.342857) and gone 3200 ms after it, at least 2400 ms after the application, which falls before 800 ms after the cast (1.142857)."
+    },
+    {
       "spell": 500535,
       "kind": "metric_delta",
       "variant": "spider_diag",

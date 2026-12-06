@@ -286,7 +286,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[1].Effect = 0;
     if (id == 578335)
         info->Attributes |= SPELL_ATTR0_NO_IMMUNITIES;
-    if (id == 801982 || id == 802477 || id == 500601 || id == 806074 || id == 706648 || id == 802336)
+    if (id == 801982 || id == 802477 || id == 802779 || id == 500601 || id == 806074 || id == 706648 ||
+        id == 802336)
     {
         info->Speed = 0;
         info->Attributes |= SPELL_ATTR0_ALLOW_CAST_WHILE_DEAD;
