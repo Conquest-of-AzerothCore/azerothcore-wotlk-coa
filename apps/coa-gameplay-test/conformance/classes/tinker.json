@@ -31471,6 +31471,374 @@
       "trials": 20,
       "dummy_distance": 10,
       "expected_source": "707259 Rocket Turrets tooltip embeds 707278 Effect[0] ('@s:707278:0@'): aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% per stack ($s1). With Rocket Turrets and Machine Synergy 707277 learned, each Scrap Shot casts 707278 on the Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret, casts Scrap Shot 500549, waits its 4100 ms cast step and 600 ms more (shots launched before the aura land by then), asserts the turret holds 707278 and reads there: one stack per counted shot. The control arm learns neither talent and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). The window ends 8200 ms after the cast start, before the stack applied at its end (2500 ms) expires (6000 ms). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 15% of the ally's maximum mana)",
+      "kind": "metric_delta",
+      "variant": "battery_mana",
+      "label_suffix": "battery_mana",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 13,
+        "ally_power": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 15% ($570715s1, Effect[0] BasePoints 14 + 1) of maximum mana through Mana(), an energize of 561267 by the Tinker (AscensionTinker.cpp:247-251), each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.15). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 0 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 0 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.15 once grouped."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 50% of the ally's maximum Rage)",
+      "kind": "metric_delta",
+      "variant": "battery_rage",
+      "label_suffix": "battery_rage",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 1
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 1
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 13,
+        "ally_power": [
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2, Effect[1] BasePoints 49 + 1) of maximum Rage through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 1 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 1 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 50% of the ally's maximum Energy)",
+      "kind": "metric_delta",
+      "variant": "battery_energy",
+      "label_suffix": "battery_energy",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 3
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 3
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 13,
+        "ally_power": [
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Energy through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 3 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 3 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 50% of the ally's maximum Runic Power)",
+      "kind": "metric_delta",
+      "variant": "battery_runic",
+      "label_suffix": "battery_runic",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 6
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 6
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 13,
+        "ally_power": [
+          [
+            6,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Runic Power through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 6 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 6 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+    },
+    {
+      "spell": 805308,
+      "name": "Battery Recharge Station (the charge restores 50% of the ally's maximum Focus)",
+      "kind": "metric_delta",
+      "variant": "battery_focus",
+      "label_suffix": "battery_focus",
+      "quote": "and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "power",
+      "fields": {
+        "power": 2
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 2
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.001,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "disable_regeneration": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_class": 21,
+        "ally_power": [
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Focus through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Ranger 21, a CoA class whose maximum of power 2 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 2 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (probe: strike the seated ally)",
+      "kind": "metric_delta",
+      "variant": "pool_probe",
+      "label_suffix": "pool_probe",
+      "quote": "the turret's health pool for the duration",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 10000,
+      "expected": 10000,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "strike": {
+        "spell": 32247,
+        "health": 10000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 3000
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_strikes": true,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "owned_creature_health",
+            "fields": {
+              "entry": 457772
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 1000000000.0,
+            "source": "probe"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "vehicle_base_entry",
+            "fields": {},
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 1000000000.0,
+            "source": "probe"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true,
+        "strike_seated": true
+      },
+      "observe_source": "probe"
     }
   ],
   "player_observations": [],
