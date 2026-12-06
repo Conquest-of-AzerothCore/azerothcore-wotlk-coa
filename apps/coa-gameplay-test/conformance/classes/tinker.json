@@ -13672,7 +13672,7 @@
     },
     {
       "spell": 806757,
-      "name": "Overclocked Machine (the pet casts Overclocked Smash every 5 sec: 4 hits in the 20 s aura)",
+      "name": "Overclocked Machine (the pet casts Overclocked Smash every 5 sec: 4 casts in the 20 s aura)",
       "kind": "metric_delta",
       "variant": "smash_count",
       "label_suffix": "smash_count",
@@ -13681,10 +13681,10 @@
       "target": "dummy",
       "measure_actor": "caster",
       "cast_in_before": false,
-      "metric": "spell_damage_count",
+      "metric": "spell_go_count",
       "fields": {
         "spell": 806782,
-        "target": "dummy"
+        "pet": true
       },
       "before_expected": 0,
       "expected": 4,
@@ -13709,7 +13709,7 @@
         "pet_attack_in_before": false,
         "summon_wait_ms": 20000
       },
-      "observe_source": "806778 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 5000 triggering 806782, applied to the pet by 806757 Effect[2] for its 20000 ms: the dummy takes 806782 exactly 4 times (20000 / 5000) over the aura; a 10 s period would read 2 and a 2.5 s period 8.",
+      "observe_source": "806778 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 5000 triggering 806782, applied to the pet by 806757 Effect[2] for its 20000 ms: the pet casts 806782 itself (owner ruling Q-tk-6 B, like Hardwired Haymaker) exactly 4 times (20000 / 5000); a 10 s period would read 2 and a 2.5 s period 8. Casts are read, not hits: the pet rolls its own spell hit, so a cast can miss.",
       "after_at_most": 4
     },
     {
@@ -31359,6 +31359,179 @@
       },
       "expected_source": "Owner ruling Q-tk-4 B: one Module of this Tinker per ally. Group 1136 (stack rule 2, exclusive from same caster) ends the other Module on the recipient; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803663 is cast on the same ally. Tooltip: Only one Module per Tinker can be active.",
       "cast_in_before": false
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Overclocked Smash hits are credited to the pet)",
+      "kind": "metric_delta",
+      "variant": "smash_hits",
+      "label_suffix": "smash_hits",
+      "quote": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806782,
+        "target": "dummy",
+        "pet": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806782 is cast by the pet (owner ruling Q-tk-6 B): at least one of its 4 casts hits the dummy and is credited to the pet. A cast can miss (the pet rolls its own spell hit), so the count is 1..4, not 4.",
+      "after_at_least": 1,
+      "after_at_most": 4
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Overclocked Smash is not credited to the player)",
+      "kind": "metric_delta",
+      "variant": "smash_count_player",
+      "label_suffix": "smash_count_player",
+      "quote": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806782,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806782 is cast by the pet, not by the player (owner ruling Q-tk-6 B): the player is credited no Smash hit over the 20 s aura, while smash_count reads 4 hits credited to the pet in the same scenario.",
+      "after_at_least": 0,
+      "after_at_most": 0
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Overclocked Smash min hit 571, pet +20%)",
+      "kind": "metric_delta",
+      "variant": "smash_min",
+      "label_suffix": "smash_min",
+      "quote": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 806782,
+        "target": "dummy",
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 571,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806782 BasePoints 473 + 1..26 + RealPointsPerLevel 1.0 x (60 - 58) = 476..501 at level 60 (SpellInfo.cpp:480-498, effect_overrides 806782 base 475); cast by the pet (owner ruling Q-tk-6 B): the pet's 806757 Effect[0] aura 79 +20% applies, the player's 887016 class aura (x0.8) does not: 1.2 x 476..501 = 571.2..601.2, truncated 571..601; non-critical hits.",
+      "after_at_least": 571,
+      "after_at_most": 601
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Overclocked Smash max hit 601, pet +20%)",
+      "kind": "metric_delta",
+      "variant": "smash_max",
+      "label_suffix": "smash_max",
+      "quote": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 806782,
+        "target": "dummy",
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 571,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806782 BasePoints 473 + 1..26 + RealPointsPerLevel 1.0 x (60 - 58) = 476..501 at level 60 (SpellInfo.cpp:480-498, effect_overrides 806782 base 475); cast by the pet (owner ruling Q-tk-6 B): the pet's 806757 Effect[0] aura 79 +20% applies, the player's 887016 class aura (x0.8) does not: 1.2 x 476..501 = 571.2..601.2, truncated 571..601; non-critical hits.",
+      "after_at_least": 571,
+      "after_at_most": 601
     }
   ],
   "player_observations": [],
@@ -33559,6 +33732,14 @@
         "801718 behaviour_metric_delta blast_below"
       ],
       "arithmetic": "lot L-END3A: the radius cap of 8 targets: 8 struck of 9 enemies in 8 yd and 7 struck of 7 (blast_cap, blast_below); ok x2 in the final prove f1"
+    },
+    {
+      "label": "806757 effect_value 806782e0 #4",
+      "checked_by": [
+        "806757 behaviour_metric_delta smash_min",
+        "806757 behaviour_metric_delta smash_max"
+      ],
+      "arithmetic": "$m1 = 806782 Effect[0] school damage BasePoints 473 + 1..26 (DieSides 26) + RealPointsPerLevel 1.0 x (60 - 58 = 2) = 476..501 (server DBC set 4e4ed9ba); the pet casts it (owner ruling Q-tk-6 B), so the pet's 806757 Effect[0] +20% applies and the player's 887016 does not: 1.2 x 476..501 truncated 571..601; smash_min and smash_max read the non-critical hits inside that band"
     }
   ],
   "weapon_school_hits": [

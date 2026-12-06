@@ -118,6 +118,11 @@ class aura_ascension_tinker_lifecycle : public AuraScript
         Player* player = Owner(GetCaster());
         if (!player)
             return;
+        if (GetId() == 806778 && effect->GetEffIndex() == EFFECT_0)
+        {
+            PreventDefaultAction();
+            Cast(GetTarget(),GetTarget(),806782);
+        }
         if (Named(GetSpellInfo(),801709) && effect->GetEffIndex() == EFFECT_0)
         {
             PreventDefaultAction();
