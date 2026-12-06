@@ -49,3 +49,16 @@ creature of that entry (the harness `target_owned_entry` of the player `cast` st
 `destination_unit` (both refused with it). Tinker: Beacon Charging 524834 `repair_shot_overcharge` (claim 107): the
 trigger builds a Restorative Beacon 801801, Repair Shot 801707 is cast at the beacon (entry 50037) 1600 ms later in
 both phases; the beacon's Overcharge heal 560710 on the caster reads 0 before 524834 is learned and 1 after.
+
+Pet casts and the pet window (ADR 1575, provisional): `pet: true` makes the cast a pet cast request (the harness
+`cast_charm` step with `pet`, CMSG_PET_CAST_SPELL) at the dummy, so it needs `summoned_pet` or `tamed_pet`, takes
+`target: "dummy"` and refuses `destination_unit`, `reset_cooldown`, `relocate_dx`, `set_power` and
+`target_owned_entry`; the pet's cooldown is never reset and no caster fixture is set for it. `in_pet_window: true`
+(with a `summoned_pet` that has `pet_attack_ms`) moves the cast inside the pet attack window: after the pet is sent at
+the dummy its delay counts from the previous step, and the final pet attack wait shrinks by the window delays so the
+window keeps its length; the delays must add up to less than `pet_attack_ms`, `in_before` needs
+`pet_attack_in_before`, and `relocate_dx` / `set_power` are refused. A caster cast in the window keeps its cooldown
+reset and fixtures. Both default to false; absent, the steps and the contract are unchanged. Tinker: Arclight Core
+704449 `mark_consumed`, `mark_consumed_control`, `mark_amount` (claim 212): Makeshift Dynamite marks the dummy, the
+Scrapmaw is sent at it, and 3000 ms later the pet is asked to cast Missile Swarm 807386; one 524903 hit reads with the
+passive, none without.

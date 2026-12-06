@@ -2832,7 +2832,8 @@ Options with a module:
   be refused with one stated code, their results read (ADR 1027, provisional)
 - [`after_trigger_casts`](metric_delta_options/after_trigger_casts.md): real casts by the caster after the treatment
   trigger, at a unit or at a unit's position (ADR 1028, provisional); per cast also in the control phase and with
-  its cooldown left running (ADR 1161, provisional)
+  its cooldown left running (ADR 1161, provisional); a cast by the pet, and a cast inside the pet attack window
+  (ADR 1575, provisional)
 - [`ally_player`](metric_delta_options/ally_player.md): a grouped ally player of another class as the trigger target
   and measured unit, its power emptied per phase (ADR 1162, provisional)
 - [`phase_since`](metric_delta_options/phase_since.md): each judged reading and its ratio base counted from right

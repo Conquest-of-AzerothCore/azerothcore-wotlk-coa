@@ -104,11 +104,13 @@ def engages(spec, pet: SummonedPet, after: bool) -> bool:
 
 
 def after_trigger_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
+    from metric_delta_options.after_trigger_casts import pet_window_steps
     from profile import CASTER
     if spec.attack_swings or not engages(spec, pet, after):
         return []
-    return engage_steps(spec, pet, after) + [
-        {'action': 'wait', 'label': 'summoned pet attacks target', 'ms': pet.pet_attack_ms},
+    window, waited = pet_window_steps(dict(spec.options).get('after_trigger_casts'), after)
+    return engage_steps(spec, pet, after) + window + [
+        {'action': 'wait', 'label': 'summoned pet attacks target', 'ms': pet.pet_attack_ms - waited},
         {'action': 'pet_stance', 'actor': CASTER, 'stance': PASSIVE}]
 
 
