@@ -2847,6 +2847,9 @@ Options with a module:
   trigger, at a unit or at a unit's position (ADR 1028, provisional); per cast also in the control phase and with
   its cooldown left running (ADR 1161, provisional); a cast by the pet, and a cast inside the pet attack window
   (ADR 1575, provisional)
+- [`after_trigger_casts_landed`](metric_delta_options/after_trigger_casts_landed.md): the SMSG_SPELL_GO count of
+  each `after_trigger_casts` spell, marked before the trigger and read after the after reading; fewer than the casts
+  made is unmeasured (ADR 1587, provisional)
 - [`ally_player`](metric_delta_options/ally_player.md): a grouped ally player of another class as the trigger target
   and measured unit, its power emptied per phase (ADR 1162, provisional)
 - [`phase_since`](metric_delta_options/phase_since.md): each judged reading and its ratio base counted from right
