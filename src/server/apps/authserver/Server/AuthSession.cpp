@@ -664,13 +664,6 @@ bool AuthSession::HandleLogonProof()
         stmt->SetData(3, _os);
         stmt->SetData(4, _accountInfo.Login);
         Acore::Crypto::SHA1::Digest const M2 = Acore::Crypto::SRP6::GetSessionVerifier(logonProof->A, logonProof->clientM, _sessionKey);
-        if (!_hwidActive)
-        {
-            _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt)
-                .WithPreparedCallback([this, M2](PreparedQueryResult const&) { SendLogonProofSuccess(M2); }));
-            return true;
-        }
-
         LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
         trans->Append(stmt);
         AppendHwidRecords(trans);
@@ -902,12 +895,6 @@ bool AuthSession::HandleReconnectProof()
             packet << uint8(AUTH_RECONNECT_PROOF);
             packet << uint8(WOW_FAIL_VERSION_INVALID);
             SendPacket(packet);
-            return true;
-        }
-
-        if (!_hwidActive)
-        {
-            SendReconnectProofSuccess();
             return true;
         }
 
@@ -1252,7 +1239,7 @@ void AuthSession::AppendHwidRecords(LoginDatabaseTransaction& trans)
 {
     uint32 const loginTime = uint32(time(nullptr));
     std::vector<uint8> sessionHashes;
-    if (_hwid)
+    if (_hwidActive && _hwid)
     {
         for (Acore::Hwid::Component const& component : _hwid->components)
         {
