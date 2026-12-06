@@ -1936,6 +1936,103 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 116 (snare fixture) on the caster, Warpdagger is cast once with 705563 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
+    },
+    {
+      "spell": 520269,
+      "kind": "metric_delta",
+      "quote": "Usable while moving.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "cast_failure",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "name": "Leyfeed (usable while moving)",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "trigger_spell": 520269,
+      "cast_in_before": false,
+      "fields": {
+        "spell": 520269
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1800,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1459
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Leyfeed 520269 completed its 1000 ms cast while moving: the stolen Arcane Intellect 1459 is gone from the dummy."
+          }
+        ]
+      },
+      "observe_source": "Spell.dbc 520269 CastingTimeIndex 4 = 1000 ms, InterruptFlags 2 (movement bit 0x01 clear). moving_before_trigger forward is held while Leyfeed is cast at a dummy that carries Arcane Intellect 1459 (a magic buff to steal), read 1800 ms later: cast_failure 0, not 51."
+    },
+    {
+      "spell": 520269,
+      "kind": "metric_delta",
+      "quote": "Usable while moving.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "cast_failure",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "name": "Leyfeed (control: Glyphic Ruin refused while moving)",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "trigger_spell": 801179,
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "wait_ms": 3000,
+      "observe_source": "Control arm under the same movement flag: Glyphic Ruin 801179 (2500 ms, InterruptFlags 11 with the movement bit) is refused with SPELL_FAILED_MOVING (51)."
     }
   ],
   "player_observations": [],
