@@ -2926,6 +2926,80 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "805730 (the freeze of the Glacial Rune explosion, aura 26) carries AuraInterruptFlags 4718592 without a damage bit. The rune is cast at the dummy and has exploded (aura 1 read), then an instant Fire Blast 2136 lands: the tooltip says damage may interrupt the effect (0 expected)."
+    },
+    {
+      "spell": 804674,
+      "name": "Scrying Orb (lasts 60 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Conjure a Scrying Orb for $d",
+      "trigger_spell": 804674,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50038
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 62000,
+      "expiry_wait_ms": 4200,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          62000,
+          68000
+        ],
+        "expired": [
+          62000,
+          68000
+        ]
+      },
+      "observe_source": "804674 DurationIndex 3 = 60000 ms ($d), Effect[0] 28 summon of creature 50038, CastingTimeIndex 6 = 5000 ms. The caster-owned orb count reads 1 at 57 sec after the summon and 0 at 61.2 sec: the end (65000 ms after the cast start) lies inside the G-19 band 62000..68000 ms."
+    },
+    {
+      "spell": 560316,
+      "name": "Homebound Runestone (lasts 2 min)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Create a Homebound Runestone for $d",
+      "trigger_spell": 560316,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50058
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 119000,
+      "expiry_wait_ms": 8400,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          119000,
+          131000
+        ],
+        "expired": [
+          119000,
+          131000
+        ]
+      },
+      "observe_source": "560316 DurationIndex 4 = 120000 ms ($d), Effect[0] 28 summon of creature 50058, CastingTimeIndex 6 = 5000 ms. The caster-owned runestone count reads 1 at 114 sec after the summon and 0 at 122.4 sec: the end (125000 ms after the cast start) lies inside the G-19 band 119000..131000 ms."
     }
   ],
   "player_observations": [],
