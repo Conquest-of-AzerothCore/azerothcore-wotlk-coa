@@ -7051,6 +7051,93 @@
         "source": "tooltip ${$m1+0+$BH*1.5} of Zap! 681298, times 0.8 of the Tinker class tuning aura 887016 (known_auras)"
       },
       "expected_source": "Zap! 681298 Effect[0] SPELL_EFFECT_HEAL, tooltip ${$m1+0+$BH*1.5}: 1.5 of the bonus healing, which the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools) set to 1000 (control) and 3000 (treatment) raises; the per-hit difference is 1.5 x the read difference x 0.8 of the class tuning aura 887016 (the first read measured 1.2013 and 1.1965 per point), non-critical heals only on a grouped ally at 50% health."
+    },
+    {
+      "spell": 560787,
+      "name": "Emergency Enhancer (each active Build zaps the lowest health ally)",
+      "kind": "metric_delta",
+      "variant": "enhancer_devices",
+      "label_suffix": "enhancer_devices",
+      "quote": "Zap! now causes your active Build abilities to zap the lowest health nearby ally, healing them for ${$681513m1+$681513ppl1+$BH*.9}.",
+      "trigger_spell": 681298,
+      "gate_spell": 560787,
+      "learn": [
+        681298,
+        801801
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801801,
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 681513,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "560787 tooltip: Zap! makes each active Build ability zap the lowest health nearby ally with 681513. Two Restorative Beacons 801801 (entry 50037) are built in both phases (shared 3-charge pool, which recharges during expire_ms); a Zap! 681298 at the damaged grouped ally; the heals of 681513 from the beacons read 0 before 560787 is learned and 2 after, one per active Build."
+    },
+    {
+      "spell": 560744,
+      "name": "My Greatest Invention (the invention lasts 9 sec)",
+      "kind": "metric_delta",
+      "variant": "mgi_lifetime",
+      "label_suffix": "mgi_lifetime",
+      "quote": "Show off your Greatest Invention, healing party and raid members in a $560746a1 yd radius for ${$560746ppl1+$560746m1+$BH*.65} every $560745t1 sec for $d.",
+      "trigger_spell": 560744,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "caster_health": [
+        1000,
+        50000
+      ],
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500362
+      },
+      "expected": 1,
+      "wait_ms": 8200,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1600,
+      "after_expiry_expected": 0,
+      "observe_source": "$d: 560744 DurationIndex 105 = SpellDuration 9000 ms (Spell.dbc), the lifetime of the summoned invention (Effect[1] 28, entry 500362): present 8.2 s after the cast, gone 1.6 s later (9.8 s), within 10% of 9 s."
     }
   ],
   "player_observations": [],
