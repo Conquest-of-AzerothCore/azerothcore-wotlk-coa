@@ -17276,10 +17276,10 @@
           "in_pet_window": true
         }
       ],
-      "metric": "spell_damage_count",
+      "metric": "owned_creature_spell_cast_count",
       "fields": {
         "spell": 524903,
-        "pet": true
+        "entry": 50048
       },
       "before_expected": 0,
       "tolerance": 0,
@@ -17325,7 +17325,7 @@
       "name": "Arclight Core (the pet's next ability consumes the mark: one 524903 hit)",
       "variant": "mark_consumed",
       "label_suffix": "mark_consumed",
-      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). With 704449 learned the pet's 524903 hit count on the dummy reads 1 (consumed once: Missile Swarm hits up to 3 times, the mark is removed by the first)."
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). With 704449 learned the pet's 524903 hit count on the dummy reads 1 (consumed once: Missile Swarm hits up to 3 times, the mark is removed by the first). The read counts the casts of 524903 by Scrapmaw 50048 (the consumption casts it once), not its damage: the pet has no spell hit (owned_creature_spell_hit_chance 0, the caster 1250), so 524903 misses at the base magic rate (Unit.cpp:4101, 96 - level difference = 4% at equal levels); lane T9 read 2 of 32 copies of this scenario with 524903 cast once and no damage. The hit amount is read by mark_amount."
     },
     {
       "spell": 704449,
@@ -17345,10 +17345,10 @@
           "in_pet_window": true
         }
       ],
-      "metric": "spell_damage_count",
+      "metric": "owned_creature_spell_cast_count",
       "fields": {
         "spell": 524903,
-        "pet": true
+        "entry": 50048
       },
       "before_expected": 0,
       "tolerance": 0,
@@ -17394,7 +17394,7 @@
       "name": "Arclight Core control (no mark without the passive)",
       "variant": "mark_consumed_control",
       "label_suffix": "mark_consumed_control",
-      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Control with an unrelated passive (706632) learned instead: no 524903 hit."
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Control with an unrelated passive (706632) learned instead: no 524903 hit. The read counts the casts of 524903 by Scrapmaw 50048 (the consumption casts it once), not its damage: the pet has no spell hit (owned_creature_spell_hit_chance 0, the caster 1250), so 524903 misses at the base magic rate (Unit.cpp:4101, 96 - level difference = 4% at equal levels); lane T9 read 2 of 32 copies of this scenario with 524903 cast once and no damage. The hit amount is read by mark_amount."
     },
     {
       "spell": 704449,
@@ -26105,6 +26105,14 @@
       "tolerance": 0,
       "wait_ms": 6500,
       "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
       "void_on_cast_failure": {
         "except": [
           [
@@ -26121,7 +26129,7 @@
           ]
         ]
       },
-      "observe_source": "850020 Effect[0] SPELL_EFFECT_SUMMON MiscValue 50600 (Shrapnel Mine), BasePoints 1 + 1 = 2 ($850020s1 = 2; Spell.dbc 4e4ed9ba), cast under the target when the Sticky Bomb 502564 explosion lands with 803074 known (AscensionTinkerAbilities.cpp:415-419): owned_creature_summon_count of entry 50600 6500 ms after Sticky Bomb (5000 ms fuse), 0 without 803074 (control) and 2 with it.",
+      "observe_source": "850020 Effect[0] SPELL_EFFECT_SUMMON MiscValue 50600 (Shrapnel Mine), BasePoints 1 + 1 = 2 ($850020s1 = 2; Spell.dbc 4e4ed9ba), cast under the target when the Sticky Bomb 502564 explosion lands with 803074 known (AscensionTinkerAbilities.cpp:415-419): owned_creature_summon_count of entry 50600 6500 ms after Sticky Bomb (5000 ms fuse), 0 without 803074 (control) and 2 with it. Spell penetration 823764 is set on the caster in both phases: without it the dummy resists the Sticky Bomb 502564 debuff now and then and no explosion follows (lane T9: 1 of 32 casts without an explosion or mines without 823764, 32 of 32 with it; resist chance 12% without it, 0 with it).",
       "quote": "You now spawn $850020s1 Shrapnel Mines under your target when Sticky Bomb explodes.",
       "kind": "metric_delta",
       "label_suffix": "mines_spawned"
@@ -30926,7 +30934,10 @@
       "expected_ms": 3000,
       "trials": 2,
       "wait_ms": 4500,
-      "observe_source": "500249 Effect[1] TRIGGER_SPELL 504667 lesser Sticky Bomb: Effect[1] PERIODIC_TRIGGER_SPELL 801009 with EffectAmplitude 3000 ms = $504667t2 sec (DurationIndex 582 = 3200 ms), so 801009 is the first tick, cast 3000 ms after the bomb is applied at the end of the 500249 cast. The first damage of 801009 on the dummy is stamped from the cast packet of 500249 and from the cast packet of 801009 itself; their difference is the time from the cast to the delayed cast, judged inside max(5% of 3000 ms, 50 ms)."
+      "caster_auras": [
+        823764
+      ],
+      "observe_source": "500249 Effect[1] TRIGGER_SPELL 504667 lesser Sticky Bomb: Effect[1] PERIODIC_TRIGGER_SPELL 801009 with EffectAmplitude 3000 ms = $504667t2 sec (DurationIndex 582 = 3200 ms), so 801009 is the first tick, cast 3000 ms after the bomb is applied at the end of the 500249 cast. The first damage of 801009 on the dummy is stamped from the cast packet of 500249 and from the cast packet of 801009 itself; their difference is the time from the cast to the delayed cast, judged inside max(5% of 3000 ms, 50 ms). Spell penetration 823764 is set on the caster before each cast: without it the dummy resists the lesser Sticky Bomb 504667 about 12% of the time and no 801009 follows (pair recovery, 12 of 100 trials; 60 of 60 with it)."
     },
     {
       "spell": 500612,

@@ -969,6 +969,10 @@ reading less the second: the time from the cast to the delayed cast. It is `ok` 
 followed by a stamped hit. The second stamp is the in-trial control: a first version that compared the hit with the
 cast alone read Norgannon's Wrath's blast at 1628-1636 ms (`.cache/verify-all/20261111-142214`), its 1500 ms delay
 plus the 125 ms flight of 524740 (`Speed` 30). An entry whose `observe_spell` is its own `spell` is refused.
+Optional `caster_auras` (spell ids) sets each aura on the caster (one stack) before every cast, after the
+cooldown reset and power, as the aura-presence, cast-applies-aura, immunity and source-stack kinds do; the
+contract and the expectation's model name them. Tinker 500249 carries spell penetration 823764: without it
+the dummy resists the lesser Sticky Bomb 504667 that casts the observed 801009 about 12% of the time (ADR 1608).
 
 ### Proc-reset scenarios (`behaviour_proc_reset`, `kind: "proc_reset"`)
 
