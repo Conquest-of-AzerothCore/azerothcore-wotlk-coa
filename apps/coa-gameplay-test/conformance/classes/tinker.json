@@ -31263,6 +31263,429 @@
       "quote": "This object serves as a sawmill crafting station.",
       "kind": "metric_delta",
       "label_suffix": "sawmill_focus"
+    },
+    {
+      "spell": 801744,
+      "name": "Air Strike (12 of 13 enemies inside the 20 yd blast are struck)",
+      "kind": "metric_delta",
+      "variant": "strike_cap",
+      "label_suffix": "strike_cap",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801745,
+        "target": "dummy"
+      },
+      "area_dummies": [
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0
+      ],
+      "area_sum": true,
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801744 MaxAffectedTargets 12 = $i, EffectRadiusIndex 9 = SpellRadius 20 yd (Spell.dbc 4e4ed9ba): the Air Strike 801744 aura marks the dummy position and 7000 ms later (DurationIndex 165) the script casts 801745 on the valid enemies within 20 yd of the mark, the list cut at MaxAffectedTargets (AscensionTinkerAbilities.cpp:314-338, a code reading only). Thirteen enemies stand within 6 yd of the mark (the dummy and twelve area dummies): one target too many would read 13. The summed 801745 damage events on the dummy and the area dummies are read; the before phase casts nothing (0).",
+      "quote": "it deals ${$801745m1+$801745ppl1} Fire damage to up to $i enemies caught within the blast."
+    },
+    {
+      "spell": 801744,
+      "name": "Air Strike (12 of 12 enemies inside the 20 yd blast are struck)",
+      "kind": "metric_delta",
+      "variant": "strike_at_cap",
+      "label_suffix": "strike_at_cap",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801745,
+        "target": "dummy"
+      },
+      "area_dummies": [
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0
+      ],
+      "area_sum": true,
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801744 MaxAffectedTargets 12 = $i, EffectRadiusIndex 9 = SpellRadius 20 yd (Spell.dbc 4e4ed9ba): the Air Strike 801744 aura marks the dummy position and 7000 ms later (DurationIndex 165) the script casts 801745 on the valid enemies within 20 yd of the mark, the list cut at MaxAffectedTargets (AscensionTinkerAbilities.cpp:314-338, a code reading only). Twelve enemies (the dummy and eleven area dummies) are all within the blast: the count of 12 is the whole group, so the cap arm above is not a cut of a smaller number. The summed 801745 damage events on the dummy and the area dummies are read; the before phase casts nothing (0).",
+      "quote": "it deals ${$801745m1+$801745ppl1} Fire damage to up to $i enemies caught within the blast."
+    },
+    {
+      "spell": 801744,
+      "name": "Air Strike (6 of 6 enemies inside the 20 yd blast are struck)",
+      "kind": "metric_delta",
+      "variant": "strike_below",
+      "label_suffix": "strike_below",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801745,
+        "target": "dummy"
+      },
+      "area_dummies": [
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0
+      ],
+      "area_sum": true,
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801744 MaxAffectedTargets 12 = $i, EffectRadiusIndex 9 = SpellRadius 20 yd (Spell.dbc 4e4ed9ba): the Air Strike 801744 aura marks the dummy position and 7000 ms later (DurationIndex 165) the script casts 801745 on the valid enemies within 20 yd of the mark, the list cut at MaxAffectedTargets (AscensionTinkerAbilities.cpp:314-338, a code reading only). Six enemies (the dummy and five area dummies) are all within the blast and all struck: the cap does not remove targets under the limit. The summed 801745 damage events on the dummy and the area dummies are read; the before phase casts nothing (0).",
+      "quote": "it deals ${$801745m1+$801745ppl1} Fire damage to up to $i enemies caught within the blast."
+    },
+    {
+      "spell": 801744,
+      "name": "Air Strike: the Air Strike hit 801745 deals the tooltip amount (target immune to critical strikes)",
+      "kind": "script_hit",
+      "variant": "strike_hit",
+      "label_suffix": "strike_hit",
+      "hit_spell": 801745,
+      "hit_effect": 0,
+      "learn": [],
+      "casts": [
+        [
+          801744,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 12,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 7800,
+      "dummy_distance": 15,
+      "level_points": true,
+      "receiver_auras": [
+        [
+          1153480,
+          1
+        ]
+      ],
+      "observe_source": "801744 tooltip ${$801745m1+$801745ppl1}: 801745 Effect[0] SCHOOL_DAMAGE BasePoints 1225 + die 43 + RealPointsPerLevel 12.0, Fire, DmgClass 3. The script casts it 7000 ms after the mark (AscensionTinkerAbilities.cpp:314-338) and OnSpellCritChance sets its crit chance to 100 (AscensionTinkerAbilities.cpp:126); the dummy carries Roar of Sacrifice 1153480 (SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE -10001, DurationIndex 29 = 12000 ms, longer than the 7000 ms mark; Unit::SpellTakenCritChance adds it after that hook), so the hits are not critical and the mean is read against the tooltip. Control: the same trials without the cast read no hit.",
+      "quote": "it deals ${$801745m1+$801745ppl1} Fire damage to up to $i enemies caught within the blast."
+    },
+    {
+      "spell": 805314,
+      "quote": "and causes damage dealt by Bomb Toss on enemies with 10 stacks to launch a Rocket Barrage at their location.",
+      "name": "Rocket Engineering rank: the Rocket Barrage hit 801639 after a Bomb Toss on 10 Tracer stacks deals the tooltip amount",
+      "kind": "script_hit",
+      "variant": "rocket_hit",
+      "label_suffix": "rocket_hit",
+      "hit_spell": 801639,
+      "hit_effect": 0,
+      "learn": [
+        803438
+      ],
+      "casts": [
+        [
+          803438,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 10,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 5800,
+      "dummy_distance": 15,
+      "level_points": true,
+      "observe_source": "805314 tooltip ends with the text of 801639 ${$m1+0+$AP*0.175+$spfi*.11} (@s:801639:0@): 801639 Effect[0] SCHOOL_DAMAGE BasePoints 1289 + RealPointsPerLevel 2.5, Fire, DmgClass 3. Rocket Barrage 803438 is cast at the dummy by the caster (as the Bomb Toss script casts it, AscensionTinkerAbilities.cpp:262-263, a hit on 10 Tracer stacks with 805314 learned): its periodic aura (5000 ms) casts 801639 at the target. The chain from 10 Tracer stacks to the cast of 803438 is read by the `ten` and `nine` entries of 805314 and cannot be driven here: a script_hit cast waits 1600 ms and the Tracer duration (5000 + 7000 ms) is not refreshed by a new application, so ten Bomb Tosses would not keep ten stacks. Control: the same trials without the cast read no 801639 hit."
+    },
+    {
+      "spell": 805314,
+      "quote": "and causes damage dealt by Bomb Toss on enemies with 10 stacks to launch a Rocket Barrage at their location.",
+      "name": "Rocket Engineering rank: the Rocket Barrage hit 801639 after a Bomb Toss on 10 Tracer stacks deals the tooltip amount (+1000 attack power)",
+      "kind": "script_hit",
+      "variant": "rocket_hit_ap",
+      "label_suffix": "rocket_hit_ap",
+      "hit_spell": 801639,
+      "hit_effect": 0,
+      "learn": [
+        803438
+      ],
+      "casts": [
+        [
+          803438,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 10,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 5800,
+      "dummy_distance": 15,
+      "level_points": true,
+      "observe_source": "805314 tooltip ends with the text of 801639 ${$m1+0+$AP*0.175+$spfi*.11} (@s:801639:0@): 801639 Effect[0] SCHOOL_DAMAGE BasePoints 1289 + RealPointsPerLevel 2.5, Fire, DmgClass 3. Rocket Barrage 803438 is cast at the dummy by the caster (as the Bomb Toss script casts it, AscensionTinkerAbilities.cpp:262-263, a hit on 10 Tracer stacks with 805314 learned): its periodic aura (5000 ms) casts 801639 at the target. The chain from 10 Tracer stacks to the cast of 803438 is read by the `ten` and `nine` entries of 805314 and cannot be driven here: a script_hit cast waits 1600 ms and the Tracer duration (5000 + 7000 ms) is not refreshed by a new application, so ten Bomb Tosses would not keep ten stacks. Control: the same trials without the cast read no 801639 hit. Second entry: QA Test +1000 Melee and Ranged AP 10031 on the caster before its stats are measured, so the $AP*0.175 term is read at a stat that dominates the die.",
+      "stat_auras": [
+        [
+          10031,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 803438,
+      "quote": "Deals ${$m1+0+$AP*0.175+$spfi*.11} Fire Damage to nearby enemies after $d.",
+      "name": "Rocket Barrage 803438 (the Barrage hit 801639 follows the cast by $803438d)",
+      "kind": "event_delay",
+      "variant": "",
+      "label_suffix": "",
+      "observe_spell": 801639,
+      "expected_ms": 5000,
+      "trials": 2,
+      "wait_ms": 6500,
+      "observe_source": "803438 DurationIndex 28 = 5000 ms = $803438d (SpellDuration.dbc), Effect[0] aura 23 EffectAmplitude 5000 triggering 801639: the first damage of 801639 on the dummy is stamped from the cast packet of 803438 and from the cast packet of 801639 itself; their difference is the delay."
+    },
+    {
+      "spell": 520022,
+      "name": "Master Technician: the beam 578335 the Sentry Turret casts at 10 stacks deals the tooltip amount",
+      "kind": "script_hit",
+      "variant": "beam_hit",
+      "label_suffix": "beam_hit",
+      "hit_spell": 578335,
+      "hit_effect": 0,
+      "learn": [
+        500239,
+        500549
+      ],
+      "casts": [
+        [
+          500239,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 12,
+      "minimum_hits": 5,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 2500,
+      "dummy_distance": 15,
+      "level_points": true,
+      "caster_entry": 50046,
+      "creature_cast": true,
+      "observe_source": "520022 tooltip ${$578335m1+$578335ppl1+$spfi*.75+$AP*.4}: 578335 Effect[0] SCHOOL_DAMAGE BasePoints 718 + RealPointsPerLevel 3.0, Fire, DmgClass 1. Ten real Scrap Shots 500549 stack Master Technician 578323 on the Sentry Turret 50046 (built by 500239 in each trial) and the tenth makes the turret cast 578335 at the target (AscensionTinkerAbilities.cpp:174-183). The hit is cast by the creature, so the class tuning 887016 is left out of the model (M-5-1); spell penetration 823764 on the caster. Control: the same trials without 520022 read no beam.",
+      "quote": "your Sentry Turret will unleash a beam dealing ${$578335m1+$578335ppl1+$spfi*.75+$AP*.4} Fire damage in a $578335a1 yd line, piercing invulnerabilities."
+    },
+    {
+      "spell": 706695,
+      "name": "Rocket Bombardment: the rocket cluster 706696 the Sentry Turret fires after a Sticky Bomb deals the tooltip amount",
+      "kind": "script_hit",
+      "variant": "cluster_hit",
+      "label_suffix": "cluster_hit",
+      "hit_spell": 706696,
+      "hit_effect": 0,
+      "learn": [
+        500239,
+        502564
+      ],
+      "casts": [
+        [
+          500239,
+          "caster"
+        ],
+        [
+          502564,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 12,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 4500,
+      "dummy_distance": 15,
+      "level_points": true,
+      "caster_entry": 50046,
+      "creature_cast": true,
+      "observe_source": "706695 tooltip ${$706696m1+$706696ppl1}: 706696 Effect[0] SCHOOL_DAMAGE BasePoints 18 + die 5 + RealPointsPerLevel 3.69, Fire, DmgClass 3. A Sticky Bomb cast puts Rocket Bombardment 706698 on the Sentry Turret (AscensionTinkerAbilities.cpp:191-192; 6 s after the contract) and its next damage event makes the turret cast 706696 at its target (AscensionTinkerEvents.cpp:63-66). The hit is cast by the creature, so the class tuning 887016 is left out (M-5-1); spell penetration 823764 on the caster. Control: the same trials without 706695 read no cluster.",
+      "quote": "Casting Sticky Bomb now causes your Sentry Turret to fire a rocket cluster on its next attack, causing ${$706696m1+$706696ppl1} Fire damage to enemies within $706696a1 yds of the target."
+    },
+    {
+      "spell": 805519,
+      "kind": "hit_ratio",
+      "variant": "summon_hit",
+      "label_suffix": "summon_hit",
+      "name": "Haywired State! (Firepot Drone explosion +20% on an enemy with Sprocket Zap! 805657)",
+      "quote": "and damaged enemies take $805657s2% increased damage from your summons.",
+      "expected": 1.2,
+      "observe_spell": 500601,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            805657,
+            1,
+            20
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 500600,
+      "cast_wait_ms": 7000,
+      "expected_source": "805657 Effect[1] BasePoints 19 + 1 = 20 ($805657s2): SummonVulnerability adds that percent to the damage an owned creature deals to a target holding 805657 cast by the owner (AscensionTinkerContracts.cpp:16-25, 369-376). Firepot Drone explosion 500601 (the drone of Build: Firepot Drone 500600) observed with spell penetration 823764 in both arms; the treatment arm sets Sprocket Zap! 805657 on the dummy (target_aura_amounts, effect 1 = 20), the control arm none: expected 1.2.",
+      "learn": [],
+      "caster_entry": 226112
     }
   ],
   "player_observations": [],
