@@ -1893,11 +1893,19 @@ def with_game_time(steps: list[dict], spec: MetricDeltaSpec, after_label: str, e
 PHASE_AURA_UNITS = frozenset({CASTER, TARGET, STRIKER})
 
 
-def phase_aura(raw) -> tuple[int, int, str, str]:
+def phase_aura(raw, units: frozenset[str] = PHASE_AURA_UNITS) -> tuple[int, int, str, str]:
     spell, stacks, on, by = raw
-    if on not in PHASE_AURA_UNITS or by not in PHASE_AURA_UNITS:
-        raise ValueError(f'aura {spell} is set on {on!r} by {by!r}, not on and by {sorted(PHASE_AURA_UNITS)}')
+    if on not in units or by not in units:
+        raise ValueError(f'aura {spell} is set on {on!r} by {by!r}, not on and by {sorted(units)}')
     return int(spell), int(stacks), str(on), str(by)
+
+
+def phase_aura_units(entry: dict) -> frozenset[str]:
+    if entry.get('area_dummies') is None:
+        return PHASE_AURA_UNITS
+    from metric_delta_options import area_dummies
+    count = len(area_dummies.parse(entry['area_dummies']))
+    return PHASE_AURA_UNITS | {area_dummies.area_dummy_id(index) for index in range(count)}
 
 
 def phase_aura_step(aura: tuple[int, int, str, str]) -> dict:
@@ -2457,8 +2465,8 @@ def metric_delta_spec(entry: dict) -> MetricDeltaSpec:
                            entry.get('gate_timing', 'between'), entry.get('trigger_only_after', False),
                            entry.get('expiry_wait_ms'), entry.get('after_expiry_expected'),
                            entry.get('attack_swings', 0), entry.get('force_crit'), entry.get('setup_wait_ms', 0),
-                           tuple(phase_aura(raw) for raw in entry.get('phase_auras', ())),
-                           tuple(phase_aura(raw) for raw in entry.get('after_auras', ())),
+                           tuple(phase_aura(raw, phase_aura_units(entry)) for raw in entry.get('phase_auras', ())),
+                           tuple(phase_aura(raw, phase_aura_units(entry)) for raw in entry.get('after_auras', ())),
                            entry.get('select_dummy', False), entry.get('after_at_least'), entry.get('cast_power'),
                            entry.get('enemy_player_race', 0), entry.get('gate_settle_ms', 0),
                            tuple(entry.get('learn', ())), entry.get('setup_in_before', False),
