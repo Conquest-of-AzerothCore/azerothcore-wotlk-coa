@@ -6597,6 +6597,54 @@
     },
     {
       "spell": 807846,
+      "name": "Control Mechanical (the charm holds a Mechanical for up to 5 min)",
+      "kind": "metric_delta",
+      "variant": "control_lasts",
+      "label_suffix": "control_lasts",
+      "quote": "forcing them to do your bidding for up to $d (8 sec vs players).",
+      "trigger_spell": 807846,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807846
+      },
+      "target_health_refresh": {
+        "every_ms": 60000,
+        "count": 4,
+        "pct": 100
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 36000,
+      "expiry_wait_ms": 45000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          273000,
+          300000
+        ],
+        "expired": [
+          306000,
+          333000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807846 DurationIndex 5 = 300000 ms ($d = 5 min), CastingTimeIndex 14 = 3000 ms: the charm lands about 3000 ms after the cast and ends about 303000 ms after it. Uncast control 0; after the cast the dummy holds 807846 inside game time [273000, 300000] ms (at least 90% of $d after the landing) and no longer inside [306000, 333000] ms (past $d, at most 110% of it). Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT takes 2% of the dummy's maximum health every 3000 ms and would kill it at about 150 s, so target_health_refresh sets the dummy back to full health every 60000 ms, 4 times (a precondition fixture; at most 81000 ms pass between the last refresh and the last reading, 54% of its health). The 8 sec versus players half needs a Mechanical enemy player and is not read. Spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 807846,
       "name": "Control Mechanical (short-circuit every 3 sec)",
       "kind": "metric_delta",
       "variant": "control_period",
