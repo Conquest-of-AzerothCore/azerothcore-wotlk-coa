@@ -677,7 +677,7 @@ namespace
                         continue;
                     float rx, ry, rz;
                     if (!tree.GetObjectHitPos(x, y, ground + 2.0f, x, y, ground + CEILING_SEARCH, rx, ry, rz, -0.5f) ||
-                        rz >= ground + CEILING_SEARCH - 1.0f)
+                        rz >= ground + CEILING_SEARCH - 1.0f || rz - STALACTITE_SINK <= ground + 2.0f)
                         continue;
                     float const turn = frand(0.0f, 2 * float(M_PI));
                     if (GameObject* hanging = me->SummonGameObject(GO_STALACTITE, x, y, rz - STALACTITE_SINK, turn,
