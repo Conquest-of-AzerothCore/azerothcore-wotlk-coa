@@ -1067,6 +1067,54 @@
       },
       "internal_cooldown_ms": 3000,
       "base_mana_per_attempt": true
+    },
+    {
+      "aura": 706523,
+      "name": "Decoder",
+      "tooltip": "Your Elemental Burst and Runeblade now have a $h% chance to instantly trigger your Weapon Engravings.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Your Elemental Burst",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653210,
+      "proc_spell_source": "TriggerRunemasterWeaponEngravings (AscensionRunemasterBrand.cpp) casts the payload of each held engraving at the target on a Decoder proc: Weapon Engraving: Fire 653210 for the held 653211",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row of 706523 (rev_20260927_53_runemaster_talent_procs.sql: family 38 mask2 0x60000, ProcFlags 0x10010, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 20), script aura_ascension_runemaster_decoder. The trigger is a landed Elemental Burst 802202, one direct damage event and one roll per cast. The held Fire engraving 653211 rolls its own 30% on the same hit and casts the same payload, so suppressed_rolls stops that roll with a -100% chance of success modifier and the payload count is Decoder alone; the baseline arm (engraving held, Decoder not learned) must read 0.",
+      "dbc": {
+        "706523": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "706523": {
+          "ProcFlags": 65552,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 653211,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the equip aura 653211 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
+        }
+      ],
+      "suppressed_rolls": [
+        653211
+      ]
     }
   ],
   "triggers": [
