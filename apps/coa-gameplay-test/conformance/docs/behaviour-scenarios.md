@@ -694,8 +694,10 @@ window), the gap after the second is the remaining half plus `reopen_margin_ms` 
 An optional `forced_roll` (a talent id) forces a chance-gated proc for the whole scenario with the
 SPELLMOD_CHANCE_OF_SUCCESS +1000% mutant of the `metric_delta` option `forced_roll` (ADR 0588), removed and read
 released at the end (ADR 0702); the judge then also requires the first cast to fire exactly once and the mutant to
-read released, else `alert`. An optional `dummy_distance` places the dummy through `dummy_placement` for a
-ranged trigger.
+read released, else `alert`. `forced_roll` may also be the `metric_delta` dict form `{"talent": id,
+"forced_percent": P}` (ADR 1568, provisional; ADR 0752's percent), for a chance that +1000% leaves short of 100%
+(Runemaster Steam Conjurer 805743: 5% x 21 = 105% with 2000); `release_after_setup` is refused. An optional
+`dummy_distance` places the dummy through `dummy_placement` for a ranged trigger.
 
 The judge (`compare.behaviour_internal_cooldown_gate_verdict`) checks the delta between the first two readings
 first: nonzero is an immediate `alert` (fired again before the window closed). Only then does it check the delta

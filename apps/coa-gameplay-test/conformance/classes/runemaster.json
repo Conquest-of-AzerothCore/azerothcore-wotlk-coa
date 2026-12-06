@@ -15117,6 +15117,111 @@
       "expected": 3599000,
       "tolerance": 1000,
       "observe_source": "653265 Weapon Engraving: Arcane: Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY MiscValue 1006, CastingTimeIndex 1 (instant), EquippedItemClass 2 weapon, EquippedItemSubClassMask 173555 (Spell.dbc). SpellItemEnchantment 1006: type 3 (equip spell) 653267 Arcane Engraving. A real cast at the worn main-hand Riftblade 2529 (default weapon set Riftblade, two-hand sword) through trigger_target_item (ADR 1541); the before phase does not cast. No DBC field holds the hour: Spell::EffectEnchantItemTmp sets 3600 s for every spell outside the shaman family and its listed exceptions (SpellEffects.cpp), and EffectBasePoints 1800 is not a duration. item_enchantment_duration (ADR 1567) reads the remaining time of slot 1 1000 ms after the instant cast: 0 before, 3599000 +- 1000 ms after (3598000 to 3600000)."
+    },
+    {
+      "spell": 500296,
+      "name": "Power Engraving (the aura reaches at most 5 of 6 players standing in it)",
+      "kind": "metric_delta",
+      "variant": "ally_cap",
+      "label_suffix": "ally_cap",
+      "quote": "and $s2% increased critical strike chance to up to $i allies standing in the area.",
+      "trigger_spell": 500296,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 500296,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 5,
+        "sum_all_players": true,
+        "reach_source": "500296 Effect[0..2] SPELL_EFFECT_PERSISTENT_AREA_AURA with TargetB 31 TARGET_UNIT_DEST_AREA_ALLY (Spell.dbc): DynObjAura::FillTargetMap (SpellAuras.cpp:3051-3061) searches AnyFriendlyUnitInObjectRangeCheck within the radius, with no party or raid filter, so ally5 in raid subgroup 2 stands in the area like the party members"
+      },
+      "observe_source": "$i = 5 (Spell.dbc 500296 MaxAffectedTargets 5); Effect[0..2] aura 79 / 290 / 21 on a persistent area aura (effect 27), EffectRadiusIndex 8, TargetA 18 TARGET_DEST_CASTER. The caster and five grouped allies stand at the shared spawn inside the area (6 candidates, one above the cap); one real cast: the players holding the caster's 500296 are summed 1500 ms after it, 0 before (no cast). 6 would mean the cap is not applied (DynObjAura::FillTargetMap reads no MaxAffectedTargets; code reading, to be shown by the run)."
+    },
+    {
+      "spell": 805743,
+      "name": "Steam Conjurer (Wild Steam once every 3 sec)",
+      "kind": "internal_cooldown_gate",
+      "quote": "Can only occur once every 3 sec.",
+      "trigger_spell": 653272,
+      "observe_spell": 803737,
+      "internal_cooldown_ms": 3000,
+      "forced_roll": {
+        "talent": 805743,
+        "forced_percent": 2000
+      },
+      "observe_source": "805743 Effect[0] aura 42 PROC_TRIGGER_SPELL 803737 Wild Steam, ProcChance 5 (Spell.dbc); spell_proc 805743 family 38 mask1 0x20000 (Weapon Engraving: Earth 653272 SpellFamilyFlags[1] 0x20000), ProcFlags 0x10000, AttributesMask 2, Cooldown 3000 (rev_20260927_91_runemaster_earth_engraving.sql). The roll is forced by +2000% (5% x 21 = 105%, ADR 1568), so every attempt outside the cooldown fires: three casts of 653272 at the dummy 1500 ms then 2000 ms apart; Wild Steam 803737 casts once on the first, none 1500 ms later, once 3500 ms after the first. W3 (ICD) and W4 (chance forced)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707150,
+      "variant": "water_per_strike",
+      "label_suffix": "water_per_strike",
+      "name": "Water Runes (each Hurricane strike casts Weapon Engraving: Water 653261)",
+      "quote": "Each strike from Hurricane is now guaranteed to apply Weapon Engraving: Water or Weapon Engraving: Ice to your target while they are active.",
+      "trigger_spell": 645435,
+      "gate_spell": 707150,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "before_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_proc_count",
+      "fields": {
+        "spell": 707150
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707150 Effect[1] PROC_TRIGGER_SPELL 653261 and Effect[2] 653217 (Spell.dbc); its ProcFlags 4 are cleared (AscensionRunemasterHurricane.cpp:232-233), so the only casts it triggers are ApplyWaterRunes (:56-66), called after each Hurricane strike hit (:193-197, AfterHit), which casts the Effect[1] trigger when Water Engraving 653214 is on the player and the Effect[2] trigger when Ice Engraving 653266 is, passing the 707150 effect as the triggering aura. spell_proc_count of 707150 counts the casts whose triggering aura is 707150 (CoAGameplayTest.cpp ProcCounter, GetTriggeredByAuraSpellInfo), so natural engraving procs (triggered by 653214) are not counted (lot R gap 5). With 653214 set: 0 before 707150 is learned, 5 after it, one per strike of the 5 strikes of Hurricane 645435 ($?s706672[7][5]). Hurricane is cast for real at the dummy."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707150,
+      "variant": "ice_per_strike",
+      "label_suffix": "ice_per_strike",
+      "name": "Water Runes (each Hurricane strike casts Weapon Engraving: Ice 653217)",
+      "quote": "Each strike from Hurricane is now guaranteed to apply Weapon Engraving: Water or Weapon Engraving: Ice to your target while they are active.",
+      "trigger_spell": 645435,
+      "gate_spell": 707150,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "before_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_proc_count",
+      "fields": {
+        "spell": 707150
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707150 Effect[1] PROC_TRIGGER_SPELL 653261 and Effect[2] 653217 (Spell.dbc); its ProcFlags 4 are cleared (AscensionRunemasterHurricane.cpp:232-233), so the only casts it triggers are ApplyWaterRunes (:56-66), called after each Hurricane strike hit (:193-197, AfterHit), which casts the Effect[1] trigger when Water Engraving 653214 is on the player and the Effect[2] trigger when Ice Engraving 653266 is, passing the 707150 effect as the triggering aura. spell_proc_count of 707150 counts the casts whose triggering aura is 707150 (CoAGameplayTest.cpp ProcCounter, GetTriggeredByAuraSpellInfo), so natural engraving procs (triggered by 653266) are not counted (lot R gap 5). With 653266 set: 0 before 707150 is learned, 5 after it, one per strike of the 5 strikes of Hurricane 645435 ($?s706672[7][5]). Hurricane is cast for real at the dummy."
     }
   ],
   "player_observations": [],

@@ -4020,6 +4020,7 @@ class IcdGateSpec:
     forced_roll: int | None = None
     dummy_distance: float | None = None
     closed_gap_ms: int | None = None
+    forced_percent: int | None = None
 
 
 def icd_gate_label(spec: IcdGateSpec, moment: str) -> str:
@@ -4144,17 +4145,33 @@ def icd_gate_scenario(class_file: dict, spec: IcdGateSpec) -> tuple[dict, list[E
                                  f'refused above that band alerts.')
     if spec.forced_roll is not None:
         from metric_delta_options import forced_roll
-        forced_roll.fixtures(class_file, spec, forced_roll.ForcedRoll(spec.forced_roll), scenario)
+        forced_roll.fixtures(class_file, spec, forced_roll.ForcedRoll(spec.forced_roll, None, spec.forced_percent),
+                             scenario)
         scenario['contract'] += ' With the roll forced, the first cast must fire exactly once.'
         model['forced_roll'] = {'talent': spec.forced_roll, 'released_label': forced_roll.released_label(spec)}
+        if spec.forced_percent is not None:
+            model['forced_roll']['forced_percent'] = spec.forced_percent
     expectation = Expectation(f'{spec.spell} behaviour_internal_cooldown_gate', BEHAVIOUR_INTERNAL_COOLDOWN_GATE,
                               spec.spell, spec.spell if kill else spec.trigger_spell, None, '1',
                               prose_rule(entry.quote, spec.spell), model)
     return scenario, [expectation]
 
 
+def icd_gate_forced_roll(entry: dict):
+    raw = entry.get('forced_roll')
+    if raw is None:
+        return None
+    from metric_delta_options import forced_roll
+    roll = forced_roll.parse(raw)
+    if roll.release_after_setup is not None:
+        raise ValueError(f'{entry["spell"]} internal_cooldown_gate has no setup casts, so its forced_roll takes no '
+                         f'release_after_setup')
+    return roll
+
+
 def icd_gate_spec(entry: dict) -> IcdGateSpec:
     kill = entry.get('trigger_actor') == ICD_GATE_KILL
+    roll = icd_gate_forced_roll(entry)
     return IcdGateSpec(entry['spell'], entry['name'], entry['quote'], entry.get('trigger_spell', 0) if kill
                       else entry['trigger_spell'],
                       entry['observe_spell'], entry['internal_cooldown_ms'],
@@ -4162,9 +4179,10 @@ def icd_gate_spec(entry: dict) -> IcdGateSpec:
                       entry.get('caster_health_pct'), entry.get('restore_charges', False),
                       entry.get('force_crit'), entry.get('reopen_margin_ms', ICD_GATE_REOPEN_MARGIN_MS),
                       entry.get('trigger_actor', CASTER), entry.get('striker_entry'),
-                      None if entry.get('forced_roll') is None else int(entry['forced_roll']),
+                      None if roll is None else roll.talent,
                       None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
-                      None if entry.get('closed_gap_ms') is None else int(entry['closed_gap_ms']))
+                      None if entry.get('closed_gap_ms') is None else int(entry['closed_gap_ms']),
+                      None if roll is None else roll.forced_percent)
 EXCLUSIVITY_CAST_WAIT_MS = 300
 
 

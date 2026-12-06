@@ -4658,7 +4658,8 @@ def behaviour_internal_cooldown_gate_verdict(base: Verdict, run: Run, model: dic
     roll = model.get('forced_roll')
     if roll is not None:
         released = run.values.get(roll['released_label'])
-        fixture = f'forcing fixture: a {roll["talent"]} SPELLMOD_CHANCE_OF_SUCCESS +1000% spell modifier mutant'
+        fixture = (f'forcing fixture: a {roll["talent"]} SPELLMOD_CHANCE_OF_SUCCESS '
+                   f'+{roll.get("forced_percent", 1000)}% spell modifier mutant')
         if released is None or released != 0:
             return replace(base, status='alert', measured=released, explanation=f'{fixture}: the modifier is still '
                                                                                 f'active at the end ({released})')
