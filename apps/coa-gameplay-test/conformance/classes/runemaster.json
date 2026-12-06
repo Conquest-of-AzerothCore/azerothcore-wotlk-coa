@@ -602,6 +602,117 @@
       "cast_spell": 712325,
       "cast_target": "caster",
       "observe_source": "705621 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DURATION, BasePoints 5999 + 1 = 6000 ms ($/1000;s1 = 6), class mask on Zenith (SpellFamilyFlags[0] 268435456). Zenith 712325 (DurationIndex 32 = 6000 ms) cast at the caster with the passive learned: the aura ends after 12000 ms, which excludes the 6000 ms of the unmodified spell. A control cast in the same scenario failed SPELL_FAILED_NOT_READY (67) after reset_cooldown (p03), and the other Zenith 712389 applies no aura on a plain cast (p04)."
+    },
+    {
+      "spell": 706671,
+      "name": "Elemental Acuity (Fire, Frost and Nature damage +5%)",
+      "kind": "hit_ratio",
+      "variant": "damage_bonus",
+      "label_suffix": "damage_bonus",
+      "quote": "Increases all Fire, Frost, and Nature damage dealt by $s1%",
+      "expected": 1.05,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706671
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "706671 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 28 (Fire 4 + Nature 8 + Frost 16), BasePoints 4 + 1 = +5% ($s1). Non-critical Primordial Blast 502827 hits (Elemental Damage) on the dummy with spell penetration 823764, without and with 706671 learned: expected mean ratio 1.05 (band 2 points)."
+    },
+    {
+      "spell": 706458,
+      "name": "Cinderstorm Runes (Smolder damage +50% below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "smolder_below_20",
+      "label_suffix": "smolder_below_20",
+      "quote": "Hurricane and Smolder now deal $s1% more damage against enemies below 20% maximum health.",
+      "expected": 1.5,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          706458
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "706458 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20007, MiscValueB 2 (AURA_STATE_HEALTHLESS_20_PERCENT), BasePoints 49 + 1 = +50% ($s1). Non-critical Smolder 502628 hits on the dummy held at 15% health with spell penetration 823764, without and with 706458 learned: expected mean ratio 1.5."
+    },
+    {
+      "spell": 706458,
+      "name": "Cinderstorm Runes (Hurricane damage +50% below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "hurricane_below_20",
+      "label_suffix": "hurricane_below_20",
+      "quote": "Hurricane and Smolder now deal $s1% more damage against enemies below 20% maximum health.",
+      "expected": 1.5,
+      "observe_spell": 645437,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          706458
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "706458 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20007, MiscValueB 2 (AURA_STATE_HEALTHLESS_20_PERCENT), BasePoints 49 + 1 = +50% ($s1). Non-critical Hurricane strike 645437 hits (cast through 645435; AscensionRunemasterTalentEffects mask2 0x4 is the strike per issue 1115 scenario) on the dummy held at 15% health with spell penetration 823764, without and with 706458 learned: expected mean ratio 1.5.",
+      "cast_wait_ms": 2600,
+      "cast_spell": 645435
     }
   ],
   "player_observations": [],
