@@ -8423,6 +8423,1764 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "observe_source": "probe: 801389 then 803444 within its shared cooldown"
+    },
+    {
+      "spell": 802052,
+      "kind": "metric_delta",
+      "variant": "redirect_factory",
+      "label_suffix": "redirect_factory",
+      "name": "Spider Bomb Factory (Scrap Shot redirects the 3 Spider Bombs)",
+      "quote": "Using Scrap Shot will redirect the Spider Bombs to your new target.",
+      "expected": 3,
+      "gate_spell": 802052,
+      "setup_casts": [
+        802052,
+        547209
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "observe_source": "802052 tooltip: Scrap Shot redirects the Spider Bombs to the new target. A factory and a Bomb Toss at the dummy 28 yd away send 3 Spider Bombs (226012) toward it; a Scrap Shot at the second dummy (12 yd ahead of the caster) is cast 1.6 s later in the treatment phase only: the explosions 801982 on the second dummy read 0 without the Scrap Shot and 3 with it.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "dummy_distance": 28,
+      "far_target": {
+        "dx": 12,
+        "moves": [
+          7
+        ]
+      },
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801982,
+        "caster_entry": 226012,
+        "target": "far"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12000,
+      "expire_ms": 8000,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 500535,
+      "kind": "metric_delta",
+      "variant": "redirect_bomb",
+      "label_suffix": "redirect_bomb",
+      "name": "Build: Spider Bomb (Scrap Shot redirects the Spider Bomb)",
+      "quote": "Using Scrap Shot will redirect the",
+      "expected": 1,
+      "gate_spell": 500535,
+      "setup_casts": [
+        500535
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "observe_source": "500535 tooltip: Scrap Shot redirects the Spider Bomb to the new target. A Build: Spider Bomb at the dummy 28 yd away is followed in the treatment phase only by a Scrap Shot at the second dummy: the explosion 801982 on the second dummy reads 0 without the Scrap Shot and 1 with it.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "dummy_distance": 28,
+      "far_target": {
+        "dx": 12,
+        "moves": [
+          7
+        ]
+      },
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801982,
+        "caster_entry": 226012,
+        "target": "far"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12000,
+      "expire_ms": 8000,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707257,
+      "kind": "hit_ratio",
+      "variant": "sticky_taken",
+      "label_suffix": "sticky_taken",
+      "name": "Oil-Spill Pylon (+20% Sticky Bomb Explosion damage inside the oil)",
+      "quote": "Sticky Bomb Explosions and Firepot Drone deal $707290s3% increased",
+      "expected": 1.2,
+      "observe_spell": 801009,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          707257
+        ]
+      },
+      "cast_spell": 500232,
+      "cast_wait_ms": 6500,
+      "expected_source": "707290 Effect[2] aura 271 MOD_DAMAGE_FROM_CASTER all schools BasePoints 19 + 1 = 20% ($707290s3), class mask word 6 65536 (Sticky Bomb Explosion 801009); a real Oil-Spill Pylon 707257 is built at the dummy before every treatment Sticky Bomb 500232, spell penetration 823764 in both arms.",
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2
+    },
+    {
+      "spell": 300636,
+      "kind": "metric_delta",
+      "variant": "heavy_slow",
+      "label_suffix": "heavy_slow",
+      "name": "Explosive Inventor (the Heavy Spider Bomb applies its slow)",
+      "quote": "slow their movement speed by $802779s1% for $802779d.",
+      "trigger_spell": 802052,
+      "gate_spell": 300636,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 802779
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "802779 Heavy Spider Bomb Explosion Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -71 (-70%), DurationIndex 39 = 2000 ms: too short for a timed rate read, so the application of 802779 on the dummy is counted: 0 without 300636, 1 once the Heavy Spider Bomb (840028, summoned with the factory) has exploded on it."
+    },
+    {
+      "spell": 300636,
+      "kind": "metric_delta",
+      "variant": "heavy_diag",
+      "label_suffix": "heavy_diag",
+      "name": "diag heavy explosion",
+      "quote": "Spider Bomb Factory now also summons a Heavy Spider Bomb.",
+      "trigger_spell": 802052,
+      "gate_spell": 300636,
+      "target": "dummy",
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 802477,
+        "entry": 840028
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "diagnostic: count the Heavy Spider Bomb explosion casts 802477 by the bomb 840028."
+    },
+    {
+      "spell": 500535,
+      "kind": "metric_delta",
+      "variant": "spider_diag",
+      "label_suffix": "spider_diag",
+      "name": "diag spider explosion",
+      "quote": "Build a Spider Bomb that will immediately run towards your target",
+      "trigger_spell": 500535,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 801982,
+        "entry": 226012
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "diagnostic: count the Spider Bomb explosion casts 801982 by the bomb 226012 after one Build: Spider Bomb."
+    },
+    {
+      "spell": 707256,
+      "kind": "hit_ratio",
+      "variant": "firepot_ten",
+      "label_suffix": "firepot_ten",
+      "name": "Drone Striker (Firepot Drone explosion +2% per Napalm stack, 10 stacks)",
+      "quote": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+      "expected": 1.2,
+      "observe_spell": 500601,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707256
+        ]
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "target_auras": [
+        [
+          805315,
+          10
+        ]
+      ],
+      "cast_spell": 500600,
+      "cast_wait_ms": 7000,
+      "expected_source": "707256 Effect[0] BasePoints 1 + 1 = 2% per Napalm stack; 10 stacks on the dummy give 1.2. The Firepot Drone explosion 500601 (the drone of Build: Firepot Drone 500600) is observed, control without 707256, treatment with it, spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 707256,
+      "kind": "hit_ratio",
+      "variant": "firepot_five",
+      "label_suffix": "firepot_five",
+      "name": "Drone Striker (Firepot Drone explosion +2% per Napalm stack, 5 stacks)",
+      "quote": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+      "expected": 1.1,
+      "observe_spell": 500601,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707256
+        ]
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "target_auras": [
+        [
+          805315,
+          5
+        ]
+      ],
+      "cast_spell": 500600,
+      "cast_wait_ms": 7000,
+      "expected_source": "707256 Effect[0] BasePoints 1 + 1 = 2% per Napalm stack; 5 stacks on the dummy give 1.1. The Firepot Drone explosion 500601 (the drone of Build: Firepot Drone 500600) is observed, control without 707256, treatment with it, spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 707277,
+      "kind": "metric_delta",
+      "variant": "turret_one",
+      "label_suffix": "turret_one",
+      "name": "Machine Synergy (Scrap Shot gives the Sentry Turret one stack: haste 3%)",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 0.970873786407767,
+      "observe_source": "707278 Machine Synergy aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 2 + 1 = 3% ($s2) per stack, StackAmount 3 ($u); the Sentry Turret (50046) cast speed multiplier is read after one real Scrap Shot with 707277 learned, 1/(1+0.03) for one stack.",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.002,
+      "before_expected": 1.0,
+      "dummy_distance": 20
+    },
+    {
+      "spell": 707277,
+      "kind": "metric_delta",
+      "variant": "turret_cap",
+      "label_suffix": "turret_cap",
+      "name": "Machine Synergy (stacks 3 times on the Sentry Turret)",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 0.9174311926605504,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "707278 StackAmount 3 ($u), haste 3% per stack: four real Scrap Shots leave the turret at the cap, 1/(1+0.09), not 1/(1+0.12).",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.002,
+      "before_expected": 1.0,
+      "dummy_distance": 20
+    },
+    {
+      "spell": 707277,
+      "kind": "metric_delta",
+      "variant": "pet_one",
+      "label_suffix": "pet_one",
+      "name": "Machine Synergy (Scrap Shot gives the active pet one stack: haste 3%)",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 0.970873786407767,
+      "observe_source": "707278 aura 216 3% per stack; ZIGGI-6K (500481, summoned by 524840) cast speed after one real Scrap Shot with 707277 learned.",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_casts": [
+        524840
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 7000,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 500481
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.002,
+      "before_expected": 1.0,
+      "dummy_distance": 20,
+      "learn": [
+        524840
+      ]
+    },
+    {
+      "spell": 707259,
+      "kind": "metric_delta",
+      "variant": "rocket_turrets_cap",
+      "label_suffix": "rocket_turrets_cap",
+      "name": "Rocket Turrets (Machine Synergy stacks 5 times)",
+      "quote": "Allows Machine Synergy to stack $s1 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher.",
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "707259 Effect[0] BasePoints 1 + 1 = 2 additional stacks ($s1), 707278 StackAmount 3 ($u): six real Scrap Shots with 707277 known and 707259 learned leave 5 stacks, 1/(1+0.15).",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707259,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.002,
+      "before_expected": 1.0,
+      "dummy_distance": 20,
+      "learn": [
+        707277
+      ],
+      "expected": 0.8695652173913044
+    },
+    {
+      "spell": 707259,
+      "kind": "metric_delta",
+      "variant": "rocket_turrets_cast",
+      "label_suffix": "rocket_turrets_cast",
+      "name": "Rocket Turrets (the Sentry Turret also casts Rocket Launcher)",
+      "quote": "Allows Machine Synergy to stack $s1 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher.",
+      "target": "dummy",
+      "trigger_spell": 500235,
+      "gate_spell": 707259,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 50046,
+        "spell": 500235
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          537247,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "before_expected": 0,
+      "expected": 1,
+      "dummy_distance": 20,
+      "observe_source": "707259 Effect[1] aura 42 triggers 707295 on Rocket Launcher (code observation AscensionTinkerAbilities.cpp:207-208 is not an expectation); the turret cast count of 500235 is read after one Rocket Launcher with 707259 unlearned (0) and learned (1)."
+    },
+    {
+      "spell": 707258,
+      "kind": "metric_delta",
+      "variant": "duobombers",
+      "label_suffix": "duobombers",
+      "name": "Duobombers (Build: Spider Bomb creates an additional Spider Bomb)",
+      "quote": "now creates an additional",
+      "trigger_spell": 500535,
+      "gate_spell": 707258,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 226012
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "expected_gain": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707258 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 12 (EFFECT2 of Build: Spider Bomb 500535, BasePoints 0 + 1 = 1 additional). Spider Bomb 226012 summon count of the caster after one Build: Spider Bomb without 707258 (1) and after a second cast with 707258 learned: 1 more plus 1 additional = 3 cumulative."
+    },
+    {
+      "spell": 300636,
+      "kind": "metric_delta",
+      "variant": "heavy_bomb",
+      "label_suffix": "heavy_bomb",
+      "name": "Explosive Inventor (the Spider Bomb Factory also summons a Heavy Spider Bomb)",
+      "quote": "Spider Bomb Factory now also summons a Heavy Spider Bomb.",
+      "trigger_spell": 802052,
+      "gate_spell": 300636,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 840028
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "300636 Explosive Inventor tooltip: Build: Spider Bomb Factory 802052 also summons a Heavy Spider Bomb; creature 840028 is the Heavy Spider Bomb of 802477 (summon count of the caster, 0 before 300636, 1 after)."
+    },
+    {
+      "spell": 802052,
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "name": "Build: Spider Bomb Factory (summons factory 467073 for 20 sec)",
+      "quote": "Build a Spider Bomb Factory in front of you for $d.",
+      "trigger_spell": 802052,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 467073
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 19000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          18600,
+          19600
+        ],
+        "expired": [
+          20800,
+          21800
+        ]
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "802052 Effect[0] 28 SPELL_EFFECT_SUMMON MiscValue 467073, DurationIndex 18 = 20000 ms (SpellDuration.dbc, $d). Uncast control 0; after the cast owned_creature_count(467073) reads 1 inside game_time [18600, 19600] ms (above 18000 ms, -10%) and 0 inside [20800, 21800] ms (below 22000 ms, +10%)."
+    },
+    {
+      "spell": 802052,
+      "kind": "metric_delta",
+      "variant": "factory_bomb_toss",
+      "label_suffix": "factory_bomb_toss",
+      "name": "Spider Bomb Factory (Bomb Toss summons 3 Spider Bombs)",
+      "quote": "For the duration, Bomb Toss and Rocket Launcher will summon 3 Spider Bombs,",
+      "trigger_spell": 547209,
+      "observe_source": "802052 tooltip: with the factory up Bomb Toss 547209 summons 3 Spider Bombs (226012); the caster summon count is 0 after a Bomb Toss without the factory and 3 after a Bomb Toss with the factory built (cumulative).",
+      "gate_spell": 802052,
+      "setup_casts": [
+        802052
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 226012
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 802052,
+      "kind": "metric_delta",
+      "variant": "factory_rocket",
+      "label_suffix": "factory_rocket",
+      "name": "Spider Bomb Factory (Rocket Launcher summons 3 Spider Bombs)",
+      "quote": "For the duration, Bomb Toss and Rocket Launcher will summon 3 Spider Bombs,",
+      "trigger_spell": 500235,
+      "observe_source": "802052 tooltip: with the factory up Rocket Launcher 500235 summons 3 Spider Bombs (226012); the caster summon count is 0 after a Rocket Launcher without the factory and 3 after one with the factory built (cumulative).",
+      "gate_spell": 802052,
+      "setup_casts": [
+        802052
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 226012
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          537247,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801827,
+      "kind": "metric_delta",
+      "variant": "six_shots",
+      "label_suffix": "six_shots",
+      "name": "Rockadier (the next 6 Scrap Shots deal additional Fire damage)",
+      "quote": "Empowers the next $?a805314[10][6] Scrap Shots or Rocket Launchers within $d",
+      "expected": 6,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "801827 Rockadier aura 354 (scripted, C-3), ProcCharges 6 without Rocket Barrage 805314: 8 real Scrap Shots after the cast produce 6 Rockadier hits 805979 on the dummy.",
+      "trigger_spell": 801827,
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 805979,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801827,
+      "kind": "metric_delta",
+      "variant": "ten_shots",
+      "label_suffix": "ten_shots",
+      "name": "Rockadier (the next 10 Scrap Shots with Rocket Barrage)",
+      "quote": "Empowers the next $?a805314[10][6] Scrap Shots or Rocket Launchers within $d",
+      "expected": 10,
+      "learn": [
+        805314
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "801827 tooltip $?a805314[10][6]: with Rocket Barrage 805314 known 12 real Scrap Shots after the cast produce 10 Rockadier hits 805979 on the dummy.",
+      "trigger_spell": 801827,
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 805979,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707237,
+      "kind": "metric_delta",
+      "variant": "flames",
+      "label_suffix": "flames",
+      "name": "Flamethrowing (the Sentry Turret flames the target after Bomb Toss)",
+      "quote": "When you Bomb Toss, your Sentry Turret unleashes flames on your target",
+      "trigger_spell": 547209,
+      "gate_spell": 707237,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        500239,
+        547209
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 707238,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707237 Flamethrowing tooltip: Bomb Toss makes the Sentry Turret (50046) deal 707238 Fire damage to the target. A Bomb Toss with the turret up and 707237 unlearned (before) makes 0 casts of 707238 (spell go packets by the turret, which also counts a missed ranged hit); one with 707237 learned makes 1."
+    },
+    {
+      "spell": 803074,
+      "kind": "metric_delta",
+      "variant": "mine_targets",
+      "label_suffix": "mine_targets",
+      "name": "Gazlowe's Wisdom (Shrapnel Mine blast hits up to 5 enemies)",
+      "quote": "You now spawn $850020s1 Shrapnel Mines under your target when Sticky Bomb explodes.",
+      "trigger_spell": 801798,
+      "gate_spell": 803074,
+      "learn": [
+        706647,
+        801798
+      ],
+      "setup_casts": [
+        706647
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2500,
+      "target": "dummy",
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 706648,
+        "entry": 50600
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ],
+          [
+            801798,
+            22
+          ]
+        ]
+      },
+      "observe_source": "Shrapnel Mine 706647 (embedded in the 803074 tooltip, mine 50600 one yard in front of the caster), Remote Detonation 801798: 706648 MaxAffectedTargets 5, radius index 13 = 10 yd. Six dummies stand within 10 yd of the mine; the mine casts 706648 once per struck enemy, so the spell go count of entry 50600 reads 5 (0 before the mine exists)."
+    },
+    {
+      "spell": 707249,
+      "kind": "metric_delta",
+      "variant": "boom_granted",
+      "label_suffix": "boom_granted",
+      "name": "Boomshot (the 4th Scrap Shot grants BOOM!)",
+      "quote": "Every 4th Scrap Shot now causes your next Scrap Shot within $707250d to deal $707250s1% increased damage.",
+      "trigger_spell": 500549,
+      "gate_spell": 707249,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy",
+          "in_before": true
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 707250
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707249 Boomshot tooltip: every 4th Scrap Shot grants BOOM! 707250 (15 s). Four real Scrap Shots with 707249 unlearned leave no 707250 (0); with 707249 learned the aura is present after the 4th shot (1)."
+    },
+    {
+      "spell": 707249,
+      "kind": "hit_ratio",
+      "variant": "boom_bonus",
+      "label_suffix": "boom_bonus",
+      "name": "Boomshot (BOOM! makes the next Scrap Shot deal 25% more)",
+      "quote": "Every 4th Scrap Shot now causes your next Scrap Shot within $707250d to deal $707250s1% increased damage.",
+      "expected": 1.25,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            707250,
+            1
+          ]
+        ]
+      },
+      "expected_source": "707250 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% ($707250s1), granted by 707249; the BOOM! aura is set on the caster in the treatment arm before each Scrap Shot 500549, spell penetration 823764 in both arms.",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707249,
+      "kind": "hit_ratio",
+      "variant": "boom_spent",
+      "label_suffix": "boom_spent",
+      "name": "Boomshot (BOOM! is spent by the next Scrap Shot)",
+      "quote": "Every 4th Scrap Shot now causes your next Scrap Shot within $707250d to deal $707250s1% increased damage.",
+      "expected": 1.125,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500549
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            707250,
+            1
+          ]
+        ],
+        "casts": [
+          500549
+        ]
+      },
+      "expected_source": "707250 is consumed by the next Scrap Shot (TinkerFinite, one use): with the BOOM! aura set on the caster, a first Scrap Shot spends it and the second deals the unchanged damage; the judged mean covers both hits of the trial: (1.25 + 1.00) / 2 = 1.125, against 1.25 if the aura were not spent.",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 707252,
+      "kind": "metric_delta",
+      "variant": "range_cast",
+      "label_suffix": "range_cast",
+      "name": "Mega Scope (Rocket Launcher reaches 40 yd, base 35 yd)",
+      "quote": "Increases the range of Rocket Launcher by $s1 yds.",
+      "trigger_spell": 500235,
+      "gate_spell": 707252,
+      "target": "dummy",
+      "dummy_distance": 40,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500235
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Rocket Launcher 500235 RangeIndex 114 = 35 yd (SpellRange.dbc); 707252 Effect[0] SPELLMOD_RANGE BasePoints 9 + 1 = 10 yd ($s1), so 45 yd. A cast at a dummy 40 yd away fails with SPELL_FAILED_OUT_OF_RANGE (97) without 707252 and is accepted (0) with it."
+    },
+    {
+      "spell": 707240,
+      "kind": "metric_delta",
+      "variant": "firepot_cast",
+      "label_suffix": "firepot_cast",
+      "name": "Grenadier (5 Napalm stacks let one more Firepot Drone be built)",
+      "quote": "When you reach 5 stacks of Napalm on a target you refresh 1 charge of Build: Firepot Drone.",
+      "learn": [
+        92138,
+        500600,
+        500235
+      ],
+      "gate_spell": 707240,
+      "trigger_spell": 500235,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500600,
+        500600,
+        500600
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 2100,
+      "after_trigger_casts": [
+        {
+          "spell": 500600,
+          "delay_ms": 1000,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500600
+      },
+      "phase_auras": [
+        [
+          805315,
+          4,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          537247,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 31000,
+      "cast_power": 1740,
+      "observe_source": "Build: Firepot Drone 500600 has 3 charges (charge_recharge proven). Three casts spend them all; the dummy holds 4 Napalm stacks, Rocket Launcher 500220 brings it to 5, and with 707240 learned one charge is refreshed so a fourth Firepot cast 1.0 s later is accepted (0); without 707240 it is refused (the natural recharge takes 10 s). The control refusal measured SPELL_FAILED_NOT_READY (67) in the first run, before_expected is that code."
+    },
+    {
+      "spell": 707260,
+      "kind": "metric_delta",
+      "variant": "cast_window",
+      "label_suffix": "cast_window",
+      "name": "Aftermath (the next Scrap Shot completes its cast within 1.4 s)",
+      "quote": "Casting Sticky Bomb now causes your next 2 Scrap Shots within",
+      "trigger_spell": 500549,
+      "gate_spell": 707260,
+      "setup_casts": [
+        500232
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 1600,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 500549
+      },
+      "phase_since": true,
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1400,
+      "expire_ms": 2500,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Scrap Shot 500549 CastingTimeIndex 19 = 2500 ms, 1879 ms with the ranged haste of Auto Shot (cast_end_scrap_shot p19); 707261 SPELLMOD_CASTING_TIME -50% gives about 940 ms. 1400 ms after the cast the cast has completed (one spell go packet) with 707260 learned and has not without it."
+    },
+    {
+      "spell": 707257,
+      "kind": "metric_delta",
+      "variant": "zone_slow",
+      "label_suffix": "zone_slow",
+      "name": "Oil-Spill Pylon (slows enemies by 60%)",
+      "quote": "spilling oil in an $a1 yd radius that reduces enemies movement speed by $s1%",
+      "trigger_spell": 707257,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "before_expected": 1.1428571429,
+      "tolerance": 0.001,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "expected": 0.4571428571,
+      "wait_ms": 1500,
+      "dummy_distance": 10,
+      "observe_source": "707257 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -61 with DieSides 1 = -60 ($s1 = 60): the dummy run speed rate falls from 1.142857 (no cast) to 1.142857 x 0.4 = 0.457143 once inside the oil."
+    },
+    {
+      "spell": 707257,
+      "kind": "metric_delta",
+      "variant": "pylon_life",
+      "label_suffix": "pylon_life",
+      "name": "Oil-Spill Pylon (pylon 51204 lasts 10 sec)",
+      "quote": "Build an Oil-Spill Pylon at target location for $d",
+      "trigger_spell": 707257,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 51204
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 9000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          8800,
+          9800
+        ],
+        "expired": [
+          10800,
+          11800
+        ]
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707257 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $d); 707290 summons the pylon 51204. Uncast control 0; after the cast owned_creature_count(51204) reads 1 inside game_time [8800, 9800] ms (above 9000 ms, -10%) and 0 inside [10800, 11800] ms (below 11000 ms, +10%)."
+    },
+    {
+      "spell": 707257,
+      "kind": "hit_ratio",
+      "variant": "fire_taken",
+      "label_suffix": "fire_taken",
+      "name": "Oil-Spill Pylon (+15% Fire damage taken inside the oil)",
+      "quote": "and increases their Fire damage taken by you by $707290s2%.",
+      "expected": 1.15,
+      "observe_spell": 500220,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ],
+        "casts": [
+          707257
+        ]
+      },
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ],
+      "expected_source": "707290 Effect[1] aura 271 MOD_DAMAGE_FROM_CASTER Fire (MiscValue 4) BasePoints 14 + 1 = 15% ($707290s2); a real Oil-Spill Pylon 707257 is built at the dummy before every treatment Rocket Launcher 500235 hit 500220, spell penetration 823764 and Sparked and Ready! 537247 in both arms.",
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2
+    },
+    {
+      "spell": 707269,
+      "kind": "metric_delta",
+      "variant": "hit_chance",
+      "label_suffix": "hit_chance",
+      "name": "Incendiary Bullets 707269 (hit chance +2%)",
+      "quote": "and increases your chance to hit by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707269,
+      "target": "caster",
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "observe_source": "707269 Effect[1] aura 333 ASCENSION_MOD_HIT_CHANCE_ALL_PCT BasePoints 1 + 1 = 2 ($s2); melee_hit_chance read before and after learning 707269."
+    },
+    {
+      "spell": 707841,
+      "kind": "metric_delta",
+      "variant": "hit_chance",
+      "label_suffix": "hit_chance",
+      "name": "Incendiary Bullets 707841 (hit chance +4%)",
+      "quote": "and increases your chance to hit by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707841,
+      "target": "caster",
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "metric": "melee_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 4,
+      "expected_gain": 4,
+      "observe_source": "707841 Effect[1] aura 333 ASCENSION_MOD_HIT_CHANCE_ALL_PCT BasePoints 3 + 1 = 4 ($s2); melee_hit_chance read before and after learning 707841."
+    },
+    {
+      "spell": 707256,
+      "kind": "metric_delta",
+      "variant": "napalm_cap",
+      "label_suffix": "napalm_cap",
+      "name": "Drone Striker (Napalm stacks up to 10 times)",
+      "quote": "for each stack of Napalm on the enemy.",
+      "trigger_spell": 547209,
+      "gate_spell": 707256,
+      "learn": [
+        92138
+      ],
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805315,
+        "caster": "caster"
+      },
+      "before_expected": 10,
+      "expected": 10,
+      "tolerance": 0.5,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "phase_auras": [
+        [
+          805315,
+          10,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "observe_source": "805315 Napalm StackAmount 10 ($u, Spell.dbc). The dummy carries 10 Napalm stacks from the caster at the start of each phase; one Bomb Toss 547209 (direct Fire, 92138 learned) with 707256 unlearned (before) and learned (after) must leave 10, never 11."
+    },
+    {
+      "spell": 547209,
+      "kind": "metric_delta",
+      "variant": "armor_stacks",
+      "label_suffix": "armor_stacks",
+      "name": "Bomb Toss (armor reduction stacks 4 times)",
+      "quote": "stacking $572053u times.",
+      "trigger_spell": 547209,
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "after_trigger_casts": [
+        {
+          "spell": 547209,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 547209,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 547209,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 547209,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 572053,
+        "caster": "caster"
+      },
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": true,
+      "observe_source": "572053 Bomb Toss StackAmount 4 ($572053u): five real Bomb Tosses (cooldown reset between casts) leave 4 stacks on the dummy, not 5."
+    },
+    {
+      "spell": 92138,
+      "kind": "metric_delta",
+      "variant": "napalm_dot_only",
+      "label_suffix": "napalm_dot_only",
+      "name": "Napalm (a periodic Fire tick applies no Napalm)",
+      "quote": "Dealing direct Fire damage now applies Napalm to your target.",
+      "trigger_spell": 60235,
+      "gate_spell": 92138,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805315,
+        "caster": "caster"
+      },
+      "after_auras": [
+        [
+          504521,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "observe_source": "Living Flame 504521 is a periodic Fire damage aura (Effect[0] aura 3, 1500 ms). It is set on the dummy by the caster after 92138 is learned and ticks for 5 s: no direct Fire hit, so Napalm 805315 stays at 0 (the direct arm napalm_apply reads 0 -> 1 with a Bomb Toss)."
+    },
+    {
+      "spell": 92138,
+      "kind": "metric_delta",
+      "variant": "napalm_dot_ticks",
+      "label_suffix": "napalm_dot_ticks",
+      "name": "Napalm (the Living Flame ticks of the periodic arm do land)",
+      "quote": "Dealing direct Fire damage now applies Napalm to your target.",
+      "trigger_spell": 60235,
+      "gate_spell": 92138,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 504521,
+        "target": "dummy",
+        "periodic": true
+      },
+      "after_auras": [
+        [
+          504521,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 3,
+      "after_at_least": 2,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "observe_source": "Witness of napalm_dot_only: the Living Flame ticks (504521 periodic damage, 1500 ms) that carry no Napalm are really dealt on the dummy during the same 5 s window (at least 2 ticks)."
+    },
+    {
+      "spell": 705815,
+      "kind": "flat_chance_rate",
+      "variant": "grant_rate",
+      "label_suffix": "grant_rate",
+      "name": "Sparked and Ready! (5% chance per Fire damage event)",
+      "quote": "Fire damage dealt has a $h% chance to grant you",
+      "chance_pct": 5,
+      "talents": [
+        705815
+      ],
+      "learn": [
+        547209
+      ],
+      "trigger_spell": 547209,
+      "trigger_target": "dummy",
+      "cast_power": 1740,
+      "layout": [
+        {
+          "do": "trigger",
+          "wait_ms": 2600
+        }
+      ],
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 547209,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 537247
+      },
+      "cycles": 190,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 27,
+      "dummy_distance": 7,
+      "observe_source": "705815 ProcChance 5 ($h, DBC and tooltip, not $h squared): a Fire damage event of the caster (Bomb Toss 547209 hit, ranged and fire) procs the passive with a 5% chance; AscensionTinkerEvents.cpp:131 gates the proc on fire damage only. A trial is a Bomb Toss damage hit on the dummy, the event a cast of the grant 537247."
     }
   ],
   "player_observations": [],
