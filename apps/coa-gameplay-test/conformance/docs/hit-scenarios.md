@@ -307,6 +307,19 @@ Tinker: Mechsuit: Laser Beam 807291 sets Scrap 801816 x100 and the suit aura 801
 runs the class `Refresh`, which adds the helper 801385 at once (Effect[2] aura 79 MOD_DAMAGE_PERCENT_DONE +10%), so the
 hit model reads and applies it (239.20 against 217.52 without it).
 
+## A target creature entry for a hit scenario (`hit_target_entry`, ADR 1607)
+
+A class file may list `hit_target_entry` entries `{"spell": <max rank>, "entry": <creature_template entry>,
+"reason": ...}` for a hostile rank: every hit part of that rank summons the dummy with that creature entry instead of
+the stock entry 36, with the same level, health, distance and stationary flag. The expectation carries
+`hit_target_entry`, the measured model builds its target profile with that entry (the armor and level are still the
+measured ones) and the hit rule names the entry. Ranks without an entry are unchanged; a listed heal rank, a second
+entry for one rank, a missing reason or an entry that is not a positive integer is refused.
+
+Tinker: Spanner Smash 805656 is listed with entry 6 (Kobold Vermin, Humanoid). The stock dummy 36 is Mechanical and
+every Smash on it is a critical hit, so the non-critical mean could not be read there; on entry 6 two runs read 284.46
+and 283.07 (41 hits each) against a model of 283.95, `ok`.
+
 ## Learned weapon parts (`learned_hits`, ADR 0172)
 
 A school hit whose weapon percent effect resolves to 0 until another spell is known ("plus an additional

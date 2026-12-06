@@ -35648,5 +35648,12 @@
   ],
   "unresisted_rank_hits": [
     572888
+  ],
+  "hit_target_entry": [
+    {
+      "spell": 805656,
+      "entry": 6,
+      "reason": "Spanner Smash 805656 against the Humanoid Kobold Vermin (creature 6); the default dummy 36 is Mechanical and every Smash on it is a critical hit (lot L-END3b1 gaps), so no non-critical hit is read there; the model reads the measured armor and level of the target"
+    }
   ]
 }

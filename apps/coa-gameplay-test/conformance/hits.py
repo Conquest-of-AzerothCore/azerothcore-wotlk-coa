@@ -65,6 +65,7 @@ CHARGE_RESTORED_HITS = 'charge_restored_hits'
 RANK_HIT_EFFECTS = 'rank_hit_effects'
 HIT_ROLES = ('hit_mean', 'periodic_total')
 HIT_LOCATION = 'hit_location'
+HIT_TARGET_ENTRY = 'hit_target_entry'
 CAST_MODEL_AURAS = 'model_auras'
 CAST_AURA_READS = 'cast_aura_reads'
 HIT_LOCATION_KEYS = ('map', 'x', 'y', 'z', 'o')
@@ -1289,7 +1290,8 @@ def measured_hit_model(class_file: dict, expectation: Expectation, measured: Map
     target = REFERENCE_TARGET
     if ARMOR_LABEL in labels.values():
         target = TargetProfile(
-            entry=DUMMY_ENTRY, level=int(measured[VIEW_LEVEL_LABEL]), armor=int(measured[ARMOR_LABEL]),
+            entry=expectation.model.get(HIT_TARGET_ENTRY, DUMMY_ENTRY), level=int(measured[VIEW_LEVEL_LABEL]),
+            armor=int(measured[ARMOR_LABEL]),
             resistances={1 << school: int(measured[resistance_label(school)])
                          for school in magic_schools(expectation.model['school_mask'])})
     auras = [] if expectation.model.get('creature_cast') else [
@@ -1326,8 +1328,8 @@ def measured_hit_model(class_file: dict, expectation: Expectation, measured: Map
     return model if multiplier == 1.0 else replace(model, mean=model.mean * multiplier)
 
 
-def creature_fixture(class_file: dict, distance: float = DUMMY_DISTANCE) -> dict:
-    return {'id': TARGET, 'owner': CASTER, 'entry': DUMMY_ENTRY, 'level': class_file['level'],
+def creature_fixture(class_file: dict, distance: float = DUMMY_DISTANCE, entry: int = DUMMY_ENTRY) -> dict:
+    return {'id': TARGET, 'owner': CASTER, 'entry': entry, 'level': class_file['level'],
             'health': DUMMY_HEALTH, 'distance': distance, 'stationary': True}
 
 
@@ -1427,6 +1429,19 @@ def hit_location(class_file: dict, rank_id: int) -> dict | None:
             or not all(isinstance(location[key], (int, float)) for key in HIT_LOCATION_KEYS):
         raise ValueError(f'{rank_id} {HIT_LOCATION} needs a location with {", ".join(HIT_LOCATION_KEYS)} and a reason')
     return {key: location[key] for key in HIT_LOCATION_KEYS}
+
+
+def hit_target_entry(class_file: dict, rank_id: int) -> int | None:
+    entries = [entry for entry in class_file.get(HIT_TARGET_ENTRY, []) if entry['spell'] == rank_id]
+    if len(entries) > 1:
+        raise ValueError(f'{rank_id} has {len(entries)} {HIT_TARGET_ENTRY} entries; one is allowed')
+    if not entries:
+        return None
+    creature, reason = entries[0].get('entry'), entries[0].get('reason')
+    if not reason or type(creature) is not int or creature <= 0:
+        raise ValueError(f'{rank_id} {HIT_TARGET_ENTRY} needs a positive creature entry and a reason, '
+                         f'not {creature!r}')
+    return creature
 
 
 def part_casts(performed: int, interval_ms: int) -> list[int]:
@@ -1647,12 +1662,17 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
     charge_steps = charge_restore_steps(class_file, rank_id)
     charge_note = (f'; listed in {CHARGE_RESTORED_HITS}: its native charges are restored before every cast'
                    if charge_steps else '')
+    target_entry = hit_target_entry(class_file, rank_id)
+    if target_entry is not None and not hostile:
+        raise ValueError(f'{rank_id} {HIT_TARGET_ENTRY} needs a hostile hit model, got {model.kind!r}')
     location = hit_location(class_file, rank_id)
     if location is not None and not hostile:
         raise ValueError(f'{rank_id} {HIT_LOCATION} needs a hostile hit model, got {model.kind!r}')
     rule = (f'{model.kind} hit{source}{order}, integer steps modelled'
             f'{weapon_note(class_file, armed_file, records, rank_id)}{gate_note}{learned_note}{resist_note}'
             f'{charge_note}{factor_note}'
+            + (f'; listed in {HIT_TARGET_ENTRY}: the target is creature entry {target_entry}'
+               if target_entry is not None else '')
             + (f'; listed in {HIT_LOCATION}: cast at map {location["map"]} ({location["x"]:g}, {location["y"]:g}, '
                f'{location["z"]:g})' if location is not None else '')
             + (heal_pct_text(class_file, records, rank_id) if percent_steps else ''))
@@ -1694,8 +1714,9 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
         titled = name if len(shares) == 1 else f'{name} part {part + 1} of {len(shares)}'
         scenario = scenario_shell(armed_file, titled, contract, steps)
         if hostile:
-            scenario['creatures'] = [creature_fixture(armed_file,
-                                                      cast_distance(records, rank_id, honour_min_range(armed_file)))]
+            scenario['creatures'] = [creature_fixture(
+                armed_file, cast_distance(records, rank_id, honour_min_range(armed_file)),
+                DUMMY_ENTRY if target_entry is None else target_entry)]
         if location is not None:
             scenario['location'] = dict(location)
         if ally:
@@ -1707,6 +1728,7 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
                   'gate_multiplier': gate_multiplier, **({'learned': learned} if learned is not None else {}),
                   **({CAST_AURA_READS: [[aura, cast_aura_label(aura)] for aura in cast_read_auras]}
                      if cast_read_auras else {}),
+                  **({HIT_TARGET_ENTRY: target_entry} if target_entry is not None else {}),
                   **({SCRIPTED_FACTOR: factor} if factor != 1.0 else {})}
         expectation = Expectation(label, check, spell.spell_id, rank_id, hit.indexes[0],
                                   ' | '.join(model.displayed), rule,
