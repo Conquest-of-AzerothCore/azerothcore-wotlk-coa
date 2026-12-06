@@ -25642,6 +25642,1007 @@
       "quote": "Build a Firepot Drone that flies towards your target, dropping a bomb along its path and exploding upon landing, dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage in a $500601a1 yd radius,",
       "kind": "metric_delta",
       "label_suffix": "drone_radius"
+    },
+    {
+      "spell": 653245,
+      "name": "Tracer Augmentation (the mark lasts 5 sec) (still there at 4700 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "mark_held",
+      "label_suffix": "mark_held",
+      "quote": "causing your ranged attacks to mark enemies for $653247d,",
+      "trigger_spell": 801005,
+      "gate_timing": "start",
+      "trigger_only_after": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653247
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5340,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          5340,
+          5440
+        ]
+      },
+      "apply_stamp": {
+        "aura": 653247,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          4500,
+          4950
+        ],
+        "source": "653247 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $653247d): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun marks the dummy; present 4700 ms after the stamped apply and gone 5300 ms after it; without the augmentation the same Bomb Toss leaves no mark (control 0). The reading lies 4700 ms after the stamped apply: a held reading from 4500 ms excludes 4500 ms, 10% off"
+      },
+      "observe_source": "653247 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $653247d): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun marks the dummy; present 4700 ms after the stamped apply and gone 5300 ms after it; without the augmentation the same Bomb Toss leaves no mark (control 0).",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        801005
+      ],
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 653245,
+      "name": "Tracer Augmentation (the mark lasts 5 sec) (gone at 5300 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "mark_gone",
+      "label_suffix": "mark_gone",
+      "quote": "causing your ranged attacks to mark enemies for $653247d,",
+      "trigger_spell": 801005,
+      "gate_timing": "start",
+      "trigger_only_after": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653247
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5940,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          5940,
+          6040
+        ]
+      },
+      "apply_stamp": {
+        "aura": 653247,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          5050,
+          5500
+        ],
+        "source": "653247 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $653247d): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun marks the dummy; present 4700 ms after the stamped apply and gone 5300 ms after it; without the augmentation the same Bomb Toss leaves no mark (control 0). The reading lies 5300 ms after the stamped apply: a gone reading up to 5500 ms excludes 5500 ms, 10% off"
+      },
+      "observe_source": "653247 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $653247d): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun marks the dummy; present 4700 ms after the stamped apply and gone 5300 ms after it; without the augmentation the same Bomb Toss leaves no mark (control 0).",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        801005
+      ],
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 653245,
+      "name": "Tracer Augmentation (the reveal lasts 20 sec) (still there at 18800 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "reveal_held",
+      "label_suffix": "reveal_held",
+      "quote": "Marked enemies are prevented from entering stealth or invisibility for $653252d.",
+      "trigger_spell": 801005,
+      "gate_timing": "start",
+      "trigger_only_after": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653252
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          19700,
+          19800
+        ]
+      },
+      "apply_stamp": {
+        "aura": 653252,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          18000,
+          19800
+        ],
+        "source": "653252 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $653252d): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun applies the reveal aura 653252 to the dummy; present 18800 ms after the stamped apply and gone 21200 ms after it; without the augmentation the same Bomb Toss leaves none (control 0). The reading lies 18800 ms after the stamped apply: a held reading from 18000 ms excludes 18000 ms, 10% off"
+      },
+      "observe_source": "653252 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $653252d): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun applies the reveal aura 653252 to the dummy; present 18800 ms after the stamped apply and gone 21200 ms after it; without the augmentation the same Bomb Toss leaves none (control 0).",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        801005
+      ],
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 653245,
+      "name": "Tracer Augmentation (the reveal lasts 20 sec) (gone at 21200 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "reveal_gone",
+      "label_suffix": "reveal_gone",
+      "quote": "Marked enemies are prevented from entering stealth or invisibility for $653252d.",
+      "trigger_spell": 801005,
+      "gate_timing": "start",
+      "trigger_only_after": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653252
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 22100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          22100,
+          22200
+        ]
+      },
+      "apply_stamp": {
+        "aura": 653252,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          20200,
+          22000
+        ],
+        "source": "653252 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $653252d): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun applies the reveal aura 653252 to the dummy; present 18800 ms after the stamped apply and gone 21200 ms after it; without the augmentation the same Bomb Toss leaves none (control 0). The reading lies 21200 ms after the stamped apply: a gone reading up to 22000 ms excludes 22000 ms, 10% off"
+      },
+      "observe_source": "653252 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $653252d): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun applies the reveal aura 653252 to the dummy; present 18800 ms after the stamped apply and gone 21200 ms after it; without the augmentation the same Bomb Toss leaves none (control 0).",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        801005
+      ],
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 805314,
+      "name": "Rocket Engineering rank (the Tracer mark lasts 12 sec: 5 sec and 7 sec more) (still there at 11280 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "mark_long_held",
+      "label_suffix": "mark_long_held",
+      "quote": "and its duration by $/1000;s3 sec,",
+      "trigger_spell": 801005,
+      "trigger_only_after": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653247
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11920,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          11920,
+          12020
+        ]
+      },
+      "apply_stamp": {
+        "aura": 653247,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          10800,
+          11880
+        ],
+        "source": "653247 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $653247d) and 805314 Effect[2] BasePoints 6999 + 1 = 7000 ms ($/1000;s3 = 7 sec; Spell.dbc 4e4ed9ba): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun marks the dummy; with 805314 learned the mark is present 11280 ms after the stamped apply and gone 12720 ms after it; the control (the same cast before 805314 is learned, the mark ends at 5000 ms) reads 0 at 11280 ms. The reading lies 11280 ms after the stamped apply: a held reading from 10800 ms excludes 10800 ms, 10% off"
+      },
+      "observe_source": "653247 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $653247d) and 805314 Effect[2] BasePoints 6999 + 1 = 7000 ms ($/1000;s3 = 7 sec; Spell.dbc 4e4ed9ba): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun marks the dummy; with 805314 learned the mark is present 11280 ms after the stamped apply and gone 12720 ms after it; the control (the same cast before 805314 is learned, the mark ends at 5000 ms) reads 0 at 11280 ms.",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        801005
+      ],
+      "gate_spell": 805314,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": false,
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 805314,
+      "name": "Rocket Engineering rank (the Tracer mark lasts 12 sec: 5 sec and 7 sec more) (gone at 12720 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "mark_long_gone",
+      "label_suffix": "mark_long_gone",
+      "quote": "and its duration by $/1000;s3 sec,",
+      "trigger_spell": 801005,
+      "trigger_only_after": false,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653247
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 13360,
+      "expire_ms": 6000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          13360,
+          13460
+        ]
+      },
+      "apply_stamp": {
+        "aura": 653247,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          12120,
+          13200
+        ],
+        "source": "653247 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $653247d) and 805314 Effect[2] BasePoints 6999 + 1 = 7000 ms ($/1000;s3 = 7 sec; Spell.dbc 4e4ed9ba): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun marks the dummy; with 805314 learned the mark is present 11280 ms after the stamped apply and gone 12720 ms after it; the control (the same cast before 805314 is learned, the mark ends at 5000 ms) reads 0 at 11280 ms. The reading lies 12720 ms after the stamped apply: a gone reading up to 13200 ms excludes 13200 ms, 10% off"
+      },
+      "observe_source": "653247 DurationIndex 28 = 5000 ms (SpellDuration.dbc, $653247d) and 805314 Effect[2] BasePoints 6999 + 1 = 7000 ms ($/1000;s3 = 7 sec; Spell.dbc 4e4ed9ba): a Bomb Toss 801005 with Tracer Augmentation 653245 on the gun marks the dummy; with 805314 learned the mark is present 11280 ms after the stamped apply and gone 12720 ms after it; the control (the same cast before 805314 is learned, the mark ends at 5000 ms) reads 0 at 11280 ms.",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        801005
+      ],
+      "gate_spell": 805314,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": false,
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 653273,
+      "name": "Aether Augmentation talent (Innate Brilliance lasts 10 sec) (still there at 9400 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "brilliance_held",
+      "label_suffix": "brilliance_held",
+      "quote": "Lasts $d.",
+      "trigger_spell": 500549,
+      "trigger_only_after": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 653273
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11280,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          11280,
+          11380
+        ]
+      },
+      "apply_stamp": {
+        "aura": 653273,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          9000,
+          9900
+        ],
+        "source": "653273 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $d of Innate Brilliance): Aether Augmentation 653130 and three Scrap Shots 500549 are cast first in both phases, the 4th Scrap Shot grants Innate Brilliance 653273 on the caster when 572545 is learned; present 9400 ms after the stamped apply and gone 10600 ms after it; the control (572545 not learned, the same four Scrap Shots) holds no aura. The reading lies 9400 ms after the stamped apply: a held reading from 9000 ms excludes 9000 ms, 10% off"
+      },
+      "observe_source": "653273 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $d of Innate Brilliance): Aether Augmentation 653130 and three Scrap Shots 500549 are cast first in both phases, the 4th Scrap Shot grants Innate Brilliance 653273 on the caster when 572545 is learned; present 9400 ms after the stamped apply and gone 10600 ms after it; the control (572545 not learned, the same four Scrap Shots) holds no aura.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "learn": [
+        500549
+      ],
+      "gate_spell": 572545,
+      "setup_casts": [
+        653130,
+        500549,
+        500549,
+        500549
+      ],
+      "setup_wait_ms": 3200,
+      "trigger_reset_after_setup": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 653273,
+      "name": "Aether Augmentation talent (Innate Brilliance lasts 10 sec) (gone at 10600 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "brilliance_gone",
+      "label_suffix": "brilliance_gone",
+      "quote": "Lasts $d.",
+      "trigger_spell": 500549,
+      "trigger_only_after": false,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 653273
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12480,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          12480,
+          12580
+        ]
+      },
+      "apply_stamp": {
+        "aura": 653273,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          10100,
+          11000
+        ],
+        "source": "653273 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $d of Innate Brilliance): Aether Augmentation 653130 and three Scrap Shots 500549 are cast first in both phases, the 4th Scrap Shot grants Innate Brilliance 653273 on the caster when 572545 is learned; present 9400 ms after the stamped apply and gone 10600 ms after it; the control (572545 not learned, the same four Scrap Shots) holds no aura. The reading lies 10600 ms after the stamped apply: a gone reading up to 11000 ms excludes 11000 ms, 10% off"
+      },
+      "observe_source": "653273 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $d of Innate Brilliance): Aether Augmentation 653130 and three Scrap Shots 500549 are cast first in both phases, the 4th Scrap Shot grants Innate Brilliance 653273 on the caster when 572545 is learned; present 9400 ms after the stamped apply and gone 10600 ms after it; the control (572545 not learned, the same four Scrap Shots) holds no aura.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "learn": [
+        500549
+      ],
+      "gate_spell": 572545,
+      "setup_casts": [
+        653130,
+        500549,
+        500549,
+        500549
+      ],
+      "setup_wait_ms": 3200,
+      "trigger_reset_after_setup": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (the beacon charge pool is spent by three other beacons: the fourth cast is refused)",
+      "variant": "pool_block",
+      "gate_spell": 803802,
+      "learn": [
+        560750,
+        560754,
+        801801
+      ],
+      "setup_only_after": true,
+      "setup_casts": [
+        803802,
+        560750,
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "trigger_spell": 801801,
+      "target": "caster",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801801
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "SpellCharges.dbc puts the beacons (801801, 803802, 560750, 560754 among them) in Category 13: 3 charges, 15000 ms (SpellChargesCategory.dbc, Spell.dbc 4e4ed9ba). The after phase casts Shield Beacon 803802, Replenishment Beacon 560750 and Alarm Beacon 560754 (three different beacons, one charge each) and then Restorative Beacon 801801: refused for want of a charge in the shared pool; the control phase casts 801801 alone and it goes through (0).",
+      "quote": "@ext:Shares a cooldown with other Beacons:ext@",
+      "kind": "metric_delta",
+      "label_suffix": "pool_block"
+    },
+    {
+      "spell": 520809,
+      "gate_spell": 520809,
+      "learn": [
+        803444
+      ],
+      "trigger_spell": 803444,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "tolerance": 0,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Turbo Guns (Mechsuit: Combustion is still casting 845 ms after the start with the passive: no shorter than 0.25 sec)",
+      "variant": "cast_held",
+      "wait_ms": 845,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          840,
+          925
+        ]
+      },
+      "observe_source": "520809 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -251 + 1 = -250 ms ($0.25 sec; Spell.dbc 4e4ed9ba) on the Combustion mask; Mechsuit: Combustion 803444 CastingTimeIndex 16 = 1500 ms (SpellCastTimes.dbc), 1127 ms live with the cast-speed factor of the reference character (spell_cast_time_ms read 1127 and 939 ms, 1127 x 1250/1500 = 939): the caster is still casting at 840..925 ms game time after the start, with and without the passive.",
+      "quote": "Reduces the cast time of your Mechsuit: Combustion by 0.25 sec",
+      "kind": "metric_delta",
+      "label_suffix": "cast_held"
+    },
+    {
+      "spell": 520809,
+      "gate_spell": 520809,
+      "learn": [
+        803444
+      ],
+      "trigger_spell": 803444,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "tolerance": 0,
+      "expire_ms": 3000,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "name": "Turbo Guns (Mechsuit: Combustion has finished 1033 ms after the start with the passive, not without it)",
+      "variant": "cast_ended",
+      "wait_ms": 1033,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          1030,
+          1110
+        ]
+      },
+      "observe_source": "520809 shortens the 1500 ms cast of Mechsuit: Combustion 803444 by 250 ms (SPELLMOD_CASTING_TIME -250, Spell.dbc 4e4ed9ba): 1127 ms live without the passive and 939 ms with it. At 1030..1110 ms game time after the start the caster is still casting without the passive (control 1) and has finished with it (0): 10% after the shortened end and 8% before the base end.",
+      "quote": "Reduces the cast time of your Mechsuit: Combustion by 0.25 sec",
+      "kind": "metric_delta",
+      "label_suffix": "cast_ended"
+    },
+    {
+      "spell": 505327,
+      "name": "Medical Degree (Med Pack cooldown +30 sec: 60 s to 90 s)",
+      "kind": "cost_gate",
+      "variant": "cooldown_gate",
+      "label_suffix": "cooldown_gate",
+      "gated_spell": 502536,
+      "resource": "cooldown",
+      "reduction": -30000,
+      "target": "ally",
+      "cast_power": 1700,
+      "observe_source": "505327 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints 29999 + 1 = +30000 ms ($30 sec; Spell.dbc 4e4ed9ba), class mask word 2 = 32768 = Med Pack 502536 (RecoveryTime 60000). Arms timed from a priming cast at the grouped ally: 60500 ms without the talent (through, control), 60500 ms with it (refused, SPELL_FAILED_NOT_READY 67), 90500 ms with it (through) and 89500 ms with it (refused).",
+      "quote": "Increases the cooldown of Med Pack by 30 sec,"
+    },
+    {
+      "spell": 705789,
+      "name": "Bombs? BOMBS! (Sticky Bomb cooldown -2 sec: 12 s to 10 s)",
+      "kind": "cost_gate",
+      "variant": "cooldown_gate",
+      "label_suffix": "cooldown_gate",
+      "gated_spell": 502564,
+      "resource": "cooldown",
+      "reduction": 2000,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "cast_power": 1740,
+      "observe_source": "705789 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -2001 + 1 = -2000 ms ($/1000;s1 = 2 sec; Spell.dbc 4e4ed9ba) on Sticky Bomb 502564 (RecoveryTime 12000). Arms timed from a priming cast at the dummy: 10500 ms without the talent (refused, SPELL_FAILED_NOT_READY 67, control), 10500 ms with it (through) and 9500 ms with it (refused).",
+      "quote": "and reduces its cooldown by $/1000;s1 sec."
+    },
+    {
+      "phase_since": true,
+      "trigger_spell": 502564,
+      "gate_spell": 705789,
+      "learn": [
+        502564
+      ],
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801009,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 12500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 705789,
+      "name": "Bombs? BOMBS! (the bomb has exploded 4690 ms after the cast with the passive, not without it)",
+      "variant": "blast_early",
+      "wait_ms": 4690,
+      "expected": 1,
+      "observe_source": "705789 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_ACTIVATION_TIME (misc 19) BasePoints -1001 + 1 = -1000 ms ($/1000;S2 = 1 sec; Spell.dbc 4e4ed9ba) on Sticky Bomb 502564 (Duration 5000 ms, the explosion 801009 follows the end of the aura; V1 measured the aura 3740 ms remaining 500 ms after the cast with the passive and 4725 without): the explosion strikes the dummy before 4690 ms with the passive (spell_damage_count of 801009 on the dummy 1) and after it without (0).",
+      "quote": "Increases the detonation speed of Sticky Bomb by $/1000;S2 sec",
+      "kind": "metric_delta",
+      "label_suffix": "blast_early"
+    },
+    {
+      "phase_since": true,
+      "trigger_spell": 502564,
+      "gate_spell": 705789,
+      "learn": [
+        502564
+      ],
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801009,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 12500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 705789,
+      "name": "Bombs? BOMBS! (the bomb has not exploded 3810 ms after the cast, with or without the passive)",
+      "variant": "blast_not_before",
+      "wait_ms": 3810,
+      "expected": 0,
+      "observe_source": "705789 shortens the Sticky Bomb fuse by 1000 ms (5000 ms to 4000 ms, Spell.dbc 4e4ed9ba); 3810 ms after the cast neither arm has exploded (801009 hits on the dummy 0 and 0): no sooner than stated.",
+      "quote": "Increases the detonation speed of Sticky Bomb by $/1000;S2 sec",
+      "kind": "metric_delta",
+      "label_suffix": "blast_not_before"
+    },
+    {
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_only_before": true,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 20,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707278
+      },
+      "void_on_cast_failure": true,
+      "spell": 707277,
+      "name": "Machine Synergy (a Scrap Shot gives the Sentry Turret one stack of Machine Synergy)",
+      "variant": "turret_stack_one",
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2500,
+      "measure_actor": "owned_turret",
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret"
+      },
+      "observe_source": "707278 Machine Synergy StackAmount 3 ($u), aura 216 +3% haste per stack: the Sentry Turret 50046 (summoned by 500239 before both phases, bound as owned_turret) holds 1 stack of 707278 after one real Scrap Shot with 707277 learned and 0 without it.",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "kind": "metric_delta",
+      "label_suffix": "turret_stack_one"
+    },
+    {
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_only_before": true,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 20,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707278
+      },
+      "void_on_cast_failure": true,
+      "spell": 707277,
+      "name": "Machine Synergy (a Scrap Shot gives the active pet one stack of Machine Synergy)",
+      "variant": "pet_stack_one",
+      "learn": [
+        524840,
+        500549
+      ],
+      "setup_casts": [
+        524840
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 7000,
+      "measure_actor": "owned_pet",
+      "bind_owned": {
+        "entry": 500481,
+        "as": "owned_pet"
+      },
+      "observe_source": "707278 Machine Synergy StackAmount 3 ($u): the active pet ZIGGI-6K 500481 (summoned by 524840 before both phases, bound as owned_pet) holds 1 stack of 707278 after one real Scrap Shot with 707277 learned and 0 without it.",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "kind": "metric_delta",
+      "label_suffix": "pet_stack_one"
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (a level 60 Mechanical is refused at caster level 58 and controlled at 59)",
+      "variant": "level_cap",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "phase_caster_level": [
+        58,
+        59
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807846
+      },
+      "before_expected": 36,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "observe_source": "807846 Effect[0] aura 6 MOD_CHARM BasePoints 0, DieSides 1, RealPointsPerLevel 1.0, SpellLevel 0: the cap is CalculateSpellDamage = 1.0 x caster level + 1 (G-44: the DBC value wins over the tooltip $PL, status 2 text-align) and Spell::CheckCast refuses a target above it with SPELL_FAILED_HIGHLEVEL 36 (Spell.cpp:6912-6914). The dummy (entry 36, Mechanical) is level 60: the cap is 59 at caster level 58 (refused) and 60 at caster level 59 (cast goes through). Both phases cast; the phases differ by the caster level (set_level fixture, the class level is 60).",
+      "quote": "Control a Mechanical enemy up to level ${1*$PL},",
+      "kind": "metric_delta",
+      "label_suffix": "level_cap"
+    },
+    {
+      "quote": "Overcharge: Applies a shield to allies within $706829a yds, absorbing ${$560709m1*$<scalingbp>+$STA*1+$bh*1.5} damage, scaling with the ally's Stamina.",
+      "spell": 803802,
+      "name": "Build: Shield Beacon (Overcharge shield absorbs 896-907 of a real strike at 92 Stamina)",
+      "variant": "overcharge_absorb",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        803802
+      ],
+      "target": "caster",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803802
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 901,
+      "after_at_least": 896,
+      "after_at_most": 907,
+      "tolerance": 0,
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 500,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ],
+          [
+            560709,
+            27
+          ]
+        ]
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Shield Beacon 560709 on every ally within Radius(706829) of a Shield Beacon, the owner included (AscensionTinkerSummons.cpp:209-221, Allies keeps the player). Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB BasePoints 814 + 1d12 = 815..826 (Spell.dbc 4e4ed9ba) x ScalingBase(60) 0.98744 = 804..815, plus the Stamina 92 of the reference character (x 1) plus 1.5 x healing power 0 = 896..907 truncated. A Light of the Naaru 41394 strike of 1100 exact Holy damage at the caster 500 ms after the Overcharge is absorbed up to the shield; the read is that absorbed amount (spell_absorb_total), 0 before the gate is learned (Overcharge refused).",
+      "kind": "metric_delta",
+      "label_suffix": "overcharge_absorb"
+    },
+    {
+      "spell": 705810,
+      "name": "Backup Fuel (a fourth Rocket Boots is accepted after falling below 35% health: charges refreshed)",
+      "variant": "refresh_fourth_cast",
+      "trigger_spell": 500241,
+      "gate_spell": 705810,
+      "target": "caster",
+      "caster_health": [
+        3600,
+        10000
+      ],
+      "disable_regeneration": true,
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 400,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 500241,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 500241,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 500241,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500241
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "Rocket Boots 500241 holds 3 native charges (charge_recharge proven). Both phases cast it four times 1700 ms apart from 36% health (3600 of 10000), the cooldown left running; with 705810 learned the treatment is struck for 1100 (Light of the Naaru 41394) 400 ms after the first cast, health falls to 2500, below 35%, and all charges are refreshed (3 again after the first cast), so the fourth cast is accepted (0); the control is not struck, spends its three charges and the fourth cast is refused with SPELL_FAILED_NOT_READY (67, measured).",
+      "quote": "Falling below 35% health now refreshes all charges of Rocket Boots.",
+      "kind": "metric_delta",
+      "label_suffix": "refresh_fourth_cast"
+    },
+    {
+      "spell": 807846,
+      "kind": "aura_tick_period",
+      "name": "Control Mechanical (the short-circuit damages the Mechanical every 3 sec)",
+      "variant": "short_circuit_spacing",
+      "amplitude": [
+        807846,
+        2
+      ],
+      "stream": "spell_damage",
+      "event_spell": 807846,
+      "on": "dummy",
+      "trigger_spell": 807846,
+      "trigger_target": "dummy",
+      "window_ms": 14000,
+      "poll_ms": 1,
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "quote": "The Mechanical has greatly increased melee and ranged attack speed, but will short-circuit over time, taking $s3% of its maximum health as Nature damage every $t3 sec.",
+      "label_suffix": "short_circuit_spacing"
     }
   ],
   "player_observations": [],
