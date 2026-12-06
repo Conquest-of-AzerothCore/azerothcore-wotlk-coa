@@ -690,6 +690,61 @@
         }
       ],
       "base_mana_per_attempt": true
+    },
+    {
+      "aura": 807499,
+      "name": "Combat Crafter (Sentry Turret damage in the Mechsuit)",
+      "tooltip": "|cFF66DDFFLevel 20 Passive|r\nWhile in your |cFFFFFFFFMechsuit|r, damage dealt by your summons now has a $h% chance to grant you $707579q1 |cffc7c7c7Scrap|r and $520276s1% of your maximum mana.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "minion",
+        "spell": 500239,
+        "entry": 50046,
+        "swing_ms": 2000,
+        "swing_source": "creature_template 50046 RangeAttackTime 0, set to BASE_ATTACK_TIME 2000 at load (ObjectMgr.cpp:1305-1306); UpdateTurret shoots Sentry Shot 706689 at the caster's focus whenever isAttackReady(RANGED_ATTACK) and resets the ranged timer (AscensionTinkerSummons.cpp:488-503); the caster's attack sets the focus (AscensionTinker.cpp:66-71, 81-92)"
+      },
+      "trigger_text": "While in your Mechsuit, damage dealt by your summons",
+      "caster_auras": [
+        {
+          "spell": 801384,
+          "stacks": 1,
+          "source": "Mechsuit aura: DeviceEvent rolls 807499 only while player->HasAura(Mechsuit 801384) (AscensionTinkerEvents.cpp:40)"
+        },
+        {
+          "spell": 801816,
+          "stacks": 100,
+          "source": "Scrap at 100 at every refresh: the suit drains 5 Scrap a second (801384 Effect[2] aura 23 every 200 ms, tooltip) and Refresh ejects at 0 Scrap (AscensionTinker.cpp:349-350)"
+        }
+      ],
+      "minion_aura_refresh_ms": 10000,
+      "trial_metric": "owned_creature_damage_count",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 520276,
+      "proc_spell_source": "the roll casts Cast(player, player, 520276) after the Scrap grant 707579 (AscensionTinkerEvents.cpp:40-44); 520276 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 1 + 1 = 2 ($520276s1)",
+      "events_per_proc": 1,
+      "handler": "DeviceEvent runs for each damage event of an owned device that carries 707698 (given at summon, AscensionTinkerSummons.cpp:101-102; Check case 707698, AscensionTinkerEvents.cpp:98-100): damage > 0 and a spell not in TinkerCopies (AscensionTinkerEvents.cpp:27-28, 39-40); with the Mechsuit aura, Chance(player, 807499) rolls the DBC ProcChance 20 (AscensionTinker.cpp:210-219); 807499 has no spell_proc row",
+      "dbc": {
+        "807499": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "807499": {}
+      },
+      "internal_cooldown_ms": 0,
+      "minion_lifetime_ms": 300000,
+      "minion_lifetime_source": "Build: Sentry Turret 500239 DurationIndex 5 = 300000 ms ($d = 5 min, the turret_lasts entry reads it gone at 310 s); a part longer than that loses the turret before its reads",
+      "energize_amounts": [
+        {
+          "power": 0,
+          "percent_of_max": 2,
+          "source": "520276 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 1, die sides 1: 2 percent of the maximum mana ($520276s1, Spell.dbc 4e4ed9ba)"
+        }
+      ]
     }
   ],
   "triggers": [
