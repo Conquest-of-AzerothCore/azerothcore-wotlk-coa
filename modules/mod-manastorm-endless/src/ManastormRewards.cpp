@@ -2,17 +2,20 @@
 #include "ScriptMgr.h"
 #include "ManastormExperience.h"
 
+#include "AscensionAsyncCharacterSave.h"
 #include "AscensionRaidReleasePolicy.h"
 #include "CharacterCache.h"
 #include "CoAEconomyLog.h"
 #include "Creature.h"
 #include "Field.h"
+#include "GameObject.h"
 #include "GameTime.h"
 #include "Item.h"
 #include "Log.h"
 #include "Mail.h"
 #include "MailMgr.h"
 #include "Map.h"
+#include "MapMgr.h"
 #include "ManastormRun.h"
 #include "ManastormMgr.h"
 #include "ManastormModuleConfig.h"
@@ -1211,46 +1214,118 @@ uint32 ManastormRewards::CoAEncounterTokens(uint8 source, uint8 quality) const
     return rule == _coaEncounterTokens.end() ? 0 : rule->second;
 }
 
-bool ManastormRewards::AwardCoAGreedyReward(Player* player, ManastormRun const& run, uint64 objectGuid,
+bool ManastormRewards::AwardCoAGreedyReward(Player* player, ManastormRun const& run, ObjectGuid chestGuid,
     uint8 quality, uint32 gold, std::string& error) const
 {
-    ObjectGuid::LowType const guid = player->GetGUID().GetCounter();
+    if (!player || !player->GetSession() || !player->FindMap())
+        return false;
+
+    ObjectGuid const playerGuid = player->GetGUID();
+    ObjectGuid::LowType const guid = playerGuid.GetCounter();
     if (!IsCoALootMode(guid))
         return false;
+
+    CoAAsyncSave::Reservation reservation = CoAAsyncSave::TryReserve(
+        playerGuid, CoAAsyncSave::Tag::ManastormGreedyReward);
+    if (!reservation)
+    {
+        error = "Your previous Greedy Demon reward is still saving. Please try again in a moment.";
+        return false;
+    }
+
     ManastormCoATokenState state;
     if (!LoadCoATokenState(guid, state))
     {
         error = "Unable to read your Manastorm token allowance.";
         return false;
     }
+
+    Map const* chestMap = player->FindMap();
+    uint32 const mapId = chestMap->GetId();
+    uint32 const instanceId = chestMap->GetInstanceId();
+    uint64 const runId = run.GetRunId();
+
     auto transaction = CharacterDatabase.BeginTransaction();
     auto* receipt = CharacterDatabase.GetPreparedStatement(CHAR_INS_MANASTORM_COA_ENCOUNTER);
-    receipt->SetData(0, Acore::StringFormat("{}_{}_{}", run.GetSeed(), player->GetInstanceId(), objectGuid));
+    receipt->SetData(0, Acore::StringFormat("{}_{}_{}", run.GetSeed(), instanceId, chestGuid.GetRawValue()));
     receipt->SetData(1, guid);
     transaction->Append(receipt);
+
     uint32 quantity = 0;
-    ManastormCoATokenClaims claims;
-    AppendCoAAllowance(guid, CoAEncounterTokens(1, quality), transaction, claims, state, quantity);
+    auto claims = std::make_shared<ManastormCoATokenClaims>();
+    AppendCoAAllowance(guid, CoAEncounterTokens(1, quality), transaction, *claims, state, quantity);
+
     std::vector<std::shared_ptr<ManastormRewardPublication>> publications;
     if (quantity && !PrepareItemDelivery(guid, {{ManastormCoALoot::TokenItem, quantity}}, transaction,
         publications, error, "Manastorm: Greedy Demon rewards"))
-        return false;
-    uint32 const previousGold = player->GetMoney();
-    if (!player->ModifyMoney(int32(gold)))
-        return false;
-    player->SaveGoldToDB(transaction);
-    CoAEconomyLog::GainedInto(transaction, guid,
-        CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::Manastorm, 0, 0, int64(gold)), nullptr, 0);
-    if (!CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get())
     {
-        player->SetMoney(previousGold);
-        error = "Greedy Demon reward claim failed or was already claimed.";
         return false;
     }
-    claims.Keep();
-    InvalidateCharacterCache(guid);
-    PublishCommitted(publications);
-    player->SendSystemMessage(Acore::StringFormat("Greedy Demon: +{} Bazaar Tokens.", quantity));
+
+    if (gold)
+    {
+        if (!player->ModifyMoney(int32(gold)))
+        {
+            error = "Unable to add Greedy Demon gold reward.";
+            return false;
+        }
+        player->SaveGoldToDB(transaction);
+        CoAEconomyLog::GainedInto(transaction, guid,
+            CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::Manastorm, 0, 0, int64(gold)), nullptr, 0);
+    }
+
+    reservation.Commit(std::move(transaction),
+        [this, playerGuid, guid, runId, mapId, instanceId, chestGuid, quality, gold, quantity,
+         claims = std::move(claims), publications = std::move(publications)](bool committed) mutable
+        {
+            Player* onlinePlayer = ObjectAccessor::FindConnectedPlayer(playerGuid);
+            if (committed)
+            {
+                claims->Keep();
+                InvalidateCharacterCache(guid);
+                PublishCommitted(publications);
+
+                if (Map* stageMap = sMapMgr->FindMap(mapId, instanceId))
+                {
+                    if (stageMap->IsScriptedPrivateInstance())
+                    {
+                        if (GameObject* chest = stageMap->GetGameObject(chestGuid))
+                            chest->SetLootState(GO_JUST_DEACTIVATED, onlinePlayer);
+                    }
+                }
+
+                LOG_INFO(
+                    LOG_FILTER,
+                    "Player {} claimed Greedy Demon loot: run={} quality={} item=0 goldCopper={}.",
+                    guid,
+                    runId,
+                    uint32(quality),
+                    gold);
+
+                if (onlinePlayer)
+                {
+                    onlinePlayer->SendSystemMessage(Acore::StringFormat("Greedy Demon: +{} Bazaar Tokens.", quantity));
+                    onlinePlayer->SendSystemMessage("Greedy Demon loot secured.");
+                }
+                return;
+            }
+
+            if (onlinePlayer)
+            {
+                if (gold)
+                    onlinePlayer->ModifyMoney(-int32(std::min<uint32>(gold, onlinePlayer->GetMoney())));
+                onlinePlayer->SendSystemMessage("Greedy Demon reward claim failed or was already claimed.");
+            }
+
+            if (Map* stageMap = sMapMgr->FindMap(mapId, instanceId))
+            {
+                if (stageMap->IsScriptedPrivateInstance())
+                {
+                    if (GameObject* chest = stageMap->GetGameObject(chestGuid))
+                        chest->RemoveGameObjectFlag(GO_FLAG_NOT_SELECTABLE);
+                }
+            }
+        });
     return true;
 }
 

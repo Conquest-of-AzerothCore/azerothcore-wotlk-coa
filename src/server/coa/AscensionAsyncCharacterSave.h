@@ -15,7 +15,8 @@ enum class Tag : uint8
 {
     AetherialReliquary = 0,
     Prestige = 1,
-    ManastormExperience = 2
+    ManastormExperience = 2,
+    ManastormGreedyReward = 3
 };
 
 class Reservation

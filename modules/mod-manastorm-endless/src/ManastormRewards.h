@@ -88,7 +88,7 @@ public:
 
     bool Load();
     bool IsLoaded() const { return _loaded; }
-    bool AwardCoAGreedyReward(Player* player, ManastormRun const& run, uint64 objectGuid,
+    bool AwardCoAGreedyReward(Player* player, ManastormRun const& run, ObjectGuid chestGuid,
         uint8 quality, uint32 gold, std::string& error) const;
     uint32 CoAEncounterTokens(uint8 source, uint8 quality) const;
     bool IsCoAMaterialCache(uint32 entry) const;

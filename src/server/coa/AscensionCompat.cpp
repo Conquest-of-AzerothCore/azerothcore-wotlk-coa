@@ -2571,6 +2571,12 @@ public:
       if (rank != KnownRank(player, *entry))
         changes.emplace_back(entry, rank);
     }
+    if (!switching && !activeSpecMissing && changes.empty() && removed.empty())
+    {
+      batch.CancelProgressionSync();
+      finishBatch(false);
+      return true;
+    }
     if (!changes.empty() && (!switching || activeSpecMissing))
       StorePurchasedRanks(player);
     std::stable_sort(changes.begin(), changes.end(),
