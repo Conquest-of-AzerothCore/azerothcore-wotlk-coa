@@ -1311,25 +1311,37 @@
     "spell": 524979,
     "clause": "and increase critical strike chance of the turret by $573269s1%,",
     "labels": [
-      "524979 effect_value 573269e0 #2"
+      "524979 effect_value 573269e0 #2",
+      "524979 behaviour_metric_delta z15_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/a4"
   },
   {
     "spell": 524979,
     "clause": "stacking $573269u times,",
     "labels": [
-      "524979 max_stacks 573269 #3"
+      "524979 max_stacks 573269 #3",
+      "524979 behaviour_metric_delta z15_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/a4"
   },
   {
     "spell": 524979,
     "clause": "for $573269d.",
     "labels": [
-      "524979 spell_duration 573269 #4"
+      "524979 spell_duration 573269 #4",
+      "524979 behaviour_metric_delta z15_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/a4"
   },
   {
     "spell": 525039,
@@ -1704,9 +1716,13 @@
     "spell": 560785,
     "clause": "stacking $u times.",
     "labels": [
-      "560785 max_stacks 808008 #3"
+      "560785 max_stacks 808008 #3",
+      "808008 behaviour_metric_delta graftbolts_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/b1"
   },
   {
     "spell": 560787,
@@ -2718,8 +2734,13 @@
   {
     "spell": 705810,
     "clause": "Can occur only once every 3 min.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705810 behaviour_internal_cooldown_gate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/c1"
   },
   {
     "spell": 705811,
@@ -3724,9 +3745,13 @@
     "clause": "Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal ${$706694m1+$706694ppl1} Fire Damage in an $706694a1 yd radius,",
     "labels": [
       "800349 effect_value 706694e0 #1",
-      "800349 effect_radius 706694e0 #2"
+      "800349 effect_radius 706694e0 #2",
+      "706692 behaviour_metric_delta grenade_radius"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/e1"
   },
   {
     "spell": 800349,
@@ -3875,12 +3900,13 @@
       "803449 aura_amplitude_ms #1",
       "803449 aura_duration_ms #2",
       "803449 behaviour_metric_delta swarm_count",
-      "803449 behaviour_metric_delta swarm_amount"
+      "803449 behaviour_metric_delta swarm_amount",
+      "803449 behaviour_metric_delta swarm_ally"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a5c"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/h1"
   },
   {
     "spell": 803449,
@@ -4415,22 +4441,39 @@
   {
     "spell": 804154,
     "clause": "Allows opening of locked chests and doors.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804154 behaviour_metric_delta pick_lock"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p2-final"
   },
   {
     "spell": 804673,
     "clause": "Build a Destructo-Bot that you can see through and directly control.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804673 behaviour_metric_delta bot_viewpoint",
+      "804673 behaviour_metric_delta bot_charm",
+      "804673 behaviour_metric_delta bot_mover"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/g1"
   },
   {
     "spell": 804673,
     "clause": "The bot is capable of exploding, dealing massive Fire damage to enemies nearby and disorienting them for $802176d.",
     "labels": [
-      "804673 spell_duration 802176 #0"
+      "804673 spell_duration 802176 #0",
+      "804673 behaviour_metric_delta bot_disorient",
+      "804673 behaviour_metric_delta bot_explodes"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/g1"
   },
   {
     "spell": 804690,
@@ -4522,12 +4565,13 @@
     "spell": 805305,
     "clause": "or 20 attacks.",
     "labels": [
-      "805305 behaviour_metric_delta charges_per_attack"
+      "805305 behaviour_metric_delta charges_per_attack",
+      "805305 behaviour_metric_delta charges_end"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q3"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/d2"
   },
   {
     "spell": 805306,
@@ -4722,8 +4766,14 @@
   {
     "spell": 806157,
     "clause": "Damage dealt may end this effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "806157 behaviour_metric_delta ray_damage_breaks",
+      "806157 behaviour_metric_delta ray_below_budget"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/i3"
   },
   {
     "spell": 806224,
