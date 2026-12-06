@@ -1172,6 +1172,16 @@ namespace
             });
         }
 
+        void AbandonRite()
+        {
+            _rp.CancelAll();
+            _rising = false;
+            if (GameObject* rift = me->FindNearestGameObject(GO_SOGGOTH_RIFT, HERALD_RANGE))
+                rift->Delete();
+            Shield(true);
+            RespawnHeralds(me);
+        }
+
         void Shield(bool shield)
         {
             _shielded = shield;
@@ -1210,21 +1220,17 @@ namespace
             }
             if (!me->IsInCombat())
             {
-                _rp.Update(diff);
+                if (_rising && PlayersWithin(me, HERALD_RANGE).empty())
+                    AbandonRite();
+                else
+                    _rp.Update(diff);
                 _heraldCheck -= Milliseconds(diff);
                 if (_heraldCheck <= 0ms)
                 {
                     _heraldCheck = 1s;
                     bool const alive = HeraldsAlive();
-                    if ((_rising || HeraldsFallen()) && PlayersWithin(me, HERALD_RANGE).empty())
-                    {
-                        _rp.CancelAll();
-                        _rising = false;
-                        if (GameObject* rift = me->FindNearestGameObject(GO_SOGGOTH_RIFT, HERALD_RANGE))
-                            rift->Delete();
-                        Shield(true);
-                        RespawnHeralds(me);
-                    }
+                    if (!_rising && HeraldsFallen() && PlayersWithin(me, HERALD_RANGE).empty())
+                        AbandonRite();
                     else if (_rising)
                         return;
                     else if (alive && (!_shielded || !me->HasAura(SPELL_TWILIGHT_SHIELD)))
