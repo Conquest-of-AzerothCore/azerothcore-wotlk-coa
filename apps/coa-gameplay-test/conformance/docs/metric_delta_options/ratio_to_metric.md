@@ -39,3 +39,8 @@ added to it, so each judged reading is divided by the sum of the two reads (`<re
 `increments` or `before_trigger`, or when it names the base read itself or the measured reading. Venomancer: Beetle
 Form 803183 `max_health_stats` (maximum health over Intellect plus Agility gains `$803216q2` / 100 = 5 on a real
 cast).
+
+`actor` (ADR 1595, provisional): the unit the base is read on, instead of the measured unit, right after each judged
+reading. Refused when it names the measured unit, with `sum_fields` or with `before_trigger`. Tinker: Control
+Mechanical 807846 `short_circuit_share` (claim 438): the caster's `spell_damage_total` of one 807846 tick on the dummy
+over the dummy's `max_health`, 0.02 ($s3 = 2%), 0 uncast.

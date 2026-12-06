@@ -6628,6 +6628,43 @@
       "observe_source": "807846 Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT EffectAmplitude 3000 ($t3 = 3 sec): the charm's third effect period on the dummy. The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
     },
     {
+      "spell": 807846,
+      "name": "Control Mechanical (one short-circuit tick deals 2% of the Mechanical's maximum health)",
+      "kind": "metric_delta",
+      "variant": "short_circuit_share",
+      "label_suffix": "short_circuit_share",
+      "quote": "taking $s3% of its maximum health as Nature damage every $t3 sec.",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807846,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "max_health",
+        "fields": {},
+        "actor": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.02,
+      "tolerance": 0.0001,
+      "wait_ms": 7500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT BasePoints 1 + 1 = 2 ($s3; Spell.dbc 4e4ed9ba), EffectAmplitude 3000 ($t3), Nature: each tick deals 2% of the target's maximum health (Unit::CountPctFromMaxHealth). The cast takes 3000 ms (SpellCastTimes 14), so the aura starts about 3000 ms after the cast and ticks first about 6000 ms after it; the reading at 7500 ms holds exactly that one tick (the next comes at 9000 ms). The caster's spell_damage_total of 807846 on the dummy is divided by the dummy's max_health read right after it: 0 uncast, 0.02 after the cast. Spell penetration 823764 on the caster."
+    },
+    {
       "spell": 502564,
       "name": "Sticky Bomb (remaining duration right after the cast)",
       "kind": "metric_delta",
