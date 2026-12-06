@@ -69,7 +69,7 @@ SUITES = {
         'paths': ['tools/check_*.py', 'tools/test_*.py', 'tools/comment_policy.py', 'tools/verify_*.py',
                   GAMEPLAY + 'batch.py', GAMEPLAY + 'catalog.py', GAMEPLAY + 'run.py'],
         'commands': [['tools/test_source.py'], ['tools/test_change_boundaries.py'], ['tools/test_registrations.py'],
-                     ['tools/test_comments.py'], ['tools/test_verify_all.py']],
+                     ['tools/test_comments.py'], ['tools/test_verify_all.py'], ['tools/test_check_repository.py']],
     },
     'class-buffs': {
         'paths': ['tools/coa_class_buffs.py', 'tools/test_coa_class_buffs.py',
