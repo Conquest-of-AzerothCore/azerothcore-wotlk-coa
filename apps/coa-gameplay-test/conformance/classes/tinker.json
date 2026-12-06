@@ -226,7 +226,26 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 500612,
+      "effect": 0,
+      "base_points": 36,
+      "citation": "G-44 (the server follows the DBC value at the cap level; the tooltip token omits the per-level points) and 500612 Effect[0] BasePoints 16 + (level 60 capped at MaxLevel 11, minus BaseLevel 2 = 9 levels) x RealPointsPerLevel 2.25 = +20 -> 36 (M-7-2); SpellInfo.cpp:480-498"
+    },
+    {
+      "spell": 806781,
+      "effect": 0,
+      "base_points": 51,
+      "citation": "G-44 (the server follows the DBC value at the cap level; the tooltip token omits the per-level points) and 806781 Effect[0] BasePoints 49 + (60-58 = 2 levels) x RealPointsPerLevel 1.0 = +2 -> 51 (M-7-2); SpellInfo.cpp:480-498"
+    },
+    {
+      "spell": 806782,
+      "effect": 0,
+      "base_points": 475,
+      "citation": "G-44 (the server follows the DBC value at the cap level; the tooltip token omits the per-level points) and 806782 Effect[0] BasePoints 473 + (60-58 = 2 levels) x RealPointsPerLevel 1.0 = +2 -> 475 (M-7-2); SpellInfo.cpp:480-498"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
