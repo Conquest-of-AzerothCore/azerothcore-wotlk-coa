@@ -31315,6 +31315,154 @@
       "quote": "This object serves as a sawmill crafting station.",
       "kind": "metric_delta",
       "label_suffix": "sawmill_focus"
+    },
+    {
+      "spell": 504680,
+      "name": "Build: Battle Turret X-13 (the X-13 aura: +10% Sentry Shot damage of the Sentry Turret)",
+      "kind": "hit_ratio",
+      "variant": "summon_damage",
+      "label_suffix": "summon_damage",
+      "quote": "Create the latest in turret technology, the Battle Turret X-13 for $d that emanates an aura that increases the damage of your summons by $s2%.",
+      "expected": 1.1,
+      "observe_spell": 706689,
+      "caster_entry": 50046,
+      "cast_spell": 500549,
+      "cast_power": 1740,
+      "cast_wait_ms": 4000,
+      "learn": [
+        500549,
+        500239,
+        504680
+      ],
+      "warmup": [
+        500239
+      ],
+      "control": {},
+      "treatment": {
+        "gate": {
+          "casts": [
+            504680
+          ],
+          "aura": 524935,
+          "entry": 50046,
+          "within_ms": 6000,
+          "lasts_ms": 28000
+        },
+        "retire": {
+          "casts": [
+            500239
+          ],
+          "entry": 50046,
+          "within_ms": 3000
+        }
+      },
+      "critical": false,
+      "trials": 3,
+      "dummy_distance": 10,
+      "expected_source": "504680 Effect[1] 190 SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS, aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 9 + 1 = 10% ($s2), DurationIndex 9 = 30000 ms (Spell.dbc 4e4ed9ba). The server delivers it through the X-13 vehicle 457772: while it stands, the player casts Battle Turret x-13 524935 (Effect[0] aura 79 MiscValue 127, BasePoints 9 + 1 = 10%; made a targeted-ally APPLY_AURA at AscensionTinkerContracts.cpp:138-143) on every device within 40 yd and holds it 2000 ms (AscensionTinkerSummons.cpp:594-601). A diagnostic run read the Sentry Turret 50046 holding 524935 and no 504680 aura on the caster or the turret. The Sentry Turret shoots Sentry Shot 706689 (physical, BasePoints 99) at the caster's focus, set by each trial's Scrap Shot 500549 (AscensionTinker.cpp:66-71; AscensionTinkerSummons.cpp:488-503). The treatment arm builds the X-13 once and waits until the turret holds 524935 (gate) before its first read, so every counted treatment shot is under the field; The X-13 stands 30000 ms from its summon at the end of its 3000 ms cast (CastingTimeIndex 14); the gate reads at least 1600 ms after that, so the gate states lasts_ms 28000 and the trials per arm are capped at those whose waits from the gate to the last read fit in it (3 trials of 8100 ms: the 4100 ms Scrap Shot cast step and 4000 ms of shots, plus the 3000 ms drain). Physical shots: no spell penetration fixture is needed (823764 lowers spell resistance only). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
+    },
+    {
+      "spell": 707277,
+      "name": "Machine Synergy (one stack: +5% Sentry Shot damage of the Sentry Turret)",
+      "kind": "hit_ratio",
+      "variant": "synergy_damage",
+      "label_suffix": "synergy_damage",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 1.05,
+      "observe_spell": 706689,
+      "caster_entry": 50046,
+      "cast_spell": 500549,
+      "cast_power": 1740,
+      "cast_wait_ms": 3500,
+      "learn": [
+        500549,
+        500239
+      ],
+      "warmup": [
+        500239
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          707277
+        ],
+        "owned_auras": [
+          [
+            707278,
+            0,
+            50046
+          ]
+        ],
+        "gate": {
+          "aura": 707278,
+          "entry": 50046,
+          "within_ms": 4000,
+          "each_trial_settle_ms": 600
+        },
+        "retire": {
+          "casts": [
+            500239
+          ],
+          "entry": 50046,
+          "within_ms": 3000
+        }
+      },
+      "critical": false,
+      "trials": 20,
+      "dummy_distance": 10,
+      "expected_source": "707278 Machine Synergy Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% ($s1), StackAmount 3, DurationIndex 32 = 6000 ms; its 190 effects become APPLY_AURA at a targeted ally (AscensionTinkerContracts.cpp:207-215). With 707277 learned, each Scrap Shot casts 707278 on the caster's Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret (0 stacks), casts Scrap Shot 500549 (2500 ms cast), waits its 4100 ms cast step and 600 ms more (shots launched before the aura land by then), asserts the turret holds 707278 and reads there, so the counted shots (launched after the read; damage is computed at launch) carry exactly one stack. The control arm has no 707277 and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). The window ends 8200 ms after the cast start, before the stack applied at its end (2500 ms) expires (6000 ms). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
+    },
+    {
+      "spell": 707259,
+      "name": "Rocket Turrets (Machine Synergy one stack: +5% Sentry Shot damage)",
+      "kind": "hit_ratio",
+      "variant": "synergy_damage",
+      "label_suffix": "synergy_damage",
+      "quote": "Allows Machine Synergy to stack $s1 additional times",
+      "expected": 1.05,
+      "observe_spell": 706689,
+      "caster_entry": 50046,
+      "cast_spell": 500549,
+      "cast_power": 1740,
+      "cast_wait_ms": 3500,
+      "learn": [
+        500549,
+        500239
+      ],
+      "warmup": [
+        500239
+      ],
+      "control": {},
+      "treatment": {
+        "learn": [
+          707277,
+          707259
+        ],
+        "owned_auras": [
+          [
+            707278,
+            0,
+            50046
+          ]
+        ],
+        "gate": {
+          "aura": 707278,
+          "entry": 50046,
+          "within_ms": 4000,
+          "each_trial_settle_ms": 600
+        },
+        "retire": {
+          "casts": [
+            500239
+          ],
+          "entry": 50046,
+          "within_ms": 3000
+        }
+      },
+      "critical": false,
+      "trials": 20,
+      "dummy_distance": 10,
+      "expected_source": "707259 Rocket Turrets tooltip embeds 707278 Effect[0] ('@s:707278:0@'): aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% per stack ($s1). With Rocket Turrets and Machine Synergy 707277 learned, each Scrap Shot casts 707278 on the Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret, casts Scrap Shot 500549, waits its 4100 ms cast step and 600 ms more (shots launched before the aura land by then), asserts the turret holds 707278 and reads there: one stack per counted shot. The control arm learns neither talent and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). The window ends 8200 ms after the cast start, before the stack applied at its end (2500 ms) expires (6000 ms). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
     }
   ],
   "player_observations": [],
