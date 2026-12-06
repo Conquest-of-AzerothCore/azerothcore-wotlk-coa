@@ -844,13 +844,13 @@
     "labels": [
       "504680 aura_duration_ms #0",
       "504680 effect_value e1 #1",
-      "504680 aura_amount e1 #1",
-      "504680 behaviour_hit_ratio summon_damage"
+      "504680 behaviour_hit_ratio summon_damage",
+      "504680 behaviour_metric_delta x13_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/integ/i22-verdicts/merged/pH"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pA"
   },
   {
     "spell": 504680,
@@ -2226,12 +2226,14 @@
     "labels": [
       "653245 effect_value 653247e2 #2",
       "653245 behaviour_metric_delta tracer_amount_236",
-      "653245 behaviour_metric_delta tracer_amount_2236"
+      "653245 behaviour_metric_delta tracer_amount_2236",
+      "653245 behaviour_metric_delta tracer_amount_level30",
+      "653245 behaviour_metric_delta tracer_amount_level30_rap"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pD"
   },
   {
     "spell": 653245,
@@ -2447,12 +2449,15 @@
     "clause": "Increases your magic penetration by $s1 for $d,",
     "labels": [
       "681306 behaviour_metric_delta titan_penetration",
-      "681306 behaviour_metric_delta titan_lasts"
+      "681306 behaviour_metric_delta titan_lasts",
+      "681306 behaviour_metric_delta titan_held",
+      "681306 behaviour_metric_delta titan_gone",
+      "681306 behaviour_metric_delta titan_resist"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pA"
   },
   {
     "spell": 681001,
@@ -3189,12 +3194,13 @@
     "clause": "Casting Sticky Bomb now causes your Sentry Turret to fire a rocket cluster on its next attack, causing ${$706696m1+$706696ppl1} Fire damage to enemies within $706696a1 yds of the target.",
     "labels": [
       "706695 script_hit 706696 cluster_hit",
-      "706695 effect_radius 706696e0 #1"
+      "706695 effect_radius 706696e0 #1",
+      "706695 behaviour_metric_delta cluster_radius"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pC"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pD"
   },
   {
     "spell": 707688,
@@ -3303,12 +3309,13 @@
     "spell": 707115,
     "clause": "Increases the effectiveness of your Mechsuit by $s1%.",
     "labels": [
-      "707115 behaviour_metric_delta suit_armor_turbo"
+      "707115 behaviour_metric_delta suit_armor_turbo",
+      "707115 behaviour_metric_delta suit_speed_turbo"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pA"
   },
   {
     "spell": 707237,
@@ -3575,7 +3582,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/integ/i22-verdicts/merged/pH"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pB"
   },
   {
     "spell": 707259,
@@ -3749,7 +3756,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/integ/i22-verdicts/merged/pH"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pB"
   },
   {
     "spell": 707277,
@@ -5001,9 +5008,13 @@
     "clause": "Smash an enemy with your spanner, dealing $s2% Weapon Damage plus ${$m1+0}.",
     "labels": [
       "805656 effect_value e1 #0",
-      "805656 effect_value e0 #1"
+      "805656 effect_value e0 #1",
+      "805656 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pF"
   },
   {
     "spell": 805656,
@@ -5021,9 +5032,13 @@
     "clause": "Blast an enemy with a laser, dealing $s3% Ranged Weapon Damage plus ${$m1+0} as Fire Damage",
     "labels": [
       "807291 effect_value e2 #0",
-      "807291 effect_value e0 #1"
+      "807291 effect_value e0 #1",
+      "807291 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pF"
   },
   {
     "spell": 807291,
@@ -5162,12 +5177,13 @@
     "clause": "Overclock your pet for for $d,",
     "labels": [
       "806757 behaviour_metric_delta duration",
-      "806757 behaviour_metric_delta smash_count"
+      "806757 behaviour_metric_delta overclock_held",
+      "806757 behaviour_metric_delta overclock_gone"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pC"
   },
   {
     "spell": 806757,
@@ -5204,12 +5220,14 @@
       "806757 effect_value #5",
       "806757 effect_radius 806782e0 #6",
       "806757 behaviour_metric_delta smash_min",
-      "806757 behaviour_metric_delta smash_max"
+      "806757 behaviour_metric_delta smash_max",
+      "806757 behaviour_metric_delta smash_cap",
+      "806757 behaviour_metric_delta smash_below"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pC"
   },
   {
     "spell": 806758,
@@ -5252,7 +5270,9 @@
     "labels": [
       "806762 effect_value 806763e0 #0",
       "806762 aura_amplitude_ms #1",
-      "806762 spell_duration 806763 #2"
+      "806762 spell_duration 806763 #2",
+      "806762 behaviour_metric_delta crash_ticks",
+      "806762 behaviour_metric_delta crash_off"
     ],
     "kind": "claim",
     "dbc_clause": "Air Strike now creates a Crash Site, dealing ${$806763m1+$806763ppl1+$spn*0.11+$AP+.1} Fire damage every $806763t1 sec for $806763d.",
@@ -5266,7 +5286,9 @@
       "spell": 806762,
       "dbc_differs": "Description differs from Spell.dbc"
     },
-    "source_prove": ".agents/plans/tinker-conformance/integ/i22-verdicts/merged/pJ"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pB",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807197,
@@ -5327,12 +5349,13 @@
     "labels": [
       "807499 effect_value #0",
       "807499 effect_value #2",
-      "807499 proc_rate"
+      "807499 proc_rate",
+      "807499 behaviour_metric_delta scrap_grant"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t2/verdicts/t2b1"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i23-verdicts/merged/pE"
   },
   {
     "spell": 807499,

@@ -42,9 +42,10 @@ guard is unchanged; the table is read, not edited.
 Regression (class file, claim 179): `tracer_amount_236` and `tracer_amount_2236` read the aura amount of 653247
 Effect[2] on the level 60 dummy at ranged attack power 236 and 2236: exactly 77 and 205 (int(97 x 0.8),
 int(257 x 0.8)), ok in both runs after the change (76 / 202 before). The value link
-`653245 effect_value 653247e2 #2` goes to these labels. No level-30 entry is committed: `caster_level` requires the
-word "level" in the quote (G-32) and this quote carries only `$<scalingbp>`; step 0 used a temporary
-`phase_caster_level` probe that is not part of the class file.
+`653245 effect_value 653247e2 #2` goes to these labels. Lane T7 added the level-30 entries `tracer_amount_level30`
+(33) and `tracer_amount_level30_rap` (ranged attack power 1000, 106): `phase_caster_level` [60, 30] and `cast_power` 300
+on copies of the level 60 entry, ok in both runs. `caster_level` itself is not used: it requires the word "level" in
+the quote (G-32) and this quote carries only `$<scalingbp>`.
 
 ## Consequences
 

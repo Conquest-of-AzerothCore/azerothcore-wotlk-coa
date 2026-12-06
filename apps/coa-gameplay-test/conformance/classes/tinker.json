@@ -36132,6 +36132,57 @@
         "807291 script_hit 805459 pet_charge"
       ],
       "arithmetic": "lane T6: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "504680 effect_value e1 #1",
+      "checked_by": [
+        "504680 behaviour_hit_ratio summon_damage"
+      ],
+      "arithmetic": "$s2 = 504680 Effect[1] (190 ASCENSION_APPLY_AURA_TO_SUMMONS, aura 79 MOD_DAMAGE_PERCENT_DONE, BasePoints 9 + 1 = 10; server DBC set 4e4ed9ba), an effect the class contract removes (AscensionTinkerContracts.cpp:144, removed_own_effects, M-1-2); summon_damage reads the Sentry Turret's Sentry Shot damage with the X-13 field 524935 on the turret at 1.10 of the control (ok x2, I-23 pA)"
+    },
+    {
+      "label": "504680 aura_duration_ms #0",
+      "checked_by": [
+        "504680 behaviour_metric_delta x13_lasts"
+      ],
+      "arithmetic": "$d = 504680 DurationIndex 9 = 30000 ms (SpellDuration.dbc; server DBC set 4e4ed9ba): x13_lasts reads no X-13 (457772) owned before the cast, one inside 0.93-0.97 of $d after the 3000 ms cast and none at 1.03-1.07 of it, ok x2 (I-23 pA)"
+    },
+    {
+      "label": "707259 effect_value 707278e0 #1",
+      "checked_by": [
+        "707259 behaviour_hit_ratio synergy_damage"
+      ],
+      "arithmetic": "$s1 of the embedded Machine Synergy line = 707278 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5 per stack (server DBC set 4e4ed9ba); the value read is not_measured because the lifecycle DoEffectCalcAmount hook is bound to 707278 (rev_20260910_15_tinker_completion.sql:261-262) and that hook (AscensionTinkerAuras.cpp:178-199) changes no 707278 amount; 707259 synergy_damage reads the turret's Sentry Shot damage with one stack against the control (ok x2, I-23 pB)"
+    },
+    {
+      "label": "707277 effect_value 707278e0 #0",
+      "checked_by": [
+        "707277 behaviour_hit_ratio synergy_damage"
+      ],
+      "arithmetic": "$s1 of the embedded Machine Synergy line = 707278 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5 per stack (server DBC set 4e4ed9ba); the value read is not_measured because the lifecycle DoEffectCalcAmount hook is bound to 707278 (rev_20260910_15_tinker_completion.sql:261-262) and that hook (AscensionTinkerAuras.cpp:178-199) changes no 707278 amount; 707277 synergy_damage reads the turret's Sentry Shot damage with one stack against the control (ok x2, I-23 pB)"
+    },
+    {
+      "label": "806757 effect_value #5",
+      "checked_by": [
+        "806757 behaviour_metric_delta smash_cap",
+        "806757 behaviour_metric_delta smash_below"
+      ],
+      "arithmetic": "$i = 806782 MaxAffectedTargets 8 (server DBC set 4e4ed9ba), Effect[0] TARGET_SRC_CASTER / TARGET_UNIT_SRC_AREA_ENEMY radius index 45 = 10 yd: smash_cap reads 8 of 9 enemies inside struck, smash_below 7 of 7 (ok x2, I-23 pC)"
+    },
+    {
+      "label": "806762 aura_amplitude_ms #1",
+      "checked_by": [
+        "806762 behaviour_metric_delta crash_ticks",
+        "806762 behaviour_metric_delta crash_off"
+      ],
+      "arithmetic": "$806763t1 = 806763 Effect[0] EffectAmplitude 2000 ms (aura 3 PERIODIC_DAMAGE, DurationIndex 29 = 12000 ms; server DBC set 4e4ed9ba): crash_ticks reads the 806763 damage events on the dummy after the Air Strike cast, which excludes a period outside about 1.95 to 2.03 s; crash_off reads 0 without 806762 (ok x2, I-23 pB)"
+    },
+    {
+      "label": "706695 effect_radius 706696e0 #1",
+      "checked_by": [
+        "706695 behaviour_metric_delta cluster_radius"
+      ],
+      "arithmetic": "$706696a1 = 706696 EffectRadiusIndex[0] 8 = SpellRadius 8, 5 yd (server DBC set 4e4ed9ba): cluster_radius reads the cluster 706696 hit on a dummy at the edge of 5 yd (reach 1.275) and one just beyond, struck 1 and 0, ok x2 (I-23 pD)"
     }
   ],
   "weapon_school_hits": [],
