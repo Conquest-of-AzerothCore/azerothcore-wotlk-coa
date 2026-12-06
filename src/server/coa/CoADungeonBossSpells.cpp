@@ -21,6 +21,8 @@
 #include "SpellAuras.h"
 #include "DBCStores.h"
 #include "DatabaseEnv.h"
+#include "DungeonMode.h"
+#include "DungeonSpellReach.h"
 #include "SpellMgr.h"
 #include "Player.h"
 #include "UnitScript.h"
@@ -501,11 +503,33 @@ public:
         auto const itr = _reach.find(info->Id);
         if (itr == _reach.end())
             return;
-        if (itr->second.rangeIndex)
-            if (SpellRangeEntry const* range = sSpellRangeStore.LookupEntry(itr->second.rangeIndex))
+
+        Reach const& reach = itr->second;
+        SpellRangeEntry const* range = reach.rangeIndex ? sSpellRangeStore.LookupEntry(reach.rangeIndex) : nullptr;
+        if (DungeonMode::CoversAll(reach.modes))
+        {
+            if (range)
                 info->RangeEntry = range;
-        if (itr->second.lineOfSight)
-            info->AttributesEx2 &= ~SPELL_ATTR2_IGNORE_LINE_OF_SIGHT;
+            if (reach.lineOfSight)
+                info->AttributesEx2 &= ~SPELL_ATTR2_IGNORE_LINE_OF_SIGHT;
+            return;
+        }
+
+        DungeonSpellReach::Limit limit;
+        if (range && !info->RangeEntry)
+            LOG_ERROR("sql.sql", "coa_dungeon_spell_reach spell {} has no range of its own to keep outside modes {}, "
+                "skipping its range", info->Id, reach.modes);
+        else if (range && range != info->RangeEntry)
+        {
+            limit.originalRange = info->RangeEntry;
+            limit.modeRange = range;
+            limit.rangeModes = reach.modes;
+        }
+        if (reach.lineOfSight && info->HasAttribute(SPELL_ATTR2_IGNORE_LINE_OF_SIGHT))
+            limit.sightModes = reach.modes;
+        if (limit.modeRange || limit.sightModes)
+            if (SpellRangeEntry const* aiRange = DungeonSpellReach::Set(info->Id, limit))
+                info->RangeEntry = aiRange;
     }
 
 private:
@@ -513,6 +537,7 @@ private:
     {
         uint32 rangeIndex = 0;
         bool lineOfSight = false;
+        uint8 modes = DungeonMode::All;
     };
 
     void Load()
@@ -523,7 +548,15 @@ private:
             do
             {
                 Field* fields = result->Fetch();
-                _reach[fields[0].Get<uint32>()] = { fields[1].Get<uint32>(), fields[2].Get<uint8>() != 0 };
+                uint32 const spellId = fields[0].Get<uint32>();
+                uint8 modes = fields[3].Get<uint8>();
+                if (!DungeonMode::IsValid(modes))
+                {
+                    LOG_ERROR("sql.sql", "coa_dungeon_spell_reach spell {} has invalid modes {}, using all modes",
+                        spellId, modes);
+                    modes = DungeonMode::All;
+                }
+                _reach[spellId] = { fields[1].Get<uint32>(), fields[2].Get<uint8>() != 0, modes };
             } while (result->NextRow());
         }
         LOG_INFO("server.loading", ">> Loaded {} CoA dungeon spell reach corrections", _reach.size());
