@@ -6667,6 +6667,41 @@
       "observe_source": "502564 DurationIndex 28 = 5000 ms ($d = 5 sec): the bomb aura's remaining duration read 0.3 s after the cast must lie within 0.5 s of 5000. Dummy 5 yd away so the throw lands at once (at 20 yd the aura appeared between 0.3 s and 3 s after the cast)."
     },
     {
+      "spell": 502564,
+      "name": "Sticky Bomb: the explosion at the end of the duration",
+      "kind": "script_hit",
+      "variant": "explosion",
+      "label_suffix": "explosion",
+      "quote": "At the end of the duration the bomb will explode, dealing ${$m2+0+$spfi*.407381+$AP*0.213} Fire damage to the target",
+      "hit_spell": 801009,
+      "value_spell": 502564,
+      "value_effect": 1,
+      "value_rolls": true,
+      "learn": [
+        502564
+      ],
+      "casts": [
+        [
+          502564,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 24,
+      "minimum_hits": 16,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 6500,
+      "dummy_distance": 20,
+      "observe_source": "Tooltip 502564: 'At the end of the duration the bomb will explode, dealing ${$m2+0+$spfi*.407381+$AP*0.213} Fire damage to the target'. Server: Sticky Bomb 502564 Effect[1] aura 227 (periodic trigger with value) carries EffectBasePoints 570, EffectDieSides 113, EffectRealPointsPerLevel 14.75; AscensionTinkerAuras.cpp:141-147 casts the explosion 801009 with BASE_POINT0 = that effect's amount on its first tick, at the end of the 5 s duration. The script_hit model reads the value from 502564's own tooltip token (value_spell 502564, value_effect 1, value_rolls: the 113-sided die), with the AP term, the class tuning 887016 (-20% against creatures) and no resistance (unresisted: the spell-penetration fixture 823764 on the caster removes the dummy's Fire resistance). 24 trials, one bomb each; the control arm casts nothing and must read no explosion."
+    },
+    {
       "spell": 503534,
       "name": "I'm The Creator Now (attack power and spell power amount at level 60)",
       "kind": "metric_delta",
