@@ -3000,6 +3000,104 @@
         ]
       },
       "observe_source": "560316 DurationIndex 4 = 120000 ms ($d), Effect[0] 28 summon of creature 50058, CastingTimeIndex 6 = 5000 ms. The caster-owned runestone count reads 1 at 114 sec after the summon and 0 at 122.4 sec: the end (125000 ms after the cast start) lies inside the G-19 band 119000..131000 ms."
+    },
+    {
+      "spell": 500287,
+      "kind": "metric_delta",
+      "quote": "Toss an enchanted dagger forward in a line.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_only_after": true,
+      "name": "Warpdagger (the dagger appears)",
+      "variant": "dagger",
+      "label_suffix": "dagger",
+      "trigger_spell": 500287,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 51335
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: StartTravel summons the marker 51335 owned by the caster, which runs to the point 30 yd ahead (GetFirstCollisionPosition(30, 0), the ToolTip \"Throw a magical dagger forward 30 yds\"); Warp 500587 (the reactivation) teleports the caster to the marker. The caster-owned count of creature 51335 reads 0 before the cast and 1 800 ms after it."
+    },
+    {
+      "spell": 500287,
+      "kind": "metric_delta",
+      "quote": "Toss an enchanted dagger forward in a line.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Warpdagger (the dagger lies 30 yd ahead on x)",
+      "variant": "ahead_x",
+      "label_suffix": "ahead_x",
+      "trigger_spell": 500587,
+      "setup_casts": [
+        500287
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "cast_in_before": false,
+      "setup_wait_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -8949.95,
+      "expected": -8919.95,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: StartTravel summons the marker 51335 owned by the caster, which runs to the point 30 yd ahead (GetFirstCollisionPosition(30, 0), the ToolTip \"Throw a magical dagger forward 30 yds\"); Warp 500587 (the reactivation) teleports the caster to the marker. The caster stands at the scenario location (x -8949.95, y -132.493, facing +x); after the throw and the reactivation 1700 ms later its position_x reads -8919.95 (30 yd along x, none along y), inside 0.5 yd."
+    },
+    {
+      "spell": 500287,
+      "kind": "metric_delta",
+      "quote": "Toss an enchanted dagger forward in a line.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Warpdagger (the dagger lies 30 yd ahead on y)",
+      "variant": "ahead_y",
+      "label_suffix": "ahead_y",
+      "trigger_spell": 500587,
+      "setup_casts": [
+        500287
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "cast_in_before": false,
+      "setup_wait_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "position_y",
+      "fields": {},
+      "before_expected": -132.493,
+      "expected": -132.493,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: StartTravel summons the marker 51335 owned by the caster, which runs to the point 30 yd ahead (GetFirstCollisionPosition(30, 0), the ToolTip \"Throw a magical dagger forward 30 yds\"); Warp 500587 (the reactivation) teleports the caster to the marker. The caster stands at the scenario location (x -8949.95, y -132.493, facing +x); after the throw and the reactivation 1700 ms later its position_y reads -132.493 (30 yd along x, none along y), inside 0.5 yd."
     }
   ],
   "player_observations": [],
