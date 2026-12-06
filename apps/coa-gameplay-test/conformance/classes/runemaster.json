@@ -7870,6 +7870,31 @@
       "cast_power": 1480,
       "after_at_least": 1500,
       "after_at_most": 2000
+    },
+    {
+      "spell": 800736,
+      "name": "Runic Tattoos (resource costs -10%)",
+      "kind": "metric_delta",
+      "variant": "cost",
+      "label_suffix": "cost",
+      "quote": "Reduces the resource costs of your spells and abilities by $s3%.",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 501518
+      },
+      "before_expected": 400,
+      "expected": 360,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800736 Effect[2] aura 72 MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -11 + DieSides 1 = -10 ($s3). The cost of the 400 mana probe spell 501518 read on the caster before and after 800736 is learned (400 then 360, the Mark of Zeliek 803671 probe).",
+      "expected_gain": -40,
+      "gate_spell": 800736
     }
   ],
   "player_observations": [],
