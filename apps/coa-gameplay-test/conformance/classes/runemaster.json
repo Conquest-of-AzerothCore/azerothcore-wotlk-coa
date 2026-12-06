@@ -259,7 +259,46 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 705550,
+      "name": "Runeslinger",
+      "tooltip": "Direct damage dealt has a $h% chance to increase your spell haste by $520760s1% for $520760d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 520760,
+      "proc_spell_source": "EffectTriggerSpell[0] of 705550 (aura 42 PROC_TRIGGER_SPELL): Runeslinger 520760 (aura 216 HASTE_SPELLS, +20%, 5 s) on the caster",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row rev_20260928_60_runemaster_runeslinger.sql (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 5). The trigger is a landed Elemental Burst 802202 (one direct damage event per cast, so one roll per cast); no script covers 705550.",
+      "dbc": {
+        "705550": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "705550": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
