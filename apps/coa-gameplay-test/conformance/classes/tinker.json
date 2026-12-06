@@ -10339,6 +10339,104 @@
       },
       "cast_spell": 500232,
       "cast_wait_ms": 6500
+    },
+    {
+      "spell": 706632,
+      "name": "Mechanical Enhancements (Scrap Shot reaches 40 yd, base 35 yd)",
+      "kind": "metric_delta",
+      "variant": "range_cast",
+      "label_suffix": "range_cast",
+      "quote": "In addition, the range of your offensive ranged abilities and Auto Shot is increased by $s2 yds.",
+      "observe_source": "706632 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_RANGE (MiscValue 5) BasePoints 9 + 1 = +10 yd ($s2), class mask word 0 16 = SpellFamilyFlags[0] 16 of Scrap Shot 500549 (maskscan); Scrap Shot RangeIndex 114 = 35 yd (SpellRange.dbc). A cast at 40 yd is refused with OUT_OF_RANGE (97) before and accepted after the learn.",
+      "expire_ms": 500,
+      "trigger_spell": 500549,
+      "gate_spell": 706632,
+      "target": "dummy",
+      "dummy_distance": 40,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500549
+      },
+      "before_expected": 97,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 706632,
+      "name": "Mechanical Enhancements (party melee haste +10%)",
+      "kind": "metric_delta",
+      "variant": "haste_ally",
+      "label_suffix": "haste_ally",
+      "quote": "Increases all party and raid member's melee and ranged haste by $s1%.",
+      "observe_source": "706632 Effect[0] aura 192 MOD_MELEE_RANGED_HASTE BasePoints 9 + 1 = 10% ($s1) on an area raid aura (SPELL_EFFECT_APPLY_AREA_AURA_RAID): the grouped ally melee attack time 1900 ms reads 1900 / 1.1 = 1727.27 ms after the learn.",
+      "expire_ms": 500,
+      "trigger_spell": 60235,
+      "gate_spell": 706632,
+      "target": "caster",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1900,
+      "expected": 1727.2727,
+      "tolerance": 2,
+      "wait_ms": 1500
+    },
+    {
+      "spell": 504525,
+      "name": "Cogmaster (+2% melee_crit_chance)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s2%",
+      "observe_source": "504525 Effect[1] aura 290 MOD_CRIT_PCT BasePoints 1 + 1 = 2 ($s2): melee_crit_chance read before and after learning 504525, +2.",
+      "expire_ms": 500,
+      "trigger_spell": 60235,
+      "gate_spell": 504525,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 504525,
+      "name": "Cogmaster (+2% spell_crit_chance)",
+      "kind": "metric_delta",
+      "variant": "spell_crit",
+      "label_suffix": "spell_crit",
+      "quote": "Increases your critical strike chance by $s2%",
+      "observe_source": "504525 Effect[1] aura 290 MOD_CRIT_PCT BasePoints 1 + 1 = 2 ($s2): spell_crit_chance read before and after learning 504525, +2.",
+      "expire_ms": 500,
+      "trigger_spell": 60235,
+      "gate_spell": 504525,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 2,
+      "expected_gain": 2,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "crit_field_refresh": true
     }
   ],
   "player_observations": [],
