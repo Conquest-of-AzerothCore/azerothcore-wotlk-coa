@@ -761,6 +761,45 @@
     },
     {
       "kind": "metric_delta",
+      "spell": 706672,
+      "name": "Wind Runes (Hurricane strikes 7 times instead of 5)",
+      "variant": "hurricane_strikes",
+      "label_suffix": "hurricane_strikes",
+      "quote": "allowing it to strike 2 additional times.",
+      "trigger_spell": 645435,
+      "gate_spell": 706672,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hurricane 645435 description: 'Strike an enemy $?s706672[7][5] times over $d' (5 without, 7 with 706672); Effect[0] aura 226 amplitude 500 ms with SPELL_ATTR5_EXTRA_INITIAL_PERIOD over 2000 ms (3000 ms with 706672, claim 241), the cast striking once at once (AscensionRunemasterHurricane.cpp:104-116) and every tick again. Landed hits of the strike 645437 on the dummy after one real cast of Hurricane, before and after a real learn of 706672. The read after the learn is the running count of the harness: the 5 strikes of the control arm plus the 7 of the treatment arm (12), so the expected total is 5 + 7."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power group stack cap",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 560534,
+      "partner_effect": 0,
+      "metric": "spell_damage_done",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "observe_source": "spell_group 2000184 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, effective test world DB, read 2026-12-06) lists 300944 with 300929, 300961, 300963, 503738, 520371, 560528, 560534, 560545. 300944 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), BasePoints 2 (+3%); the partner March of the Valkyr 560534 is the same shape (Effect[0] 65, aura 79 MOD_DAMAGE_PERCENT_DONE, +3%). Stock Unit::GetHighestExclusiveSameEffectSpellGroupValue caps same-group same-effect auras at the single highest magnitude. spell_damage_done against Fireball 133 (a base-1000 probe that takes the GetTotalAuraMultiplier branch) is read with neither passive, with 300944 alone and with 560534 learned too: x1.03 and still x1.03, not x1.0609. Same shape as Sun Cleric 560534 (partner 300944) and Reaper 520371."
+    },
+    {
+      "kind": "metric_delta",
       "spell": 705594,
       "name": "Frostburn 705594 (Glacial Rune cast time removed)",
       "variant": "glacial_rune",
@@ -782,7 +821,12 @@
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "705594 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 + DieSides 1 = -100% on EffectSpellClassMask[4] 69206016 (Glacial Rune 807842 and Permafrost Rune 804060, family 38). Glacial Rune 807842 reads its live cast time (1250 ms) before the passive is learned and 0 after a real learn (spell_cast_time_ms, a timed self cast of Greatness 60235 as the gate trigger)."
+      "observe_source": "705594 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 + DieSides 1 = -100% on EffectSpellClassMask[4] 69206016 (Glacial Rune 807842 and Permafrost Rune 804060, family 38). Glacial Rune 807842 reads its live cast time (1250 ms) before the passive is learned and 0 after a real learn (spell_cast_time_ms, a timed self cast of Greatness 60235 as the gate trigger).",
+      "use_time_contrast": [
+        "glacial_rune",
+        "permafrost_rune",
+        "elemental_burst_control"
+      ]
     },
     {
       "kind": "metric_delta",
@@ -807,31 +851,42 @@
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "705594 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 + DieSides 1 = -100% on EffectSpellClassMask[4] 69206016 (Glacial Rune 807842 and Permafrost Rune 804060, family 38). Permafrost Rune 804060 reads its live cast time (1000 ms) before the passive is learned and 0 after a real learn (spell_cast_time_ms, a timed self cast of Greatness 60235 as the gate trigger)."
+      "observe_source": "705594 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 + DieSides 1 = -100% on EffectSpellClassMask[4] 69206016 (Glacial Rune 807842 and Permafrost Rune 804060, family 38). Permafrost Rune 804060 reads its live cast time (1000 ms) before the passive is learned and 0 after a real learn (spell_cast_time_ms, a timed self cast of Greatness 60235 as the gate trigger).",
+      "use_time_contrast": [
+        "glacial_rune",
+        "permafrost_rune",
+        "elemental_burst_control"
+      ]
     },
     {
       "kind": "metric_delta",
-      "spell": 706672,
-      "name": "Wind Runes (Hurricane strikes 7 times instead of 5)",
-      "variant": "hurricane_strikes",
-      "label_suffix": "hurricane_strikes",
-      "quote": "allowing it to strike 2 additional times.",
-      "trigger_spell": 645435,
-      "gate_spell": 706672,
-      "target": "dummy",
-      "dummy_distance": 5,
-      "metric": "spell_damage_count",
+      "spell": 705594,
+      "name": "Frostburn 705594 (control: Elemental Burst cast time unchanged at 2000 ms)",
+      "variant": "elemental_burst_control",
+      "label_suffix": "elemental_burst_control",
+      "quote": "Removes the cast time of Glacial Rune and Permafrost Rune.",
+      "trigger_spell": 60235,
+      "gate_spell": 705594,
+      "learn": [
+        502834
+      ],
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
       "fields": {
-        "spell": 645437,
-        "target": "dummy"
+        "spell": 502834
       },
-      "before_expected": 5,
-      "expected": 12,
-      "tolerance": 0,
-      "wait_ms": 4500,
+      "before_expected": 2000,
+      "expected": 2000,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
       "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Hurricane 645435 description: 'Strike an enemy $?s706672[7][5] times over $d' (5 without, 7 with 706672); Effect[0] aura 226 amplitude 500 ms with SPELL_ATTR5_EXTRA_INITIAL_PERIOD over 2000 ms (3000 ms with 706672, claim 241), the cast striking once at once (AscensionRunemasterHurricane.cpp:104-116) and every tick again. Landed hits of the strike 645437 on the dummy after one real cast of Hurricane, before and after a real learn of 706672. The read after the learn is the running count of the harness: the 5 strikes of the control arm plus the 7 of the treatment arm (12), so the expected total is 5 + 7."
+      "observe_source": "Control arm for 705594 Frostburn (use_time_contrast): Elemental Burst 502834 (SpellFamilyFlags [0, 0, 131072], outside the Frostburn class mask on family 38 word 1 0x4200000, CastingTimeIndex 5 = 2000 ms) stays at 2000 ms before and after learning 705594 (gain 0 +- 1).",
+      "use_time_contrast": [
+        "glacial_rune",
+        "permafrost_rune",
+        "elemental_burst_control"
+      ]
     }
   ],
   "player_observations": [],
