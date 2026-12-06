@@ -17664,6 +17664,567 @@
         ]
       },
       "observe_source": "561269 DurationIndex 27 = 3000 ms (SpellDuration.dbc, $561269d): the Noise Box 52036 casts Distracto Shot 561269 at an enemy within 6 yd on its update tick (AscensionTinkerSummons.cpp:603-607) and interrupts the Evocation 12051 the dummy channels; probes put the Arcane lockout start between 2450 ms (free) and 2500 ms (held) after the Build cast and its end between 5450 ms (held) and 5500 ms (free), so a reading at 5300 ms is 2800..2850 ms into it (93%..95% of 3000 ms) and one at 5750 ms is 3250..3300 ms into it (108%..110%); 0 before the Build (uncast control)."
+    },
+    {
+      "spell": 707277,
+      "kind": "metric_delta",
+      "variant": "turret_cap_stacks",
+      "label_suffix": "turret_cap_stacks",
+      "name": "Machine Synergy (four Scrap Shots leave 3 stacks of Machine Synergy on the Sentry Turret)",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 3,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "707278 StackAmount 3 ($u): the turret (50046, summoned by 500239) is bound as owned_turret; its stacks of 707278 read 0 without 707277 and 3 after four real Scrap Shots 2500 ms apart (N+1 applications leave the cap 3).",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707278
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "dummy_distance": 20,
+      "measure_actor": "owned_turret",
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret"
+      },
+      "tolerance": 0
+    },
+    {
+      "spell": 707259,
+      "kind": "metric_delta",
+      "variant": "rocket_turrets_cap_stacks",
+      "label_suffix": "rocket_turrets_cap_stacks",
+      "name": "Rocket Turrets (six Scrap Shots leave 5 stacks of Machine Synergy on the Sentry Turret)",
+      "quote": "Allows Machine Synergy to stack $s1 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher.",
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "707259 Effect[0] +2 stacks of 707278 (StackAmount 3): with 707277 known, 707259 learned only in the treatment phase; the turret bound as owned_turret reads 0 (cap 3 reached before: see turret_cap) and 5 after six real Scrap Shots (N+1 applications leave the cap 5).",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707259,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707278
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "before_expected": 0,
+      "dummy_distance": 20,
+      "learn": [
+        707277
+      ],
+      "expected": 5,
+      "measure_actor": "owned_turret",
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret"
+      }
+    },
+    {
+      "spell": 520022,
+      "kind": "metric_delta",
+      "variant": "mt_nine",
+      "label_suffix": "mt_nine",
+      "name": "Master Technician (nine Scrap Shots leave 9 stacks on the Sentry Turret)",
+      "quote": "Scrap Shot and Mechsuit abilities now grants your Sentry Turret a stack of Master Technician, stacking $578323u times.",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "trigger_spell": 500549,
+      "gate_spell": 520022,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "owned_turret",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 578323
+      },
+      "before_expected": 0,
+      "expected": 9,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret"
+      },
+      "observe_source": "578323 StackAmount 10 ($578323u): each Scrap Shot 500549 casts one stack on the Sentry Turret (50046, summoned by 500239, bound as owned_turret); 0 without 520022 and 9 after nine real Scrap Shots 2500 ms apart, below the 10 that unleash the beam."
+    },
+    {
+      "spell": 520022,
+      "kind": "metric_delta",
+      "variant": "mt_ten",
+      "label_suffix": "mt_ten",
+      "name": "Master Technician (the tenth Scrap Shot consumes the stacks: 0 left)",
+      "quote": "Scrap Shot and Mechsuit abilities now grants your Sentry Turret a stack of Master Technician, stacking $578323u times.",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "trigger_spell": 500549,
+      "gate_spell": 520022,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "owned_turret",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 578323
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret"
+      },
+      "observe_source": "578323 StackAmount 10 ($578323u), tooltip \"At $u stacks ... consuming the stacks\": ten real Scrap Shots leave 0 stacks (nine leave 9, see mt_nine), so the stack count never goes past 10."
+    },
+    {
+      "spell": 520022,
+      "kind": "metric_delta",
+      "variant": "mt_beam",
+      "label_suffix": "mt_beam",
+      "name": "Master Technician (at 10 stacks the Sentry Turret unleashes the beam 578335)",
+      "quote": "At $578323u stacks,",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "trigger_spell": 500549,
+      "gate_spell": 520022,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 50046,
+        "spell": 578335
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0.5,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "578323 StackAmount 10: ten real Scrap Shots make the Sentry Turret cast the beam 578335 once (cumulative owned_creature_total_cast_count of 578335, triggered casts included); 0 without 520022."
+    },
+    {
+      "spell": 520022,
+      "kind": "metric_delta",
+      "variant": "mt_beam_nine",
+      "label_suffix": "mt_beam_nine",
+      "name": "Master Technician (nine stacks: no beam yet)",
+      "quote": "At $578323u stacks,",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "trigger_spell": 500549,
+      "gate_spell": 520022,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 50046,
+        "spell": 578335
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0.5,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "578323 StackAmount 10: nine real Scrap Shots (9 stacks) leave the beam 578335 cast count 0 (ten make it 1, see mt_beam)."
+    },
+    {
+      "spell": 707265,
+      "kind": "metric_delta",
+      "variant": "freeze_cap",
+      "label_suffix": "freeze_cap",
+      "name": "Frozen Bomb Launcher (the Sentry Turret shots leave 3 stacks of Freeze Bomb on the dummy)",
+      "quote": "stacking $707266u times.",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "trigger_spell": 500549,
+      "gate_spell": 707265,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707266
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 12000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707266 StackAmount 3 ($707266u), DurationIndex 31 = 8000 ms: after a Scrap Shot 500549 that sets the turret focus, the Sentry Turret (50046, 500239) shoots every 2 s for 12 s (about six Sentry Shots, N+1 applications) and the dummy carries 3 stacks of 707266 with 707265 learned; 0 in the control phase that has the turret but casts no Scrap Shot (no focus, no shots)."
+    },
+    {
+      "spell": 503534,
+      "kind": "metric_delta",
+      "variant": "creator_cap",
+      "label_suffix": "creator_cap",
+      "name": "I'm The Creator Now (turret damage leaves 3 stacks of 503549 on the caster)",
+      "quote": "stacking $503549u times.",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "trigger_spell": 500549,
+      "gate_spell": 503534,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503549
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 64000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "503549 StackAmount 3 ($503549u), DurationIndex 9 = 30000 ms: each Sentry Shot of the turret (50046, 500239, one every 2 s after a Scrap Shot, six measured in 12 s) rolls the 40% ProcChance of 503534 (ProcChance is not mutable by a spell mod: the roll cannot be forced); 32 shots in 64 s leave at least 4 applications except with probability 1.5e-4 (binomial, p 0.4) and the caster carries 3 stacks; 0 in the control phase that has the turret but casts no Scrap Shot (no shots, no rolls)."
     }
   ],
   "player_observations": [],
