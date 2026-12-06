@@ -15463,6 +15463,126 @@
       },
       "after_at_least": 6500,
       "after_at_most": 8000
+    },
+    {
+      "spell": 803225,
+      "name": "Frigid Fusion (only the damage dealt inside the 6 s duration is accumulated)",
+      "kind": "metric_delta",
+      "variant": "fusion_window",
+      "label_suffix": "fusion_window",
+      "quote": "Accumulate $?s707654[30%][20%] of your damage dealt to the target over $d.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572338,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2536.1,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Real Frigid Blast 502858 at the dummy applies Frigid Fusion 803225 (DurationIndex 32 = 6000 ms, Effect[1] aura 69 MiscValueB 20; AscensionRunemasterBrand.cpp aura_ascension_runemaster_frigid_fusion casts 572338 on expiry with the accumulated damage x (20% + the Frigid Elements 707654 Effect[2] amount 10 when learned)). Elemental Burst 502834 at 20000 spell power is the known probe hit (landed hit 12680.6 +-28, level-60 design of p16: 392 + die mean 20 + 0.05 x 239 AP + 0.55 x 20000, times 1.11 for 887020 e0); 823764 and 984954 on the caster. Release read 11000 ms after the cast: spell_damage_total of 572338. Two probes: one at 5000 ms (inside the window) and one at 6800 ms (after the expiry at 6000 ms): the release is 20% of one probe, not of two (2536.1 against 5072).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 5000,
+          "target": "dummy"
+        },
+        {
+          "spell": 502834,
+          "delay_ms": 6800,
+          "target": "dummy"
+        }
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 2530.1,
+      "after_at_most": 2542.1,
+      "learn": [
+        502858,
+        502834
+      ]
+    },
+    {
+      "spell": 803225,
+      "name": "Frigid Fusion (30% with Frigid Elements)",
+      "kind": "metric_delta",
+      "variant": "fusion_elements",
+      "label_suffix": "fusion_elements",
+      "quote": "Accumulate $?s707654[30%][20%] of your damage dealt to the target over $d.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572338,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3804.2,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Real Frigid Blast 502858 at the dummy applies Frigid Fusion 803225 (DurationIndex 32 = 6000 ms, Effect[1] aura 69 MiscValueB 20; AscensionRunemasterBrand.cpp aura_ascension_runemaster_frigid_fusion casts 572338 on expiry with the accumulated damage x (20% + the Frigid Elements 707654 Effect[2] amount 10 when learned)). Elemental Burst 502834 at 20000 spell power is the known probe hit (landed hit 12680.6 +-28, level-60 design of p16: 392 + die mean 20 + 0.05 x 239 AP + 0.55 x 20000, times 1.11 for 887020 e0); 823764 and 984954 on the caster. Release read 11000 ms after the cast: spell_damage_total of 572338. Frigid Elements 707654 learned in both arms; the probe at 4000 ms (2500 ms was refused SPELL_IN_PROGRESS with the talent learned).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 4000,
+          "target": "dummy"
+        }
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 3795.2,
+      "after_at_most": 3813.2,
+      "learn": [
+        502858,
+        502834,
+        707654
+      ]
     }
   ],
   "player_observations": [],
