@@ -140,11 +140,15 @@ void BattlegroundMgr::Update(uint32 diff)
         std::vector<uint64> scheduled;
         std::swap(scheduled, m_QueueUpdateScheduler);
 
-        for (size_t i = 0; i < scheduled.size(); i++)
+        for (uint8 i = 0; i < scheduled.size(); i++)
         {
-            QueueUpdateKey const key = DecodeQueueUpdateKey(scheduled[i]);
-            m_BattlegroundQueues[key.QueueTypeId].BattlegroundQueueUpdate(diff, key.TypeId, key.BracketId, key.ArenaType, key.ArenaMatchmakerRating > 0, key.ArenaMatchmakerRating);
-            m_BattlegroundQueues[key.QueueTypeId].BattlegroundQueueAnnouncerUpdate(diff, key.QueueTypeId, key.BracketId);
+            uint32 arenaMMRating = scheduled[i] >> 32;
+            uint8 arenaType = scheduled[i] >> 24 & 255;
+            BattlegroundQueueTypeId bgQueueTypeId = BattlegroundQueueTypeId(scheduled[i] >> 16 & 255);
+            BattlegroundTypeId bgTypeId = BattlegroundTypeId((scheduled[i] >> 8) & 255);
+            BattlegroundBracketId bracket_id = BattlegroundBracketId(scheduled[i] & 255);
+            m_BattlegroundQueues[bgQueueTypeId].BattlegroundQueueUpdate(diff, bgTypeId, bracket_id, arenaType, arenaMMRating > 0, arenaMMRating);
+            m_BattlegroundQueues[bgQueueTypeId].BattlegroundQueueAnnouncerUpdate(diff, bgQueueTypeId, bracket_id);
         }
     }
 
@@ -973,21 +977,9 @@ void BattlegroundMgr::ScheduleQueueUpdate(uint32 arenaMatchmakerRating, uint8 ar
 {
     //This method must be atomic, @todo add mutex
     //we will use only 1 number created of bgTypeId and bracket_id
-    uint64 const scheduleId = EncodeQueueUpdateKey({arenaMatchmakerRating, arenaType, bgQueueTypeId, bgTypeId, bracket_id});
+    uint64 const scheduleId = ((uint64)arenaMatchmakerRating << 32) | ((uint64)arenaType << 24) | ((uint64)bgQueueTypeId << 16) | ((uint64)bgTypeId << 8) | (uint64)bracket_id;
     if (std::find(m_QueueUpdateScheduler.begin(), m_QueueUpdateScheduler.end(), scheduleId) == m_QueueUpdateScheduler.end())
         m_QueueUpdateScheduler.emplace_back(scheduleId);
-}
-
-uint64 BattlegroundMgr::EncodeQueueUpdateKey(QueueUpdateKey const& key)
-{
-    return (uint64(key.ArenaMatchmakerRating) << 32) | (uint64(key.TypeId & 0xFFFF) << 16) |
-        (uint64(key.QueueTypeId) << 8) | (uint64(key.ArenaType & 0xF) << 4) | uint64(key.BracketId & 0xF);
-}
-
-BattlegroundMgr::QueueUpdateKey BattlegroundMgr::DecodeQueueUpdateKey(uint64 value)
-{
-    return {uint32(value >> 32), uint8((value >> 4) & 0xF), BattlegroundQueueTypeId((value >> 8) & 0xFF),
-        BattlegroundTypeId((value >> 16) & 0xFFFF), BattlegroundBracketId(value & 0xF)};
 }
 
 uint32 BattlegroundMgr::GetMaxRatingDifference() const

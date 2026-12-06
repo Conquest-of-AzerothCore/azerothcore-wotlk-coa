@@ -3,7 +3,6 @@
 #include "AscensionGlory.h"
 #include "AllBattlegroundScript.h"
 #include "Battleground.h"
-#include "BattlegroundAkhenCityRuins.h"
 #include "BattlegroundScore.h"
 #include "Chat.h"
 #include "Player.h"
@@ -25,7 +24,7 @@ uint32 ObjectiveReward(BattlegroundTypeId bgType, uint32 scoreType, uint32 count
     switch (scoreType)
     {
         case SCORE_FLAG_CAPTURES:
-            each = IsCaptureTheFlagType(bgType) ? WarsongFlagCaptureGlory : ObjectiveGlory;
+            each = bgType == BATTLEGROUND_WS ? WarsongFlagCaptureGlory : ObjectiveGlory;
             break;
         case SCORE_BASES_ASSAULTED:
         case SCORE_BASES_DEFENDED:

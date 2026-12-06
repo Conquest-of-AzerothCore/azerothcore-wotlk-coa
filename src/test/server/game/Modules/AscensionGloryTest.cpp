@@ -20,12 +20,6 @@ TEST(AscensionGlory, WarsongFlagCapturesAwardThirtyThree)
     EXPECT_EQ(AscensionGlory::ObjectiveReward(BATTLEGROUND_EY, SCORE_FLAG_CAPTURES, 1), 5u);
 }
 
-TEST(AscensionGlory, AkhenCityRuinsFlagCapturesAwardThirtyThree)
-{
-    EXPECT_EQ(AscensionGlory::ObjectiveReward(BATTLEGROUND_ACR, SCORE_FLAG_CAPTURES, 1), 33u);
-    EXPECT_EQ(AscensionGlory::ObjectiveReward(BATTLEGROUND_ACR, SCORE_FLAG_CAPTURES, 2), 66u);
-}
-
 TEST(AscensionGlory, ObjectivesAwardFiveGloryEach)
 {
     for (uint32 type : {SCORE_BASES_ASSAULTED, SCORE_BASES_DEFENDED, SCORE_MINES_CAPTURED})
