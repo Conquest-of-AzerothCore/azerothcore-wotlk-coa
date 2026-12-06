@@ -1029,6 +1029,44 @@
       },
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true
+    },
+    {
+      "aura": 805743,
+      "name": "Steam Conjurer (Earth damage)",
+      "tooltip": "Damage dealt by |cffffffffWeapon Engraving: Earth|r now has a $h% chance to cast |CffffffffWild Steam|r. Can only occur once every 3 sec.@s:803737:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 653272
+      },
+      "trigger_text": "Damage dealt by Weapon Engraving: Earth",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 803737,
+      "proc_spell_source": "EffectTriggerSpell[0] of 805743 (aura 42 PROC_TRIGGER_SPELL): Wild Steam 803737 on the caster",
+      "events_per_proc": 1,
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 805743 family 38 mask1 0x20000, ProcFlags 0x10000, AttributesMask 2 (TRIGGERED_CAN_PROC), Cooldown 3000, Chance 0 so DBC ProcChance 5. W4 chance per cast of Weapon Engraving: Earth 653272 at one enemy, W3 each attempt spaced past the 3000 ms cooldown",
+      "dbc": {
+        "805743": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805743": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 3000,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 3000,
+      "base_mana_per_attempt": true
     }
   ],
   "triggers": [
