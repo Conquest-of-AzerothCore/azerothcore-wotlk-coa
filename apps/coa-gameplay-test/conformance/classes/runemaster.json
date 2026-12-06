@@ -11005,6 +11005,54 @@
           ]
         ]
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705575,
+      "name": "Turbulence (Turbulent Spiral landed tick at 20000 attack power)",
+      "variant": "spiral_tick_ap",
+      "label_suffix": "spiral_tick_ap",
+      "quote": "@s:707153:0@",
+      "trigger_spell": 705575,
+      "target": "dummy",
+      "dummy_distance": 2,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707153,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 3145.0,
+      "after_at_least": 3138.0,
+      "after_at_most": 3151.0,
+      "wait_ms": 4000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "707153 Turbulent Spiral tooltip 'Enemies in the area take an additional ${$707153m1+$707153ppl1+$AP*0.135} Nature Damage every $707153t1 sec': Effect[0] persistent area aura applying aura 3 periodic damage (Amplitude 1000 ms), EffectBasePoints 96, EffectDieSides 9 (roll 97..105, mean 101), no per-level term, SpellLevel 58, DmgClass 2. A real Turbulence 705575 leaves a spiral at the caster each 500 ms; the dummy 2 yd away stands inside the 3 yd spirals and takes their ticks: the landed periodic damage of 707153 on the dummy divided by the number of ticks (spell_damage_total over spell_damage_count, periodic, non critical; the aura's stored amount reads the raw 105 without bonuses, p36) is the mean tick, 0 without the cast. Attack power: reference 239 + the fixture 20000 = 20239, 0.135 x 20239 = 2732 (int); the base roll 97..105 gives 2829..2837 before the class tuning aura 887020 (+11% on a creature): 3140.2..3149.1, judged in [3138, 3151]. Without the attack power term the tick would read 108..117, at the 0.17 of the helper text on 706526 3925..3934.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 707153,
+          "target": "dummy",
+          "critical": false,
+          "periodic": true
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
     }
   ],
   "player_observations": [],
