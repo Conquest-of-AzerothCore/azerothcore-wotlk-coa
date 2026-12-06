@@ -500,7 +500,7 @@
     {
       "aura": 503534,
       "name": "I'm The Creator Now (Sentry Turret damage)",
-      "tooltip": "Damage dealt by your summons now has a $h% chance to increase your attack power and spell power by ${$503549m1} for $503549d, stacking $503549u times.",
+      "tooltip": "Damage dealt by your summons now has a $h% chance to increase your attack power and spell power by ${$503549m1+$503549ppl1} for $503549d, stacking $503549u times.",
       "chance_token": "$h",
       "band": true,
       "baseline": true,
@@ -6970,7 +6970,7 @@
       "kind": "metric_delta",
       "variant": "creator_amount",
       "label_suffix": "creator_amount",
-      "quote": "and spell power by ${$503549m1} for $503549d,",
+      "quote": "and spell power by ${$503549m1+$503549ppl1} for $503549d,",
       "trigger_spell": 500241,
       "target": "caster",
       "measure_actor": "caster",
@@ -14294,7 +14294,7 @@
       "kind": "metric_delta",
       "variant": "creator_sp",
       "label_suffix": "creator_sp",
-      "quote": "and spell power by ${$503549m1} for $503549d,",
+      "quote": "and spell power by ${$503549m1+$503549ppl1} for $503549d,",
       "trigger_spell": 500241,
       "target": "caster",
       "measure_actor": "caster",
@@ -14317,7 +14317,7 @@
       "tolerance": 0,
       "wait_ms": 300,
       "expire_ms": 500,
-      "observe_source": "503549 Effect[1] aura 345 (all schools): BasePoints 8 + 1 die = 9 plus RealPointsPerLevel 0.25 x (60 - BaseLevel 15) = 11.25 truncated to 11 = 20 (C0 explanation of 503534 effect_value 503549e0 #1; lot C aura_amount read 20; Q-tk-2 open, recommendation A). The caster's Fire spell power stat reads 0 before the buff and 20 with 503549 set after the control read (the proc is the rate claim 56)."
+      "observe_source": "503549 Effect[1] aura 345 (all schools): BasePoints 8 + 1 die = 9 plus RealPointsPerLevel 0.25 x (60 - BaseLevel 15) = 11.25 truncated to 11 = 20 (C0 explanation of 503534 effect_value 503549e0 #1; lot C aura_amount read 20; owner ruling Q-tk-2 A streams ${$503549m1+$503549ppl1}, rev_20261206_20_tinker_client_texts.sql, Tinker ADR 0015). The caster's Fire spell power stat reads 0 before the buff and 20 with 503549 set after the control read (the proc is the rate claim 56)."
     },
     {
       "spell": 807388,
@@ -23156,8 +23156,8 @@
       "tolerance": 1,
       "wait_ms": 4500,
       "expire_ms": 500,
-      "observe_source": "Build: Shield Beacon 803802 summons the beacon 55036 (Effect[1] MiscValue) whose field casts the rank helper 803807 on allies (AscensionTinkerSummons.cpp:580-586): 803807 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1, BasePoints 759 + 1 = 760, no points per level (Spell.dbc 4e4ed9ba). The tooltip token ${$801256m1+$801256ppl1} names the rank 1 helper 801256 (220) on every rank: a text/DBC divergence, status 2 text-align (G-44, fix-notes/shield-beacon-armor.md). The grouped ally standing at the caster reads armor 273 before the cast (control) and 4500 ms after it 273 + 760 = 1033.",
-      "quote": "increasing the Armor of nearby allies by ${$801256m1+$801256ppl1}.",
+      "observe_source": "Build: Shield Beacon 803802 summons the beacon 55036 (Effect[1] MiscValue) whose field casts the rank helper 803807 on allies (AscensionTinkerSummons.cpp:580-586): 803807 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1, BasePoints 759 + 1 = 760, no points per level (Spell.dbc 4e4ed9ba). The Spell.dbc token ${$801256m1+$801256ppl1} named the rank 1 helper 801256 (220) on every rank; owner ruling Q-tk-8 A streams ${$803807m1} (rev_20261206_20_tinker_client_texts.sql, Tinker ADR 0015). The grouped ally standing at the caster reads armor 273 before the cast (control) and 4500 ms after it 273 + 760 = 1033.",
+      "quote": "increasing the Armor of nearby allies by ${$803807m1}.",
       "kind": "metric_delta",
       "label_suffix": "beacon_armor"
     },
