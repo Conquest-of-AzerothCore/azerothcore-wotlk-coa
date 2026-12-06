@@ -16103,6 +16103,61 @@
       ],
       "after_at_least": 12,
       "after_at_most": 12
+    },
+    {
+      "spell": 712334,
+      "name": "Fist of the Ancients (smashes an enemy and 1 nearby enemy)",
+      "kind": "metric_delta",
+      "variant": "two_targets",
+      "label_suffix": "two_targets",
+      "quote": "Smash an enemy and 1 nearby enemy with your rune-engraved fists,",
+      "trigger_spell": 712334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 712334,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712334 Fist of the Ancients (Spell.dbc): Effect[0] SCHOOL_DAMAGE, EffectChainTarget[0] 2 and MaxAffectedTargets 2 (the enemy and 1 nearby enemy); damage class melee, off-hand weapon required (dual wield Engravement set). Three enemies: the dummy 5 yd in front and two area dummies 3 yd from the caster; one real Fist of the Ancients at the dummy; the hits of 712334 summed over the three read 1500 ms later: 2 (a third enemy is not struck), 0 before the cast. 823764, 984954 and 64481 on the caster (no resist, no spell or melee crit).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        712334
+      ],
+      "weapon_set": "Engravement",
+      "area_dummies": [
+        3,
+        3
+      ],
+      "area_sum": true
     }
   ],
   "player_observations": [],
