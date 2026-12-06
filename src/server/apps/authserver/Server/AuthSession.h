@@ -101,6 +101,8 @@ private:
     void HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult result, std::function<void()> const& proceed);
     void SendChallengeFailure(uint8 challengeCmd, AuthResult error);
     void AppendHwidRecords(LoginDatabaseTransaction& trans);
+    LoginDatabasePreparedStatement* HwidSessionStatement(uint32 loginTime, std::vector<uint8> const& hashes) const;
+    void ClearHwidSession() const;
     void SendLogonProofSuccess(Acore::Crypto::SHA1::Digest const& M2);
     void SendReconnectProofSuccess();
 

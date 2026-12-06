@@ -678,6 +678,14 @@ bool AuthSession::HandleLogonProof()
         stmt->SetData(3, _os);
         stmt->SetData(4, _accountInfo.Login);
         Acore::Crypto::SHA1::Digest const M2 = Acore::Crypto::SRP6::GetSessionVerifier(logonProof->A, logonProof->clientM, _sessionKey);
+        if (!_hwidActive)
+        {
+            ClearHwidSession();
+            _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt)
+                .WithPreparedCallback([this, M2](PreparedQueryResult const&) { SendLogonProofSuccess(M2); }));
+            return true;
+        }
+
         LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
         trans->Append(stmt);
         AppendHwidRecords(trans);
@@ -691,12 +699,6 @@ bool AuthSession::HandleLogonProof()
 
             LOG_ERROR("server.authserver", "'{}:{}' [AuthChallenge] Could not record the login of account {}",
                 GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
-            if (!_hwidActive)
-            {
-                SendLogonProofSuccess(M2);
-                return;
-            }
-
             ByteBuffer packet;
             packet << uint8(AUTH_LOGON_PROOF);
             packet << uint8(WOW_FAIL_DB_BUSY);
@@ -918,6 +920,13 @@ bool AuthSession::HandleReconnectProof()
             return true;
         }
 
+        if (!_hwidActive)
+        {
+            ClearHwidSession();
+            SendReconnectProofSuccess();
+            return true;
+        }
+
         LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
         AppendHwidRecords(trans);
         _transactionCallbacks.AddCallback(LoginDatabase.AsyncCommitTransaction(trans)).AfterComplete([this](bool success)
@@ -930,12 +939,6 @@ bool AuthSession::HandleReconnectProof()
 
             LOG_ERROR("server.authserver", "'{}:{}' [ReconnectProof] Could not record the login of account {}",
                 GetRemoteIpAddress().to_string(), GetRemotePort(), _accountInfo.Login);
-            if (!_hwidActive)
-            {
-                SendReconnectProofSuccess();
-                return;
-            }
-
             ByteBuffer packet;
             packet << uint8(AUTH_RECONNECT_PROOF);
             packet << uint8(WOW_FAIL_DB_BUSY);
@@ -1287,7 +1290,7 @@ void AuthSession::AppendHwidRecords(LoginDatabaseTransaction& trans)
 {
     uint32 const loginTime = uint32(time(nullptr));
     std::vector<uint8> sessionHashes;
-    if (_hwidActive && _hwid)
+    if (_hwid)
     {
         for (Acore::Hwid::Component const& component : _hwid->components)
         {
@@ -1306,9 +1309,19 @@ void AuthSession::AppendHwidRecords(LoginDatabaseTransaction& trans)
                 GetRemoteIpAddress().to_string(), _accountInfo.Login, _hwid->platform);
     }
 
+    trans->Append(HwidSessionStatement(loginTime, sessionHashes));
+}
+
+LoginDatabasePreparedStatement* AuthSession::HwidSessionStatement(uint32 loginTime, std::vector<uint8> const& hashes) const
+{
     LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_REP_ACCOUNT_HWID_SESSION);
     stmt->SetData(0, _accountInfo.Id);
     stmt->SetData(1, loginTime);
-    stmt->SetData(2, sessionHashes);
-    trans->Append(stmt);
+    stmt->SetData(2, hashes);
+    return stmt;
+}
+
+void AuthSession::ClearHwidSession() const
+{
+    LoginDatabase.Execute(HwidSessionStatement(uint32(time(nullptr)), {}));
 }
