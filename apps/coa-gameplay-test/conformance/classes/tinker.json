@@ -28916,6 +28916,55 @@
       "observe_source": "'Pick Lock' 804154 Effect[0] 33 SPELL_EFFECT_OPEN_LOCK, MiscValue 1 (LOCKTYPE_PICKLOCK), TargetA 26 TARGET_GAMEOBJECT_ITEM_TARGET, CastingTimeIndex 5 (2000 ms); SkillLineAbility 88835 binds it to Lockpicking 633 (rev_20260928_40), so it is an ability of SKILL_LOCKPICKING and Spell::CanOpenLock adds no effect bonus (Spell.cpp:8770-8783): the caster's 633 value alone meets the lock. Eternium Lockbox 5760 (acore_world.item_template LockID 62, guaranteed reference loot 5760 at Chance 100); Lock.dbc 62 Type[1] 2 LOCK_KEY_SKILL, Index[1] 1, Skill[1] 225. Fixture: Lockpicking 633 at 300 of 300 (the level-60 maximum), so the orange-lock roll irand(275, 337) never falls below 225 (Spell.cpp:6612-6618) and the read is deterministic. Uncast control: open_item is refused while the item is locked (SpellHandler.cpp HandleOpenItemOpcode, EQUIP_ERR_ITEM_LOCKED), loot_count 0; after one real cast at the item, EffectOpenLock sets ITEM_FIELD_FLAG_UNLOCKED (SpellEffects.cpp:3216) and open_item fills the loot window, loot_count at least 1 (route-377 p1: 0 then 2 in both runs). The item half of the clause (a locked chest-like container) is read; doors are not exercised. Without the fixture a level-60 Tinker holds 633 at 1 (Player::LearnDefaultSkill) and a lock needing 25 is refused with SPELL_FAILED_LOW_CASTLEVEL 49 (route-377 fix note). Reference search 2026-12-06: coa-history spell 804154: 4 SPELL_CAST_START by players in 2 logs, no success or failure event (no lock read in a combat log); ascension-data skill_line_ability.csv row 88835 lists 804154 under skill line 99, the binding rev_20260928_40 moved to 633."
     },
     {
+      "spell": 804154,
+      "name": "'Pick Lock' (opens a lockbox at the skill a new Tinker has)",
+      "kind": "metric_delta",
+      "variant": "pick_lock_level",
+      "label_suffix": "pick_lock_level",
+      "quote": "Allows opening of locked chests and doors.",
+      "trigger_spell": 804154,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "loot_count",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "locked_item": {
+        "item": 4637
+      },
+      "observe_source": "'Pick Lock' 804154 Effect[0] 33 SPELL_EFFECT_OPEN_LOCK, MiscValue 1 (LOCKTYPE_PICKLOCK), TargetA 26 TARGET_GAMEOBJECT_ITEM_TARGET, BasePoints 4, DieSides 1, RealPointsPerLevel 5.0, BaseLevel 14, SpellLevel 14, MaxLevel 0 (Spell.dbc 4e4ed9ba): at level 60 SpellEffectInfo::CalcValue is 4 + 1 + (60 - 14) x 5 = 235. SkillLineAbility 88835 binds the spell to Lockpicking 633 (rev_20260928_40), so a new Tinker holds 633 at 1 (Player::LearnDefaultSkill) and, as Smash Lock 570122 and Melt Lock 804662 (#6808), the spell keeps the effect value as its level bonus in Spell::CanOpenLock (hasClassLockBonus); the skill used against the lock is 1 + 235 = 236. No skill_line fixture: the caster has the skill a level-60 Tinker has after learning the spell. Uncast control: open_item is refused while the item is locked (SpellHandler.cpp HandleOpenItemOpcode, EQUIP_ERR_ITEM_LOCKED), loot_count 0; after one real cast at the item, EffectOpenLock sets ITEM_FIELD_FLAG_UNLOCKED and open_item fills the loot window. Doors are not exercised. Owner ruling Q-tk-10 A (2026-12-06): the spell keeps its level bonus; live skill_line_ability.csv row 88835 puts 804154 on skill line 99, not 633, so the stock rule added the effect value there. Box H: Steel Lockbox 4637 (acore_world.item_template LockID 61, guaranteed reference loot 4637 at Chance 100); Lock.dbc 61 Type[1] 2 LOCK_KEY_SKILL, Index[1] 1, Skill[1] 175. 236 is at least 175 and the orange-lock roll irand(211, 273) (Spell.cpp CheckCast OPEN_LOCK, reqSkillValue > irand(skillValue - 25, skillValue + 37) fails) never falls below 175, so the read is deterministic; at skill 1 alone the lock is refused with SPELL_FAILED_LOW_CASTLEVEL 49."
+    },
+    {
+      "spell": 804154,
+      "name": "'Pick Lock' (does not open a lock above its level bonus)",
+      "kind": "metric_delta",
+      "variant": "pick_lock_ceiling",
+      "label_suffix": "pick_lock_ceiling",
+      "quote": "Allows opening of locked chests and doors.",
+      "trigger_spell": 804154,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "loot_count",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "locked_item": {
+        "item": 13918
+      },
+      "observe_source": "'Pick Lock' 804154 Effect[0] 33 SPELL_EFFECT_OPEN_LOCK, MiscValue 1 (LOCKTYPE_PICKLOCK), TargetA 26 TARGET_GAMEOBJECT_ITEM_TARGET, BasePoints 4, DieSides 1, RealPointsPerLevel 5.0, BaseLevel 14, SpellLevel 14, MaxLevel 0 (Spell.dbc 4e4ed9ba): at level 60 SpellEffectInfo::CalcValue is 4 + 1 + (60 - 14) x 5 = 235. SkillLineAbility 88835 binds the spell to Lockpicking 633 (rev_20260928_40), so a new Tinker holds 633 at 1 (Player::LearnDefaultSkill) and, as Smash Lock 570122 and Melt Lock 804662 (#6808), the spell keeps the effect value as its level bonus in Spell::CanOpenLock (hasClassLockBonus); the skill used against the lock is 1 + 235 = 236. No skill_line fixture: the caster has the skill a level-60 Tinker has after learning the spell. Uncast control: open_item is refused while the item is locked (SpellHandler.cpp HandleOpenItemOpcode, EQUIP_ERR_ITEM_LOCKED), loot_count 0; after one real cast at the item, EffectOpenLock sets ITEM_FIELD_FLAG_UNLOCKED and open_item fills the loot window. Doors are not exercised. Owner ruling Q-tk-10 A (2026-12-06): the spell keeps its level bonus; live skill_line_ability.csv row 88835 puts 804154 on skill line 99, not 633, so the stock rule added the effect value there. Box X (control): Reinforced Locked Chest 13918 (LockID 599); Lock.dbc 599 Type[1] 2 LOCK_KEY_SKILL, Index[1] 1, Skill[1] 250. 236 is below 250, so the cast is refused with SPELL_FAILED_LOW_CASTLEVEL 49 and the chest stays locked: loot_count 0 before and after. With pick_lock_level (box H, skill 175) it bounds the level bonus to [174, 249) on top of the skill of 1."
+    },
+    {
       "spell": 300653,
       "name": "Trust the Science! (Zap! cooldown -5 sec: 15 s to 10 s)",
       "kind": "cost_gate",
