@@ -7445,6 +7445,7 @@ class ChargeRechargeSpec:
     charge_at_cast_end: bool = False
     setup_casts: tuple[int, ...] = ()
     cancel_auras: tuple[int, ...] = ()
+    unlearn: tuple[int, ...] = ()
 
 
 def charge_recharge_label(spec: ChargeRechargeSpec, moment: str) -> str:
@@ -7491,9 +7492,13 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     if returns and placement > RELOCATE_STEP_LIMIT_YD:
         raise ValueError(f'{spec.spell} charge_recharge returns the caster {placement:g} yd after each charge, more '
                          f'than the {RELOCATE_STEP_LIMIT_YD:g} yd a relocate step moves')
-    for field, spells in (('setup_casts', spec.setup_casts), ('cancel_auras', spec.cancel_auras)):
+    for field, spells in (('setup_casts', spec.setup_casts), ('cancel_auras', spec.cancel_auras),
+                          ('unlearn', spec.unlearn)):
         if any(type(spell) is not int or spell < 1 for spell in spells) or len(set(spells)) != len(spells):
             raise ValueError(f'{spec.spell} charge_recharge {field} {list(spells)!r} are distinct spell ids')
+    if spec.spell in spec.unlearn or set(spec.unlearn) & set(spec.setup_casts):
+        raise ValueError(f'{spec.spell} charge_recharge unlearn {list(spec.unlearn)!r} keeps the charged spell and its '
+                         f'setup casts')
     setup_steps, setup_labels = charge_recharge_setup_steps(records, spec)
     cancel_labels: list[str] = []
 
@@ -7538,6 +7543,7 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     late_wait_ms = round(target_after_ms - elapsed_since_first_charge_consumed_ms) - early_wait_ms
 
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell}]
+    steps += [{'action': 'unlearn', 'actor': CASTER, 'spell': spell} for spell in spec.unlearn]
     if spec.target == ALLY:
         steps.append({'action': 'group', 'actor': CASTER, 'target': ALLY})
     steps += setup_steps
@@ -7582,6 +7588,9 @@ def charge_recharge_scenario(class_file: dict, spec: ChargeRechargeSpec) -> tupl
     if spec.cancel_auras:
         scenario['contract'] += (f' Before every cast after the first, the caster cancels {list(spec.cancel_auras)} '
                                  f'and reads them gone; an aura still present makes the verdict unmeasured.')
+    if spec.unlearn:
+        scenario['contract'] += (f' The caster unlearns {list(spec.unlearn)} right after learning {spec.spell}, so '
+                                 f'their modifiers leave the cast and recharge timing.')
     if waited_ms(scenario['steps']) >= RUN_DEFAULT_TIMEOUT_MS:
         timed(scenario, waited_ms(scenario['steps']))
 
@@ -7609,7 +7618,7 @@ def charge_recharge_spec(entry: dict) -> ChargeRechargeSpec:
                               entry.get('tolerance', DEFAULT_CHARGE_RECHARGE_TOLERANCE),
                               None if entry.get('dummy_distance') is None else float(entry['dummy_distance']),
                               charge_at_cast_end(entry), tuple(entry.get('setup_casts', ())),
-                              tuple(entry.get('cancel_auras', ())))
+                              tuple(entry.get('cancel_auras', ())), tuple(entry.get('unlearn', ())))
 
 
 def charge_at_cast_end(entry: dict) -> bool:

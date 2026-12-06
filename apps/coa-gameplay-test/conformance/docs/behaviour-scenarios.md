@@ -751,6 +751,12 @@ it gone (`<spell> charge_recharge cancel <aura> before_attempt_<n>|before_overca
 verdict `unmeasured`. It is for a charged spell whose own aura refuses its next cast: Ghostly Weapon 803997
 (`ExcludeCasterAuraSpell` 803997). Absent, both leave the scenario, model and judge unchanged.
 
+An optional `unlearn` (distinct spell ids other than `spell` and its `setup_casts`; ADR 1574, provisional) unlearns
+each spell right after `spell` is learned, before any read, so a passive that changes the cast or recharge timing
+leaves the run; the contract names them and the model and judge are unchanged. Tinker: Makeshift Dynamite 572888
+(2000 ms cast, `charge_at_cast_end`) with `unlearn: [75]`, as Auto Shot 75 grants +33% ranged attack speed while it is
+known (`AscensionAutoShotHaste.cpp`), which shortens the ranged-slot cast and moves the charge spend earlier.
+
 ### Cast-gate scenarios (`behaviour_cast_gate`, `kind: "cast_gate"`)
 
 Some tooltips state a castability condition on the *target*'s own health, rather than a magnitude or a count:

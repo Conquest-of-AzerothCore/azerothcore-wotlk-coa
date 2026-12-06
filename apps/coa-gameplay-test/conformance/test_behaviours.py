@@ -2194,6 +2194,24 @@ class MetricDeltaScenarioTests(unittest.TestCase):
         self.assertNotIn('spent when the cast ends', plain['contract'])
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_charge_unlearn_forgets_the_spells_right_after_the_learn_and_keeps_the_timing(self):
+        plain, [plain_expectation] = behaviour_scenario(CLASS_FILE, self.alkahest_charge_entry())
+        bare, [expectation] = behaviour_scenario(CLASS_FILE, self.alkahest_charge_entry(unlearn=[75]))
+        run.validate(bare)
+        learn = bare['steps'].index({'action': 'learn', 'actor': 'caster', 'spell': ALKAHEST})
+        self.assertEqual(bare['steps'][learn + 1], {'action': 'unlearn', 'actor': 'caster', 'spell': 75})
+        self.assertEqual(bare['steps'][:learn + 1] + bare['steps'][learn + 2:], plain['steps'])
+        self.assertEqual(expectation.model, plain_expectation.model)
+        self.assertIn('unlearns [75]', bare['contract'])
+        self.assertNotIn('unlearns', plain['contract'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_charge_unlearn_holds_distinct_ids_other_than_the_charged_spell(self):
+        for unlearn in ([75, 75], [ALKAHEST], [0]):
+            with self.subTest(unlearn=unlearn), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, self.alkahest_charge_entry(unlearn=unlearn))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_charge_at_cast_end_is_a_boolean_on_a_cast_time_spell(self):
         for entry in (self.alkahest_charge_entry(charge_at_cast_end=1), self.hunt_charge_entry(charge_at_cast_end=True)):
             with self.subTest(entry=entry), self.assertRaises(ValueError):
