@@ -8866,6 +8866,68 @@
     },
     {
       "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 807291,
+      "gate_spell": 707403,
+      "forced_roll": {
+        "talent": 707403
+      },
+      "wait_ms": 2500,
+      "spell": 707403,
+      "quote": "of the damage dealt",
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "before_expected": 0,
+      "tolerance": 0.02,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 807291,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "name": "Overload (second strike 707469 share of the Laser Beam hit)",
+      "variant": "strike_second_share",
+      "label_suffix": "strike_second_share",
+      "fields": {
+        "spell": 707469,
+        "target": "dummy"
+      },
+      "expected": 0.3,
+      "observe_source": "707403 tooltip: strike for $s2% of the damage dealt, $s2 = Effect[1] BasePoints 29 + 1 = 30 (server DBC set 4e4ed9ba); the second strike 707469 takes the same 30%: ApplyAscensionTinkerOverloadMetadata sets Effect[2] BasePoints 24 -> 29 (AscensionTinkerOverload.cpp:271-275), owner ruling Q-tk-3b A (2026-12-06, keep 30/30, no text change): incremental spell_damage_total of 707469 over that of the triggering Laser Beam 807291 on the dummy, forced Overload, crit off, spell penetration."
+    },
+    {
+      "kind": "metric_delta",
       "spell": 803444,
       "name": "Shared cooldown (803444 then 807291 is refused)",
       "variant": "shared_block",
@@ -34554,6 +34616,72 @@
         "806757 behaviour_metric_delta smash_max"
       ],
       "arithmetic": "$m1 = 806782 Effect[0] school damage BasePoints 473 + 1..26 (DieSides 26) + RealPointsPerLevel 1.0 x (60 - 58 = 2) = 476..501 (server DBC set 4e4ed9ba); the pet casts it (owner ruling Q-tk-6 B), so the pet's 806757 Effect[0] +20% applies and the player's 887016 does not: 1.2 x 476..501 truncated 571..601; smash_min and smash_max read the non-critical hits inside that band"
+    },
+    {
+      "label": "520022 effect_value 578335e0 #2",
+      "checked_by": [
+        "520022 script_hit 578335 beam_hit"
+      ],
+      "arithmetic": "lot L-END3B1: the beam 578335 the Sentry Turret casts at 10 stacks: 7 usable hits, model mean 839.000 = tooltip 839.00, control without the spell 0 hits; ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "706695 effect_value 706696e0 #0",
+      "checked_by": [
+        "706695 script_hit 706696 cluster_hit"
+      ],
+      "arithmetic": "lot L-END3B1: the rocket cluster 706696 after a Sticky Bomb: 9 usable hits, model mean 128.000 against tooltip 128.01, control without the spell 0 hits; ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "800349 effect_value 706694e0 #1",
+      "checked_by": [
+        "706692 behaviour_metric_delta grenade_hit"
+      ],
+      "arithmetic": "lot L-END3B1: the direct hit 706694 reads 133 against 133.1 within the entry band of 1.5; ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "800349 effect_radius 706694e0 #2",
+      "checked_by": [
+        "706692 behaviour_metric_delta grenade_radius"
+      ],
+      "arithmetic": "lot L-END3B1: the grenade radius entry reads 3 enemies struck after the learn against 0 before; ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "801744 effect_value 801745e0 #1",
+      "checked_by": [
+        "801744 script_hit 801745 strike_hit"
+      ],
+      "arithmetic": "lot L-END3B1: the amount of the Air Strike hit 801745 is read by strike_hit against the tooltip model on a critical-immune dummy (aura 1153480): 8 usable hits, model mean 1016.395 (tooltip 1271, 887016 -20%); ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "801744 effect_value #2",
+      "checked_by": [
+        "801744 behaviour_metric_delta strike_cap",
+        "801744 behaviour_metric_delta strike_at_cap",
+        "801744 behaviour_metric_delta strike_below"
+      ],
+      "arithmetic": "lot L-END3B1: $i = 801744 MaxAffectedTargets 12 (server DBC set 4e4ed9ba): 12 of 13 enemies in the blast are struck, 12 of 12 and 6 of 6; ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "805314 effect_value 801639e0 #2",
+      "checked_by": [
+        "805314 script_hit 801639 rocket_hit",
+        "805314 script_hit 801639 rocket_hit_ap"
+      ],
+      "arithmetic": "lot L-END3B1: the Rocket Barrage hit 801639 after a Bomb Toss on 10 Tracer stacks: 10 usable hits each, model mean 1075 (1215 at +1000 attack power), tooltip 1344.88 (887016 -20%); ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "805314 spell_duration 803438 #3",
+      "checked_by": [
+        "803438 behaviour_event_delay"
+      ],
+      "arithmetic": "lot L-END3B1: the Barrage hit 801639 follows the 803438 cast by the Spell.dbc 5000 ms: the delay reads 5109..5129 ms from the cast to the cast of 801639 after the cast-to-hit time, inside 250 ms; ok x2 on the merged build (I-21)"
+    },
+    {
+      "label": "807499 effect_value 520276e0 #1",
+      "checked_by": [
+        "807499 proc_energize_amount 0"
+      ],
+      "arithmetic": "lot L-END3B1: 520276 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 1 + 1 = 2 percent of the maximum mana: 49 per energize over 3004 energizes (130 of 130 parts); ok x2 on the merged build (I-21)"
     }
   ],
   "weapon_school_hits": [

@@ -341,7 +341,6 @@
     "spell": 502564,
     "clause": "At the end of the duration the bomb will explode, dealing ${$m2+0+$spfi*.407381+$AP*0.213} Fire damage to the target",
     "labels": [
-      "502564 effect_value e1 #1",
       "502564 script_hit 801009 explosion"
     ],
     "kind": "claim",
@@ -408,7 +407,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/k6"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA"
   },
   {
     "spell": 500236,
@@ -820,8 +819,16 @@
   {
     "spell": 504680,
     "clause": "Allies can enter the turret giving them access to unique abilities and the turret's health pool for the duration.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "504680 behaviour_metric_delta ally_enters",
+      "504680 behaviour_metric_delta turret_abilities_sent",
+      "504680 behaviour_metric_delta turret_ability_1",
+      "504680 behaviour_metric_delta turret_ability_2",
+      "504680 behaviour_metric_delta turret_ability_3",
+      "504680 behaviour_metric_delta turret_ability_4"
+    ],
+    "kind": "claim",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pE"
   },
   {
     "spell": 504523,
@@ -1122,7 +1129,8 @@
       "510176 effect_value e1 #1",
       "510176 aura_amount e1 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "reason": "owner ruling Q-tk-9 A (2026-12-06): the healing-taken bonus follows the heal's cast time (Unit.cpp:11165-11198 default coefficient, +107 on a 2.5 s Repair Shot); server kept"
   },
   {
     "spell": 510176,
@@ -1163,10 +1171,13 @@
     "spell": 520022,
     "clause": "your Sentry Turret will unleash a beam dealing ${$578335m1+$578335ppl1+$spfi*.75+$AP*.4} Fire damage in a $578335a1 yd line, piercing invulnerabilities.",
     "labels": [
-      "520022 effect_value 578335e0 #2",
+      "520022 script_hit 578335 beam_hit",
       "520022 effect_radius 578335e0 #3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pC"
   },
   {
     "spell": 520131,
@@ -1944,12 +1955,13 @@
     "spell": 653130,
     "clause": "causing an additional ${$653274m1*$<scalingbp>+$SP*.155} Arcane damage with each shot.",
     "labels": [
-      "653130 script_hit 653274 hit"
+      "653130 script_hit 653274 hit",
+      "653130 behaviour_metric_delta arm_gatling"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pB"
   },
   {
     "spell": 653130,
@@ -2101,12 +2113,14 @@
     "spell": 653242,
     "clause": "causing an additional ${$653276m1+$RAP*0.045+$SP*.1} Magic damage with each shot.",
     "labels": [
-      "653242 script_hit 653276 hit"
+      "653242 script_hit 653276 hit",
+      "653242 behaviour_metric_delta arm_gatling"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pB",
+    "reason": "owner ruling Q-tk-5 B (2026-12-06): Gatling rounds do not proc Magic, as live; Scrap Shot and Auto Shot prove each shot"
   },
   {
     "spell": 653242,
@@ -2135,12 +2149,13 @@
     "clause": "causing your ranged attacks to mark enemies for $653247d,",
     "labels": [
       "653245 behaviour_metric_delta mark_held",
-      "653245 behaviour_metric_delta mark_gone"
+      "653245 behaviour_metric_delta mark_gone",
+      "653245 behaviour_metric_delta arm_gatling"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA"
   },
   {
     "spell": 653245,
@@ -2157,9 +2172,14 @@
     "spell": 653245,
     "clause": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
     "labels": [
-      "653245 effect_value 653247e2 #2"
+      "653245 effect_value 653247e2 #2",
+      "653245 behaviour_metric_delta tracer_amount_236",
+      "653245 behaviour_metric_delta tracer_amount_2236"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA"
   },
   {
     "spell": 653245,
@@ -2269,7 +2289,8 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA",
+    "reason": "owner ruling Q-tk-4 B (2026-12-06): one Module of this Tinker per ally, reading 'one Module of this Tinker per ally'"
   },
   {
     "spell": 680975,
@@ -3115,10 +3136,13 @@
     "spell": 706695,
     "clause": "Casting Sticky Bomb now causes your Sentry Turret to fire a rocket cluster on its next attack, causing ${$706696m1+$706696ppl1} Fire damage to enemies within $706696a1 yds of the target.",
     "labels": [
-      "706695 effect_value 706696e0 #0",
+      "706695 script_hit 706696 cluster_hit",
       "706695 effect_radius 706696e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pC"
   },
   {
     "spell": 707688,
@@ -3138,12 +3162,14 @@
     "spell": 707688,
     "clause": "Only one Module per Tinker can be active.",
     "labels": [
-      "707688 behaviour_metric_delta one_module"
+      "707688 behaviour_metric_delta one_module",
+      "707688 behaviour_metric_delta one_module_same_ally"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA",
+    "reason": "owner ruling Q-tk-4 B (2026-12-06): one Module of this Tinker per ally, kinds coexist on different allies"
   },
   {
     "spell": 706904,
@@ -3726,12 +3752,13 @@
     "spell": 707395,
     "clause": "and damaged enemies take $805657s2% increased damage from your summons.",
     "labels": [
+      "805519 behaviour_hit_ratio summon_hit",
       "805519 behaviour_metric_delta summon_vuln"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p34"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pD"
   },
   {
     "spell": 707398,
@@ -3751,12 +3778,17 @@
     "labels": [
       "707403 effect_value #0",
       "707403 effect_value e1 #1",
-      "707403 proc_rate"
+      "707403 proc_rate",
+      "707403 behaviour_metric_delta strike_first_count",
+      "707403 behaviour_metric_delta strike_second_count",
+      "707403 behaviour_metric_delta strike_first_share",
+      "707403 behaviour_metric_delta strike_second_share"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3r311b"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pF",
+    "reason": "owner ruling Q-tk-3b A (2026-12-06): the server keeps 30% for both strikes (Overload Effect[2] 24 -> 29 in the contract), no text change; each forced Overload strike lands once"
   },
   {
     "spell": 707832,
@@ -3833,14 +3865,13 @@
     "spell": 800349,
     "clause": "Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal ${$706694m1+$706694ppl1} Fire Damage in an $706694a1 yd radius,",
     "labels": [
-      "800349 effect_value 706694e0 #1",
-      "800349 effect_radius 706694e0 #2",
+      "706692 behaviour_metric_delta grenade_hit",
       "706692 behaviour_metric_delta grenade_radius"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t4/verdicts/e1"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pD"
   },
   {
     "spell": 800349,
@@ -4082,10 +4113,15 @@
     "spell": 801744,
     "clause": "it deals ${$801745m1+$801745ppl1} Fire damage to up to $i enemies caught within the blast.",
     "labels": [
-      "801744 effect_value 801745e0 #1",
-      "801744 effect_value #2"
+      "801744 behaviour_metric_delta strike_cap",
+      "801744 behaviour_metric_delta strike_at_cap",
+      "801744 behaviour_metric_delta strike_below",
+      "801744 script_hit 801745 strike_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pC"
   },
   {
     "spell": 801744,
@@ -4343,12 +4379,13 @@
       "803631 effect_value #0",
       "803631 effect_radius e0 #1",
       "803631 effect_value e0 #2",
-      "803631 behaviour_cast_combat peaceful health"
+      "803631 behaviour_cast_combat peaceful health",
+      "803631 behaviour_cast_combat area_count count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pB"
   },
   {
     "spell": 803631,
@@ -4510,12 +4547,14 @@
     "spell": 803663,
     "clause": "Only one Module per Tinker can be active.",
     "labels": [
-      "803663 behaviour_metric_delta one_module"
+      "803663 behaviour_metric_delta one_module",
+      "803663 behaviour_metric_delta one_module_same_ally"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA",
+    "reason": "owner ruling Q-tk-4 B (2026-12-06): one Module of this Tinker per ally, kinds coexist on different allies"
   },
   {
     "spell": 803665,
@@ -4540,18 +4579,22 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA",
+    "reason": "owner ruling Q-tk-4 B (2026-12-06): one Module of this Tinker per ally, reading 'one Module of this Tinker per ally'"
   },
   {
     "spell": 804154,
     "clause": "Allows opening of locked chests and doors.",
     "labels": [
-      "804154 behaviour_metric_delta pick_lock"
+      "804154 behaviour_metric_delta pick_lock",
+      "804154 behaviour_metric_delta pick_lock_level",
+      "804154 behaviour_metric_delta pick_lock_ceiling"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p2-final"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pB",
+    "reason": "owner ruling Q-tk-10 A (2026-12-06): Pick Lock keeps its level bonus like Smash Lock and Melt Lock"
   },
   {
     "spell": 804673,
@@ -4813,10 +4856,14 @@
     "spell": 805314,
     "clause": "Deals ${$m1+0+$AP*0.175+$spfi*.11} Fire Damage to nearby enemies after $803438d.",
     "labels": [
-      "805314 effect_value 801639e0 #2",
-      "805314 spell_duration 803438 #3"
+      "805314 script_hit 801639 rocket_hit",
+      "805314 script_hit 801639 rocket_hit_ap",
+      "803438 behaviour_event_delay"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA"
   },
   {
     "spell": 805656,
@@ -5005,12 +5052,14 @@
     "clause": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
     "labels": [
       "806757 behaviour_metric_delta smash_period",
-      "806757 behaviour_metric_delta smash_count"
+      "806757 behaviour_metric_delta smash_count",
+      "806757 behaviour_metric_delta smash_hits",
+      "806757 behaviour_metric_delta smash_count_player"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f1"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA"
   },
   {
     "spell": 806757,
@@ -5019,9 +5068,14 @@
       "806757 effect_value 806781e0 #3",
       "806757 effect_value 806782e0 #4",
       "806757 effect_value #5",
-      "806757 effect_radius 806782e0 #6"
+      "806757 effect_radius 806782e0 #6",
+      "806757 behaviour_metric_delta smash_min",
+      "806757 behaviour_metric_delta smash_max"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pA"
   },
   {
     "spell": 806758,
@@ -5138,9 +5192,12 @@
     "spell": 807499,
     "clause": "and $520276s1% of your maximum mana.",
     "labels": [
-      "807499 effect_value 520276e0 #1"
+      "807499 proc_energize_amount 0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pC"
   },
   {
     "spell": 807500,
@@ -5263,13 +5320,22 @@
   {
     "spell": 807846,
     "clause": "forcing them to do your bidding for up to $d (8 sec vs players).",
-    "labels": [
-      "807846 behaviour_metric_delta control_duration"
-    ],
     "kind": "claim",
-    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18"
+    "claims": [
+      {
+        "claim": "forcing them to do your bidding for up to $d",
+        "labels": [
+          "807846 behaviour_metric_delta control_duration",
+          "807846 behaviour_metric_delta control_lasts"
+        ]
+      },
+      {
+        "claim": "(8 sec vs players).",
+        "labels": []
+      }
+    ],
+    "source_prove": ".agents/plans/tinker-conformance/integ/i21-verdicts/merged/pE"
   },
   {
     "spell": 807846,
