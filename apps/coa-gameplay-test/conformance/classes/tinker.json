@@ -29279,6 +29279,116 @@
       "quote": "@ext:Shares a cooldown with other Beacons:ext@",
       "kind": "metric_delta",
       "label_suffix": "pool_block"
+    },
+    {
+      "spell": 808008,
+      "kind": "metric_delta",
+      "quote": "and increases the damage and healing done by your summons by a percentage equal to 10% of your healing",
+      "trigger_spell": 502536,
+      "gate_spell": 560785,
+      "target": "ally",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 500481,
+        "spell": 808008,
+        "cumulative": true
+      },
+      "phase_auras": [
+        [
+          808008,
+          0,
+          "owned_ziggi",
+          "owned_ziggi"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 13500,
+      "expire_ms": 13500,
+      "void_on_cast_failure": true,
+      "bind_owned": {
+        "entry": 500481,
+        "as": "owned_ziggi",
+        "summon": 524840,
+        "summon_wait_ms": 7000
+      },
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": [
+          1,
+          10000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally2",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally3",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally4",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally5",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally6",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "aura_timeline": {
+        "aura": 808008,
+        "holder": "owned_ziggi",
+        "judge": "expiry",
+        "window": [
+          5700,
+          6300
+        ],
+        "source": "808008 DurationIndex 32 = 6000 ms = $808008d (SpellDuration.dbc, Spell.dbc 4e4ed9ba), G-19 band 5700..6300 ms (5%, excludes 5000 and 7000 ms); each 25% roll of an effective Med Pack tick makes ZIGGI-6K cast it on itself (AscensionTinkerEvents.cpp:194, 196): six Med Packs on six injured allies tick 36 times, no application at all is 0.75^36 = 3e-5 per run; the timeline stamps every application and the removal by expiry"
+      },
+      "name": "Graftbolts (808008 on ZIGGI-6K expires 6 sec after its last application)",
+      "variant": "graftbolts_lasts",
+      "label_suffix": "graftbolts_lasts",
+      "observe_source": "560785 learned between the phases. ZIGGI-6K 500481 (524840) is summoned before the first phase and bound as owned_ziggi; each phase clears 808008 on it and sets the six grouped allies to 1 of 10000 health; one Med Pack 502536 on each ally, 1600 ms apart. Control: no application (cleared). Treatment: the recorded removal by expiry lies 5700..6300 ms after the last application before it."
     }
   ],
   "player_observations": [],
