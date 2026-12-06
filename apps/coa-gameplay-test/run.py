@@ -393,6 +393,8 @@ ACTIONS = {
     'leave_group': ({'actor'}, {'actor'}),
     'ignore': ({'actor', 'target'}, {'actor', 'target'}),
     'befriend': ({'actor', 'target'}, {'actor', 'target'}),
+    'add_friend': ({'actor', 'target'}, {'actor', 'target'}),
+    'remove_friend': ({'actor', 'target'}, {'actor', 'target'}),
     'die': ({'actor'}, {'actor', 'revived', 'pet'}),
     'release_spirit': ({'actor'}, {'actor', 'refused'}),
     'cast_charm': ({'actor', 'spell'}, {'actor', 'spell', 'target', 'pet', 'destination', 'destination_unit'}),
@@ -1083,7 +1085,7 @@ def validate(scenario, clock=REAL_CLOCK):
             if 'master_looter' in step:
                 require('loot_method' in step and step['master_looter'] in player_ids,
                         f'{where}: master looter needs a loot method and a player')
-        if action in {'ignore', 'befriend'}:
+        if action in {'ignore', 'befriend', 'add_friend', 'remove_friend'}:
             require(step['target'] in player_ids and step['target'] != step['actor'],
                     f'{where}: {action} needs another player')
         if action == 'loot_roll':

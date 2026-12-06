@@ -141,9 +141,12 @@ class SocialMgr
         void SendFriendStatus(Player* player, FriendsResult result, ObjectGuid const& friend_guid, bool broadcast);
         void BroadcastToFriendListers(Player* player, WorldPacket* packet);
         void SendPresenceChange(Player* player, bool wasHighRisk, bool wasMercenary);
+        static bool PresenceVisibleTo(Player* lister, Player* player);
+        void RefreshPresenceFor(Player* lister, Player* player, bool wasVisible);
         // Loading
         PlayerSocial* LoadFromDB(PreparedQueryResult result, ObjectGuid const& guid);
     private:
+        static void SendPresenceNotice(Player* lister, Player* player, bool visible);
         typedef std::map<ObjectGuid, PlayerSocial> SocialMap;
         SocialMap m_socialMap;
 };

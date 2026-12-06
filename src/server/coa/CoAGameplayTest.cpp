@@ -9281,6 +9281,20 @@ private:
             Require(player->GetSocial()->AddToSocialList(friendPlayer->GetGUID(), SOCIAL_FLAG_FRIEND),
                 "Could not add the player to the friend list");
         }
+        else if (action == "add_friend")
+        {
+            WorldPacket packet(CMSG_ADD_FRIEND, 32);
+            packet << _actors.at(step.get<std::string>("target")).name << std::string();
+            player->GetSession()->HandleAddFriendOpcode(packet);
+            Require(player->GetSocial()->HasFriend(GetPlayer(step.get<std::string>("target"))->GetGUID()),
+                "Add friend request did not add the player");
+        }
+        else if (action == "remove_friend")
+        {
+            WorldPacket packet(CMSG_DEL_FRIEND, 8);
+            packet << GetPlayer(step.get<std::string>("target"))->GetGUID();
+            player->GetSession()->HandleDelFriendOpcode(packet);
+        }
         else if (action == "leave_group")
         {
             Require(player->GetGroup() != nullptr, "Leave request needs a group");

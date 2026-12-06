@@ -10,19 +10,28 @@
 
 #include <mutex>
 #include <unordered_map>
+#include <unordered_set>
 
 namespace
 {
-struct PresenceBefore
+struct Presence
 {
     bool highRisk;
     bool mercenary;
+
+    bool operator==(Presence const&) const = default;
 };
 
 std::mutex PendingMutex;
-std::unordered_map<ObjectGuid, PresenceBefore> Pending;
+std::unordered_set<ObjectGuid> Pending;
+std::unordered_map<ObjectGuid, Presence> Published;
 
-void QueuePresenceChange(Unit* unit, uint32 spellId, bool applied)
+Presence CurrentPresence(Player const* player)
+{
+    return {PresencePrivacy::InHighRisk(player), PresencePrivacy::InMercenary(player)};
+}
+
+void QueuePresenceChange(Unit* unit, uint32 spellId)
 {
     if (spellId != PresencePrivacy::SPELL_HIGH_RISK && spellId != PresencePrivacy::SPELL_MERCENARY)
         return;
@@ -31,14 +40,8 @@ void QueuePresenceChange(Unit* unit, uint32 spellId, bool applied)
     if (!player || !player->IsInWorld() || player->GetSession()->PlayerLogout())
         return;
 
-    PresenceBefore before{PresencePrivacy::InHighRisk(player), PresencePrivacy::InMercenary(player)};
-    if (spellId == PresencePrivacy::SPELL_HIGH_RISK)
-        before.highRisk = applied ? PresencePrivacy::HighRiskSuspended(player) : true;
-    else
-        before.mercenary = !applied;
-
     std::lock_guard lock(PendingMutex);
-    Pending.try_emplace(player->GetGUID(), before);
+    Pending.insert(player->GetGUID());
 }
 
 class ascension_presence_privacy_auras : public UnitScript
@@ -50,14 +53,25 @@ public:
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
         if (aura)
-            QueuePresenceChange(unit, aura->GetId(), true);
+            QueuePresenceChange(unit, aura->GetId());
     }
 
     void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
     {
         if (application)
-            QueuePresenceChange(unit, application->GetBase()->GetId(), false);
+            QueuePresenceChange(unit, application->GetBase()->GetId());
     }
+};
+
+class ascension_presence_privacy_player : public PlayerScript
+{
+public:
+    ascension_presence_privacy_player()
+        : PlayerScript("ascension_presence_privacy_player", {PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_LOGOUT}) { }
+
+    void OnPlayerLogin(Player* player) override { Published[player->GetGUID()] = CurrentPresence(player); }
+
+    void OnPlayerLogout(Player* player) override { Published.erase(player->GetGUID()); }
 };
 
 class ascension_presence_privacy_world : public WorldScript
@@ -67,16 +81,26 @@ public:
 
     void OnUpdate(uint32) override
     {
-        std::unordered_map<ObjectGuid, PresenceBefore> changes;
+        std::unordered_set<ObjectGuid> changed;
         {
             std::lock_guard lock(PendingMutex);
-            changes.swap(Pending);
+            changed.swap(Pending);
         }
 
-        for (auto const& [guid, before] : changes)
-            if (Player* player = ObjectAccessor::FindPlayer(guid))
-                if (player->IsInWorld() && !player->GetSession()->PlayerLogout())
-                    sSocialMgr->SendPresenceChange(player, before.highRisk, before.mercenary);
+        for (ObjectGuid const& guid : changed)
+        {
+            Player* player = ObjectAccessor::FindPlayer(guid);
+            if (!player || !player->IsInWorld() || player->GetSession()->PlayerLogout())
+                continue;
+
+            Presence const current = CurrentPresence(player);
+            auto const [published, inserted] = Published.try_emplace(guid, current);
+            if (inserted || published->second == current)
+                continue;
+
+            sSocialMgr->SendPresenceChange(player, published->second.highRisk, published->second.mercenary);
+            published->second = current;
+        }
     }
 };
 }
@@ -84,5 +108,6 @@ public:
 void AddSC_AscensionPresencePrivacy()
 {
     new ascension_presence_privacy_auras();
+    new ascension_presence_privacy_player();
     new ascension_presence_privacy_world();
 }

@@ -82,6 +82,7 @@ void WorldSession::HandleAddFriendOpcode(WorldPacket& recv_data)
             else
             {
                 Player* pFriend = ObjectAccessor::FindConnectedPlayer(friendGuid);
+                bool const shownToFriend = SocialMgr::PresenceVisibleTo(pFriend, GetPlayer());
                 if (pFriend && pFriend->IsVisibleGloballyFor(GetPlayer()) && !pFriend->GetSession()->IsGMAccount())
                     friendResult = FRIEND_ADDED_ONLINE;
                 else
@@ -91,6 +92,7 @@ void WorldSession::HandleAddFriendOpcode(WorldPacket& recv_data)
                     GetPlayer()->GetSocial()->SetFriendNote(friendGuid, friendNote);
                     if (friendResult == FRIEND_ADDED_ONLINE && !PresencePrivacy::CanSee(GetPlayer(), pFriend))
                         friendResult = FRIEND_ADDED_OFFLINE;
+                    sSocialMgr->RefreshPresenceFor(pFriend, GetPlayer(), shownToFriend);
                 }
                 else
                 friendResult = FRIEND_LIST_FULL;
@@ -112,7 +114,10 @@ void WorldSession::HandleDelFriendOpcode(WorldPacket& recv_data)
     ObjectGuid FriendGUID;
     recv_data >> FriendGUID;
 
+    Player* pFriend = ObjectAccessor::FindConnectedPlayer(FriendGUID);
+    bool const shownToFriend = SocialMgr::PresenceVisibleTo(pFriend, GetPlayer());
     _player->GetSocial()->RemoveFromSocialList(FriendGUID, SOCIAL_FLAG_FRIEND);
+    sSocialMgr->RefreshPresenceFor(pFriend, GetPlayer(), shownToFriend);
 
     sSocialMgr->SendFriendStatus(GetPlayer(), FRIEND_REMOVED, FriendGUID, false);
     if (GetPlayer()->GetSocial()->UsesAccountFriends())

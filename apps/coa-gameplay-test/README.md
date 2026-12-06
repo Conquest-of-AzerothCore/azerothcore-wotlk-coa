@@ -583,6 +583,8 @@ assert stable maximums and final levels when testing damage coefficients.
 | `leave_group` | Player `actor`: native `CMSG_GROUP_DISBAND` leave request; fails if the player stays grouped. |
 | `ignore` | Player `actor`, player `target`: adds `target` to the actor's ignore list through `PlayerSocial`. |
 | `befriend` | Player `actor`, player `target`: adds `target` to the actor's friend list through `PlayerSocial`. |
+| `add_friend` | Player `actor`, player `target`: sends `CMSG_ADD_FRIEND` with the target's name through the native handler and requires the target on the friend list afterwards. |
+| `remove_friend` | Player `actor`, player `target`: sends `CMSG_DEL_FRIEND` for the target through the native handler. |
 | `die` | Player `actor`: fixture death through self damage equal to current health; the body stays unreleased. `pet: true` kills the actor's current pet the same way. |
 | `release_spirit` | Player `actor`: native `CMSG_REPOP_REQUEST` for an unreleased body; fails if the player is neither a ghost nor alive afterwards. |
 | `cast_charm` | Same fields: native pet-cast handler, with the charmed unit as the default target. `pet: true` casts from the player's pet instead. |

@@ -294,6 +294,33 @@ void SocialMgr::GetFriendInfo(Player* player, ObjectGuid const& friendGUID, Frie
     }
 }
 
+bool SocialMgr::PresenceVisibleTo(Player* lister, Player* player)
+{
+    return lister && player && lister->GetSocial() && lister->GetSocial()->HasFriend(player->GetGUID()) &&
+        ShowsOnline(lister, player) && PresencePrivacy::CanSee(lister, player);
+}
+
+void SocialMgr::SendPresenceNotice(Player* lister, Player* player, bool visible)
+{
+    if (lister->GetSocial()->UsesAccountFriends())
+        lister->GetSocial()->SendSocialList(lister, SOCIAL_FLAG_ALL);
+
+    FriendInfo info;
+    GetFriendInfo(lister, player->GetGUID(), info);
+    WorldPacket data(SMSG_FRIEND_STATUS, 22);
+    data << uint8(visible ? FRIEND_ONLINE : FRIEND_OFFLINE);
+    data << player->GetGUID();
+    if (visible)
+        data << uint8(info.Status) << uint32(info.Area) << uint32(info.Level) << uint32(info.Class);
+    lister->SendDirectMessage(&data);
+}
+
+void SocialMgr::RefreshPresenceFor(Player* lister, Player* player, bool wasVisible)
+{
+    if (lister && player && PresenceVisibleTo(lister, player) != wasVisible)
+        SendPresenceNotice(lister, player, !wasVisible);
+}
+
 void SocialMgr::SendPresenceChange(Player* player, bool wasHighRisk, bool wasMercenary)
 {
     if (!player)
@@ -309,20 +336,8 @@ void SocialMgr::SendPresenceChange(Player* player, bool wasHighRisk, bool wasMer
             continue;
 
         bool const visible = PresencePrivacy::CanSee(lister, player);
-        if (visible == PresencePrivacy::CanSee(lister, player, wasHighRisk, wasMercenary))
-            continue;
-
-        if (social.UsesAccountFriends())
-            social.SendSocialList(lister, SOCIAL_FLAG_ALL);
-
-        FriendInfo info;
-        GetFriendInfo(lister, player->GetGUID(), info);
-        WorldPacket data(SMSG_FRIEND_STATUS, 22);
-        data << uint8(visible ? FRIEND_ONLINE : FRIEND_OFFLINE);
-        data << player->GetGUID();
-        if (visible)
-            data << uint8(info.Status) << uint32(info.Area) << uint32(info.Level) << uint32(info.Class);
-        lister->SendDirectMessage(&data);
+        if (visible != PresencePrivacy::CanSee(lister, player, wasHighRisk, wasMercenary))
+            SendPresenceNotice(lister, player, visible);
     }
 }
 
