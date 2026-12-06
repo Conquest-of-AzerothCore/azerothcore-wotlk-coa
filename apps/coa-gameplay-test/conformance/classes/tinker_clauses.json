@@ -820,12 +820,14 @@
     "spell": 503569,
     "clause": "all damage dealt will now generate 3 Scrap.",
     "labels": [
-      "503569 behaviour_metric_delta scrap_per_damage"
+      "503569 behaviour_metric_delta scrap_per_damage",
+      "503569 behaviour_metric_delta scrap_per_damage_two",
+      "503569 behaviour_metric_delta scrap_per_damage_after_window"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "m15"
+    "source_prove": ".agents/plans/tinker-conformance/integ/i24-verdicts/end6"
   },
   {
     "spell": 504060,
