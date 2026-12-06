@@ -3371,6 +3371,102 @@
       "expire_ms": 1500,
       "void_on_cast_failure": true,
       "observe_source": "Ley Lock 800995 CastingTimeIndex 3 = 500 ms; 706674 Effect[0] aura 108 SPELLMOD_CASTING_TIME -100% on its class mask. The caster casts Ley Lock at the dummy and the casting state is read 250 ms later: casting (1) before 706674 is learned, not casting (0) after."
+    },
+    {
+      "spell": 801103,
+      "name": "Speed Rune (the speed lingers after the runic path ends)",
+      "kind": "metric_delta",
+      "variant": "lingers",
+      "label_suffix": "lingers",
+      "quote": "This effect can persist for a short duration after leaving the runic path.",
+      "trigger_spell": 801103,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 802725
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 10800,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10600,
+          11100
+        ],
+        "expired": [
+          11700,
+          12400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Speed Rune 801103 Effect[0] aura 23 periodic trigger of 572134 (once), whose effect 572136 is a persistent area aura (DurationIndex 1 = 10000 ms) applying 802725 (aura 31 +70%, DurationIndex 65 = 1500 ms) to allies in it every 250 ms. The caster stands in the path; the speed aura 802725 is read 10800 ms after the cast, after the path (10010 ms) is gone and inside the 1500 ms of the last application, and again 1800 ms later when it has ended."
+    },
+    {
+      "spell": 800757,
+      "name": "Mind Wrath (Ley Lock interrupts 2 additional enemies near the target)",
+      "kind": "metric_delta",
+      "variant": "two_more",
+      "label_suffix": "two_more",
+      "quote": "Your Ley Lock now interrupts 2 additional enemies near your primary target.",
+      "trigger_spell": 800995,
+      "gate_spell": 800757,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1000,
+      "target_casts_before": [
+        12051
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 5.0,
+            "dy": 0.0,
+            "before_expected": 1,
+            "expected": 0
+          },
+          {
+            "dx": 7.0,
+            "dy": 0.0,
+            "before_expected": 1,
+            "expected": 0
+          },
+          {
+            "dx": 9.0,
+            "dy": 0.0,
+            "before_expected": 1,
+            "expected": 1
+          }
+        ],
+        "casts_before": [
+          12051
+        ]
+      },
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mind Wrath 800757 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS (MiscValue 17) BasePoints 2 (+3, so 2 additional chain targets) on Ley Lock 800995 (class mask word 2 0x80000, interrupt effect 68 on TARGET_UNIT_TARGET_ENEMY). Four dummies in a line at 3, 5, 7 and 9 yd, all channelling Evocation 12051: Ley Lock at the first interrupts only it before 800757 is learned (the three behind it keep casting), and after it interrupts the first and the two nearest next in the chain (5 and 7 yd) while the dummy at 9 yd keeps casting."
     }
   ],
   "player_observations": [],
