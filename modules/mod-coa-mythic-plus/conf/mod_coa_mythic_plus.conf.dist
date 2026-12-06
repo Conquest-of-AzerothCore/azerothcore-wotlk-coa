@@ -104,6 +104,12 @@ MythicPlus.DefaultForces.Elite = 2
 
 MythicPlus.NoCreatureLoot = 1
 
+#    MythicPlus.DeathPenaltySeconds
+#        Description: Seconds every player death takes from the timer of a running key.
+#        Default:     5
+
+MythicPlus.DeathPenaltySeconds = 5
+
 #    MythicPlus.CoinItem
 #    MythicPlus.CoinItem.TBC
 #    MythicPlus.CoinItem.WotLK

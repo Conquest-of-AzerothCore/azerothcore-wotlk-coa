@@ -183,6 +183,7 @@ namespace
         std::set<uint32> encounters;    // client encounter ids (DungeonEncounterExtra.dbc)
         bool finalKilled = false;
         uint32 champions = 0;           // Mythic Champions killed
+        uint32 deaths = 0;
         uint32 championsPlaced = 0;
         uint32 championsRequired = 0;
         BrickCause brick = BrickCause::NONE;
@@ -279,6 +280,19 @@ namespace
         player->SendDirectMessage(&data);
     }
 
+    uint32 DeathPenaltyMs()
+    {
+        return sConfigMgr->GetOption<uint32>("MythicPlus.DeathPenaltySeconds", 5) * IN_MILLISECONDS;
+    }
+
+    void SendDeaths(Player* player, Run const& run)
+    {
+        WorldPacket packet;
+        ChatHandler::BuildChatPacket(packet, CHAT_MSG_WHISPER, LANG_ADDON, player, player,
+            Acore::StringFormat("COAMythic\tDEATHS\t{}\t{}", run.deaths, run.deaths * DeathPenaltyMs() / IN_MILLISECONDS));
+        player->SendDirectMessage(&packet);
+    }
+
     // Everything a client needs to show a run it joins in the middle.
     void SendFullRun(Player* player, Run const& run)
     {
@@ -286,6 +300,7 @@ namespace
         SendState(player, run, run.state == STATE_COUNTDOWN ? STATE_RUNNING : run.state);
         SendProgress(player, run);
         SendTimer(player, run);
+        SendDeaths(player, run);
     }
 
     template<class F>
@@ -1122,8 +1137,8 @@ namespace
         if (timed)
             SetBestLevel(run.owner, run.level);
 
-        LOG_INFO("module", "Mythic+: instance {} map {} +{} done in {} s of {} s, upgrade +{}",
-            run.instanceId, run.mapId, run.level, run.elapsedMs / 1000, limit / 1000, upgrade);
+        LOG_INFO("module", "Mythic+: instance {} map {} +{} done in {} s of {} s, {} deaths, upgrade +{}",
+            run.instanceId, run.mapId, run.level, run.elapsedMs / 1000, limit / 1000, run.deaths, upgrade);
 
         CoAResurrectDeadPlayers(map);
         ClearRunSpawns(map);
@@ -1561,7 +1576,37 @@ class coa_mythic_plus_player : public PlayerScript
 {
 public:
     coa_mythic_plus_player() : PlayerScript("coa_mythic_plus_player",
-        { PLAYERHOOK_ON_PLAYER_RESURRECT, PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED }) { }
+        { PLAYERHOOK_ON_PLAYER_RESURRECT, PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED,
+          PLAYERHOOK_ON_PLAYER_JUST_DIED, PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
+
+    void OnPlayerJustDied(Player* player) override
+    {
+        Map* map = player->FindMap();
+        if (!Enabled() || !map || !map->IsDungeon() || map->IsRaid())
+            return;
+        std::lock_guard<std::recursive_mutex> guard(g_lock);
+        Run* run = RunFor(map);
+        if (!run || run->state != STATE_RUNNING)
+            return;
+        ++run->deaths;
+        run->elapsedMs += DeathPenaltyMs();
+        ForEachPlayer(map, [run](Player* p)
+        {
+            SendTimer(p, *run);
+            SendDeaths(p, *run);
+        });
+    }
+
+    bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 language, std::string& message, Player* receiver) override
+    {
+        if (type != CHAT_MSG_WHISPER || language != LANG_ADDON || receiver != player || message != "COAMythic\tSYNC")
+            return true;
+        Map* map = player->FindMap();
+        std::lock_guard<std::recursive_mutex> guard(g_lock);
+        if (Run* run = map && map->IsDungeon() && !map->IsRaid() ? RunFor(map) : nullptr; run && run->Scaled())
+            SendDeaths(player, *run);
+        return false;
+    }
 
     void OnPlayerMapChanged(Player* player) override
     {
@@ -3168,10 +3213,10 @@ public:
             handler->SendSysMessage("No keystone run in this instance.");
             return true;
         }
-        handler->PSendSysMessage("Mythic+ +{} lfg {} state {}: {} / {} s, forces {} / {}, encounters {} / {} (final {})",
+        handler->PSendSysMessage("Mythic+ +{} lfg {} state {}: {} / {} s, forces {} / {}, encounters {} / {} (final {}), deaths {}",
             run->level, run->lfgId, uint32(run->state), run->elapsedMs / 1000, run->dungeon.timeLimitMs / 1000,
             run->forces, run->dungeon.forcesTotal, uint32(run->encounters.size()), run->dungeon.encountersRequired,
-            run->finalKilled ? "down" : "alive");
+            run->finalKilled ? "down" : "alive", run->deaths);
         handler->PSendSysMessage("Week {}, affixes: {}", run->rotation, AffixNames(run->affixes));
         handler->PSendSysMessage("Forces: {} in this wing, each kill x{:.2f}", run->forcesAvailable, run->forcesScale);
         return true;
