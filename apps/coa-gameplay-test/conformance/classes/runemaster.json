@@ -17224,6 +17224,252 @@
         "amount": 20000,
         "hit_arm": true
       }
+    },
+    {
+      "spell": 300581,
+      "name": "Leystone Springs (the mana restored with Runic Tattoos: Water held)",
+      "kind": "metric_delta",
+      "variant": "water_amount",
+      "label_suffix": "water_amount",
+      "quote": "While Runic Tattoos: Water is active, the mana restored is increased by $s2%.",
+      "trigger_spell": 520866,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "gate_spell": 300581,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 520866
+      },
+      "before_expected": 74,
+      "expected": 333,
+      "expected_gain": 259,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          803785,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Leystone Springs 300581 tooltip: the mana restored, ${$520866m1*$<scalingbp>} = int(75 x 0.98743) = 74, is increased by $s2% while Runic Tattoos: Water is active; $s2 of 300581 is Effect[1] aura 107, BasePoints 249 + 1 = 250 (Spell.dbc). Expected with Water: int(74.06 x (1 + 250/100)) = 259. The energize spell 520866 itself is cast for real twice (the harness casts it as the proc would): once with 300581 learned and no tattoo (74), once with the Water tattoo aura 803785 set on the caster after the first phase; the sum of the energizes read is 74 then 74 + 259. The tooltip of Runic Tattoos: Water 803785 says the increase is $/2;s2 = 10%; the two texts disagree (question Q-p2-1)."
+    },
+    {
+      "spell": 712490,
+      "name": "Icebound Momentum (present just before 12 sec, gone just after)",
+      "kind": "metric_delta",
+      "variant": "expires",
+      "label_suffix": "expires",
+      "quote": "Stacks up to $u times and lasts $d.",
+      "trigger_spell": 712490,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 712490,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 11000,
+      "expiry_wait_ms": 1800,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10800,
+          11450
+        ],
+        "expired": [
+          12500,
+          13250
+        ]
+      },
+      "void_on_cast_failure": true,
+      "dummy_distance": 5,
+      "observe_source": "712490 Icebound Momentum DurationIndex 29 = 12000 ms ($d). A real cast of the aura spell at the dummy (as in stack_cap): the aura is read present about 11050 ms after the cast and gone about 12900 ms after it, windows in game time [10800, 11450] and [12500, 13250] (G-19 band around 12000: 5% = 600 ms); 0 before the cast."
+    },
+    {
+      "spell": 653266,
+      "name": "Ice Engraving (the slow is present just before 8 sec, gone just after)",
+      "kind": "metric_delta",
+      "variant": "slow_expires",
+      "label_suffix": "slow_expires",
+      "quote": "and reduce the target's movement speed by ${0-$653231m1}% for $653231d.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653231,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7400,
+      "void_on_cast_failure": true,
+      "observe_source": "653231 DurationIndex 31 = 8000 ms ($653231d). The slow is applied by the Ice Engraving payload hit (653217 cast at the dummy with the Ice Engraving aura 653266 held, as in slow_duration): present about 7450 ms after the cast, gone about 8550 ms after it, windows in game time [7200, 7650] and [8300, 8850] (5% of 8000 = 400 ms).",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1100,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7200,
+          7650
+        ],
+        "expired": [
+          8300,
+          8850
+        ]
+      },
+      "expire_ms": 500
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune (the stun is present just before 4 sec, gone just after)",
+      "kind": "metric_delta",
+      "variant": "stun_expires",
+      "label_suffix": "stun_expires",
+      "quote": "Unleash a frost rune at an enemy, stunning them for $d.",
+      "trigger_spell": 524930,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 524930,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 3700,
+      "expiry_wait_ms": 400,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          3600,
+          3850
+        ],
+        "expired": [
+          4100,
+          4450
+        ]
+      },
+      "void_on_cast_failure": true,
+      "dummy_distance": 8,
+      "observe_source": "524930 Ice Rune DurationIndex 35 = 4000 ms ($d); the cast requires a Frozen target (cast_gate frozen_gate), so Frost Nova's root aura 122 is set on the dummy by the caster in both phases (the existing considered_frozen entry freezes the target with the same spell). The stun aura 524930 is read present about 3750 ms after the cast and gone about 4250 ms after it, windows in game time [3600, 3850] and [4100, 4450] (5% of 4000 = 200 ms); 0 before the cast."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_target_item": 2529,
+      "cast_in_before": false,
+      "target": "caster",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 653223,
+      "trigger_spell": 653222,
+      "quote": "Increases your melee, ranged, and spell casting speed by $s3%.",
+      "name": "Air Engraving (casting speed increased by 10%)",
+      "variant": "cast_speed",
+      "label_suffix": "cast_speed",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.909091,
+      "tolerance": 0.001,
+      "observe_source": "653223 Effect[2] aura 349 (melee, ranged and spell speed), BasePoints 9 + 1 = 10% ($s3). The engraving cast (653222 on the worn main-hand weapon) puts the aura 653223 on the caster (grants_engraving); the caster's cast speed multiplier reads 1 / 1.10 = 0.909091 after it, 1.0 before (the form the Blood Mage haste entries use)."
+    },
+    {
+      "kind": "metric_delta",
+      "cast_in_before": false,
+      "target": "dummy",
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 653223,
+      "trigger_spell": 502834,
+      "quote": "Increases your melee, ranged, and spell casting speed by $s3%.",
+      "name": "Air Engraving (the aura alone raises casting speed by 10%)",
+      "variant": "cast_speed_aura",
+      "label_suffix": "cast_speed_aura",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.909091,
+      "tolerance": 0.001,
+      "observe_source": "653223 Effect[2] (aura 349, rewritten to melee and ranged haste by ApplyAirEngravingHaste in the C++ spell corrections) BasePoints 9 + 1 = 10% ($s3). The aura set on the caster for the second phase only, then one real Elemental Burst: the caster's cast speed multiplier reads 1 / 1.10 = 0.909091 (1.0 in the first phase). Control for cast_speed, which reaches the aura through the real engraving cast and reads 1 / 1.21.",
+      "learn": [
+        502834
+      ],
+      "dummy_distance": 10,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
