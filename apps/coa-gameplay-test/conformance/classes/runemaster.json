@@ -698,6 +698,340 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "807505 Effect[1] aura 333 ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 2 (+3%, $s2); spell_hit_chance reads the gain in the hit chance (0 control)."
+    },
+    {
+      "spell": 520090,
+      "name": "Frost Glyph (Thaumaturgy unleashes 431 Frost damage)",
+      "kind": "metric_delta",
+      "variant": "unleash_thaum",
+      "label_suffix": "unleash_thaum",
+      "quote": "Unleash: Deals ${$520096m1*$<scalingbp>} Frost Damage",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520096,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 478.5,
+      "after_at_least": 477.5,
+      "after_at_most": 479.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520096 Effect[0] SCHOOL_DAMAGE BasePoints 436 (+1 = 437), DieSides 1; the glyph payload script (AscensionRunemasterGlyphs.cpp spell_ascension_runemaster_glyph_payload) sets it to int(437 x scalingbp(60) 0.98743) = 431 (tooltip 437 x 0.98743 = 431.51). One real Thaumaturgy 804550 at the dummy with Frost Glyph 520090 set by the harness as a precondition fixture in the after arm only (the real grant is proven by the eb_grants entries); control arm: the same Thaumaturgy without a Glyph reads 0 of 520096. 823764 (no partial resist) and 984954 (no spell crit) on the caster in both arms. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane)."
+    },
+    {
+      "spell": 92152,
+      "name": "Frost Glyph (Glyphic Ruin unleashes it too)",
+      "kind": "metric_delta",
+      "variant": "unleash_ruin",
+      "label_suffix": "unleash_ruin",
+      "quote": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520096,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 478.5,
+      "after_at_least": 477.5,
+      "after_at_most": 479.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520096 Effect[0] SCHOOL_DAMAGE BasePoints 436 (+1 = 437), DieSides 1; the glyph payload script (AscensionRunemasterGlyphs.cpp spell_ascension_runemaster_glyph_payload) sets it to int(437 x scalingbp(60) 0.98743) = 431 (tooltip 437 x 0.98743 = 431.51). One real Thaumaturgy 804550 at the dummy with Frost Glyph 520090 set by the harness as a precondition fixture in the after arm only (the real grant is proven by the eb_grants entries); control arm: the same Thaumaturgy without a Glyph reads 0 of 520096. 823764 (no partial resist) and 984954 (no spell crit) on the caster in both arms. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane). Glyphic Ruin 801179 (cast time 2500 ms) is the releaser here."
+    },
+    {
+      "spell": 520090,
+      "name": "Frost Glyph (slow -31%)",
+      "kind": "metric_delta",
+      "variant": "unleash_slow",
+      "label_suffix": "unleash_slow",
+      "quote": "and slows movement speed by $520110s1% for $520110d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520110,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": -30.0,
+      "after_at_least": -30.5,
+      "after_at_most": -29.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520110 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -31 with one die side, so the stored amount is -30 and $520110s1 shows 30%; the aura amount is read on the dummy after the Frost Glyph unleash, 0 in the control arm without a Glyph.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 520090,
+      "name": "Frost Glyph (slow lasts 4 sec)",
+      "kind": "metric_delta",
+      "variant": "unleash_slow_duration",
+      "label_suffix": "unleash_slow_duration",
+      "quote": "and slows movement speed by $520110s1% for $520110d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 520110
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 3800.0,
+      "after_at_least": 3500,
+      "after_at_most": 4100,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520110 DurationIndex 35 = 4000 ms (SpellDuration); the remaining time of the slow on the dummy read right after the unleash is under 4000 and above 3500; control without a Glyph reads 0.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph (unleash direct damage, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "unleash_direct",
+      "label_suffix": "unleash_direct",
+      "quote": "Unleash: Deals ${$520097m1*$<scalingbp>+$spfi*0.35} Fire Damage",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 273.0,
+      "after_at_least": 272.5,
+      "after_at_most": 273.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[0] SCHOOL_DAMAGE BasePoints 249 (+1 = 250) scaled by the payload script to int(250 x 0.98743) = 246 (tooltip 246.86); the tooltip adds $spfi*0.35. Real Thaumaturgy at the dummy with Flame Glyph 520091 set by the harness in the after arm; read before the first 2000 ms tick of the periodic part, control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane)."
+    },
+    {
+      "spell": 520092,
+      "name": "Arcane Glyph (unleash damage, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "unleash_direct",
+      "label_suffix": "unleash_direct",
+      "quote": "Unleash: Deals ${$520098m1*$<scalingbp>+$spa*0.18} Arcane Damage to enemies near the primary target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 301.5,
+      "after_at_least": 300.5,
+      "after_at_most": 302.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520098 Effect[0] SCHOOL_DAMAGE BasePoints 275 (+1 = 276) scaled by the payload script to int(276 x 0.98743) = 272 (tooltip 272.53), TargetA enemy, TargetB area enemy radius index 13; the tooltip adds $spa*0.18. Real Thaumaturgy at the dummy with Arcane Glyph 520092 set by the harness in the after arm; the primary target dummy is read; control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane)."
+    },
+    {
+      "spell": 520092,
+      "name": "Arcane Glyph (unleash damage at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "unleash_direct_sp",
+      "label_suffix": "unleash_direct_sp",
+      "quote": "Unleash: Deals ${$520098m1*$<scalingbp>+$spa*0.18} Arcane Damage to enemies near the primary target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 4298.0,
+      "after_at_least": 4290,
+      "after_at_most": 4306,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520098 Effect[0] SCHOOL_DAMAGE BasePoints 275 (+1 = 276) scaled by the payload script to int(276 x 0.98743) = 272 (tooltip 272.53), TargetA enemy, TargetB area enemy radius index 13; the tooltip adds $spa*0.18. Real Thaumaturgy at the dummy with Arcane Glyph 520092 set by the harness in the after arm; the primary target dummy is read; control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane). Spell power 20000 (spell power arm): 301.9 + 0.18 x 1.110 x 20000 = 4297.9.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
     }
   ],
   "player_observations": [],
