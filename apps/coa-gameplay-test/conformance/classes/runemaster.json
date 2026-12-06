@@ -16631,6 +16631,167 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "807826 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 19 + DieSides 1 = 20 ($807826s3), 5 s ($807826d). The caster's run speed rate with the marker 808089: Elemental Burst 502838 at the dummy without the sigil reads 1.0; after one sigil cast and the Burst hit it reads 1.2 (read about 800 ms after the hit, well inside the 5 s)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502827,
+      "wait_ms": 300,
+      "expire_ms": 16500,
+      "spell": 806698,
+      "name": "Eternal Magic (the client is told all 3 Runeblade charges are back after Primordial Blast)",
+      "variant": "charges_restored",
+      "label_suffix": "charges_restored",
+      "quote": "and it now refreshes $800192s1 charges of Runeblade.",
+      "cast_in_before": true,
+      "learn": [
+        573447,
+        502827
+      ],
+      "setup_casts": [
+        573447,
+        573447,
+        573447
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1000,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 2501,
+        "index": 2
+      },
+      "before_expected": 3,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          806698,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Eternal Magic 806698 tooltip: 'it now refreshes $800192s1 charges of Runeblade' (800192 Effect[0] SPELL_EFFECT_ASCENSION_RESTORE_SPELL_CHARGES, BasePoints 2 + 1 = 3, MiscValue 110). Runeblade 573447 has 3 charges (SpellCharges category 110, MaxCharges 3, RecoveryTime 5000 ms). Three Runeblades are cast in both phases (every charge spent), then Primordial Blast 502827 at the dummy. Every charge change sends the client SMSG_SET_SPELL_CHARGES (0x09C5 = 2501: u32 category, u32 remaining ms, u32 missing charges; Player::SendSpellChargeState). The last such packet's third word is the missing count: 3 after the three casts and no restore (control, read 300 ms after the blast, before the first 5000 ms recovery), 0 after the blast restores them (Eternal Magic set on the caster for the second phase only, the aura AscensionRunemasterSecondary.cpp:168 reads). The packet is an event the client receives, not a stored value; the amount is the restored count, so a refresh of 1 or 2 would read 2 or 1."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502827,
+      "wait_ms": 300,
+      "expire_ms": 11500,
+      "spell": 92154,
+      "name": "Riftblade (Primordial Blast restores exactly one Runeblade charge, as the client is told)",
+      "variant": "pb_charge_packet",
+      "label_suffix": "pb_charge_packet",
+      "quote": "now refresh a charge of Runeblade",
+      "cast_in_before": true,
+      "learn": [
+        573447,
+        502827
+      ],
+      "setup_casts": [
+        573447,
+        573447
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1000,
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 2501,
+        "index": 2
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          92154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Riftblade 92154 tooltip: 'Your Primordial Blast and Smolder now refresh a charge of Runeblade.' Runeblade 573447 has 3 charges (category 110, 5000 ms recovery). Two Runeblades are cast in both phases (2 charges spent), then Primordial Blast at the dummy. The client is sent SMSG_SET_SPELL_CHARGES (2501: category, remaining ms, missing charges) at each charge change; the last packet's third word is the missing count read 300 ms after the cast: 2 without Riftblade, 1 with it (exactly one charge back; Riftblade 92154 is an aura read by AscensionRunemasterSecondary.cpp:167, set on the caster for the second phase only)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502628,
+      "wait_ms": 300,
+      "expire_ms": 11500,
+      "spell": 92154,
+      "name": "Riftblade (Smolder restores exactly one Runeblade charge, as the client is told)",
+      "variant": "smolder_charge_packet",
+      "label_suffix": "smolder_charge_packet",
+      "quote": "now refresh a charge of Runeblade",
+      "cast_in_before": true,
+      "learn": [
+        573447,
+        502628
+      ],
+      "setup_casts": [
+        573447,
+        573447
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1000,
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 2501,
+        "index": 2
+      },
+      "before_expected": 2,
+      "expected": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "after_auras": [
+        [
+          92154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Riftblade 92154 tooltip: 'Your Primordial Blast and Smolder now refresh a charge of Runeblade.' Runeblade 573447 has 3 charges (category 110, 5000 ms recovery). Two Runeblades are cast in both phases (2 charges spent), then Smolder at the dummy. The client is sent SMSG_SET_SPELL_CHARGES (2501: category, remaining ms, missing charges) at each charge change; the last packet's third word is the missing count read 300 ms after the cast: 2 without Riftblade, 1 with it (exactly one charge back; Riftblade 92154 is an aura read by AscensionRunemasterSecondary.cpp:167, set on the caster for the second phase only)."
     }
   ],
   "player_observations": [],
