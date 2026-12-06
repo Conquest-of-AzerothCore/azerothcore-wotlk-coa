@@ -9668,174 +9668,6 @@
       "observe_source": "Leyborn 705609 Effect[0] flat SPELLMOD_CHARGES (misc 4) BasePoints 1 + 1 = +2 on family 38 mask 0x100000 = Marked: Runic Brand 712323 (ProcCharges 1 with 3 after the talent; runemaster-leyborn regression). The mark is cast directly at the dummy as the Runic Brand trigger does, then four Runeblades 573447 (1100 ms apart, the fourth 6500 ms after so a charge has recharged; mana set to 1480 before each, hit/expertise fixture 984948) in both phases; Runic Explosion 712324 is counted on the caster. Without the talent the mark spends its one charge on the first Runeblade (1 Runic Explosion for 4 Runeblades), with it on the first three, the fourth does not explode (the count is cumulative over the scenario: 1 from the control phase plus 3 = 4, a fourth explosion would read 5)."
     },
     {
-      "spell": 801096,
-      "name": "Ley Power (Harvested Ley Energy stacks cap at 10 with twelve enemies in the radius)",
-      "kind": "metric_delta",
-      "variant": "cap_stacks",
-      "label_suffix": "cap_stacks",
-      "quote": "up to 100%,",
-      "void_on_cast_failure": true,
-      "tolerance": 0,
-      "expire_ms": 500,
-      "cast_power": 1480,
-      "trigger_spell": 801096,
-      "target": "dummy",
-      "cast_in_before": false,
-      "measure_actor": "caster",
-      "dummy_distance": 3,
-      "area_dummies": [
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-      ],
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 803258
-      },
-      "before_expected": 0,
-      "expected": 10,
-      "wait_ms": 1500,
-      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Twelve enemies stand within 14 yd of the caster (the dummy and eleven copies, the most the harness admits), so twelve applications meet the 10-stack cap: 10 stacks of 10% = 100%, not 12."
-    },
-    {
-      "spell": 801096,
-      "name": "Ley Power (a Runeblade grants one Harnessed Leylines)",
-      "kind": "metric_delta",
-      "variant": "ability_grant",
-      "label_suffix": "ability_grant",
-      "quote": "While active, melee attacks and abilities grant you",
-      "void_on_cast_failure": true,
-      "tolerance": 0,
-      "expire_ms": 500,
-      "cast_power": 1480,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 804316
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "wait_ms": 1500,
-      "target": "dummy",
-      "learn": [
-        573447
-      ],
-      "trigger_spell": 573447,
-      "measure_actor": "caster",
-      "setup_casts": [
-        801096
-      ],
-      "setup_cast_targets": [
-        "caster"
-      ],
-      "setup_only_after": true,
-      "setup_wait_ms": 1500,
-      "phase_auras": [
-        [
-          984948,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Ley Power is cast as a treatment-only setup, then Runeblade 573447 (DmgClass melee) is cast at the dummy: 0 stacks without Ley Power, 1 with."
-    },
-    {
-      "spell": 801096,
-      "name": "Ley Power (melee auto attacks grant Harnessed Leylines)",
-      "kind": "metric_delta",
-      "variant": "melee_grant",
-      "label_suffix": "melee_grant",
-      "quote": "While active, melee attacks and abilities grant you",
-      "void_on_cast_failure": true,
-      "tolerance": 0,
-      "expire_ms": 500,
-      "cast_power": 1480,
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 804316
-      },
-      "before_expected": 0,
-      "expected": 2,
-      "wait_ms": 300,
-      "target": "dummy",
-      "trigger_spell": 573447,
-      "measure_actor": "caster",
-      "gate_spell": 801096,
-      "gate_cast": true,
-      "attack_swings": 1,
-      "phase_auras": [
-        [
-          984948,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Auto attacks at the dummy for one reference swing interval (Engravement weapon set: main hand and off hand, one swing each, hit/expertise fixture 984948 so both land), Ley Power cast between the phases: one stack per landed swing, 0 before and 2 after."
-    },
-    {
-      "spell": 801096,
-      "name": "Ley Power (a second Harnessed Leylines does not refresh the duration)",
-      "kind": "metric_delta",
-      "variant": "duration_kept",
-      "label_suffix": "duration_kept",
-      "quote": "grant you Harnessed Leylines",
-      "void_on_cast_failure": true,
-      "tolerance": 1200,
-      "expire_ms": 500,
-      "cast_power": 1480,
-      "metric": "aura_duration_ms",
-      "fields": {
-        "spell": 804316
-      },
-      "before_expected": 0,
-      "expected": 6500,
-      "wait_ms": 500,
-      "after_trigger_casts": [
-        {
-          "spell": 573447,
-          "target": "dummy",
-          "delay_ms": 8000,
-          "in_before": true,
-          "set_power": {
-            "power": 0,
-            "value": 1480
-          }
-        }
-      ],
-      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Claim 299 \"Additional applications do not refresh the effect.\" is the tooltip line of Harnessed Leylines 804316 (embedded in 801096 by @s:804316:0@, so the quote names the embedding sentence). The first Runeblade grants stack 1 (15000 ms); a second Runeblade 8000 ms later grants stack 2 and the duration read 500 ms after it is about 15000 - 8000 - 500 = 6500 ms (a refresh would read about 15000).",
-      "target": "dummy",
-      "learn": [
-        573447
-      ],
-      "trigger_spell": 573447,
-      "measure_actor": "caster",
-      "setup_casts": [
-        801096
-      ],
-      "setup_cast_targets": [
-        "caster"
-      ],
-      "setup_only_after": true,
-      "setup_wait_ms": 1500,
-      "phase_auras": [
-        [
-          984948,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
       "spell": 705618,
       "name": "Elemental Carvings (Water Carving restores 72 mana a second for 6 seconds)",
       "kind": "metric_delta",
@@ -12417,6 +12249,282 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Expansive Engraver 807496 (Effect[0..2] SPELL_AURA_DUMMY, BasePoints 29 / 59 / 29; no script or SQL names 807496) Earth text: \"While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit, plus an additional 10% for each subsequent target.\" Weapon Engraving: Earth damage 653272 (TARGET_UNIT_DEST_AREA_ENEMY around the primary, family 38 mask1 0x20000) is cast directly at the dummy with one enemy 5 yd beside it (area1); Air Engraving 653223 held as a phase aura; crits suppressed (34640 amounts -100000) and misses prevented (803393), spell penetration 823764, phase_since isolates the single hit of each phase (Elemental Berserker 706338 shape). Air Engraving 653223 is not held: the first target takes the unchanged damage (ratio 1.00)."
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (Harvested Ley Energy stacks cap at 10 with twelve enemies in the radius)",
+      "kind": "metric_delta",
+      "variant": "cap_stacks",
+      "label_suffix": "cap_stacks",
+      "quote": "up to 100%,",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "trigger_spell": 801096,
+      "target": "dummy",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "dummy_distance": 3,
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803258
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 1500,
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Twelve enemies stand within 14 yd of the caster (the dummy and eleven copies, the most the harness admits), so twelve applications meet the 10-stack cap: 10 stacks of 10% = 100%, not 12."
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (a Runeblade grants one Harnessed Leylines)",
+      "kind": "metric_delta",
+      "variant": "ability_grant",
+      "label_suffix": "ability_grant",
+      "quote": "While active, melee attacks and abilities grant you",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801096
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Ley Power is cast as a treatment-only setup, then Runeblade 573447 (DmgClass melee) is cast at the dummy: 0 stacks without Ley Power, 1 with."
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (melee auto attacks grant Harnessed Leylines)",
+      "kind": "metric_delta",
+      "variant": "melee_grant",
+      "label_suffix": "melee_grant",
+      "quote": "While active, melee attacks and abilities grant you",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 300,
+      "target": "dummy",
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "gate_spell": 801096,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Auto attacks at the dummy for one reference swing interval (Engravement weapon set: main hand and off hand, one swing each, hit/expertise fixture 984948 so both land), Ley Power cast between the phases: one stack per landed swing, 0 before and 2 after."
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (a second Harnessed Leylines does not refresh the duration)",
+      "kind": "metric_delta",
+      "variant": "duration_kept",
+      "label_suffix": "duration_kept",
+      "quote": "grant you Harnessed Leylines",
+      "void_on_cast_failure": true,
+      "tolerance": 1200,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 6500,
+      "wait_ms": 500,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 8000,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Claim 299 \"Additional applications do not refresh the effect.\" is the tooltip line of Harnessed Leylines 804316 (embedded in 801096 by @s:804316:0@, so the quote names the embedding sentence). The first Runeblade grants stack 1 (15000 ms); a second Runeblade 8000 ms later grants stack 2 and the duration read 500 ms after it is about 15000 - 8000 - 500 = 6500 ms (a refresh would read about 15000).",
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801096
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (Harnessed Leylines is still up 13 seconds after its first application)",
+      "kind": "metric_delta",
+      "variant": "kept_present",
+      "label_suffix": "kept_present",
+      "quote": "grant you Harnessed Leylines",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 8000,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Claim 299 \"Additional applications do not refresh the effect.\" is the tooltip line of Harnessed Leylines 804316 (embedded in 801096). First Runeblade grants stack 1 (15000 ms), a second 8000 ms later grants stack 2, read 5000 ms after it (about 13.1 s after the first): aura held, 0 without Ley Power.",
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801096
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (a second Harnessed Leylines does not keep it past the first application's 15 seconds)",
+      "kind": "metric_delta",
+      "variant": "kept_expired",
+      "label_suffix": "kept_expired",
+      "quote": "grant you Harnessed Leylines",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 7600,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 8000,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). As kept_present, read 7600 ms after the second Runeblade (about 15.7 s after the first): the 15000 ms aura has ended (a refresh by the second application would hold it to about 23 s); kept_present shows the aura was held at 13.1 s in the same shape.",
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801096
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
