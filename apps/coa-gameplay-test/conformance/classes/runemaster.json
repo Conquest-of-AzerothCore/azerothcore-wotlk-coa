@@ -9523,6 +9523,79 @@
       "wait_ms": 2000,
       "tolerance": 50,
       "observe_source": "560540 Effect[0] aura 192 +10% and Elune's Blessing 300876 Effect[0] aura 192 +10% are both in spell_group 2000182 (stack_rule 3 EXCLUSIVE_SAME_EFFECT): the median main-hand swing interval with both learned equals the interval with the stronger one alone (shape of Witch Hunter Monster Hunting 300872), not the stacked +21%."
+    },
+    {
+      "spell": 705609,
+      "name": "Leyborn (Marked: Runic Brand explodes on three Runeblades)",
+      "kind": "metric_delta",
+      "variant": "three_explosions",
+      "label_suffix": "three_explosions",
+      "quote": "now stacks 3 times.",
+      "trigger_spell": 712323,
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 6500,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712324
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Leyborn 705609 Effect[0] flat SPELLMOD_CHARGES (misc 4) BasePoints 1 + 1 = +2 on family 38 mask 0x100000 = Marked: Runic Brand 712323 (ProcCharges 1 with 3 after the talent; runemaster-leyborn regression). The mark is cast directly at the dummy as the Runic Brand trigger does, then four Runeblades 573447 (1100 ms apart, the fourth 6500 ms after so a charge has recharged; mana set to 1480 before each, hit/expertise fixture 984948) in both phases; Runic Explosion 712324 is counted on the caster. Without the talent the mark spends its one charge on the first Runeblade (1 Runic Explosion for 4 Runeblades), with it on the first three, the fourth does not explode (the count is cumulative over the scenario: 1 from the control phase plus 3 = 4, a fourth explosion would read 5)."
     }
   ],
   "player_observations": [],
