@@ -25,6 +25,7 @@ protected:
 private:
     uint32 ObjectSlot(std::size_t index) const { return BG_WS_OBJECT_MAX + uint32(index); }
     void SpawnObjectsOfKind(Ctf::ObjectKind kind, uint32 respawnTime);
+    void AddStandFlags();
     void CaptureFlagsAtStands();
 
     Ctf::MapData const* _data;

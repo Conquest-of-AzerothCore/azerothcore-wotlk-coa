@@ -68,21 +68,6 @@ bool BattlegroundCTF::SetupBattleground()
     _honorEndKills = weekend ? 4 : 2;
     _reputationCapture = 0;
 
-    for (TeamId team : {TEAM_ALLIANCE, TEAM_HORDE})
-    {
-        Position const& stand = _data->FlagStands[team];
-        float const o = stand.GetOrientation();
-        uint32 const slot = team == TEAM_ALLIANCE ? BG_WS_OBJECT_A_FLAG : BG_WS_OBJECT_H_FLAG;
-        uint32 const entry = team == TEAM_ALLIANCE ? BG_OBJECT_A_FLAG_WS_ENTRY : BG_OBJECT_H_FLAG_WS_ENTRY;
-        if (!AddObject(slot, entry, stand.GetPositionX(), stand.GetPositionY(), stand.GetPositionZ(), o, 0.0f, 0.0f,
-            std::sin(o / 2.0f), std::cos(o / 2.0f), RESPAWN_IMMEDIATELY))
-        {
-            LOG_ERROR("sql.sql", "BattlegroundCTF {}: failed to spawn a flag, battleground not created.",
-                uint32(_data->TypeId));
-            return false;
-        }
-    }
-
     for (std::size_t i = 0; i < _data->Objects.size(); ++i)
     {
         Ctf::ObjectSpawn const& spawn = _data->Objects[i];
@@ -128,6 +113,21 @@ void BattlegroundCTF::SpawnObjectsOfKind(Ctf::ObjectKind kind, uint32 respawnTim
             SpawnBGObject(ObjectSlot(i), respawnTime);
 }
 
+void BattlegroundCTF::AddStandFlags()
+{
+    for (TeamId team : {TEAM_ALLIANCE, TEAM_HORDE})
+    {
+        Position const& stand = _data->FlagStands[team];
+        float const o = stand.GetOrientation();
+        uint32 const slot = team == TEAM_ALLIANCE ? BG_WS_OBJECT_A_FLAG : BG_WS_OBJECT_H_FLAG;
+        uint32 const entry = team == TEAM_ALLIANCE ? BG_OBJECT_A_FLAG_WS_ENTRY : BG_OBJECT_H_FLAG_WS_ENTRY;
+        if (!AddObject(slot, entry, stand.GetPositionX(), stand.GetPositionY(), stand.GetPositionZ(), o, 0.0f, 0.0f,
+            std::sin(o / 2.0f), std::cos(o / 2.0f), RESPAWN_IMMEDIATELY))
+            LOG_ERROR("bg.battleground", "BattlegroundCTF {}: failed to spawn the {} flag.", uint32(_data->TypeId),
+                team == TEAM_ALLIANCE ? "Alliance" : "Horde");
+    }
+}
+
 void BattlegroundCTF::StartingEventCloseDoors()
 {
     for (std::size_t i = 0; i < _data->Objects.size(); ++i)
@@ -139,8 +139,6 @@ void BattlegroundCTF::StartingEventCloseDoors()
         SpawnBGObject(ObjectSlot(i), RESPAWN_IMMEDIATELY);
     }
 
-    SpawnBGObject(BG_WS_OBJECT_A_FLAG, RESPAWN_ONE_DAY);
-    SpawnBGObject(BG_WS_OBJECT_H_FLAG, RESPAWN_ONE_DAY);
     SpawnObjectsOfKind(Ctf::ObjectKind::Buff, RESPAWN_ONE_DAY);
 }
 
@@ -150,8 +148,7 @@ void BattlegroundCTF::StartingEventOpenDoors()
         if (_data->Objects[i].Kind == Ctf::ObjectKind::Gate)
             DoorOpen(ObjectSlot(i));
 
-    SpawnBGObject(BG_WS_OBJECT_A_FLAG, RESPAWN_IMMEDIATELY);
-    SpawnBGObject(BG_WS_OBJECT_H_FLAG, RESPAWN_IMMEDIATELY);
+    AddStandFlags();
     SpawnObjectsOfKind(Ctf::ObjectKind::Buff, RESPAWN_IMMEDIATELY);
 
     UpdateWorldState(WORLD_STATE_BATTLEGROUND_WS_STATE_TIMER_ACTIVE, 1);
