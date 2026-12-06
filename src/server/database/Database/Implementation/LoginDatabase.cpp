@@ -47,6 +47,29 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "UPDATE raf_recruit_claims SET delivered_at = UNIX_TIMESTAMP() "
         "WHERE claim_id = ? AND delivered_at IS NULL", CONNECTION_SYNCH);
 
+    // Unused hash slots are bound to 32 zero bytes, which never match a stored hash.
+    PrepareStatement(LOGIN_SEL_HWID_BANNED_MATCH,
+        "SELECT kind, hash FROM hwid_banned WHERE active = 1 AND (unbandate = bandate OR unbandate > UNIX_TIMESTAMP()) "
+        "AND hash IN (?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_INS_HWID_BANNED,
+        "INSERT IGNORE INTO hwid_banned (kind, hash, account_id, bandate, unbandate, bannedby, banreason, active) "
+        "VALUES (?, ?, ?, UNIX_TIMESTAMP(), UNIX_TIMESTAMP() + ?, ?, ?, 1)", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_INS_ACCOUNT_HWID,
+        "INSERT INTO account_hwid (account_id, kind, hash, first_seen, last_seen) VALUES (?, ?, ?, ?, ?) "
+        "ON DUPLICATE KEY UPDATE last_seen = VALUES(last_seen)", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_REP_ACCOUNT_HWID_SESSION,
+        "REPLACE INTO account_hwid_session (account_id, login_time, hashes) VALUES (?, ?, ?)", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_SESSION,
+        "SELECT login_time, hashes FROM account_hwid_session WHERE account_id = ?", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_LATEST,
+        "SELECT kind, hash FROM (SELECT kind, hash, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY last_seen DESC) AS newest "
+        "FROM account_hwid WHERE account_id = ? AND last_seen >= UNIX_TIMESTAMP() - ?) AS ranked WHERE newest = 1", CONNECTION_SYNCH);
+    PrepareStatement(LOGIN_SEL_HWID_ACCOUNT_COUNT,
+        "SELECT COUNT(DISTINCT account_id) FROM account_hwid WHERE hash = ?", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_UPD_HWID_UNBAN, "UPDATE hwid_banned SET active = 0 WHERE account_id = ? AND active = 1", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_UPD_EXPIRED_HWID_BANS,
+        "UPDATE hwid_banned SET active = 0 WHERE active = 1 AND unbandate <> bandate AND unbandate <= UNIX_TIMESTAMP()", CONNECTION_ASYNC);
+
     // COUNT always returns a row: a failed read must not prove an ID absent.
     PrepareStatement(LOGIN_SEL_FRESH_CHECK_ACCOUNT_COUNT, "SELECT COUNT(*) FROM account WHERE id = ?", CONNECTION_SYNCH);
 

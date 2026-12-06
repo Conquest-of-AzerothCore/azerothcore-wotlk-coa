@@ -433,6 +433,32 @@ Network.EnableProxyProtocol = 0
 Network.UseSocketActivation = 0
 
 #
+#    HWID.Enabled
+#        Description: Re-check the hardware IDs of the latest authserver login against the hardware ID
+#                     ban list when a player connects to the realm.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+HWID.Enabled = 1
+
+#
+#    HWID.MatchThreshold
+#        Description: Number of sent hardware IDs that must match active bans for the connection to be
+#                     refused. A client that sent only one usable component is refused when it matches.
+#        Important:   Values below 1 are treated as 1. Keep equal to the authserver value.
+#        Default:     2
+
+HWID.MatchThreshold = 2
+
+#
+#    HWID.BanLookbackDays
+#        Description: ".ban hwid" bans the newest hardware ID of each kind that the account sent within
+#                     this many days.
+#        Default:     30
+
+HWID.BanLookbackDays = 30
+
+#
 ###################################################################################################
 
 ###################################################################################################
