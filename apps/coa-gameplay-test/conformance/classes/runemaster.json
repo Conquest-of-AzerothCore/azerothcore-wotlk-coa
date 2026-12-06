@@ -15050,6 +15050,63 @@
       "void_on_cast_failure": true,
       "observe_source": "653265 Effect[0] SPELL_EFFECT_ENCHANT_ITEM_TEMPORARY (54) MiscValue 1006, Targets 0 (the item the cast is aimed at), CastingTimeIndex 1 (instant) (Spell.dbc). A real cast of 653265 at the worn main-hand Riftblade 2529 (default weapon set) through trigger_target_item (ADR 1541); the before phase does not cast. Duration: the item enchant duration read waits for lane T-13. The enchant 1006 carries the equip spell 653267 (the Arcane Engraving aura proven in lot E p12-p15), so aura 653267 on the caster reads 0 before and 1 after.",
       "trigger_target_item": 2529
+    },
+    {
+      "spell": 803225,
+      "name": "Frigid Fusion (deals the accumulated 20% as Frost damage after the duration)",
+      "kind": "metric_delta",
+      "variant": "fusion_release",
+      "label_suffix": "fusion_release",
+      "quote": "After the duration, deal it as Frost Damage to the target.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572338,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2536.1,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803225 Frigid Fusion (Spell.dbc): DurationIndex 32 = 6000 ms, Effect[1] aura 69 MiscValueB 20 (the 20% of the Description); AscensionRunemasterBrand.cpp aura_ascension_runemaster_frigid_fusion casts 572338 (Effect[0] SCHOOL_DAMAGE, SchoolMask Frost 16) on expiry. Real Frigid Blast 502858 at the dummy applies the aura; 2500 ms later one real Elemental Burst 502834 lands as the known probe hit inside the 6 s window at 20000 spell power (landed hit expected 12680.6 +-28, the level-60 design of p16: m1 392 + die mean 20 + AP 0.05 x 239 + 0.55 x 20000, times 1.11 for the class tuning aura 887020 e0); 823764 and 984954 on the caster. After 11 s the aura has expired: 572338 deals 20% of the probe = 2536.1 (window +-6). The diag run read 2535 and 2534 against probes of 12677 and 12660: the ratio is 0.2000 (no done factor), and the Frigid Blast hit itself (496-529) is not part of the sum (the aura is applied after its damage). The before arm casts nothing and reads 0.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502858,
+        502834
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 502834,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 2530.1,
+      "after_at_most": 2542.1
     }
   ],
   "player_observations": [],
