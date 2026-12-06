@@ -6468,6 +6468,262 @@
       "trials": 40,
       "void_on_cast_failure": true,
       "expected_source": "503553 Eureka! Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($503553s1), class mask word 0 2147483648 and word 1 2 (Repair Shot and Emergency Heal); the aura is set on the caster before every treatment cast and absent in the control arm; non-critical heals read the ratio of the same spell, so the stated 30% is read directly."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas first tick reaches 12 of 13 allies near the target)",
+      "kind": "metric_delta",
+      "variant": "gas_cap",
+      "label_suffix": "gas_cap",
+      "quote": "to up to $706255i allies within $706255a yards of your target",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "fields": {
+        "spell": 706255
+      },
+      "expected": 12,
+      "ally_arm": {
+        "allies": 13,
+        "sum_all_players": true,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "reach_source": "AscensionTinker.cpp:192-209 Allies() keeps the caster and every unit the caster IsInRaidWith (raid subgroups 2..4 included) that is friendly and inside the 706255 radius, then keeps at most MaxAffectedTargets (12) sorted by health percent; the tooltip states $706255i allies"
+      },
+      "ally_offsets": {
+        "ally": 15,
+        "ally2": 15,
+        "ally3": 15,
+        "ally4": 15,
+        "ally5": 15,
+        "ally6": 15,
+        "ally7": 15,
+        "ally8": 15,
+        "ally9": 15,
+        "ally10": 15,
+        "ally11": 15,
+        "ally12": 15,
+        "ally13": 15
+      },
+      "observe_source": "706255 MaxAffectedTargets 12 ($706255i, Spell.dbc). Thirteen grouped allies, all at 1000 of 5000 health and within 8 yd of one another (they stand on the same point 15 yd from the caster), the caster out of the radius; a forced-critical Zap! 681298 at the first ally; Rejuvenating Gas 706255 is read as present on every player 1200 ms after the cast, summed over the caster and the 13 allies: none before 805306 is learned, 12 after, not 13."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas reaches an ally 7.2 yd from the target)",
+      "kind": "metric_delta",
+      "variant": "gas_radius_in",
+      "label_suffix": "gas_radius_in",
+      "quote": "to up to $706255i allies within $706255a yards of your target",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "ally2",
+      "metric": "aura",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "fields": {
+        "spell": 706255
+      },
+      "expected": 1,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "ally"
+            },
+            "before_expected": 7.2,
+            "expected": 7.2,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 17.2 yd and ally 10 yd along x from the shared spawn, dz 0"
+          },
+          {
+            "actors": [
+              "ally",
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "premise: the engine area test (Nearby, AnyUnitInObjectRangeCheck, IsWithinDist) adds both units' object size, their combat reach 1.5 each, so the edge of the 8 yd radius lies at 8 + 3.0 = 11.0 yd between the two centers"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10,
+        "ally2": 17.2,
+        "ally3": 21.6,
+        "ally4": 20.4
+      },
+      "observe_source": "706255 EffectRadiusIndex 14 = 8 yd ($706255a, SpellRadius RadiusMax 8.0). The Zap! target ally stands 10 yd from the caster and ally2 7.2 yd beyond it on the same line (read by the distance arm), all damaged; the engine area test adds the two combat reaches (read 3.0), so the edge lies at 11.0 yd; a forced-critical Zap! at the first ally; Rejuvenating Gas 706255 on ally2 1200 ms after the cast reads 1."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas reaches an ally 10.4 yd from the target, inside the radius plus reaches)",
+      "kind": "metric_delta",
+      "variant": "gas_radius_edge_in",
+      "label_suffix": "gas_radius_edge_in",
+      "quote": "to up to $706255i allies within $706255a yards of your target",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "ally4",
+      "metric": "aura",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "fields": {
+        "spell": 706255
+      },
+      "expected": 1,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally4"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "ally"
+            },
+            "before_expected": 10.4,
+            "expected": 10.4,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally4 20.4 yd and ally 10 yd along x from the shared spawn, dz 0"
+          },
+          {
+            "actors": [
+              "ally",
+              "ally4"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "premise: the engine area test (Nearby, AnyUnitInObjectRangeCheck, IsWithinDist) adds both units' object size, their combat reach 1.5 each, so the edge of the 8 yd radius lies at 8 + 3.0 = 11.0 yd between the two centers"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10,
+        "ally2": 17.2,
+        "ally3": 21.6,
+        "ally4": 20.4
+      },
+      "observe_source": "706255 EffectRadiusIndex 14 = 8 yd ($706255a, SpellRadius RadiusMax 8.0). The Zap! target ally stands 10 yd from the caster and ally4 10.4 yd beyond it on the same line (read by the distance arm), all damaged; the engine area test adds the two combat reaches (read 3.0), so the edge lies at 11.0 yd; a forced-critical Zap! at the first ally; Rejuvenating Gas 706255 on ally4 1200 ms after the cast reads 1."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas does not reach an ally 11.6 yd from the target)",
+      "kind": "metric_delta",
+      "variant": "gas_radius_out",
+      "label_suffix": "gas_radius_out",
+      "quote": "to up to $706255i allies within $706255a yards of your target",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "ally3",
+      "metric": "aura",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "fields": {
+        "spell": 706255
+      },
+      "expected": 0,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally3"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "ally"
+            },
+            "before_expected": 11.6,
+            "expected": 11.6,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally3 21.6 yd and ally 10 yd along x from the shared spawn, dz 0"
+          },
+          {
+            "actors": [
+              "ally",
+              "ally3"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "premise: the engine area test (Nearby, AnyUnitInObjectRangeCheck, IsWithinDist) adds both units' object size, their combat reach 1.5 each, so the edge of the 8 yd radius lies at 8 + 3.0 = 11.0 yd between the two centers"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10,
+        "ally2": 17.2,
+        "ally3": 21.6,
+        "ally4": 20.4
+      },
+      "observe_source": "706255 EffectRadiusIndex 14 = 8 yd ($706255a, SpellRadius RadiusMax 8.0). The Zap! target ally stands 10 yd from the caster and ally3 11.6 yd beyond it on the same line (read by the distance arm), all damaged; the engine area test adds the two combat reaches (read 3.0), so the edge lies at 11.0 yd; a forced-critical Zap! at the first ally; Rejuvenating Gas 706255 on ally3 1200 ms after the cast reads 0."
     }
   ],
   "player_observations": [],
@@ -6985,6 +7241,22 @@
         "503552 behaviour_hit_ratio next_emergency"
       ],
       "arithmetic": "$503553s1 = 503553 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30 (server DBC set 4e4ed9ba); next_repair reads the Repair Shot heal ratio 1.3008 (bonus +30.08%) and next_emergency the Emergency Heal ratio 1.2992 with the aura set against none, both inside +-2 points; the shot after reads 1.000 and 0.9996"
+    },
+    {
+      "label": "805306 effect_value #0",
+      "checked_by": [
+        "805306 behaviour_metric_delta gas_cap"
+      ],
+      "arithmetic": "$706255i = 706255 MaxAffectedTargets 12 (server DBC set 4e4ed9ba); gas_cap reads Rejuvenating Gas on exactly 12 of 13 grouped damaged allies within the radius of the Zap! target, 0 before 805306 is learned"
+    },
+    {
+      "label": "805306 effect_value #3",
+      "checked_by": [
+        "805306 behaviour_metric_delta gas_radius_in",
+        "805306 behaviour_metric_delta gas_radius_edge_in",
+        "805306 behaviour_metric_delta gas_radius_out"
+      ],
+      "arithmetic": "$706255a = 706255 EffectRadiusIndex 14 = SpellRadius RadiusMax 8.0 yd (server DBC set 4e4ed9ba); the engine area test adds the two units' combat reach (read 1.5 each), so the edge lies at 8 + 3.0 = 11.0 yd between centers: an ally 7.2 yd and one 10.4 yd from the Zap! target hold the aura, one 11.6 yd away does not (distances and reach read in the scenario)"
     }
   ]
 }
