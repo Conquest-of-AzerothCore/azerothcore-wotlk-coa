@@ -3219,6 +3219,158 @@
       "cast_power": 1000,
       "trials": 130,
       "expected_source": "Fracture 803018 (AscensionRunemasterTalentEffects.cpp runemaster_fracture_frozen_critical: hit.crit = true when the target has AURA_STATE_FROZEN). Both arms hold Runeshroud 500288 (the stance Fracture needs) and spell penetration 823764; the control arm casts Fracture at the dummy as it is (natural crit, 99% Wilson upper bound far below 95%), the treatment arm casts Cryobrand 807822 first (a Frost aura 26 root that keeps Runeshroud: its Frost school and MOD_ROOT make the dummy AURA_STATE_FROZEN, SpellInfo.cpp:2374-2378; Frost Nova 122 ends the stealth form before the Fracture cast, 0 landed hits) and must crit 130 of 130 (99% Wilson lower bound 130 / (130 + 2.576^2) = 95.1% >= the 95% G-19 floor). Residual false-pass probability at a true 95% crit chance: 0.95^130 = 1.3e-3 per run, 1.7e-6 per pair."
+    },
+    {
+      "spell": 706674,
+      "name": "Battle Engravings (Ley Lock has no cast time)",
+      "kind": "metric_delta",
+      "variant": "no_cast_time",
+      "label_suffix": "no_cast_time",
+      "quote": "Removes the cast time from Ley Lock, but reduces its duration by 0.5 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 706674,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 800995
+      },
+      "before_expected": 500,
+      "expected": 0,
+      "expected_gain": -500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706674 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CASTING_TIME (MiscValue 10) BasePoints -101 (-100%) on the class mask word 2 0x80000 of Ley Lock 800995 (CastingTimeIndex 3 = 500 ms). The Ley Lock cast time read for the caster before and after 706674 is learned."
+    },
+    {
+      "spell": 706674,
+      "name": "Battle Engravings (Ley Lock lasts 0.5 sec less)",
+      "kind": "metric_delta",
+      "variant": "shorter_lock",
+      "label_suffix": "shorter_lock",
+      "quote": "Removes the cast time from Ley Lock, but reduces its duration by 0.5 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 706674,
+      "target": "caster",
+      "metric": "spell_duration_ms",
+      "fields": {
+        "spell": 800995
+      },
+      "before_expected": 2500,
+      "expected": 2000,
+      "expected_gain": -500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706674 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (MiscValue 1) BasePoints -501 (-500 ms) on Ley Lock 800995 (DurationIndex 66 = 2500 ms). The Ley Lock duration read for the caster before and after 706674 is learned."
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (not active before its delay)",
+      "kind": "metric_delta",
+      "variant": "delay_before",
+      "label_suffix": "delay_before",
+      "quote": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803745
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2100,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1900,
+          2350
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "802631 CastingTimeIndex 16 = 1500 ms, Effect[0] 183 ASCENSION_TRIGGER_SPELL_DELAYED with EffectBasePoints 999 (+1 = 1000 ms, $t1 = 1 sec after the cast ends) triggering 803745 (persistent area aura 27, radius index 8, aura 27 silence); the silence aura 803745 on the dummy at the cast spot is read 2100 ms after the cast starts, inside the 1500 ms cast and the 1000 ms delay (2500 ms): absent."
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (active after its delay)",
+      "kind": "metric_delta",
+      "variant": "delay_after",
+      "label_suffix": "delay_after",
+      "quote": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803745
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2800,
+          3400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "802631 CastingTimeIndex 16 = 1500 ms, Effect[0] 183 ASCENSION_TRIGGER_SPELL_DELAYED with EffectBasePoints 999 (+1 = 1000 ms, $t1 = 1 sec after the cast ends) triggering 803745 (persistent area aura 27, radius index 8, aura 27 silence); the silence aura 803745 on the dummy at the cast spot is read 3000 ms after the cast starts, 500 ms past the end of the delay: present."
+    },
+    {
+      "spell": 706674,
+      "name": "Battle Engravings (Ley Lock is instant)",
+      "kind": "metric_delta",
+      "variant": "instant",
+      "label_suffix": "instant",
+      "quote": "Removes the cast time from Ley Lock, but reduces its duration by 0.5 sec.",
+      "trigger_spell": 800995,
+      "gate_spell": 706674,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Lock 800995 CastingTimeIndex 3 = 500 ms; 706674 Effect[0] aura 108 SPELLMOD_CASTING_TIME -100% on its class mask. The caster casts Ley Lock at the dummy and the casting state is read 250 ms later: casting (1) before 706674 is learned, not casting (0) after."
     }
   ],
   "player_observations": [],
