@@ -14150,43 +14150,6 @@
       "observe_source": "Scrapshielding 806627: the Check case is (damage || healing) && critical && Chance(player,806627,10000) (AscensionTinkerEvents.cpp:134): ProcChance 100 and a 10000 ms timer; the Proc case casts Scrapshield 806628 on the caster (AscensionTinkerEvents.cpp:200). Three Scrap Shots 500549 forced to crit (ranged_crit_rating) at a dummy 20 yd away (Scrap Shot is refused TOO_CLOSE at 5 yd), 5000 ms then 5500 ms apart; the 806628 casts read +0 then +1."
     },
     {
-      "spell": 803074,
-      "name": "Gazlowe's Wisdom (the Shrapnel Mine lasts 60 sec)",
-      "kind": "metric_delta",
-      "variant": "mine_lasts",
-      "label_suffix": "mine_lasts",
-      "quote": "The mine lasts $d.",
-      "trigger_spell": 706647,
-      "gate_timing": "start",
-      "trigger_only_after": true,
-      "target": "caster",
-      "measure_actor": "caster",
-      "metric": "owned_creature_count",
-      "fields": {
-        "entry": 50600
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "tolerance": 0,
-      "wait_ms": 54000,
-      "expire_ms": 500,
-      "expiry_wait_ms": 12000,
-      "after_expiry_expected": 0,
-      "game_time": {
-        "after": [
-          52800,
-          58800
-        ],
-        "expired": [
-          64800,
-          70800
-        ]
-      },
-      "void_on_cast_failure": true,
-      "observe_source": "706647 DurationIndex 3 = 60000 ms (SpellDuration.dbc, $d of the mine text); Effect[1] summons the mine entry 50600: one mine owned at 54 s and none at 66 s; uncast control 0.",
-      "cast_power": 1740
-    },
-    {
       "spell": 504060,
       "name": "Basic Intuition (the aura lasts 10 sec)",
       "kind": "metric_delta",
@@ -14578,6 +14541,778 @@
       "observe_source": "706647 DurationIndex 3 = 60000 ms (SpellDuration.dbc, $d of the mine text); Effect[1] summons the mine entry 50600: one mine owned at 54 s and none at 66 s; uncast control 0.",
       "cast_power": 1740,
       "gate_spell": 803074
+    },
+    {
+      "spell": 704449,
+      "name": "Arclight Core (the Makeshift Dynamite mark lasts 6 sec) (still there at 5640 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "mark_held",
+      "label_suffix": "mark_held",
+      "quote": "Makeshift Dynamite now marks enemies for $524904d.",
+      "trigger_spell": 572888,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 524904
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7964,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          7964,
+          8064
+        ]
+      },
+      "apply_stamp": {
+        "aura": 524904,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          5400,
+          5940
+        ],
+        "source": "524904 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $524904d); Arclight Core 704449 proc-triggers 524904 on the target of a Makeshift Dynamite hit (ProcChance 100); the dummy carries the mark when read 5640 ms after the apply stamp and not 6360 ms after it; uncast control 0. The reading lies 5640 ms after the stamped apply: a held reading from 5400 ms excludes 5400 ms, 10% off"
+      },
+      "observe_source": "524904 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $524904d); Arclight Core 704449 proc-triggers 524904 on the target of a Makeshift Dynamite hit (ProcChance 100); the dummy carries the mark when read 5640 ms after the apply stamp and not 6360 ms after it; uncast control 0.",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        572888
+      ]
+    },
+    {
+      "spell": 704449,
+      "name": "Arclight Core (the Makeshift Dynamite mark lasts 6 sec) (gone at 6360 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "mark_gone",
+      "label_suffix": "mark_gone",
+      "quote": "Makeshift Dynamite now marks enemies for $524904d.",
+      "trigger_spell": 572888,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 524904
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 8684,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          8684,
+          8784
+        ]
+      },
+      "apply_stamp": {
+        "aura": 524904,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          6060,
+          6600
+        ],
+        "source": "524904 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $524904d); Arclight Core 704449 proc-triggers 524904 on the target of a Makeshift Dynamite hit (ProcChance 100); the dummy carries the mark when read 5640 ms after the apply stamp and not 6360 ms after it; uncast control 0. The reading lies 6360 ms after the stamped apply: a gone reading up to 6600 ms excludes 6600 ms, 10% off"
+      },
+      "observe_source": "524904 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $524904d); Arclight Core 704449 proc-triggers 524904 on the target of a Makeshift Dynamite hit (ProcChance 100); the dummy carries the mark when read 5640 ms after the apply stamp and not 6360 ms after it; uncast control 0.",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        572888
+      ]
+    },
+    {
+      "spell": 534480,
+      "name": "Warning Shot (the redirect aura lasts 4 sec after the next damaging attack) (still there at 3760 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "warning_held",
+      "label_suffix": "warning_held",
+      "quote": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535097d afterwards.",
+      "trigger_spell": 534480,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 535097,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5910,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          7610,
+          7710
+        ]
+      },
+      "apply_stamp": {
+        "aura": 535097,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          3600,
+          3960
+        ],
+        "source": "535097 DurationIndex 35 = 4000 ms (SpellDuration.dbc, $535097d); Warning Shot 534480 is cast at the group ally, Scrap Shot 500549 then damages the dummy 1700 ms later (the global cooldown); the damage proc applies 535097 to the caster; present 3760 ms after the apply stamp and gone 4240 ms after it; uncast control 0. The reading lies 3760 ms after the stamped apply: a held reading from 3600 ms excludes 3600 ms, 10% off"
+      },
+      "observe_source": "535097 DurationIndex 35 = 4000 ms (SpellDuration.dbc, $535097d); Warning Shot 534480 is cast at the group ally, Scrap Shot 500549 then damages the dummy 1700 ms later (the global cooldown); the damage proc applies 535097 to the caster; present 3760 ms after the apply stamp and gone 4240 ms after it; uncast control 0.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_power": 1740,
+      "learn": [
+        500549
+      ],
+      "select_dummy": true,
+      "dummy_distance": 15,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 534480,
+      "name": "Warning Shot (the redirect aura lasts 4 sec after the next damaging attack) (gone at 4240 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "warning_gone",
+      "label_suffix": "warning_gone",
+      "quote": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535097d afterwards.",
+      "trigger_spell": 534480,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 535097,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6390,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          8090,
+          8190
+        ]
+      },
+      "apply_stamp": {
+        "aura": 535097,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          4040,
+          4400
+        ],
+        "source": "535097 DurationIndex 35 = 4000 ms (SpellDuration.dbc, $535097d); Warning Shot 534480 is cast at the group ally, Scrap Shot 500549 then damages the dummy 1700 ms later (the global cooldown); the damage proc applies 535097 to the caster; present 3760 ms after the apply stamp and gone 4240 ms after it; uncast control 0. The reading lies 4240 ms after the stamped apply: a gone reading up to 4400 ms excludes 4400 ms, 10% off"
+      },
+      "observe_source": "535097 DurationIndex 35 = 4000 ms (SpellDuration.dbc, $535097d); Warning Shot 534480 is cast at the group ally, Scrap Shot 500549 then damages the dummy 1700 ms later (the global cooldown); the damage proc applies 535097 to the caster; present 3760 ms after the apply stamp and gone 4240 ms after it; uncast control 0.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_power": 1740,
+      "learn": [
+        500549
+      ],
+      "select_dummy": true,
+      "dummy_distance": 15,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 712289,
+      "name": "Macro-Gravity (the stun lasts 6 sec) (still there at 5640 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "stun_held",
+      "label_suffix": "stun_held",
+      "quote": "the affected enemy will be stunned for $712319d.",
+      "trigger_spell": 707104,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 712319
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8664,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          8664,
+          8764
+        ]
+      },
+      "apply_stamp": {
+        "aura": 712319,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          5400,
+          5940
+        ],
+        "source": "712319 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $712319d): the sixth Macro-Gravity stack 712289 on the dummy in the zone 707104 applies the stun; present 5640 ms after the apply stamp and gone 6360 ms after it; uncast control 0. The reading lies 5640 ms after the stamped apply: a held reading from 5400 ms excludes 5400 ms, 10% off"
+      },
+      "observe_source": "712319 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $712319d): the sixth Macro-Gravity stack 712289 on the dummy in the zone 707104 applies the stun; present 5640 ms after the apply stamp and gone 6360 ms after it; uncast control 0.",
+      "cast_power": 1740
+    },
+    {
+      "spell": 712289,
+      "name": "Macro-Gravity (the stun lasts 6 sec) (gone at 6360 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "stun_gone",
+      "label_suffix": "stun_gone",
+      "quote": "the affected enemy will be stunned for $712319d.",
+      "trigger_spell": 707104,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 712319
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 9384,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          9384,
+          9484
+        ]
+      },
+      "apply_stamp": {
+        "aura": 712319,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          6060,
+          6600
+        ],
+        "source": "712319 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $712319d): the sixth Macro-Gravity stack 712289 on the dummy in the zone 707104 applies the stun; present 5640 ms after the apply stamp and gone 6360 ms after it; uncast control 0. The reading lies 6360 ms after the stamped apply: a gone reading up to 6600 ms excludes 6600 ms, 10% off"
+      },
+      "observe_source": "712319 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $712319d): the sixth Macro-Gravity stack 712289 on the dummy in the zone 707104 applies the stun; present 5640 ms after the apply stamp and gone 6360 ms after it; uncast control 0.",
+      "cast_power": 1740
+    },
+    {
+      "spell": 537247,
+      "name": "Sparked and Ready! (lasts 10 sec) (still there at 9400 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "sparked_held",
+      "label_suffix": "sparked_held",
+      "quote": "Causes your next Rocket Launcher, within $537247d,",
+      "trigger_spell": 572888,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 537247
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11724,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          11724,
+          11824
+        ]
+      },
+      "apply_stamp": {
+        "aura": 537247,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          9000,
+          9900
+        ],
+        "source": "537247 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $537247d): Sparked and Ready! 705815 (ProcChance 5, forced to 100% by a +2100% roll mutant) grants 537247 on Fire damage; a Makeshift Dynamite hit; present 9400 ms after the apply stamp and gone 10600 ms after it; uncast control 0. The reading lies 9400 ms after the stamped apply: a held reading from 9000 ms excludes 9000 ms, 10% off"
+      },
+      "observe_source": "537247 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $537247d): Sparked and Ready! 705815 (ProcChance 5, forced to 100% by a +2100% roll mutant) grants 537247 on Fire damage; a Makeshift Dynamite hit; present 9400 ms after the apply stamp and gone 10600 ms after it; uncast control 0.",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        572888
+      ],
+      "gate_spell": 705815,
+      "forced_roll": {
+        "talent": 705815,
+        "forced_percent": 2100
+      }
+    },
+    {
+      "spell": 537247,
+      "name": "Sparked and Ready! (lasts 10 sec) (gone at 10600 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "sparked_gone",
+      "label_suffix": "sparked_gone",
+      "quote": "Causes your next Rocket Launcher, within $537247d,",
+      "trigger_spell": 572888,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 537247
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12924,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          12924,
+          13024
+        ]
+      },
+      "apply_stamp": {
+        "aura": 537247,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          10100,
+          11000
+        ],
+        "source": "537247 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $537247d): Sparked and Ready! 705815 (ProcChance 5, forced to 100% by a +2100% roll mutant) grants 537247 on Fire damage; a Makeshift Dynamite hit; present 9400 ms after the apply stamp and gone 10600 ms after it; uncast control 0. The reading lies 10600 ms after the stamped apply: a gone reading up to 11000 ms excludes 11000 ms, 10% off"
+      },
+      "observe_source": "537247 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $537247d): Sparked and Ready! 705815 (ProcChance 5, forced to 100% by a +2100% roll mutant) grants 537247 on Fire damage; a Makeshift Dynamite hit; present 9400 ms after the apply stamp and gone 10600 ms after it; uncast control 0.",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "learn": [
+        572888
+      ],
+      "gate_spell": 705815,
+      "forced_roll": {
+        "talent": 705815,
+        "forced_percent": 2100
+      }
+    },
+    {
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "dummy_distance": 20,
+      "before_expected": 1.0,
+      "expected": 0.970873786407767,
+      "tolerance": 0.002,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 707278,
+      "name": "Machine Synergy (the Sentry Turret aura lasts 6 sec) (still on at 7540 ms)",
+      "kind": "metric_delta",
+      "variant": "synergy_lasts_held",
+      "label_suffix": "synergy_lasts_held",
+      "quote": "for $d.",
+      "gate_spell": 707277,
+      "wait_ms": 7540,
+      "game_time": {
+        "after": [
+          7500,
+          7650
+        ]
+      },
+      "observe_source": "707278 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $d): a Scrap Shot 500549 (cast time 2500 ms at the Auto Shot haste of 33%, 1880 ms) gives the Sentry Turret Machine Synergy; probes put the apply between 1850 ms (haste still 1) and 1950 ms (haste 0.9709) after the cast command, so a reading at 7540 ms is 5590..5690 ms after the apply (93%..95% of 6000 ms) and one at 8260 ms is 6310..6410 ms after it (105%..107%); the turret cast speed reads 1 before, 1/1.03 while the aura is on and 1 after it ends."
+    },
+    {
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "dummy_distance": 20,
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "tolerance": 0.002,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 707278,
+      "name": "Machine Synergy (the Sentry Turret aura lasts 6 sec) (gone at 8260 ms)",
+      "kind": "metric_delta",
+      "variant": "synergy_lasts_gone",
+      "label_suffix": "synergy_lasts_gone",
+      "quote": "for $d.",
+      "gate_spell": 707277,
+      "wait_ms": 8260,
+      "game_time": {
+        "after": [
+          8200,
+          8350
+        ]
+      },
+      "observe_source": "707278 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $d): a Scrap Shot 500549 (cast time 2500 ms at the Auto Shot haste of 33%, 1880 ms) gives the Sentry Turret Machine Synergy; probes put the apply between 1850 ms (haste still 1) and 1950 ms (haste 0.9709) after the cast command, so a reading at 7540 ms is 5590..5690 ms after the apply (93%..95% of 6000 ms) and one at 8260 ms is 6310..6410 ms after it (105%..107%); the turret cast speed reads 1 before, 1/1.03 while the aura is on and 1 after it ends."
+    },
+    {
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "dummy_distance": 20,
+      "before_expected": 1.0,
+      "expected": 0.970873786407767,
+      "tolerance": 0.002,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 707278,
+      "name": "Machine Synergy with Rocket Turrets (the Sentry Turret aura lasts 6 sec) (still on at 7540 ms)",
+      "kind": "metric_delta",
+      "variant": "synergy_lasts_rt_held",
+      "label_suffix": "synergy_lasts_rt_held",
+      "quote": "for $d.",
+      "gate_spell": 707259,
+      "wait_ms": 7540,
+      "game_time": {
+        "after": [
+          7500,
+          7650
+        ]
+      },
+      "observe_source": "707278 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $d): a Scrap Shot 500549 (cast time 2500 ms at the Auto Shot haste of 33%, 1880 ms) gives the Sentry Turret Machine Synergy; probes put the apply between 1850 ms (haste still 1) and 1950 ms (haste 0.9709) after the cast command, so a reading at 7540 ms is 5590..5690 ms after the apply (93%..95% of 6000 ms) and one at 8260 ms is 6310..6410 ms after it (105%..107%); the turret cast speed reads 1 before, 1/1.03 while the aura is on and 1 after it ends.",
+      "learn": [
+        707277
+      ]
+    },
+    {
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "dummy_distance": 20,
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "tolerance": 0.002,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 707278,
+      "name": "Machine Synergy with Rocket Turrets (the Sentry Turret aura lasts 6 sec) (gone at 8260 ms)",
+      "kind": "metric_delta",
+      "variant": "synergy_lasts_rt_gone",
+      "label_suffix": "synergy_lasts_rt_gone",
+      "quote": "for $d.",
+      "gate_spell": 707259,
+      "wait_ms": 8260,
+      "game_time": {
+        "after": [
+          8200,
+          8350
+        ]
+      },
+      "observe_source": "707278 DurationIndex 32 = 6000 ms (SpellDuration.dbc, $d): a Scrap Shot 500549 (cast time 2500 ms at the Auto Shot haste of 33%, 1880 ms) gives the Sentry Turret Machine Synergy; probes put the apply between 1850 ms (haste still 1) and 1950 ms (haste 0.9709) after the cast command, so a reading at 7540 ms is 5590..5690 ms after the apply (93%..95% of 6000 ms) and one at 8260 ms is 6310..6410 ms after it (105%..107%); the turret cast speed reads 1 before, 1/1.03 while the aura is on and 1 after it ends.",
+      "learn": [
+        707277
+      ]
+    },
+    {
+      "target": "dummy",
+      "trigger_spell": 807723,
+      "target_casts_before": [
+        12051
+      ],
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "dummy_distance": 3,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "spell": 807723,
+      "name": "Build: Noise Box (Arcane lockout still held at 5300 ms)",
+      "kind": "metric_delta",
+      "variant": "lockout_held",
+      "label_suffix": "lockout_held",
+      "quote": "interrupting spellcasts and preventing spells of that school from being cast for $561269d.",
+      "gate_spell": 807723,
+      "wait_ms": 5300,
+      "expected": 1,
+      "game_time": {
+        "after": [
+          5300,
+          5400
+        ]
+      },
+      "observe_source": "561269 DurationIndex 27 = 3000 ms (SpellDuration.dbc, $561269d): the Noise Box 52036 casts Distracto Shot 561269 at an enemy within 6 yd on its update tick (AscensionTinkerSummons.cpp:603-607) and interrupts the Evocation 12051 the dummy channels; probes put the Arcane lockout start between 2450 ms (free) and 2500 ms (held) after the Build cast and its end between 5450 ms (held) and 5500 ms (free), so a reading at 5300 ms is 2800..2850 ms into it (93%..95% of 3000 ms) and one at 5750 ms is 3250..3300 ms into it (108%..110%); 0 before the Build (uncast control)."
+    },
+    {
+      "target": "dummy",
+      "trigger_spell": 807723,
+      "target_casts_before": [
+        12051
+      ],
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "dummy_distance": 3,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "metric": "school_prohibited",
+      "fields": {
+        "school_mask": 64
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "spell": 807723,
+      "name": "Build: Noise Box (Arcane lockout gone at 5750 ms)",
+      "kind": "metric_delta",
+      "variant": "lockout_free",
+      "label_suffix": "lockout_free",
+      "quote": "interrupting spellcasts and preventing spells of that school from being cast for $561269d.",
+      "gate_spell": 807723,
+      "wait_ms": 5750,
+      "expected": 0,
+      "game_time": {
+        "after": [
+          5750,
+          5850
+        ]
+      },
+      "observe_source": "561269 DurationIndex 27 = 3000 ms (SpellDuration.dbc, $561269d): the Noise Box 52036 casts Distracto Shot 561269 at an enemy within 6 yd on its update tick (AscensionTinkerSummons.cpp:603-607) and interrupts the Evocation 12051 the dummy channels; probes put the Arcane lockout start between 2450 ms (free) and 2500 ms (held) after the Build cast and its end between 5450 ms (held) and 5500 ms (free), so a reading at 5300 ms is 2800..2850 ms into it (93%..95% of 3000 ms) and one at 5750 ms is 3250..3300 ms into it (108%..110%); 0 before the Build (uncast control)."
     }
   ],
   "player_observations": [],
