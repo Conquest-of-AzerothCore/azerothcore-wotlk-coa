@@ -602,7 +602,7 @@ namespace
     constexpr Milliseconds ICICLE_IMPACT = 4000ms;
     constexpr uint32 NPC_FALLING_ICICLE = 978100;
     constexpr float CAVE_FLOOR_STEP   = 10.0f;
-    constexpr float STALACTITE_PICK   = 12.0f;
+    constexpr float STALACTITE_PICK   = 13.0f;
     constexpr float SNOWGRAVE_LEASH   = 120.0f;
 
     struct boss_snowgrave_coa : public custom_world_boss_coa
