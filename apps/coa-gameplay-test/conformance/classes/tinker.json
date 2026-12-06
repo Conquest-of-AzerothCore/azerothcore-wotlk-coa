@@ -35489,9 +35489,9 @@
     {
       "label": "807499 effect_value #0",
       "checked_by": [
-        "807499 proc_rate"
+        "807499 proc_rate 707579"
       ],
-      "arithmetic": "designs-m6 table A, M-6-3: ProcChance 20; 0.1998 / 0.1998; behaviour label ok x2"
+      "arithmetic": "designs-m6 table A, M-6-3: ProcChance 20; 0.1998 / 0.1998; behaviour label ok x2; checked_by names the suffixed verdict label of the proc entry whose proc_spell is the Scrap grant 707579 (the entries carry their proc spell in the label since I-21), ok x2 on the merged build (I-23 pE)"
     },
     {
       "label": "653234 effect_value 653235e1 #2",
@@ -36183,6 +36183,13 @@
         "706695 behaviour_metric_delta cluster_radius"
       ],
       "arithmetic": "$706696a1 = 706696 EffectRadiusIndex[0] 8 = SpellRadius 8, 5 yd (server DBC set 4e4ed9ba): cluster_radius reads the cluster 706696 hit on a dummy at the edge of 5 yd (reach 1.275) and one just beyond, struck 1 and 0, ok x2 (I-23 pD)"
+    },
+    {
+      "label": "807499 effect_value #2",
+      "checked_by": [
+        "807499 behaviour_metric_delta scrap_grant"
+      ],
+      "arithmetic": "$707579q1 = 707579 effect 175 MiscValue 5 (server DBC set 4e4ed9ba, lane T7): scrap_grant reads the Scrap 801816 stack steps other than the Mechsuit drain (-1, ignored) in the Mechsuit with the bound Sentry Turret attacking, every one exactly +5, ok x2 (I-23 pE)"
     }
   ],
   "weapon_school_hits": [],
