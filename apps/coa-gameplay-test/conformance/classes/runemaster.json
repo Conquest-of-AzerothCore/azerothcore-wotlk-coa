@@ -588,6 +588,20 @@
       "margin_ms": 500,
       "target": "caster",
       "observe_source": "706518 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 11 SPELLMOD_COOLDOWN, BasePoints -30001 + 1 = -30000 ms ($/1000;s1 = 30). Phase Out 500671 (RecoveryTime 120000) goes from 120000 ms to 90000 ms."
+    },
+    {
+      "spell": 705621,
+      "name": "Runic Affinity (Zenith lasts 6 sec longer)",
+      "kind": "cast_applies_aura",
+      "variant": "zenith",
+      "label_suffix": "zenith",
+      "quote": "Increases the duration of Zenith by $/1000;s1 sec.",
+      "expected_ms": 12000,
+      "applied_aura": 712325,
+      "target": "caster",
+      "cast_spell": 712325,
+      "cast_target": "caster",
+      "observe_source": "705621 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DURATION, BasePoints 5999 + 1 = 6000 ms ($/1000;s1 = 6), class mask on Zenith (SpellFamilyFlags[0] 268435456). Zenith 712325 (DurationIndex 32 = 6000 ms) cast at the caster with the passive learned: the aura ends after 12000 ms, which excludes the 6000 ms of the unmodified spell. A control cast in the same scenario failed SPELL_FAILED_NOT_READY (67) after reset_cooldown (p03), and the other Zenith 712389 applies no aura on a plain cast (p04)."
     }
   ],
   "player_observations": [],
