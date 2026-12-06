@@ -5566,6 +5566,59 @@
         "amount": 5000,
         "hit_arm": true
       }
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (Overcharge shields an ally for 896-907 at 92 Stamina)",
+      "kind": "metric_delta",
+      "variant": "overcharge_shield",
+      "label_suffix": "overcharge_shield",
+      "quote": "Overcharge: Applies a shield to allies within $706829a yds, absorbing ${$560709m1*$<scalingbp>+$STA*1+$bh*1.5} damage, scaling with the ally's Stamina.",
+      "trigger_spell": 524835,
+      "gate_spell": 524834,
+      "learn": [
+        524835,
+        803802
+      ],
+      "target": "caster",
+      "measure_actor": "ally",
+      "setup_casts": [
+        803802
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1700,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 560709,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 901,
+      "after_at_least": 896,
+      "after_at_most": 907,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ],
+          [
+            560709,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Shield Beacon 560709 on every ally within Radius(706829) of a Shield Beacon (AscensionTinkerSummons.cpp:209-221). Effect[0] aura 69 SPELL_AURA_SCHOOL_ABSORB BasePoints 814 + 1d12 = 815..826 (Spell.dbc, the tooltip $560709m1) x ScalingBase(60) 0.98744 (0.0267291844 + 0.0048541098 x 60 + 0.0001859598 x 3600; tinker-scalingbp-single-curve) = 804..815, plus the ally's Stamina 92 (reference stat 2) x 1, plus 1.5 x healing power 0 = 896..907 truncated. Before the gate is learned Overcharge is refused (0)."
     }
   ],
   "player_observations": [],
