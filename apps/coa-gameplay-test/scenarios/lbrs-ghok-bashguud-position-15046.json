@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "name": "LBRS: Ghok Bashguud and the Bloodaxe Veteran pack trade places (#15046)",
+  "contract": "Ghok Bashguud (guid 300742) with his two Bloodaxe Worgs and two Worg Pups stood where testers remember a Bloodaxe pack; the Bloodaxe Veteran pack (Veteran 43105, Summoners 45793 and 45794, Evoker 52134, Burning Imp 45807) stood where they remember Ghok (#15046). Each creature takes the spot of one of the other group.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Ghok Bashguud 300742 stands where the Bloodaxe Veteran pack stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 300742,
+      "spawn_type": "creature",
+      "x": -83.8081,
+      "y": -316.187,
+      "z": 70.9524,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Bloodaxe Worg 45765 stands where the Bloodaxe Veteran pack stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 45765,
+      "spawn_type": "creature",
+      "x": -86.16,
+      "y": -310.31,
+      "z": 71.13,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Bloodaxe Worg 45766 stands where the Bloodaxe Veteran pack stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 45766,
+      "spawn_type": "creature",
+      "x": -87.0651,
+      "y": -313.17,
+      "z": 70.9535,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Bloodaxe Worg Pup 45773 stands where the Bloodaxe Veteran pack stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 45773,
+      "spawn_type": "creature",
+      "x": -86.13,
+      "y": -315.54,
+      "z": 71.13,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Bloodaxe Worg Pup 45774 stands where the Bloodaxe Veteran pack stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 45774,
+      "spawn_type": "creature",
+      "x": -84.34,
+      "y": -316.24,
+      "z": 71.13,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bloodaxe Veteran 43105 stands where Ghok Bashguud's group stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 43105,
+      "spawn_type": "creature",
+      "x": -89.99,
+      "y": -291.27,
+      "z": 70.9524,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Bloodaxe Summoner 45793 stands where Ghok Bashguud's group stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 45793,
+      "spawn_type": "creature",
+      "x": -92.7,
+      "y": -288.15,
+      "z": 71.13,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Bloodaxe Evoker 52134 stands where Ghok Bashguud's group stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 52134,
+      "spawn_type": "creature",
+      "x": -86.7,
+      "y": -292.69,
+      "z": 71.13,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Bloodaxe Summoner 45794 stands where Ghok Bashguud's group stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 45794,
+      "spawn_type": "creature",
+      "x": -93.34,
+      "y": -292.29,
+      "z": 71.13,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Burning Imp 45807 stands where Ghok Bashguud's group stood",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 45807,
+      "spawn_type": "creature",
+      "x": -89.34,
+      "y": -294.39,
+      "z": 71.13,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "Ghok Bashguud stands on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 300742,
+      "spawn_type": "creature",
+      "min": -0.5,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "the Bloodaxe Veteran stands on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 43105,
+      "spawn_type": "creature",
+      "min": -0.5,
+      "max": 0.5
+    }
+  ]
+}
