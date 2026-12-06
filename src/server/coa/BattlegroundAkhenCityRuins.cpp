@@ -421,7 +421,7 @@ void BattlegroundAkhenCityRuins::UpdateFlagState(TeamId teamId, uint8 value)
         WORLD_STATE_BATTLEGROUND_WS_FLAG_STATE_ALLIANCE, value);
 }
 
-void BattlegroundAkhenCityRuins::HandleAreaTrigger(Player* /*player*/, uint32 /*trigger*/)
+void BattlegroundAkhenCityRuins::HandleAreaTrigger(Player*, uint32)
 {
 }
 
