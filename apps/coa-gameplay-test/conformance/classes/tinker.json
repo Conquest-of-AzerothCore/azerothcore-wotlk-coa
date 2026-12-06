@@ -31884,6 +31884,13 @@
       "arithmetic": "$q1 = 803631 EffectMiscValue[0] 1030 (server DBC set 4e4ed9ba), the mana of SPELL_EFFECT_RESURRECT_NEW; peaceful_resurrect reads the raised ally's mana 1030 exactly out of combat (ADR 1390)"
     },
     {
+      "label": "803631 effect_value #0",
+      "checked_by": [
+        "803631 behaviour_cast_combat area_count count"
+      ],
+      "arithmetic": "$i = 803631 MaxAffectedTargets 5 (server DBC set 4e4ed9ba); area_count reads exactly 5 of 6 dead allies at the caster raised and the ally 20 yd away still dead; the caster stands among the candidates alive and the Defibrillate script (AscensionTinkerAbilities.cpp) drops every living unit before Spell::SelectImplicitAreaTargets resizes to the cap (owner ruling Q-tk-7 A)"
+    },
+    {
       "label": "803552 effect_value e0 #0",
       "checked_by": [
         "803552 behaviour_metric_delta tick1",
