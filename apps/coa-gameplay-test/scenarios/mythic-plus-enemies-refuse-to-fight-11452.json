@@ -24,6 +24,7 @@
     }
   ],
   "steps": [
+    { "action": "console", "label": "SETUP: Mythic+ released up to +40", "command": "mythic stage 4", "restore": "mythic stage" },
     {
       "action": "wait",
       "ms": 1000

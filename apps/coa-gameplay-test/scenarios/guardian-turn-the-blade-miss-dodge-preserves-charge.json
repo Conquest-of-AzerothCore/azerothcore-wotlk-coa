@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "name": "Guardian Turn the Blade ignores dodged and missed melee abilities",
+  "contract": "Turn the Blade 707170 (SpellTypeMask 5, Charges 1, 3000 ms duration) parries the next attack against you and disarms the attacker via 707722 only on PROC_HIT_PARRY. AscensionGuardianEvents.cpp case 707170 rejects PROC_HIT_MISS, PROC_HIT_DODGE, PROC_HIT_EVADE and PROC_HIT_IMMUNE while keeping PROC_HIT_PARRY and landed hits. Phase 1 (dodged melee ability): front-facing level-59 striker_hit (melee_hit_bonus 100) casts untriggered Speed Slash 2118233 with set_combat_avoidance dodge 100, parry 0 applied after 707170 (skillDiff -5 gives dodgeChance 10020 > 10000); 707170 keeps 1 charge and striker_hit is not disarmed. Phase 2 (missed/dodged burst): level-1 striker_miss (melee_hit_bonus 0, spell 3650 SPELL_AURA_MOD_HIT_CHANCE amount -100, clamped at 60% miss in Unit::MeleeSpellMissChance) with dodge 100, parry 0 casts untriggered 2118233 15 times within the 3000 ms buff window (60% miss, 40% dodge, 0% hit/parry; P(0 misses) = 0.4^15 = 1.07e-6); 707170 keeps 1 charge and striker_miss is not disarmed. Phase 3 (parried melee ability): set_combat_avoidance dodge 0, parry 100 against striker_hit consumes 707170 and applies 707722 disarm. Phase 4 (landed hit from behind): behind striker_behind (dx -3 while caster faces o = 0, no dodge/parry possible) lands 2118233, consuming 707170 without applying 707722.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -6400.0,
+    "y": -3765.0,
+    "z": -58.75,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 18,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker_hit",
+      "owner": "caster",
+      "entry": 94,
+      "level": 59,
+      "health": 1000000,
+      "dx": 3,
+      "dy": 0,
+      "reaction": 0,
+      "stationary": true,
+      "melee_hit_bonus": 100
+    },
+    {
+      "id": "striker_miss",
+      "owner": "caster",
+      "entry": 94,
+      "level": 1,
+      "health": 1000000,
+      "dx": 3,
+      "dy": 0,
+      "reaction": 0,
+      "stationary": true,
+      "melee_hit_bonus": 0
+    },
+    {
+      "id": "striker_behind",
+      "owner": "caster",
+      "entry": 94,
+      "level": 59,
+      "health": 1000000,
+      "dx": -3,
+      "dy": 0,
+      "reaction": 0,
+      "stationary": true,
+      "melee_hit_bonus": 100
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and level scaling settle", "ms": 3000 },
+    { "action": "learn", "actor": "caster", "spell": 107 },
+    { "action": "learn", "actor": "caster", "spell": 9116 },
+    { "action": "learn", "actor": "caster", "spell": 800317 },
+    { "action": "learn", "actor": "caster", "spell": 707170 },
+    { "action": "add_item", "actor": "caster", "item": 2027 },
+    { "action": "equip", "actor": "caster", "item": 2027, "slot": 15 },
+    { "action": "add_item", "actor": "caster", "item": 17190 },
+    { "action": "equip", "actor": "caster", "item": 17190, "slot": 16 },
+    { "action": "set_health", "actor": "caster", "value": 1000000, "maximum": 1000000 },
+    { "action": "set_aura", "actor": "caster", "spell": 800317, "stacks": 1 },
+
+    { "action": "reset_cooldown", "actor": "caster", "spell": 707170 },
+    { "action": "set_power", "actor": "caster", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "caster", "spell": 707170, "target": "caster" },
+    { "action": "wait", "ms": 100 },
+    { "action": "assert", "actor": "caster", "metric": "aura", "spell": 707170, "caster": "caster", "equals": 1 },
+    { "action": "assert", "actor": "caster", "metric": "aura_charges", "spell": 707170, "caster": "caster", "equals": 1 },
+    { "action": "set_combat_avoidance", "actor": "caster", "dodge": 100, "parry": 0 },
+    { "action": "cast", "actor": "striker_hit", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "wait", "label": "Let dodged melee ability resolve", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "PHASE 1 (Dodge): Turn the Blade aura remains active",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 707170,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 1 (Dodge): Turn the Blade keeps its 1 charge",
+      "actor": "caster",
+      "metric": "aura_charges",
+      "spell": 707170,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 1 (Dodge): striker is not disarmed",
+      "actor": "striker_hit",
+      "metric": "aura",
+      "spell": 707722,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 1 (Dodge): 2118233 dealt 0 damage",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 2118233,
+      "caster": "striker_hit",
+      "equals": 0
+    },
+
+    { "action": "set_aura", "actor": "caster", "spell": 707170, "stacks": 0 },
+    { "action": "reset_cooldown", "actor": "caster", "spell": 707170 },
+    { "action": "set_power", "actor": "caster", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "caster", "spell": 707170, "target": "caster" },
+    { "action": "wait", "ms": 100 },
+    { "action": "set_aura", "actor": "caster", "target": "striker_miss", "spell": 3650, "stacks": 1, "effect": 0, "amount": -100, "caster": "caster" },
+    { "action": "set_combat_avoidance", "actor": "caster", "dodge": 100, "parry": 0 },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "cast", "actor": "striker_miss", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "wait", "label": "Let missed and dodged melee burst resolve", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "PHASE 2 (Miss/Dodge): Turn the Blade aura remains active",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 707170,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 2 (Miss/Dodge): Turn the Blade keeps its 1 charge",
+      "actor": "caster",
+      "metric": "aura_charges",
+      "spell": 707170,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 2 (Miss/Dodge): striker is not disarmed",
+      "actor": "striker_miss",
+      "metric": "aura",
+      "spell": 707722,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 2 (Miss/Dodge): 2118233 dealt 0 damage",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 2118233,
+      "caster": "striker_miss",
+      "equals": 0
+    },
+
+    { "action": "set_aura", "actor": "caster", "spell": 707170, "stacks": 0 },
+    { "action": "reset_cooldown", "actor": "caster", "spell": 707170 },
+    { "action": "set_power", "actor": "caster", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "caster", "spell": 707170, "target": "caster" },
+    { "action": "wait", "ms": 100 },
+    { "action": "set_combat_avoidance", "actor": "caster", "dodge": 0, "parry": 100 },
+    { "action": "cast", "actor": "striker_hit", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "wait", "label": "Let parried melee ability resolve", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "PHASE 3 (Parry): Turn the Blade charge is spent",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 707170,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 3 (Parry): striker is disarmed with 707722",
+      "actor": "striker_hit",
+      "metric": "aura",
+      "spell": 707722,
+      "caster": "caster",
+      "equals": 1
+    },
+
+    { "action": "set_aura", "actor": "caster", "spell": 707170, "stacks": 0 },
+    { "action": "reset_cooldown", "actor": "caster", "spell": 707170 },
+    { "action": "set_power", "actor": "caster", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "caster", "spell": 707170, "target": "caster" },
+    { "action": "wait", "ms": 100 },
+    { "action": "set_combat_avoidance", "actor": "caster", "dodge": 0, "parry": 0 },
+    { "action": "cast", "actor": "striker_behind", "spell": 2118233, "target": "caster", "triggered": false },
+    { "action": "wait", "label": "Let landed behind ability resolve", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "PHASE 4 (Behind Landed): 2118233 landed positive damage",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 2118233,
+      "caster": "striker_behind",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 4 (Behind Landed): Turn the Blade charge is consumed",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 707170,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "PHASE 4 (Behind Landed): striker is not disarmed",
+      "actor": "striker_behind",
+      "metric": "aura",
+      "spell": 707722,
+      "caster": "caster",
+      "equals": 0
+    }
+  ]
+}

@@ -383,8 +383,9 @@ sixteen creatures and 10,000 sequential steps (sixteen since ADR 1337, twelve si
 version 2 raises the limits for raid encounters to 25 players and a 20-minute `timeout_ms` maximum, with the same
 sixteen creatures and 10,000 steps. Optional `timeout_ms` bounds
 setup plus execution (default 90s, maximum 10 minutes under schema 1); execution counts in game time, which the
-simulated clock advances past waits. An accelerated run admits up to one hour under either schema for a scenario file
-outside the catalog ([ADR 0139](../../docs/adr/0139-accelerated-scenarios-may-run-an-hour-of-game-time.md)). Optional
+simulated clock advances past waits. An accelerated run admits up to two hours under either schema for a scenario
+file outside the catalog ([ADR 0139](../../docs/adr/0139-accelerated-scenarios-may-run-an-hour-of-game-time.md),
+[ADR 1552](../../docs/adr/1552-accelerated-scenarios-may-run-two-hours-of-game-time.md)). Optional
 `contract` records the independently established expected behavior. Optional `hour` (0-23) starts the case in that
 realm-local hour, for mechanics that read the time of day: the simulated clock, which otherwise starts at 10:00,
 jumps ahead to it, and the real clock runs the case in single mode with a fixed `TZ` offset
@@ -413,7 +414,8 @@ the way a config reload does (every session that sent the ping HELLO gets a new 
 when the case ends, and is likewise run exclusively; the `ping_enabled` step changes it again during the case. While
 it is set, every other `CoA.Ping.*` setting is pinned to its documented `coa.conf.dist` default (burst 2, window
 3000 ms, cooldown 3000 ms, duration 5000 ms, action duration 4000 ms, max point distance 300 yd), so a ping scenario
-does not depend on the values a copied config holds.
+does not depend on the values a copied config holds. Optional `toggle_xp_disabled: true` turns `ToggleXP.Enabled`
+off for that case and back to the configured state when it ends, and is likewise run exclusively.
 Optional `battleground_rank_catch_up: {"raise_below_top": true, "lower_above_top": false}` sets
 `CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop` and
 `CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop` for that case (an omitted field is disabled, so `{}`

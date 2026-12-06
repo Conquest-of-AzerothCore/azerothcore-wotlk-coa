@@ -117,6 +117,41 @@ class EquipGrantTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'equip_grant'):
                 equip_grant_spec(entry(**changes))
 
+    def test_a_refused_main_hand_is_the_unlearned_arm_and_both_hands_hold_after_the_learn(self):
+        scenario, [expectation] = self.built(refused_hand='main_hand')
+        steps = run.validate(scenario)['steps']
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step.get('spell') == GRANT)
+        before = [(step['item'], step['slot'], step.get('rejected')) for step in steps[:learn]
+                  if step['action'] == 'equip' and step['item'] in (2524, 30754, 2529)]
+        after = [(step['item'], step['slot'], step.get('rejected')) for step in steps[learn:]
+                 if step['action'] == 'equip']
+        self.assertEqual(before, [(2524, 15, True), (2529, 15, True)])
+        self.assertEqual(after, [(2524, 15, None), (30754, 16, None), (2529, 15, None), (2529, 16, None)])
+        self.assertEqual(expectation.model['refused_hand'], 'main_hand')
+        self.assertIn('the main hand equip must be refused', scenario['contract'])
+        held = {}
+        for pair in expectation.model['pairs']:
+            held.update({pair['reads']['unlearned'][0]: 0, pair['reads']['unlearned'][1]: 0,
+                         pair['reads']['learned'][0]: pair['main_hand'], pair['reads']['learned'][1]: pair['off_hand']})
+        verdict = judge_behaviour(base_verdict(expectation), FakeRun(held), expectation)
+        self.assertEqual((verdict.status, verdict.measured), ('ok', 2.0))
+        self.assertIn('refused the main hand', verdict.explanation)
+        accepted = {**held, expectation.model['pairs'][0]['reads']['unlearned'][0]: 2524}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(accepted), expectation).status, 'alert')
+        alone = {**held, expectation.model['pairs'][0]['reads']['learned'][1]: 0}
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(alone), expectation).status, 'alert')
+
+    def test_the_default_refuses_the_off_hand_and_a_bad_refused_hand_is_refused(self):
+        default, [expectation] = self.built()
+        explicit, [same] = self.built(refused_hand='off_hand')
+        self.assertEqual(default, explicit)
+        self.assertEqual(expectation.model, same.model)
+        self.assertNotIn('refused_hand', expectation.model)
+        for hand in ('ranged', True, None):
+            with self.subTest(hand=hand), self.assertRaisesRegex(ValueError, 'equip_grant refused_hand'):
+                equip_grant_spec(entry(refused_hand=hand))
+
 
 if __name__ == '__main__':
     unittest.main()

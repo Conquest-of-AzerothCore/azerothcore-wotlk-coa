@@ -160,6 +160,7 @@ namespace
         {
             events.Reset();
             _clock.Reset();
+            _facingLocked = false;
             ApplyWorldHealth(me);
         }
 
@@ -184,7 +185,12 @@ namespace
                 Tick(tick);
 
             if (me->HasUnitState(UNIT_STATE_CASTING))
+            {
+                Unit* victim = me->GetVictim();
+                if (!_facingLocked && victim && !me->HasInArc(float(M_PI) / 3, victim))
+                    me->SetFacingToObject(victim);
                 return;
+            }
 
             while (uint32 eventId = events.ExecuteEvent())
             {
@@ -205,6 +211,7 @@ namespace
     protected:
         EventMap events;
         EventMap _clock;
+        bool _facingLocked = false;
     };
 
     // --------------------------------------------------------------- Azuregos
@@ -298,7 +305,16 @@ namespace
             if (spell->Id == SPELL_FREEZING_BREATH_CAST)
             {
                 _pulses = 6;
+                if (Unit* victim = me->GetVictim())
+                    _breathAngle = me->GetAngle(victim);
+                else
+                    _breathAngle = me->GetOrientation();
+                _facingLocked = true;
+                me->SetFacingTo(_breathAngle);
+                me->SetOrientation(_breathAngle);
                 DoCastVictim(SPELL_FROST_BREATH_CONE, true);
+                for (Player* p : PlayersNear(me, 30.0f))
+                    p->RemoveAurasDueToSpell(SPELL_FROST_BREATH_CONE);
                 _clock.ScheduleEvent(TK_BREATH_PULSE, 0ms);
             }
             else if (spell->Id == SPELL_BLIZZARD_CAST)
@@ -325,7 +341,16 @@ namespace
                 case TK_BREATH_PULSE:
                 {
                     uint32 const slow = sSpellMgr->GetSpellIdForDifficulty(SPELL_FREEZING_BREATH_SLOW, me);
-                    for (Player* p : PlayersNear(me, 30.0f, [&](Player* x) { return me->isInFront(x, CONE_ARC); }))
+                    for (Player* p : PlayersNear(me, 30.0f))
+                        p->RemoveAurasDueToSpell(SPELL_FROST_BREATH_CONE);
+                    auto inCone = [&](Player* x)
+                    {
+                        float diff = std::fabs(Position::NormalizeOrientation(me->GetAngle(x) - _breathAngle));
+                        if (diff > float(M_PI))
+                            diff = 2 * float(M_PI) - diff;
+                        return diff <= CONE_ARC / 2;
+                    };
+                    for (Player* p : PlayersNear(me, 30.0f, inCone))
                     {
                         me->CastSpell(p, SPELL_FREEZING_BREATH_HIT, true);
                         Aura* a = p->GetAura(slow);
@@ -345,6 +370,8 @@ namespace
                     }
                     if (--_pulses)
                         _clock.ScheduleEvent(TK_BREATH_PULSE, 500ms);
+                    else
+                        _facingLocked = false;
                     break;
                 }
                 case TK_ICE_SPIKES:
@@ -370,6 +397,7 @@ namespace
 
     private:
         uint8 _pulses = 0;
+        float _breathAngle = 0.0f;
         Position _blizzardSpot;
         std::vector<Position> _spikes;
     };

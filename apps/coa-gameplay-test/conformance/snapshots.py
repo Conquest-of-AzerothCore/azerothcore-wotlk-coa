@@ -10,10 +10,10 @@ from profile import DBC_DIR
 
 SNAPSHOTS_DIR = Path(__file__).resolve().parent / 'snapshots'
 TOOL = 'apps/coa-gameplay-test/conformance/'
-FINISHED_CLASSES = {13: 'witch_doctor', 14: 'felsworn', 15: 'witch_hunter', 17: 'knight_of_xoroth', 19: 'templar',
-                    21: 'ranger', 23: 'necromancer', 25: 'cultist', 26: 'starcaller', 27: 'sun_cleric',
+FINISHED_CLASSES = {13: 'witch_doctor', 14: 'felsworn', 15: 'witch_hunter', 17: 'knight_of_xoroth', 18: 'guardian',
+                    19: 'templar', 21: 'ranger', 23: 'necromancer', 25: 'cultist', 26: 'starcaller', 27: 'sun_cleric',
                     29: 'venomancer', 30: 'reaper', 31: 'primalist'}
-GENERATIONS = {13: {'all': []}, 14: {'all': []}, 15: {'all': []}, 17: {'all': []},
+GENERATIONS = {13: {'all': []}, 14: {'all': []}, 15: {'all': []}, 17: {'all': []}, 18: {'all': []},
                19: {'all': [], 'stack': ['--stack']},
                21: {'all': []}, 23: {'all': []}, 25: {'all': []}, 26: {'all': []}, 27: {'all': []},
                29: {'all': []}, 30: {'all': []}, 31: {'all': []}}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Empowered Crimson Tide carries a player Rage cost modifier while Empowered is up (#15055)",
+  "contract": [
+    "Pooled Vitality 681078 lets a Rage spell consume ten Pooled Vitality 680687 stacks to become empowered; the",
+    "Crimson Tide description reads 'Empowered: Radius increased by $524896s1 yds and costs $524896s2% less Rage.'",
+    "The server zeroed the empowered cast's own cost inside Player::ApplySpellMod (an empowered cast at 0 Rage",
+    "succeeds, bloodmage-crimson-tide-empowered-forms-level60-5894), but the player held no spell modifier, so the",
+    "client, which applies only the spell modifier totals Player::AddSpellMod sends, still saw Crimson Tide 504134's",
+    "400 internal Rage cost (40 displayed) and refused the cast below 40 Rage (#15055). Crimson Tide (Empowered)",
+    "524896 carries that modifier as its SPELLMOD_COST -100% effect. The Empowered indicator 524899 exists exactly",
+    "while ten stacks can empower a cast (bloodmage-pooled-vitality-empowered-glow-8454), and already carries",
+    "Sanguine Mend's instant-cast modifier in effect 1 (#12157); effect 2 now carries the Crimson Tide cost modifier.",
+    "spell_power_cost is SpellInfo::CalcPowerCost without a Spell, i.e. only the player's spell modifiers, the same",
+    "totals the client is sent. Expected: 400 at nine stacks, 0 at ten stacks, an empowered cast at 0 Rage succeeds",
+    "and spends the stacks, and the modifier leaves with Empowered so the cost is 400 again. Packet delivery and the",
+    "client's own power check are outside the runner's coverage."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "bloodmage", "race": 1, "class": 20, "level": 60, "spell_hit_rating": 10000, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "target", "owner": "bloodmage", "entry": 36, "level": 60, "health": 1000000, "distance": 5 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },
+    { "action": "learn", "actor": "bloodmage", "spell": 681078 },
+    { "action": "learn", "actor": "bloodmage", "spell": 504134 },
+    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 0 },
+
+    { "action": "set_aura", "label": "Nine stacks of Pooled Vitality", "actor": "bloodmage", "spell": 680687, "stacks": 9 },
+    { "action": "assert", "actor": "bloodmage", "metric": "aura_stacks", "spell": 680687, "equals": 9 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "SETUP: nine stacks do not empower", "actor": "bloodmage", "metric": "aura", "spell": 524899, "equals": 0 },
+    { "action": "assert", "label": "Nine stacks leave Crimson Tide at its 400 Rage cost", "actor": "bloodmage", "metric": "spell_power_cost", "spell": 504134, "equals": 400 },
+
+    { "action": "set_aura", "label": "The tenth stack", "actor": "bloodmage", "spell": 680687, "stacks": 10 },
+    { "action": "assert", "label": "SETUP: ten stacks show Empowered", "actor": "bloodmage", "metric": "aura", "spell": 524899, "caster": "bloodmage", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: the player's spell modifiers make Crimson Tide free", "actor": "bloodmage", "metric": "spell_power_cost", "spell": 504134, "equals": 0 },
+
+    { "action": "cast", "label": "An empowered Crimson Tide at 0 Rage", "actor": "bloodmage", "spell": 504134 },
+    { "action": "assert", "label": "The empowered cast is accepted", "actor": "bloodmage", "metric": "cast_failure", "spell": 504134, "equals": 0 },
+    { "action": "assert", "label": "and spends the stacks", "actor": "bloodmage", "metric": "aura_stacks", "spell": 680687, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "Spending the stacks ends Empowered", "actor": "bloodmage", "metric": "aura", "spell": 524899, "equals": 0, "within_ms": 1000 },
+    { "action": "assert", "label": "and its cost modifier with it", "actor": "bloodmage", "metric": "spell_power_cost", "spell": 504134, "equals": 400 }
+  ]
+}

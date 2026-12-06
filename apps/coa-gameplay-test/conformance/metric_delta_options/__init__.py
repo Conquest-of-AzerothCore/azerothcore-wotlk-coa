@@ -76,6 +76,14 @@ def option_setup_cast_target(spec, index: int) -> str | None:
                  if module.NAME in present and hasattr(module, 'setup_cast_target')), None)
 
 
+def option_trigger_cast(spec, step: dict) -> dict:
+    present = dict(spec.options)
+    for module in option_modules():
+        if module.NAME in present and hasattr(module, 'trigger_cast'):
+            step = module.trigger_cast(spec, present[module.NAME], step)
+    return step
+
+
 def option_after_trigger_steps(spec, after: bool) -> list[dict]:
     present = dict(spec.options)
     return [step for module in option_modules() if module.NAME in present and hasattr(module, 'after_trigger_steps')
