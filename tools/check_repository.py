@@ -12,9 +12,9 @@ PATTERN = re.compile(rb'(?:github_pat_|gh[pousr]_|sk-proj-)[A-Za-z0-9_]{20,}')
 ACCOUNT = re.compile(rb'(?i)WTF[/\\]+Account[/\\]+[^/\\\s"\x27]+@')
 CLIENT_DIRECTORIES = {'client', 'client-addons', 'client-art', 'interface', 'framexml'}
 CLIENT_EXTENSIONS = {'.blp', '.toc', '.m2', '.skin', '.anim', '.wmo', '.adt', '.wdt'}
-BLP_WRITER = r'(?:conv|build|make|packag|encod|writ|export)'
-CLIENT_TOOL = re.compile(r'(?i)client.*(?:patch|packag|build)|(?:patch|packag|build|make).*client'
-                         rf'|blp.*{BLP_WRITER}|{BLP_WRITER}.*blp|2blp')
+CLIENT_TOOL = re.compile(r'(?i)client.*(?:patch|packag|build)|(?:patch|packag|build|make).*client')
+BLP_READER = re.compile(r'(?i)inspect|read|view|dump|info')
+BLP_WRITER = re.compile(r'(?i)conv|build|make|packag|encod|writ|export|creat|generat|save|2blp|blp2[a-z]|to_?blp')
 CLIENT_TOOL_SUFFIXES = {'.py', '.sh', '.ps1', '.bat', '.cmd', '.js', '.ts'}
 CLIENT_LEFTOVERS = frozenset()
 SYNTAX_EXCEPTIONS = {
@@ -34,9 +34,15 @@ def client_file(name):
     suffix = Path(name).suffix.lower()
     if suffix in CLIENT_EXTENSIONS:
         return 'client asset (.agents/rules/client-files.md)'
-    if suffix in CLIENT_TOOL_SUFFIXES and CLIENT_TOOL.search(parts[-1]):
+    if suffix in CLIENT_TOOL_SUFFIXES and (CLIENT_TOOL.search(parts[-1]) or blp_writer(parts[-1])):
         return 'client packaging/patching tool (.agents/rules/client-files.md)'
     return None
+
+
+def blp_writer(filename):
+    if 'blp' not in filename.lower():
+        return False
+    return bool(BLP_WRITER.search(filename)) or not BLP_READER.search(filename)
 
 
 def main():

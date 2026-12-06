@@ -10,9 +10,11 @@ class ClientFileTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIsNone(check_repository.client_file(name))
 
-    def test_blp_writing_tools_are_client_tools(self):
+    def test_blp_tools_are_client_tools_unless_read_only(self):
         for name in ['tools/png2blp.py', 'tools/convert_to_blp.py', 'tools/blp_converter.ps1',
-                     'tools/build_blp_atlas.sh', 'tools/BlpEncoder.js', 'tools/blp_export.py']:
+                     'tools/build_blp_atlas.sh', 'tools/BlpEncoder.js', 'tools/blp_export.py',
+                     'tools/create_blp.py', 'tools/generate_blp.py', 'tools/to_blp.py', 'tools/blp.py',
+                     'tools/blp_tool.sh', 'tools/blp2png.py', 'tools/read_and_convert_blp.py']:
             with self.subTest(name=name):
                 self.assertEqual(check_repository.client_file(name),
                                  'client packaging/patching tool (.agents/rules/client-files.md)')
