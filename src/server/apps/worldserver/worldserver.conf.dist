@@ -19,7 +19,6 @@
 #    METRIC
 #    SERVER
 #    PACKET SPOOF PROTECTION SETTINGS
-#    HARDWARE ID BANS
 #    WARDEN
 #    AUTO BROADCAST
 #    VISIBILITY AND DISTANCES
@@ -437,6 +436,7 @@ Network.UseSocketActivation = 0
 #    HWID.Enabled
 #        Description: Re-check the hardware IDs of the latest authserver login against the hardware ID
 #                     ban list when a player connects to the realm.
+#        Important:   Keep equal to the authserver value.
 #        Default:     1 - (Enabled)
 #                     0 - (Disabled)
 
@@ -450,6 +450,16 @@ HWID.Enabled = 1
 #        Default:     2
 
 HWID.MatchThreshold = 2
+
+#
+#    HWID.CommonHashLimit
+#        Description: Ignore a hardware ID in the ban rule when it is recorded on more than this many
+#                     accounts (guards against junk serials the client filter missed).
+#        Important:   Keep equal to the authserver value.
+#        Default:     0 - (Disabled)
+#                     1+ - (Maximum accounts a hardware ID may be recorded on)
+
+HWID.CommonHashLimit = 0
 
 #
 #    HWID.BanLookbackDays
@@ -1218,42 +1228,6 @@ PacketSpoof.BanMode = 0
 #
 
 PacketSpoof.BanDuration = 86400
-
-#
-###################################################################################################
-
-###################################################################################################
-# HARDWARE ID BAN SETTINGS
-###################################################################################################
-#
-#    HWID.Enabled
-#        Description: Re-check the hardware IDs recorded at login against the hardware ID ban list
-#                     when a player connects to the realm. Catches bans issued after the authserver
-#                     check. Accounts without recorded hardware IDs are allowed.
-#                     Use the same value as in authserver.conf.
-#        Default:     1 - (Enabled)
-#                     0 - (Disabled)
-
-HWID.Enabled = 1
-
-#
-#    HWID.MatchThreshold
-#        Description: Number of recorded hardware IDs that must match active bans for the connection
-#                     to be refused. An account with only one recorded component is refused when it matches.
-#        Important:   Values below 1 are treated as 1. Use the same value as in authserver.conf.
-#        Default:     2
-
-HWID.MatchThreshold = 2
-
-#
-#    HWID.CommonHashLimit
-#        Description: Ignore a hardware ID in the ban rule when it is recorded on more than this many
-#                     accounts (guards against junk serials the client filter missed).
-#                     Use the same value as in authserver.conf.
-#        Default:     0 - (Disabled)
-#                     1+ - (Maximum accounts a hardware ID may be recorded on)
-
-HWID.CommonHashLimit = 0
 
 #
 ###################################################################################################

@@ -827,7 +827,7 @@ void WorldSocket::HandleHwidSession(std::shared_ptr<ClientAuthSession> authSessi
     if (!components || components->empty())
     {
         if (!components)
-            LOG_ERROR("network", "WorldSocket::HandleAuthSession: Unreadable hardware ID session of account {}.", account.Id);
+            LOG_ERROR("network", "WorldSocket::HandleAuthSession: Hardware ID session of account {} is unreadable (bad length); login allowed without the hardware ban check.", account.Id);
 
         CompleteAuthSession(std::move(authSession), std::move(account), std::move(address), wardenActive);
         return;
@@ -859,7 +859,7 @@ void WorldSocket::HandleHwidSession(std::shared_ptr<ClientAuthSession> authSessi
         if (Acore::Hwid::IsBanned(trailer, isBannedHash, threshold))
         {
             SendAuthResponseError(AUTH_BANNED);
-            LOG_ERROR("network", "WorldSocket::HandleAuthSession: Sent Auth Response (hardware ID banned): account {} ({}), {} hardware IDs match.",
+            LOG_INFO("network", "WorldSocket::HandleAuthSession: Sent Auth Response (hardware ID banned): account {} ({}), {} hardware IDs match.",
                 account.Id, address, std::count_if(trailer.components.begin(), trailer.components.end(), isBannedHash));
             sScriptMgr->OnFailedAccountLogin(account.Id);
             DelayedCloseSocket();
