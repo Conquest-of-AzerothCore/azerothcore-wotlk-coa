@@ -262,7 +262,8 @@ private:
         CharacterDatabaseTransaction const& transaction,
         std::vector<std::shared_ptr<ManastormRewardPublication>>& publications,
         std::string& error,
-        std::string const& subject) const;
+        std::string const& subject,
+        uint32 money = 0) const;
 
     uint32 GetActiveGameModeMask(ObjectGuid::LowType characterGuid) const;
 
@@ -328,6 +329,8 @@ private:
     mutable std::mutex _settlementMutex;
     mutable std::unordered_set<ObjectGuid::LowType> _inFlightSettlements;
     mutable std::unordered_set<ObjectGuid::LowType> _deferredSettlements;
+    mutable std::mutex _greedyRewardMutex;
+    mutable std::unordered_set<ObjectGuid::LowType> _inFlightGreedyRewards;
 };
 
 #endif

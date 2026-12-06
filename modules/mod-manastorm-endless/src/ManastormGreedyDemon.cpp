@@ -1092,7 +1092,8 @@ bool ManastormGreedyDemon::ClaimLoot(
             gameObject->GetGUID(), quality, goldCopper, error))
         {
             gameObject->RemoveGameObjectFlag(GO_FLAG_NOT_SELECTABLE);
-            player->SendSystemMessage(error);
+            if (!error.empty())
+                player->SendSystemMessage(error);
         }
         return true;
     }

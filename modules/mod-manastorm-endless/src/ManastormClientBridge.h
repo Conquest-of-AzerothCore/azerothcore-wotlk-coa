@@ -60,6 +60,7 @@ private:
     {
         bool InFlight = false;
         uint64 Generation = 0;
+        uint64 InFlightGeneration = 0;
         std::deque<PendingLoadoutUpdate> Pending;
     };
 

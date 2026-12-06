@@ -787,6 +787,7 @@ void ManastormClientBridge::StartNextLoadoutUpdate(ObjectGuid::LowType guid)
             request = itr->second.Pending.front();
             itr->second.Pending.pop_front();
             itr->second.InFlight = true;
+            itr->second.InFlightGeneration = itr->second.Generation;
             generation = itr->second.Generation;
         }
 
@@ -830,11 +831,25 @@ void ManastormClientBridge::StartNextLoadoutUpdate(ObjectGuid::LowType guid)
 void ManastormClientBridge::OnLoadoutCommitCompleted(
     ObjectGuid::LowType guid, uint64 generation, uint32 slot, uint32 spell, bool committed)
 {
+    bool isCurrentGeneration = false;
     {
         std::lock_guard<std::mutex> lock(_loadoutMutex);
         auto itr = _loadoutQueues.find(guid);
-        if (itr == _loadoutQueues.end() || itr->second.Generation != generation)
+        if (itr == _loadoutQueues.end() || itr->second.InFlightGeneration != generation)
             return;
+
+        isCurrentGeneration = (itr->second.Generation == generation);
+        if (!isCurrentGeneration && itr->second.Pending.empty())
+        {
+            _loadoutQueues.erase(itr);
+            return;
+        }
+    }
+
+    if (!isCurrentGeneration)
+    {
+        StartNextLoadoutUpdate(guid);
+        return;
     }
 
     Player* player = ObjectAccessor::FindConnectedPlayer(
@@ -860,7 +875,18 @@ void ManastormClientBridge::OnLoadoutCommitCompleted(
 void ManastormClientBridge::ClearPendingLoadoutUpdates(ObjectGuid::LowType guid)
 {
     std::lock_guard<std::mutex> lock(_loadoutMutex);
-    _loadoutQueues.erase(guid);
+    auto itr = _loadoutQueues.find(guid);
+    if (itr == _loadoutQueues.end())
+        return;
+
+    itr->second.Pending.clear();
+    if (itr->second.InFlight)
+    {
+        itr->second.Generation = ++_nextLoadoutGeneration;
+        return;
+    }
+
+    _loadoutQueues.erase(itr);
 }
 
 void ManastormClientBridge::ClearPendingLoadoutUpdatesIfGeneration(
