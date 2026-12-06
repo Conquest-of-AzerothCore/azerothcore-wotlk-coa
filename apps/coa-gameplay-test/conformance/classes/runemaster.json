@@ -21714,6 +21714,117 @@
       "void_on_cast_failure": true,
       "dummy_distance": 10,
       "observe_source": "Elemental Burst 502834 costs ManaCostPercentage 12 of the base mana 1480 (player_class_stats class 32 level 60) = int(177.6) = 177: the caster's mana after one real cast from 1480 is 1303 without the aura (regeneration off). 561243 Effect aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 (all schools), BasePoints -6 + 1 = -5% ($s2): 5% of 177 = 8.85, so the cost is 168 or 169 (rounding of the engine's integer percent) and the mana after the cast 1311 or 1312. The aura is set on the caster for the second phase only (the effect of a real cast of 561243 on its holder)."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (the gust reaches an enemy inside 10 yd, not one outside)",
+      "kind": "radius_edge",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "shifting the wind in a $a1 yd radius,",
+      "gate_spell": 807823,
+      "cast_spell": 807823,
+      "hit_spell": 807823,
+      "hit_metric": "aura",
+      "caster_auras": [
+        500288,
+        823764
+      ],
+      "power": 1000,
+      "radius": 10,
+      "dummy_reach": 1.275,
+      "repeats": 1,
+      "settle_ms": 100,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, Templar 1161 aggro_redirect edge run 20261112-053731, the same value the Guardian, Knight of Xoroth and Primalist radius entries cite); the judge reads each reach again and refuses a layout that does not bracket the edge. 807823 Effect[0] and [1] TARGET_UNIT_DEST_AREA_ENEMY with SpellRadius 13 = 10 yd. Runeshroud 500288 (the form Whisperwind needs, Stances form 30) and penetration 823764 are held before every cast (ADR 1572). Whisperwind lasts 2000 ms and the cast step waits 1600 ms, so the aura is read 1700 ms after the cast (settle 100 ms)."
+    },
+    {
+      "spell": 802630,
+      "name": "Runic Tattoos: Air (root effects resisted 20% more often)",
+      "kind": "debuff_resist_rate",
+      "variant": "root_resist",
+      "label_suffix": "root_resist",
+      "quote": "and gives you a $s2% chance to resist movement impairing effects.",
+      "mode": "added",
+      "strike_spell": 993738,
+      "base_chance_pct": 3.99,
+      "added_chance_pct": 20,
+      "parts": 16,
+      "observe_source": "802630 Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 7 (MECHANIC_ROOT), BasePoints 19 + 1 = 20 ($s2); Effect[2] the same for MiscValue 11 (snare). Same strike and engine formula as Ranger Dirty Fighter 705044 (Grasping Void 993738, SpellFamilyName 1, no diminishing group): p = 399/10000 = 0.0399, the root resist shares the roll: 0.0399 + 0.20. The tattoo's aura exists only after a real cast of 802630, which a learn does not give: the treatment strikes carry 802630 set on the caster (treatment_auras, ADR 1573), the control strikes run before the learn without it.",
+      "treatment_auras": [
+        [
+          802630,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 807828,
+      "name": "Cinderwake (the Fire Mark lasts 60 sec)",
+      "kind": "metric_delta",
+      "variant": "mark_lasts",
+      "label_suffix": "mark_lasts",
+      "quote": "and marked for $535213d, allowing you to track them on your minimap",
+      "trigger_spell": 535213,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 535213,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 59500,
+      "expiry_wait_ms": 900,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 5,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          59300,
+          59950
+        ],
+        "expired": [
+          60100,
+          60900
+        ]
+      },
+      "observe_source": "535213 Fire Mark DurationIndex 3 = 60000 ms ($535213d), Effect[0] aura 68 (SPELL_AURA_MOD_STALKED, the tracked mark), Dispel 1, RangeIndex 4. The persistent area 808023 refreshes the mark every 2000 ms, so the mark is cast directly at the dummy once (no Cinderwake area, no refresh): the aura of the caster on the dummy reads 0 before, 1 at 59.5 s and 0 at 60.4 s after the cast (the end, 60000 ms after the cast, lies between the two reads in game time). The cast needs a stealthed caster (SPELL_FAILED_ONLY_STEALTHED, reason 95 on the first prove), so Runeshroud 500288 is set on the caster with penetration 823764. The mark needs a combo point on its target (SpellInfo::NeedsComboPoints, AttributesEx 1053728 carries a finishing move flag; reason 78 NO_COMBO_POINTS on the second prove), so the caster first casts Seal Fate 14189 at the dummy (Effect[0] 80 ADD_COMBO_POINTS on TARGET_UNIT_TARGET_ENEMY, no cost, range index 13), a precondition fixture. The setup cast breaks the stealth the mark needs (reason 95 on the third prove), so Runeshroud is set again right after it (after_setup_auras).",
+      "setup_casts": [
+        14189
+      ],
+      "setup_target": "dummy",
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            500288,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      }
     }
   ],
   "player_observations": [],
