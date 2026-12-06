@@ -8,6 +8,7 @@
     { "id": "hero", "race": 1, "class": 1, "level": 60 }
   ],
   "steps": [
+    { "action": "console", "label": "SETUP: Mythic+ released up to +40", "command": "mythic stage 4", "restore": "mythic stage" },
     { "action": "wait", "ms": 1000 },
     { "action": "set_health", "actor": "hero", "value": 5000000, "maximum": 5000000 },
     { "action": "add_item", "actor": "hero", "item": 2093964, "count": 1 },
