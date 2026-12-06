@@ -26,6 +26,7 @@ RECORD_LABEL = 'record'
 REPEAT_LABEL = 'ally interact repeat'
 MAX_INTERACTIONS = 5
 VEHICLE_METRIC = 'vehicle_base_entry'
+VEHICLE_PACKET_FIELDS = {'server_packets': {'opcode'}, 'server_packet_u32': {'opcode', 'offset'}}
 METRIC_EVIDENCE = {VEHICLE_METRIC: 'state'}
 STATE_PROMISES = {VEHICLE_METRIC: r'enter\w*|vehicle\w*|ride\w*'}
 
@@ -138,9 +139,12 @@ def check(spec, value):
         raise ValueError(f'{spec.spell} ally_interact aura casts in both phases and reads the {ACTOR}\'s '
                          f'{" or ".join(AURA_METRICS)} of {value.aura}, or its {" or ".join(STATE_METRICS)} '
                          f'without fields')
-    if value.vehicle and (not spec.cast_in_before or spec.metric != VEHICLE_METRIC or spec.fields):
+    if value.vehicle and (not spec.cast_in_before or not (
+            (spec.metric == VEHICLE_METRIC and not spec.fields)
+            or ('opcode' in spec.fields and set(spec.fields) <= VEHICLE_PACKET_FIELDS.get(spec.metric, set())))):
         raise ValueError(f'{spec.spell} ally_interact vehicle casts in both phases and reads the {ACTOR}\'s '
-                         f'{VEHICLE_METRIC} without fields')
+                         f'{VEHICLE_METRIC} without fields, or a packet the {ACTOR} received '
+                         f'({" or ".join(VEHICLE_PACKET_FIELDS)} with an opcode)')
     if grouped_control(value):
         return
     if lockout(value) and (not spec.cast_in_before or spec.cast_power is None or spec.metric != 'aura_apply_count'
@@ -315,7 +319,9 @@ def aura_fixtures(class_file: dict, spec, value: AllyInteract, scenario: dict):
         f'and, {gate_ms} ms later (cast time plus {SETTLE_MS} ms), the {ACTOR} interacts with {value.entry} (native '
         f'gossip_hello within the interaction distance, no walk): the ungrouped control. In the after phase the {ACTOR} '
         f'is grouped again and interacts the same way. The judged readings are the {ACTOR}\'s {spec.metric}'
-        + (f' (the entry of the vehicle it rides, 0 on foot).' if value.vehicle
+        + (f' (the entry of the vehicle it rides, 0 on foot).' if value.vehicle and spec.metric == VEHICLE_METRIC
+           else f' {spec.fields}, a packet the server sent the {ACTOR}\'s session (cumulative count, or a field of the '
+                f'last one; -1 when none came).' if value.vehicle
            else f', the state {value.aura} changes when the interaction applies it.' if spec.metric in STATE_METRICS
            else f' of {value.aura}.'))
     if value.interactions > 1:
