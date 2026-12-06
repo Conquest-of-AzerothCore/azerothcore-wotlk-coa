@@ -18181,6 +18181,117 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "300944 Effect[1] aura 42 PROC_TRIGGER_SPELL triggers Runic Power 561056 (Effect[0] aura 179 SPELL_AURA_MOD_ATTACKER_SPELL_CRIT_CHANCE BasePoints 2 + 1 = 3 ($561056s1) on the enemy): Primordial Blast 502827 at the dummy: the caster's 561056 aura sits on the dummy (0 without the passive set, 1 with it set in the after phase)."
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (the runic tattoos flare up for 15 sec)",
+      "kind": "metric_delta",
+      "variant": "fury_duration",
+      "label_suffix": "fury_duration",
+      "quote": "Your runic tattoos flare up for $d,",
+      "trigger_spell": 806543,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2600,
+      "metric": "aura",
+      "fields": {
+        "spell": 806543
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expiry_wait_ms": 15500,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. The caster's aura 806543 reads 0 before the cast, 1 at 500 ms and 0 again 16000 ms after the cast (15500 ms after the first read, past the 15000 ms)."
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runeblade strikes 5 enemies in all with the +5 jump targets)",
+      "kind": "metric_delta",
+      "variant": "fury_runeblade_targets",
+      "label_suffix": "fury_runeblade_targets",
+      "quote": "causing Runeblade to strike up to $s3 additional enemies.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1400,
+      "learn": [
+        573447
+      ],
+      "dummy_distance": 3,
+      "area_dummies": [
+        2.5,
+        2.75,
+        3.0,
+        3.25,
+        3.5,
+        3.75,
+        4.0,
+        4.25
+      ],
+      "area_sum": true,
+      "after_auras": [
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 1700,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. Runeblade 573447 has no chain target in the DBC (EffectChainTarget 0); a real cast at the dummy lands once on the dummy without the Fury aura (before read 1, summed over the dummy and five area dummies placed 2.5 to 3.5 yd from it) and, with the aura 806543 set in the after phase, on four additional enemies: SPELLMOD_JUMP_TARGETS raises the chain count of the spell to 5, and Spell::SelectImplicitChainTargets (Spell.cpp:1929-1945) takes that count as the total including the primary target (it searches maxTargets - 1 = 4 further targets). Eight area dummies are offered, so the cap, not the number of enemies, limits the hits: the cumulative sum is 1 + 5 = 6. The tooltip says 'up to $s3 (5) additional enemies' (6 hits): DBC before tooltip text, the divergence is recorded in questions.md as a text-align candidate."
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Air speed doubled)",
+      "kind": "metric_delta",
+      "variant": "fury_tattoo_air",
+      "label_suffix": "fury_tattoo_air",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "trigger_spell": 802630,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2600,
+      "after_auras": [
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 1.4,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. Runic Tattoos: Air 802630 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 19 + 1 = +20%: the caster run speed rate reads 1.2 after a real Tattoo cast without the Fury aura (before) and 1.4 with the aura 806543 set in the after phase (the +100% effectiveness doubles the +20%)."
     }
   ],
   "player_observations": [],
