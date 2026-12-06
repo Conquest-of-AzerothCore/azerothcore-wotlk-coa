@@ -1,12 +1,13 @@
 {
   "schema": 1,
-  "name": "Archmage Arugal stays engaged when his target leaves his lair, on Normal",
+  "name": "Archmage Arugal casts from his spot at a player across the lair instead of walking to them",
   "contract": [
-    "Archmage Arugal (4275) resets when his target leaves the lair polygon only in Manastorm (#12621,",
-    "coa_boss_leash.target_modes 8, manastorm-arugal-resets-when-target-leaves-lair). Normal keeps his earlier",
-    "behaviour: no leash on Normal (coa_boss_leash.modes 6 is Heroic and Mythic), so he stays in combat when the",
-    "player leaves the lair. The test pulls a summoned Arugal next to his spawn; it runs the same SmartAI and leash.",
-    "p steps 36 yards west (still inside) and then 18 more, past the west edge of the lair polygon."
+    "Archmage Arugal (4275) is a caster who stands at his desk and moves only by Shadow Port. His kit casts Wrath of Arugal",
+    "(2102677) with the SmartAI flag that allows combat movement when the cast fails. Since #12220 limited Wrath to 30 yards,",
+    "a player at the lair door (about 40 yards) made him walk toward the stairs. Wrath keeps the range Spell.dbc gives it",
+    "and ignores line of sight again, as Spell.dbc gives it, and Arugal no longer walks in combat.",
+    "The test pulls a summoned Arugal next to his spawn; it runs the same SmartAI as his spawn.",
+    "The kit rows have no difficulty mask, so the test runs on Normal."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -96,49 +97,47 @@
       "dx": -18.0
     },
     {
+      "action": "assert",
+      "label": "CONTROL: p stands inside the lair, more than 30 yards from Arugal",
+      "actor": "p",
+      "metric": "distance",
+      "target": "arugal",
+      "min": 33,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "health",
+      "save_as": "health_at_door"
+    },
+    {
       "action": "wait",
       "ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTROL: Arugal stays in combat while p is inside the lair",
+      "label": "Arugal does not walk toward p",
       "actor": "arugal",
-      "metric": "combat",
-      "equals": 1
+      "metric": "moving",
+      "equals": 0
     },
     {
       "action": "assert",
-      "label": "CONTROL: Arugal is visible",
+      "label": "Arugal is still more than 30 yards from p",
       "actor": "p",
-      "metric": "nearby_creature_at_client",
-      "entry": 4275,
-      "equals": 1
-    },
-    {
-      "action": "relocate",
-      "label": "p steps 18 more yards west, out of the lair polygon",
-      "actor": "p",
-      "dx": -18.0
-    },
-    {
-      "action": "wait",
-      "label": "Give the leash time to act",
-      "ms": 5000
+      "metric": "distance",
+      "target": "arugal",
+      "min": 33
     },
     {
       "action": "assert",
-      "label": "Arugal is still in combat with p outside the lair",
-      "actor": "arugal",
-      "metric": "combat",
-      "equals": 1
-    },
-    {
-      "action": "assert",
-      "label": "Arugal did not reset and vanish",
+      "label": "Wrath of Arugal reaches p across the lair",
       "actor": "p",
-      "metric": "nearby_creature_at_client",
-      "entry": 4275,
-      "equals": 1
+      "metric": "health",
+      "relative_to": "health_at_door",
+      "max": -1,
+      "within_ms": 6000
     }
   ]
 }

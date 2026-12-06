@@ -1,16 +1,10 @@
 {
   "schema": 1,
-  "name": "Manastorm Shadowfang Keep: Archmage Arugal keeps fighting a player on the ledge lip at his Shadow Port spot (#13138)",
+  "name": "Archmage Arugal keeps fighting a player on the ledge lip at his Shadow Port spot (#13138)",
   "contract": [
-    "#13138: Arugal (4275) resets when his target leaves his lair polygon, which since 2026-12-06 happens only in",
-    "Manastorm (coa_boss_leash.target_modes 8). At 50% health and through Shadow Port 7587 he stands on the south",
-    "ledge (-103.5, 2122.1), only 0.2 yd inside the old south edge, while the ledge floor reaches 1.25 yd past it, so",
-    "players fighting him there reset him. p stands on the ledge lip at (-103.68, 2121.45), 0.5 yd outside the old",
-    "edge and 2.75 yd inside the new one, with ledge floor under it. Arugal is summoned 3 yd east. The test stays in",
-    "the lane's own phase and summons Arugal there, so the native Arugal of phase 1 stays out of sight; the summon",
-    "runs the same SmartAI, leash and Manastorm hook as his spawn. Expected: Arugal stays in combat and visible for 5",
-    "s while p stays on the lip. manastorm-arugal-resets-when-target-leaves-lair still covers the reset outside the",
-    "lair."
+    "#13138: Arugal (4275) resets when his target leaves his lair polygon, on every difficulty. At 50% health and through Shadow Port 7587 he stands on the south ledge (-103.5, 2122.1), only 0.2 yd inside the old south edge, while the ledge floor reaches 1.25 yd past it, so players fighting him there reset him.",
+    "p stands on the ledge lip at (-103.68, 2121.45), 0.5 yd outside the old edge and 2.75 yd inside the new one, with ledge floor under it. A summoned Arugal 3 yd east runs the same SmartAI and leash as his spawn.",
+    "Expected: Arugal stays in combat and visible for 5 s while p stays on the lip. shadowfang-arugal-resets-when-target-leaves-lair still covers the reset outside the lair."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -23,10 +17,9 @@
   "players": [
     {
       "id": "p",
-      "race": 5,
-      "class": 23,
+      "race": 1,
+      "class": 1,
       "level": 60,
-      "security": 2,
       "melee_hit_rating": 10000
     }
   ],
@@ -36,32 +29,7 @@
       "ms": 1000
     },
     {
-      "action": "add_item",
-      "actor": "p",
-      "item": 25
-    },
-    {
-      "action": "equip",
-      "actor": "p",
-      "item": 25,
-      "slot": 15
-    },
-    {
-      "action": "command",
-      "actor": "p",
-      "command": ".manastorm segment test 49"
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: p entered a private Manastorm Shadowfang Keep",
-      "actor": "p",
-      "metric": "private_instance",
-      "within_ms": 10000,
-      "equals": 1
-    },
-    {
       "action": "teleport",
-      "label": "p walks to Arugal's lair inside the Manastorm instance",
       "actor": "p",
       "map": 33,
       "x": -76.0,
@@ -71,12 +39,17 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: leaving the preparation bubble clears its safety aura",
       "actor": "p",
-      "metric": "aura",
-      "spell": 93307,
-      "within_ms": 3000,
-      "equals": 0
+      "label": "CONTROL: p is in a Normal Shadowfang Keep",
+      "metric": "map_difficulty",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1, where Shadowfang Keep is spawned",
+      "actor": "p",
+      "value": 1
     },
     {
       "action": "wait",
