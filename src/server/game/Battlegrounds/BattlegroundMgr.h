@@ -70,6 +70,17 @@ struct WargameAdmission
     std::array<std::vector<ObjectGuid>, PVP_TEAMS_COUNT> Rosters;
 };
 
+struct BattlegroundQueueUpdateRequest
+{
+    uint32 ArenaMatchmakerRating;
+    uint8 ArenaType;
+    BattlegroundQueueTypeId QueueTypeId;
+    BattlegroundTypeId TypeId;
+    BattlegroundBracketId BracketId;
+
+    bool operator==(BattlegroundQueueUpdateRequest const&) const = default;
+};
+
 class BattlegroundMgr
 {
 private:
@@ -136,6 +147,7 @@ public:
     static BattlegroundQueueTypeId BGQueueTypeId(BattlegroundTypeId bgTypeId, uint8 arenaType);
     static BattlegroundTypeId BGTemplateId(BattlegroundQueueTypeId bgQueueTypeId);
     static bool IsArenaType(BattlegroundTypeId bgTypeId);
+    static bool IsArenaQueue(BattlegroundQueueTypeId queueTypeId);
     static uint8 BGArenaType(BattlegroundQueueTypeId bgQueueTypeId);
 
     static HolidayIds BGTypeToWeekendHolidayId(BattlegroundTypeId bgTypeId);
@@ -186,7 +198,7 @@ private:
     std::unordered_map<uint64, WargameInvitation> m_WargameInvitations;
     uint64 m_NextWargameInvitation{ 0 };
 
-    std::vector<uint64> m_QueueUpdateScheduler;
+    std::vector<BattlegroundQueueUpdateRequest> m_QueueUpdateScheduler;
     bool   m_ArenaTesting;
     bool   m_Testing;
     Seconds m_NextAutoDistributionTime;

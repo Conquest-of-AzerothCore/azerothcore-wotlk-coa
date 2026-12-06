@@ -137,18 +137,15 @@ void BattlegroundMgr::Update(uint32 diff)
     // update using scheduled tasks (used only for rated arenas, initial opponent search works differently than periodic queue update)
     if (!m_QueueUpdateScheduler.empty())
     {
-        std::vector<uint64> scheduled;
+        std::vector<BattlegroundQueueUpdateRequest> scheduled;
         std::swap(scheduled, m_QueueUpdateScheduler);
 
-        for (uint8 i = 0; i < scheduled.size(); i++)
+        for (BattlegroundQueueUpdateRequest const& request : scheduled)
         {
-            uint32 arenaMMRating = scheduled[i] >> 32;
-            uint8 arenaType = scheduled[i] >> 24 & 255;
-            BattlegroundQueueTypeId bgQueueTypeId = BattlegroundQueueTypeId(scheduled[i] >> 16 & 255);
-            BattlegroundTypeId bgTypeId = BattlegroundTypeId((scheduled[i] >> 8) & 255);
-            BattlegroundBracketId bracket_id = BattlegroundBracketId(scheduled[i] & 255);
-            m_BattlegroundQueues[bgQueueTypeId].BattlegroundQueueUpdate(diff, bgTypeId, bracket_id, arenaType, arenaMMRating > 0, arenaMMRating);
-            m_BattlegroundQueues[bgQueueTypeId].BattlegroundQueueAnnouncerUpdate(diff, bgQueueTypeId, bracket_id);
+            m_BattlegroundQueues[request.QueueTypeId].BattlegroundQueueUpdate(diff, request.TypeId, request.BracketId,
+                request.ArenaType, request.ArenaMatchmakerRating > 0, request.ArenaMatchmakerRating);
+            m_BattlegroundQueues[request.QueueTypeId].BattlegroundQueueAnnouncerUpdate(diff, request.QueueTypeId,
+                request.BracketId);
         }
     }
 
@@ -162,6 +159,9 @@ void BattlegroundMgr::Update(uint32 diff)
         // for rated arenas
         for (uint32 qtype = BATTLEGROUND_QUEUE_2v2; qtype < MAX_BATTLEGROUND_QUEUE_TYPES; ++qtype)
         {
+            if (!IsArenaQueue(BattlegroundQueueTypeId(qtype)))
+                continue;
+
             for (uint32 bracket = BG_BRACKET_ID_FIRST; bracket < MAX_BATTLEGROUND_BRACKETS; ++bracket)
             {
                 m_BattlegroundQueues[qtype].BattlegroundQueueUpdate(m_NextPeriodicQueueUpdateTime, BATTLEGROUND_AA, BattlegroundBracketId(bracket), BattlegroundMgr::BGArenaType(BattlegroundQueueTypeId(qtype)), true, 0);
@@ -920,6 +920,11 @@ BattlegroundTypeId BattlegroundMgr::BGTemplateId(BattlegroundQueueTypeId bgQueue
     return BattlegroundMgr::queueToBg[bgQueueTypeId];
 }
 
+bool BattlegroundMgr::IsArenaQueue(BattlegroundQueueTypeId queueTypeId)
+{
+    return BGArenaType(queueTypeId) != 0;
+}
+
 uint8 BattlegroundMgr::BGArenaType(BattlegroundQueueTypeId bgQueueTypeId)
 {
     uint8 arenaType = 0;
@@ -976,10 +981,9 @@ void BattlegroundMgr::SetHolidayWeekends(uint32 mask)
 void BattlegroundMgr::ScheduleQueueUpdate(uint32 arenaMatchmakerRating, uint8 arenaType, BattlegroundQueueTypeId bgQueueTypeId, BattlegroundTypeId bgTypeId, BattlegroundBracketId bracket_id)
 {
     //This method must be atomic, @todo add mutex
-    //we will use only 1 number created of bgTypeId and bracket_id
-    uint64 const scheduleId = ((uint64)arenaMatchmakerRating << 32) | ((uint64)arenaType << 24) | ((uint64)bgQueueTypeId << 16) | ((uint64)bgTypeId << 8) | (uint64)bracket_id;
-    if (std::find(m_QueueUpdateScheduler.begin(), m_QueueUpdateScheduler.end(), scheduleId) == m_QueueUpdateScheduler.end())
-        m_QueueUpdateScheduler.emplace_back(scheduleId);
+    BattlegroundQueueUpdateRequest const request{arenaMatchmakerRating, arenaType, bgQueueTypeId, bgTypeId, bracket_id};
+    if (std::find(m_QueueUpdateScheduler.begin(), m_QueueUpdateScheduler.end(), request) == m_QueueUpdateScheduler.end())
+        m_QueueUpdateScheduler.emplace_back(request);
 }
 
 uint32 BattlegroundMgr::GetMaxRatingDifference() const
