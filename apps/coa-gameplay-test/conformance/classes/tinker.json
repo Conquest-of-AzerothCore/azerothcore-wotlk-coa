@@ -11726,6 +11726,872 @@
       "tolerance": 700,
       "wait_ms": 1000,
       "observe_source": "653252 DurationIndex 18 = 20000 ms: the reveal aura read 1000 ms after a Bomb Toss with Tracer on the gun has about 20000 ms less the flight and the delay (none without the augmentation)."
+    },
+    {
+      "spell": 502561,
+      "name": "Nanobot Reconstruction single target limit",
+      "kind": "single_target",
+      "quote": "can only be sent to 1 target at a time",
+      "observe_source": "502561 aura cast on a first grouped ally then a second must leave only the second."
+    },
+    {
+      "spell": 502561,
+      "name": "Nanobot Reconstruction (survives a hostile Magic dispel)",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "undispellable",
+      "label_suffix": "undispellable",
+      "quote": "cannot be dispelled",
+      "buff_spell": 502561,
+      "buff_source": "Nanobot Reconstruction 502561 itself (Dispel 0 in Spell.dbc, no spell_dbc override)",
+      "control_buff_spell": 48161,
+      "target": "ally",
+      "observe_source": "502561 has Dispel 0 (DISPEL_NONE) in Spell.dbc; Unit::GetDispellableAuraList (Unit.cpp:6834-6873) keeps only auras whose GetDispelMask() meets the dispel mask (Magic = 2 for Dispel Magic 527). A passive hostile striker casts 527 at a grouped ally: control 48161 Power Word: Fortitude (Dispel 1) alone survives 0 of 50 per run; after the real learn of 502561 the ally holds 502561 and 48161 together in each trial: 502561 survives 50 of 50 while 48161 is dispelled in the same trial (0 of 50)."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger single target limit",
+      "kind": "single_target",
+      "quote": "can only be sent to 1 target at a time",
+      "observe_source": "803552 aura cast on a first grouped ally then a second must leave only the second."
+    },
+    {
+      "spell": 803552,
+      "name": "Nanobot Recharger (survives a hostile Magic dispel)",
+      "kind": "offensive_dispel_resist_rate",
+      "variant": "undispellable",
+      "label_suffix": "undispellable",
+      "quote": "cannot be dispelled",
+      "buff_spell": 803552,
+      "buff_source": "Nanobot Recharger 803552 itself (Dispel 0 in Spell.dbc, no spell_dbc override)",
+      "control_buff_spell": 48161,
+      "target": "ally",
+      "observe_source": "803552 has Dispel 0 (DISPEL_NONE) in Spell.dbc; Unit::GetDispellableAuraList (Unit.cpp:6834-6873) keeps only auras whose GetDispelMask() meets the dispel mask (Magic = 2 for Dispel Magic 527). A passive hostile striker casts 527 at a grouped ally: control 48161 Power Word: Fortitude (Dispel 1) alone survives 0 of 50 per run; after the real learn of 803552 the ally holds 803552 and 48161 together in each trial: 803552 survives 50 of 50 while 48161 is dispelled in the same trial (0 of 50)."
+    },
+    {
+      "spell": 503552,
+      "name": "Eureka! (the granted aura is spent by the next Repair Shot)",
+      "kind": "metric_delta",
+      "variant": "spent_repair",
+      "label_suffix": "spent_repair",
+      "quote": "increase the healing done by your next Repair Shot or Emergency Heal by",
+      "trigger_spell": 574152,
+      "learn": [
+        574152
+      ],
+      "target": "ally",
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          503553,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503553
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "503553 Eureka! is a one-use boost for the next Repair Shot or Emergency Heal: set on the caster (1 stack), read 1 with no cast, a real Repair Shot 574152 at the damaled ally leaves none (0), so the shot after it reads x1.00 (tooltip: your next)."
+    },
+    {
+      "spell": 503552,
+      "name": "Eureka! (the granted aura is spent by the next Emergency Heal)",
+      "kind": "metric_delta",
+      "variant": "spent_emergency",
+      "label_suffix": "spent_emergency",
+      "quote": "increase the healing done by your next Repair Shot or Emergency Heal by",
+      "trigger_spell": 802691,
+      "learn": [
+        802691
+      ],
+      "target": "ally",
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          503553,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503553
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "503553 Eureka! is a one-use boost for the next Repair Shot or Emergency Heal: set on the caster (1 stack), read 1 with no cast, a real Emergency Heal 802691 at the damaled ally leaves none (0), so the shot after it reads x1.00 (tooltip: your next)."
+    },
+    {
+      "spell": 503552,
+      "name": "Eureka! (Repair Shot +30% with the granted aura)",
+      "kind": "hit_ratio",
+      "variant": "next_repair",
+      "label_suffix": "next_repair",
+      "quote": "increase the healing done by your next Repair Shot or Emergency Heal by",
+      "expected": 1.3,
+      "observe_spell": 574152,
+      "learn": [
+        574152
+      ],
+      "second_hit_expected": 1.0,
+      "cast_power": 1740,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            503553,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "503553 Eureka! Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($503553s1), class mask word 0 2147483648 and word 1 2 (Repair Shot and Emergency Heal); the aura is set on the caster before every treatment cast and absent in the control arm; non-critical heals read the ratio of the same spell, so the stated 30% is read directly."
+    },
+    {
+      "spell": 503552,
+      "name": "Eureka! (Emergency Heal +30% with the granted aura)",
+      "kind": "hit_ratio",
+      "variant": "next_emergency",
+      "label_suffix": "next_emergency",
+      "quote": "increase the healing done by your next Repair Shot or Emergency Heal by",
+      "expected": 1.3,
+      "observe_spell": 802691,
+      "learn": [
+        802691
+      ],
+      "second_hit_expected": 1.0,
+      "cast_power": 1740,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            503553,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "503553 Eureka! Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($503553s1), class mask word 0 2147483648 and word 1 2 (Repair Shot and Emergency Heal); the aura is set on the caster before every treatment cast and absent in the control arm; non-critical heals read the ratio of the same spell, so the stated 30% is read directly."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas first tick reaches 12 of 13 allies near the target)",
+      "kind": "metric_delta",
+      "variant": "gas_cap",
+      "label_suffix": "gas_cap",
+      "quote": "to up to $706255i allies within $706255a yards of your target",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "aura",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "fields": {
+        "spell": 706255
+      },
+      "expected": 12,
+      "ally_arm": {
+        "allies": 13,
+        "sum_all_players": true,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "reach_source": "AscensionTinker.cpp:192-209 Allies() keeps the caster and every unit the caster IsInRaidWith (raid subgroups 2..4 included) that is friendly and inside the 706255 radius, then keeps at most MaxAffectedTargets (12) sorted by health percent; the tooltip states $706255i allies"
+      },
+      "ally_offsets": {
+        "ally": 15,
+        "ally2": 15,
+        "ally3": 15,
+        "ally4": 15,
+        "ally5": 15,
+        "ally6": 15,
+        "ally7": 15,
+        "ally8": 15,
+        "ally9": 15,
+        "ally10": 15,
+        "ally11": 15,
+        "ally12": 15,
+        "ally13": 15
+      },
+      "observe_source": "706255 MaxAffectedTargets 12 ($706255i, Spell.dbc). Thirteen grouped allies, all at 1000 of 5000 health and within 8 yd of one another (they stand on the same point 15 yd from the caster), the caster out of the radius; a forced-critical Zap! 681298 at the first ally; Rejuvenating Gas 706255 is read as present on every player 1200 ms after the cast, summed over the caster and the 13 allies: none before 805306 is learned, 12 after, not 13."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas reaches an ally 7.2 yd from the target)",
+      "kind": "metric_delta",
+      "variant": "gas_radius_in",
+      "label_suffix": "gas_radius_in",
+      "quote": "to up to $706255i allies within $706255a yards of your target",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "ally2",
+      "metric": "aura",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "fields": {
+        "spell": 706255
+      },
+      "expected": 1,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "ally"
+            },
+            "before_expected": 7.2,
+            "expected": 7.2,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 17.2 yd and ally 10 yd along x from the shared spawn, dz 0"
+          },
+          {
+            "actors": [
+              "ally",
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "premise: the engine area test (Nearby, AnyUnitInObjectRangeCheck, IsWithinDist) adds both units' object size, their combat reach 1.5 each, so the edge of the 8 yd radius lies at 8 + 3.0 = 11.0 yd between the two centers"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10,
+        "ally2": 17.2,
+        "ally3": 21.6,
+        "ally4": 20.4
+      },
+      "observe_source": "706255 EffectRadiusIndex 14 = 8 yd ($706255a, SpellRadius RadiusMax 8.0). The Zap! target ally stands 10 yd from the caster and ally2 7.2 yd beyond it on the same line (read by the distance arm), all damaged; the engine area test adds the two combat reaches (read 3.0), so the edge lies at 11.0 yd; a forced-critical Zap! at the first ally; Rejuvenating Gas 706255 on ally2 1200 ms after the cast reads 1."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas reaches an ally 10.4 yd from the target, inside the radius plus reaches)",
+      "kind": "metric_delta",
+      "variant": "gas_radius_edge_in",
+      "label_suffix": "gas_radius_edge_in",
+      "quote": "to up to $706255i allies within $706255a yards of your target",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "ally4",
+      "metric": "aura",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "fields": {
+        "spell": 706255
+      },
+      "expected": 1,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally4"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "ally"
+            },
+            "before_expected": 10.4,
+            "expected": 10.4,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally4 20.4 yd and ally 10 yd along x from the shared spawn, dz 0"
+          },
+          {
+            "actors": [
+              "ally",
+              "ally4"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "premise: the engine area test (Nearby, AnyUnitInObjectRangeCheck, IsWithinDist) adds both units' object size, their combat reach 1.5 each, so the edge of the 8 yd radius lies at 8 + 3.0 = 11.0 yd between the two centers"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10,
+        "ally2": 17.2,
+        "ally3": 21.6,
+        "ally4": 20.4
+      },
+      "observe_source": "706255 EffectRadiusIndex 14 = 8 yd ($706255a, SpellRadius RadiusMax 8.0). The Zap! target ally stands 10 yd from the caster and ally4 10.4 yd beyond it on the same line (read by the distance arm), all damaged; the engine area test adds the two combat reaches (read 3.0), so the edge lies at 11.0 yd; a forced-critical Zap! at the first ally; Rejuvenating Gas 706255 on ally4 1200 ms after the cast reads 1."
+    },
+    {
+      "spell": 805306,
+      "name": "Rejuvenating Gadget (Rejuvenating Gas does not reach an ally 11.6 yd from the target)",
+      "kind": "metric_delta",
+      "variant": "gas_radius_out",
+      "label_suffix": "gas_radius_out",
+      "quote": "to up to $706255i allies within $706255a yards of your target",
+      "trigger_spell": 681298,
+      "gate_spell": 805306,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "ally3",
+      "metric": "aura",
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "fields": {
+        "spell": 706255
+      },
+      "expected": 0,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally3"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "ally"
+            },
+            "before_expected": 11.6,
+            "expected": 11.6,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally3 21.6 yd and ally 10 yd along x from the shared spawn, dz 0"
+          },
+          {
+            "actors": [
+              "ally",
+              "ally3"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.05,
+            "precondition": true,
+            "source": "premise: the engine area test (Nearby, AnyUnitInObjectRangeCheck, IsWithinDist) adds both units' object size, their combat reach 1.5 each, so the edge of the 8 yd radius lies at 8 + 3.0 = 11.0 yd between the two centers"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 10,
+        "ally2": 17.2,
+        "ally3": 21.6,
+        "ally4": 20.4
+      },
+      "observe_source": "706255 EffectRadiusIndex 14 = 8 yd ($706255a, SpellRadius RadiusMax 8.0). The Zap! target ally stands 10 yd from the caster and ally3 11.6 yd beyond it on the same line (read by the distance arm), all damaged; the engine area test adds the two combat reaches (read 3.0), so the edge lies at 11.0 yd; a forced-critical Zap! at the first ally; Rejuvenating Gas 706255 on ally3 1200 ms after the cast reads 0."
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (three Scrap Shots 2.5 sec apart heal the pet three times)",
+      "kind": "metric_delta",
+      "variant": "pet_three_shots",
+      "label_suffix": "pet_three_shots",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500561,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500561
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 3,
+      "after_trigger_casts": [
+        {
+          "spell": 500561,
+          "delay_ms": 2500,
+          "in_before": true,
+          "target": "dummy"
+        },
+        {
+          "spell": 500561,
+          "delay_ms": 2500,
+          "in_before": true,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "Contrast of pet_once_barrage: the same effect lands once per second, so three Scrap Shots 500561 2.5 s apart (each its own direct damage event, in both phases) heal the pet three times with 705817 and none without it."
+    },
+    {
+      "spell": 803449,
+      "name": "Nanobot Swarm (a tick strikes at most 5 of 6 enemies near the ally)",
+      "kind": "metric_delta",
+      "variant": "swarm_count",
+      "label_suffix": "swarm_count",
+      "quote": "dealing ${$m1+0+$SP*0.171} damage to nearby enemies every $t1 sec for $d.",
+      "trigger_spell": 803449,
+      "target": "caster",
+      "dummy_distance": 2,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "area_dummies": [
+        2.5,
+        3,
+        3.5,
+        4,
+        4.5
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573054,
+        "target": "dummy"
+      },
+      "expected": 5,
+      "learn": [
+        803449
+      ],
+      "observe_source": "573054 MaxAffectedTargets 5 and EffectRadiusIndex 8 (5 yd, Spell.dbc). Swarm sent to the caster itself; six enemies stand 2 to 4.5 yd away; the damage events of 573054 over all six after the first tick (amplitude 4000 ms) read 0 before the cast and 5 after."
+    },
+    {
+      "spell": 803449,
+      "name": "Nanobot Swarm (the tick damage follows $m1 plus 0.171 spell power)",
+      "kind": "metric_delta",
+      "variant": "swarm_amount",
+      "label_suffix": "swarm_amount",
+      "quote": "dealing ${$m1+0+$SP*0.171} damage to nearby enemies every $t1 sec for $d.",
+      "trigger_spell": 803449,
+      "target": "caster",
+      "dummy_distance": 2,
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ],
+      "before_expected": 0,
+      "tolerance": 1.0,
+      "wait_ms": 4600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573054,
+        "target": "dummy"
+      },
+      "expected": 2777.6,
+      "learn": [
+        803449
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "observe_source": "Tooltip ${$m1+0+$SP*0.171}: $m1 = 52 (803449 aura_amount e0 read at the reference level, C0 verdict ok) and 0.171 of the spell power the hit ran at (read right before the judged reading, 20000, detail spell_power), times 0.8 of the Tinker class tuning aura 887016 (known_auras): (52 + 0.171 x 20000) x 0.8 = 2777.6 per hit, one enemy, one tick 4000 ms after the Swarm sent to the caster; tolerance 1 for the integer truncation; 0.17 would read 2761.6. Spell penetration 823764 and Cruelty 705109 -100 on the caster: no resist, no critical."
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (three heals 11.4 sec after the build)",
+      "kind": "metric_delta",
+      "variant": "pulses_11400",
+      "label_suffix": "pulses_11400",
+      "quote": "and party members in the area for ${$706829m1*$<scalingbp>+$SP*0.12} every $801803t1 sec.",
+      "trigger_spell": 801801,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "caster_health": [
+        1000,
+        50000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706829,
+        "target": "caster",
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 11400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$801803t1: 801803 Restorative Field Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 3000 ms (Spell.dbc), SPELL_ATTR5_EXTRA_INITIAL_PERIOD: heals of 706829 from the beacon (entry 50037) on the damaged caster, counted 11400 ms after the cast: 3."
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (four heals 12.6 sec after the build)",
+      "kind": "metric_delta",
+      "variant": "pulses_12600",
+      "label_suffix": "pulses_12600",
+      "quote": "and party members in the area for ${$706829m1*$<scalingbp>+$SP*0.12} every $801803t1 sec.",
+      "trigger_spell": 801801,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "caster_health": [
+        1000,
+        50000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706829,
+        "target": "caster",
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$801803t1: 801803 Restorative Field Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 3000 ms (Spell.dbc), SPELL_ATTR5_EXTRA_INITIAL_PERIOD: heals of 706829 from the beacon (entry 50037) on the damaged caster, counted 12600 ms after the cast: 4."
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (the beacon stands 0.1 sec after the build)",
+      "kind": "metric_delta",
+      "variant": "summoned_100",
+      "label_suffix": "summoned_100",
+      "quote": "and party members in the area for ${$706829m1*$<scalingbp>+$SP*0.12} every $801803t1 sec.",
+      "trigger_spell": 801801,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "caster_health": [
+        1000,
+        50000
+      ],
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion of pulses_11400/12600: the beacon (entry 50037) is already summoned 100 ms after the cast, so the pulse counts are read from the build."
+    },
+    {
+      "spell": 681298,
+      "name": "Zap! (the heal follows 1.5 of the bonus healing)",
+      "kind": "hit_ratio",
+      "variant": "bh_slope",
+      "label_suffix": "bh_slope",
+      "quote": "Fires a long range zap of electricity that heals an ally for ${$m1+0+$BH*1.5}.",
+      "observe_spell": 681298,
+      "cast_power": 1700,
+      "learn": [
+        681298
+      ],
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected": 1.2,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 1.2,
+        "source": "tooltip ${$m1+0+$BH*1.5} of Zap! 681298, times 0.8 of the Tinker class tuning aura 887016 (known_auras)"
+      },
+      "expected_source": "Zap! 681298 Effect[0] SPELL_EFFECT_HEAL, tooltip ${$m1+0+$BH*1.5}: 1.5 of the bonus healing, which the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools) set to 1000 (control) and 3000 (treatment) raises; the per-hit difference is 1.5 x the read difference x 0.8 of the class tuning aura 887016 (the first read measured 1.2013 and 1.1965 per point), non-critical heals only on a grouped ally at 50% health."
+    },
+    {
+      "spell": 560787,
+      "name": "Emergency Enhancer (each active Build zaps the lowest health ally)",
+      "kind": "metric_delta",
+      "variant": "enhancer_devices",
+      "label_suffix": "enhancer_devices",
+      "quote": "Zap! now causes your active Build abilities to zap the lowest health nearby ally, healing them for ${$681513m1+$681513ppl1+$BH*.9}.",
+      "trigger_spell": 681298,
+      "gate_spell": 560787,
+      "learn": [
+        681298,
+        801801
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801801,
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 681513,
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "560787 tooltip: Zap! makes each active Build ability zap the lowest health nearby ally with 681513. Two Restorative Beacons 801801 (entry 50037) are built in both phases (shared 3-charge pool, which recharges during expire_ms); a Zap! 681298 at the damaged grouped ally; the heals of 681513 from the beacons read 0 before 560787 is learned and 2 after, one per active Build."
+    },
+    {
+      "spell": 560744,
+      "name": "My Greatest Invention (the invention lasts 9 sec)",
+      "kind": "metric_delta",
+      "variant": "mgi_lifetime",
+      "label_suffix": "mgi_lifetime",
+      "quote": "Show off your Greatest Invention, healing party and raid members in a $560746a1 yd radius for ${$560746ppl1+$560746m1+$BH*.65} every $560745t1 sec for $d.",
+      "trigger_spell": 560744,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "caster_health": [
+        1000,
+        50000
+      ],
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500362
+      },
+      "expected": 1,
+      "wait_ms": 8200,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expiry_wait_ms": 1600,
+      "after_expiry_expected": 0,
+      "observe_source": "$d: 560744 DurationIndex 105 = SpellDuration 9000 ms (Spell.dbc), the lifetime of the summoned invention (Effect[1] 28, entry 500362): present 8.2 s after the cast, gone 1.6 s later (9.8 s), within 10% of 9 s."
     }
   ],
   "player_observations": [],
@@ -12367,6 +13233,54 @@
         "803665 behaviour_metric_delta ally_regen"
       ],
       "arithmetic": "$s1 = 803665 Effect[0] BasePoints 32 + 1 = 33 mana every 5 seconds (server DBC set 4e4ed9ba); the shared lifecycle hook changes no 803665 amount; mana_regen on the ally gains 6.6 per second (4.42203 -> 11.022) = 33 / 5, within 0.05"
+    },
+    {
+      "label": "503552 effect_value 503553e0 #0",
+      "checked_by": [
+        "503552 behaviour_hit_ratio next_repair",
+        "503552 behaviour_hit_ratio next_emergency"
+      ],
+      "arithmetic": "$503553s1 = 503553 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30 (server DBC set 4e4ed9ba); next_repair reads the Repair Shot heal ratio 1.3008 (bonus +30.08%) and next_emergency the Emergency Heal ratio 1.2992 with the aura set against none, both inside +-2 points; the shot after reads 1.000 and 0.9996"
+    },
+    {
+      "label": "805306 effect_value #0",
+      "checked_by": [
+        "805306 behaviour_metric_delta gas_cap"
+      ],
+      "arithmetic": "$706255i = 706255 MaxAffectedTargets 12 (server DBC set 4e4ed9ba); gas_cap reads Rejuvenating Gas on exactly 12 of 13 grouped damaged allies within the radius of the Zap! target, 0 before 805306 is learned"
+    },
+    {
+      "label": "805306 effect_value #3",
+      "checked_by": [
+        "805306 behaviour_metric_delta gas_radius_in",
+        "805306 behaviour_metric_delta gas_radius_edge_in",
+        "805306 behaviour_metric_delta gas_radius_out"
+      ],
+      "arithmetic": "$706255a = 706255 EffectRadiusIndex 14 = SpellRadius RadiusMax 8.0 yd (server DBC set 4e4ed9ba); the engine area test adds the two units' combat reach (read 1.5 each), so the edge lies at 8 + 3.0 = 11.0 yd between centers: an ally 7.2 yd and one 10.4 yd from the Zap! target hold the aura, one 11.6 yd away does not (distances and reach read in the scenario)"
+    },
+    {
+      "label": "803449 effect_value e0 #0",
+      "checked_by": [
+        "803449 aura_amount e0 #0",
+        "803449 behaviour_metric_delta swarm_amount"
+      ],
+      "arithmetic": "$m1 + $SP*0.171 = 803449 Effect[0] CalcValue 52 (C0 aura_amount e0 reads 52, DoEffectCalcAmount hook) plus 0.171 of spell power (TinkerCoefficients row 573054); swarm_amount reads the tick damage (52 + 0.171 x 20000) x 0.8 = 2777.6 within 1 (2777 measured, both runs) at the spell power the hit ran at, 0.8 being the class tuning aura 887016; swarm_count reads 5 of 6 enemies struck per tick (MaxAffectedTargets 5)"
+    },
+    {
+      "label": "801801 aura_amplitude_ms #2",
+      "checked_by": [
+        "801801 behaviour_metric_delta pulses_11400",
+        "801801 behaviour_metric_delta pulses_12600",
+        "801801 behaviour_metric_delta summoned_100"
+      ],
+      "arithmetic": "$801803t1 = 801803 Effect[0] EffectAmplitude 3000 ms, PERIODIC_TRIGGER_SPELL of the beacon heal 706829 (server DBC set 4e4ed9ba); the beacon stands 0.1 s after the build, three heals of 706829 on the damaged caster are counted 11.4 s after it and four 12.6 s after it, bracketing the period to (2.75, 3.15] s, inside 3.0 s +-10%"
+    },
+    {
+      "label": "681298 effect_value #0",
+      "checked_by": [
+        "681298 behaviour_hit_ratio bh_slope"
+      ],
+      "arithmetic": "${$m1+0+$BH*1.5}: bh_slope reads the per-hit difference of Zap! heals on a grouped ally at two flat spell powers (QA Test aura 10030 at 1000 and 3000), +2403 and +2409 per hit against 1.5 x 2000 x 0.8 = 2400 (the 0.8 being the class tuning aura 887016, measured 1.2016 and 1.2046 per point); the base part reads a control mean of 1840 and 1838 at 1000 power against (818 + 1.5 x 1000) x 0.8 = 1854 with 818 the C0 read of $m1 (observation)"
     }
   ]
 }
