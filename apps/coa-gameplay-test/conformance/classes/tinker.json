@@ -5509,6 +5509,769 @@
       "expire_ms": 15500,
       "void_on_cast_failure": true,
       "observe_source": "A Repair Shot (801707 chain) that hits a Beacon the Tinker owns calls Overcharge on it when the Tinker has Beacon Charging 524834 (AscensionTinkerAbilities.cpp:275-277); a Restorative Beacon (entry 50037) overcharged casts Overcharge: Restorative Beacon 560710 on allies within 15 yd (AscensionTinkerSummons.cpp:209-212). Each phase builds one Restorative Beacon 801801 and casts Repair Shot 801707 at it 1600 ms later (harness target_owned_entry 50037, mana set to the 1740 base mana first); the caster, the only ally in range, reads 0 heals of 560710 from the beacon before 524834 is learned and 1 after. Overcharge 524835 is never cast."
+    },
+    {
+      "spell": 502564,
+      "name": "Sticky Bomb (generates 10 Scrap with 92141)",
+      "kind": "metric_delta",
+      "variant": "scrap_10",
+      "label_suffix": "scrap_10",
+      "quote": "Generates 10 Scrap",
+      "trigger_spell": 502564,
+      "gate_spell": 92141,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 30,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "M-1-6: with Build: Mechsuit 92141 known one real cast of 502564 generates exactly 10 Scrap (tooltip 'Generates 10 Scrap'; code is an observation). Scrap 801816 fixtured to 20 in both phases; the cast without 92141 leaves 20, with it reads 30."
+    },
+    {
+      "spell": 500561,
+      "name": "Scrap Shot (generates 3 Scrap with 92141)",
+      "kind": "metric_delta",
+      "variant": "scrap_3",
+      "label_suffix": "scrap_3",
+      "quote": "Generates 3 Scrap",
+      "trigger_spell": 500561,
+      "gate_spell": 92141,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 20,
+      "expected": 23,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "M-1-6: with Build: Mechsuit 92141 known one real cast of 500561 generates exactly 3 Scrap (tooltip 'Generates 3 Scrap'; code is an observation). Scrap 801816 fixtured to 20 in both phases; the cast without 92141 leaves 20, with it reads 23."
+    },
+    {
+      "spell": 500241,
+      "name": "Rocket Boots (3 charges, 30 sec recharge)",
+      "kind": "charge_recharge",
+      "quote": "3 Charges,",
+      "max_charges": 3,
+      "recharge_ms": 30000,
+      "target": "caster",
+      "observe_source": "500241 tooltip first line '3 Charges, 30 sec recharge' (native spell charges); charge_recharge casts it three times, refuses the fourth and times the recharge."
+    },
+    {
+      "spell": 500239,
+      "name": "Sentry Turret (second cast deconstructs; one turret at a time)",
+      "kind": "metric_delta",
+      "variant": "deconstruct",
+      "label_suffix": "deconstruct",
+      "quote": "Activate again to deconstruct your Sentry Turret.",
+      "trigger_spell": 500239,
+      "gate_spell": 500239,
+      "target": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50046
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1500,
+      "expire_ms": 2500,
+      "observe_source": "500239 tooltip: 'Activate again to deconstruct your Sentry Turret' and 'Can only have 1 Sentry Turret up at a time'. First cast: one Sentry Turret (entry 50046) owned; the second cast, with the first turret up, leaves none (deconstructed, never two)."
+    },
+    {
+      "spell": 806224,
+      "name": "Kinetic Shield (usable while stunned)",
+      "kind": "cast_state",
+      "quote": "Usable while stunned.",
+      "state_aura": 56,
+      "control_spell": 500241,
+      "blocked_result": 108,
+      "observe_source": "806224 tooltip 'Usable while stunned.': the dummy stuns the caster (56); Rocket Boots 500241, a Tinker spell without the attribute, is refused 108 as control; Kinetic Shield 806224 then casts."
+    },
+    {
+      "spell": 704107,
+      "name": "Concussive Spanner (Spanner Smash applies Concussion)",
+      "kind": "metric_delta",
+      "variant": "concussion",
+      "label_suffix": "concussion",
+      "quote": "Your Spanner Smash will now apply Concussion to the target.",
+      "learn": [
+        805656
+      ],
+      "trigger_spell": 805656,
+      "target": "dummy",
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653254,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704107 tooltip + 653254 Concussion (aura 290 and stat -5%): Spanner Smash 805656 cast in melee range applies 653254 from the caster to the dummy only after 704107 is learned (0 -> 1)."
+    },
+    {
+      "spell": 803405,
+      "name": "Build: Mechano-Bear (until dismissed)",
+      "kind": "metric_delta",
+      "variant": "until_dismissed",
+      "label_suffix": "until_dismissed",
+      "quote": "Construct a Mechano-Bear to accompany the Tinker until dismissed.",
+      "trigger_spell": 803405,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 60671,
+      "tolerance": 0,
+      "wait_ms": 60000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803405 Effect[0] 56 summons creature 60671 as the caster's pet; tooltip 'Construct a Mechano-Bear to accompany the Tinker until dismissed.': no cast gives no pet (0), after the cast pet_entry is 60671 and it is still there 60 s later (no duration, DurationIndex 21)."
+    },
+    {
+      "spell": 803436,
+      "name": "Build: Clockwork Assistant (until dismissed)",
+      "kind": "metric_delta",
+      "variant": "until_dismissed",
+      "label_suffix": "until_dismissed",
+      "quote": "Construct a Clockwork Assistant to accompany the Tinker until dismissed.",
+      "trigger_spell": 803436,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 60070,
+      "tolerance": 0,
+      "wait_ms": 60000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803436 Effect[0] 56 summons creature 60070 as the caster's pet; tooltip 'Construct a Clockwork Assistant to accompany the Tinker until dismissed.': no cast gives no pet (0), after the cast pet_entry is 60070 and it is still there 60 s later (no duration, DurationIndex 21)."
+    },
+    {
+      "spell": 803437,
+      "name": "Build: Rusthound (until dismissed)",
+      "kind": "metric_delta",
+      "variant": "until_dismissed",
+      "label_suffix": "until_dismissed",
+      "quote": "Construct a Rusthound to accompany the Tinker until dismissed.",
+      "trigger_spell": 803437,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "pet_entry",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 60672,
+      "tolerance": 0,
+      "wait_ms": 60000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803437 Effect[0] 56 summons creature 60672 as the caster's pet; tooltip 'Construct a Rusthound to accompany the Tinker until dismissed.': no cast gives no pet (0), after the cast pet_entry is 60672 and it is still there 60 s later (no duration, DurationIndex 21)."
+    },
+    {
+      "spell": 804707,
+      "name": "Portable Sawmill (summons the object at the caster location)",
+      "kind": "metric_delta",
+      "variant": "sawmill_created",
+      "label_suffix": "sawmill_created",
+      "quote": "Summons a compact Portable Sawmill at your location.",
+      "trigger_spell": 804707,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 2201005
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "observe_source": "804707 Effect[0] 50 summons gameobject 2201005 at the caster; no object before the cast, one owned object after it (KoX Hell's Forge forge_created shape)."
+    },
+    {
+      "spell": 804707,
+      "name": "Portable Sawmill (dissipates after 2 min)",
+      "kind": "metric_delta",
+      "variant": "sawmill_lasts",
+      "label_suffix": "sawmill_lasts",
+      "quote": "The Portable Sawmill will dissipate after $d.",
+      "trigger_spell": 804707,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "owned_gameobject_count",
+      "fields": {
+        "entry": 2201005
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 100000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 40000,
+      "after_expiry_expected": 0,
+      "observe_source": "804707 DurationIndex 4 = 120000 ms ($d = 2 min) after a 10 s cast (SpellCastTimes 7): the object stands 90 s after the cast ends and is gone 40 s later (140 s after the cast start)."
+    },
+    {
+      "spell": 705810,
+      "name": "Backup Fuel (falling below 35% health refreshes Rocket Boots charges)",
+      "kind": "metric_delta",
+      "variant": "refresh_charges",
+      "label_suffix": "refresh_charges",
+      "quote": "Falling below 35% health now refreshes all charges of Rocket Boots.",
+      "trigger_spell": 500241,
+      "target": "caster",
+      "caster_health": [
+        3600,
+        10000
+      ],
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 400,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 500241
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705810 tooltip: Rocket Boots 500241 has 3 native charges; both phases cast it once (2 left) at 36% health (3600 of 10000). The treatment, with 705810 learned, is struck for 1100 (Light of the Naaru 41394, 1099+1) so health falls to 2500, below 35%, and the charges read 3; the control is not struck and reads 2."
+    },
+    {
+      "spell": 707104,
+      "kind": "metric_delta",
+      "trigger_spell": 707104,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "before_expected": 1.1428571429,
+      "tolerance": 0.001,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Macro-Gravity Zone (slows enemies by 51%)",
+      "variant": "zone_slow",
+      "label_suffix": "zone_slow",
+      "quote": "Enemies within the zone have their movement speed slowed by $s1%",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "expected": 0.5714285714,
+      "wait_ms": 800,
+      "observe_source": "707104 Effect[0] aura 33 BasePoints -51 with DieSides 1 = -50 (the client text shows $s1 = 50): the dummy's run speed rate falls from 1.142857 (no cast) to 1.142857 x 0.5 = 0.5714 once inside the zone."
+    },
+    {
+      "spell": 707104,
+      "kind": "metric_delta",
+      "trigger_spell": 707104,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Macro-Gravity Zone (1 stack every 0.5 sec)",
+      "variant": "zone_stack_period",
+      "label_suffix": "zone_stack_period",
+      "quote": "gain 1 stack of Macro-Gravity every $t2 sec.",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 707104,
+        "effect": 1
+      },
+      "expected": 500,
+      "wait_ms": 1500,
+      "observe_source": "707104 Effect[1] aura 23 amplitude 500 ms = $t2 0.5 sec: the amplitude of effect 1 of the zone aura on the dummy reads 500 (0 with no cast)."
+    },
+    {
+      "spell": 712289,
+      "kind": "metric_delta",
+      "trigger_spell": 707104,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Macro-Gravity (stun at 6 stacks)",
+      "variant": "zone_stun_at_six",
+      "label_suffix": "zone_stun_at_six",
+      "quote": "At 6 stacks,",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 712319
+      },
+      "expected": 1,
+      "wait_ms": 4500,
+      "observe_source": "712289 text 'At 6 stacks, the affected enemy will be stunned for $712319d': the stun 712319 is absent with no cast and present after the zone has run 4.5 s (6 stacks at 0.5 s each = 3 s)."
+    },
+    {
+      "spell": 707104,
+      "kind": "metric_delta",
+      "trigger_spell": 707104,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Macro-Gravity Zone (lasts 8 sec)",
+      "variant": "zone_lasts",
+      "label_suffix": "zone_lasts",
+      "quote": "Create a macro-gravity zone at target location for $d.",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 707104
+      },
+      "expected": 1,
+      "wait_ms": 6000,
+      "observe_source": "707104 DurationIndex 31 = 8000 ms: the zone aura is on the dummy at 6 s and gone 4 s later (10 s).",
+      "expiry_wait_ms": 4000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 801744,
+      "kind": "metric_delta",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Air Strike (no damage before 7 sec)",
+      "variant": "strike_not_early",
+      "label_suffix": "strike_not_early",
+      "quote": "After $d,",
+      "expected": 0,
+      "wait_ms": 5500,
+      "observe_source": "801744 DurationIndex 165 = 7000 ms ($d = 7 sec), EffectAmplitude 7000 triggers 801745: no hit of 801745 on the dummy 5.5 s after the cast."
+    },
+    {
+      "spell": 801744,
+      "kind": "metric_delta",
+      "trigger_spell": 801744,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801745,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Air Strike (damage after 7 sec)",
+      "variant": "strike_lands",
+      "label_suffix": "strike_lands",
+      "quote": "After $d,",
+      "expected": 1,
+      "wait_ms": 9000,
+      "observe_source": "801744 DurationIndex 165 = 7000 ms ($d = 7 sec): exactly one hit of 801745 on the dummy 9 s after the cast (one enemy in the blast)."
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (launches 3 Deathballs)",
+      "kind": "metric_delta",
+      "variant": "three_deathballs",
+      "label_suffix": "three_deathballs",
+      "quote": "Launch 3 Deathballs in a line, increasing in speed the further they travel.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 30,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 226312
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "500236 Effects 0-2 each summon creature 226312 (SUMMON_TYPE 61): no Deathball owned before the cast, three owned 300 ms after it (count only; the line, speed ramp and explosion are other clauses)."
+    },
+    {
+      "spell": 801718,
+      "name": "Deploy Blast Mine (lasts 60 sec)",
+      "kind": "metric_delta",
+      "variant": "mine_lasts",
+      "label_suffix": "mine_lasts",
+      "quote": "Place down a Blast Mine, lasting $d.",
+      "trigger_spell": 801718,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50045
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 50000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 15000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "801718 DurationIndex 3 = 60000 ms ($d = 1 min) and Effect[1] summons creature 50045: no Blast Mine owned before the cast, one at 50 s, none 15 s later (65 s)."
+    },
+    {
+      "spell": 500239,
+      "name": "Build: Sentry Turret (lasts 5 min)",
+      "kind": "metric_delta",
+      "variant": "sentry_lasts",
+      "label_suffix": "sentry_lasts",
+      "quote": "Build a Sentry Turret for $d that shoots bullets at enemies,",
+      "trigger_spell": 500239,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 280000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 30000,
+      "after_expiry_expected": 0,
+      "observe_source": "500239 DurationIndex 5 = 300000 ms ($d = 5 min) and Effect[0] summons creature 50046: no Sentry Turret owned before the cast, one at 280 s, none 30 s later (310 s)."
+    },
+    {
+      "spell": 706904,
+      "name": "Build: Repulsion Unit (lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "repulsion_lasts",
+      "label_suffix": "repulsion_lasts",
+      "quote": "Build a Repulsion Unit that periodically knocks nearby enemies back every 5 sec for $d.",
+      "trigger_spell": 706904,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500366
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 15000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 10000,
+      "after_expiry_expected": 0,
+      "observe_source": "706904 DurationIndex 18 = 20000 ms ($d) and Effect[0] summons creature 500366: no Repulsion Unit owned before the cast, one at 15 s, none 10 s later (25 s)."
+    },
+    {
+      "spell": 502564,
+      "name": "Sticky Bomb (sticks for 5 sec)",
+      "kind": "metric_delta",
+      "variant": "sticky_lasts",
+      "label_suffix": "sticky_lasts",
+      "quote": "Throw a bomb that sticks to the enemy for $d.",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 5,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 502564,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1600,
+      "after_expiry_expected": 0,
+      "observe_source": "502564 DurationIndex 28 = 5000 ms ($d = 5 sec): no Sticky Bomb aura on the dummy before the cast, one at 4.4 s, none 1.2 s later (5.6 s). Spell penetration 823764 so the binary spell is not resisted (M-2-1). Dummy 5 yd away so the throw lands at once (at 20 yd the aura appeared between 0.3 s and 3 s after the cast)."
+    },
+    {
+      "spell": 807197,
+      "name": "Discombobulate! (disorients for 4 sec)",
+      "kind": "metric_delta",
+      "variant": "disco_lasts",
+      "label_suffix": "disco_lasts",
+      "quote": "Discombobulate an enemy, disorienting them for $d.",
+      "trigger_spell": 807197,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807197,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "807197 DurationIndex 35 = 4000 ms ($d = 4 sec), Effect[0] aura 5 MOD_CONFUSE: no aura on the dummy before the cast, one at 3.5 s, none 1 s later (4.5 s)."
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (charm lasts up to 5 min)",
+      "kind": "metric_delta",
+      "variant": "control_duration",
+      "label_suffix": "control_duration",
+      "quote": "forcing them to do your bidding for up to $d (8 sec vs players).",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 807846
+      },
+      "before_expected": 0,
+      "expected": 300000,
+      "tolerance": 2000,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 DurationIndex 5 = 300000 ms ($d = 5 min); the aura's remaining duration read 0.5 s after the cast must lie within 1.5 s of 300000 (remaining time, so it starts below the full duration). The 8 sec versus players half is not read (no player target). The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (short-circuit every 3 sec)",
+      "kind": "metric_delta",
+      "variant": "control_period",
+      "label_suffix": "control_period",
+      "quote": "will short-circuit over time, taking $s3% of its maximum health as Nature damage every $t3 sec.",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 807846,
+        "effect": 2
+      },
+      "before_expected": 0,
+      "expected": 3000,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT EffectAmplitude 3000 ($t3 = 3 sec): the charm's third effect period on the dummy. The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (up to level 60)",
+      "kind": "metric_delta",
+      "variant": "control_level",
+      "label_suffix": "control_level",
+      "quote": "Control a Mechanical enemy up to level ${1*$PL},",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 807846,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 Effect[0] aura 6 MOD_CHARM, RealPointsPerLevel 1.0, BasePoints 0: the tooltip $PL is the caster's level 60, so the charm's amount on the level-60 dummy is read against 60. The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
+    },
+    {
+      "spell": 502564,
+      "name": "Sticky Bomb (remaining duration right after the cast)",
+      "kind": "metric_delta",
+      "variant": "sticky_remaining",
+      "label_suffix": "sticky_remaining",
+      "quote": "Throw a bomb that sticks to the enemy for $d.",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 5,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 502564,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5000,
+      "tolerance": 700,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502564 DurationIndex 28 = 5000 ms ($d = 5 sec): the bomb aura's remaining duration read 0.3 s after the cast must lie within 0.5 s of 5000. Dummy 5 yd away so the throw lands at once (at 20 yd the aura appeared between 0.3 s and 3 s after the cast)."
+    },
+    {
+      "spell": 503534,
+      "name": "I'm The Creator Now (attack power and spell power amount at level 60)",
+      "kind": "metric_delta",
+      "variant": "creator_amount",
+      "label_suffix": "creator_amount",
+      "quote": "and spell power by ${$503549m1} for $503549d,",
+      "trigger_spell": 500241,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          503549,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 503549,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "503549 Effect[0] aura 344 and Effect[1] aura 345, BasePoints 8 + 1 die, RealPointsPerLevel 0.25: plan C1 states the server amount 20 at level 60; the aura is set on the caster after the control read (the proc itself is the rate claim 56) and its effect amount read."
     }
   ],
   "player_observations": [],
