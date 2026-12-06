@@ -1480,6 +1480,431 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "observe_source": "560527 Effect[0] aura 216 HASTE_SPELLS (area aura on the caster's party and raid, includes the caster), BasePoints 2 (+3%, $s1): Elemental Burst 802202 base cast time 2000 ms (CastingTimeIndex 5) divided by 1.03 = 1941.75 (rounded to a quarter ms) after 560527 is learned."
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Glyphic Ruin unleashes it too)",
+      "kind": "metric_delta",
+      "variant": "unleash_ruin",
+      "label_suffix": "unleash_ruin",
+      "quote": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520097
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 (Unleashed Flame Glyph) StackAmount 3, Effect[0] school damage, Effect[1] periodic damage; the Flame Glyph 520091 is set by the harness in the after arm only and consumed by the unleash. A real Glyphic Ruin 801179 (cast time 2500 ms) at the dummy: the Unleashed Flame Glyph 520097 reads 1 stack on the dummy after the cast, 0 in the control arm without a Glyph. 823764 and 984954 on the caster in both arms.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Glyphic Ruin unleashes it too)",
+      "kind": "metric_delta",
+      "variant": "unleash_ruin",
+      "label_suffix": "unleash_ruin",
+      "quote": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 301.5,
+      "after_at_least": 300.5,
+      "after_at_most": 302.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520098 Effect[0] SCHOOL_DAMAGE BasePoints 275 (+1 = 276) scaled by the payload script to int(276 x 0.98743) = 272, times the caster done multiplier 1.110 = 301.9 (p03). A real Glyphic Ruin 801179 at the dummy with Arcane Glyph 520092 set by the harness in the after arm; control without a Glyph reads 0."
+    },
+    {
+      "spell": 520091,
+      "name": "diag Flame Glyph stacks after Thaumaturgy",
+      "kind": "metric_delta",
+      "variant": "diag_flame_stacks",
+      "label_suffix": "diag_flame_stacks",
+      "quote": "Unleash",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520097
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "diagnostic, not a claim label",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 520091,
+      "name": "diag Flame Glyph amount after Thaumaturgy",
+      "kind": "metric_delta",
+      "variant": "diag_flame_amount",
+      "label_suffix": "diag_flame_amount",
+      "quote": "Unleash",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520097,
+        "effect": 1
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 49999.5,
+      "after_at_least": 0,
+      "after_at_most": 99999,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "diagnostic, not a claim label",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 520091,
+      "name": "diag Flame count at 20000 SP",
+      "kind": "metric_delta",
+      "variant": "diag_flame_count",
+      "label_suffix": "diag_flame_count",
+      "quote": "Unleash",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 49.75,
+      "after_at_least": 0.5,
+      "after_at_most": 99,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "diagnostic, not a claim label",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 520091,
+      "name": "diag Flame total at 20000 SP",
+      "kind": "metric_delta",
+      "variant": "diag_flame_total_sp",
+      "label_suffix": "diag_flame_total_sp",
+      "quote": "Unleash",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 49999.75,
+      "after_at_least": 0.5,
+      "after_at_most": 99999,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "diagnostic, not a claim label",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 520091,
+      "name": "diag Flame total at 20000 SP wait 300",
+      "kind": "metric_delta",
+      "variant": "diag_flame_total_sp300",
+      "label_suffix": "diag_flame_total_sp300",
+      "quote": "Unleash",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 49999.75,
+      "after_at_least": 0.5,
+      "after_at_most": 99999,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "diagnostic, not a claim label",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 704139,
+      "name": "Harnessing Leylines (a stack every sec, read 3900 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stack_per_sec",
+      "label_suffix": "stack_per_sec",
+      "quote": "You now gain a stack of Harnessed Leylines every $t1 sec for $d.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 3900,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "704139 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 804316, Amplitude 1000 ms ($t1 = 1 s); 704139 is a passive (Attributes 192) so the aura starts when the harness learns it: the first stack is about 480 ms before the cast read starts (p07 read of the first stack's age: 3.0 s at 3500 ms) and 804316 (StackAmount 10) gets one stack at the start and one per second after: 4 stacks at 3900 ms (age 3.4 s), 7 stacks at 6900 ms (age 6.4 s), so the two reads differ by 3 stacks in 3 s; 0 before the cast.",
+      "tolerance": 0.5
+    },
+    {
+      "spell": 704139,
+      "name": "Harnessing Leylines (a stack every sec, read 6900 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stack_per_sec_b",
+      "label_suffix": "stack_per_sec_b",
+      "quote": "You now gain a stack of Harnessed Leylines every $t1 sec for $d.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 7,
+      "wait_ms": 6900,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "704139 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 804316, Amplitude 1000 ms ($t1 = 1 s); 704139 is a passive (Attributes 192) so the aura starts when the harness learns it: the first stack is about 480 ms before the cast read starts (p07 read of the first stack's age: 3.0 s at 3500 ms) and 804316 (StackAmount 10) gets one stack at the start and one per second after: 4 stacks at 3900 ms (age 3.4 s), 7 stacks at 6900 ms (age 6.4 s), so the two reads differ by 3 stacks in 3 s; 0 before the cast.",
+      "tolerance": 0.5
+    },
+    {
+      "spell": 804316,
+      "name": "Harnessing Leylines (stacks do not refresh the duration)",
+      "kind": "metric_delta",
+      "variant": "no_refresh",
+      "label_suffix": "no_refresh",
+      "quote": "Additional applications do not refresh the effect.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 12500,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "804316 DurationIndex 8 = 15000 ms. spell_ascension_runemaster_harnessed_leylines (AscensionRunemasterTalentEffects.cpp) restores the remaining duration at every re-application. First tick at 1000 ms after the cast, read 3500 ms after the cast: remaining = 15000 - 2500 = 12500 ms without refresh (14500 if each stack refreshed it); 0 before the cast.",
+      "tolerance": 700
+    },
+    {
+      "spell": 704139,
+      "name": "Harnessing Leylines (stacks reset after the duration)",
+      "kind": "metric_delta",
+      "variant": "stacks_reset",
+      "label_suffix": "stacks_reset",
+      "quote": "After the duration, the stacks reset.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 16500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "804316 lasts 15000 ms (DurationIndex 8) from its first application, one second after the cast, and 704139 has no duration (DurationIndex 21 = infinite) so its periodic trigger continues: the stacks reached 10 at 10 s, the first aura ends 16 s after the cast and the next tick starts a new one, so 16500 ms after the cast the stacks read 1 (not 10, and not 11 or more), judged between 0.5 and 1.5.",
+      "tolerance": 0.6
     }
   ],
   "player_observations": [],
