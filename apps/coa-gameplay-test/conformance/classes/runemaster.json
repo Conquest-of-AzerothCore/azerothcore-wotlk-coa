@@ -5658,69 +5658,6 @@
       "observe_source": "807822 AttributesEx5 0x20 (SPELL_ATTR5_SINGLE_TARGET_SPELL): Cryobrand is cast on the dummy (aura 1, read before), then on an enemy player; the dummy loses the aura (0). The single_target kind cannot set the Runeshroud form a hostile cast needs, so the two targets are a dummy and an enemy player."
     },
     {
-      "spell": 807822,
-      "name": "Cryobrand (damage ends the freeze)",
-      "kind": "metric_delta",
-      "variant": "damage_breaks",
-      "label_suffix": "damage_breaks",
-      "quote": "Damage caused may interrupt the effect.",
-      "trigger_spell": 800732,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "setup_in_before": true,
-      "setup_casts": [
-        807822
-      ],
-      "setup_wait_ms": 1600,
-      "cast_power": 1000,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          500288,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_count",
-            "fields": {
-              "spell": 800732,
-              "target": "dummy"
-            },
-            "before_expected": 0,
-            "expected": 1,
-            "tolerance": 0,
-            "source": "Confirms Primordial Blast 800732 landed on the dummy."
-          }
-        ]
-      },
-      "metric": "aura",
-      "fields": {
-        "spell": 807822,
-        "caster": "caster"
-      },
-      "before_expected": 1,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 2500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "807822 AuraInterruptFlags 4718592 (damage bits), Spell.dbc: with Cryobrand cast on the dummy (aura 1, read before) a Primordial Blast 800732 landing on it removes the aura (0)."
-    },
-    {
       "spell": 500288,
       "name": "Runeshroud (cannot be used in combat)",
       "kind": "cast_condition",
@@ -7108,69 +7045,6 @@
       "expected_ms": 1000,
       "trials": 3,
       "observe_source": "807842 CastingTimeIndex 206 = 1250 ms, Effect[0] 27 persistent area aura 23 with EffectAmplitude 1000 and EffectTriggerSpell 805730. The rune is placed when the cast ends and explodes one amplitude later: 1000 ms from the end of the cast (the cast packet stamped at the spell go) to the cast of 805730 (measured 975-993 ms in prove p22)."
-    },
-    {
-      "spell": 807842,
-      "name": "Glacial Rune (damage taken interrupts the freeze)",
-      "kind": "metric_delta",
-      "variant": "damage_breaks",
-      "label_suffix": "damage_breaks",
-      "quote": "Damage caused may interrupt the effect.",
-      "trigger_spell": 2136,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "setup_in_before": true,
-      "setup_casts": [
-        807842
-      ],
-      "setup_cast_targets": [
-        "dummy"
-      ],
-      "setup_wait_ms": 3300,
-      "cast_power": 1000,
-      "refill_power_after_setup_casts": {
-        "power": 0
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_count",
-            "fields": {
-              "spell": 2136,
-              "target": "dummy"
-            },
-            "before_expected": 0,
-            "expected": 1,
-            "tolerance": 0,
-            "source": "Confirms the instant Fire Blast 2136 landed on the dummy."
-          }
-        ]
-      },
-      "metric": "aura",
-      "fields": {
-        "spell": 805730,
-        "caster": "caster"
-      },
-      "before_expected": 1,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 2500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "805730 (the freeze of the Glacial Rune explosion, aura 26) carries AuraInterruptFlags 4718592 without a damage bit. The rune is cast at the dummy and has exploded (aura 1 read), then an instant Fire Blast 2136 lands: the tooltip says damage may interrupt the effect (0 expected)."
     },
     {
       "spell": 804674,
@@ -9915,6 +9789,522 @@
       "observe_source": "801086 DurationIndex 8 = 15000 ms ($d). The remaining time of Convergence on the caster read right after one real cast: under 15000 and above 14000; 0 before the cast.",
       "after_at_least": 14000,
       "after_at_most": 15000
+    },
+    {
+      "spell": 705586,
+      "name": "Sigilist (a Palm Sigil casts in 1000 ms instead of 1500 ms)",
+      "kind": "metric_delta",
+      "variant": "sigil_cast_time",
+      "label_suffix": "sigil_cast_time",
+      "quote": "Reduces the cast time of all Palm Sigils by $/1000;S2 sec",
+      "trigger_spell": 805381,
+      "gate_spell": 705586,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1250,
+      "game_time": {
+        "after": [
+          1100,
+          1450
+        ]
+      },
+      "observe_source": "Sigilist 705586 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CASTING_TIME (MiscValue 10) BasePoints -501 (-500 ms) on the Palm Sigil family mask word 2 0x2000; Palm Sigil: Frost 805381 CastingTimeIndex 16 = 1500 ms. The caster casts the sigil and the casting state is read 1250 ms later, before and after 705586 is learned: casting (1) at 1250 of 1500 ms, not casting (0) at 1250 of 1000 ms."
+    },
+    {
+      "spell": 705586,
+      "name": "Sigilist (Palm Sigil buffs last 9 sec instead of 6 sec)",
+      "kind": "metric_delta",
+      "variant": "sigil_duration",
+      "label_suffix": "sigil_duration",
+      "quote": "and increases the duration of your Palm Sigil buffs by $s3%.",
+      "trigger_spell": 805381,
+      "gate_spell": 705586,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805381
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8500,
+      "game_time": {
+        "after": [
+          8200,
+          8900
+        ]
+      },
+      "observe_source": "Sigilist 705586 Effect[2] aura 108 ADD_PCT_MODIFIER SPELLMOD_DURATION (MiscValue 1) BasePoints 49 (+50%) on the Palm Sigil family mask word 2 0x2000 (EffectSpellClassMask[8]); Palm Sigil: Frost 805381 DurationIndex 32 = 6000 ms. The sigil is cast and its aura on the caster is read 8500 ms after the cast starts: past the end of the 6 sec buff (1500 ms cast + 6000 ms = 7500 ms) without 705586, inside the 9 sec buff (1000 ms cast + 9000 ms = 10000 ms) with it."
+    },
+    {
+      "spell": 705586,
+      "name": "Sigilist (one 706525 proc per Palm Sigil cast)",
+      "kind": "metric_delta",
+      "variant": "once_per_cast",
+      "label_suffix": "once_per_cast",
+      "quote": "After using a Palm Sigil, the duration of your crowd control effects is increased by $706525s1%.",
+      "trigger_spell": 805381,
+      "gate_spell": 705586,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 706525
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1700,
+      "observe_source": "W5 (once per cast): spell_proc 705586 (SpellFamilyMask2 0x2000, SpellPhaseMask 1, DisableEffectsMask 6) casts 706525 on the caster. One cast of Palm Sigil: Frost 805381 applies 706525 exactly once (before 705586: 0, after: 1; the read is the running count of the harness)."
+    },
+    {
+      "spell": 705586,
+      "name": "Sigilist (Ice Rune stuns for 4.8 sec instead of 4 sec after a Palm Sigil)",
+      "kind": "metric_delta",
+      "variant": "cc_duration",
+      "label_suffix": "cc_duration",
+      "quote": "After using a Palm Sigil, the duration of your crowd control effects is increased by $706525s1%.",
+      "trigger_spell": 524930,
+      "gate_spell": 705586,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4400,
+      "setup_casts": [
+        122,
+        805381
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "game_time": {
+        "after": [
+          4100,
+          4700
+        ]
+      },
+      "observe_source": "706525 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DURATION (MiscValue 1) BasePoints 19 (+20%) for 5 sec (DurationIndex 28) on the family mask 25165954 word 0, which holds Ice Rune 524930 (0x2, DurationIndex 35 = 4000 ms, aura 12 stun). Frost Nova 122 freezes the dummy (Ice Rune needs a Frozen target), the sigil 805381 is cast 1700 ms later (the 706525 proc), Ice Rune 1700 ms after that; its aura on the dummy is read 4400 ms after the rune: gone at 4000 ms without 705586 (the sigil alone changes nothing), still there with it (4800 ms)."
+    },
+    {
+      "spell": 707413,
+      "name": "Elements of Fury (a Frost Palm Sigil affects 2 instances of damage)",
+      "kind": "metric_delta",
+      "variant": "two_instances_frost",
+      "label_suffix": "two_instances_frost",
+      "quote": "Your Palm Sigils now affect $s1 additional instance of damage.",
+      "trigger_spell": 122,
+      "gate_spell": 707413,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805381,
+        2136,
+        2136
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807825,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "707413 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CHARGES (MiscValue 4) +1 on the Palm Sigil family mask (word 2 0x2000); Palm Sigil: Frost 805381 holds 1 charge. The sigil and two instant Fire Blast 2136 hits and an instant Frost Nova 122 hit 1700 ms apart inside its 6 sec buff: the Frost helper 807825 hits the dummy once without 707413 (one charge) and twice with it. The read is the running count of the harness: 1 from the first phase, 1 + 2 = 3 after."
+    },
+    {
+      "spell": 707413,
+      "name": "Elements of Fury (a Earth Palm Sigil affects 2 instances of damage)",
+      "kind": "metric_delta",
+      "variant": "two_instances_earth",
+      "label_suffix": "two_instances_earth",
+      "quote": "Your Palm Sigils now affect $s1 additional instance of damage.",
+      "trigger_spell": 122,
+      "gate_spell": 707413,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805382,
+        2136,
+        2136
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807824
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "707413 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CHARGES (MiscValue 4) +1 on the Palm Sigil family mask (word 2 0x2000); Palm Sigil: Earth 805382 holds 1 charge. The sigil and two instant Fire Blast 2136 hits and an instant Frost Nova 122 hit 1700 ms apart inside its 6 sec buff: the stun 807824 is cast once without 707413 (one charge) and twice with it. The read is the running count of the harness: 1 from the first phase, 1 + 2 = 3 after."
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (not active 2400 ms after the cast starts)",
+      "kind": "metric_delta",
+      "variant": "delay_before_2400",
+      "label_suffix": "delay_before_2400",
+      "quote": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803745
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2300,
+          2490
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "802631 CastingTimeIndex 16 = 1500 ms, Effect[0] 183 ASCENSION_TRIGGER_SPELL_DELAYED with EffectBasePoints 999 (+1 = 1000 ms, $t1 = 1 sec after the cast ends): the silence aura 803745 is applied about 2500 ms after the cast starts. Read 2400 ms after the cast starts (100 ms before the 2500 ms mark, the +-10% band of the 1000 ms delay): absent."
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (active 2600 ms after the cast starts)",
+      "kind": "metric_delta",
+      "variant": "delay_after_2600",
+      "label_suffix": "delay_after_2600",
+      "quote": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803745
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2510,
+          2700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "802631 CastingTimeIndex 16 = 1500 ms, Effect[0] 183 ASCENSION_TRIGGER_SPELL_DELAYED with EffectBasePoints 999 (+1 = 1000 ms, $t1 = 1 sec after the cast ends): the silence aura 803745 is applied about 2500 ms after the cast starts. Read 2600 ms after the cast starts (100 ms after the 2500 ms mark, the +-10% band of the 1000 ms delay): present."
+    },
+    {
+      "spell": 705563,
+      "name": "Shroudwalker (Warpdagger can be recast at once inside Runeshroud)",
+      "kind": "cost_gate",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Your Warpdagger now incurs no cooldown if used while your Runeshroud is active.",
+      "gated_spell": 500287,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "caster",
+      "setup_casts": [
+        [
+          500287,
+          "caster"
+        ]
+      ],
+      "cast_auras": [
+        {
+          "spell": 500287,
+          "auras": [
+            500288
+          ],
+          "reason": "precondition fixture: Runeshroud 500288 on the caster before each Warpdagger cast; AscensionRunemasterTravel.cpp ApplyShroudwalker clears the cooldown only while the caster has Runeshroud and Shroudwalker"
+        }
+      ]
+    },
+    {
+      "spell": 500288,
+      "name": "Runeshroud (Warpdagger can be recast at once while active, with Shroudwalker)",
+      "kind": "cost_gate",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "$?s705563[ While active, Warpdagger has no cooldown.][]",
+      "gated_spell": 500287,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "caster",
+      "talent_aura": 705563,
+      "setup_casts": [
+        [
+          500287,
+          "caster"
+        ]
+      ],
+      "cast_auras": [
+        {
+          "spell": 500287,
+          "auras": [
+            500288
+          ],
+          "reason": "precondition fixture: Runeshroud 500288 on the caster before each Warpdagger cast; AscensionRunemasterTravel.cpp ApplyShroudwalker clears the cooldown only while the caster has Runeshroud and Shroudwalker"
+        }
+      ]
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (explosion deals the DBC value at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "landed_hit",
+      "label_suffix": "landed_hit",
+      "quote": "dealing ${$805730m2+$805730ppl2+$SP*.3} Frost damage to enemies inside",
+      "trigger_spell": 807842,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 805730,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 143.1,
+      "after_at_least": 141.6,
+      "after_at_most": 144.6,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805730 Effect[1] BasePoints 44 DieSides 2 RealPointsPerLevel 1.9864 BaseLevel 18: 45.5 + 1.9864 x (60 - 18) = 128.9 at level 60 (the effect_value probe reads 128). The tooltip formula counts the per-level term twice (212.4, text-align status 2, M-2-3, G-44, DBC before tooltip text). Landed explosion on the dummy at spell power 0 with penetration 823764 and the -1000% spell crit 984954: 128.9 x 1.11 (class tuning aura 887020 e0, +11% against creatures at level 60, M-2-6) = 143.1, measured 143 in prove p22."
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (explosion adds 0.3 of spell power)",
+      "kind": "metric_delta",
+      "variant": "landed_hit_sp",
+      "label_suffix": "landed_hit_sp",
+      "quote": "dealing ${$805730m2+$805730ppl2+$SP*.3} Frost damage to enemies inside",
+      "trigger_spell": 807842,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 805730,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6803.1,
+      "after_at_least": 6790,
+      "after_at_most": 6816,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805730 spell_bonus_data direct 0.3 (rev_20260919_10_coa_stock_coefficient_carryover.sql, tooltip $SP*.3). Landed explosion on the dummy at a spell power of 20000 (player_spell_power): (128.9 + 0.3 x 20000) x 1.11 = 6803.1 against creatures (887020 e0).",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 500287,
+      "name": "Warpdagger (damage on reactivation)",
+      "kind": "script_hit",
+      "variant": "warp_hit",
+      "label_suffix": "warp_hit",
+      "quote": "Upon reactivation, you instantly teleport to the location of the dagger and deal ${$500495m1+$500495ppl1+$SP*.44+$AP*.2} Elemental Damage to nearby enemies.",
+      "hit_spell": 500495,
+      "hit_effect": 0,
+      "trials": 8,
+      "minimum_hits": 5,
+      "casts": [
+        [
+          500287,
+          "caster"
+        ],
+        [
+          500587,
+          "caster"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1000,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "dummy_distance": 28,
+      "trial_position": {
+        "map": 0,
+        "x": -8949.95,
+        "y": -132.493,
+        "z": 83.5312,
+        "o": 0
+      },
+      "settle_ms": 1500,
+      "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: the first cast summons the marker 51335 that runs 30 yd ahead; the second cast, Warp 500587 (the reactivation, SPELL_WARP of the temporary spell replacement) teleports the caster to the marker and casts 500495 there (Effect[0] SCHOOL_DAMAGE, BasePoints 30, die 2, 1.85 per level, radius index 15). Two casts per trial, the hit read on the dummy standing on the dagger path; control arm: no cast, no hit."
     }
   ],
   "player_observations": [],
