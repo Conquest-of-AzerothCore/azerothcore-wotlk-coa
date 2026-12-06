@@ -14419,7 +14419,7 @@ from test_cast_applies_aura_ranged_slot import CastAppliesAuraRangedSlotTests  #
 from test_cast_applies_aura_target_auras import CastAppliesAuraTargetAurasTests  # noqa: E402,F401
 from test_hit_ratio_weapon_crit import HitRatioWeaponCritTests  # noqa: E402,F401
 from test_cooldown_trial_stop_attack import CooldownTrialStopAttackTests  # noqa: E402,F401
-from test_crit_rate_cast_spell import CritRateCastSpellTests  # noqa: E402,F401
+from test_crit_rate_cast_spell import CritRateArmRouteTests, CritRateCastSpellTests  # noqa: E402,F401
 from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
 from test_crit_rate_target_state import CritRateTargetStateTests  # noqa: E402,F401
 from test_crit_rate_parts import CritRatePartsTests  # noqa: E402,F401

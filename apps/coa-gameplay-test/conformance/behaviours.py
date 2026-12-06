@@ -8544,9 +8544,11 @@ class CritRateArm:
     observe_spell: int | None = None
     wait_ms: int = 0
     refresh: bool = False
+    cast_spell: int | None = None
+    target_entry: int | None = None
 
 
-CRIT_RATE_ARM_FIELDS = {'observe_spell', 'wait_ms', 'refresh'}
+CRIT_RATE_ARM_FIELDS = {'observe_spell', 'wait_ms', 'refresh', 'cast_spell', 'target_entry'}
 
 
 def crit_rate_arm_overrides(entry: dict) -> tuple[dict, dict[str, CritRateArm]]:
@@ -8563,9 +8565,12 @@ def crit_rate_arm_overrides(entry: dict) -> tuple[dict, dict[str, CritRateArm]]:
         refresh = own.get('refresh', False)
         if type(refresh) is not bool or (refresh and not raw.get('auras')):
             raise ValueError(f'{entry["spell"]} crit_rate {name} refresh is true or false and needs the arm\'s auras')
+        for field in ('cast_spell', 'target_entry'):
+            if field in own and (type(own[field]) is not int or own[field] <= 0):
+                raise ValueError(f'{entry["spell"]} crit_rate {name} {field} {own[field]!r} must be a positive id')
         if name in entry:
             common[name] = raw
-        arms[name] = CritRateArm(observe, wait, refresh)
+        arms[name] = CritRateArm(observe, wait, refresh, own.get('cast_spell'), own.get('target_entry'))
     return common, arms
 
 
@@ -8584,8 +8589,18 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                 for name in HIT_RATIO_ARMS}
     waits = {name: overrides.get(name, CritRateArm()).wait_ms for name in HIT_RATIO_ARMS}
     refreshed = {name: overrides.get(name, CritRateArm()).refresh for name in HIT_RATIO_ARMS}
-    if spec.trials < 1 or (spec.control == spec.treatment and observed['control'] == observed['treatment']):
+    arm_casts = {name: overrides.get(name, CritRateArm()).cast_spell for name in HIT_RATIO_ARMS}
+    entries = {name: overrides.get(name, CritRateArm()).target_entry for name in HIT_RATIO_ARMS}
+    targets = {name: spec.target if entries[name] is None else f'{spec.target}_{entries[name]}'
+               for name in HIT_RATIO_ARMS}
+    same_routes = arm_casts['control'] == arm_casts['treatment'] and entries['control'] == entries['treatment']
+    if spec.trials < 1 or (spec.control == spec.treatment and observed['control'] == observed['treatment']
+                           and same_routes):
         raise ValueError(f'{spec.spell} crit_rate needs trials and two different arms')
+    for name, arm_cast in arm_casts.items():
+        if arm_cast is not None and arm_cast == observed[name]:
+            raise ValueError(f'{spec.spell} crit_rate {name} cast_spell {arm_cast} is a spell other than the arm\'s '
+                             f'observed spell, whose hits it starts')
     if spec.parts < 1:
         raise ValueError(f'{spec.spell} crit_rate needs at least one part')
     if spec.control.cast_routes or spec.treatment.cast_routes:
@@ -8605,17 +8620,19 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
         raise ValueError(f'{spec.spell} crit_rate restore_charges restores the player\'s charges of its trial cast')
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, 'crit_rate', spec.quote, spec.expected)
-    cast = {name: spec.cast_spell or observed[name] for name in HIT_RATIO_ARMS}
+    cast = {name: arm_casts[name] or spec.cast_spell or observed[name] for name in HIT_RATIO_ARMS}
+    arm_cast_spells = any(arm_cast is not None for arm_cast in arm_casts.values())
     for name in HIT_RATIO_ARMS:
         checked_arm_leads(records, replace(spec, **{other: HitArm() for other in HIT_RATIO_ARMS if other != name}),
                           (cast[name],), False)
-    for spell in dict.fromkeys((spec.observe_spell, *observed.values()) if spec.cast_spell is None
-                               else (spec.cast_spell,)):
+    armed = cast.values() if arm_cast_spells else (spec.observe_spell, *observed.values()) \
+        if spec.cast_spell is None else (spec.cast_spell,)
+    for spell in dict.fromkeys(armed):
         class_file = armed_for(class_file, records, spell)
     extra_observed = tuple(spell for spell in observed.values() if spell != spec.observe_spell)
     learned = (*spec.learn, *spec.control.casts, *spec.treatment.casts)
-    first = tuple(dict.fromkeys((spec.observe_spell, *extra_observed))) if spec.cast_spell is None \
-        else (spec.cast_spell,)
+    first = tuple(dict.fromkeys(cast.values())) if arm_cast_spells else \
+        tuple(dict.fromkeys((spec.observe_spell, *extra_observed))) if spec.cast_spell is None else (spec.cast_spell,)
     steps = [{'action': 'learn', 'actor': spec.caster, 'spell': spell} for spell in first]
     steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in dict.fromkeys(learned)
               if spell not in first or spec.caster != CASTER]
@@ -8626,14 +8643,14 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
     for name in HIT_RATIO_ARMS:
         arm = getattr(spec, name)
         marks = reads[name] = crit_rate_reads(spec, name)
-        fields = {'spell': observed[name], 'target': spec.target}
+        fields = {'spell': observed[name], 'target': targets[name]}
 
         def read(mark: str) -> list[dict]:
             return [measurement(marks[mark]['hits'], spec.caster, 'spell_damage_count', **fields),
                     measurement(marks[mark]['crits'], spec.caster, 'spell_damage_count', **fields, critical=True)]
 
         steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in arm.learn]
-        state_steps = required_target_health_steps(facts_of(records, cast[name]), spec.target)
+        state_steps = required_target_health_steps(facts_of(records, cast[name]), targets[name])
         if state_steps and state_steps != held_state:
             if held_state:
                 raise ValueError(f'{spec.spell} crit_rate arms observe spells with different TargetAuraState '
@@ -8650,13 +8667,13 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                           for spell, _ in arm.auras]
             steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks}
                       for spell, stacks in arm.auras]
-            steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks, 'target': spec.target,
-                       'caster': CASTER} for spell, stacks in spec.target_auras]
+            steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': stacks,
+                       'target': targets[name], 'caster': CASTER} for spell, stacks in spec.target_auras]
             for lead in arm.casts:
                 steps += hit_ratio_cast(records, lead, after_required=arm)
             if arm.casts_wait_ms:
                 steps.append({'action': 'wait', 'label': f'{name} lead', 'ms': arm.casts_wait_ms})
-            steps += hit_ratio_cast(records, cast[name], spec.caster, spec.target, spec.cast_power,
+            steps += hit_ratio_cast(records, cast[name], spec.caster, targets[name], spec.cast_power,
                                     after_required=arm, preceding=steps, restore_charges=spec.restore_charges)
             if waits[name]:
                 steps.append({'action': 'wait', 'label': f'{name} ticks', 'ms': waits[name]})
@@ -8682,6 +8699,7 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
                     + crit_rate_learn_contract(spec, distance)
                     + crit_rate_target_state_contract(records, spec, cast)
                     + crit_rate_cast_spell_contract(spec)
+                    + crit_rate_arm_route_contract(arm_casts, observed, entries, targets)
                     + (restore_charges_contract(*dict.fromkeys(cast.values())) if spec.restore_charges else '')
                     + ''.join(arm_lead_contract(records, replace(spec, **{other: HitArm() for other in HIT_RATIO_ARMS
                                                                          if other != name}), (cast[name],))
@@ -8689,6 +8707,9 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
         'players': [player],
         'creatures': [creature_fixture(class_file) if distance is None else creature_fixture(class_file, distance)],
         'steps': base_steps(class_file) + steps}
+    for entry_id in dict.fromkeys(entry_id for entry_id in entries.values() if entry_id is not None):
+        scenario['creatures'].append({**scenario['creatures'][0], 'id': f'{spec.target}_{entry_id}',
+                                      'entry': entry_id})
     model = {'kind': 'crit_rate', 'reads': reads, 'expected': spec.expected, 'trials': spec.trials,
              'minimum_hits': max(1, int(spec.trials * HIT_RATIO_MINIMUM_SHARE)), 'quote': entry.quote}
     if treatment_share is not None:
@@ -8700,6 +8721,10 @@ def crit_rate_scenario(class_file: dict, spec: HitRatioSpec,
         model['observed'] = dict(observed)
     if spec.cast_spell is not None:
         model['cast_spell'] = spec.cast_spell
+    if arm_cast_spells:
+        model['cast_spells'] = dict(cast)
+    if any(entry_id is not None for entry_id in entries.values()):
+        model['target_entries'] = {name: entries[name] or DUMMY_ENTRY for name in HIT_RATIO_ARMS}
     if spec.parts > 1:
         model['parts'] = spec.parts
         scenario['contract'] += (f'; one of {spec.parts} identical parts whose landed and critical hits are summed '
@@ -8732,6 +8757,15 @@ def crit_rate_cast_spell_contract(spec: HitRatioSpec) -> str:
         text += (f'; the fixture auras {list(spec.target_auras)} are set on the {spec.target} by the caster before '
                  f'every cast')
     return text
+
+
+def crit_rate_arm_route_contract(arm_casts: dict[str, int | None], observed: dict[str, int],
+                                 entries: dict[str, int | None], targets: dict[str, str]) -> str:
+    parts = [f'the {name} arm casts {spell} and counts the hits of {observed[name]} it starts'
+             for name, spell in arm_casts.items() if spell is not None]
+    parts += [f'the {name} arm casts at and reads its hits on {targets[name]}, a second creature of entry {entry} '
+              f'beside the dummy (entry {DUMMY_ENTRY})' for name, entry in entries.items() if entry is not None]
+    return '; ' + '; '.join(parts) if parts else ''
 
 
 def crit_rate_target_state_contract(records: Records, spec: HitRatioSpec, cast: dict[str, int]) -> str:

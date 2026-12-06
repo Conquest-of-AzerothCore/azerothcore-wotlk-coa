@@ -2210,6 +2210,17 @@ hit needs, such as a Burning target for Lunar Lance 801132 with 561062, which no
 refused. Pouch of Stardust 504694 `star_crit_chance`: Lunar Lance 801132 with one Scattered Star 804378 on the dummy,
 counting the Scattered Star hits 804995, 504694 set in the treatment only.
 
+An arm may name its own `cast_spell` and `target_entry` (ADR 1567, provisional). An arm `cast_spell` replaces the
+entry's `cast_spell` (or the arm's own observed spell) for that arm only: the arm casts it and counts the hits of
+its observed spell, every arm's cast spell is learned instead of the observed spells, and `model['cast_spells']`
+names each arm's cast. An arm `target_entry` adds a second creature of that entry beside the dummy (id
+`dummy_<entry>`, same distance and fixture); the arm casts at it, sets the `target_auras` on it and reads its hits
+there, and `model['target_entries']` names each arm's entry (the default dummy is entry 36, Mechanical). The arms
+must still differ (auras, observed spell, cast spell or target entry). Spanner Smash 805656 `mechanical_crit`: 5 parts
+of 32 casts per arm, the control at creature 6 (Humanoid), the treatment at the Mechanical dummy, `treatment_share`
+100. Air Strike 801744 `always_crit`: the treatment casts 801744 and counts its strike 801745 7500 ms later, the
+control casts Bomb Toss 547209 (same damage class and school) at the same dummy.
+
 ### Selected dummy and lower bound in metric_delta (ADR 0174)
 
 `metric_delta` `select_dummy` (default `false`) adds the dummy fixture and selects it at the start of both phases;
