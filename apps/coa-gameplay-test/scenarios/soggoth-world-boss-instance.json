@@ -7,7 +7,8 @@
     "so 9288000 for one player. Every player gets 250 Runes of Ascension (375250), 100 to 150 Bazaar Tokens (975001) and a",
     "Treasures of Azeroth chest (978059). The portal out (978078) opens where he falls and takes the player back.",
     "While Corla (64606), Azil (64607) and Drahga (64608) live he stands shielded and bound by their",
-    "beams and cannot be attacked; a wipe brings fallen heralds back."
+    "beams and cannot be attacked, hidden from sight; a herald beaten to 1% rises instead of dying, and once all three are up a rift opens, he steps out and the heralds fall; a wipe brings them back.",
+    "A wipe just before he steps out of the rift cancels the rite: he stays shielded and the heralds come back at full health."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -149,10 +150,10 @@
     {
       "action": "assert",
       "actor": "raider",
-      "label": "He is there, in plain sight, while his heralds live",
+      "label": "He stays hidden from the raid while his heralds live",
       "metric": "nearby_creature_at_client",
       "entry": 64605,
-      "equals": 1,
+      "equals": 0,
       "within_ms": 3000
     },
     {
@@ -175,7 +176,7 @@
     {
       "action": "assert",
       "actor": "raider",
-      "label": "and he looks like a ghost",
+      "label": "and, hidden, still a ghost",
       "metric": "nearby_creature_aura_count",
       "entry": 64605,
       "spell": 22650,
@@ -184,9 +185,9 @@
     {
       "action": "assert",
       "actor": "raider",
-      "label": "His heralds bind him with their Twilight Beams",
+      "label": "His heralds bind the spot where he waits with their Twilight Beams",
       "metric": "nearby_creature_aura_count",
-      "entry": 64605,
+      "entry": 12999,
       "spell": 2119351,
       "equals": 1,
       "within_ms": 5000
@@ -219,8 +220,17 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64606,
-      "kill": true,
-      "radius": 60
+      "radius": 60,
+      "damage_pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "A herald beaten to 1% does not die: she rises out of reach",
+      "metric": "nearby_creature_selectable",
+      "entry": 64606,
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "attack_nearby",
@@ -239,8 +249,8 @@
     {
       "action": "assert",
       "actor": "raider",
-      "label": "A wipe brings the fallen herald back",
-      "metric": "nearby_creature_count",
+      "label": "A wipe brings the risen herald back down, ready to fight",
+      "metric": "nearby_creature_selectable",
       "entry": 64606,
       "equals": 1,
       "within_ms": 15000
@@ -274,7 +284,7 @@
       "actor": "raider",
       "entry": 64606,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -293,7 +303,7 @@
       "actor": "raider",
       "entry": 64607,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -312,7 +322,7 @@
       "actor": "raider",
       "entry": 64608,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -321,11 +331,28 @@
     {
       "action": "assert",
       "actor": "raider",
-      "label": "Once the three heralds are dead he can be attacked",
+      "label": "Once the three heralds have risen, a rift opens and he steps out, open to attack",
       "metric": "nearby_creature_can_attack",
       "entry": 64605,
       "equals": 1,
-      "within_ms": 5000
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "in plain sight",
+      "metric": "nearby_creature_at_client",
+      "entry": 64605,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "while the heralds have fallen",
+      "metric": "nearby_creature_count",
+      "entry": 64606,
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "assert",
@@ -415,10 +442,131 @@
       "actor": "raider",
       "label": "and they bind him again",
       "metric": "nearby_creature_aura_count",
-      "entry": 64605,
+      "entry": 12999,
       "spell": 2119351,
       "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "command",
+      "actor": "raider",
+      "command": ".revive"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "raider",
+      "guid": 9781601
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 64606,
+      "radius": 60,
+      "damage_pct": 99
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 64607,
+      "radius": 60,
+      "damage_pct": 99
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 64608,
+      "radius": 60,
+      "damage_pct": 99
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "teleport_to_spawn",
+      "label": "The raider goes to his spot as the heralds rise",
+      "actor": "raider",
+      "guid": 9780102
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "The rift opens once the three heralds are aloft",
+      "metric": "nearby_gameobject_count",
+      "entry": 978100,
+      "min": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "die",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "A wipe just before he steps out cancels the rite: still shielded",
+      "metric": "nearby_creature_aura_count",
+      "entry": 64605,
+      "spell": 2119350,
+      "equals": 1,
       "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "and still out of reach",
+      "metric": "nearby_creature_can_attack",
+      "entry": 64605,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "Herald 64606 is back at full health",
+      "metric": "nearby_creature_health_pct",
+      "entry": 64606,
+      "equals": 100,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "Herald 64607 is back at full health",
+      "metric": "nearby_creature_health_pct",
+      "entry": 64607,
+      "equals": 100,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "Herald 64608 is back at full health",
+      "metric": "nearby_creature_health_pct",
+      "entry": 64608,
+      "equals": 100,
+      "within_ms": 10000
     },
     {
       "action": "command",
@@ -445,11 +593,15 @@
       "ms": 1500
     },
     {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64606,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -460,7 +612,7 @@
       "actor": "raider",
       "entry": 64607,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -471,7 +623,7 @@
       "actor": "raider",
       "entry": 64608,
       "radius": 60,
-      "kill": true
+      "damage_pct": 99
     },
     {
       "action": "wait",
@@ -484,7 +636,7 @@
       "metric": "nearby_creature_can_attack",
       "entry": 64605,
       "equals": 1,
-      "within_ms": 5000
+      "within_ms": 25000
     },
     {
       "action": "assert",

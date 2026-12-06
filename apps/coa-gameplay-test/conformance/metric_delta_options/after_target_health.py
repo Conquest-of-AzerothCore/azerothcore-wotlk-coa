@@ -17,8 +17,12 @@ def check(spec, health):
                          f'it needs the dummy as the target, both phases cast and no target_health_pct')
     if health >= DUMMY_HEALTH:
         raise ValueError(f'{spec.spell} after_target_health is below the dummy\'s {DUMMY_HEALTH} health')
-    if any(name == 'phase_target_health_pct' for name, _ in spec.options):
-        raise ValueError(f'{spec.spell} after_target_health and phase_target_health_pct both set the dummy\'s health')
+    phase_pcts = next((value for name, value in spec.options if name == 'phase_target_health_pct'), None)
+    if phase_pcts is not None:
+        after_health = phase_pcts[1] * DUMMY_HEALTH // 100
+        if health > after_health:
+            raise ValueError(f'{spec.spell} after_target_health {health} lies above phase_target_health_pct\'s '
+                             f'after health {after_health} ({phase_pcts[1]}% of {DUMMY_HEALTH})')
 
 
 def phase_steps(spec, health: int, after: bool) -> list[dict]:
@@ -30,6 +34,11 @@ def phase_steps(spec, health: int, after: bool) -> list[dict]:
 
 def fixtures(class_file: dict, spec, health: int, scenario: dict):
     from values import DUMMY_HEALTH
+    if any(name == 'phase_target_health_pct' for name, _ in spec.options):
+        scenario['contract'] += (f' The treatment health wins: after phase_target_health_pct\'s step the treatment '
+                                 f'dummy\'s health is set to {health} (set_health), so the treatment cast can kill it '
+                                 f'while the control cast, at the before percentage, cannot.')
+        return
     scenario['contract'] += (f' The control phase casts at the dummy at its full {DUMMY_HEALTH} health; at the start '
                              f'of the treatment phase the dummy\'s health is set to {health} (set_health), so the '
                              f'treatment cast can kill it while the control cast cannot.')

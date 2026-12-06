@@ -578,7 +578,7 @@ def validate_event_time_step(step, where, actor_ids, player_ids):
 
 MAX_PLAYERS = {1: 8, 2: 25}
 MAX_TIMEOUT_MS = {1: 600000, 2: 1200000}
-MAX_SIMULATED_TIMEOUT_MS = {1: 3600000, 2: 3600000}
+MAX_SIMULATED_TIMEOUT_MS = {1: 7200000, 2: 7200000}
 REAL_CLOCK = 'real'
 SIMULATED_CLOCK = 'simulated'
 

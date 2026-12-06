@@ -98,6 +98,26 @@
     "crows-cache-mercenary-wall-12720": "Starts the process-global Crow's Cache event, whose next start removes an unclaimed chest of another running case",
     "crows-cache-carrier-cannot-hide-12720": "Starts the process-global Crow's Cache event, whose next start removes an unclaimed chest of another running case",
     "crows-cache-carrier-drops-12720": "Starts the process-global Crow's Cache event, whose next start removes an unclaimed chest of another running case",
-    "challenges-cache-toctou": "Toggles process-global challenge cache guards and hooks (.coa cachetoctou) shared by other challenge cases"
+    "challenges-cache-toctou": "Toggles process-global challenge cache guards and hooks (.coa cachetoctou) shared by other challenge cases",
+    "deadmines-sneed-gives-the-credit-12662": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-dungeon-loot-and-edrim-fixes": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-boon-click-from-afar": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-boon-never-by-mail": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-boon-pickup-gives-items-11381": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-chests-give-no-loot-11757": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-edrim-mass-recycle-window-6547": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-edrim-sells-brc-items-8177": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-edrim-sells-normal-items-8313": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-edrim": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-member-leaves-group-bricks": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-owner-leaves-group-bricks-7354": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-owner-leaves-instance-bricks-7354": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-progress-probe": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-recycle-menu-cap-6523": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-ring-of-law": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-start-window-and-preparation": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-wing-rewards": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
+    "mythic-plus-release-stage-0-and-caps": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases",
+    "mythic-plus-release-stage-keystone-stays-at-cap": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases"
   }
 }
