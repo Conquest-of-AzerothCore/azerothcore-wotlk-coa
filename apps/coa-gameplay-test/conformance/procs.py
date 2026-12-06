@@ -1784,6 +1784,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     if trigger_lands_no_hit(entry):
         contract += f' The trigger {trigger_spell(entry)} lands no hit of its own: {entry[TRIGGER_LANDS_NO_HIT]}'
     scenario = scenario_shell(class_file, name, contract, steps)
+    from proc_suppressed import apply as suppress_rolls, rule as suppressed_rule
+    if streams > 1 and entry.get('suppressed_rolls') is not None:
+        raise ValueError(f'Proc {aura} suppressed_rolls runs in one stream, not {streams}')
+    suppress_rolls(class_file, entry, scenario)
     if trigger_target(entry) == ALLY:
         scenario['players'].append({**player_fixture(class_file), 'id': ALLY})
     elif avoided:
@@ -1888,6 +1892,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         rule += critical_rule(entry, plan)
     if restores_charges(entry):
         rule += restore_charges_rule(entry)
+    rule += suppressed_rule(entry)
     if entry.get('trial_excluded_spells'):
         rule += (f'; the minion hits of {entry["trial_excluded_spells"]} are left out of the trials '
                  f'({entry["trial_excluded_reason"]})')
