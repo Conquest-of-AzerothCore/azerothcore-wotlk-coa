@@ -28704,6 +28704,230 @@
       "observe_source": "Build: Battle Turret X-13 504680 summons 457772 (Effect 28, MiscValue 457772), a creature with VehicleId 116 and the device AI npc_ascension_tinker_device. Its sGossipHello (AscensionTinkerSummons.cpp:623-633) lets a living player within 5 yd who is the creator or in the creator's raid enter the vehicle (Player::EnterVehicle). The ally stands 3 yd from the caster. Control: the ally leaves the group, the caster builds the turret and the ally interacts: vehicle_base_entry 0. Treatment: the ally is grouped again and interacts with the turret: vehicle_base_entry 457772. The voiding of refused casts excepts two background casts that fail with SPELL_FAILED_DONT_REPORT (27) in prove f2: Self-Sustaining Technology 707698 (as in the 805308 interact_once entry) and the X-13 field 524935 the vehicle casts on nearby devices every tick (AscensionTinkerSummons.cpp:595-601)."
     },
     {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally receives the turret's action bar)",
+      "kind": "metric_delta",
+      "variant": "turret_abilities_sent",
+      "label_suffix": "turret_abilities_sent",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packets",
+      "fields": {
+        "opcode": 377
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). The ally's count of SMSG_PET_SPELLS: 0 in the ungrouped control (no seat), 1 once seated."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally's action bar slot 1 is Z-9001 Round)",
+      "kind": "metric_delta",
+      "variant": "turret_ability_1",
+      "label_suffix": "turret_ability_1",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 377,
+        "offset": 18
+      },
+      "before_expected": -1,
+      "expected": 134721328,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). Slot 1 (offset 18) of the last SMSG_PET_SPELLS the ally received: -1 in the ungrouped control (no packet), 134721328 = 503600 Z-9001 Round | (8 << 24) once seated."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally's action bar slot 2 is Frozen Core Round)",
+      "kind": "metric_delta",
+      "variant": "turret_ability_2",
+      "label_suffix": "turret_ability_2",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 377,
+        "offset": 22
+      },
+      "before_expected": -1,
+      "expected": 151498548,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). Slot 2 (offset 22) of the last SMSG_PET_SPELLS the ally received: -1 in the ungrouped control (no packet), 151498548 = 503604 Frozen Core Round | (9 << 24) once seated."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally's action bar slot 3 is Blowin' off Steam)",
+      "kind": "metric_delta",
+      "variant": "turret_ability_3",
+      "label_suffix": "turret_ability_3",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 377,
+        "offset": 26
+      },
+      "before_expected": -1,
+      "expected": 168275766,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). Slot 3 (offset 26) of the last SMSG_PET_SPELLS the ally received: -1 in the ungrouped control (no packet), 168275766 = 503606 Blowin' off Steam | (10 << 24) once seated."
+    },
+    {
+      "spell": 504680,
+      "name": "Battle Turret X-13 (the seated ally's action bar slot 4 is Battery Round)",
+      "kind": "metric_delta",
+      "variant": "turret_ability_4",
+      "label_suffix": "turret_ability_4",
+      "quote": "giving them access to unique abilities",
+      "trigger_spell": 504680,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "server_packet_u32",
+      "fields": {
+        "opcode": 377,
+        "offset": 30
+      },
+      "before_expected": -1,
+      "expected": 185052978,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            524935,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 457772,
+        "vehicle": true
+      },
+      "observe_source": "Build: Battle Turret X-13 504680 summons the vehicle 457772 (VehicleId 116); a grouped ally who enters it (ally_enters, the ungrouped control stays on foot) gets Player::VehicleSpellInitialize's SMSG_PET_SPELLS (opcode 0x179 = 377, Player.cpp:10393-10438): guid (8), family (2), duration (4), react/command/disable (4), then 10 action-bar slots of uint32 MAKE_UNIT_ACTION_BUTTON(spell, slot + 8), the spells from creature_template_spell of 457772 (rev_20261114_11301: index 0 503600 Z-9001 Round, 1 503604 Frozen Core Round, 3 503602 Battery Round; rev_20261107_03: index 2 503606 Blowin' off Steam). Slot 4 (offset 30) of the last SMSG_PET_SPELLS the ally received: -1 in the ungrouped control (no packet), 185052978 = 503602 Battery Round | (11 << 24) once seated."
+    },
+    {
       "spell": 804673,
       "kind": "metric_delta",
       "quote": "Build a Destructo-Bot that you can see through and directly control.",
