@@ -5779,6 +5779,98 @@
       "observe_source": "diagnostic: count the Spider Bomb explosion casts 801982 by the bomb 226012 after one Build: Spider Bomb."
     },
     {
+      "spell": 707256,
+      "kind": "hit_ratio",
+      "variant": "firepot_ten",
+      "label_suffix": "firepot_ten",
+      "name": "Drone Striker (Firepot Drone explosion +2% per Napalm stack, 10 stacks)",
+      "quote": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+      "expected": 1.2,
+      "observe_spell": 500601,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707256
+        ]
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "target_auras": [
+        [
+          805315,
+          10
+        ]
+      ],
+      "cast_spell": 500600,
+      "cast_wait_ms": 7000,
+      "expected_source": "707256 Effect[0] BasePoints 1 + 1 = 2% per Napalm stack; 10 stacks on the dummy give 1.2. The Firepot Drone explosion 500601 (the drone of Build: Firepot Drone 500600) is observed, control without 707256, treatment with it, spell penetration 823764 in both arms."
+    },
+    {
+      "spell": 707256,
+      "kind": "hit_ratio",
+      "variant": "firepot_five",
+      "label_suffix": "firepot_five",
+      "name": "Drone Striker (Firepot Drone explosion +2% per Napalm stack, 5 stacks)",
+      "quote": "Firepot Drone and Scrap Shot now deal $s1% increased damage for each stack of Napalm on the enemy.",
+      "expected": 1.1,
+      "observe_spell": 500601,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707256
+        ]
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "target_auras": [
+        [
+          805315,
+          5
+        ]
+      ],
+      "cast_spell": 500600,
+      "cast_wait_ms": 7000,
+      "expected_source": "707256 Effect[0] BasePoints 1 + 1 = 2% per Napalm stack; 5 stacks on the dummy give 1.1. The Firepot Drone explosion 500601 (the drone of Build: Firepot Drone 500600) is observed, control without 707256, treatment with it, spell penetration 823764 in both arms."
+    },
+    {
       "spell": 707277,
       "kind": "metric_delta",
       "variant": "turret_one",
