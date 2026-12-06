@@ -421,6 +421,24 @@ trials and events are left out of the rate. Minion entries are keyed by their su
 keep separate labels (`<aura> proc_rate <proc spell> <summon>`). `extra_dummies` places more dummies at the given
 distances from the caster and reads the proc spell on every dummy, with `events_per_proc` the targets per proc.
 
+Minion rig options of the proc_rate kind only (ADR 1563-1566, provisional numbers; the trigger kinds refuse them):
+
+- `caster_auras` (`[{"spell", "stacks", "source"}]`, with `minion_aura_refresh_ms`) sets each aura on the caster by
+  harness `set_aura` at that stack count before the attack and again before every refresh window, in the baseline
+  and the measured arm, for a roll the server gates on the owner's own state (Combat Crafter 807499: Mechsuit 801384
+  and Scrap 801816 at 100, refreshed every 10 s against the suit's drain).
+- `minion_lifetime_ms` (with `minion_lifetime_source`) sizes the parts so that the baseline arm, the attempts, the
+  drain and the reads end 5000 ms before the summoned minion expires (Sentry Turret 50046: 300000 ms), where a part
+  of the full budget would lose the minion before its reads.
+- `event_metric: "owned_creature_total_cast_count"` with `event_actor: "minion"` reads the proc spell's casts by
+  every owned creature of the entry, cumulative and triggered casts included: for a triggered proc spell without a
+  `SpellVisual`, which sends no `SMSG_SPELL_GO` and so never reaches `spell_go_count` (`Spell::IsNeedSendToClient`;
+  I'm The Creator Now 503549, Graftbolts 808008).
+- `event_minion` (`{"spell", "entry", "source", "learn" (optional)}`) on a `cast` trigger with `event_actor:
+  "minion"`: the owned creature `entry` is raised once by `spell` before the baseline arm and the learn (the minion
+  trigger's setup steps and `SETUP` assert), and the events are read on that creature while the caster's casts stay
+  the trials (Graftbolts 560785: effective Repair Shot heals on the ally, Graftbolts 808008 cast by ZIGGI-6K 500481).
+
 `energize_amounts` (`{"power", "expected" or "percent_of_max", "source"}`) adds a `proc_energize_amount <power>`
 expectation per power: the summed `spell_energize_total` of the proc spell must equal its count times the stated
 amount, or times `floor(max_power x percent_of_max / 100)` read in the same part (Overwhelming Force 531128: 20

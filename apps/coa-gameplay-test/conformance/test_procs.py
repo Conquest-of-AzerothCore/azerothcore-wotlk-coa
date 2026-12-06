@@ -2516,5 +2516,47 @@ def load_tests(loader, tests, pattern):
     return tests
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class EventMinionTest(unittest.TestCase):
+    RAISED = {'spell': TEMPLE_GUARDIAN, 'entry': 50999, 'source': 'pet raised once'}
+
+    def entry(self, **changes):
+        return {**effective_heal_entry(event_metric='spell_go_count', event_actor='minion', baseline=True,
+                                       event_minion=dict(self.RAISED)), **changes}
+
+    def test_the_minion_is_raised_before_the_baseline_and_its_casts_are_the_events(self):
+        entry = self.entry()
+        scenario, [expectation] = proc_scenario(CLASS_FILE, entry, 0)
+        run.validate(scenario)
+        steps = scenario['steps']
+        raised = next(index for index, step in enumerate(steps) if step.get('metric') == 'owned_creature_count')
+        self.assertEqual((steps[raised]['entry'], steps[raised]['equals']), (50999, 1))
+        first_ally_cast = next(index for index, step in enumerate(steps)
+                               if step['action'] == 'cast' and step.get('target') == 'ally')
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step['spell'] == TRANSCENDENT_GUARDIAN)
+        self.assertLess(raised, first_ally_cast)
+        self.assertLess(raised, learn)
+        events = [step for step in steps if step.get('label') in (GUARDIAN_LABELS['events'],
+                                                                  '804571 proc baseline events')]
+        self.assertEqual(len(events), 2)
+        self.assertEqual({(step['metric'], step['spell'], step['entry']) for step in events},
+                         {('spell_go_count', SCOURGEBANE_STRIKE, 50999)})
+        self.assertIn(f'casts of {SCOURGEBANE_STRIKE} by the owned creature 50999, raised once by {TEMPLE_GUARDIAN}',
+                      expectation.rule)
+
+    def test_without_event_minion_a_cast_trigger_reads_no_minion_events(self):
+        entry = {key: value for key, value in self.entry().items() if key != 'event_minion'}
+        with self.assertRaises(ValueError):
+            proc_scenario(CLASS_FILE, entry, 0)
+
+    def test_event_minion_is_refused_off_its_shape_or_its_trigger(self):
+        for entry in (self.entry(event_actor=None), self.entry(event_minion={'spell': TEMPLE_GUARDIAN, 'entry': 1}),
+                      self.entry(event_minion={**self.RAISED, 'entry': 0}),
+                      self.entry(event_minion={**self.RAISED, 'learn': ['x']})):
+            with self.subTest(entry=entry['event_minion']), self.assertRaises(ValueError):
+                proc_plan(CLASS_FILE, {key: value for key, value in entry.items() if value is not None})
+
+
 if __name__ == '__main__':
     unittest.main()
