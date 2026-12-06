@@ -426,9 +426,27 @@ class spell_ascension_tinker_ability : public SpellScript
         OnHit += SpellHitFn(spell_ascension_tinker_ability::Hit);
     }
 };
+class spell_ascension_tinker_defibrillate : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_tinker_defibrillate);
+    void Select(std::list<WorldObject*>& targets)
+    {
+        targets.remove_if([](WorldObject* object)
+        {
+            Unit* unit = object ? object->ToUnit() : nullptr;
+            return !unit || unit->IsAlive();
+        });
+    }
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_ascension_tinker_defibrillate::Select,
+            EFFECT_0,TARGET_UNIT_SRC_AREA_ALLY);
+    }
+};
 }
 void AddSC_AscensionTinkerAbilities()
 {
     new tinker_spells();
     RegisterSpellScript(spell_ascension_tinker_ability);
+    RegisterSpellScript(spell_ascension_tinker_defibrillate);
 }
