@@ -346,6 +346,37 @@
       "dummy_distance": 7,
       "base_mana_per_attempt": true,
       "baseline": true
+    },
+    {
+      "aura": 572367,
+      "name": "Ventilation (direct magic damage taken)",
+      "tooltip": "Direct magic damage taken now has a $h% chance to increase all magic resistances of allies within $572369a1 yds of you by $572369s1 for $572369d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "taken_hit",
+        "spell": 41394,
+        "striker_entry": 36
+      },
+      "residual_target": 0.001,
+      "min_detectable": 5,
+      "min_parts": 10,
+      "trigger_text": "Direct magic damage taken",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 572369,
+      "proc_spell_source": "A proc casts Steam Vent 572369 from the caster on every ally within its radius, the caster included (AscensionTinkerEvents.cpp:192-194, Allies(player, player, Radius)); the caster is the only player, so each proc is one cast of 572369 by the caster",
+      "events_per_proc": 1,
+      "handler": "AscensionTinkerEvents.cpp:105-107 rolls Chance(player, 572367) = DBC ProcChance 50 on a direct (not periodic) magic damage event taken by the caster; the spell_proc row (572367, ProcFlags 1048575, Chance 100) leaves only the script roll",
+      "dbc": {
+        "572367": {
+          "ProcChance": 50,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "sized_attempts": 29079
     }
   ],
   "triggers": [
