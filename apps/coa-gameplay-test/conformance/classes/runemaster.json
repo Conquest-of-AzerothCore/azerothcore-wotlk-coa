@@ -9187,6 +9187,47 @@
         520074
       ],
       "weapon_set": "Glyphic"
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (area lasts 2 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Inscribe an area with runes for $d,",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 563206
+      },
+      "before_expected": 0,
+      "expected": 1800,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 DurationIndex 39 = 2000 ms ($d), Effect[0] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE every 499 ms triggering 520111. One real Primordial Pulse at the dummy 5 yd in front of the caster; remaining time of 563206 on the dummy 500 ms after the cast: under 2000 and above 1200; 0 before the cast.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1200,
+      "after_at_most": 1999,
+      "cast_power": 1480
     }
   ],
   "player_observations": [],
