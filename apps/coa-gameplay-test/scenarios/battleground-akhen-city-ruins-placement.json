@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Akhen City Ruins gates, flag stands and spirit guides stand on the map 1911 floor",
+  "contract": [
+    "BattlegroundAkhenCityRuins spawns its gates (400100/400101), flag stands (400102/400103) and spirit guides itself",
+    "at fixed points on map 1911, so the points are checked against the extracted 1911 vmaps. The gate and stand",
+    "points are offline estimates from the vmap floor; the spirit guides stand on graveyards 7102/7103 from the",
+    "client's WorldSafeLocs. Each point is grounded within half a yard; a point 10 yd above the Alliance stand is the",
+    "negative control (verdict 1, floating)."
+  ],
+  "timeout_ms": 30000,
+  "players": [
+    {"id": "p", "race": 1, "class": 1, "level": 80}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 500},
+    {"action": "assert", "label": "CONTROL: a point 10 yd above the Alliance stand floats", "actor": "p",
+     "metric": "point_placement", "map": 1911, "x": 4005.0, "y": 1784.25, "z": 16.21, "tolerance": 0.5, "equals": 1},
+    {"action": "assert", "label": "The Alliance gate stands on the floor", "actor": "p", "metric": "point_ground_gap",
+     "map": 1911, "x": 4022.5, "y": 1784.25, "z": 5.83, "min": -0.5, "max": 0.5},
+    {"action": "assert", "label": "The Horde gate stands on the floor", "actor": "p", "metric": "point_ground_gap",
+     "map": 1911, "x": 4378.0, "y": 1784.25, "z": 6.55, "min": -0.5, "max": 0.5},
+    {"action": "assert", "label": "The Alliance flag stand stands on the floor", "actor": "p",
+     "metric": "point_ground_gap", "map": 1911, "x": 4005.0, "y": 1784.25, "z": 6.21, "min": -0.5, "max": 0.5},
+    {"action": "assert", "label": "The Horde flag stand stands on the floor", "actor": "p",
+     "metric": "point_ground_gap", "map": 1911, "x": 4395.5, "y": 1784.25, "z": 6.79, "min": -0.5, "max": 0.5},
+    {"action": "assert", "label": "The Alliance spirit guide (graveyard 7102) stands on the floor", "actor": "p",
+     "metric": "point_ground_gap", "map": 1911, "x": 4060.53, "y": 1667.02, "z": 7.32, "min": -0.5, "max": 0.5},
+    {"action": "assert", "label": "The Horde spirit guide (graveyard 7103) stands on the floor", "actor": "p",
+     "metric": "point_ground_gap", "map": 1911, "x": 4359.59, "y": 1899.27, "z": 7.85, "min": -0.5, "max": 0.5}
+  ]
+}

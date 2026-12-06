@@ -123,6 +123,18 @@ public:
     /* Battleground queues */
     BattlegroundQueue& GetBattlegroundQueue(BattlegroundQueueTypeId bgQueueTypeId) { return m_BattlegroundQueues[bgQueueTypeId]; }
     void ScheduleQueueUpdate(uint32 arenaMatchmakerRating, uint8 arenaType, BattlegroundQueueTypeId bgQueueTypeId, BattlegroundTypeId bgTypeId, BattlegroundBracketId bracket_id);
+
+    struct QueueUpdateKey
+    {
+        uint32 ArenaMatchmakerRating;
+        uint8 ArenaType;
+        BattlegroundQueueTypeId QueueTypeId;
+        BattlegroundTypeId TypeId;
+        BattlegroundBracketId BracketId;
+    };
+
+    static uint64 EncodeQueueUpdateKey(QueueUpdateKey const& key);
+    static QueueUpdateKey DecodeQueueUpdateKey(uint64 value);
     uint32 GetPrematureFinishTime() const;
 
     void ToggleArenaTesting();

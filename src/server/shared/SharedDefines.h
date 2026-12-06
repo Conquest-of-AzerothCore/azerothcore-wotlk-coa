@@ -3851,7 +3851,7 @@ inline TeamId GetTeamId(PvPTeamId teamId)
 }
 
 // indexes of BattlemasterList.dbc
-enum BattlegroundTypeId : uint8
+enum BattlegroundTypeId : uint32
 {
     BATTLEGROUND_TYPE_NONE     = 0, // None
     BATTLEGROUND_AV            = 1, // Alterac Valley
@@ -3866,7 +3866,8 @@ enum BattlegroundTypeId : uint8
     BATTLEGROUND_DS            = 10, // Dalaran Sewers
     BATTLEGROUND_RV            = 11, // Ring of Valor
     BATTLEGROUND_IC            = 30, // Isle of Conquest
-    BATTLEGROUND_RB            = 32 // Random Battleground
+    BATTLEGROUND_RB            = 32, // Random Battleground
+    BATTLEGROUND_ACR           = 836 // Akhen City Ruins
 };
 
 #define MAX_BATTLEGROUND_TYPE_ID 33
@@ -4005,10 +4006,11 @@ enum BattlegroundQueueTypeId : uint8
     BATTLEGROUND_QUEUE_3v3       = 9,
     BATTLEGROUND_QUEUE_5v5       = 10,
     BATTLEGROUND_QUEUE_1v1       = 11,
+    BATTLEGROUND_QUEUE_ACR       = 12,
     MAX_BATTLEGROUND_QUEUE_TYPES = 20,
 };
 
-enum GroupJoinBattlegroundResult
+enum GroupJoinBattlegroundResult : int32
 {
     // positive values are indexes in BattlemasterList.dbc
     ERR_GROUP_JOIN_BATTLEGROUND_FAIL        = 0,            // Your group has joined a battleground queue, but you are not eligible (showed for non existing BattlemasterList.dbc indexes)
