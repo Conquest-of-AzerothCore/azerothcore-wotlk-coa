@@ -15695,6 +15695,63 @@
       "quote": "Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal ${$706694m1+$706694ppl1} Fire Damage in an $706694a1 yd radius"
     },
     {
+      "spell": 706692,
+      "name": "Molten Grenade Turret (Molten Grenade 706694 strikes within 8 yd of its target)",
+      "kind": "metric_delta",
+      "variant": "grenade_radius",
+      "label_suffix": "grenade_radius",
+      "quote": "Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal ${$706694m1+$706694ppl1} Fire Damage in an $706694a1 yd radius,",
+      "trigger_spell": 800349,
+      "gate_spell": 800349,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706694,
+        "caster_entry": 50046,
+        "target": "dummy",
+        "periodic": false
+      },
+      "setup_casts": [
+        500470,
+        547209,
+        500239
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 8,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "area_dummies": {
+        "edge": {
+          "radius": 8,
+          "reach": 1.275,
+          "center": "dummy",
+          "leeway": false,
+          "source": "706694 EffectRadiusIndex[0] 14 = SpellRadius 14 RadiusMin/RadiusMax 8 yd; TargetA 16 (TARGET_UNIT_DEST_AREA_ENEMY), cast by the turret at its target's position (AscensionTinkerSummons.cpp:498)",
+          "reach_source": "creature_template_model 36 -> display 367, creature_model_info CombatReach 1.275; the turret is player-controlled (AscensionTinkerSummons.cpp:321-324), so Spell.cpp:9497-9501 adds the target's reach"
+        }
+      },
+      "observe_source": "The Sentry Turret 50046 with Molten Grenade Turret 706692 casts Molten Grenade 706694 at the position of its focus, the dummy (AscensionTinkerSummons.cpp:496-498); 706694's area is TARGET_UNIT_DEST_AREA_ENEMY with SpellRadius 14 (8 yd), and the turret is player-controlled (AscensionTinkerSummons.cpp:321-324), so a non-player-controlled target counts when its 3D distance to the cast position is at most 8 yd plus its combat reach (Spell.cpp:9497-9506): 9.275 yd for a dummy of entry 36. The before phase sets up nothing and reads no 706694 hit on the dummy; the after phase rebuilds the turret, tosses a bomb at the dummy for the focus and casts Upgrade! 800349: at least one 706694 hit on the dummy, area1 (90% of 9.275 yd beyond the dummy) struck and area2 (110%) never."
+    },
+    {
       "spell": 704475,
       "name": "Master Builder (Build: Firepot Drone cast time -50%)",
       "kind": "cast_time_cut",
