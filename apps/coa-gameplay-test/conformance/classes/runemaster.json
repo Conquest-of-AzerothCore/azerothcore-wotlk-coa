@@ -15107,6 +15107,272 @@
       },
       "after_at_least": 2530.1,
       "after_at_most": 2542.1
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "tick_damage",
+      "label_suffix": "tick_damage",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6787.7,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 Effect[0] BasePoints 114, die 1 (+1 = 115 = $m1, no per-level change at level 60), tooltip $m1+0+$SP*0.3: (115 + 0.3 x 20000) x 1.11 (class tuning aura 887020 e0, PvE) = 6787.65 per hit of 520111 on the dummy inside the area; 823764 and 984954 on the caster (no partial resist, no crit); spell_damage_max read 3000 ms after the cast (after the first ticks). F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 6784,
+      "after_at_most": 6791,
+      "cast_power": 1480,
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (every tick deals the same damage)",
+      "kind": "metric_delta",
+      "variant": "tick_min",
+      "label_suffix": "tick_min",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6787.7,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Same read as tick_damage with spell_damage_min: the smallest of the hits of 520111 on the dummy equals the largest (no die), so every tick deals the stated value. F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 6784,
+      "after_at_most": 6791,
+      "cast_power": 1480,
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (hits every tick for its duration)",
+      "kind": "metric_delta",
+      "variant": "tick_count",
+      "label_suffix": "tick_count",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 aura 227 amplitude 499 ms over a 2000 ms duration (EXTRA_INITIAL_PERIOD not set): number of hits of 520111 on the dummy read 3000 ms after the cast. F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1,
+      "after_at_most": 100,
+      "cast_power": 1480
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (every tick deals the attack power value, largest)",
+      "kind": "metric_delta",
+      "variant": "tick_max",
+      "label_suffix": "tick_max",
+      "quote": "Slash in a frozen fury in front of you, dealing ${$m2+0+$AP*0.33} Frost Damage to up to $i nearby enemies,",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 248.6,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 139 + 6 per-level at level 60 + 1 (die 1) = 146 = $m2, amplitude 3000 ms, first tick at apply (SPELL_ATTR5 start-periodic-at-apply, p24: ticks at 0, 3, 6 s); tooltip $m2+0+$AP*0.33 with attack power 239 of the reference stats (the AP term 78.87 is an integer in the engine arithmetic: 78; the p46 read 248): (146 + 78) x 1.11 (class tuning aura 887020 e0, PvE) = 248.6 per tick; F-8 (rev_20261206_03): spell_bonus_data row 801104 ap_dot_bonus 0.33. 823764 and 984954 on the caster (no resist, no crit); one real cast at the dummy 5 yd in front, read 7000 ms later.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 247.0,
+      "after_at_most": 250.0,
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ]
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (every tick deals the attack power value, smallest)",
+      "kind": "metric_delta",
+      "variant": "tick_min",
+      "label_suffix": "tick_min",
+      "quote": "plus an additional ${$m2+0+$AP*0.33} every $t2 sec for $d.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 248.6,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 139 + 6 per-level at level 60 + 1 (die 1) = 146 = $m2, amplitude 3000 ms, first tick at apply (SPELL_ATTR5 start-periodic-at-apply, p24: ticks at 0, 3, 6 s); tooltip $m2+0+$AP*0.33 with attack power 239 of the reference stats (the AP term 78.87 is an integer in the engine arithmetic: 78; the p46 read 248): (146 + 78) x 1.11 (class tuning aura 887020 e0, PvE) = 248.6 per tick; F-8 (rev_20261206_03): spell_bonus_data row 801104 ap_dot_bonus 0.33. 823764 and 984954 on the caster (no resist, no crit); one real cast at the dummy 5 yd in front, read 7000 ms later.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 247.0,
+      "after_at_most": 250.0,
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ]
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (strikes at once and every 3 sec for the duration)",
+      "kind": "metric_delta",
+      "variant": "tick_count",
+      "label_suffix": "tick_count",
+      "quote": "plus an additional ${$m2+0+$AP*0.33} every $t2 sec for $d.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 139 + 6 per-level at level 60 + 1 (die 1) = 146 = $m2, amplitude 3000 ms, first tick at apply (SPELL_ATTR5 start-periodic-at-apply, p24: ticks at 0, 3, 6 s); tooltip $m2+0+$AP*0.33 with attack power 239 of the reference stats (the AP term 78.87 is an integer in the engine arithmetic: 78; the p46 read 248): (146 + 78) x 1.11 (class tuning aura 887020 e0, PvE) = 248.6 per tick; F-8 (rev_20261206_03): spell_bonus_data row 801104 ap_dot_bonus 0.33. 823764 and 984954 on the caster (no resist, no crit); one real cast at the dummy 5 yd in front, read 7000 ms later.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 3,
+      "after_at_most": 3,
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ]
     }
   ],
   "player_observations": [],
