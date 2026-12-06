@@ -16434,7 +16434,7 @@
       "wait_ms": 3000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "563206 aura 227 amplitude 499 ms over a 2000 ms duration (EXTRA_INITIAL_PERIOD not set): number of hits of 520111 on the dummy read 3000 ms after the cast. F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term.",
+      "observe_source": "563206 aura 227 amplitude 499 ms over a 2000 ms duration (EXTRA_INITIAL_PERIOD not set): number of hits of 520111 on the dummy read 3000 ms after the cast. F-7 (rev_20261206_02): spell_bonus_data row 520111 direct_bonus 0.3, so the landed tick carries the SP term. Exactly 4 (M-9-1): ticks at 499, 998, 1497 and 1996 ms; a 1000 ms period would give 2.",
       "dummy_distance": 5,
       "phase_auras": [
         [
@@ -16450,8 +16450,8 @@
           "caster"
         ]
       ],
-      "after_at_least": 1,
-      "after_at_most": 100,
+      "after_at_least": 4,
+      "after_at_most": 4,
       "cast_power": 1480
     },
     {
@@ -17214,7 +17214,7 @@
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against the dummy (a creature): x1.11 (class tuning aura 887020 e0, PvE).",
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against the dummy (a creature): x1.11 (class tuning aura 887020 e0, PvE). Window widened by 1 point on each side (lot E pass 7): damage is a whole number; creature max reads 250, 260 and 266 against a model high of 265.86 (I-8 compare), players min read 58 against 58.5.",
       "phase_auras": [
         [
           823764,
@@ -17239,8 +17239,8 @@
       "learn": [
         645435
       ],
-      "after_at_least": 216.4,
-      "after_at_most": 265.9,
+      "after_at_least": 215.4,
+      "after_at_most": 266.9,
       "dummy_distance": 5
     },
     {
@@ -17316,7 +17316,7 @@
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72. Window widened by 1 point on each side (lot E pass 7): damage is a whole number; creature max reads 250, 260 and 266 against a model high of 265.86 (I-8 compare), players min read 58 against 58.5.",
       "phase_auras": [
         [
           823764,
@@ -17341,8 +17341,8 @@
       "learn": [
         645435
       ],
-      "after_at_least": 58.5,
-      "after_at_most": 71.9,
+      "after_at_least": 57.5,
+      "after_at_most": 72.9,
       "enemy_player_race": 2
     },
     {
@@ -17367,7 +17367,7 @@
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72. Window widened by 1 point on each side (lot E pass 7): damage is a whole number; creature max reads 250, 260 and 266 against a model high of 265.86 (I-8 compare), players min read 58 against 58.5.",
       "phase_auras": [
         [
           823764,
@@ -17392,8 +17392,8 @@
       "learn": [
         645435
       ],
-      "after_at_least": 58.5,
-      "after_at_most": 71.9,
+      "after_at_least": 57.5,
+      "after_at_most": 72.9,
       "enemy_player_race": 2
     },
     {
@@ -18582,6 +18582,153 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "807826 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 19 + DieSides 1 = 20 ($807826s3), 5 s ($807826d). The caster's run speed rate with the marker 808089: Elemental Burst 502838 at the dummy without the sigil reads 1.0; after one sigil cast and the Burst hit it reads 1.2 (read about 800 ms after the hit, well inside the 5 s)."
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (strikes up to 3 nearby enemies)",
+      "kind": "metric_delta",
+      "variant": "target_cap",
+      "label_suffix": "target_cap",
+      "quote": "Slash in a frozen fury in front of you, dealing ${$m2+0+$AP*0.33} Frost Damage to up to $i nearby enemies,",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 Hoarfrost: MaxAffectedTargets 3 ($i), TargetA 104 (enemies in a cone in front), radius index 14 = 8 yd; Effect[1] aura 3 PERIODIC_DAMAGE amplitude 3000 ms with the first tick at the apply (p24). Four enemies stand in front of the caster inside the reach (the dummy 5 yd and three area dummies at 4, 6 and 7 yd on the same line); one real Hoarfrost (learned); the periodic ticks of 572737 summed over the four read 500 ms after the cast (the tick at apply only): 3, 0 before. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ],
+      "area_dummies": [
+        4,
+        6,
+        7
+      ],
+      "area_sum": true
+    },
+    {
+      "spell": 572737,
+      "name": "Hoarfrost (the additional damage lasts 21 sec)",
+      "kind": "metric_delta",
+      "variant": "aura_lasts",
+      "label_suffix": "aura_lasts",
+      "quote": "plus an additional ${$m2+0+$AP*0.33} every $t2 sec for $d.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 572737,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 20500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572737 DurationIndex 86 = 21000 ms ($d). One real Hoarfrost (learned) at the dummy 5 yd in front; the aura 572737 of the caster on the dummy read at 20500 ms (present) and again 1000 ms later (gone). 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          20300,
+          20800
+        ],
+        "expired": [
+          21400,
+          21900
+        ]
+      }
+    },
+    {
+      "spell": 803785,
+      "name": "Runic Tattoos: Water (Primordial Blast restores 5% of maximum mana with Frost Glyph)",
+      "kind": "metric_delta",
+      "variant": "pb_mana",
+      "label_suffix": "pb_mana",
+      "quote": "$?s500309[ While active, Primordial Blast restores $504679s1% of your maximum mana on cast.][]",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 732,
+      "expected": 863,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803785 Description: $?s500309[While active, Primordial Blast restores $504679s1% of your maximum mana on cast.]; 504679 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 4 + DieSides 1 = 5 ($504679s1). The caster stands at 1000 mana (cast_power), Runic Tattoos: Water 803785 is held, regeneration is disabled, and one real Primordial Blast 502827 (level-60 rank) is cast at the dummy before and after learning Frost Glyph 500309 for real. The maximum mana of the reference player reads 2625 in the p30 run, so 5% = 131 (max 2625). The cost of the cast is the same in both arms (ManaCost 10 + 22% of the 1480 create mana, x0.8 with 803785 e1 -20%: 268); the read is the mana left after the cast: 1000-268 = 732 without the talent, plus 131 with it. F-12 (merged): the gate is Frost Glyph 500309 learned between the phases; Runic Tattoos: Water 803785 is set by the harness in both phases; 984954 keeps spell crits off.",
+      "expected_gain": 131,
+      "disable_regeneration": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "gate_spell": 500309,
+      "setup_actor_aura": 803785,
+      "dummy_distance": 10
     }
   ],
   "player_observations": [],
