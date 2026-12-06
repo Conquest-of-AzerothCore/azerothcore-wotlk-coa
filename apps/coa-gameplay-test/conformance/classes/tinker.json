@@ -25665,176 +25665,6 @@
       ]
     },
     {
-      "spell": 500249,
-      "name": "Hyperblast Barrage: the Sentry Turret echo echo_lands",
-      "kind": "metric_delta",
-      "variant": "echo_lands",
-      "label_suffix": "echo_lands",
-      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
-      "trigger_spell": 500249,
-      "learn": [
-        500249,
-        500549
-      ],
-      "target": "dummy",
-      "dummy_distance": 20,
-      "setup_casts": [
-        500239,
-        500549
-      ],
-      "setup_wait_ms": 2500,
-      "cast_in_before": false,
-      "cast_power": 1740,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_go_count",
-      "fields": {
-        "spell": 500579,
-        "entry": 50046
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
-      "tolerance": 0,
-      "wait_ms": 6000,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "setup_cast_targets": [
-        "caster",
-        "dummy"
-      ]
-    },
-    {
-      "spell": 500249,
-      "name": "Hyperblast Barrage: the Sentry Turret echo echo_not_yet",
-      "kind": "metric_delta",
-      "variant": "echo_not_yet",
-      "label_suffix": "echo_not_yet",
-      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
-      "trigger_spell": 500249,
-      "learn": [
-        500249,
-        500549
-      ],
-      "target": "dummy",
-      "dummy_distance": 20,
-      "setup_casts": [
-        500239,
-        500549
-      ],
-      "setup_wait_ms": 2500,
-      "cast_in_before": false,
-      "cast_power": 1740,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_go_count",
-      "fields": {
-        "spell": 500579,
-        "entry": 50046
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 2400,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "setup_cast_targets": [
-        "caster",
-        "dummy"
-      ]
-    },
-    {
-      "spell": 500249,
-      "name": "Hyperblast Barrage: the Sentry Turret echo echo_turret_control",
-      "kind": "metric_delta",
-      "variant": "echo_turret_control",
-      "label_suffix": "echo_turret_control",
-      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
-      "trigger_spell": 500249,
-      "learn": [
-        500249,
-        500549
-      ],
-      "target": "dummy",
-      "dummy_distance": 20,
-      "setup_casts": [
-        500239,
-        500549
-      ],
-      "setup_wait_ms": 2500,
-      "cast_in_before": false,
-      "cast_power": 1740,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_go_count",
-      "fields": {
-        "spell": 706689,
-        "entry": 50046
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
-      "tolerance": 0,
-      "wait_ms": 6000,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "setup_cast_targets": [
-        "caster",
-        "dummy"
-      ]
-    },
-    {
       "spell": 653273,
       "name": "Innate Brilliance (the next Scrap Shot drains the target's mana)",
       "kind": "metric_delta",
@@ -29200,6 +29030,255 @@
       "dummy_distance": 15,
       "cast_power": 1740,
       "cast_in_before": false
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_lands",
+      "kind": "metric_delta",
+      "variant": "echo_lands",
+      "label_suffix": "echo_lands",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 500579,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "observe_source": "Hyperblast Barrage 500249 (SpellFamilyFlags[2] 262144): after the Barrage hits, the owner script schedules 3000 ms and the Sentry Turret 50046 casts Hyperblast Barrage 500579 (AscensionTinkerAbilities.cpp:240-249, a code reading only); $707298d is the delay the tooltip names. The turret 500239 is summoned and the focus is set by a real Scrap Shot 500549 (a turret fires only at a hostile Tinker target). read 6000 ms after the cast: the turret has cast 500579 once.",
+      "setup_in_before": true,
+      "setup_only_before": true
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_not_yet",
+      "kind": "metric_delta",
+      "variant": "echo_not_yet",
+      "label_suffix": "echo_not_yet",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 500579,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "observe_source": "Hyperblast Barrage 500249 (SpellFamilyFlags[2] 262144): after the Barrage hits, the owner script schedules 3000 ms and the Sentry Turret 50046 casts Hyperblast Barrage 500579 (AscensionTinkerAbilities.cpp:240-249, a code reading only); $707298d is the delay the tooltip names. The turret 500239 is summoned and the focus is set by a real Scrap Shot 500549 (a turret fires only at a hostile Tinker target). read 2400 ms after the cast: before the 3000 ms delay it has cast 500579 0 times.",
+      "setup_in_before": true,
+      "setup_only_before": true
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_turret_control",
+      "kind": "metric_delta",
+      "variant": "echo_turret_control",
+      "label_suffix": "echo_turret_control",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 706689,
+        "entry": 50046
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "after_at_least": 2,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "observe_source": "Hyperblast Barrage 500249 (SpellFamilyFlags[2] 262144): after the Barrage hits, the owner script schedules 3000 ms and the Sentry Turret 50046 casts Hyperblast Barrage 500579 (AscensionTinkerAbilities.cpp:240-249, a code reading only); $707298d is the delay the tooltip names. The turret 500239 is summoned and the focus is set by a real Scrap Shot 500549 (a turret fires only at a hostile Tinker target). control: the same read of the turret own attack spell 706689, which it has cast once, so the count does read the owned turret casts.",
+      "setup_in_before": true,
+      "setup_only_before": true
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (the beacon charge pool is spent by three other beacons: the fourth cast is refused)",
+      "variant": "pool_block",
+      "gate_spell": 803802,
+      "learn": [
+        560750,
+        560754,
+        801801
+      ],
+      "setup_only_after": true,
+      "setup_casts": [
+        803802,
+        801801,
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "trigger_spell": 560750,
+      "target": "caster",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 560750
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "SpellCharges.dbc puts the beacons in Category 13: 3 charges, 15000 ms (SpellChargesCategory.dbc, Spell.dbc 4e4ed9ba). The after phase casts three other beacons [803802, 801801, 560754] (one charge each) and then 560750: refused (SPELL_FAILED_NOT_READY 67) for want of a charge in the shared pool; the control phase casts 560750 alone and it goes through (0).",
+      "quote": "@ext:Shares a cooldown with other Beacons:ext@",
+      "kind": "metric_delta",
+      "label_suffix": "pool_block"
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (the beacon charge pool is spent by three other beacons: the fourth cast is refused)",
+      "variant": "pool_block",
+      "gate_spell": 801801,
+      "learn": [
+        803802,
+        560750,
+        560754
+      ],
+      "setup_only_after": true,
+      "setup_casts": [
+        801801,
+        560750,
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "trigger_spell": 803802,
+      "target": "caster",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803802
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "SpellCharges.dbc puts the beacons in Category 13: 3 charges, 15000 ms (SpellChargesCategory.dbc, Spell.dbc 4e4ed9ba). The after phase casts three other beacons [801801, 560750, 560754] (one charge each) and then 803802: refused (SPELL_FAILED_NOT_READY 67) for want of a charge in the shared pool; the control phase casts 803802 alone and it goes through (0).",
+      "quote": "@ext:Shares a cooldown with other Beacons:ext@",
+      "kind": "metric_delta",
+      "label_suffix": "pool_block"
     }
   ],
   "player_observations": [],
