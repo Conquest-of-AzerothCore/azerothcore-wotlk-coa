@@ -1038,6 +1038,208 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 807013 opens, so 807013 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 807828,
+      "name": "Cinderwake (does not break stealth)",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Does not break stealth.",
+      "state_aura": 500288,
+      "control_spell": 520229,
+      "kept": true,
+      "observe_source": "807828 AttributesEx bit 0x20 (SPELL_ATTR1_ALLOW_WHILE_STEALTHED), Spell.dbc. Runeshroud 500288 (aura 16 stealth, aura 36 form 30, AuraInterruptFlags 16922631 with the cast bit) is the state; the control Granite Resolve 520229 (self cast, AttributesEx 0) ends it, the tested spell leaves it."
+    },
+    {
+      "spell": 500287,
+      "name": "Warpdagger (does not break stealth)",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Usable while stealthed.",
+      "state_aura": 500288,
+      "control_spell": 520229,
+      "kept": true,
+      "observe_source": "500287 AttributesEx bit 0x20 (SPELL_ATTR1_ALLOW_WHILE_STEALTHED), Spell.dbc. Runeshroud 500288 (aura 16 stealth, aura 36 form 30, AuraInterruptFlags 16922631 with the cast bit) is the state; the control Granite Resolve 520229 (self cast, AttributesEx 0) ends it, the tested spell leaves it."
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (does not break stealth)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept",
+      "label_suffix": "stealth_kept",
+      "quote": "Does not break stealth.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "trigger_spell": 807822,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500288
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "807822 AttributesEx bit 0x20 (SPELL_ATTR1_ALLOW_WHILE_STEALTHED), Spell.dbc. Runeshroud 500288 is set on the caster before the cast; after a real cast of 807822 at the dummy it must still be on the caster (1). Control stealth_kept_control: Primordial Blast ends it."
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (control: Primordial Blast ends Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept_control",
+      "label_suffix": "stealth_kept_control",
+      "quote": "Does not break stealth.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "trigger_spell": 800732,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500288
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm: Primordial Blast 800732 (AttributesEx 0) cast at the dummy under the same Runeshroud fixture removes it (AURA_INTERRUPT_FLAG_CAST)."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (does not break stealth)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept",
+      "label_suffix": "stealth_kept",
+      "quote": "Does not break stealth.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "trigger_spell": 807823,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500288
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "807823 AttributesEx bit 0x20 (SPELL_ATTR1_ALLOW_WHILE_STEALTHED), Spell.dbc. Runeshroud 500288 is set on the caster before the cast; after a real cast of 807823 at the dummy it must still be on the caster (1). Control stealth_kept_control: Primordial Blast ends it."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (control: Primordial Blast ends Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept_control",
+      "label_suffix": "stealth_kept_control",
+      "quote": "Does not break stealth.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "trigger_spell": 800732,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500288
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm: Primordial Blast 800732 (AttributesEx 0) cast at the dummy under the same Runeshroud fixture removes it (AURA_INTERRUPT_FLAG_CAST)."
+    },
+    {
+      "spell": 520229,
+      "name": "Granite Resolve (usable while stunned)",
+      "kind": "cast_state",
+      "quote": "Usable while stunned.",
+      "state_aura": 56,
+      "control_spell": 500270,
+      "blocked_result": 108,
+      "observe_source": "520229 AttributesEx5 = 8 (SPELL_ATTR5_ALLOW_WHILE_STUNNED), Spell.dbc; control Echo Rune 500270 has AttributesEx5 = 0 (self cast). Fixture stun 56 applied by the dummy: the control is refused with SPELL_FAILED_STUNNED (108), the stun stays, 520229 goes through (0)."
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune (requires a Frozen target)",
+      "kind": "cast_gate",
+      "variant": "frozen_gate",
+      "quote": "Requires Frozen Target",
+      "dummy_distance": 8,
+      "observe_source": "524930 TargetAuraState 4 (AURA_STATE_FROZEN), Spell.dbc: attempted at an unfrozen dummy it must be refused with SPELL_FAILED_TARGET_AURASTATE (111), at a dummy frozen by Frost Nova 122 it must go through."
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (requires a Frozen target)",
+      "kind": "cast_gate",
+      "variant": "frozen_gate",
+      "quote": "Requires Frozen Target",
+      "dummy_distance": 8,
+      "observe_source": "804060 TargetAuraState 4 (AURA_STATE_FROZEN), Spell.dbc: attempted at an unfrozen dummy it must be refused with SPELL_FAILED_TARGET_AURASTATE (111), at a dummy frozen by Frost Nova 122 it must go through."
     }
   ],
   "player_observations": [],
