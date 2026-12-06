@@ -1056,7 +1056,8 @@ namespace
             std::list<Creature*> members;
             me->GetCreatureListWithEntryInGrid(members, entry, HERALD_RANGE);
             for (Creature* member : members)
-                if (member != me && member->IsAlive() && member->IsInCombat())
+                if (member != me && member->IsAlive() && member->IsInCombat()
+                    && !member->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE))
                     return;
         }
         for (uint32 entry : SoggothHeralds)
@@ -1106,6 +1107,17 @@ namespace
             for (uint32 entry : SoggothHeralds)
                 if (me->FindNearestCreature(entry, HERALD_RANGE, true))
                     return true;
+            return false;
+        }
+
+        bool HeraldsFallen()
+        {
+            for (uint32 entry : SoggothHeralds)
+            {
+                Creature* herald = me->FindNearestCreature(entry, HERALD_RANGE, true);
+                if (herald && herald->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE))
+                    return true;
+            }
             return false;
         }
 
@@ -1200,11 +1212,22 @@ namespace
             {
                 _rp.Update(diff);
                 _heraldCheck -= Milliseconds(diff);
-                if (_heraldCheck <= 0ms && !_rising)
+                if (_heraldCheck <= 0ms)
                 {
                     _heraldCheck = 1s;
                     bool const alive = HeraldsAlive();
-                    if (alive && (!_shielded || !me->HasAura(SPELL_TWILIGHT_SHIELD)))
+                    if ((_rising || HeraldsFallen()) && PlayersWithin(me, HERALD_RANGE).empty())
+                    {
+                        _rp.CancelAll();
+                        _rising = false;
+                        if (GameObject* rift = me->FindNearestGameObject(GO_SOGGOTH_RIFT, HERALD_RANGE))
+                            rift->Delete();
+                        Shield(true);
+                        RespawnHeralds(me);
+                    }
+                    else if (_rising)
+                        return;
+                    else if (alive && (!_shielded || !me->HasAura(SPELL_TWILIGHT_SHIELD)))
                         Shield(true);
                     else if (!alive && _shielded)
                         Shield(false);
@@ -1644,7 +1667,7 @@ namespace
             ApplyLevelHealth(me);
             _damage = LevelOf(me) ? LevelOf(me)->damage : 1.0f;
             _fierce = 8s;
-            if (!me->HasAura(SPELL_SHADOWFORM))
+            if (me->GetEntry() == NPC_PSYCHOPHAGE && !me->HasAura(SPELL_SHADOWFORM))
                 me->AddAura(SPELL_SHADOWFORM, me);
         }
 
