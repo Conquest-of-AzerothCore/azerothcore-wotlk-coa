@@ -179,7 +179,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'spellbook_cues_in_last_buy', 'spellbook_last_buy_cued',
     'spellbook_silent_buys', 'spellbook_multi_announced_buys',
     'cast_speed_multiplier', 'spell_crit_chance', 'spell_power_cost', 'skill_line_for_spell', 'spell_damage_done', 'melee_damage_done',
-    'who_count', 'who_class', 'friend_status', 'friend_area',
+    'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
     'player_name', 'name_lookup', 'loot_count', 'loot_entry', 'loot_received',
     'loot_offered_item_count', 'loot_gold', 'loot_bloodforged', 'loot_required_level', 'loot_item_level', 'loot_base_entry', 'loot_item_armor',
     'carried_item_level', 'carried_item_required_level', 'carried_item_armor', 'carried_item_scaling_level',
@@ -1804,9 +1804,12 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('title' in step, f'{where}: metric needs title')
             if metric == 'who_class':
                 require(step.get('target') in player_ids, f'{where}: Who class metric needs a target player')
-            if metric in {'friend_status', 'friend_area'}:
+            if metric in {'friend_status', 'friend_area', 'friend_notices'}:
                 require(step.get('target') in player_ids and step['target'] != step.get('actor'),
                         f'{where}: friend metric needs another target player')
+            if metric == 'friend_notices':
+                require(step.get('notice') in {'online', 'offline'},
+                        f'{where}: friend notice must be online or offline')
             if metric in {'controlled_aura_count', 'controlled_aura_min_damage', 'controlled_aura_max_damage'}:
                 require('spell' in step, f'{where}: metric needs the aura spell')
             if metric == 'owned_creature_count':
@@ -2019,7 +2022,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'spellbook_cues_in_last_buy', 'spellbook_last_buy_cued',
                           'cast_speed_multiplier', 'spell_crit_chance', 'spell_power_cost', 'skill_line_for_spell',
                           'spell_damage_done', 'melee_damage_done',
-                          'who_count', 'who_class', 'friend_status', 'friend_area',
+                          'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
                           'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_received',
                           'loot_offered_item_count', 'quest_rewarded', 'has_achievement',
                           'loot_base_entry', 'loot_item_armor',

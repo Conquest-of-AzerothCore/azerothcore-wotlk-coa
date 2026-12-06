@@ -134,11 +134,13 @@ class SocialMgr
         static SocialMgr* instance();
         // Misc
         void RemovePlayerSocial(ObjectGuid const& guid) { m_socialMap.erase(guid); }
+        static bool ShowsOnline(Player* player, Player* pFriend);
         static void GetFriendInfo(Player* player, ObjectGuid const& friendGUID, FriendInfo& friendInfo);
         // Packet management
         void MakeFriendStatusPacket(FriendsResult result, ObjectGuid const& friend_guid, WorldPacket* data);
         void SendFriendStatus(Player* player, FriendsResult result, ObjectGuid const& friend_guid, bool broadcast);
         void BroadcastToFriendListers(Player* player, WorldPacket* packet);
+        void SendPresenceChange(Player* player, bool wasHighRisk, bool wasMercenary);
         // Loading
         PlayerSocial* LoadFromDB(PreparedQueryResult result, ObjectGuid const& guid);
     private:

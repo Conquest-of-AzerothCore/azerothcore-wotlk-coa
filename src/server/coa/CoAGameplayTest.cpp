@@ -1494,6 +1494,7 @@ struct Actor
     std::map<uint32, int32> vendorStock;
     uint32 vendorPriceSum = 0;
     uint32 whoResponses = 0;
+    std::map<std::pair<uint64, uint8>, uint32> friendNotices;
     uint32 lootReceived = 0;
     std::array<uint32, 2> meleeAttacksByHand{};
     std::map<ObjectGuid, uint32> meleeAttacksTakenFrom;
@@ -2008,6 +2009,8 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
                     actor.questLogSentAtExtendedState[slot] = value->second;
             }
     }
+    if (packet.GetOpcode() == SMSG_FRIEND_STATUS && packet.size() >= sizeof(uint8) + sizeof(uint64))
+        ++actor.friendNotices[{ packet.read<uint64>(sizeof(uint8)), packet.read<uint8>(0) }];
     if (packet.GetOpcode() == SMSG_CHAR_CREATE && packet.size() == sizeof(uint8))
         actor.charCreateResult = packet.read<uint8>(0);
     if (packet.GetOpcode() == SMSG_STABLE_RESULT && packet.size() == sizeof(uint8))
@@ -5845,6 +5848,16 @@ private:
                 return actor.whoClasses.size();
             auto found = actor.whoClasses.find(_actors.at(step.get<std::string>("target")).name);
             return found == actor.whoClasses.end() ? 0 : found->second;
+        }
+        if (metric == "friend_notices")
+        {
+            std::string const notice = step.get<std::string>("notice");
+            Require(notice == "online" || notice == "offline", "Friend notice must be online or offline");
+            Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            uint64 const target = GetPlayer(step.get<std::string>("target"))->GetGUID().GetRawValue();
+            uint8 const result = notice == "online" ? FRIEND_ONLINE : FRIEND_OFFLINE;
+            auto const found = actor.friendNotices.find({ target, result });
+            return found == actor.friendNotices.end() ? 0 : found->second;
         }
         if (metric == "friend_status" || metric == "friend_area")
         {

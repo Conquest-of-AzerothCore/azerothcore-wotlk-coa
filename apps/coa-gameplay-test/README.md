@@ -755,6 +755,8 @@ price a client reads from its own ItemExtendedCost.dbc.
 and returns that player's class ID, or zero if absent. These inspect packets from socketless test sessions,
 not client packet delivery. `friend_status` and `friend_area` require another player `target` and return the
 status and zone `SocialMgr::GetFriendInfo` reports to the actor for that friend (`0` when it shows offline).
+`friend_notices` requires `target` and `notice` (`online` or `offline`) and counts the `SMSG_FRIEND_STATUS`
+notices of that kind the actor received about the target.
 Masks use native Who bits (`1 << classID`, `1 << raceID`), with class 32 in bit zero;
 omitted masks mean all. The custom-class scenario expects ordinary player RBAC, including faction separation.
 `player_class` reads the player's current class byte and `cached_class` the class the character cache holds,

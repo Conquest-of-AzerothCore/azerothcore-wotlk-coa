@@ -421,14 +421,6 @@ void WorldSession::HandleWhoOpcode(WorldPacket& recvData)
             continue;
         }
 
-        if (_player->GetGUID() != target.GetGuid() && !IsGMAccount() &&
-            PresencePrivacy::Hidden(target.GetTeamId() == team, target.IsHighRisk(), target.IsMercenary()))
-        {
-            Player* hidden = ObjectAccessor::FindConnectedPlayer(target.GetGuid());
-            if (!hidden || !PresencePrivacy::MutualFriends(_player, hidden))
-                continue;
-        }
-
         // check if target's level is in level range
         uint8 lvl = target.GetLevel();
         if (lvl < levelMin || lvl > levelMax)
@@ -510,6 +502,14 @@ void WorldSession::HandleWhoOpcode(WorldPacket& recvData)
         if (!s_show)
         {
             continue;
+        }
+
+        if (_player->GetGUID() != target.GetGuid() && !IsGMAccount() &&
+            PresencePrivacy::Hidden(target.GetTeamId() == team, target.IsHighRisk(), target.IsMercenary()))
+        {
+            Player* hidden = ObjectAccessor::FindConnectedPlayer(target.GetGuid());
+            if (!hidden || !PresencePrivacy::MutualFriends(_player, hidden))
+                continue;
         }
 
         // 49 is maximum player count sent to client - can be overridden
