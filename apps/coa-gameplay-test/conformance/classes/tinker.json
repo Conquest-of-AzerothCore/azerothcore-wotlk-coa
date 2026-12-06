@@ -13533,6 +13533,70 @@
       "observe_source": "653268 BasePoints 62 +1 ($m1 63) x scalingbp: int32(63 x 0.98743) = 62, plus int32(0.11 x RAP 236 = 25.96) = 25 = 87 (AscensionTinkerAugmentations.cpp:186-205); x 0.8 (887016) = 69.6 -> 69 (Unit::SpellDamageBonusDone); the dummy's armor 528 with Piercing's own 25% ignore (653235 Effect[0] aura 280): reduction 0.063072, ceil(69 x 0.936928) = 65 (Unit::CalcArmorReducedDamage); without the ignore it would read 64. One Scrap Shot on the dummy: 653268 total damage 0 before the augmentation and 65 after."
     },
     {
+      "spell": 653234,
+      "name": "Piercing Augmentation (spell penetration while on the gun)",
+      "kind": "metric_delta",
+      "variant": "spell_pen",
+      "label_suffix": "spell_pen",
+      "quote": "and grants you ${-($653235m2+$653235ppl2)} spell penetration.",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "gate_spell": 653234,
+      "setup_casts": [
+        653234
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 150,
+      "expected": 150,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          976,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          976,
+          0,
+          150
+        ]
+      ],
+      "evidence_metric": "spell_resist_chance",
+      "shifted_control": {
+        "aura": [
+          976,
+          0
+        ],
+        "amount": 150,
+        "shift": 32,
+        "shift_spell": [
+          653235,
+          1
+        ],
+        "school": 5,
+        "tolerance_share": 0.05,
+        "discrimination_share": 0.5,
+        "source": "the shift is -(653235 Effect[1]) at caster level 60 (EffectBasePoints -21, EffectRealPointsPerLevel -0.25 from BaseLevel 10: int(50 x -0.25) = -12, one die side: -32); equality within 5% of the control span separates a penetration 10% off the shift under a resist chance linear in resistance, and at least half the span below the control excludes no penetration and any penetration of half the shift or less"
+      },
+      "observe_source": "Tooltip 653234: 'grants you ${-($653235m2+$653235ppl2)} spell penetration.' Server DBC set 4e4ed9ba: Piercing Augmentation 653234 puts gun enchantment 9999 whose equip spell is 653235 (AscensionTinkerAugmentations.cpp:35-110); 653235 Effect[1] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (every magic school), EffectBasePoints -21 + 1 die side, EffectRealPointsPerLevel -0.25 from BaseLevel 10: -32 at level 60, i.e. 32 penetration. Both phases cast one Scrap Shot 500549 at the dummy (20 yd); the after phase first learns and casts 653234 on the gun. The dummy carries Shadow Protection 976 set to 150 Shadow resistance in both arms; the shifted control (ADR 1281) reads the caster's Shadow resist chance against it (spell_resist_chance, Unit::GetEffectiveResistChance) with the fixture lowered by 32. The treatment (augmentation on) must equal that shifted control: penetration 32, the server's CalcValue reading. The spell-penetration fixture 823764 is left out (it would floor every arm at 0). The tooltip sign question (ambiguous_tooltip: -(m2+ppl2) with m2 = -20 and ppl2 = -0.25 displays 20.25 or the level-scaled 32) stays open for the owner: this entry proves the server value at level 60."
+    },
+    {
       "spell": 807846,
       "name": "Control Mechanical (up to level 61 at the DBC value, text-align G-44)",
       "kind": "metric_delta",
@@ -13818,6 +13882,74 @@
         ]
       ],
       "expected_source": "705796 Effect[0] aura 107 SPELLMOD_EFFECT1 (misc 3) BasePoints 9 + 1 = 10 on 653235's Effect[0] (aura 280, 25%): 35% ignored with the talent. Dummy armor 528 + 2 x 1000 = 2528, below the penetration cap, so the armor left is 0.75 x 2528 (control) and 0.65 x 2528 (treatment); expected ratio (1 - DR(0.65 x 2528)) / (1 - DR(0.75 x 2528)) = 0.76998 / 0.74365 = 1.0354 (mitigation.armor_reduction, caster and target level 60)."
+    },
+    {
+      "spell": 705796,
+      "name": "Hacking the Enemy (10 more spell penetration from Piercing Augmentation)",
+      "kind": "metric_delta",
+      "variant": "spell_pen_more",
+      "label_suffix": "spell_pen_more",
+      "quote": "and grants you $s2 increased spell penetration.",
+      "trigger_spell": 500549,
+      "learn": [
+        500549,
+        653234
+      ],
+      "gate_spell": 705796,
+      "setup_casts": [
+        653234
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 150,
+      "expected": 150,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          976,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          976,
+          0,
+          150
+        ]
+      ],
+      "evidence_metric": "spell_resist_chance",
+      "shifted_control": {
+        "aura": [
+          976,
+          0
+        ],
+        "amount": 150,
+        "shift": 10,
+        "shift_spell": [
+          705796,
+          1
+        ],
+        "modified": [
+          653235,
+          1
+        ],
+        "school": 5,
+        "tolerance_share": 0.05,
+        "discrimination_share": 0.5,
+        "source": "the shift is -(705796 Effect[1]) (EffectBasePoints -11 + 1 die side = -10, no points per level), a flat modifier of 653235 Effect[1] (SPELLMOD_EFFECT2, class mask word 0 bit 0 = 653235's family flag, AscensionTinkerHacking.cpp:15-58 restricts it to 653235); equality within 5% of the control span separates a penetration 10% off the shift under a resist chance linear in resistance, and at least half the span below the control excludes no added penetration and any of half the shift or less"
+      },
+      "observe_source": "Tooltip 705796: 'and grants you $s2 increased spell penetration.' $s2 = 705796 EffectBasePoints[1] -11 + 1 = -10 on SPELLMOD_EFFECT2 of Piercing Augmentation's passive 653235 (Effect[1] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126): 32 penetration at level 60 becomes 42. Both phases learn and cast Piercing Augmentation 653234 on the gun (the passive 653235 is its equip spell) and then a Scrap Shot 500549 at the dummy (20 yd); 705796 is learned between the phases, so the after phase's augmentation recomputes the passive with the modifier. The dummy carries Shadow Protection 976 set to 150 Shadow resistance in both arms; the shifted control (ADR 1281, modified key ADR 1577) reads the caster's Shadow resist chance against it with the fixture lowered by 10 in the control phase, where 32 penetration already applies. The treatment must equal that shifted control: 10 more penetration. The spell-penetration fixture 823764 is left out (it would floor every arm at 0)."
     },
     {
       "spell": 707239,
