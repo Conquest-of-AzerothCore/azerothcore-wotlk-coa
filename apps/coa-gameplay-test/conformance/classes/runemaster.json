@@ -2917,6 +2917,218 @@
       "observe_source": "Glyph Seeker 705627 (p05: Primordial Blast and Thaumaturgy damage +20%, SPELLMOD_DAMAGE class mask of Primordial Blast) is learned between the arms. Both arms hold Runic Obliteration 805742 and cast Primordial Blast 800732 (replaced by 805794, three missiles of 807014); without the modifier the three missiles read 831 (missiles entry); a missile that follows the modifiers of Primordial Blast reads 3 x int(250 x 1.2 x 1.110) = 3 x 333 = 999; spell_damage_total counts the damage of the whole scenario on the dummy, so the second read is 831 + 999 = 1830. 823764 and 984954 on the caster in both arms (Eye of the Beholder gave the same +25% on the second arm: 831 + 1038 = 1869).",
       "cast_power": 1480,
       "gate_spell": 705627
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (damage per tick, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "dot_tick",
+      "label_suffix": "dot_tick",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 525302,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 359.5,
+      "after_at_least": 359,
+      "after_at_most": 360,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525302 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 323 (+1 = 324), Amplitude 1000 ms, EffectRealPointsPerLevel 0 and BaseLevel 1 against level 60 per the tooltip; the tick is 324 x the done multiplier 1.110 (p03/p10 diag) = 359.6 at spell power 0, read on the dummy. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "dot_tick_sp",
+      "label_suffix": "dot_tick_sp",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 525302,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 8795.75,
+      "after_at_least": 8795,
+      "after_at_most": 8796.5,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "Same read at spell power 20000 (the tooltip term $SP*0.38): (324 + 0.38 x 20000) x 1.110 = 8795.6. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
+      "measure_actor": "dummy",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (grants Transcribing)",
+      "kind": "metric_delta",
+      "variant": "transcribing",
+      "label_suffix": "transcribing",
+      "quote": "When you cast this ability, you are granted Transcribing for $525609d.",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 525609
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525609 Transcribing (DurationIndex 28) is read on the caster, 0 before the cast, 1 after it. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. "
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (envelops the enemy near the primary target area1)",
+      "kind": "metric_delta",
+      "variant": "area_area1",
+      "label_suffix": "area_area1",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them,",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 525302,
+        "target": "area1"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525302 Effect[0] TargetA 6 (enemy target), EffectRadiusIndex 195 area: two more dummies (area1, area2, 10 yd from the caster beside the primary) stand near the target; after the real cast the periodic aura 525302 is read on each. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
+      "measure_actor": "area1",
+      "area_dummies": [
+        10,
+        10
+      ]
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (envelops the enemy near the primary target area2)",
+      "kind": "metric_delta",
+      "variant": "area_area2",
+      "label_suffix": "area_area2",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them,",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 525302,
+        "target": "area2"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525302 Effect[0] TargetA 6 (enemy target), EffectRadiusIndex 195 area: two more dummies (area1, area2, 10 yd from the caster beside the primary) stand near the target; after the real cast the periodic aura 525302 is read on each. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
+      "measure_actor": "area2",
+      "area_dummies": [
+        10,
+        10
+      ]
     }
   ],
   "player_observations": [],
