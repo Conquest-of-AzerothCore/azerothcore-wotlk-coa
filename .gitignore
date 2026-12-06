@@ -153,9 +153,5 @@ __pycache__/
 !/modules/mod-coa-legendary-items/
 !/modules/mod-ethereal-bazaar/
 
-# Local Manastorm test runtime and duplicate client staging copies
+# Local Manastorm test runtime
 /ManastormTestRepack/
-/modules/mod-manastorm-endless/client/Corrected Addons Needs to get added to patch b/
-
-# Unrelated legacy client override; not part of the four-file Manastorm package
-/modules/mod-manastorm-endless/client/overlay/Interface/FrameXML/StaticPopup.lua

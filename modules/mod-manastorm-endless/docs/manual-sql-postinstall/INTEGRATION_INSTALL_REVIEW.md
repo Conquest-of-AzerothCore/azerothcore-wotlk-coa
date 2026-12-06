@@ -49,7 +49,11 @@ or exhaustive encounter/Mode 1 acceptance.
    teleport tuples and 135197 world row tuples, and the world update ends by repairing
    link/route/affix eligibility bits. Do not replay older foundation/policy files
    afterward: they can overwrite authored tuning.
-6. Install all four corrected client files as described in `client/Readme.txt`.
+6. The four corrected client files are not kept in this repository. Clients that
+   already carry them need nothing more. Otherwise the server can send the same
+   corrections as Lua at login: set `Manastorm.ClientUIFixes` (see the
+   [module README](../../README.md)). It needs `Manastorm.ClientMode = 2` and reaches
+   only clients with the hot-patch channel; the genuine client DLL gets nothing.
    Restart with the new worldserver for trusted-addon support. Confirm the log
    reports `Shared Manastorm backend initialized` and no SQL update failure.
 

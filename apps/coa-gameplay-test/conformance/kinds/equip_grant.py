@@ -16,6 +16,9 @@ ARMS = ('unlearned', 'learned')
 PAIR_KEYS = {'main_hand', 'off_hand', 'skill_line', 'source'}
 MAX_SPECIALIZATION = 0xFFFF
 SWITCH_COPPER = 1000000
+OFF_HAND = 'off_hand'
+MAIN_HAND = 'main_hand'
+REFUSED_HANDS = (OFF_HAND, MAIN_HAND)
 
 
 @dataclass(frozen=True)
@@ -35,6 +38,7 @@ class EquipGrantSpec:
     label_suffix: str = 'equip'
     specialization: int | None = None
     unlearn_after_specialization: tuple[int, ...] = ()
+    refused_hand: str = OFF_HAND
 
 
 def equip_pair(raw) -> EquipPair:
@@ -65,9 +69,13 @@ def equip_grant_spec(entry: dict) -> EquipGrantSpec:
             raise ValueError(f'{entry["spell"]} equip_grant unlearn_after_specialization must be a non-empty list of '
                              f'distinct positive spell ids, not {raw_unlearn!r}')
         unlearn_after = tuple(raw_unlearn)
+    refused_hand = entry.get('refused_hand', OFF_HAND)
+    if refused_hand not in REFUSED_HANDS:
+        raise ValueError(f'{entry["spell"]} equip_grant refused_hand is one of {list(REFUSED_HANDS)}, '
+                         f'not {refused_hand!r}')
     return EquipGrantSpec(int(entry['spell']), entry['name'], entry['quote'],
                           tuple(equip_pair(pair) for pair in pairs), entry.get('label_suffix', 'equip'),
-                          specialization, unlearn_after)
+                          specialization, unlearn_after, refused_hand)
 
 
 def pair_label(spec: EquipGrantSpec, arm: str, index: int, slot: int) -> str:
@@ -78,12 +86,16 @@ def pair_steps(spec: EquipGrantSpec, arm: str, index: int, pair: EquipPair) -> l
     learned = arm == 'learned'
     grants = [] if learned else [{'action': 'add_item', 'actor': CASTER, 'item': item}
                                  for item in (pair.main_hand, pair.off_hand)]
+    reads = [measurement(pair_label(spec, arm, index, slot), CASTER, 'equipped_item', slot=slot)
+             for slot in (EQUIPMENT_SLOT_MAIN_HAND, EQUIPMENT_SLOT_OFF_HAND)]
+    if spec.refused_hand == MAIN_HAND and not learned:
+        return grants + [{'action': 'equip', 'actor': CASTER, 'item': pair.main_hand,
+                          'slot': EQUIPMENT_SLOT_MAIN_HAND, 'rejected': True}] + reads
     steps = grants[:1] + [
         {'action': 'equip', 'actor': CASTER, 'item': pair.main_hand, 'slot': EQUIPMENT_SLOT_MAIN_HAND}] + grants[1:] + [
         {'action': 'equip', 'actor': CASTER, 'item': pair.off_hand, 'slot': EQUIPMENT_SLOT_OFF_HAND,
          **({} if learned else {'rejected': True})}]
-    return steps + [measurement(pair_label(spec, arm, index, slot), CASTER, 'equipped_item', slot=slot)
-                    for slot in (EQUIPMENT_SLOT_MAIN_HAND, EQUIPMENT_SLOT_OFF_HAND)]
+    return steps + reads
 
 
 def equip_grant_scenario(class_file: dict, spec: EquipGrantSpec) -> tuple[dict, list[Expectation]]:
@@ -116,18 +128,12 @@ def equip_grant_scenario(class_file: dict, spec: EquipGrantSpec) -> tuple[dict, 
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour equip grant',
-        'contract': (f'{spec.spell} is unlearned, then for each pair both items are added, the main hand is '
-                     f'equipped and the off hand equip must be refused (the harness fails the step when it is '
-                     f'accepted); {spec.spell} is then learned and every pair is equipped again from the bags, the off '
-                     f'hand equip now accepted. Pairs: '
-                     + '; '.join(f'{pair.main_hand} with {pair.off_hand} (skill line {pair.skill_line}, '
-                                 f'{pair.source})' for pair in spec.pairs)
-                     + '. Each arm reads both hands with equipped_item: the off hand does not hold its item without '
-                       'the grant and holds it with the grant, the main hand holds its item in both.' + spec_note),
+        'contract': contract(spec) + spec_note,
         'players': [player_fixture(class_file)],
         'creatures': [],
         'steps': steps}
     model = {'kind': KIND, 'metric': EQUIP_GRANT_METRIC, 'quote': entry.quote,
+             **({'refused_hand': MAIN_HAND} if spec.refused_hand == MAIN_HAND else {}),
              'pairs': [{'main_hand': pair.main_hand, 'off_hand': pair.off_hand,
                         'reads': {arm: [pair_label(spec, arm, index, slot)
                                         for slot in (EQUIPMENT_SLOT_MAIN_HAND, EQUIPMENT_SLOT_OFF_HAND)]
@@ -136,6 +142,29 @@ def equip_grant_scenario(class_file: dict, spec: EquipGrantSpec) -> tuple[dict, 
     expectation = Expectation(f'{spec.spell} {BEHAVIOUR_METRIC_DELTA} {spec.label_suffix}', BEHAVIOUR_METRIC_DELTA,
                               spec.spell, spec.spell, None, '1', prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps)), [expectation]
+
+
+def contract(spec: EquipGrantSpec) -> str:
+    pairs = '; '.join(f'{pair.main_hand} with {pair.off_hand} (skill line {pair.skill_line}, {pair.source})'
+                      for pair in spec.pairs)
+    if spec.refused_hand == MAIN_HAND:
+        return (f'{spec.spell} is unlearned, then for each pair both items are added and the main hand equip must be '
+                f'refused (the harness fails the step when it is accepted); {spec.spell} is then learned and every '
+                f'pair is equipped from the bags, main hand then off hand, both accepted. Pairs: {pairs}. Each arm '
+                f'reads both hands with equipped_item: the main hand does not hold its item without the grant, and '
+                f'both hands hold their items with it.')
+    return (f'{spec.spell} is unlearned, then for each pair both items are added, the main hand is '
+            f'equipped and the off hand equip must be refused (the harness fails the step when it is '
+            f'accepted); {spec.spell} is then learned and every pair is equipped again from the bags, the off '
+            f'hand equip now accepted. Pairs: {pairs}. Each arm reads both hands with equipped_item: the off hand '
+            f'does not hold its item without the grant and holds it with the grant, the main hand holds its item '
+            f'in both.')
+
+
+def refused_without_grant(model: dict, main: int, off: int, unlearned: list) -> bool:
+    if model.get('refused_hand') == MAIN_HAND:
+        return unlearned[0] != main
+    return unlearned[0] == main and unlearned[1] != off
 
 
 def equip_grant_verdict(base, run, model: dict):
@@ -149,14 +178,15 @@ def equip_grant_verdict(base, run, model: dict):
         main, off = pair['main_hand'], pair['off_hand']
         unlearned = [run.values[label] for label in pair['reads']['unlearned']]
         learned = [run.values[label] for label in pair['reads']['learned']]
-        good = unlearned[0] == main and unlearned[1] != off and learned == [main, off]
+        good = refused_without_grant(model, main, off, unlearned) and learned == [main, off]
         held.append(good)
         texts.append(f'{main} with {off}: without the grant main {unlearned[0]:g} off {unlearned[1]:g}, with it main '
                      f'{learned[0]:g} off {learned[1]:g} ({"ok" if good else "off"})')
     accepted = sum(held)
+    refused = 'the main hand' if model.get('refused_hand') == MAIN_HAND else 'the off hand'
     return replace(base, status='ok' if all(held) else 'alert', measured=float(accepted),
                    expected=float(len(held)), low=float(len(held)), high=float(len(held)),
-                   explanation=f'{accepted} of {len(held)} pairs refused the off hand without the grant and '
+                   explanation=f'{accepted} of {len(held)} pairs refused {refused} without the grant and '
                                f'held both items with it: ' + '; '.join(texts))
 
 

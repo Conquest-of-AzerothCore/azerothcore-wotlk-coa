@@ -4,7 +4,8 @@
   "contract": [
     "#7354: rare mobs the client lists as bosses respawned during a keystone run. Ironspine (6489, spawn 9780157) is",
     "a Scarlet Monastery - Graveyard encounter (DungeonEncounterExtra 2606) with a 300 s spawn timer. Killed without a",
-    "key it respawns within the hour; killed during a +2 Graveyard run it stays dead for the instance (a week)."
+    "key it respawns within the hour; killed during a +2 Graveyard run it stays dead for the instance (a week),",
+    "even if the release stage drops to 0 after the run starts."
   ],
   "timeout_ms": 120000,
   "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
@@ -13,6 +14,7 @@
     { "id": "plain", "race": 1, "class": 1, "level": 60 }
   ],
   "steps": [
+    { "action": "console", "label": "SETUP: Mythic+ released up to +40", "command": "mythic stage 4", "restore": "mythic stage" },
     { "action": "wait", "ms": 1000 },
     { "action": "set_health", "actor": "hero", "value": 5000000, "maximum": 5000000 },
     { "action": "set_health", "actor": "plain", "value": 5000000, "maximum": 5000000 },
@@ -39,6 +41,7 @@
     { "action": "assert", "label": "CONTROL: the keyed instance has its own living Ironspine", "actor": "hero", "metric": "spawn_respawn_remaining", "spawn": 9780157, "equals": 0 },
     { "action": "teleport", "actor": "hero", "map": 189, "x": 1836.8, "y": 1311.0, "z": 18.9 },
     { "action": "wait", "ms": 300 },
+    { "action": "console", "label": "Close Mythic+ after the run starts", "command": "mythic stage 0" },
     { "action": "attack_nearby", "actor": "hero", "entry": 6489, "kill": true },
     { "action": "assert", "label": "CONTROL: Ironspine counts as a Graveyard encounter", "actor": "hero", "metric": "server_packet_u32", "opcode": 2313, "index": 1, "equals": 2606, "within_ms": 1000 },
     { "action": "assert", "label": "Ironspine stays dead for the rest of the keystone's instance", "actor": "hero", "metric": "spawn_respawn_remaining", "spawn": 9780157, "min": 86400 }

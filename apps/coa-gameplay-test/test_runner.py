@@ -89,17 +89,17 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'too large'):
             run.validate(legacy)
 
-    def test_simulated_clock_allows_an_hour_of_game_time_and_the_real_clock_keeps_its_cap(self):
+    def test_simulated_clock_allows_two_hours_of_game_time_and_the_real_clock_keeps_its_cap(self):
         for schema, real_cap in ((1, 600000), (2, 1200000)):
             scenario = self.with_players(schema, 1)
-            scenario['timeout_ms'] = 3600000
+            scenario['timeout_ms'] = 7200000
             self.assertIs(run.validate(scenario, 'simulated'), scenario)
             for clock in ((), ('real',)):
                 with self.assertRaisesRegex(ValueError, 'too large'):
                     run.validate(scenario, *clock)
             scenario['timeout_ms'] = real_cap
             self.assertIs(run.validate(scenario, 'real'), scenario)
-            scenario['timeout_ms'] = 3600001
+            scenario['timeout_ms'] = 7200001
             with self.assertRaisesRegex(ValueError, 'too large'):
                 run.validate(scenario, 'simulated')
 
@@ -968,6 +968,30 @@ class RunnerTests(unittest.TestCase):
             bad['steps'][index].update(change)
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
                 run.validate(bad)
+
+    def test_group_keeps_its_loot_checks_and_ignore_takes_another_player(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['players'].append({'id': 'mate', 'race': 1, 'class': 1, 'level': 20})
+        group = {'action': 'group', 'actor': 'caster', 'target': 'mate', 'loot_method': 2, 'master_looter': 'caster'}
+        ignore = {'action': 'ignore', 'actor': 'caster', 'target': 'mate'}
+        scenario['steps'][:0] = [group, ignore]
+        self.assertIs(run.validate(scenario), scenario)
+        for index, change, error in ((0, {'loot_method': 99}, 'loot_method'),
+                                     (0, {'master_looter': 'mate', 'loot_method': None}, 'master looter'),
+                                     (1, {'target': 'caster'}, 'ignore needs another player'),
+                                     (1, {'target': 'target'}, 'ignore needs another player')):
+            bad = copy.deepcopy(scenario)
+            bad['steps'][index].update(change)
+            bad['steps'][index] = {key: value for key, value in bad['steps'][index].items() if value is not None}
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
+                run.validate(bad)
+
+    def test_server_packet_u16_takes_a_row(self):
+        step = {'action': 'assert', 'actor': 'caster', 'metric': 'server_packet_u16', 'opcode': 2297, 'offset': 4,
+                'row': 1, 'equals': 3000}
+        self.assert_step_validates(step)
+        self.assert_step_rejected({**step, 'row': -1})
+        self.assert_step_rejected({**step, 'metric': 'server_packet_guid_of', 'target': 'caster'})
 
     def test_chat_log_cleanup_takes_a_day_count(self):
         step = {'action': 'chat_log_cleanup', 'actor': 'caster', 'days_ahead': 3650}

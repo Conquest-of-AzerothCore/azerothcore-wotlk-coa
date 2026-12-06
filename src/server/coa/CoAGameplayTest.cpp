@@ -14,6 +14,7 @@
 #include "AscensionItemLadder.h"
 #include "AscensionItemScaling.h"
 #include "AscensionNativeItemScaling.h"
+#include "AscensionPingConfig.h"
 #include "AscensionQuestLog.h"
 #include "AscensionSpecialization.h"
 #include "AscensionVanityOwnership.h"
@@ -82,6 +83,7 @@
 #include "QuestLogExtended.h"
 #include "QueryCallback.h"
 #include "ScriptMgr.h"
+#include "SocialMgr.h"
 #include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
@@ -165,7 +167,7 @@ uint32 MaximumPlayers(uint32 schema)
 uint32 MaximumTimeoutMs(uint32 schema, bool accelerated)
 {
     if (accelerated)
-        return 3600000;
+        return 7200000;
     return schema == 2 ? 1200000 : 600000;
 }
 
@@ -695,6 +697,26 @@ public:
     ~BattlegroundKillXpConfig()
     {
         sWorld->setBoolConfig(CONFIG_BG_XP_FOR_KILL, _original);
+    }
+
+private:
+    bool _original;
+};
+
+class ToggleXpDisabledConfig
+{
+public:
+    ToggleXpDisabledConfig() : _original(sWorld->getBoolConfig(CONFIG_TOGGLE_XP_ENABLED))
+    {
+        sWorld->setBoolConfig(CONFIG_TOGGLE_XP_ENABLED, false);
+    }
+
+    ToggleXpDisabledConfig(ToggleXpDisabledConfig const&) = delete;
+    ToggleXpDisabledConfig& operator=(ToggleXpDisabledConfig const&) = delete;
+
+    ~ToggleXpDisabledConfig()
+    {
+        sWorld->setBoolConfig(CONFIG_TOGGLE_XP_ENABLED, _original);
     }
 
 private:
@@ -2723,6 +2745,8 @@ public:
         }
         if (_scenario.get<bool>("battleground_kill_xp", false))
             _battlegroundKillXp.emplace();
+        if (_scenario.get<bool>("toggle_xp_disabled", false))
+            _toggleXpDisabled.emplace();
         if (auto rankCatchUp = _scenario.get_child_optional("battleground_rank_catch_up"))
             _battlegroundRankCatchUp.emplace(*rankCatchUp);
         if (auto followLift = _scenario.get_optional<bool>("battleground_class_tuning_follow_lift"))
@@ -2749,6 +2773,8 @@ public:
                 "Invalid LFG mail-on-full-inventory mode");
             _lfgMailItemOnFullInventory.emplace(*mailMode);
         }
+        if (auto pingEnabled = _scenario.get_optional<bool>("ping_enabled"))
+            _pingConfig.emplace(*pingEnabled);
         _report.put("schema", 1);
         _report.put("run_id", _runId);
         _report.put("scenario", _scenario.get<std::string>("name"));
@@ -7957,7 +7983,34 @@ private:
             auto const found = actor.worldStates.find(step.get<uint32>("variable"));
             return found == actor.worldStates.end() ? -1 : int64(found->second);
         }
-        if (metric == "server_packet_u8" || metric == "server_packet_u32" || metric == "server_packet_float")
+        if (metric == "server_packet_guid_of" || metric == "server_packet_position_of")
+        {
+            Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            auto const found = actor.extensionPayloads.find(uint16(step.get<uint32>("opcode")));
+            if (found == actor.extensionPayloads.end() || found->second.empty())
+                return -1;
+            std::string const& last = found->second.back();
+            ByteBuffer payload;
+            payload.append(reinterpret_cast<uint8 const*>(last.data()), last.size());
+            std::size_t const offset = step.get<uint32>("offset", 0);
+            Unit* target = GetUnit(step.get<std::string>("target"));
+            if (metric == "server_packet_guid_of")
+            {
+                if (payload.size() < offset + sizeof(uint64))
+                    return -1;
+                return payload.read<uint64>(offset) == target->GetGUID().GetRawValue() ? 1.0 : 0.0;
+            }
+            if (payload.size() < offset + sizeof(uint32) + 3 * sizeof(float))
+                return -1;
+            float const x = payload.read<float>(offset + 4);
+            float const y = payload.read<float>(offset + 8);
+            float const z = payload.read<float>(offset + 12);
+            return payload.read<uint32>(offset) == target->GetMapId()
+                && std::fabs(x - target->GetPositionX()) < 0.05f && std::fabs(y - target->GetPositionY()) < 0.05f
+                && std::fabs(z - target->GetPositionZ()) < 0.05f ? 1.0 : 0.0;
+        }
+        if (metric == "server_packet_u8" || metric == "server_packet_u16" || metric == "server_packet_u32"
+            || metric == "server_packet_float")
         {
             Actor const& actor = _actors.at(step.get<std::string>("actor"));
             uint16 const opcode = uint16(step.get<uint32>("opcode"));
@@ -7985,7 +8038,8 @@ private:
                     return -1;
                 ++offset;
             }
-            std::size_t const fieldSize = metric == "server_packet_u8" ? sizeof(uint8) : sizeof(uint32);
+            std::size_t const fieldSize = metric == "server_packet_u8" ? sizeof(uint8)
+                : metric == "server_packet_u16" ? sizeof(uint16) : sizeof(uint32);
             offset += std::size_t(index) * fieldSize;
             if (metric == "server_packet_float" && step.get<bool>("from_end", false))
             {
@@ -8099,6 +8153,14 @@ private:
                             request << value.get_value<uint32>();
                         else if (kind == "u64")
                             request << value.get_value<uint64>();
+                        else if (kind == "f32")
+                            request << value.get_value<float>();
+                        else if (kind == "actor_point")
+                        {
+                            Unit* unit = GetUnit(value.get<std::string>("actor"));
+                            request << unit->GetMapId() << unit->GetPositionX() + value.get<float>("dx", 0.0f)
+                                << unit->GetPositionY() << unit->GetPositionZ();
+                        }
                         else if (kind == "string")
                             request << value.get_value<std::string>();
                         else if (kind == "buyback_guid")
@@ -8812,6 +8874,12 @@ private:
             _gameEvents.Set(step.get<uint16>("event"), step.get<bool>("active"));
             return;
         }
+        if (action == "ping_enabled")
+        {
+            Require(_pingConfig.has_value(), "ping_enabled needs a scenario-level ping_enabled");
+            _pingConfig->SetEnabled(step.get<bool>("enabled"));
+            return;
+        }
         if (action == "placement_audit")
         {
             RunPlacementAudit(step, record);
@@ -9179,6 +9247,13 @@ private:
             Require(map != nullptr && map->IsDungeon(), "Encounter credit needs a dungeon map");
             map->UpdateEncounterState(ENCOUNTER_CREDIT_KILL_CREATURE, step.get<uint32>("entry"), nullptr);
             record.put("result", "encounter credited");
+        }
+        else if (action == "ignore")
+        {
+            Player* ignored = GetPlayer(step.get<std::string>("target"));
+            Require(ignored != player && player->GetSocial(), "Ignore fixture needs another player");
+            Require(player->GetSocial()->AddToSocialList(ignored->GetGUID(), SOCIAL_FLAG_IGNORED),
+                "Could not add the player to the ignore list");
         }
         else if (action == "leave_group")
         {
@@ -10589,7 +10664,9 @@ private:
     std::optional<AscensionVanityOwnership::TestOverride> _vanityOwnership;
     std::optional<TwoSideConfig> _twoSide;
     std::optional<ChatLogConfig> _chatLog;
+    std::optional<AscensionPingConfig::TestOverride> _pingConfig;
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;
+    std::optional<ToggleXpDisabledConfig> _toggleXpDisabled;
     std::optional<BattlegroundRankCatchUpConfig> _battlegroundRankCatchUp;
     std::optional<BattlegroundClassTuningLiftConfig> _battlegroundClassTuningLift;
     std::optional<BattlegroundStatTermParityConfig> _battlegroundStatTermParity;

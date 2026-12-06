@@ -10,7 +10,7 @@ for **Bazaar Tokens** (item 975001). The feature lives in this module:
 | What | Value | Where |
 | --- | --- | --- |
 | Coin item | 910001 | `GrootCoin::COIN_ITEM`, world migration `rev_20261012_60_groot_coin_item.sql` |
-| Coin display | 990001, custom icon `INV_GrootCoin` (needs the client patch) | same, plus `client-art/` |
+| Coin display | 990001, custom icon `INV_GrootCoin` (needs the client patch) | same |
 | RBAC: issue awards | 1001 `Command: groot award` | auth migration `rev_20261012_60_groot_coin_rbac.sql`, `RBAC.h` |
 | RBAC: read the audit | 1002 `Command: groot audit` | same |
 | Tiraxis gossip actions | 9100-9199 (existing menus use 1-5) | `GrootCoinScripts.cpp` |
@@ -253,16 +253,23 @@ instead of reimplementing the exchange.
 and streams its `item_dbc` and display rows (`CoA.SendDisplayPatches`). It never sends textures, so a client
 without the patch shows the coin as a red question mark.
 
-The client patch is two files, built by `client-art/build_client_patch.sh`:
+The client patch, its source art and build tools are not kept in this repository. The patch is two files:
 
-- `Interface\Icons\INV_GrootCoin.blp`: 64 x 64 BLP2 DXT5 with alpha, the layout of the client's own icons,
-  built by `client-art/make_blp.py`. Confirmed in game on 13 Oct 2026 (bags and mailbox). A palettized BLP did
-  not render.
+- `Interface\Icons\INV_GrootCoin.blp`: 64 x 64 BLP2 DXT5 with alpha, the layout of the client's own icons.
+  Confirmed in game on 13 Oct 2026 (bags and mailbox). A palettized BLP did not render.
 - `DBFilesClient\ItemDisplayInfo.dbc`: the client's current table with row 990001 appended.
 
-Players need a full client restart and a cleared `Cache\WDB` (or an expired item cache) to see it. If the patch
-cannot ship in time, the revert SQL in `client-art/README.md` puts the coin back on display 30015 (the Bazaar
-Token icon) without touching anything else.
+Players need a full client restart and a cleared `Cache\WDB` (or an expired item cache) to see it.
+
+If the patch cannot ship in time, or is withdrawn, run this on the world database, restart the worldserver and
+have clients clear `Cache\WDB`. It puts the coin back on display 30015 (the Bazaar Token icon), which every
+client has, without touching anything else. Display 30015 itself must never be changed; other items use it.
+
+```sql
+UPDATE `item_template` SET `displayid` = 30015 WHERE `entry` = 910001 AND `displayid` = 990001;
+UPDATE `item_dbc` SET `DisplayInfoID` = 30015 WHERE `ID` = 910001 AND `DisplayInfoID` = 990001;
+DELETE FROM `itemdisplayinfo_dbc` WHERE `ID` = 990001 AND `InventoryIcon_1` = 'INV_GrootCoin';
+```
 
 ## Rollback, corrections and wipes
 

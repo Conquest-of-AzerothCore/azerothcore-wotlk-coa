@@ -450,7 +450,7 @@ METRIC_EVIDENCE = {
                      'owned_creature_health', 'server_packets', 'server_packet_u32', 'server_packet_float',
                      'owned_creature_spell_cast_count', 'owned_creature_summon_count', 'summon_pending',
                      'spell_cooldown_modify_count', 'spell_damage_min', 'spell_damage_max', 'spell_heal_min',
-                     'spell_heal_max'),
+                     'spell_heal_max', 'client_cooldown_clears'),
                     EVENT),
     **dict.fromkeys(('spell_modifier', 'spell_power_cost', 'spell_effect_value', 'spell_max_stacks',
                      'spell_cast_time_ms', 'spell_duration_ms', 'spell_effect_radius', 'spell_max_range',
@@ -487,7 +487,7 @@ METRIC_EVIDENCE = {
                      'owned_creature_remaining_ms', 'block_value', 'school_prohibited', 'object_scale', 'rooted',
                      'distracted',
                      'carried_aura_count', 'unit_scale', 'melee_crit_taken_chance', 'display_of_creature',
-                     'loot_count', 'forced_forward', 'stunned'), STATE),
+                     'loot_count', 'forced_forward', 'stunned', 'dynamic_object_count'), STATE),
     'enemy_player_aura_duration_ms': READBACK,
     'map_id': READBACK,
     **dict.fromkeys(('healing_power', 'swim_speed_rate', 'skill_bonus', 'mana_regen_interrupted',
@@ -496,6 +496,7 @@ METRIC_EVIDENCE = {
     'combat_rating_bonus': STATE,
 }
 CRIT_WORDS = r'critical strike chance|chance to critically'
+SPELL_CRIT_WORDS = rf'{CRIT_WORDS}|critically str(?:ike|uck)|critical chance'
 RATING_WORDS = '|'.join(['rating', *sorted({re.escape(name) for name in RATING_NAMES.values()})])
 POWER_WORDS = '|'.join(sorted(re.escape(name) for name in POWER_NAMES.values()))
 STATE_PROMISES = {
@@ -531,9 +532,9 @@ STATE_PROMISES = {
     'threat_multiplier': r'threat',
     'owned_creature_spell_crit_chance': CRIT_WORDS,
     'owned_creature_school_spell_crit_chance': CRIT_WORDS,
-    'spell_done_crit_chance': CRIT_WORDS,
-    'spell_done_crit_chance_scripted': CRIT_WORDS,
-    'spell_taken_crit_chance': CRIT_WORDS,
+    'spell_done_crit_chance': SPELL_CRIT_WORDS,
+    'spell_done_crit_chance_scripted': SPELL_CRIT_WORDS,
+    'spell_taken_crit_chance': SPELL_CRIT_WORDS,
     'spell_hit_bonus_taken': r'hit chance|chance (?:for (?:allies|spells) )?to hit|chance to be hit',
     'critical_block_chance': r'critical block',
     'owned_creature_spell_hit_chance': r'hit chance|chance to hit',
@@ -555,6 +556,7 @@ STATE_PROMISES = {
     'rooted': r'root\w*|unable to move',
     'stunned': r'stun\w*|unable to move|cannot move',
     'distracted': r'distract\w*',
+    'dynamic_object_count': r'ring|beneath you|on the ground',
     'unit_scale': r'size|scale',
     'melee_crit_taken_chance': rf'{CRIT_WORDS}|critically strike',
     'display_of_creature': r'transform\w*|take on the form',

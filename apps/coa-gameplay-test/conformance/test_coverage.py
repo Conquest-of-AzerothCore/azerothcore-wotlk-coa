@@ -508,6 +508,22 @@ class EvidenceStatusTest(unittest.TestCase):
         self.assertEqual(evidence_of([unpromised], learned)[0], [DATA])
         self.assertEqual(evidence_of([promised], [judged(label, BEHAVIOUR_METRIC_DELTA, 'stunned')])[0], [DATA])
 
+    def test_a_ground_effect_count_is_a_state_that_a_ring_beneath_you_promises(self):
+        label = '300983 behaviour_metric_delta ring_held'
+        metric = 'dynamic_object_count'
+        self.assertEqual(METRIC_EVIDENCE[metric], STATE)
+        promised = claim('Create a $a1 yd ring beneath you for $d.', label)
+        unpromised = claim('Increases your armor by 285.', label)
+        own_cast = [judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=OWN_CAST_CONTRAST)]
+        self.assertEqual(evidence_of([promised], own_cast)[0], [BEHAVIOUR])
+        self.assertEqual(evidence_of([unpromised], own_cast)[0], [DATA])
+        self.assertEqual(evidence_of([promised], [judged(label, BEHAVIOUR_METRIC_DELTA, metric)])[0], [DATA])
+        alerted = [judged(label, BEHAVIOUR_METRIC_DELTA, metric, contrast=OWN_CAST_CONTRAST, status='alert')]
+        self.assertEqual(evidence_of([promised], alerted)[0], [UNPROVEN])
+        unclassed = {key: kind for key, kind in METRIC_EVIDENCE.items() if key != metric}
+        with mock.patch.dict(METRIC_EVIDENCE, unclassed, clear=True), self.assertRaises(EvidenceError):
+            evidence_of([promised], own_cast)
+
     def test_a_spell_replacement_read_is_a_state_that_the_last_tonic_promises(self):
         label = '1 behaviour_metric_delta last_witchblood'
         metric = 'temporary_spell_replacement'
@@ -1328,6 +1344,15 @@ class ContrastProofTest(unittest.TestCase):
         self.assertEqual(self.evidence(crit, 'spell_taken_crit_chance', contrast=CONDITION_CONTRAST), [DATA])
         self.assertEqual(self.evidence(crit, 'spell_taken_crit_chance'), [DATA])
 
+    def test_a_crit_read_proves_a_critically_strike_or_struck_wording(self):
+        cases = {'spell_done_crit_chance': 'and guarantees them to critically strike and deal $s3% more damage.',
+                 'spell_taken_crit_chance': 'Increases the chance for enemies to be critically struck by $s1%.'}
+        for metric, text in cases.items():
+            with self.subTest(metric=metric):
+                self.assertEqual(self.evidence(text, metric, contrast=LEARNED_CONTRAST), [BEHAVIOUR])
+                self.assertEqual(self.evidence(text, metric, contrast=CONDITION_CONTRAST), [DATA])
+                self.assertEqual(self.evidence(text, metric), [DATA])
+
     def test_a_taken_crit_read_does_not_prove_a_claim_that_does_not_promise_crit(self):
         damage = 'Increases the damage of Damnation against Undead and Demons by $s1%.'
         self.assertEqual(self.evidence(damage, 'spell_taken_crit_chance', contrast=LEARNED_CONTRAST), [DATA])
@@ -2099,6 +2124,14 @@ class ScriptedCritPartnerTest(unittest.TestCase):
 
     def test_a_conditional_clause_with_the_non_zero_arm_only_stays_data(self):
         self.assertEqual(self.evidence(self.GIFT, self.arm(self.ABOVE, 50)), [DATA])
+
+    def test_a_critical_chance_wording_is_promised_and_still_needs_both_arms(self):
+        ram = 'and increase its critical chance by $524615s2%.'
+        self.assertTrue(conditional_text(ram))
+        self.assertEqual(self.evidence(ram, self.arm(self.ABOVE, 10), self.arm(self.BELOW, 0)), [BEHAVIOUR])
+        self.assertEqual(self.evidence(ram, self.arm(self.ABOVE, 10)), [DATA])
+        self.assertEqual(self.evidence('and increase its critical damage by $s2%.', self.arm(self.ABOVE, 10),
+                                       self.arm(self.BELOW, 0)), [DATA])
 
     def test_a_zero_gain_arm_alone_stays_data(self):
         self.assertEqual(self.evidence(self.GIFT, self.arm(self.BELOW, 0)), [DATA])

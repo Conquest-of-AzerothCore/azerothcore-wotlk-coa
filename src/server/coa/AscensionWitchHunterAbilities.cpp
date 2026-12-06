@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionWitchHunterCompletion.h"
+#include "GameTime.h"
 #include "Map.h"
 #include "MovementTypedefs.h"
 #include "ObjectAccessor.h"
@@ -51,6 +52,8 @@ enum WitchHunterHounds
     NPC_SHADOWHOUND = 50124,
     NPC_LESSER_SHADOWHOUND = 50224
 };
+
+constexpr uint64 SHADOWSTORM_DESECRATE_ICD_MS = 3000;
 
 bool CarriesAttackerBonus(SpellEffectInfo const& effect)
 {
@@ -333,8 +336,16 @@ class witch_hunter_casts : public AllSpellScript
         Player* player = Owner(caster);
         if (!player)
             return;
-        if (!spell->IsTriggered() && Desecrate(info) && player->HasAura(SPELL_SHADOWSTORM))
-            Cast(player, player, SPELL_SHADOWSTORM_DAMAGE);
+        if (!spell->IsTriggered() && Desecrate(info))
+            if (Aura* aura = player->GetAura(SPELL_SHADOWSTORM))
+            {
+                uint64 const now = uint64(GameTime::GetGameTimeMS().count());
+                if (aura->GetScriptValue(SPELL_SHADOWSTORM_DAMAGE) <= now)
+                {
+                    aura->SetScriptValue(SPELL_SHADOWSTORM_DAMAGE, now + SHADOWSTORM_DESECRATE_ICD_MS);
+                    Cast(player, player, SPELL_SHADOWSTORM_DAMAGE);
+                }
+            }
         if (!spell->IsTriggered())
             return;
         SpellInfo const* channel = spell->GetTriggeredByAuraSpellInfo();
@@ -502,7 +513,7 @@ class spell_ascension_witch_hunter_ability : public SpellScript
         {
             SpellInfo const* passive = sSpellMgr->GetSpellInfo(Noctis(GetSpellInfo()) ? 574336 : 574334);
             uint32 percent = passive ? std::max(passive->Effects[EFFECT_0].CalcValue(), 0) :
-                                       (Noctis(GetSpellInfo()) ? 100 : 25);
+                                       (Noctis(GetSpellInfo()) ? 70 : 25);
             if (dealt)
                 player->CastCustomSpell(Noctis(GetSpellInfo()) ? 574337 : 574335, SPELLVALUE_BASE_POINT0,
                                         int32(dealt * uint64(percent) / 100), player, TRIGGERED_FULL_MASK);

@@ -90,7 +90,8 @@ A `procs` entry of the class file describes one proc aura:
 | | `spell_cast_count`: shattered state 803211 cleared to 0 so every strike rolls independently) |
 | `applied_by` | `{"spell", "source"}`: the aura is not learned but granted by a cast of `spell` (an Oath), so the |
 | | scenario sets it (`set_aura`, 1 stack) instead of learning it, and the chance is the aura's own `$<aura>s1` |
-| | percent token in the tooltip of `spell`, which `tooltip` then copies (ADR 0151) |
+| | percent token in the tooltip of `spell`, which `tooltip` then copies (ADR 0151), or the aura's own proc chance |
+| | `$<aura>h` there (ADR 1557, provisional; Guardian Jagged Reinforcement 653279, equip aura 653281) |
 | `chance_reduction` | `true` for a `taken_hit` entry whose `chance_token` is the aura's own percent token that |
 | | reduces the chance of an event every trial gives without the aura (Bloodrider 704964 `$s1` = -25: Losing |
 | | Momentum 805746 on every strike): the expected event rate is 100 - \|value\| (75%), sized and judged like any |
@@ -130,7 +131,11 @@ trigger's action, or its spell id for a `cast` trigger) becomes the extra disamb
 different weapon than the class's reference weapon still casts.
 
 When the text leaves open which events are trials, `trial_readings` lists each reading: the triggering hits plus the
-counts in `adds`, less the events when `minus_events` is true. No reading is chosen: the comparison judges each one,
+counts in `adds`, less the events when `minus_events` is true. `"minus_events": "extra_attacks"` (ADR 1544,
+provisional) subtracts k trials per event instead, k being the extra attacks of `proc_spell` read from its only
+`SPELL_EFFECT_ADD_EXTRA_ATTACKS` effect (BasePoints + DieSides, DieSides 0 or 1, no per-level points), never typed;
+it needs one event per proc. Upper Hand 802295 judges its 20% on the primary swings this way (2 per proc).
+No reading is chosen: the comparison judges each one,
 gives their common verdict when they agree and `ambiguous_tooltip` with every reading's numbers when they do not, so
 that the owner can rule. "Direct damage dealt" (Scourgebane) is settled by the owner ruling of 2026-11-11 (ADR 0130):
 the chance applies to weapon hits, 20% per hit, and a Scourgebane strike 801832 never triggers another one, so its
