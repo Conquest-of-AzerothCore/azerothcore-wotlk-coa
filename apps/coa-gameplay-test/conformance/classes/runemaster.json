@@ -9205,6 +9205,95 @@
       "learn": [
         300876
       ]
+    },
+    {
+      "spell": 806984,
+      "name": "Runelord (Zenith strike at attack power 239)",
+      "kind": "metric_delta",
+      "variant": "hit_base",
+      "label_suffix": "hit_base",
+      "quote": "deal ${$806997m1*$<scalingbp>+$AP*.33} Elemental Damage to your target",
+      "target": "dummy",
+      "trigger_spell": 712325,
+      "gate_spell": 806984,
+      "learn": [
+        712325
+      ],
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806997,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1073.2,
+      "after_at_least": 1020,
+      "after_at_most": 1127,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runelord 806984 Effect[1] aura 42 PROC_TRIGGER_SPELL triggers 806997 (Effect[0] SCHOOL_DAMAGE, BasePoints 899 (DieSides 17 reduced to 1 by ApplyAscensionRunemasterZenithContracts, so 900), MaxAffectedTargets 1, spell_bonus_data 806997 ap_bonus 0.33, no SP) when Zenith 712325 is activated; the hit is read on the dummy with spell penetration 823764 and spell crit off (984954) on the caster, the class tuning aura 887020 x1.11 against creatures, $<scalingbp> 0.98743 at level 60 on the base term. At attack power 239: (int(900 x 0.98743) = 888 + 0.33 x AP) x 1.11, band +-5% (G-tolerance) = 1020..1127; 0 before the learn (no Zenith cast in the before phase: the Echoes ledger keeps the 45 s base cooldown across a reset)."
+    },
+    {
+      "spell": 806984,
+      "name": "Runelord (Zenith strike at attack power 20239)",
+      "kind": "metric_delta",
+      "variant": "hit_ap",
+      "label_suffix": "hit_ap",
+      "quote": "deal ${$806997m1*$<scalingbp>+$AP*.33} Elemental Damage to your target",
+      "target": "dummy",
+      "trigger_spell": 712325,
+      "gate_spell": 806984,
+      "learn": [
+        712325
+      ],
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806997,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 8399.2,
+      "after_at_least": 7979,
+      "after_at_most": 8819,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runelord 806984 Effect[1] aura 42 PROC_TRIGGER_SPELL triggers 806997 (Effect[0] SCHOOL_DAMAGE, BasePoints 899 (DieSides 17 reduced to 1 by ApplyAscensionRunemasterZenithContracts, so 900), MaxAffectedTargets 1, spell_bonus_data 806997 ap_bonus 0.33, no SP) when Zenith 712325 is activated; the hit is read on the dummy with spell penetration 823764 and spell crit off (984954) on the caster, the class tuning aura 887020 x1.11 against creatures, $<scalingbp> 0.98743 at level 60 on the base term. At attack power 20239: (int(900 x 0.98743) = 888 + 0.33 x AP) x 1.11, band +-5% (G-tolerance) = 7979..8819; 0 before the learn (no Zenith cast in the before phase: the Echoes ledger keeps the 45 s base cooldown across a reset).",
+      "player_attack_power": 20000
     }
   ],
   "player_observations": [],
