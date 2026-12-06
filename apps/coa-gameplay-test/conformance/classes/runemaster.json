@@ -18796,6 +18796,298 @@
       ],
       "after_at_least": 5,
       "after_at_most": 5
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (every enemy inside takes the tick, live reads 6-56 per cast)",
+      "kind": "metric_delta",
+      "variant": "target_cap",
+      "label_suffix": "target_cap",
+      "quote": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520111,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 Effect[0] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE every 499 ms triggering 520111 (DBC MaxAffectedTargets 5 = $520111i, TargetA 87 destination area, radius index 195 = 8 yd). M-10-1: the server follows live. Reactxd logs show 42, 54 and 56 distinct enemies hit by 520111 per cast (rank 563204, 2026-08-23), 6-15 per cast in all four logs, never capped at 5; each holder of the persistent area aura takes its own single-target tick, so the cap clause is not enforced and is judged as live behaviour (owner card Q-rm-9). Six enemies stand inside the 8 yd area (the dummy 5 yd in front of the caster and five area dummies at 3, 4, 6, 7 and 8 yd on the same line); one real Primordial Pulse; the hits of 520111 summed over the six read 700 ms after the cast (the tick at 499 ms only): 6, 0 before. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "area_dummies": [
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "area_sum": true
+    },
+    {
+      "spell": 653267,
+      "name": "Arcane Engraving (the mark stores the healing received, detonating 30% of it)",
+      "kind": "metric_delta",
+      "variant": "stores_healing",
+      "label_suffix": "stores_healing",
+      "quote": "The mark stores effective healing received.",
+      "trigger_spell": 502827,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712493,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 450,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653263 (Spell.dbc): Effect[1] aura 4 DUMMY, BasePoints 29 + 1 = 30 ($653263s2), the mark lasts 5000 ms (SpellDuration 28); aura_ascension_runemaster_arcane_engraving_mark (AscensionRunemasterTalentProcs.cpp:440-478) adds each effective heal the marked unit receives and on natural expiry casts 712493 for 30% of the store. M-10-2 design (p86 diag: an enemy player has 2258 maximum health; 502827 Elemental Burst at 5000 spell power did 1459 to it): an enemy player (race 2, PvP) is hit by one real Elemental Burst 502827 at 6200 spell power (about 1684 after the 0.75 x 0.5 PvP factors, so the deficit exceeds the heal and the hit does not kill) with 653267 held and its roll forced (forced_roll): the direct hit procs the payload 653263 and its mark lands on the enemy. At 3500 ms the enemy player itself casts Gift of Life 23783 (a CMSG cast, not triggered; BasePoints 1499 + 1 = 1500, TargetA self), a full 1500 effective heal inside the 5000 ms of the mark; the damage of 712493 on the enemy is read 6500 ms after that, well after the natural expiry: 30% of 1500 = 450, none without a heal. 823764 and 984954 on the caster.",
+      "after_at_least": 450,
+      "after_at_most": 450,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653267,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502827
+      ],
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 6500,
+      "forced_roll": {
+        "talent": 653267,
+        "forced_percent": 1000
+      },
+      "player_spell_power": 6200
+    },
+    {
+      "spell": 653267,
+      "name": "Arcane Engraving (when it expires naturally the mark deals 30% of the stored healing)",
+      "kind": "metric_delta",
+      "variant": "detonation",
+      "label_suffix": "detonation",
+      "quote": "When it expires naturally, it deals Arcane damage equal to $653263s2% of the stored healing.",
+      "trigger_spell": 502827,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712493,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 450,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653263 (Spell.dbc): Effect[1] aura 4 DUMMY, BasePoints 29 + 1 = 30 ($653263s2), the mark lasts 5000 ms (SpellDuration 28); aura_ascension_runemaster_arcane_engraving_mark (AscensionRunemasterTalentProcs.cpp:440-478) adds each effective heal the marked unit receives and on natural expiry casts 712493 for 30% of the store. M-10-2 design (p86 diag: an enemy player has 2258 maximum health; 502827 Elemental Burst at 5000 spell power did 1459 to it): an enemy player (race 2, PvP) is hit by one real Elemental Burst 502827 at 6200 spell power (about 1684 after the 0.75 x 0.5 PvP factors, so the deficit exceeds the heal and the hit does not kill) with 653267 held and its roll forced (forced_roll): the direct hit procs the payload 653263 and its mark lands on the enemy. At 3500 ms the enemy player itself casts Gift of Life 23783 (a CMSG cast, not triggered; BasePoints 1499 + 1 = 1500, TargetA self), a full 1500 effective heal inside the 5000 ms of the mark; the damage of 712493 on the enemy is read 6500 ms after that, well after the natural expiry: 30% of 1500 = 450, none without a heal. 823764 and 984954 on the caster.",
+      "after_at_least": 450,
+      "after_at_most": 450,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653267,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502827
+      ],
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 6500,
+      "forced_roll": {
+        "talent": 653267,
+        "forced_percent": 1000
+      },
+      "player_spell_power": 6200
+    },
+    {
+      "spell": 707717,
+      "name": "Branded (Power Overwhelming lasts after the proc)",
+      "kind": "metric_delta",
+      "variant": "pow_granted",
+      "label_suffix": "pow_granted",
+      "quote": "Gaining Power Overwhelming now also guarantees your next Runic Brand to critically strike.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 560051
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707717 Branded e0 aura 107 SPELLMOD_DURATION (misc 1) +6000 on class mask word0 bit 0; Power Overwhelming 560051 carries SpellFamilyFlags[0] = 1 and DurationIndex 0 (no duration: GetDuration() returns 0, SpellInfo.cpp:3113), so without Branded the aura is expired at once and with it lives 6000 ms (M-10-3: the guarantee of the next Runic Brand crit is Branded's; Bolesnik 2026-08-11 live reads, 149 applications: 560051 removed after 200-3000 ms by a Runic Brand crit or about 6.0 s, none above 6.5 s). Power Overwhelming 707876 (the proc of Runeblade and Primordial Blast, spell_proc ProcFlags 65552) is held as a phase aura with its roll forced to 100% (forced_roll), one real Runeblade 573447 at the dummy 5 yd away casts 560051 on the caster in both phases, never set_aura on 560051 itself; the gate is Branded 707717 learned between the phases. 823764 and 984954 on the caster.",
+      "after_at_least": 1,
+      "after_at_most": 1,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707876,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "dummy_distance": 5,
+      "forced_roll": {
+        "talent": 707876,
+        "forced_percent": 1000
+      },
+      "gate_spell": 707717
+    },
+    {
+      "spell": 707717,
+      "name": "Branded (Power Overwhelming lasts 6 sec)",
+      "kind": "metric_delta",
+      "variant": "pow_lasts",
+      "label_suffix": "pow_lasts",
+      "quote": "Gaining Power Overwhelming now also guarantees your next Runic Brand to critically strike.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 560051
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 5500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707717 Branded e0 aura 107 SPELLMOD_DURATION (misc 1) +6000 on class mask word0 bit 0; Power Overwhelming 560051 carries SpellFamilyFlags[0] = 1 and DurationIndex 0 (no duration: GetDuration() returns 0, SpellInfo.cpp:3113), so without Branded the aura is expired at once and with it lives 6000 ms (M-10-3: the guarantee of the next Runic Brand crit is Branded's; Bolesnik 2026-08-11 live reads, 149 applications: 560051 removed after 200-3000 ms by a Runic Brand crit or about 6.0 s, none above 6.5 s). Power Overwhelming 707876 (the proc of Runeblade and Primordial Blast, spell_proc ProcFlags 65552) is held as a phase aura with its roll forced to 100% (forced_roll), one real Runeblade 573447 at the dummy 5 yd away casts 560051 on the caster in both phases, never set_aura on 560051 itself; the gate is Branded 707717 learned between the phases. 823764 and 984954 on the caster.",
+      "after_at_least": 1,
+      "after_at_most": 1,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          5300,
+          5800
+        ],
+        "expired": [
+          6400,
+          6900
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707876,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "dummy_distance": 5,
+      "forced_roll": {
+        "talent": 707876,
+        "forced_percent": 1000
+      },
+      "gate_spell": 707717
     }
   ],
   "player_observations": [],
