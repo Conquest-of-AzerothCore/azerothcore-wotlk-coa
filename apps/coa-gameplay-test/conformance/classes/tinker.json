@@ -377,6 +377,206 @@
       },
       "internal_cooldown_ms": 0,
       "sized_attempts": 29079
+    },
+    {
+      "aura": 560785,
+      "name": "Graftbolts (effective heal, Graftbolts cast by ZIGGI-6K)",
+      "tooltip": "Effective healing done now has a $h% chance to grant your mechanical pet |cffffffffGraftbolts|r@s:808008:0@.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 574152,
+        "target": "ally"
+      },
+      "trigger_text": "Effective healing done",
+      "trial": "effective_heal",
+      "event_metric": "owned_creature_total_cast_count",
+      "event_actor": "minion",
+      "proc_spell": 808008,
+      "event_minion": {
+        "spell": 524840,
+        "entry": 500481,
+        "source": "Build: ZIGGI-6K 524840 Effect[0] 56 SUMMON_PET MiscValue 500481, no duration (until dismissed); 500481 is a Permanent device (AscensionTinkerSummons.cpp:32-35), the mechanical pet PetCast reaches"
+      },
+      "proc_spell_source": "the Proc case 560785 calls PetCast(player, nullptr, 808008): every owned Permanent device casts 808008 on itself (AscensionTinkerEvents.cpp:15-24, 196); 808008 has no SpellVisual, so the triggered cast sends no SMSG_SPELL_GO (Spell::IsNeedSendToClient, Spell.cpp:8450-8456): the events are read as owned_creature_total_cast_count (cumulative, triggered casts included)",
+      "events_per_proc": 1,
+      "handler": "aura_ascension_tinker_event Check case 560785: healing (GetEffectiveHeal) && Chance(player, 560785) (AscensionTinkerEvents.cpp:130); Chance rolls the DBC ProcChance 25 (AscensionTinker.cpp:210-219); the spell_proc row 560785 is Chance 100, ProcFlags 1048575",
+      "dbc": {
+        "560785": {
+          "ProcChance": 25,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560785": {
+          "ProcFlags": 1048575,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 807499,
+      "name": "Combat Crafter (Sentry Turret damage in the Mechsuit)",
+      "tooltip": "|cFF66DDFFLevel 20 Passive|r\nWhile in your |cFFFFFFFFMechsuit|r, damage dealt by your summons now has a $h% chance to grant you $707579q1 |cffc7c7c7Scrap|r and $520276s1% of your maximum mana.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "minion",
+        "spell": 500239,
+        "entry": 50046,
+        "swing_ms": 2000,
+        "swing_source": "creature_template 50046 RangeAttackTime 0, set to BASE_ATTACK_TIME 2000 at load (ObjectMgr.cpp:1305-1306); UpdateTurret shoots Sentry Shot 706689 at the caster's focus whenever isAttackReady(RANGED_ATTACK) and resets the ranged timer (AscensionTinkerSummons.cpp:488-503); the caster's attack sets the focus (AscensionTinker.cpp:66-71, 81-92)"
+      },
+      "trigger_text": "While in your Mechsuit, damage dealt by your summons",
+      "caster_auras": [
+        {
+          "spell": 801384,
+          "stacks": 1,
+          "source": "Mechsuit aura: DeviceEvent rolls 807499 only while player->HasAura(Mechsuit 801384) (AscensionTinkerEvents.cpp:40)"
+        },
+        {
+          "spell": 801816,
+          "stacks": 100,
+          "source": "Scrap at 100 at every refresh: the suit drains 5 Scrap a second (801384 Effect[2] aura 23 every 200 ms, tooltip) and Refresh ejects at 0 Scrap (AscensionTinker.cpp:349-350)"
+        }
+      ],
+      "minion_aura_refresh_ms": 10000,
+      "trial_metric": "owned_creature_damage_count",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 707579,
+      "proc_spell_source": "the roll casts Cast(player, player, 707579) (the $707579q1 Scrap grant) and Cast(player, player, 520276) (AscensionTinkerEvents.cpp:40-44)",
+      "events_per_proc": 1,
+      "handler": "DeviceEvent runs for each damage event of an owned device that carries 707698 (given at summon, AscensionTinkerSummons.cpp:101-102; Check case 707698, AscensionTinkerEvents.cpp:98-100): damage > 0 and a spell not in TinkerCopies (AscensionTinkerEvents.cpp:27-28, 39-40); with the Mechsuit aura, Chance(player, 807499) rolls the DBC ProcChance 20 (AscensionTinker.cpp:210-219); 807499 has no spell_proc row",
+      "dbc": {
+        "807499": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "807499": {}
+      },
+      "internal_cooldown_ms": 0,
+      "minion_lifetime_ms": 300000,
+      "minion_lifetime_source": "Build: Sentry Turret 500239 DurationIndex 5 = 300000 ms ($d = 5 min, the turret_lasts entry reads it gone at 310 s); a part longer than that loses the turret before its reads"
+    },
+    {
+      "aura": 503534,
+      "name": "I'm The Creator Now (Sentry Turret damage)",
+      "tooltip": "Damage dealt by your summons now has a $h% chance to increase your attack power and spell power by ${$503549m1} for $503549d, stacking $503549u times.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "minion",
+        "spell": 500239,
+        "entry": 50046,
+        "swing_ms": 2000,
+        "swing_source": "creature_template 50046 RangeAttackTime 0, set to BASE_ATTACK_TIME 2000 at load (ObjectMgr.cpp:1305-1306); UpdateTurret shoots Sentry Shot 706689 at the caster's focus whenever isAttackReady(RANGED_ATTACK) and resets the ranged timer (AscensionTinkerSummons.cpp:488-503); the caster's attack sets the focus (AscensionTinker.cpp:66-71, 81-92)"
+      },
+      "trigger_text": "Damage dealt by your summons",
+      "trial_metric": "owned_creature_damage_count",
+      "event_metric": "owned_creature_total_cast_count",
+      "event_actor": "minion",
+      "proc_spell": 503549,
+      "proc_spell_source": "the roll has the device cast 503549 on its owner: device->CastSpell(player, 503549, true, nullptr, nullptr, player->GetGUID()) (AscensionTinkerEvents.cpp:45-46); 503549 has no SpellVisual, so the triggered cast sends no SMSG_SPELL_GO (Spell::IsNeedSendToClient, Spell.cpp:8450-8456): the events are read as owned_creature_total_cast_count (cumulative, triggered casts included)",
+      "events_per_proc": 1,
+      "handler": "DeviceEvent runs for each damage event of an owned device that carries 707698 (given at summon, AscensionTinkerSummons.cpp:101-102; Check case 707698, AscensionTinkerEvents.cpp:98-100): damage > 0 and a spell not in TinkerCopies (AscensionTinkerEvents.cpp:27-28, 39-40); Chance(player, 503534) rolls the DBC ProcChance 40 (AscensionTinker.cpp:210-219) while the player is alive; 503534 has no spell_proc row",
+      "dbc": {
+        "503534": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "503534": {}
+      },
+      "internal_cooldown_ms": 0,
+      "minion_lifetime_ms": 300000,
+      "minion_lifetime_source": "Build: Sentry Turret 500239 DurationIndex 5 = 300000 ms ($d = 5 min, the turret_lasts entry reads it gone at 310 s); a part longer than that loses the turret before its reads"
+    },
+    {
+      "aura": 524979,
+      "name": "Turret Upgrade Z-15 (Sentry Turret damage)",
+      "tooltip": "Damage dealt by |cffffffffSentry Turrets|r now has a $801811h% chance to cause ${$706700m1*$<scalingbp>+$AP*.2} additional Nature damage and increase critical strike chance of the turret by $573269s1%, stacking $573269u times, for $573269d.",
+      "chance_token": "$801811h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "minion",
+        "spell": 500239,
+        "entry": 50046,
+        "swing_ms": 2000,
+        "swing_source": "creature_template 50046 RangeAttackTime 0, set to BASE_ATTACK_TIME 2000 at load (ObjectMgr.cpp:1305-1306); UpdateTurret shoots Sentry Shot 706689 at the caster's focus whenever isAttackReady(RANGED_ATTACK) and resets the ranged timer (AscensionTinkerSummons.cpp:488-503); the caster's attack sets the focus (AscensionTinker.cpp:66-71, 81-92)"
+      },
+      "trigger_text": "Damage dealt by Sentry Turrets",
+      "trial_metric": "owned_creature_damage_count",
+      "trial_excluded_spells": [
+        706700
+      ],
+      "trial_excluded_reason": "706700 (Speed 0, instant) is cast inside the handler while State(player).event is set (AscensionTinkerEvents.cpp:156-157), so its own damage event is refused by the Check (AscensionTinkerEvents.cpp:91) and never rolls",
+      "event_metric": "spell_go_count",
+      "event_actor": "minion",
+      "proc_spell": 706700,
+      "proc_spell_source": "the roll casts Cast(device, target, 706700) and Cast(player, device, 573269) (AscensionTinkerEvents.cpp:58-62)",
+      "events_per_proc": 1,
+      "handler": "DeviceEvent runs for each damage event of an owned device that carries 707698 (given at summon, AscensionTinkerSummons.cpp:101-102; Check case 707698, AscensionTinkerEvents.cpp:98-100): damage > 0 and a spell not in TinkerCopies (AscensionTinkerEvents.cpp:27-28, 39-40); for a Turret device with 524979 known, roll_chance_i(801811 ProcChance 30) (AscensionTinkerEvents.cpp:56-58); 524979 has no spell_proc row",
+      "dbc": {
+        "801811": {
+          "ProcChance": 30,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "524979": {}
+      },
+      "internal_cooldown_ms": 0,
+      "minion_lifetime_ms": 300000,
+      "minion_lifetime_source": "Build: Sentry Turret 500239 DurationIndex 5 = 300000 ms ($d = 5 min, the turret_lasts entry reads it gone at 310 s); a part longer than that loses the turret before its reads"
+    },
+    {
+      "aura": 705803,
+      "name": "Rapid Fire Healing (Repair Shot refreshes a Beacon charge)",
+      "tooltip": "Casting |cffffffffRepair Shot|r or |cffffffffEmergency Heal|r now has a $h% chance to refresh a charge of |cffffffffBeacons|r.",
+      "chance_token": "$h",
+      "band": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 801707,
+        "target": "ally"
+      },
+      "trigger_text": "Casting Repair Shot",
+      "trial": "effective_heal",
+      "event_metric": "spell_charges",
+      "proc_spell": 801801,
+      "charge_spend": {
+        "spell": 801801
+      },
+      "proc_spell_source": "Beacons share charge category 13 (SpellCharges.dbc row 801801 -> SpellChargesCategory 13: 3 charges, 15000 ms recharge); the handler restores one charge of category 13 (Player::RestoreSpellChargeCategory(13,1)). Each attempt restores the pool, spends one charge with a Build: Restorative Beacon 801801 cast, then casts Repair Shot at the ally and reads the 801801 charges: 3 after a refresh, 2 without",
+      "events_per_proc": 1,
+      "handler": "AscensionTinkerAbilities OnSpellCast: Any(info,{801707,802684}) && Chance(player,705803) -> RestoreSpellChargeCategory(13,1) (AscensionTinkerAbilities.cpp:223-224); Chance rolls the DBC ProcChance 15 while the aura is present (AscensionTinker.cpp:210-219); no spell_proc row for 705803 and ProcFlags 0, so the aura's own 805311 trigger never procs natively",
+      "dbc": {
+        "705803": {
+          "ProcChance": 15,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
     }
   ],
   "triggers": [
@@ -8393,128 +8593,6 @@
       "observe_source": "probe: 801389 then 803444 within its shared cooldown"
     },
     {
-      "spell": 802052,
-      "kind": "metric_delta",
-      "variant": "redirect_factory",
-      "label_suffix": "redirect_factory",
-      "name": "Spider Bomb Factory (Scrap Shot redirects the 3 Spider Bombs)",
-      "quote": "Using Scrap Shot will redirect the Spider Bombs to your new target.",
-      "expected": 3,
-      "gate_spell": 802052,
-      "setup_casts": [
-        802052,
-        547209
-      ],
-      "setup_cast_targets": [
-        "caster",
-        "dummy"
-      ],
-      "observe_source": "802052 tooltip: Scrap Shot redirects the Spider Bombs to the new target. A factory and a Bomb Toss at the dummy 28 yd away send 3 Spider Bombs (226012) toward it; a Scrap Shot at the second dummy (12 yd ahead of the caster) is cast 1.6 s later in the treatment phase only: the explosions 801982 on the second dummy read 0 without the Scrap Shot and 3 with it.",
-      "trigger_spell": 500549,
-      "target": "dummy",
-      "dummy_distance": 28,
-      "far_target": {
-        "dx": 12,
-        "moves": [
-          7
-        ]
-      },
-      "cast_in_before": false,
-      "setup_in_before": true,
-      "setup_wait_ms": 1600,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 801982,
-        "caster_entry": 226012,
-        "target": "far"
-      },
-      "before_expected": 0,
-      "tolerance": 0,
-      "wait_ms": 12000,
-      "expire_ms": 8000,
-      "cast_power": 1740,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560774,
-            27
-          ]
-        ]
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
-      "spell": 500535,
-      "kind": "metric_delta",
-      "variant": "redirect_bomb",
-      "label_suffix": "redirect_bomb",
-      "name": "Build: Spider Bomb (Scrap Shot redirects the Spider Bomb)",
-      "quote": "Using Scrap Shot will redirect the",
-      "expected": 1,
-      "gate_spell": 500535,
-      "setup_casts": [
-        500535
-      ],
-      "setup_cast_targets": [
-        "dummy"
-      ],
-      "observe_source": "500535 tooltip: Scrap Shot redirects the Spider Bomb to the new target. A Build: Spider Bomb at the dummy 28 yd away is followed in the treatment phase only by a Scrap Shot at the second dummy: the explosion 801982 on the second dummy reads 0 without the Scrap Shot and 1 with it.",
-      "trigger_spell": 500549,
-      "target": "dummy",
-      "dummy_distance": 28,
-      "far_target": {
-        "dx": 12,
-        "moves": [
-          7
-        ]
-      },
-      "cast_in_before": false,
-      "setup_in_before": true,
-      "setup_wait_ms": 1600,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 801982,
-        "caster_entry": 226012,
-        "target": "far"
-      },
-      "before_expected": 0,
-      "tolerance": 0,
-      "wait_ms": 12000,
-      "expire_ms": 8000,
-      "cast_power": 1740,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560774,
-            27
-          ]
-        ]
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ]
-    },
-    {
       "spell": 300636,
       "kind": "metric_delta",
       "variant": "heavy_slow",
@@ -13545,6 +13623,531 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 504521,
+      "kind": "aura_tick_period",
+      "variant": "tick_spacing",
+      "label_suffix": "tick_spacing",
+      "name": "Living Flame (ticks every 1.5 sec)",
+      "quote": "Deals ${$504521m1+$504521ppl1} Fire Damage every $504521t1 sec",
+      "amplitude": [
+        504521,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 504521,
+      "on": "dummy",
+      "trigger_spell": 572888,
+      "trigger_target": "dummy",
+      "window_ms": 9000,
+      "poll_ms": 1,
+      "learn": [
+        504523
+      ],
+      "fixtures": [
+        [
+          801816,
+          "caster",
+          100
+        ],
+        [
+          801384,
+          "caster"
+        ]
+      ],
+      "dummy_distance": 20,
+      "observe_source": "504521 Effect[0] EffectAmplitude 1500 ms, DurationIndex 555 = 4500 ms (3 ticks). In the suit (Scrap 801816 at 100 set first, then Mechsuit 801384; the suit ejects at 0 Scrap) with Flame Jets 504523 learned, one Makeshift Dynamite 572888 at the dummy 20 yd away applies Living Flame; its damage events on the dummy are bracketed by polls and must lie 1500 ms apart."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500241,
+      "name": "Rocket Boots (launches forward: horizontal speed 15)",
+      "variant": "launch_speed",
+      "label_suffix": "launch_speed",
+      "quote": "launching you forward.",
+      "trigger_spell": 500241,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": 15.0,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Rocket Boots 500241 Effect[0] 183 triggers 760384 Rocket Boots, Effect[0] 138 LEAP_BACK MiscValue 150, BasePoints 89 + 1 = 90: speedXY 15. Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ; Unit.cpp:17337-17356, the Knight of Xoroth Hellfire Advance precedent) to the socketless harness session; a packet that never came reads -1. Spell::EffectLeapBack: speedXY = MiscValue / 10, speedZ = damage / 10, forward for a non-Hunter family (SpellEffects.cpp:6158-6169).",
+      "cast_power": 1740
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500241,
+      "name": "Rocket Boots (launches upward: vertical speed 9)",
+      "variant": "launch_rise",
+      "label_suffix": "launch_rise",
+      "quote": "launching you forward.",
+      "trigger_spell": 500241,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 0
+      },
+      "before_expected": -1,
+      "expected": -9.0,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "760384 Effect[0] 138 LEAP_BACK BasePoints 89 + 1 = 90: speedZ 9, sent negated (-9). Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ; Unit.cpp:17337-17356, the Knight of Xoroth Hellfire Advance precedent) to the socketless harness session; a packet that never came reads -1. Spell::EffectLeapBack: speedXY = MiscValue / 10, speedZ = damage / 10, forward for a non-Hunter family (SpellEffects.cpp:6158-6169).",
+      "cast_power": 1740
+    },
+    {
+      "spell": 803631,
+      "kind": "peaceful_resurrect",
+      "variant": "area_count",
+      "label_suffix": "area_count",
+      "name": "Defibrillate (raises 5 of 6 dead allies inside 15 yd, none outside)",
+      "quote": "Brings up to $i dead allies within $a1 yds back to life with $s1 health",
+      "combat_cast": 500232,
+      "dead_allies": 6,
+      "outside_yd": 20,
+      "claims": [
+        {
+          "claim": "count",
+          "quote": "Brings up to $i dead allies within $a1 yds back to life with $s1 health"
+        }
+      ],
+      "observe_source": "Defibrillate 803631: MaxAffectedTargets 5 ($i), Effect[0] 113 SPELL_EFFECT_RESURRECT_NEW with TargetA 22 SRC_CASTER, TargetB 30 SRC_AREA_ALLY, EffectRadiusIndex 18 = 15 yd ($a1), Targets 0x8000 TARGET_FLAG_UNIT_DEAD. Six dead allies at the caster and a seventh 20 yd away: one out-of-combat cast, each answers the resurrection; 5 of the six are alive, the far one stays dead."
+    },
+    {
+      "spell": 803444,
+      "kind": "caster_aura_gate",
+      "variant": "suit_gate",
+      "label_suffix": "suit_gate",
+      "name": "Mechsuit: Combustion (refused outside the Mechsuit)",
+      "quote": "Launch a massive ball of fire at an enemy",
+      "blocked_reason": 91,
+      "gate_auras": [
+        [
+          801816,
+          100
+        ]
+      ],
+      "observe_source": "Only usable in the Mechsuit: CasterAuraSpell 801384 (Spell.dbc); outside the suit the server refuses with SPELL_FAILED_ONLY_MOUNTED 91 (AscensionTinkerAbilities.cpp:81-88, lot M2 read 91). The suit ejects at 0 Scrap, so the allowed arm sets Scrap 801816 at 100 stacks right before 801384 (gate_auras)."
+    },
+    {
+      "spell": 807291,
+      "kind": "caster_aura_gate",
+      "variant": "suit_gate",
+      "label_suffix": "suit_gate",
+      "name": "Mechsuit: Laser Beam (refused outside the Mechsuit)",
+      "quote": "Blast an enemy with a laser",
+      "blocked_reason": 91,
+      "gate_auras": [
+        [
+          801816,
+          100
+        ]
+      ],
+      "observe_source": "Only usable in the Mechsuit: CasterAuraSpell 801384 (Spell.dbc); outside the suit the server refuses with SPELL_FAILED_ONLY_MOUNTED 91 (AscensionTinkerAbilities.cpp:81-88, lot M2 read 91). The suit ejects at 0 Scrap, so the allowed arm sets Scrap 801816 at 100 stacks right before 801384 (gate_auras)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801389,
+      "name": "Mechsuit: Activate Jets (launches forward: horizontal speed 20)",
+      "variant": "launch_speed",
+      "label_suffix": "launch_speed",
+      "quote": "Launch forward",
+      "trigger_spell": 801389,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 1
+      },
+      "before_expected": -1,
+      "expected": 20.0,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801389 Effect[0] 138 LEAP_BACK MiscValue 200, BasePoints 129 + 1 = 130: speedXY 20. In the suit (Scrap 801816 at 100 set before Mechsuit 801384; the suit ejects at 0 Scrap). Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ; Unit.cpp:17337-17356, the Knight of Xoroth Hellfire Advance precedent) to the socketless harness session; a packet that never came reads -1. Spell::EffectLeapBack: speedXY = MiscValue / 10, speedZ = damage / 10, forward for a non-Hunter family (SpellEffects.cpp:6158-6169).",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801389,
+      "name": "Mechsuit: Activate Jets (launches upward: vertical speed 13)",
+      "variant": "launch_rise",
+      "label_suffix": "launch_rise",
+      "quote": "Launch forward",
+      "trigger_spell": 801389,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "server_packet_float",
+      "fields": {
+        "opcode": 239,
+        "from_end": true,
+        "index": 0
+      },
+      "before_expected": -1,
+      "expected": -13.0,
+      "tolerance": 0.05,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801389 Effect[0] 138 LEAP_BACK BasePoints 129 + 1 = 130: speedZ 13, sent negated (-13). In the suit (Scrap 801816 at 100, Mechsuit 801384). Unit::JumpTo sends SMSG_MOVE_KNOCK_BACK (opcode 239; payload packed guid, sequence, vcos, vsin, speedXY, -speedZ, so from_end index 1 = speedXY, 0 = -speedZ; Unit.cpp:17337-17356, the Knight of Xoroth Hellfire Advance precedent) to the socketless harness session; a packet that never came reads -1. Spell::EffectLeapBack: speedXY = MiscValue / 10, speedZ = damage / 10, forward for a non-Hunter family (SpellEffects.cpp:6158-6169).",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 802052,
+      "kind": "metric_delta",
+      "variant": "redirect_factory",
+      "label_suffix": "redirect_factory",
+      "name": "Spider Bomb Factory (Scrap Shot redirects the 3 Spider Bombs)",
+      "quote": "Using Scrap Shot will redirect the Spider Bombs to your new target.",
+      "expected": 1,
+      "gate_spell": 802052,
+      "setup_casts": [
+        802052,
+        547209
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "observe_source": "802052 tooltip: Scrap Shot redirects the Spider Bombs to the new target. A factory and a Bomb Toss at the dummy 28 yd away send 3 Spider Bombs (226012) toward it; a Scrap Shot at the second dummy (17 yd ahead of the caster, cast from 10 yd after a 7 yd move: Scrap Shot is refused TOO_CLOSE at 5 yd) is cast 1.6 s later in the treatment phase only: the explosions 801982 on the second dummy read 0 without the Scrap Shot and 3 with it. Judged as at least one explosion on the second dummy after the Scrap Shot (0 before): the explosion damage events of 801982 there read 2 per Spider Bomb in four runs (6 for 3), not explained, so the count is not judged; the 3 bomb(s) are counted by the summon entries.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "dummy_distance": 28,
+      "far_target": {
+        "dx": 17,
+        "moves": [
+          7
+        ],
+        "reach": 10
+      },
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801982,
+        "caster_entry": 226012,
+        "target": "far"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12000,
+      "expire_ms": 8000,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1
+    },
+    {
+      "spell": 500535,
+      "kind": "metric_delta",
+      "variant": "redirect_bomb",
+      "label_suffix": "redirect_bomb",
+      "name": "Build: Spider Bomb (Scrap Shot redirects the Spider Bomb)",
+      "quote": "Using Scrap Shot will redirect the",
+      "expected": 1,
+      "gate_spell": 500535,
+      "setup_casts": [
+        500535
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "observe_source": "500535 tooltip: Scrap Shot redirects the Spider Bomb to the new target. A Build: Spider Bomb at the dummy 28 yd away is followed in the treatment phase only by a Scrap Shot at the second dummy (17 yd ahead of the caster, cast from 10 yd after a 7 yd move: Scrap Shot is refused TOO_CLOSE at 5 yd): the explosion 801982 on the second dummy reads 0 without the Scrap Shot and 1 with it. Judged as at least one explosion on the second dummy after the Scrap Shot (0 before): the explosion damage events of 801982 there read 2 per Spider Bomb in four runs (2 for 1), not explained, so the count is not judged; the 1 bomb(s) are counted by the summon entries.",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "dummy_distance": 28,
+      "far_target": {
+        "dx": 17,
+        "moves": [
+          7
+        ],
+        "reach": 10
+      },
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801982,
+        "caster_entry": 226012,
+        "target": "far"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 12000,
+      "expire_ms": 8000,
+      "cast_power": 1740,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1
+    },
+    {
+      "spell": 805656,
+      "name": "Spanner Smash (guaranteed critical strike against Mechanicals, non-Mechanical control)",
+      "kind": "crit_rate",
+      "variant": "mechanical_crit",
+      "label_suffix": "mechanical_crit",
+      "quote": "Guaranteed to critically strike against Mechanicals.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 805656,
+      "learn": [
+        805656
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_entry": 6
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "cast_power": 1740,
+      "trials": 32,
+      "parts": 5,
+      "expected_source": "OnSpellCritChance sets the crit chance to 100 for a Spanner Smash rank (chain 805351) at a target of CREATURE_TYPE_MECHANICAL (AscensionTinkerAbilities.cpp:120-129). Treatment: the default dummy, creature 36 Harvest Golem, creature_template.type 9 (Mechanical); control: creature 6 Kobold Vermin, type 7 (Humanoid), the causal contrast of the clause. Spell penetration 823764 on the caster in both arms."
+    },
+    {
+      "spell": 801744,
+      "name": "Air Strike (always critically strikes, Bomb Toss control at the same ranged crit chance)",
+      "kind": "crit_rate",
+      "variant": "always_crit",
+      "label_suffix": "always_crit",
+      "quote": "This ability always critically strikes.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 801745,
+      "learn": [
+        801744,
+        547209
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "observe_spell": 547209
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "cast_spell": 801744,
+        "wait_ms": 7500
+      },
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "trials": 32,
+      "parts": 5,
+      "expected_source": "801744 marks the location and its aura (Effect[0] aura 23, EffectAmplitude 7000, DurationIndex 165 = 7000 ms) has the script cast 801745 at each enemy in the blast (AscensionTinkerAbilities.cpp:314-338); OnSpellCritChance sets 801745's crit chance to 100 (AscensionTinkerAbilities.cpp:126). Control: Bomb Toss 547209, a direct Fire hit of the same damage class (DmgClass 3, SchoolMask 4) as 801745, cast at the same dummy: the caster's natural ranged crit share. Spell penetration 823764 on the caster in both arms; the treatment waits 7500 ms after each cast for the strike."
+    },
+    {
+      "spell": 520686,
+      "name": "Flak Guns (Mechsuit: Combustion critical strike chance +10 points)",
+      "kind": "crit_rate",
+      "variant": "combustion_crit",
+      "label_suffix": "combustion_crit",
+      "quote": "Your Mechsuit: Combustion now has $s1% increased critical strike chance",
+      "expected": 10,
+      "observe_spell": 801388,
+      "cast_spell": 801387,
+      "learn": [
+        801387
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "learn": [
+          520686
+        ]
+      },
+      "cast_power": 1740,
+      "dummy_distance": 10,
+      "trials": 32,
+      "parts": 200,
+      "expected_source": "520686 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 7 (SPELLMOD_CRITICAL_CHANCE) BasePoints 9 + 1 = +10 ($s1). Mechsuit: Combustion 801387 (CasterAuraSpell Mechsuit) triggers the Combustion hit 801388 (Effect[0] 142); both arms hold the Mechsuit 801384 and Scrap 801816 at 100 and spell penetration 823764; the treatment learns 520686 for the arm."
+    },
+    {
+      "spell": 653130,
+      "name": "Aether Augmentation (critical strike chance against Mechanicals +25 points, non-Mechanical control)",
+      "kind": "crit_rate",
+      "variant": "mechanical_crit_chance",
+      "label_suffix": "mechanical_crit_chance",
+      "quote": "Increases your damage and critical strike chance against Mechanicals by $653232s1%",
+      "expected": 25,
+      "observe_spell": 547209,
+      "learn": [
+        547209
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653232,
+            1
+          ]
+        ],
+        "target_entry": 6
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653232,
+            1
+          ]
+        ]
+      },
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "trials": 32,
+      "parts": 400,
+      "expected_source": "653232 (the augmentation's equip aura) Effect[0] aura 112, MiscValue 20008 set to 21003 ASCENSION_CREATURE_GLOBAL_CRIT (AscensionTinkerContracts.cpp:163-164, Unit.cpp:4553-4556), MiscValueB 256 (creature type 9 Mechanical), BasePoints 24 + 1 = +25 ($653232s1). Both arms hold 653232 and spell penetration 823764 and cast Bomb Toss 547209; the treatment hits the Mechanical dummy (creature 36, type 9), the control creature 6 (type 7)."
+    },
+    {
+      "spell": 806627,
+      "kind": "internal_cooldown_gate",
+      "variant": "icd",
+      "label_suffix": "icd",
+      "name": "Scrapshielding (once every 10 sec)",
+      "quote": "Can occur only once every 10 seconds.",
+      "trigger_spell": 500549,
+      "observe_spell": 806628,
+      "internal_cooldown_ms": 10000,
+      "target": "dummy",
+      "force_crit": "ranged",
+      "dummy_distance": 20,
+      "observe_source": "Scrapshielding 806627: the Check case is (damage || healing) && critical && Chance(player,806627,10000) (AscensionTinkerEvents.cpp:134): ProcChance 100 and a 10000 ms timer; the Proc case casts Scrapshield 806628 on the caster (AscensionTinkerEvents.cpp:200). Three Scrap Shots 500549 forced to crit (ranged_crit_rating) at a dummy 20 yd away (Scrap Shot is refused TOO_CLOSE at 5 yd), 5000 ms then 5500 ms apart; the 806628 casts read +0 then +1."
     }
   ],
   "player_observations": [],

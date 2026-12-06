@@ -51,6 +51,7 @@ MINION_GRANT_READ_MS = 500
 MINION_TRIAL_METRICS = frozenset({'pet_melee_crits', 'pet_melee_swings', 'owned_creature_damage_count'})
 MINION_OBSERVE_METRICS = frozenset({'spell_damage_count'})
 MINION_SETTLE_MS = 8000
+MINION_CASTER_AURAS = 'caster_auras'
 MINION_COOLDOWN_BAND = 0.05
 TAKEN_HIT_MIN_INTERVAL_MS = 500
 TAKEN_HIT_HEALTH_PCT = 100
@@ -315,8 +316,12 @@ def checked_entry(entry: dict) -> dict:
     if trigger['action'] == MINION:
         if any('grant_cast' in fixture for fixture in entry.get('minion_auras', [])):
             raise ValueError(f'Trigger {aura} minion aura grant_cast is read by the proc_rate kind only')
+        if entry.get(MINION_CASTER_AURAS) or 'minion_lifetime_ms' in entry:
+            raise ValueError(f'Trigger {aura} minion {MINION_CASTER_AURAS} and minion_lifetime_ms are read by the '
+                             f'proc_rate kind only')
         checked_minion_trigger(aura, trigger, entry)
-    elif entry.get('minion_auras') or entry.get('target_auras') or entry.get('observe_actor') == MINION_ACTOR:
+    elif entry.get('minion_auras') or entry.get('target_auras') or entry.get(MINION_CASTER_AURAS) \
+            or entry.get('observe_actor') == MINION_ACTOR:
         raise ValueError(f'Trigger {aura} names a minion without a minion action')
     if entry.get('periodic_initial_tick') and trigger['action'] != PERIODIC:
         raise ValueError(f'Trigger {aura} has an initial tick without a periodic action')
@@ -394,9 +399,15 @@ def checked_minion_trigger(aura: int, trigger: dict, entry: dict) -> None:
     for aura_fixture in entry.get('target_auras', []):
         if set(aura_fixture) != {'spell', 'source'} or not isinstance(aura_fixture['spell'], int):
             raise ValueError(f'Trigger {aura} dummy aura is {{"spell": int, "source": text}}, set by the caster')
-    if (entry.get('minion_auras') or entry.get('target_auras') or entry.get('caster_health_pct') is not None) \
-            and not 0 < entry.get('minion_aura_refresh_ms', 0):
-        raise ValueError(f'Trigger {aura} sets minion auras or the caster health without a positive '
+    for aura_fixture in entry.get(MINION_CASTER_AURAS, []):
+        if set(aura_fixture) != {'spell', 'stacks', 'source'} or type(aura_fixture['spell']) is not int \
+                or type(aura_fixture['stacks']) is not int or aura_fixture['stacks'] < 1 \
+                or not str(aura_fixture['source']).strip():
+            raise ValueError(f'Trigger {aura} caster aura is {{"spell": int, "stacks": positive int, "source": text}}, '
+                             f'set on the caster')
+    if (entry.get('minion_auras') or entry.get('target_auras') or entry.get(MINION_CASTER_AURAS)
+            or entry.get('caster_health_pct') is not None) and not 0 < entry.get('minion_aura_refresh_ms', 0):
+        raise ValueError(f'Trigger {aura} sets minion auras, caster auras or the caster health without a positive '
                          f'minion_aura_refresh_ms')
 
 
@@ -497,6 +508,17 @@ def minion_aura_steps(entry: dict, phase: str = '', index: int = 0) -> list[dict
                             {**held, 'spell': fixture['spell'], 'stacks': 1})])
 
 
+def minion_caster_aura_steps(entry: dict) -> list[dict]:
+    return [{'action': 'set_aura', 'actor': CASTER, 'spell': fixture['spell'], 'stacks': fixture['stacks']}
+            for fixture in entry.get(MINION_CASTER_AURAS, [])]
+
+
+def minion_caster_aura_note(entry: dict) -> str:
+    return ''.join(f'; caster aura {fixture["spell"]} at {fixture["stacks"]} stacks set before the attack and every '
+                   f'{entry["minion_aura_refresh_ms"]} ms by harness set_aura ({fixture["source"]})'
+                   for fixture in entry.get(MINION_CASTER_AURAS, []))
+
+
 def aura_recast_steps(entry: dict) -> list[dict]:
     return power_steps(entry) + [{'action': 'reset_cooldown', 'actor': CASTER, 'spell': entry['aura']},
                                  {'action': 'cast', 'actor': CASTER, 'spell': entry['aura']}]
@@ -504,13 +526,14 @@ def aura_recast_steps(entry: dict) -> list[dict]:
 
 def minion_attempt_steps(entry: dict, wait_ms: int, phase: str) -> list[dict]:
     refresh = entry.get('minion_aura_refresh_ms') \
-        if entry.get('minion_auras') or entry.get('target_auras') or entry.get('caster_health_pct') is not None \
-        else wait_ms
+        if entry.get('minion_auras') or entry.get('target_auras') or entry.get(MINION_CASTER_AURAS) \
+        or entry.get('caster_health_pct') is not None else wait_ms
     recast = entry.get('aura_recast_ms')
     if recast:
         refresh = min(refresh, recast)
     health = [fixture_health_step(CASTER, entry['caster_health_pct'])] \
         if entry.get('caster_health_pct') is not None else []
+    health += minion_caster_aura_steps(entry)
     steps = health + [{'action': 'attack', 'actor': CASTER, 'target': TARGET}]
     if entry['trigger'].get('pet_attack'):
         steps.append({'action': 'attack', 'actor': CASTER, 'target': TARGET, 'pet': True})

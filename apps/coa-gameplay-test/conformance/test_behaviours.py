@@ -5716,6 +5716,15 @@ class IcdGateScenarioTests(unittest.TestCase):
         self.assertEqual(scenario['players'][0]['melee_crit_rating'], FORCED_CRIT_RATING)
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_ranged_force_crit_scenario_sets_the_ranged_rating(self):
+        spec = IcdGateSpec(806627, 'Scrapshielding', 'Can occur only once every 10 seconds.', 500549, 806628, 10000,
+                           target='dummy', force_crit='ranged', dummy_distance=20.0)
+        scenario, _ = icd_gate_scenario(load_class_file(28), spec)
+        run.validate(scenario)
+        self.assertEqual(scenario['players'][0]['ranged_crit_rating'], FORCED_CRIT_RATING)
+        self.assertNotIn('spell_crit_rating', scenario['players'][0])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_entries_from_the_class_file_round_trip_through_the_spec_parser(self):
         entries = [entry for entry in CLASS_FILE['behaviours'] if entry['kind'] == 'internal_cooldown_gate']
         self.assertEqual(len(entries), 5)
@@ -14419,7 +14428,7 @@ from test_cast_applies_aura_ranged_slot import CastAppliesAuraRangedSlotTests  #
 from test_cast_applies_aura_target_auras import CastAppliesAuraTargetAurasTests  # noqa: E402,F401
 from test_hit_ratio_weapon_crit import HitRatioWeaponCritTests  # noqa: E402,F401
 from test_cooldown_trial_stop_attack import CooldownTrialStopAttackTests  # noqa: E402,F401
-from test_crit_rate_cast_spell import CritRateCastSpellTests  # noqa: E402,F401
+from test_crit_rate_cast_spell import CritRateArmRouteTests, CritRateCastSpellTests  # noqa: E402,F401
 from test_crit_rate_refresh import CritRateRefreshTests  # noqa: E402,F401
 from test_crit_rate_target_state import CritRateTargetStateTests  # noqa: E402,F401
 from test_crit_rate_parts import CritRatePartsTests  # noqa: E402,F401

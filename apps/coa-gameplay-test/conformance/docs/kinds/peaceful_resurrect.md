@@ -37,3 +37,11 @@ spell on `ALLY` from the caster (`aura_duration_peaceful`) right after the amoun
 read lies between the spell's SpellDuration.dbc duration and the same less the time elapsed since the cast ended
 (`compare.elapsed_bound` from the cast step, less the spell's cast time), so an absent, permanent, halved or longer
 aura alerts. A spell without a fixed duration is refused at generation.
+
+`count` claim (ADR 1569, provisional): an area resurrection capped by `MaxAffectedTargets` ("up to $i dead allies
+within $a1 yds") lists `{"claim": "count"}` and names `dead_allies` (2 to 6, more than the cap; the field and the
+claim go together), and optionally `outside_yd` (at least the resurrect effect's radius plus 3 yd, at most 20). After
+the out-of-combat arm, `ALLY` and `dead_allies - 1` more ally players (`ally_2`...) die at the caster, plus one ally
+relocated `outside_yd` along x at the start (`ally_outside`); one more out-of-combat cast at `ALLY`, then each answers
+the resurrection and its `alive` is read. The claim passes only when exactly the cap of the allies at the caster are
+alive and the outside one is not. Tinker: Defibrillate 803631 (claim 360).

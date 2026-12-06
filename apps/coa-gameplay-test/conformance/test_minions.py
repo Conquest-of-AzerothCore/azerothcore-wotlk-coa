@@ -781,5 +781,73 @@ class OwnSummonsJudgeTest(unittest.TestCase):
         self.assertEqual(verdict.status, 'alert')
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class MinionCasterAuraTest(unittest.TestCase):
+    SUIT = [{'spell': 280912, 'stacks': 1, 'source': 'caster state fixture'},
+            {'spell': 560729, 'stacks': 5, 'source': 'resource fixture'}]
+
+    def entry(self, **changes) -> dict:
+        entry = copy.deepcopy(necromancer_entry('procs', OVERWHELMING_FORCE))
+        entry.update({'caster_auras': copy.deepcopy(self.SUIT), 'minion_aura_refresh_ms': 8000, **changes})
+        return entry
+
+    def test_caster_auras_are_set_on_the_caster_before_the_attack_and_every_window(self):
+        entry = self.entry()
+        scenario, [expectation, *_] = proc_scenario(NECROMANCER, entry)
+        steps = scenario['steps']
+        held = [index for index, step in enumerate(steps) if step['action'] == 'set_aura'
+                and step.get('spell') in (280912, 560729) and 'target' not in step and 'owned_entry' not in step]
+        windows = [index for index, step in enumerate(steps) if step.get('label', '').endswith('minion swings')]
+        attacks = [index for index, step in enumerate(steps) if step['action'] == 'attack' and not step.get('pet')]
+        self.assertEqual(len(held), 2 * (len(windows) + len(attacks)))
+        self.assertTrue(attacks and all(attack - 1 in held for attack in attacks))
+        self.assertEqual({(steps[index]['spell'], steps[index]['stacks']) for index in held},
+                         {(280912, 1), (560729, 5)})
+        self.assertIn('caster aura 560729 at 5 stacks set before the attack and every 8000 ms', expectation.rule)
+
+    def test_without_caster_auras_the_caster_gets_no_aura(self):
+        plain = necromancer_entry('procs', OVERWHELMING_FORCE)
+        self.assertFalse([step for step in proc_scenario(NECROMANCER, plain)[0]['steps']
+                          if step['action'] == 'set_aura' and step.get('spell') == 560729])
+
+    def test_caster_auras_need_their_shape_and_a_refresh_interval(self):
+        for broken in ({'spell': 280912, 'stacks': 1}, {'spell': 280912, 'stacks': 0, 'source': 'x'},
+                       {'spell': '280912', 'stacks': 1, 'source': 'x'},
+                       {'spell': 280912, 'stacks': 1, 'source': 'x', 'target': 'dummy'}):
+            with self.subTest(broken=broken), self.assertRaises(ValueError):
+                proc_plan(NECROMANCER, self.entry(caster_auras=[broken]))
+        entry = self.entry()
+        del entry['minion_aura_refresh_ms']
+        with self.assertRaises(ValueError):
+            proc_plan(NECROMANCER, entry)
+
+    def test_a_minion_lifetime_ends_each_part_inside_it(self):
+        entry = self.entry(minion_lifetime_ms=240000, minion_lifetime_source='summon duration')
+        plan, unbounded = proc_plan(NECROMANCER, entry), proc_plan(NECROMANCER, self.entry())
+        self.assertLess(plan.per_part, unbounded.per_part)
+        baseline = baseline_attempts(plan.chance_pct) * plan.attempt_ms + 3000
+        self.assertLessEqual(baseline + plan.per_part * plan.attempt_ms + 3000, 240000 - 5000)
+        _, [expectation, *_] = proc_scenario(NECROMANCER, entry)
+        self.assertIn('inside the 240000 ms the minion lives (summon duration)', expectation.rule)
+        for broken in ({'minion_lifetime_ms': 60000}, {'minion_lifetime_ms': 8000, 'minion_lifetime_source': 'x'},
+                       {'minion_lifetime_ms': 60000.0, 'minion_lifetime_source': 'x'}):
+            with self.subTest(broken=broken), self.assertRaises(ValueError):
+                proc_plan(NECROMANCER, self.entry(**broken))
+
+    def test_cumulative_minion_casts_count_triggered_casts_of_every_raised_minion(self):
+        from procs import event_steps
+        entry = self.entry(event_metric='owned_creature_total_cast_count', event_actor='minion', proc_spell=707014)
+        [step] = event_steps(entry)
+        self.assertEqual((step['metric'], step['spell'], step['entry'], step['cumulative']),
+                         ('owned_creature_total_cast_count', 707014, GHOUL, True))
+        self.assertNotIn('target', step)
+
+    def test_trigger_kinds_refuse_caster_auras(self):
+        entry = copy.deepcopy(necromancer_entry('triggers', CHOMP))
+        entry['caster_auras'] = copy.deepcopy(self.SUIT)
+        with self.assertRaises(ValueError):
+            checked_entry(entry)
+
+
 if __name__ == '__main__':
     unittest.main()
