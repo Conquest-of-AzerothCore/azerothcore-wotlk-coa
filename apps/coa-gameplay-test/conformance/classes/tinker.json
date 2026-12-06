@@ -11714,6 +11714,60 @@
     },
     {
       "kind": "metric_delta",
+      "spell": 653130,
+      "quote": "Add an Aether Augmentation to your gun for 1 hour,",
+      "gate_spell": 653130,
+      "setup_casts": [
+        653130
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653274,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Aether Augmentation: hits per Gatling Gun channel",
+      "variant": "arm_gatling",
+      "label_suffix": "arm_gatling",
+      "trigger_spell": 500213,
+      "learn": [
+        500213,
+        801384
+      ],
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 4,
+      "wait_ms": 3200,
+      "observe_source": "One Gatling Gun 500213 channel in the Mechsuit (4 hits of 500577, 500 ms amplitude over 2000 ms) with the augmentation on the gun: 4 hits of 653274 on the dummy, one per round (none without); owner ruling Q-tk-5 B (2026-12-06): Aether procs on each Gatling Gun round, like Piercing."
+    },
+    {
+      "kind": "metric_delta",
       "spell": 653234,
       "quote": "Add a Piercing Augmentation to your gun for 1 hour,",
       "gate_spell": 653234,
@@ -11880,6 +11934,60 @@
     },
     {
       "kind": "metric_delta",
+      "spell": 653242,
+      "quote": "Add a Magic Augmentation to your gun for 1 hour,",
+      "gate_spell": 653242,
+      "setup_casts": [
+        653242
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653276,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Magic Augmentation: no hit per Gatling Gun channel (Gatling rounds do not proc it, as live)",
+      "variant": "arm_gatling",
+      "label_suffix": "arm_gatling",
+      "trigger_spell": 500213,
+      "learn": [
+        500213,
+        801384
+      ],
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 0,
+      "wait_ms": 3200,
+      "observe_source": "One Gatling Gun 500213 channel in the Mechsuit (4 hits of 500577) with Magic on the gun: 0 hits of 653276 on the dummy, as on 8 live Gatling rounds; owner ruling Q-tk-5 B (2026-12-06) leaves Magic out of the per-round procs. In-run control of the Aether and Tracer entries: Scrap Shot and Auto Shot prove each shot (arm_scrap, arm_auto)."
+    },
+    {
+      "kind": "metric_delta",
       "spell": 653245,
       "quote": "Add a Tracer Augmentation to your gun for 1 hour,",
       "gate_spell": 653245,
@@ -11962,6 +12070,61 @@
       "after_at_least": 1,
       "wait_ms": 3000,
       "observe_source": "Auto Shot 75 at the dummy with Tracer on the gun: the mark 653247 reads at least 1 stack within 3 s (none without)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "Add a Tracer Augmentation to your gun for 1 hour,",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation: mark stacks per Gatling Gun channel",
+      "variant": "arm_gatling",
+      "label_suffix": "arm_gatling",
+      "trigger_spell": 500213,
+      "learn": [
+        500213,
+        801384
+      ],
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 4,
+      "wait_ms": 3200,
+      "observe_source": "One Gatling Gun channel in the Mechsuit (4 hits of 500577) with Tracer on the gun: the mark 653247 reads 4 stacks, one per round (stack cap 5; none without); owner ruling Q-tk-5 B (2026-12-06)."
     },
     {
       "kind": "metric_delta",
