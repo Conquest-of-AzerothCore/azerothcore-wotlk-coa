@@ -3196,61 +3196,6 @@
     },
     {
       "spell": 800752,
-      "name": "Primordial Salvos (Frost Salvo)",
-      "kind": "metric_delta",
-      "variant": "frost_salvo_sp",
-      "label_suffix": "frost_salvo_sp",
-      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
-      "trigger_spell": 804550,
-      "target": "dummy",
-      "dummy_distance": 10,
-      "weapon_set": "Glyphic",
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 800730,
-        "target": "dummy"
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          520090,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_auras": [
-        [
-          520090,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "before_expected": 0,
-      "expected": 1459.75,
-      "after_at_least": 1458.5,
-      "after_at_most": 1461,
-      "wait_ms": 1500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Frost Salvo 800730 at the target of every unleashed Glyph while 800752 is on the caster. 800730 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Frost Glyph set in both phases (the before arm unleashes it without 800752: 800730 reads 0) and 800752 learned in the after arm; done multiplier of 800730 1.110 (p10 diag). 823764 and 984954 on the caster. (115 + 0.06 x 20000) x 1.110 = 1459.65 at spell power 20000.",
-      "player_spell_power": 20000,
-      "gate_spell": 800752
-    },
-    {
-      "spell": 800752,
       "name": "Primordial Salvos (Flame Salvo)",
       "kind": "metric_delta",
       "variant": "flame_salvo",
@@ -3528,58 +3473,6 @@
       "void_on_cast_failure": true,
       "observe_source": "520107 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 94 (+1 = 95), Amplitude 1500 ms, spell_bonus_data dot 0.4 (rev_20260907_22): the payload script sets int(95 x 0.98743) = 93 and the tick (aura_amount, effect 0) is (93 + 0.4 x spell power) x 1.110. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. At spell power 0: 93 x 1.110 = 103.2.",
       "measure_actor": "dummy",
-      "gate_spell": 520099,
-      "setup_casts": [
-        520099
-      ],
-      "setup_cast_targets": [
-        "caster"
-      ],
-      "setup_only_after": true,
-      "setup_wait_ms": 1700,
-      "cast_power": 1480
-    },
-    {
-      "spell": 520107,
-      "name": "Glyphic Overload (Overloaded Flame periodic damage per tick at 20000 spell power)",
-      "kind": "metric_delta",
-      "variant": "flame_dot_sp",
-      "label_suffix": "flame_dot_sp",
-      "quote": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
-      "trigger_spell": 804550,
-      "target": "dummy",
-      "dummy_distance": 10,
-      "weapon_set": "Glyphic",
-      "metric": "aura_amount",
-      "fields": {
-        "spell": 520107,
-        "effect": 0
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_auras": [],
-      "before_expected": 0,
-      "expected": 8983.5,
-      "after_at_least": 8982.5,
-      "after_at_most": 8984.5,
-      "wait_ms": 1100,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "520107 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 94 (+1 = 95), Amplitude 1500 ms, spell_bonus_data dot 0.4 (rev_20260907_22): the payload script sets int(95 x 0.98743) = 93 and the tick (aura_amount, effect 0) is (93 + 0.4 x spell power) x 1.110. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. At spell power 20000: (93 + 8000) x 1.110 = 8983.2.",
-      "measure_actor": "dummy",
-      "player_spell_power": 20000,
       "gate_spell": 520099,
       "setup_casts": [
         520099
@@ -4156,48 +4049,6 @@
       "void_on_cast_failure": true,
       "observe_source": "525302 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 323 (+1 = 324), Amplitude 1000 ms, EffectRealPointsPerLevel 0 and BaseLevel 1 against level 60 per the tooltip; the tick is 324 x the done multiplier 1.110 (p03/p10 diag) = 359.6 at spell power 0, read on the dummy. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
       "measure_actor": "dummy"
-    },
-    {
-      "spell": 524952,
-      "name": "Manuscription (damage per tick at 20000 spell power)",
-      "kind": "metric_delta",
-      "variant": "dot_tick_sp",
-      "label_suffix": "dot_tick_sp",
-      "quote": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
-      "trigger_spell": 524952,
-      "target": "dummy",
-      "weapon_set": "Glyphic",
-      "metric": "aura_amount",
-      "fields": {
-        "spell": 525302,
-        "effect": 0
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "before_expected": 0,
-      "expected": 8795.75,
-      "after_at_least": 8795,
-      "after_at_most": 8796.5,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "cast_in_before": false,
-      "cast_power": 1480,
-      "void_on_cast_failure": true,
-      "observe_source": "Same read at spell power 20000 (the tooltip term $SP*0.38): (324 + 0.38 x 20000) x 1.110 = 8795.6. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
-      "measure_actor": "dummy",
-      "player_spell_power": 20000
     },
     {
       "spell": 524952,
@@ -10305,6 +10156,256 @@
       },
       "settle_ms": 1500,
       "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: the first cast summons the marker 51335 that runs 30 yd ahead; the second cast, Warp 500587 (the reactivation, SPELL_WARP of the temporary spell replacement) teleports the caster to the marker and casts 500495 there (Effect[0] SCHOOL_DAMAGE, BasePoints 30, die 2, 1.85 per level, radius index 15). Two casts per trial, the hit read on the dummy standing on the dagger path; control arm: no cast, no hit."
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Frost Salvo)",
+      "kind": "metric_delta",
+      "variant": "frost_salvo_sp",
+      "label_suffix": "frost_salvo_sp",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800730,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1459.75,
+      "after_at_least": 1458.5,
+      "after_at_most": 1461,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Frost Salvo 800730 at the target of every unleashed Glyph while 800752 is on the caster. 800730 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Frost Glyph set in both phases (the before arm unleashes it without 800752: 800730 reads 0) and 800752 learned in the after arm; done multiplier of 800730 1.110 (p10 diag). 823764 and 984954 on the caster. (115 + 0.06 x 20000) x 1.110 = 1459.65 at spell power 20000.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "gate_spell": 800752
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame periodic damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "flame_dot_sp",
+      "label_suffix": "flame_dot_sp",
+      "quote": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520107,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 8983.5,
+      "after_at_least": 8982.5,
+      "after_at_most": 8984.5,
+      "wait_ms": 1900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 94 (+1 = 95), Amplitude 1500 ms, spell_bonus_data dot 0.4 (rev_20260907_22): the payload script sets int(95 x 0.98743) = 93 and the tick (aura_amount, effect 0) is (93 + 0.4 x spell power) x 1.110. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. At spell power 20000: (93 + 8000) x 1.110 = 8983.2. Read as the dummy's spell_damage_total of 520107 (one periodic tick landed 1500 ms after the unleash, none yet at 3000 ms) so the verdict records the spell power the hit ran at.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "dot_tick_sp",
+      "label_suffix": "dot_tick_sp",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 525302,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 8795.75,
+      "after_at_least": 8795,
+      "after_at_most": 8796.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "Same read at spell power 20000 (the tooltip term $SP*0.38): (324 + 0.38 x 20000) x 1.110 = 8795.6. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster.  Read as the dummy's spell_damage_total of 525302 (one periodic tick landed 1000 ms after the cast, the second at 2000 ms) so the verdict records the spell power the hit ran at.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Thaumaturgy unleashes it too)",
+      "kind": "metric_delta",
+      "variant": "unleash_thaum",
+      "label_suffix": "unleash_thaum",
+      "quote": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520097
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 (Unleashed Flame Glyph) StackAmount 3, Effect[0] school damage, Effect[1] periodic damage; the Flame Glyph 520091 is set by the harness in the after arm only and consumed by the unleash. A real Thaumaturgy 804550 at the dummy: the Unleashed Flame Glyph 520097 reads 1 stack on the dummy 1100 ms after the cast, 0 in the control arm without a Glyph. 823764 and 984954 on the caster in both arms.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Thaumaturgy unleashes it too)",
+      "kind": "metric_delta",
+      "variant": "unleash_thaum",
+      "label_suffix": "unleash_thaum",
+      "quote": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 301.5,
+      "after_at_least": 300.5,
+      "after_at_most": 302.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520098 Effect[0] SCHOOL_DAMAGE BasePoints 275 (+1 = 276) scaled by the payload script to int(276 x 0.98743) = 272, times the caster done multiplier 1.110 = 301.9 (p03). A real Thaumaturgy 804550 at the dummy with Arcane Glyph 520092 set by the harness in the after arm; control without a Glyph reads 0."
     }
   ],
   "player_observations": [],
