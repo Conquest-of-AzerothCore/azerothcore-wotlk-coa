@@ -4773,6 +4773,52 @@
       "observe_source": "805305 Combat Symbiosis lasts 15 s or 20 attacks: ProcCharges is normalized to 20 (AscensionTinkerCombatSymbiosis.cpp:43-46). The grouped Tinker ally makes two Scrap Shot attacks after the cast; aura_charges of 805305 (caster-owned) reads 0 without the cast and 20 - 2 = 18 after. A triggered heal must not spend a charge: 17 or fewer is read before any defect call."
     },
     {
+      "spell": 805305,
+      "name": "Combat Symbiosis (the aura ends after 20 attacks of the ally)",
+      "kind": "metric_delta",
+      "variant": "charges_end",
+      "label_suffix": "charges_end",
+      "quote": "or 20 attacks.",
+      "trigger_spell": 805305,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_power": 1740,
+      "void_on_cast_failure": true,
+      "select_dummy": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805305,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 16000,
+      "after_auras": [
+        [
+          62531,
+          1,
+          "ally",
+          "ally"
+        ],
+        [
+          27995,
+          1,
+          "ally",
+          "ally"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_swings": {
+          "ms": 10000,
+          "source": "The ally swings at the dummy for 10000 ms after the cast of 805305 (15000 ms duration, DurationIndex 8). Control: 805305's own 20% haste on a 1900 ms weapon gives a 1583 ms swing, at most 7 swings per hand plus the opening one (16 or fewer). Treatment: Molten 62531 (+100% melee haste, no duration) and Unholy Frenzy 27995 (+100%, 20000 ms) set on the ally give a 396 ms swing, about 25 swings per hand."
+        }
+      },
+      "observe_source": "Combat Symbiosis 805305 has ProcCharges normalised to 20 (AscensionTinkerCombatSymbiosis.cpp NormalizeCombatSymbiosisCharges); spell_proc 805305 has ProcFlags 349524 (melee auto attacks included), HitMask 9283 and Charges 20 (rev_20260907_33, rev_20260910_15), and CheckDamage accepts any DIRECT_DAMAGE, SPELL_DIRECT_DAMAGE or DOT dealt by the holder to an enemy. The charges_per_attack entry reads 18 charges after two attacks. Both phases cast 805305 on the ally, which then swings at the dummy for 10000 ms; the aura (cast by the caster) is read 500 ms later, inside its 15000 ms duration. The control lands at most 16 swings: the aura holds (1). The treatment, with the ally hasted to about 25 swings per hand, lands 20 or more: the charges run out and the aura is gone (0)."
+    },
+    {
       "spell": 805306,
       "name": "Rejuvenating Gadget (Rejuvenating Gas restores 15% of the critical Zap! per tick)",
       "kind": "metric_delta",
