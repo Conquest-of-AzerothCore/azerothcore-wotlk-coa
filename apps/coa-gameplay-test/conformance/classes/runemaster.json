@@ -16261,6 +16261,128 @@
       ],
       "weapon_set": "Engravement",
       "gate_spell": 567233
+    },
+    {
+      "spell": 653210,
+      "name": "Weapon Engraving: Fire (additional applications do not refresh Firebrand)",
+      "kind": "metric_delta",
+      "variant": "no_refresh",
+      "label_suffix": "no_refresh",
+      "quote": "Additional applications do not refresh its duration.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653210
+      },
+      "before_expected": 0,
+      "expected": 1200,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Firebrand (Spell.dbc): DurationIndex 27 = 3000 ms, StackAmount 100. Fire Engraving 653211 held on the caster (phase aura), its proc roll forced to 100% (forced_roll on 653211, the spell-mod mutant fixture). Two real Runeblade casts 573447 (instant, one charge each) at the dummy, the second 1500 ms after the first: the first proc applies Firebrand, the second adds a stack with no duration refresh (aura_ascension_runemaster_fire_engraving: ModStackAmount and the old duration restored). Read 200 ms after the second cast, 1700-1900 ms after the first application: a refresh would read about 2800 ms remaining, no refresh about 1100-1300. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653211,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "forced_roll": {
+        "talent": 653211,
+        "forced_percent": 1000
+      },
+      "after_at_least": 800,
+      "after_at_most": 1600
+    },
+    {
+      "spell": 653210,
+      "name": "Weapon Engraving: Fire (additional applications add a stack)",
+      "kind": "metric_delta",
+      "variant": "stacks",
+      "label_suffix": "stacks",
+      "quote": "Additional applications do not refresh its duration.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653210
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Firebrand (Spell.dbc): DurationIndex 27 = 3000 ms, StackAmount 100. Fire Engraving 653211 held on the caster (phase aura), its proc roll forced to 100% (forced_roll on 653211, the spell-mod mutant fixture). Two real Runeblade casts 573447 (instant, one charge each) at the dummy, the second 1500 ms after the first: the first proc applies Firebrand, the second adds a stack with no duration refresh (aura_ascension_runemaster_fire_engraving: ModStackAmount and the old duration restored). Read 200 ms after the second cast, 1700-1900 ms after the first application: a refresh would read about 2800 ms remaining, no refresh about 1100-1300. 823764 and 984954 on the caster.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653211,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "delay_ms": 1500,
+          "target": "dummy"
+        }
+      ],
+      "forced_roll": {
+        "talent": 653211,
+        "forced_percent": 1000
+      },
+      "after_at_least": 2,
+      "after_at_most": 2
     }
   ],
   "player_observations": [],
