@@ -24451,6 +24451,246 @@
         "653273 behaviour_metric_delta mana_drain_rap"
       ],
       "arithmetic": "${$653244m1+$653244ppl1+$RAP*.1}: 653244 Effect[0] BasePoints 4 + 1 (DieSides 1) + 40 x RealPointsPerLevel 3.0 = 125 at level 60 (server DBC set 4e4ed9ba; the C0 read 125 is this part, without the RAP term the script adds), plus int(0.1 x RAP); mana_drain and mana_drain_rap read the drain at RAP 236 and 2236 as 0.70 x (125 + 23) and 0.70 x (125 + 223), the multiplier 0.70 being the step-0 slope of F-tk-4 (ADR 0006)"
+    },
+    {
+      "label": "92141 effect_value 801385e0 #1",
+      "checked_by": [
+        "801384 behaviour_metric_delta suit_armor"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "92141 effect_value 803329e0 #2",
+      "checked_by": [
+        "801384 behaviour_metric_delta suit_speed"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "505336 effect_value e1 #0",
+      "checked_by": [
+        "505336 behaviour_metric_delta summon_health"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "704111 effect_value e0 #0",
+      "checked_by": [
+        "704111 behaviour_metric_delta rap_int"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705781 effect_value e1 #0",
+      "checked_by": [
+        "705781 behaviour_metric_delta ranged_haste",
+        "705781 behaviour_metric_delta spell_haste",
+        "705781 behaviour_hit_ratio mech_damage",
+        "705781 behaviour_hit_ratio mech_control"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705782 effect_value e1 #0",
+      "checked_by": [
+        "705782 behaviour_metric_delta ranged_haste",
+        "705782 behaviour_metric_delta spell_haste",
+        "705782 behaviour_hit_ratio mech_damage",
+        "705782 behaviour_hit_ratio mech_control"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705786 effect_value 705787e0 #0",
+      "checked_by": [
+        "705786 behaviour_metric_delta pet_ap",
+        "705786 behaviour_metric_delta junker_held",
+        "705786 behaviour_metric_delta junker_gone"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705786 spell_duration 705787 #1",
+      "checked_by": [
+        "705786 behaviour_metric_delta junker_held",
+        "705786 behaviour_metric_delta junker_gone"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705802 effect_value e0 #0",
+      "checked_by": [
+        "705802 behaviour_metric_delta healing_int"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705825 effect_value e0 #0",
+      "checked_by": [
+        "705825 behaviour_metric_delta agility",
+        "705825 behaviour_metric_delta intellect"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705826 effect_value e0 #0",
+      "checked_by": [
+        "705826 behaviour_metric_delta agility",
+        "705826 behaviour_metric_delta intellect"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707254 effect_value e0 #0",
+      "checked_by": [
+        "707254 behaviour_hit_ratio armor_ignore",
+        "707254 behaviour_hit_ratio armor_ignore_cold"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707833 effect_value e0 #0",
+      "checked_by": [
+        "707833 behaviour_metric_delta rap_int"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "547209 effect_value 572053e0 #1",
+      "checked_by": [
+        "547209 behaviour_metric_delta armor_cut",
+        "547209 behaviour_metric_delta bomb_armor_held",
+        "547209 behaviour_metric_delta bomb_armor_gone"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "547209 spell_duration 572053 #2",
+      "checked_by": [
+        "547209 behaviour_metric_delta bomb_armor_held",
+        "547209 behaviour_metric_delta bomb_armor_gone"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "803802 effect_value 801256e0 #1",
+      "checked_by": [
+        "803802 behaviour_metric_delta beacon_armor"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805305 effect_value e0 #0",
+      "checked_by": [
+        "805305 behaviour_metric_delta ally_haste",
+        "805305 behaviour_metric_delta ally_spell_haste"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805305 aura_amount e0 #0",
+      "checked_by": [
+        "805305 behaviour_metric_delta ally_haste",
+        "805305 behaviour_metric_delta ally_spell_haste"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805308 effect_value 560774e0 #4",
+      "checked_by": [
+        "560774 behaviour_metric_delta depleting_speed",
+        "560774 behaviour_metric_delta depleting_held",
+        "560774 behaviour_metric_delta depleting_gone"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805308 spell_duration 560774 #5",
+      "checked_by": [
+        "560774 behaviour_metric_delta depleting_held",
+        "560774 behaviour_metric_delta depleting_gone"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "806631 effect_value 680999e0 #0",
+      "checked_by": [
+        "806631 behaviour_metric_delta suit_armor_more"
+      ],
+      "arithmetic": "lot L-STA: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "503534 effect_value #0",
+      "checked_by": [
+        "503534 proc_rate"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: ProcChance 40; rates 0.4016 / 0.3996; behaviour label ok x2"
+    },
+    {
+      "label": "524979 effect_value #0",
+      "checked_by": [
+        "524979 proc_rate"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: 801811 ProcChance 30; rates 0.2975 / 0.2978; behaviour label ok x2"
+    },
+    {
+      "label": "560785 effect_value #0",
+      "checked_by": [
+        "560785 proc_rate"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: ProcChance 25; 0.2488 / 0.2536; behaviour label ok x2"
+    },
+    {
+      "label": "705803 effect_value #0",
+      "checked_by": [
+        "705803 proc_rate"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: ProcChance 15; 0.1539 / 0.1584; behaviour label ok x2"
+    },
+    {
+      "label": "707239 effect_value #0",
+      "checked_by": [
+        "707239 proc_rate"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: ProcChance 50; 0.5105 / 0.5072; behaviour label ok x2"
+    },
+    {
+      "label": "707403 effect_value #0",
+      "checked_by": [
+        "707403 proc_rate"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: ProcChance 40; 0.3984 / 0.3927; behaviour label ok x2"
+    },
+    {
+      "label": "807499 effect_value #0",
+      "checked_by": [
+        "807499 proc_rate"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: ProcChance 20; 0.1998 / 0.1998; behaviour label ok x2"
+    },
+    {
+      "label": "653234 effect_value 653235e1 #2",
+      "checked_by": [
+        "653234 behaviour_metric_delta spell_pen"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: G-44: 653235 Effect[1] BasePoints -21, RealPointsPerLevel -0.25 from BaseLevel 10: -20 + int(50 x -0.25) = -32, penetration 32 measured by the shifted control (t3f3); behaviour label ok x2"
+    },
+    {
+      "label": "502564 effect_value e1 #1",
+      "checked_by": [
+        "502564 script_hit 801009 explosion"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: M-4-4: explosion 801009 takes BASE_POINT0 = the PERIODIC_DUMMY amount at tick 1; script_hit read means 548.9 / 552.25 vs model 549.2; behaviour label ok x2"
+    },
+    {
+      "label": "502564 aura_amount e1 #1",
+      "checked_by": [
+        "502564 script_hit 801009 explosion"
+      ],
+      "arithmetic": "designs-m6 table A, M-6-3: M-4-4: the C0 aura_amount read of the dummy carrier is replaced by the explosion script_hit, not a contradiction; behaviour label ok x2"
     }
+  ],
+  "weapon_school_hits": [
+    572888
   ]
 }
