@@ -2033,6 +2033,151 @@
       "expected": 51,
       "wait_ms": 3000,
       "observe_source": "Control arm under the same movement flag: Glyphic Ruin 801179 (2500 ms, InterruptFlags 11 with the movement bit) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (copy_share)",
+      "kind": "metric_delta",
+      "variant": "copy_share",
+      "label_suffix": "copy_share",
+      "quote": "causing your next instance of direct Magic damage within $d to deal $s1% of the damage dealt as Frost damage",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805381
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807825,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "tolerance": 0.005,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805381 Effect[0] aura 354 (EffectBasePoints 29 -> $s1 = 30) with the helper 807825 (Frost, Effect 2). With the marker 808089 on the caster, Elemental Burst 502838 is cast at the dummy without the sigil (before: 807825 total / 502838 total = 0) and after one sigil cast (increase of 807825 over the increase of 502838 = 0.30). Penetration 823764 on the caster.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502838,
+          "target": "dummy"
+        },
+        "increments": true
+      }
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (stun)",
+      "kind": "metric_delta",
+      "variant": "stun",
+      "label_suffix": "stun",
+      "quote": "causing your next instance of direct Magic damage within $d to stun a target enemy for $807824d.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805382
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "aura",
+      "fields": {
+        "spell": 807824,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805382 Effect[0] aura 42 trigger (Palm Sigil: Earth 807824, Effect 0 aura 12 stun, DurationIndex 35). Elemental Burst 502838 cast at the dummy without the sigil: no stun; after one sigil cast: stun 807824 on the dummy (read about 800 ms after the hit, inside its duration)."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (immunity)",
+      "kind": "metric_delta",
+      "variant": "immunity",
+      "label_suffix": "immunity",
+      "quote": "causing your next instance of direct Magic damage within $d to make you immune to movement impairing effects",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807013
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "aura",
+      "fields": {
+        "spell": 807826
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807013 Effect[0] aura 42 trigger 807826 (aura 147 mechanic immunity x2 and aura 31 speed) on the caster. Elemental Burst 502838 at the dummy without the sigil: 807826 absent; after one sigil cast: present (read about 800 ms after the hit)."
     }
   ],
   "player_observations": [],
