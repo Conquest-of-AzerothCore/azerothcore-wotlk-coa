@@ -3933,6 +3933,3209 @@
       "learn": [
         524952
       ]
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 500639 Palm Sigil: Water has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 500639 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 500639,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500639
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 500639 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500639
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 500639 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 500639 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 500639,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500639
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 500639 opens, so 500639 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 534807 Palm Sigil: Fire has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 534807 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 534807,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 534807
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 534807 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 534807
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 534807 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 534807 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 534807,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 534807
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 534807 opens, so 534807 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 807323 Palm Sigil: Arcane has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 807323 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 807323,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807323
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 807323 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807323
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 807323 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 807323 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 807323,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807323
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 807323 opens, so 807323 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 805381 Palm Sigil: Frost has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 805381 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 805381,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805381
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 805381 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805381
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 805381 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 805381 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 805381,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805381
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 805381 opens, so 805381 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 805382 Palm Sigil: Earth has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 805382 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 805382,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 805382
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 805382 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 805382
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 805382 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 805382 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 805382,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805382
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 805382 opens, so 805382 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (requires Runeshroud)",
+      "kind": "caster_aura_gate",
+      "quote": "Requires Runeshroud",
+      "observe_source": "Spell.dbc 807013 Palm Sigil: Wind has CasterAuraSpell 808089, the marker \"Runeshroud or Waveforged\" that SyncRuneshroudOrWaveforged (AscensionRunemasterTalents.cpp:55-57) mirrors from Runeshroud 500288; caster_aura_gate attempts 807013 without the marker (refused with SPELL_FAILED_CASTER_AURASTATE) and with it set (accepted)."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (usable while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "quote": "Usable while moving.",
+      "trigger_spell": 807013,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 807013
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms 807013 completed its 1500 ms cast while moving forward: its aura is on the caster."
+          }
+        ]
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807013
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 807013 CastingTimeIndex 16 = 1500 ms, InterruptFlags without the movement bit 0x01. moving_before_trigger forward is held while 807013 is cast with the marker 808089 on the caster, read 2000 ms later (past the cast time): cast_failure 0 (not 51 SPELL_FAILED_MOVING, not 40 SPELL_FAILED_INTERRUPTED). Paired with moving_cast_control."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (control: Glyphic Ruin refused while moving)",
+      "kind": "metric_delta",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "quote": "Usable while moving.",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "observe_source": "Control arm for moving_cast under the same movement flag: Glyphic Ruin 801179 (CastingTimeIndex 19 = 2500 ms, InterruptFlags 11 with bit 0x01 SPELL_INTERRUPT_FLAG_MOVEMENT set; Spell.dbc) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (castable inside a real Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "real_runeshroud",
+      "label_suffix": "real_runeshroud",
+      "quote": "Requires Runeshroud",
+      "trigger_spell": 807013,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500288
+      ],
+      "setup_wait_ms": 1500,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807013
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runeshroud 500288 is cast for real on the caster (setup cast, no fixture aura): the marker 808089 comes from SyncRuneshroudOrWaveforged and the gate of 807013 opens, so 807013 completes its cast and its aura is on the caster (0 before the cast, 1 after). Paired with the caster_aura_gate refusal without the marker."
+    },
+    {
+      "spell": 807828,
+      "name": "Cinderwake (does not break stealth)",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Does not break stealth.",
+      "state_aura": 500288,
+      "control_spell": 520229,
+      "kept": true,
+      "observe_source": "807828 AttributesEx bit 0x20 (SPELL_ATTR1_ALLOW_WHILE_STEALTHED), Spell.dbc. Runeshroud 500288 (aura 16 stealth, aura 36 form 30, AuraInterruptFlags 16922631 with the cast bit) is the state; the control Granite Resolve 520229 (self cast, AttributesEx 0) ends it, the tested spell leaves it."
+    },
+    {
+      "spell": 500287,
+      "name": "Warpdagger (does not break stealth)",
+      "kind": "cast_state",
+      "variant": "kept",
+      "quote": "Usable while stealthed.",
+      "state_aura": 500288,
+      "control_spell": 520229,
+      "kept": true,
+      "observe_source": "500287 AttributesEx bit 0x20 (SPELL_ATTR1_ALLOW_WHILE_STEALTHED), Spell.dbc. Runeshroud 500288 (aura 16 stealth, aura 36 form 30, AuraInterruptFlags 16922631 with the cast bit) is the state; the control Granite Resolve 520229 (self cast, AttributesEx 0) ends it, the tested spell leaves it."
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (does not break stealth)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept",
+      "label_suffix": "stealth_kept",
+      "quote": "Does not break stealth.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "trigger_spell": 807822,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500288
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "807822 AttributesEx bit 0x20 (SPELL_ATTR1_ALLOW_WHILE_STEALTHED), Spell.dbc. Runeshroud 500288 is set on the caster before the cast; after a real cast of 807822 at the dummy it must still be on the caster (1). Control stealth_kept_control: Primordial Blast ends it."
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (control: Primordial Blast ends Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept_control",
+      "label_suffix": "stealth_kept_control",
+      "quote": "Does not break stealth.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "trigger_spell": 800732,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500288
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm: Primordial Blast 800732 (AttributesEx 0) cast at the dummy under the same Runeshroud fixture removes it (AURA_INTERRUPT_FLAG_CAST)."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (does not break stealth)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept",
+      "label_suffix": "stealth_kept",
+      "quote": "Does not break stealth.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "trigger_spell": 807823,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500288
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "807823 AttributesEx bit 0x20 (SPELL_ATTR1_ALLOW_WHILE_STEALTHED), Spell.dbc. Runeshroud 500288 is set on the caster before the cast; after a real cast of 807823 at the dummy it must still be on the caster (1). Control stealth_kept_control: Primordial Blast ends it."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (control: Primordial Blast ends Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "stealth_kept_control",
+      "label_suffix": "stealth_kept_control",
+      "quote": "Does not break stealth.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "trigger_spell": 800732,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 500288
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control arm: Primordial Blast 800732 (AttributesEx 0) cast at the dummy under the same Runeshroud fixture removes it (AURA_INTERRUPT_FLAG_CAST)."
+    },
+    {
+      "spell": 520229,
+      "name": "Granite Resolve (usable while stunned)",
+      "kind": "cast_state",
+      "quote": "Usable while stunned.",
+      "state_aura": 56,
+      "control_spell": 500270,
+      "blocked_result": 108,
+      "observe_source": "520229 AttributesEx5 = 8 (SPELL_ATTR5_ALLOW_WHILE_STUNNED), Spell.dbc; control Echo Rune 500270 has AttributesEx5 = 0 (self cast). Fixture stun 56 applied by the dummy: the control is refused with SPELL_FAILED_STUNNED (108), the stun stays, 520229 goes through (0)."
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune (requires a Frozen target)",
+      "kind": "cast_gate",
+      "variant": "frozen_gate",
+      "quote": "Requires Frozen Target",
+      "dummy_distance": 8,
+      "observe_source": "524930 TargetAuraState 4 (AURA_STATE_FROZEN), Spell.dbc: attempted at an unfrozen dummy it must be refused with SPELL_FAILED_TARGET_AURASTATE (111), at a dummy frozen by Frost Nova 122 it must go through."
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (requires a Frozen target)",
+      "kind": "cast_gate",
+      "variant": "frozen_gate",
+      "quote": "Requires Frozen Target",
+      "dummy_distance": 8,
+      "observe_source": "804060 TargetAuraState 4 (AURA_STATE_FROZEN), Spell.dbc: attempted at an unfrozen dummy it must be refused with SPELL_FAILED_TARGET_AURASTATE (111), at a dummy frozen by Frost Nova 122 it must go through."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts for $d.",
+      "expected_ms": 6000,
+      "applied_aura": 534807,
+      "target": "caster",
+      "cast_spell": 534807,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "observe_source": "534807 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture.",
+      "read_after_ms": 1600
+    },
+    {
+      "spell": 807828,
+      "name": "Cinderwake (lasts 10 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Incinerate the ground beneath you periodically with fire for $d.",
+      "expected_ms": 10000,
+      "applied_aura": 807828,
+      "target": "caster",
+      "cast_spell": 807828,
+      "cast_target": "caster",
+      "caster_auras": [
+        500288
+      ],
+      "observe_source": "807828 DurationIndex 1 = 10000 ms ($d), Effect[0] aura 23 periodic trigger every 1000 ms; Runeshroud 500288 (Stances form 30) is the caster fixture."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (enemies sped up for 2 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "distracting all enemies and increasing their movement speed by $s2% for $d.",
+      "expected_ms": 2000,
+      "applied_aura": 807823,
+      "target": "dummy",
+      "cast_spell": 807823,
+      "cast_target": "dummy",
+      "caster_auras": [
+        500288,
+        823764
+      ],
+      "observe_source": "807823 DurationIndex 39 = 2000 ms ($d), Effect[1] aura 31 on TARGET_DEST_TARGET_ANY area enemies radius index 13; Runeshroud 500288 form fixture, penetration 823764 removes the resist roll.",
+      "dummy_distance": 5
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (freezes a creature for 40 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Blast an enemy with frost magic, freezing them in place for $d (8 sec vs players).",
+      "expected_ms": 40000,
+      "applied_aura": 807822,
+      "target": "dummy",
+      "cast_spell": 807822,
+      "cast_target": "dummy",
+      "caster_auras": [
+        500288,
+        823764
+      ],
+      "observe_source": "807822 DurationIndex 64 = 40000 ms ($d), Effect[0] aura 26 MOD_ROOT; Runeshroud 500288 form fixture, penetration 823764 removes the resist roll. The 8 sec vs players half is read by player_duration.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (8 sec duration vs enemy player)",
+      "kind": "metric_delta",
+      "variant": "player_duration",
+      "label_suffix": "player_duration",
+      "quote": "Blast an enemy with frost magic, freezing them in place for $d (8 sec vs players).",
+      "trigger_spell": 807822,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "measure_actor": "enemy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807822,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7400,
+      "expiry_wait_ms": 1100,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7200,
+          7650
+        ],
+        "expired": [
+          8300,
+          8850
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807822 tooltip states (8 sec vs players); DurationIndex 64 = 40000 ms on a creature. Cast at an enemy player (race 2, instant): reads 0 before, 1 at [7200, 7650] ms and 0 at [8300, 8850] ms in game time (Cultist 560109 player_duration shape)."
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (only one enemy at a time)",
+      "kind": "metric_delta",
+      "variant": "single_target_enemy",
+      "label_suffix": "single_target_enemy",
+      "quote": "Can only affect 1 enemy at a time.",
+      "trigger_spell": 807822,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "setup_target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        807822
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807822,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807822 AttributesEx5 0x20 (SPELL_ATTR5_SINGLE_TARGET_SPELL): Cryobrand is cast on the dummy (aura 1, read before), then on an enemy player; the dummy loses the aura (0). The single_target kind cannot set the Runeshroud form a hostile cast needs, so the two targets are a dummy and an enemy player."
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (damage ends the freeze)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        807822
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 800732,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Primordial Blast 800732 landed on the dummy."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807822,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807822 AuraInterruptFlags 4718592 (damage bits), Spell.dbc: with Cryobrand cast on the dummy (aura 1, read before) a Primordial Blast 800732 landing on it removes the aura (0)."
+    },
+    {
+      "spell": 500288,
+      "name": "Runeshroud (cannot be used in combat)",
+      "kind": "cast_condition",
+      "variant": "out_of_combat",
+      "quote": "Cannot be used while in combat.",
+      "condition": "out_of_combat",
+      "blocked_result": 1,
+      "observe_source": "500288 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (0x10000000, Spell.dbc): cast_condition out_of_combat casts it out of combat (cast_failure 0), engages the dummy and attempts it again expecting SPELL_FAILED_AFFECTING_COMBAT (1)."
+    },
+    {
+      "spell": 705563,
+      "name": "Shroudwalker (Warpdagger has no cooldown inside Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "no_cooldown",
+      "label_suffix": "no_cooldown",
+      "quote": "Your Warpdagger now incurs no cooldown if used while your Runeshroud is active.",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500287
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warpdagger 500287 RecoveryTime 30000 ms; Shroudwalker 705563 is learned before one Warpdagger cast (AscensionRunemasterTravel.cpp:249-253 removes the cooldown when Shroudwalker and Runeshroud are on the caster). cooldown_ms of 500287 is read 500 ms after the cast: 0 inside Runeshroud, about 29500 (+-1500) without it (control). Warp ready 500289 on the caster confirms the cast went through. A second cast would be the reactivation, so each arm casts once."
+    },
+    {
+      "spell": 705563,
+      "name": "Shroudwalker (control: Warpdagger keeps its cooldown outside Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "cooldown_outside",
+      "label_suffix": "cooldown_outside",
+      "quote": "Your Warpdagger now incurs no cooldown if used while your Runeshroud is active.",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500287
+      },
+      "before_expected": 0,
+      "expected": 29500,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warpdagger 500287 RecoveryTime 30000 ms; Shroudwalker 705563 is learned before one Warpdagger cast (AscensionRunemasterTravel.cpp:249-253 removes the cooldown when Shroudwalker and Runeshroud are on the caster). cooldown_ms of 500287 is read 500 ms after the cast: 0 inside Runeshroud, about 29500 (+-1500) without it (control). Warp ready 500289 on the caster confirms the cast went through. A second cast would be the reactivation, so each arm casts once."
+    },
+    {
+      "spell": 500288,
+      "name": "Runeshroud (Warpdagger has no cooldown while active, with Shroudwalker)",
+      "kind": "metric_delta",
+      "variant": "no_cooldown_shroudwalker",
+      "label_suffix": "no_cooldown_shroudwalker",
+      "quote": "$?s705563[ While active, Warpdagger has no cooldown.][]",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500287
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warpdagger 500287 RecoveryTime 30000 ms; Shroudwalker 705563 is learned before one Warpdagger cast (AscensionRunemasterTravel.cpp:249-253 removes the cooldown when Shroudwalker and Runeshroud are on the caster). cooldown_ms of 500287 is read 500 ms after the cast: 0 inside Runeshroud, about 29500 (+-1500) without it (control). Warp ready 500289 on the caster confirms the cast went through. A second cast would be the reactivation, so each arm casts once."
+    },
+    {
+      "spell": 500288,
+      "name": "Runeshroud (control: no Runeshroud, Warpdagger keeps its cooldown)",
+      "kind": "metric_delta",
+      "variant": "cooldown_outside_shroudwalker",
+      "label_suffix": "cooldown_outside_shroudwalker",
+      "quote": "$?s705563[ While active, Warpdagger has no cooldown.][]",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500287
+      },
+      "before_expected": 0,
+      "expected": 29500,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warpdagger 500287 RecoveryTime 30000 ms; Shroudwalker 705563 is learned before one Warpdagger cast (AscensionRunemasterTravel.cpp:249-253 removes the cooldown when Shroudwalker and Runeshroud are on the caster). cooldown_ms of 500287 is read 500 ms after the cast: 0 inside Runeshroud, about 29500 (+-1500) without it (control). Warp ready 500289 on the caster confirms the cast went through. A second cast would be the reactivation, so each arm casts once."
+    },
+    {
+      "spell": 500250,
+      "name": "Ley Walker (casting Warpdagger removes root)",
+      "kind": "metric_delta",
+      "variant": "removes_root",
+      "label_suffix": "removes_root",
+      "quote": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+      "trigger_spell": 500287,
+      "gate_spell": 500250,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 122
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 122 (root fixture) on the caster, Warpdagger is cast once with 500250 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
+    },
+    {
+      "spell": 500250,
+      "name": "Ley Walker (control: without it the root stays)",
+      "kind": "metric_delta",
+      "variant": "removes_root_control",
+      "label_suffix": "removes_root_control",
+      "quote": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 122
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 122 (root fixture) on the caster, Warpdagger is cast once with 705563 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
+    },
+    {
+      "spell": 500250,
+      "name": "Ley Walker (casting Warpdagger removes snare)",
+      "kind": "metric_delta",
+      "variant": "removes_snare",
+      "label_suffix": "removes_snare",
+      "quote": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+      "trigger_spell": 500287,
+      "gate_spell": 500250,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          116,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 116 (snare fixture) on the caster, Warpdagger is cast once with 500250 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
+    },
+    {
+      "spell": 500250,
+      "name": "Ley Walker (control: without it the snare stays)",
+      "kind": "metric_delta",
+      "variant": "removes_snare_control",
+      "label_suffix": "removes_snare_control",
+      "quote": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          116,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 116 (snare fixture) on the caster, Warpdagger is cast once with 705563 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
+    },
+    {
+      "spell": 520269,
+      "kind": "metric_delta",
+      "quote": "Usable while moving.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "cast_failure",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "name": "Leyfeed (usable while moving)",
+      "variant": "moving_cast",
+      "label_suffix": "moving_cast",
+      "trigger_spell": 520269,
+      "cast_in_before": false,
+      "fields": {
+        "spell": 520269
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 1800,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 1459
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Confirms Leyfeed 520269 completed its 1000 ms cast while moving: the stolen Arcane Intellect 1459 is gone from the dummy."
+          }
+        ]
+      },
+      "observe_source": "Spell.dbc 520269 CastingTimeIndex 4 = 1000 ms, InterruptFlags 2 (movement bit 0x01 clear). moving_before_trigger forward is held while Leyfeed is cast at a dummy that carries Arcane Intellect 1459 (a magic buff to steal), read 1800 ms later: cast_failure 0, not 51."
+    },
+    {
+      "spell": 520269,
+      "kind": "metric_delta",
+      "quote": "Usable while moving.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "moving_before_trigger": {
+        "flag": "forward"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          1459,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "metric": "cast_failure",
+      "tolerance": 0,
+      "expire_ms": 500,
+      "name": "Leyfeed (control: Glyphic Ruin refused while moving)",
+      "variant": "moving_cast_control",
+      "label_suffix": "moving_cast_control",
+      "trigger_spell": 801179,
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 51,
+      "expected": 51,
+      "wait_ms": 3000,
+      "observe_source": "Control arm under the same movement flag: Glyphic Ruin 801179 (2500 ms, InterruptFlags 11 with the movement bit) is refused with SPELL_FAILED_MOVING (51)."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (copy_share)",
+      "kind": "metric_delta",
+      "variant": "copy_share",
+      "label_suffix": "copy_share",
+      "quote": "causing your next instance of direct Magic damage within $d to deal $s1% of the damage dealt as Frost damage",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805381
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807825,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "tolerance": 0.005,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805381 Effect[0] aura 354 (EffectBasePoints 29 -> $s1 = 30) with the helper 807825 (Frost, Effect 2). With the marker 808089 on the caster, Elemental Burst 502838 is cast at the dummy without the sigil (before: 807825 total / 502838 total = 0) and after one sigil cast (increase of 807825 over the increase of 502838 = 0.30). Penetration 823764 on the caster.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502838,
+          "target": "dummy"
+        },
+        "increments": true
+      }
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (stun)",
+      "kind": "metric_delta",
+      "variant": "stun",
+      "label_suffix": "stun",
+      "quote": "causing your next instance of direct Magic damage within $d to stun a target enemy for $807824d.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805382
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "aura",
+      "fields": {
+        "spell": 807824,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805382 Effect[0] aura 42 trigger (Palm Sigil: Earth 807824, Effect 0 aura 12 stun, DurationIndex 35). Elemental Burst 502838 cast at the dummy without the sigil: no stun; after one sigil cast: stun 807824 on the dummy (read about 800 ms after the hit, inside its duration)."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (immunity)",
+      "kind": "metric_delta",
+      "variant": "immunity",
+      "label_suffix": "immunity",
+      "quote": "causing your next instance of direct Magic damage within $d to make you immune to movement impairing effects",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807013
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "aura",
+      "fields": {
+        "spell": 807826
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807013 Effect[0] aura 42 trigger 807826 (aura 147 mechanic immunity x2 and aura 31 speed) on the caster. Elemental Burst 502838 at the dummy without the sigil: 807826 absent; after one sigil cast: present (read about 800 ms after the hit)."
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 500639,
+      "target": "caster",
+      "cast_spell": 500639,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "500639 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 805381,
+      "target": "caster",
+      "cast_spell": 805381,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "805381 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 805382,
+      "target": "caster",
+      "cast_spell": 805382,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "805382 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 807013,
+      "target": "caster",
+      "cast_spell": 807013,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "807013 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 807323,
+      "target": "caster",
+      "cast_spell": 807323,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "807323 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (dot_share)",
+      "kind": "metric_delta",
+      "variant": "dot_share",
+      "label_suffix": "dot_share",
+      "quote": "causing your next instance of direct Magic damage within $d to deal an additional $s1% of the damage dealt as Arcane damage every $807819t1 sec for $807819d",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807323
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807819,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.4,
+      "tolerance": 0.02,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807323 Effect[0] aura 354 (EffectBasePoints 9 -> $s1 = 10) with the helper 807819 (aura 3 periodic damage every 3000 ms, DurationIndex 29 = 12000 ms: four ticks). Elemental Burst 502838 at the dummy without the sigil: 807819 total / 502838 total = 0; after one sigil cast: the ticks read 14000 ms after the hit total 4 x 10% = 0.40 of the hit.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502838,
+          "target": "dummy"
+        },
+        "increments": true
+      }
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (the damage ticks every 3 sec)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $807819t1 sec",
+      "amplitude": [
+        807819,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 807819,
+      "on": "dummy",
+      "trigger_spell": 502838,
+      "trigger_target": "dummy",
+      "learn": [
+        807323,
+        502838
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ],
+        [
+          808089,
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        {
+          "actor": "caster",
+          "spell": 807323,
+          "target": "caster",
+          "wait_ms": 1700
+        }
+      ],
+      "window_ms": 15000,
+      "poll_ms": 10,
+      "observe_source": "807819 Effect[0] aura 3 PERIODIC_DAMAGE, EffectAmplitude 3000 ms, DurationIndex 29 (12000 ms). Palm Sigil: Arcane 807323 is cast for real with the marker 808089, then Elemental Burst 502838 at the dummy; the ticks of 807819 on the dummy are read as game-time events."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (one_charge)",
+      "kind": "metric_delta",
+      "variant": "one_charge",
+      "label_suffix": "one_charge",
+      "quote": "causing your next instance of direct Magic damage within $d to deal $s1% of the damage dealt as Frost damage",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805381,
+        502838
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2300,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807825,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "W1 (one charge): the sigil 805381 is cast, then two Elemental Burst 502838 hits land on the dummy (the setup Burst and the trigger Burst, 2300 ms apart, inside the 6000 ms window). The helper 807825 hits the dummy exactly once over the two Bursts (before, with one Burst and no sigil: 0)."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (one_charge)",
+      "kind": "metric_delta",
+      "variant": "one_charge",
+      "label_suffix": "one_charge",
+      "quote": "causing your next instance of direct Magic damage within $d to stun a target enemy for $807824d.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805382,
+        502838
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2300,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807824
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "W1 (one charge): the sigil 805382 is cast, then two Elemental Burst 502838 hits land on the dummy 2300 ms apart inside the 6000 ms window. The stun 807824 is cast exactly once (before, one Burst and no sigil: 0)."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (periodic_kept)",
+      "kind": "metric_delta",
+      "variant": "periodic_kept",
+      "label_suffix": "periodic_kept",
+      "quote": "causing your next instance of direct Magic damage within $d to deal $s1% of the damage dealt as Frost damage",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        589,
+        805381
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 3500,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807825,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "tolerance": 0.005,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "W7 (periodic damage does not consume): Shadow Word: Pain 589 is applied to the dummy first, its ticks land while the sigil 805381 is up (589 applied 3500 ms before the sigil cast; ticks every 3000 ms), then Elemental Burst 502838: the helper 807825 still copies 30% of the Burst (a consumed sigil would read 0).",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502838,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 589,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 1,
+            "source": "Confirms the periodic damage landed while the sigil was up: Shadow Word: Pain 589 (ticks every 3000 ms from its cast) shows 2 to 4 ticks on the dummy when the Burst has landed, the first of them (6 sec after the cast) 1500 ms after the sigil is on."
+          }
+        ]
+      }
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune (affected enemies are considered Frozen)",
+      "kind": "metric_delta",
+      "variant": "considered_frozen",
+      "label_suffix": "considered_frozen",
+      "quote": "Affected enemies are considered Frozen.",
+      "trigger_spell": 804060,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        122,
+        2136,
+        524930
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 3000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804060
+      },
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 (the fixture that makes the first target Frozen) is gone from the dummy when the gated cast is attempted: the rune, not the nova, is what keeps the state."
+          }
+        ]
+      },
+      "observe_source": "Ice Rune 524930 Effect[1] aura 271 with EffectMechanic 13 (freeze). Frost Nova 122 (8000 ms) freezes the dummy at 0 sec (the fixture Ice Rune itself requires), Ice Rune (4000 ms) is cast at 6000 ms, and the Frozen-gated Permafrost Rune 804060 (TargetAuraState 4) is attempted at 9000 ms, after the nova ended and inside the rune: cast_failure 0, against 111 (SPELL_FAILED_TARGET_AURASTATE) before any setup. Paired with considered_frozen_control. A filler Fire Blast 2136 takes the 3000 ms step between them."
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune (control: the nova alone is gone after the damage)",
+      "kind": "metric_delta",
+      "variant": "considered_frozen_control",
+      "label_suffix": "considered_frozen_control",
+      "quote": "Affected enemies are considered Frozen.",
+      "trigger_spell": 804060,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        122,
+        2136,
+        2136
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 3000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804060
+      },
+      "before_expected": 111,
+      "expected": 111,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 (the fixture that makes the first target Frozen) is gone from the dummy when the gated cast is attempted: the rune, not the nova, is what keeps the state."
+          }
+        ]
+      },
+      "observe_source": "Control of considered_frozen: the same Frost Nova and two Fire Blast fillers without the Ice Rune cast: Permafrost Rune 804060 attempted at 9000 ms is refused with 111, so the Frozen state of the treatment arm comes from Ice Rune."
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (affected enemies are considered Frozen)",
+      "kind": "metric_delta",
+      "variant": "considered_frozen",
+      "label_suffix": "considered_frozen",
+      "quote": "Affected enemies are considered Frozen.",
+      "trigger_spell": 524930,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        122,
+        804060
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 6000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 (the fixture that makes the first target Frozen) is gone from the dummy when the gated cast is attempted: the rune, not the nova, is what keeps the state."
+          }
+        ]
+      },
+      "observe_source": "Permafrost Rune 804060 Effect[1] aura 12 with EffectMechanic 13 (freeze), DurationIndex 64 = 40000 ms. Frost Nova 122 (8000 ms) freezes the dummy, Permafrost is cast 6000 ms later, and the Frozen-gated Ice Rune 524930 is attempted at 12000 ms, after the nova ended: cast_failure 0, against 111 before any setup. Paired with considered_frozen_control."
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (control: the nova alone is gone after 12 sec)",
+      "kind": "metric_delta",
+      "variant": "considered_frozen_control",
+      "label_suffix": "considered_frozen_control",
+      "quote": "Affected enemies are considered Frozen.",
+      "trigger_spell": 524930,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        122,
+        2136
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 6000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 111,
+      "expected": 111,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 (the fixture that makes the first target Frozen) is gone from the dummy when the gated cast is attempted: the rune, not the nova, is what keeps the state."
+          }
+        ]
+      },
+      "observe_source": "Control of considered_frozen: Frost Nova and an instant Fire Blast (it breaks the nova root at 6000 ms) without Permafrost: Ice Rune 524930 attempted at 12000 ms is refused with 111."
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (damage taken ends the effect)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage taken will end the effect.",
+      "trigger_spell": 2136,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        122,
+        804060
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 2136,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the instant Fire Blast 2136 landed on the dummy."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 804060,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804060 has no AuraInterruptFlags in Spell.dbc. Frost Nova 122 freezes the dummy (the gate), Permafrost Rune 804060 is cast (aura 1 read), then an instant Fire Blast 2136 lands: the tooltip says damage ends the effect (0 expected). Observation only, no server change in a lot (fix note 03)."
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (explodes after its delay)",
+      "kind": "event_delay",
+      "variant": "delay",
+      "label_suffix": "delay",
+      "quote": "explodes after $/1000;T1 sec",
+      "observe_spell": 805730,
+      "expected_ms": 1000,
+      "trials": 3,
+      "observe_source": "807842 CastingTimeIndex 206 = 1250 ms, Effect[0] 27 persistent area aura 23 with EffectAmplitude 1000 and EffectTriggerSpell 805730. The rune is placed when the cast ends and explodes one amplitude later: 1000 ms from the end of the cast (the cast packet stamped at the spell go) to the cast of 805730 (measured 975-993 ms in prove p22)."
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (damage taken interrupts the freeze)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 2136,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        807842
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 3300,
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 2136,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the instant Fire Blast 2136 landed on the dummy."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805730,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805730 (the freeze of the Glacial Rune explosion, aura 26) carries AuraInterruptFlags 4718592 without a damage bit. The rune is cast at the dummy and has exploded (aura 1 read), then an instant Fire Blast 2136 lands: the tooltip says damage may interrupt the effect (0 expected)."
+    },
+    {
+      "spell": 804674,
+      "name": "Scrying Orb (lasts 60 sec)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Conjure a Scrying Orb for $d",
+      "trigger_spell": 804674,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50038
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 62000,
+      "expiry_wait_ms": 4200,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          62000,
+          68000
+        ],
+        "expired": [
+          62000,
+          68000
+        ]
+      },
+      "observe_source": "804674 DurationIndex 3 = 60000 ms ($d), Effect[0] 28 summon of creature 50038, CastingTimeIndex 6 = 5000 ms. The caster-owned orb count reads 1 at 57 sec after the summon and 0 at 61.2 sec: the end (65000 ms after the cast start) lies inside the G-19 band 62000..68000 ms."
+    },
+    {
+      "spell": 560316,
+      "name": "Homebound Runestone (lasts 2 min)",
+      "kind": "metric_delta",
+      "variant": "lasts",
+      "label_suffix": "lasts",
+      "quote": "Create a Homebound Runestone for $d",
+      "trigger_spell": 560316,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50058
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 119000,
+      "expiry_wait_ms": 8400,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "game_time": {
+        "after": [
+          119000,
+          131000
+        ],
+        "expired": [
+          119000,
+          131000
+        ]
+      },
+      "observe_source": "560316 DurationIndex 4 = 120000 ms ($d), Effect[0] 28 summon of creature 50058, CastingTimeIndex 6 = 5000 ms. The caster-owned runestone count reads 1 at 114 sec after the summon and 0 at 122.4 sec: the end (125000 ms after the cast start) lies inside the G-19 band 119000..131000 ms."
+    },
+    {
+      "spell": 500287,
+      "kind": "metric_delta",
+      "quote": "Toss an enchanted dagger forward in a line.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_only_after": true,
+      "name": "Warpdagger (the dagger appears)",
+      "variant": "dagger",
+      "label_suffix": "dagger",
+      "trigger_spell": 500287,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 51335
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: StartTravel summons the marker 51335 owned by the caster, which runs to the point 30 yd ahead (GetFirstCollisionPosition(30, 0), the ToolTip \"Throw a magical dagger forward 30 yds\"); Warp 500587 (the reactivation) teleports the caster to the marker. The caster-owned count of creature 51335 reads 0 before the cast and 1 800 ms after it."
+    },
+    {
+      "spell": 500287,
+      "kind": "metric_delta",
+      "quote": "Toss an enchanted dagger forward in a line.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Warpdagger (the dagger lies 30 yd ahead on x)",
+      "variant": "ahead_x",
+      "label_suffix": "ahead_x",
+      "trigger_spell": 500587,
+      "setup_casts": [
+        500287
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "cast_in_before": false,
+      "setup_wait_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -8949.95,
+      "expected": -8919.95,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: StartTravel summons the marker 51335 owned by the caster, which runs to the point 30 yd ahead (GetFirstCollisionPosition(30, 0), the ToolTip \"Throw a magical dagger forward 30 yds\"); Warp 500587 (the reactivation) teleports the caster to the marker. The caster stands at the scenario location (x -8949.95, y -132.493, facing +x); after the throw and the reactivation 1700 ms later its position_x reads -8919.95 (30 yd along x, none along y), inside 0.5 yd."
+    },
+    {
+      "spell": 500287,
+      "kind": "metric_delta",
+      "quote": "Toss an enchanted dagger forward in a line.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Warpdagger (the dagger lies 30 yd ahead on y)",
+      "variant": "ahead_y",
+      "label_suffix": "ahead_y",
+      "trigger_spell": 500587,
+      "setup_casts": [
+        500287
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "cast_in_before": false,
+      "setup_wait_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "position_y",
+      "fields": {},
+      "before_expected": -132.493,
+      "expected": -132.493,
+      "tolerance": 0.5,
+      "wait_ms": 1500,
+      "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: StartTravel summons the marker 51335 owned by the caster, which runs to the point 30 yd ahead (GetFirstCollisionPosition(30, 0), the ToolTip \"Throw a magical dagger forward 30 yds\"); Warp 500587 (the reactivation) teleports the caster to the marker. The caster stands at the scenario location (x -8949.95, y -132.493, facing +x); after the throw and the reactivation 1700 ms later its position_y reads -132.493 (30 yd along x, none along y), inside 0.5 yd."
+    },
+    {
+      "spell": 500270,
+      "name": "Echo Rune (heal on reactivation)",
+      "kind": "script_hit",
+      "variant": "echo_heal",
+      "label_suffix": "echo_heal",
+      "quote": "At the end of the duration or upon reactivation, warp back to the marked location and heal for ${$500272m1+$500272ppl1+$AP*1.5} health.",
+      "hit_spell": 500272,
+      "hit_effect": 0,
+      "receiver": "caster",
+      "trials": 8,
+      "minimum_hits": 6,
+      "casts": [
+        [
+          500270,
+          "caster"
+        ],
+        [
+          500272,
+          "caster"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1000,
+      "caster_health_pct": 10,
+      "settle_ms": 1500,
+      "observe_source": "Echo Rune 500270 Effect[0] 28 summon of the marker 50063 (AscensionRunemasterTravel.cpp StartTravel); the reactivation is Echo 500272 (the temporary replacement spell, Effect[0] 10 HEAL EffectBasePoints 249 + 15 per level, the AP term 1.5 of the tooltip). Two casts per trial 1600 ms apart with the caster at 10% health, the heal read on the caster; control arm: no cast, no heal."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (enemies sped up by 20% for 2 sec)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "distracting all enemies and increasing their movement speed by $s2% for $d.",
+      "trigger_spell": 807823,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 1.3714,
+      "tolerance": 0.001,
+      "wait_ms": 900,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 1.14286,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          700,
+          1700
+        ],
+        "expired": [
+          2200,
+          3400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Whisperwind 807823 Effect[1] aura 31 (SPELL_AURA_MOD_INCREASE_SPEED, EffectBasePoints 19 -> $s2 = 20) on the enemies inside the 807823 radius (index 13), DurationIndex 39 = 2000 ms ($d). The dummy run_speed_rate reads its own base before the cast, 1.2 times it 900 ms after, and the base again 2400 ms after the cast; Runeshroud 500288 (stealth form, cast_auras) and spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 803018,
+      "name": "Fracture (guaranteed critical strike against Frozen targets)",
+      "kind": "crit_rate",
+      "variant": "frozen_crit",
+      "label_suffix": "frozen_crit",
+      "quote": "Damage dealt is guaranteed to critically strike against frozen targets.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 803018,
+      "learn": [
+        803018
+      ],
+      "control": {
+        "auras": [
+          [
+            500288,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "casts": [
+          807822
+        ],
+        "auras": [
+          [
+            500288,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "cast_power": 1000,
+      "trials": 130,
+      "expected_source": "Fracture 803018 (AscensionRunemasterTalentEffects.cpp runemaster_fracture_frozen_critical: hit.crit = true when the target has AURA_STATE_FROZEN). Both arms hold Runeshroud 500288 (the stance Fracture needs) and spell penetration 823764; the control arm casts Fracture at the dummy as it is (natural crit, 99% Wilson upper bound far below 95%), the treatment arm casts Cryobrand 807822 first (a Frost aura 26 root that keeps Runeshroud: its Frost school and MOD_ROOT make the dummy AURA_STATE_FROZEN, SpellInfo.cpp:2374-2378; Frost Nova 122 ends the stealth form before the Fracture cast, 0 landed hits) and must crit 130 of 130 (99% Wilson lower bound 130 / (130 + 2.576^2) = 95.1% >= the 95% G-19 floor). Residual false-pass probability at a true 95% crit chance: 0.95^130 = 1.3e-3 per run, 1.7e-6 per pair."
+    },
+    {
+      "spell": 706674,
+      "name": "Battle Engravings (Ley Lock has no cast time)",
+      "kind": "metric_delta",
+      "variant": "no_cast_time",
+      "label_suffix": "no_cast_time",
+      "quote": "Removes the cast time from Ley Lock, but reduces its duration by 0.5 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 706674,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 800995
+      },
+      "before_expected": 500,
+      "expected": 0,
+      "expected_gain": -500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706674 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CASTING_TIME (MiscValue 10) BasePoints -101 (-100%) on the class mask word 2 0x80000 of Ley Lock 800995 (CastingTimeIndex 3 = 500 ms). The Ley Lock cast time read for the caster before and after 706674 is learned."
+    },
+    {
+      "spell": 706674,
+      "name": "Battle Engravings (Ley Lock lasts 0.5 sec less)",
+      "kind": "metric_delta",
+      "variant": "shorter_lock",
+      "label_suffix": "shorter_lock",
+      "quote": "Removes the cast time from Ley Lock, but reduces its duration by 0.5 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 706674,
+      "target": "caster",
+      "metric": "spell_duration_ms",
+      "fields": {
+        "spell": 800995
+      },
+      "before_expected": 2500,
+      "expected": 2000,
+      "expected_gain": -500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706674 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (MiscValue 1) BasePoints -501 (-500 ms) on Ley Lock 800995 (DurationIndex 66 = 2500 ms). The Ley Lock duration read for the caster before and after 706674 is learned."
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (not active before its delay)",
+      "kind": "metric_delta",
+      "variant": "delay_before",
+      "label_suffix": "delay_before",
+      "quote": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803745
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2100,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          1900,
+          2350
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "802631 CastingTimeIndex 16 = 1500 ms, Effect[0] 183 ASCENSION_TRIGGER_SPELL_DELAYED with EffectBasePoints 999 (+1 = 1000 ms, $t1 = 1 sec after the cast ends) triggering 803745 (persistent area aura 27, radius index 8, aura 27 silence); the silence aura 803745 on the dummy at the cast spot is read 2100 ms after the cast starts, inside the 1500 ms cast and the 1000 ms delay (2500 ms): absent."
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (active after its delay)",
+      "kind": "metric_delta",
+      "variant": "delay_after",
+      "label_suffix": "delay_after",
+      "quote": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803745
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2800,
+          3400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "802631 CastingTimeIndex 16 = 1500 ms, Effect[0] 183 ASCENSION_TRIGGER_SPELL_DELAYED with EffectBasePoints 999 (+1 = 1000 ms, $t1 = 1 sec after the cast ends) triggering 803745 (persistent area aura 27, radius index 8, aura 27 silence); the silence aura 803745 on the dummy at the cast spot is read 3000 ms after the cast starts, 500 ms past the end of the delay: present."
+    },
+    {
+      "spell": 706674,
+      "name": "Battle Engravings (Ley Lock is instant)",
+      "kind": "metric_delta",
+      "variant": "instant",
+      "label_suffix": "instant",
+      "quote": "Removes the cast time from Ley Lock, but reduces its duration by 0.5 sec.",
+      "trigger_spell": 800995,
+      "gate_spell": 706674,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 250,
+      "expire_ms": 1500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Lock 800995 CastingTimeIndex 3 = 500 ms; 706674 Effect[0] aura 108 SPELLMOD_CASTING_TIME -100% on its class mask. The caster casts Ley Lock at the dummy and the casting state is read 250 ms later: casting (1) before 706674 is learned, not casting (0) after."
+    },
+    {
+      "spell": 801103,
+      "name": "Speed Rune (the speed lingers after the runic path ends)",
+      "kind": "metric_delta",
+      "variant": "lingers",
+      "label_suffix": "lingers",
+      "quote": "This effect can persist for a short duration after leaving the runic path.",
+      "trigger_spell": 801103,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "metric": "aura",
+      "fields": {
+        "spell": 802725
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 10800,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          10600,
+          11100
+        ],
+        "expired": [
+          11700,
+          12400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Speed Rune 801103 Effect[0] aura 23 periodic trigger of 572134 (once), whose effect 572136 is a persistent area aura (DurationIndex 1 = 10000 ms) applying 802725 (aura 31 +70%, DurationIndex 65 = 1500 ms) to allies in it every 250 ms. The caster stands in the path; the speed aura 802725 is read 10800 ms after the cast, after the path (10010 ms) is gone and inside the 1500 ms of the last application, and again 1800 ms later when it has ended."
+    },
+    {
+      "spell": 800757,
+      "name": "Mind Wrath (Ley Lock interrupts 2 additional enemies near the target)",
+      "kind": "metric_delta",
+      "variant": "two_more",
+      "label_suffix": "two_more",
+      "quote": "Your Ley Lock now interrupts 2 additional enemies near your primary target.",
+      "trigger_spell": 800995,
+      "gate_spell": 800757,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1000,
+      "target_casts_before": [
+        12051
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 5.0,
+            "dy": 0.0,
+            "before_expected": 1,
+            "expected": 0
+          },
+          {
+            "dx": 7.0,
+            "dy": 0.0,
+            "before_expected": 1,
+            "expected": 0
+          },
+          {
+            "dx": 9.0,
+            "dy": 0.0,
+            "before_expected": 1,
+            "expected": 1
+          }
+        ],
+        "casts_before": [
+          12051
+        ]
+      },
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Mind Wrath 800757 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS (MiscValue 17) BasePoints 2 (+3, so 2 additional chain targets) on Ley Lock 800995 (class mask word 2 0x80000, interrupt effect 68 on TARGET_UNIT_TARGET_ENEMY). Four dummies in a line at 3, 5, 7 and 9 yd, all channelling Evocation 12051: Ley Lock at the first interrupts only it before 800757 is learned (the three behind it keep casting), and after it interrupts the first and the two nearest next in the chain (5 and 7 yd) while the dummy at 9 yd keeps casting."
     }
   ],
   "player_observations": [],
