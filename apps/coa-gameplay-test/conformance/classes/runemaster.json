@@ -9480,6 +9480,29 @@
       ],
       "after_at_least": 107500,
       "after_at_most": 109500
+    },
+    {
+      "spell": 807376,
+      "name": "Wind Walker without Runic Tattoos: Air (contrast, observation)",
+      "kind": "metric_delta",
+      "variant": "no_air_contrast",
+      "label_suffix": "no_air_contrast",
+      "quote": "While Runic Tattoos: Air is active, the remaining cooldown of Rune spells is reduced by $807529s1% every $t1 sec.",
+      "trigger_spell": 801103,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801103
+      },
+      "before_expected": 114000,
+      "expected": 114000,
+      "tolerance": 300,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807376 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL Amplitude 5000 ($t1 = 5 s) triggers 807529; 807529 Effect[2] is SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT (192) on Speed Rune 801103, BasePoints 4 + 1 = 5 ($807529s1 = 5%); the effect removes that percent of the cooldown remaining at the tick (read from the effect handler, not an expectation). Speed Rune 801103 (cooldown 120000 ms) is cast right before Runic Tattoos: Air 802630 in both arms; 6000 ms later the cooldown read is 120000 - 6000 = 114000 without 807376 and, with it learned between the arms, the tick falls 5 s after the learn: 5% of the remaining 115000-120000 is 5750-6000, so the read lies between 107500 and 109500."
     }
   ],
   "player_observations": [],
