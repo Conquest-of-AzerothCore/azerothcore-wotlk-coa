@@ -13107,7 +13107,7 @@
         ]
       },
       "critical": false,
-      "trials": 32,
+      "trials": 40,
       "parts": 2,
       "void_on_cast_failure": true,
       "fixture": {
@@ -13209,7 +13209,7 @@
         "spell_power": 20000
       },
       "critical": false,
-      "trials": 24,
+      "trials": 30,
       "parts": 2,
       "control": {
         "auras": [
@@ -13435,7 +13435,7 @@
         ]
       },
       "critical": false,
-      "trials": 32,
+      "trials": 40,
       "parts": 2,
       "void_on_cast_failure": true,
       "fixture": {
@@ -13495,7 +13495,7 @@
         ]
       },
       "critical": false,
-      "trials": 36,
+      "trials": 37,
       "parts": 2,
       "void_on_cast_failure": true,
       "expected_source": "805315 Napalm Effect[0] BasePoints 2 + 1 = 3 per stack (C0 read 92138 effect_value 805315e0 = 3), StackAmount 10; `$805315s1` per stack. Rocket Launcher hit 500220 is observed with spell penetration 823764 and Sparked and Ready! 537247 (instant cast) on the caster in both arms; the Napalm stacks by the caster are set on the dummy before every treatment cast (target_aura_amounts sets one stack with effect 0 amount 3). 92138 is not learned so the observed hit adds no stack. Control carries 10 stacks, treatment 1: expected (1+0.03)/(1+0.30). Same aura 805315 the talent 707239 stacks (AscensionTinkerEvents.cpp:176).",
