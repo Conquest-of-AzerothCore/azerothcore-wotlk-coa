@@ -21858,6 +21858,234 @@
           "spell": 653272
         }
       }
+    },
+    {
+      "spell": 653266,
+      "name": "Weapon Engraving: Ice (payload hit per landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "payload_hit",
+      "label_suffix": "payload_hit",
+      "quote": "Your direct damage has a $h% chance to deal ${$653217m1+$653217ppl1+$SP*.36+$AP*.24} Frost damage",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653217,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 8356.5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653217 Effect[0] SCHOOL_DAMAGE BasePoints 11, 4.8 per level, die 1, Frost; tooltip $SP*.36+$AP*.24. Payload 653217 cast directly at the dummy (no engraving held, so no proc roll); m1 = BasePoints plus the per-level term at level 60 plus the die mean = 271.0; plus 0.24 x attack power 239 plus 0.36 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster. Expected 8356.5 +-3.6. The reading is the mean per landed hit (spell_damage_total over spell_damage_count, ratio_to_metric increments, zero base before), so one or two hits of the payload in the scenario read the same. The scaling rows (653217 direct 0.36 and AP 0.24, 653263 direct 0.3 and AP 0.05) are F-14b (data/sql/updates/pending_db_world/rev_20261207_02_runemaster_ice_arcane_engraving_scaling.sql); lane F measured 8356 and 6775..6778 per hit on the same fixture.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "after_at_least": 8352.9,
+      "after_at_most": 8360.1,
+      "learn": [
+        653217
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 653217,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "spell": 653267,
+      "name": "Weapon Engraving: Arcane (payload hit per landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "payload_hit",
+      "label_suffix": "payload_hit",
+      "quote": "Your direct damage has a $h% chance to deal ${$653263m1+$653263ppl1+$SP*.3+$AP*.05} Arcane damage",
+      "trigger_spell": 653263,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653263,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 6775.4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653263 Effect[0] SCHOOL_DAMAGE BasePoints 52, 1.3 per level, die 3, Arcane; tooltip $SP*.3+$AP*.05. Payload 653263 cast directly at the dummy (no engraving held, so no proc roll); m1 = BasePoints plus the per-level term at level 60 plus the die mean = 92.0; plus 0.05 x attack power 239 plus 0.3 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster. Expected 6775.4 +-4.7. The reading is the mean per landed hit (spell_damage_total over spell_damage_count, ratio_to_metric increments, zero base before), so one or two hits of the payload in the scenario read the same. The scaling rows (653217 direct 0.36 and AP 0.24, 653263 direct 0.3 and AP 0.05) are F-14b (data/sql/updates/pending_db_world/rev_20261207_02_runemaster_ice_arcane_engraving_scaling.sql); lane F measured 8356 and 6775..6778 per hit on the same fixture.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "after_at_least": 6770.7,
+      "after_at_most": 6780.1,
+      "learn": [
+        653263
+      ],
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 653263,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "spell": 500287,
+      "kind": "metric_delta",
+      "quote": "Upon reactivation, you instantly teleport to the location of the dagger and deal ${$500495m1+$500495ppl1+$SP*.44+$AP*.2} Elemental Damage to nearby enemies.",
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Warpdagger (the reactivation hit at 20000 spell power)",
+      "variant": "warp_hit_sp",
+      "label_suffix": "warp_hit_sp",
+      "trigger_spell": 500587,
+      "setup_casts": [
+        500287
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "cast_in_before": false,
+      "setup_wait_ms": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500495,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 9956.5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "observe_source": "Warpdagger 500287 throws the marker 51335 30 yd ahead; Warp 500587 (the reactivation) teleports the caster to it and casts 500495 there (Effect[0] SCHOOL_DAMAGE, BasePoints 30, die 2, 1.85 per level, radius index 15; spell_bonus_data 500495 direct 0.44, ap 0.2). The dummy stands 28 yd ahead of the caster, inside the hit radius of the landing point. The base at 0 spell power and attack power 239 is the mean 188.5 that the landed script_hit warp_hit entry reads (188.9 and 188.6, lot S p47) with the class tuning aura 887020 (x1.11 against creatures): 188.5 / 1.11 = 169.8. At 20000 spell power the hit is (169.8 + 0.44 x 20000) x 1.11 = 9956.5, window +-8 (the die of 2 moves the base by 0.5 only; a missing SP term would read 188). 823764 gives the caster spell penetration and 984954 turns spell crits off; non critical landed hit.",
+      "dummy_distance": 28,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 9948.5,
+      "after_at_most": 9964.5
+    },
+    {
+      "spell": 561265,
+      "name": "Leyline Adjustment (the redirect aura lasts 30 sec on the caster, cast at a party member)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Adjust the leylines beneath you, causing them to redirect the threat you generate for $d to the targeted party member.",
+      "expected_ms": 30000,
+      "applied_aura": 561265,
+      "target": "caster",
+      "cast_spell": 561265,
+      "cast_target": "ally",
+      "observe_source": "Leyline Adjustment 561265 Effect[0] REDIRECT_THREAT with the 30 s SpellDuration (DBC), cast at the grouped ally: the aura 561265 sits on the caster, its remaining duration reads about 30000 ms right after the cast (cast_applies_aura), and the expiry pair reads it present at about 29500 ms and gone at about 30500 ms (behaviour_expiry). That the redirect itself ends with the aura is the F-13 regression scenario runemaster-leyline-adjustment-redirect-ends."
+    },
+    {
+      "spell": 803018,
+      "name": "Fracture (burns mana of a creature, no resilience)",
+      "kind": "metric_delta",
+      "variant": "mana_burn_creature",
+      "label_suffix": "mana_burn_creature",
+      "quote": "and burning ${$m3+0+$AP*.35} of the target's mana.",
+      "trigger_spell": 803018,
+      "target": "dummy",
+      "target_entry": 17647,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 2434,
+      "expected": 2326,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Fracture 803018 Effect[2] POWER_BURN BasePoints 24 (+1 = 25) and runemaster_fracture_mana_burn (AscensionRunemasterTalentEffects.cpp:115-118) adds 0.35 x attack power: 25 + 0.35 x 239 = 108.65, whole 108 (the effect_value probe reads 108). Spell::EffectPowerBurn (SpellEffects.cpp:2465-2510) subtracts GetSpellCritDamageReduction only from a player (the 97 read on the PvP fixture of lot S was 108 less resilience, gap 8), so the target is the creature 17647 Lordaeron Soldier (unit_class 2, level 60: creature_classlevelstats basemana 2434 x ManaModifier 1). The dummy's mana reads 2434 before and 2434 - 108 = 2326 after the cast, regeneration disabled; Runeshroud 500288 is the form Fracture needs. The read is 300 ms after the cast: the creature regenerates mana in combat (Creature::Regenerate, unit_flags2 REGENERATE_POWER 2048, 17 per 2 s tick), which a diagnostic with waits of 1500 and 3600 ms showed as 2343 and 2360 (+17 and +34), while 300 ms reads exactly 2326."
     }
   ],
   "player_observations": [],
