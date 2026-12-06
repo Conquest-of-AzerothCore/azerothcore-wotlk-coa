@@ -15501,6 +15501,1628 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). At 2000 ms (the second application landed between 600 and 1200 ms, 2 stacks) the mark has about 1380 ms left (3282 at 100 ms less 1900 ms); a refresh would leave about 4000 ms."
+    },
+    {
+      "spell": 300653,
+      "name": "Trust the Science! (Zap! cooldown -5 sec)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cooldown of Zap! by $/1000;s1 sec.",
+      "learn": [
+        681298
+      ],
+      "trigger_spell": 681298,
+      "gate_spell": 300653,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 681298
+      },
+      "before_expected": 14494,
+      "expected": 9494,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 15500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "300653 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -5001 + 1 = -5000 ms ($/1000;s1 = 5 sec), class mask word 0 = 4 = SpellFamilyFlags[0] of Zap!; Zap! 681298 recovery 15000 ms (Spell.dbc): cooldown_ms read 500 ms after the cast on an ally shows about 14494 without the passive and 9494 with it.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "zap_cd",
+      "label_suffix": "zap_cd"
+    },
+    {
+      "spell": 706375,
+      "name": "Maniacal (Sticky Bomb cooldown -2 sec)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cooldown of Sticky Bomb and Deploy Blast Mine by $/1000;s1 sec.",
+      "learn": [
+        502564
+      ],
+      "trigger_spell": 502564,
+      "gate_spell": 706375,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 502564
+      },
+      "before_expected": 11494,
+      "expected": 9494,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 12500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "706375 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -2001 + 1 = -2000 ms ($/1000;s1 = 2 sec), class mask word 1 = 33554688 = 33554432 (Sticky Bomb) + 256 (Deploy Blast Mine); Sticky Bomb 502564 recovery 12000 ms: cooldown_ms read 500 ms after the cast shows about 11494 without the passive and 9494 with it.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "variant": "sticky_cd",
+      "label_suffix": "sticky_cd"
+    },
+    {
+      "spell": 706375,
+      "name": "Maniacal (Deploy Blast Mine cooldown -2 sec)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cooldown of Sticky Bomb and Deploy Blast Mine by $/1000;s1 sec.",
+      "learn": [
+        801718
+      ],
+      "trigger_spell": 801718,
+      "gate_spell": 706375,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801718
+      },
+      "before_expected": 9494,
+      "expected": 7494,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "706375 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -2001 + 1 = -2000 ms ($/1000;s1 = 2 sec), class mask word 1 bit 256 = SpellFamilyFlags[1] of Deploy Blast Mine; Deploy Blast Mine 801718 recovery 10000 ms: cooldown_ms read 500 ms after the cast shows about 9494 without the passive and 7494 with it.",
+      "variant": "mine_cd",
+      "label_suffix": "mine_cd"
+    },
+    {
+      "spell": 801706,
+      "name": "Bunker Operative (Kinetic Shield cooldown -20%)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cooldown of Kinetic Shield, Discombobulate!, and Repulsion Unit by $s1%.",
+      "learn": [
+        806224
+      ],
+      "trigger_spell": 806224,
+      "gate_spell": 801706,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 806224
+      },
+      "before_expected": 299494,
+      "expected": 239494,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "801706 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -21 + 1 = -20% ($s1), class mask words (8192, 32768, 1024) = SpellFamilyFlags of Discombobulate!, Build: Repulsion Unit and Kinetic Shield (maskscan); Kinetic Shield 806224 recovery 300000 ms: cooldown_ms read 500 ms after the cast shows about 299494 without the passive and 239494 with it (-60000).",
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "kinetic_cd",
+      "label_suffix": "kinetic_cd"
+    },
+    {
+      "spell": 801706,
+      "name": "Bunker Operative (Discombobulate! cooldown -20%)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cooldown of Kinetic Shield, Discombobulate!, and Repulsion Unit by $s1%.",
+      "learn": [
+        807197
+      ],
+      "trigger_spell": 807197,
+      "gate_spell": 801706,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 807197
+      },
+      "before_expected": 19494,
+      "expected": 15494,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 20500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "801706 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -21 + 1 = -20% ($s1), class mask words (8192, 32768, 1024) = SpellFamilyFlags of Discombobulate!, Build: Repulsion Unit and Kinetic Shield (maskscan); Discombobulate! 807197 recovery 20000 ms: cooldown_ms read 500 ms after the cast shows about 19494 without the passive and 15494 with it (-4000).",
+      "dummy_distance": 5,
+      "variant": "discombobulate_cd",
+      "label_suffix": "discombobulate_cd"
+    },
+    {
+      "spell": 801706,
+      "name": "Bunker Operative (Build: Repulsion Unit cooldown -20%)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cooldown of Kinetic Shield, Discombobulate!, and Repulsion Unit by $s1%.",
+      "learn": [
+        706904
+      ],
+      "trigger_spell": 706904,
+      "gate_spell": 801706,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 706904
+      },
+      "before_expected": 88744,
+      "expected": 70744,
+      "tolerance": 100,
+      "wait_ms": 2500,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "801706 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -21 + 1 = -20% ($s1), class mask words (8192, 32768, 1024) = SpellFamilyFlags of Discombobulate!, Build: Repulsion Unit and Kinetic Shield (maskscan); Build: Repulsion Unit 706904 recovery 90000 ms: cooldown_ms read 2500 ms after the cast shows about 87494 without the passive and 69494 with it (-18000).",
+      "variant": "repulsion_cd",
+      "label_suffix": "repulsion_cd"
+    },
+    {
+      "spell": 506818,
+      "name": "Mana Capacitors 506818 (Overcharge cooldown -10%)",
+      "kind": "metric_delta",
+      "quote": "and reduces its cooldown by $s2%.",
+      "learn": [
+        524835
+      ],
+      "trigger_spell": 524835,
+      "gate_spell": 506818,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 524835
+      },
+      "before_expected": 19494,
+      "expected": 17494,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 20500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "506818 Effect[1] aura 108 ADD_PCT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -11 + 1 = -10% ($s2), class mask word 1 = 536870912 = SpellFamilyFlags[1] of Overcharge 524835 (recovery 20000 ms): cooldown_ms read 500 ms after the cast shows about 19494 without the passive and 17494 with it.",
+      "variant": "overcharge_cd_506818",
+      "label_suffix": "overcharge_cd_506818"
+    },
+    {
+      "spell": 506818,
+      "name": "Mana Capacitors 506818 (Overcharge costs 15% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cost of Overcharge by $s1%",
+      "learn": [
+        524835
+      ],
+      "trigger_spell": 524835,
+      "gate_spell": 506818,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1091,
+      "expected": 1183,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 20500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "506818 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST (misc 14) BasePoints -16 + 1 = -15% ($s1), class mask word 1 = 536870912 (Overcharge 524835, ManaCostPercentage 35 of base mana 1740 = 609): mana left after the cast at 1700 mana is 1091 without the passive and about 1183 with it.",
+      "variant": "overcharge_cost_506818",
+      "label_suffix": "overcharge_cost_506818"
+    },
+    {
+      "spell": 506825,
+      "name": "Mana Capacitors 506825 (Overcharge cooldown -20%)",
+      "kind": "metric_delta",
+      "quote": "and reduces its cooldown by $s2%.",
+      "learn": [
+        524835
+      ],
+      "trigger_spell": 524835,
+      "gate_spell": 506825,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 524835
+      },
+      "before_expected": 19494,
+      "expected": 15494,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 20500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "506825 Effect[1] aura 108 ADD_PCT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -21 + 1 = -20% ($s2), class mask word 1 = 536870912 = SpellFamilyFlags[1] of Overcharge 524835 (recovery 20000 ms): cooldown_ms read 500 ms after the cast shows about 19494 without the passive and 15494 with it.",
+      "variant": "overcharge_cd_506825",
+      "label_suffix": "overcharge_cd_506825"
+    },
+    {
+      "spell": 506825,
+      "name": "Mana Capacitors 506825 (Overcharge costs 30% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cost of Overcharge by $s1%",
+      "learn": [
+        524835
+      ],
+      "trigger_spell": 524835,
+      "gate_spell": 506825,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1091,
+      "expected": 1274,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 20500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "506825 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST (misc 14) BasePoints -31 + 1 = -30% ($s1), class mask word 1 = 536870912 (Overcharge 524835, ManaCostPercentage 35 of base mana 1740 = 609): mana left after the cast at 1700 mana is 1091 without the passive and about 1274 with it.",
+      "variant": "overcharge_cost_506825",
+      "label_suffix": "overcharge_cost_506825"
+    },
+    {
+      "spell": 301322,
+      "name": "J27 Upgrade (Nanobot Reconstruction costs 10% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the mana cost of your Nanobots by $s1%",
+      "learn": [
+        801809
+      ],
+      "trigger_spell": 801809,
+      "gate_spell": 301322,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1405,
+      "expected": 1435,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "301322 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST (misc 14) BasePoints -11 + 1 = -10% ($s1), class mask (3145728, 8192, 1048576) = the Nanobot family (maskscan); Nanobot Reconstruction 801809 ManaCostPercentage 17 of base mana 1740 = 295: mana left after a cast at 1700 mana is 1405 without the passive and about 1435 with it.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "reconstruction_cost",
+      "label_suffix": "reconstruction_cost"
+    },
+    {
+      "spell": 301322,
+      "name": "J27 Upgrade (Nanobot Cleanser costs 10% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the mana cost of your Nanobots by $s1%",
+      "learn": [
+        502537
+      ],
+      "trigger_spell": 502537,
+      "gate_spell": 301322,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1178,
+      "expected": 1231,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "301322 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST (misc 14) BasePoints -11 + 1 = -10% ($s1), class mask (3145728, 8192, 1048576) = the Nanobot family (maskscan); Nanobot Cleanser 502537 ManaCostPercentage 30 of base mana 1740 = 522: mana left after a cast at 1700 mana is 1178 without the passive and about 1231 with it.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "cleanser_cost",
+      "label_suffix": "cleanser_cost"
+    },
+    {
+      "spell": 301322,
+      "name": "J27 Upgrade (Nanobot Swarm costs 10% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the mana cost of your Nanobots by $s1%",
+      "learn": [
+        803450
+      ],
+      "trigger_spell": 803450,
+      "gate_spell": 301322,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1352,
+      "expected": 1387,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "301322 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST (misc 14) BasePoints -11 + 1 = -10% ($s1), class mask (3145728, 8192, 1048576) = the Nanobot family (maskscan); Nanobot Swarm 803450 ManaCostPercentage 20 of base mana 1740 = 348: mana left after a cast at 1700 mana is 1352 without the passive and about 1387 with it.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "swarm_cost",
+      "label_suffix": "swarm_cost"
+    },
+    {
+      "spell": 705806,
+      "name": "Efficiency (Nanobot Reconstruction costs 10% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the mana cost of all spells and abilities by $s1%.",
+      "learn": [
+        801809
+      ],
+      "trigger_spell": 801809,
+      "gate_spell": 705806,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1405,
+      "expected": 1435,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705806 Effect[0] aura 72 MOD_POWER_COST_SCHOOL_PCT (misc 127 = all schools) BasePoints -11 + 1 = -10% ($s1); Nanobot Reconstruction 801809 ManaCostPercentage 17 of base mana 1740 = 295: mana left after a cast at 1700 mana is 1405 without the passive and about 1435 with it.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "efficiency_reconstruction",
+      "label_suffix": "efficiency_reconstruction"
+    },
+    {
+      "spell": 705806,
+      "name": "Efficiency (Build: Mortar Turret costs 10% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the mana cost of all spells and abilities by $s1%.",
+      "learn": [
+        500537
+      ],
+      "trigger_spell": 500537,
+      "gate_spell": 705806,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1561,
+      "expected": 1575,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705806 Effect[0] aura 72 MOD_POWER_COST_SCHOOL_PCT (misc 127 = all schools) BasePoints -11 + 1 = -10% ($s1); Build: Mortar Turret 500537 ManaCostPercentage 8 of base mana 1740 = 139: mana left after a cast at 1700 mana is 1561 without the passive and about 1575 with it.",
+      "variant": "efficiency_mortar",
+      "label_suffix": "efficiency_mortar"
+    },
+    {
+      "spell": 807966,
+      "name": "Master Builder 807966 (Build: Replenishment Beacon costs 25% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the mana cost of all Build abilities by $s1%.",
+      "learn": [
+        560750
+      ],
+      "trigger_spell": 560750,
+      "gate_spell": 807966,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1613,
+      "expected": 1635,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 3600,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "807966 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST (misc 14) BasePoints -26 + 1 = -25% ($s1), class mask word 0 1073741824 = SpellFamilyFlags[0] of the Build abilities (maskscan); Build: Replenishment Beacon 560750 ManaCostPercentage 5 of base mana 1740 = 87: mana left after a cast at 1700 mana is 1613 without the passive and about 1635 with it.",
+      "dummy_distance": 5,
+      "variant": "beacon_cost",
+      "label_suffix": "beacon_cost"
+    },
+    {
+      "spell": 807966,
+      "name": "Master Builder 807966 (Build: Mortar Turret costs 25% less mana)",
+      "kind": "metric_delta",
+      "quote": "Reduces the mana cost of all Build abilities by $s1%.",
+      "learn": [
+        500537
+      ],
+      "trigger_spell": 500537,
+      "gate_spell": 807966,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1561,
+      "expected": 1596,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 3600,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "807966 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST (misc 14) BasePoints -26 + 1 = -25% ($s1), class mask word 0 1073741824 = SpellFamilyFlags[0] of the Build abilities (maskscan); Build: Mortar Turret 500537 ManaCostPercentage 8 of base mana 1740 = 139: mana left after a cast at 1700 mana is 1561 without the passive and about 1596 with it.",
+      "dummy_distance": 5,
+      "variant": "mortar_cost",
+      "label_suffix": "mortar_cost"
+    },
+    {
+      "spell": 807966,
+      "name": "Master Builder 807966 (control: Nanobot Reconstruction, not a Build ability, keeps its cost)",
+      "kind": "metric_delta",
+      "quote": "Reduces the mana cost of all Build abilities by $s1%.",
+      "learn": [
+        801809
+      ],
+      "trigger_spell": 801809,
+      "gate_spell": 807966,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1405,
+      "expected": 1405,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 2000,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "807966 Effect[0] class mask word 0 1073741824 does not match Nanobot Reconstruction 801809 (SpellFamilyFlags[0] 1048576): ManaCostPercentage 17 of base mana 1740 = 295 in both phases.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "nonbuild_cost",
+      "label_suffix": "nonbuild_cost"
+    },
+    {
+      "spell": 560782,
+      "name": "Epiphany! (a Beacon cast cuts My Greatest Invention! cooldown by 20 sec)",
+      "kind": "metric_delta",
+      "quote": "Casting Beacon abilities now reduces the cooldown of My Greatest Invention! by $/1000;560783s1 sec.",
+      "trigger_spell": 560744,
+      "gate_spell": 560782,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 560744
+      },
+      "before_expected": 175885,
+      "expected": 155885,
+      "tolerance": 100,
+      "wait_ms": 2500,
+      "cast_power": 1740,
+      "expire_ms": 180500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "560782 Effect[0] aura 42 PROC_TRIGGER_SPELL 560783: Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (misc 560744) BasePoints -20001 + 1 = -20000 ms ($/1000;560783s1); My Greatest Invention! 560744 recovery 180000 ms: cooldown_ms read 2500 ms after the cast with a Restorative Beacon 801801 cast 1600 ms later in both phases shows 175885 (180000 less 1600 + 2500 + 15 ms) without the passive and 155885 with it.",
+      "learn": [
+        560744,
+        801801
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801801,
+          "delay_ms": 1600,
+          "target": "caster",
+          "in_before": true
+        }
+      ],
+      "variant": "mgi_cd",
+      "label_suffix": "mgi_cd"
+    },
+    {
+      "spell": 707273,
+      "name": "Bomber Man (a Bomb Toss under Bombastic cuts Sticky Bomb cooldown by 5 sec)",
+      "kind": "metric_delta",
+      "quote": "While Bombastic is active, your Bomb Tosses will additionally reduce the cooldown of Sticky Bomb by $/1000;707274s1 sec.",
+      "trigger_spell": 502564,
+      "gate_spell": 707273,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 502564
+      },
+      "before_expected": 6576,
+      "expected": 1576,
+      "tolerance": 150,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 12500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707273 (aura present) + Bombastic 707271/707272: Bomb Toss 801005 under 707272 calls Reduce(player,500232,Amount(707274)) (AscensionTinkerAbilities.cpp:199-203); 707274 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (misc 500232) BasePoints -5001 + 1 = -5000 ms ($/1000;707274s1); Sticky Bomb 502564 recovery 12000 ms: Sticky Bomb, Build: Spider Bomb 500535 (grants Bombastic) and Bomb Toss are cast in both phases, 707273 is learned between them.",
+      "dummy_distance": 20,
+      "learn": [
+        502564,
+        500535,
+        801005,
+        707271
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500535,
+          "delay_ms": 1600,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 801005,
+          "delay_ms": 3300,
+          "target": "dummy",
+          "in_before": true
+        }
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "variant": "sticky_cd_bombastic",
+      "label_suffix": "sticky_cd_bombastic"
+    },
+    {
+      "spell": 705820,
+      "name": "Rocket Pack (a Fire critical strike cuts the Rockadier cooldown by 3 sec)",
+      "kind": "metric_delta",
+      "quote": "Fire critical strikes now reduce the remaining cooldown of Rockadier by $/1000;705821s1 sec.",
+      "trigger_spell": 801827,
+      "gate_spell": 705820,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 801827
+      },
+      "before_expected": 175185,
+      "expected": 172185,
+      "tolerance": 100,
+      "wait_ms": 4500,
+      "cast_power": 1740,
+      "expire_ms": 180500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705820 proc (AscensionTinkerEvents.cpp:127 damage && fire && critical) casts 705821: Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (misc 801827) BasePoints -3001 + 1 = -3000 ms ($/1000;705821s1); Rockadier 801827 recovery 180000 ms: a Makeshift Dynamite 572888 (Fire) forced critical lands on the dummy after the Rockadier cast in both phases.",
+      "dummy_distance": 20,
+      "learn": [
+        801827,
+        572888
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 572888,
+          "delay_ms": 300,
+          "target": "dummy",
+          "in_before": true
+        }
+      ],
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "variant": "rockadier_cd",
+      "label_suffix": "rockadier_cd"
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (a Restorative Beacon build cuts its cooldown by 2 sec)",
+      "kind": "metric_delta",
+      "quote": "Build abilities reduce the cooldown of this ability by $/1000;807225s1 sec.",
+      "trigger_spell": 500236,
+      "gate_spell": 801801,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500236
+      },
+      "before_expected": 117494,
+      "expected": 113885,
+      "tolerance": 100,
+      "wait_ms": 2500,
+      "cast_power": 1740,
+      "expire_ms": 120500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "500236 text \"Build abilities reduce the cooldown of this ability by $/1000;807225s1 sec\" (807225 BasePoints -2001 + 1 = -2000 ms); Build: Restorative Beacon 801801 (SpellFamilyFlags[0] 1073741824) cast 1600 ms after Deathball 500236 (recovery 120000 ms): cooldown_ms read 2500 ms later shows 117494 without the Build (control) and 113885 with it.",
+      "dummy_distance": 30,
+      "learn": [
+        500236
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801801,
+          "delay_ms": 1600,
+          "target": "caster"
+        }
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "variant": "deathball_cd_beacon",
+      "label_suffix": "deathball_cd_beacon"
+    },
+    {
+      "spell": 301322,
+      "name": "J27 Upgrade (Nanobot Reconstruction lasts 10 sec longer)",
+      "kind": "metric_delta",
+      "quote": "and they now last $/1000;s2 additional sec.",
+      "trigger_spell": 801809,
+      "gate_spell": 301322,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801809,
+        "caster": "caster"
+      },
+      "before_expected": 59494,
+      "expected": 69494,
+      "tolerance": 150,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 61500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "301322 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 9999 + 1 = +10000 ms ($/1000;s2 = 10 sec), class mask (3145728, 8192, 1048576) = the Nanobot family; Nanobot Reconstruction 801809 DurationIndex 3 = 60000 ms (SpellDuration.dbc): aura_duration_ms of the ally aura read 500 ms after the cast shows about 59500 without the passive and 69500 with it.",
+      "learn": [
+        801809
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "reconstruction_dur",
+      "label_suffix": "reconstruction_dur"
+    },
+    {
+      "spell": 301322,
+      "name": "J27 Upgrade (Nanobot Cleanser lasts 10 sec longer)",
+      "kind": "metric_delta",
+      "quote": "and they now last $/1000;s2 additional sec.",
+      "trigger_spell": 502537,
+      "gate_spell": 301322,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 502537,
+        "caster": "caster"
+      },
+      "before_expected": 14494,
+      "expected": 24494,
+      "tolerance": 150,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 16500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "301322 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 9999 + 1 = +10000 ms ($/1000;s2 = 10 sec), class mask (3145728, 8192, 1048576) = the Nanobot family; Nanobot Cleanser 502537 DurationIndex 8 = 15000 ms (SpellDuration.dbc): aura_duration_ms of the ally aura read 500 ms after the cast shows about 14500 without the passive and 24500 with it.",
+      "learn": [
+        502537
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "cleanser_dur",
+      "label_suffix": "cleanser_dur"
+    },
+    {
+      "spell": 506819,
+      "name": "Enhanced Procedures (Med Pack lasts 100% longer)",
+      "kind": "metric_delta",
+      "quote": "Increases the duration of Med Pack by $s1%",
+      "trigger_spell": 502536,
+      "gate_spell": 506819,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 502536,
+        "caster": "caster"
+      },
+      "before_expected": 5681,
+      "expected": 11672,
+      "tolerance": 400,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 60500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "506819 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 99 + 1 = +100% ($s1), class mask word 2 = 32768 = SpellFamilyFlags[2] of Med Pack (maskscan); Med Pack 502536 DurationIndex 32 = 6000 ms: aura_duration_ms of the ally aura read 500 ms after the cast shows about 5500 without the passive and 11500 with it.",
+      "learn": [
+        502536
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "medpack_dur",
+      "label_suffix": "medpack_dur"
+    },
+    {
+      "spell": 505230,
+      "name": "Macro Designer (Restorative Beacon still stands at 19950 ms)",
+      "kind": "metric_delta",
+      "quote": "Increases the duration of your Beacons by $/1000;s1 sec",
+      "trigger_spell": 801801,
+      "gate_spell": 505230,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19950,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "505230 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6 sec), class mask word 1 = 512 = SpellFamilyFlags[1] of the Beacons (maskscan); Restorative Beacon 801801 DurationIndex 8 = 15000 ms summons entry 50037: without the passive the beacon is gone at 19950 ms (control 0); with it the beacon lasts 21000 ms: owned_creature_count 1 at 19950 ms.",
+      "learn": [
+        801801
+      ],
+      "game_time": {
+        "after": [
+          19650,
+          20350
+        ]
+      },
+      "variant": "restorative_beacon_held",
+      "label_suffix": "restorative_beacon_held"
+    },
+    {
+      "spell": 505230,
+      "name": "Macro Designer (Restorative Beacon is gone at 22050 ms)",
+      "kind": "metric_delta",
+      "quote": "Increases the duration of your Beacons by $/1000;s1 sec",
+      "trigger_spell": 801801,
+      "gate_spell": 505230,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 22050,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "505230 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6 sec), class mask word 1 = 512 = SpellFamilyFlags[1] of the Beacons (maskscan); Restorative Beacon 801801 DurationIndex 8 = 15000 ms summons entry 50037: without the passive the beacon is gone at 22050 ms (control 0); with it the beacon lasts 21000 ms: owned_creature_count 0 at 22050 ms.",
+      "learn": [
+        801801
+      ],
+      "game_time": {
+        "after": [
+          21840,
+          22890
+        ]
+      },
+      "variant": "restorative_beacon_gone",
+      "label_suffix": "restorative_beacon_gone"
+    },
+    {
+      "spell": 505230,
+      "name": "Macro Designer (Replenishment Beacon still stands at 19950 ms)",
+      "kind": "metric_delta",
+      "quote": "Increases the duration of your Beacons by $/1000;s1 sec",
+      "trigger_spell": 560750,
+      "gate_spell": 505230,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500360
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 19950,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "505230 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6 sec), class mask word 1 = 512 = SpellFamilyFlags[1] of the Beacons (maskscan); Replenishment Beacon 560750 DurationIndex 8 = 15000 ms summons entry 500360: without the passive the beacon is gone at 19950 ms (control 0); with it the beacon lasts 21000 ms: owned_creature_count 1 at 19950 ms.",
+      "learn": [
+        560750
+      ],
+      "game_time": {
+        "after": [
+          19650,
+          20350
+        ]
+      },
+      "variant": "replenishment_beacon_held",
+      "label_suffix": "replenishment_beacon_held"
+    },
+    {
+      "spell": 505230,
+      "name": "Macro Designer (Replenishment Beacon is gone at 22050 ms)",
+      "kind": "metric_delta",
+      "quote": "Increases the duration of your Beacons by $/1000;s1 sec",
+      "trigger_spell": 560750,
+      "gate_spell": 505230,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500360
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 22050,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "505230 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6 sec), class mask word 1 = 512 = SpellFamilyFlags[1] of the Beacons (maskscan); Replenishment Beacon 560750 DurationIndex 8 = 15000 ms summons entry 500360: without the passive the beacon is gone at 22050 ms (control 0); with it the beacon lasts 21000 ms: owned_creature_count 0 at 22050 ms.",
+      "learn": [
+        560750
+      ],
+      "game_time": {
+        "after": [
+          21840,
+          22890
+        ]
+      },
+      "variant": "replenishment_beacon_gone",
+      "label_suffix": "replenishment_beacon_gone"
+    },
+    {
+      "spell": 505230,
+      "name": "Macro Designer (Alarm Beacon still stands at 15200 ms)",
+      "kind": "metric_delta",
+      "quote": "Increases the duration of your Beacons by $/1000;s1 sec",
+      "trigger_spell": 560754,
+      "gate_spell": 505230,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500361
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 15200,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "505230 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6 sec), class mask word 1 = 512 = SpellFamilyFlags[1] of the Beacons (maskscan); Alarm Beacon 560754 DurationIndex 1 = 10000 ms summons entry 500361: without the passive the beacon is gone at 15200 ms (control 0); with it the beacon lasts 16000 ms: owned_creature_count 1 at 15200 ms.",
+      "learn": [
+        560754
+      ],
+      "game_time": {
+        "after": [
+          14900,
+          15600
+        ]
+      },
+      "variant": "alarm_beacon_held",
+      "label_suffix": "alarm_beacon_held"
+    },
+    {
+      "spell": 505230,
+      "name": "Macro Designer (Alarm Beacon is gone at 16800 ms)",
+      "kind": "metric_delta",
+      "quote": "Increases the duration of your Beacons by $/1000;s1 sec",
+      "trigger_spell": 560754,
+      "gate_spell": 505230,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500361
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 16800,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "505230 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 5999 + 1 = +6000 ms ($/1000;s1 = 6 sec), class mask word 1 = 512 = SpellFamilyFlags[1] of the Beacons (maskscan); Alarm Beacon 560754 DurationIndex 1 = 10000 ms summons entry 500361: without the passive the beacon is gone at 16800 ms (control 0); with it the beacon lasts 16000 ms: owned_creature_count 0 at 16800 ms.",
+      "learn": [
+        560754
+      ],
+      "game_time": {
+        "after": [
+          16640,
+          17440
+        ]
+      },
+      "variant": "alarm_beacon_gone",
+      "label_suffix": "alarm_beacon_gone"
+    },
+    {
+      "spell": 504918,
+      "name": "Improved Emergency Heal (Emergency Heal costs 20% less mana)",
+      "kind": "metric_delta",
+      "quote": "Increases the healing and reduces the mana cost of Emergency Heal by $s1%.",
+      "learn": [
+        802691
+      ],
+      "trigger_spell": 802691,
+      "gate_spell": 504918,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "before_expected": 1370,
+      "expected": 1436,
+      "tolerance": 1,
+      "wait_ms": 2500,
+      "expire_ms": 2500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "504918 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_COST (misc 14) BasePoints -21 + 1 = -20% ($s1), class mask word 0 = 2147483648 = SpellFamilyFlags[0] of Emergency Heal; Emergency Heal 802691 ManaCostPercentage 19 of base mana 1740 = 330: mana left after a cast at 1700 mana is 1370 without the passive and about 1436 with it.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "variant": "eheal_cost",
+      "label_suffix": "eheal_cost"
+    },
+    {
+      "kind": "hit_ratio",
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "trials": 20,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "cast_power": 1700,
+      "ally_distance": 5,
+      "spell": 504918,
+      "name": "Improved Emergency Heal (Emergency Heal heals 20% more)",
+      "variant": "eheal_heal",
+      "label_suffix": "eheal_heal",
+      "quote": "Increases the healing and reduces the mana cost of Emergency Heal by $s1%.",
+      "observe_spell": 802691,
+      "learn": [
+        802691
+      ],
+      "expected": 1.2,
+      "control": {},
+      "treatment": {
+        "learn": [
+          504918
+        ]
+      },
+      "observe_source": "504918 Effect[1] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE (misc 0) BasePoints 19 + 1 = +20% ($s1), class mask word 0 = 2147483648 = SpellFamilyFlags[0] of Emergency Heal 802691: the total heal of Emergency Heal on a half-health ally over 20 trials, without and with the passive, ratio 1.2 (Over-Repaired 807498 precedent)."
+    },
+    {
+      "spell": 506632,
+      "name": "Mechanical Enhancements (bleed duration -20%)",
+      "kind": "duration_ratio",
+      "variant": "bleed",
+      "label_suffix": "bleed",
+      "quote": "Reduces your damage taken from bleed effects and the duration of bleed effects on you by $s2%.",
+      "expected_ratio": 0.8,
+      "vehicle_spell": 5597,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "506632 Effect[1] aura 232 SPELL_AURA_MECHANIC_DURATION_MOD MiscValue 15 (MECHANIC_BLEED) BasePoints -21 + 1 = -20% ($s2; Spell.dbc): bleed durations x0.8. Vehicle Serious Wound 5597 (DmgClass 0, Mechanic 15, DurationIndex 1 = 10000 ms -> 8000 ms) cast by the striker entry 36 at the caster before and after the learn (Adrenaline 300986 precedent)."
+    },
+    {
+      "kind": "cast_time_cut",
+      "spell": 705805,
+      "name": "Hasty Tech (Scrap Shot cast time -15%)",
+      "variant": "scrap_cast",
+      "label_suffix": "scrap_cast",
+      "quote": "Reduces the cast time of Scrap Shot and Repair Shot by $s1%.",
+      "repeats": 2,
+      "treatment_learn": [
+        705805
+      ],
+      "cast_spell": 500549,
+      "cast_target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "base_cast_ms": 1879,
+      "expected_pct": 15,
+      "windows": [
+        [
+          1750,
+          2050
+        ],
+        [
+          1450,
+          1750
+        ]
+      ],
+      "observe_source": "705805 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -16 + 1 = -15% ($s1), class mask word 0 = 16 = SpellFamilyFlags[0] of Scrap Shot and Gatling Gun, word 1 = 2 of Repair Shot and Emergency Heal; Scrap Shot 500549 CastingTimeIndex 19 = 2500 ms, 1879 ms with the ranged-slot haste (Aftermath 707260 precedent): the cast ends about 1879 ms after the start in the control arm and about 1597 ms with the passive."
+    },
+    {
+      "spell": 705805,
+      "name": "Hasty Tech (Repair Shot cast time -15%)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cast time of Scrap Shot and Repair Shot by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705805,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 801707
+      },
+      "before_expected": 1500,
+      "expected": 1275.0,
+      "expected_ratio": 0.85,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705805 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -16 + 1 = -15% ($s1), class mask words (16, 2): Repair Shot 801707 base cast time 1500 ms (SpellCastTimes.dbc): spell_cast_time_ms read before and after learning the passive, both carrying the same live haste factor (Turbo Guns 520809 precedent), ratio 0.85.",
+      "variant": "repair_cast",
+      "label_suffix": "repair_cast"
+    },
+    {
+      "spell": 705805,
+      "name": "Hasty Tech (Scrap Shot cast time -15%)",
+      "kind": "metric_delta",
+      "quote": "Reduces the cast time of Scrap Shot and Repair Shot by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705805,
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500549
+      },
+      "before_expected": 1879,
+      "expected": 1597.1499999999999,
+      "expected_ratio": 0.85,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705805 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -16 + 1 = -15% ($s1), class mask words (16, 2): Scrap Shot 500549 base cast time 1879 ms (SpellCastTimes.dbc): spell_cast_time_ms read before and after learning the passive, both carrying the same live haste factor (Turbo Guns 520809 precedent), ratio 0.85.",
+      "variant": "scrap_cast_ratio",
+      "label_suffix": "scrap_cast_ratio"
+    },
+    {
+      "spell": 707398,
+      "name": "Cutting Edge Technology (Nanobot Reconstruction tick rate +20%)",
+      "kind": "metric_delta",
+      "quote": "Increases the tick rate and healing done of Nanobot Reconstruction by $s1%.",
+      "learn": [
+        801809
+      ],
+      "trigger_spell": 801809,
+      "gate_spell": 707398,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 801809,
+        "caster": "caster"
+      },
+      "before_expected": 1000,
+      "expected": 800,
+      "tolerance": 5,
+      "wait_ms": 500,
+      "cast_power": 1700,
+      "expire_ms": 2000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707398 Effect[1] aura 108 ADD_PCT_MODIFIER SPELLMOD_ACTIVATION_TIME (misc 19) BasePoints -21 + 1 = -20%: Nanobot Reconstruction 801809 EffectAmplitude 1000 ms (Spell.dbc) reads 1000 ms without the passive and 800 ms with it.",
+      "variant": "nanobot_tick",
+      "label_suffix": "nanobot_tick"
+    },
+    {
+      "spell": 707398,
+      "name": "Cutting Edge Technology (Nanobot Reconstruction tick heals 20% more)",
+      "kind": "metric_delta",
+      "quote": "Increases the tick rate and healing done of Nanobot Reconstruction by $s1%.",
+      "learn": [
+        502563
+      ],
+      "trigger_spell": 502563,
+      "gate_spell": 707398,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502563,
+        "target": "ally",
+        "critical": false
+      },
+      "before_expected": 100,
+      "expected": 120,
+      "expected_ratio": 1.2,
+      "tolerance": 0.02,
+      "wait_ms": 1050,
+      "cast_power": 1700,
+      "expire_ms": 62000,
+      "phase_since": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          10000
+        ]
+      },
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "707398 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DOT (misc 22) BasePoints 19 + 1 = +20% ($s1), class mask word 0 = 1048576 = Nanobot Reconstruction; 502563 Effect[0] periodic heal BasePoints 125 + 1 (DieSides 1: no roll), 1000 ms period (800 ms with the passive, Effect[1] of 707398): one tick has landed by 1050 ms in both arms, so the heal total read since the phase start is one tick: floor(126 x 0.8) = 100 without the passive and floor(126 x 1.2 x 0.8) = 120 with it (class tuning 887016, heal credited to the player): ratio 1.2.",
+      "variant": "nanobot_heal",
+      "label_suffix": "nanobot_heal"
+    },
+    {
+      "spell": 807531,
+      "name": "Stim Pack (effective Stim healing cuts the Med Pack cooldown by 3 sec)",
+      "kind": "metric_delta",
+      "quote": "Effective healing with Stim Augmentation now reduces the cooldown of Med Pack by $/1000;653255s1 sec.",
+      "trigger_spell": 502536,
+      "gate_spell": 807531,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 502536
+      },
+      "before_expected": 55887,
+      "expected": 52887,
+      "tolerance": 300,
+      "wait_ms": 2500,
+      "cast_power": 1700,
+      "expire_ms": 60500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "807531 Effect[0] PROC_TRIGGER_SPELL 653255 on an effective Stim heal 653241 (AscensionTinkerAugmentationTalents.cpp:116-127): 653255 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (misc 800347) BasePoints -3001 + 1 = -3000 ms ($/1000;653255s1); Med Pack 502536 recovery 60000 ms: with Stim Augmentation 653239 on the gun in both phases, a Zap! at a damaged ally heals through the Stim heal after the Med Pack cast.",
+      "learn": [
+        502536,
+        681298
+      ],
+      "setup_casts": [
+        653239
+      ],
+      "setup_wait_ms": 1700,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 681298,
+          "delay_ms": 1600,
+          "target": "ally",
+          "in_before": true
+        }
+      ],
+      "variant": "medpack_cd_stim",
+      "label_suffix": "medpack_cd_stim"
+    },
+    {
+      "spell": 506632,
+      "name": "Mechanical Enhancements (bleed damage taken -20%)",
+      "kind": "metric_delta",
+      "quote": "Reduces your damage taken from bleed effects and the duration of bleed effects on you by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 506632,
+      "target": "caster",
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "disable_regeneration": true,
+      "dummy_casts_at_caster": {
+        "spell": 5597,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 200,
+        "hit": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 5597,
+        "target": "caster",
+        "caster_entry": 36
+      },
+      "before_expected": 30,
+      "expected": 24,
+      "tolerance": 0,
+      "wait_ms": 3600,
+      "expire_ms": 11000,
+      "phase_since": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "506632 Effect[0] aura 255 MOD_MECHANIC_DAMAGE_TAKEN_PERCENT MiscValue 15 (MECHANIC_BLEED) BasePoints -21 + 1 = -20% ($s1 = 20): Serious Wound 5597 (Mechanic 15, periodic damage BasePoints 29 + 1 = 30 per 3000 ms tick) cast at the caster by the dummy: the first tick reads 30 without the passive and 24 with it.",
+      "variant": "bleed_damage",
+      "label_suffix": "bleed_damage"
     }
   ],
   "player_observations": [],
