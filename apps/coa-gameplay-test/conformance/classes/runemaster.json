@@ -11982,6 +11982,91 @@
       "expected": 1,
       "after_at_least": 1,
       "observe_source": "Elemental Carvings 705618 Effect[0] PROC_TRIGGER_SPELL 712327 Primeval Carving (Ascension effect 184, trigger random spell, AscensionRunemasterElementalTalents.cpp spell_ascension_runemaster_primeval_carving picks one of Fire 706520, Water 707142, Earth 712300, Air 653253 uniformly); Fist of the Ancients 712326 (RecoveryTime 18000, reset before every cast by after_trigger_casts) is cast N times at the dummy in both phases, mana set to 1480 before each (hit/expertise fixture 984948). N = 40: each cast unleashes one of four carvings at random, so a given carving is never applied in 40 casts with probability 0.75^40 = 1.0e-5 (four entries, 4e-5 per run); Air Carving 653253 applied 0 times without the talent and at least once with it."
+    },
+    {
+      "spell": 706531,
+      "name": "Earth, Wind, and Fire (Runic Explosion strikes five enemies: Wild Steam)",
+      "kind": "metric_delta",
+      "variant": "five_enemies",
+      "label_suffix": "five_enemies",
+      "quote": "Striking at least 5 enemies with Runic Explosion now unleashes Wild Steam.",
+      "trigger_spell": 712324,
+      "gate_spell": 706531,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803737
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Earth, Wind, and Fire 706531 Effect[0] PROC_TRIGGER_SPELL 707458 (ProcFlags 0, no proc entry); the effect is the Runic Explosion spell script spell_ascension_runemaster_earth_wind_and_fire (AscensionRunemasterTalentEffects.cpp CountStruckEnemy): the fifth distinct enemy hit by one Runic Explosion 712324 casts Wild Steam 803737 on the caster while 706531 is held. Runic Explosion is cast directly at the dummy (the Marked: Runic Brand explosion is not the subject), radius 8 yd around its target (runemaster-earth-wind-and-fire regression); the enemies stand 3 to 7 yd from the caster, all within 4 yd of the dummy. Five enemies (the dummy and four copies): Wild Steam cast 0 times before the learn and exactly once after (not once per further enemy)."
+    },
+    {
+      "spell": 706531,
+      "name": "Earth, Wind, and Fire (Runic Explosion strikes four enemies: no Wild Steam)",
+      "kind": "metric_delta",
+      "variant": "four_enemies",
+      "label_suffix": "four_enemies",
+      "quote": "Striking at least 5 enemies with Runic Explosion now unleashes Wild Steam.",
+      "trigger_spell": 712324,
+      "gate_spell": 706531,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803737
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Earth, Wind, and Fire 706531 Effect[0] PROC_TRIGGER_SPELL 707458 (ProcFlags 0, no proc entry); the effect is the Runic Explosion spell script spell_ascension_runemaster_earth_wind_and_fire (AscensionRunemasterTalentEffects.cpp CountStruckEnemy): the fifth distinct enemy hit by one Runic Explosion 712324 casts Wild Steam 803737 on the caster while 706531 is held. Runic Explosion is cast directly at the dummy (the Marked: Runic Brand explosion is not the subject), radius 8 yd around its target (runemaster-earth-wind-and-fire regression); the enemies stand 3 to 7 yd from the caster, all within 4 yd of the dummy. Four enemies (the dummy and three copies): no Wild Steam before or after the learn."
     }
   ],
   "player_observations": [],
