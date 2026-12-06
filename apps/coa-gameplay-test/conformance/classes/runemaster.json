@@ -15465,162 +15465,6 @@
       "cast_in_before": false
     },
     {
-      "spell": 560039,
-      "name": "Frost Spectre 560039 (Smolder critical chance +25% against Frozen)",
-      "kind": "crit_rate",
-      "variant": "smolder_frozen_crit",
-      "label_suffix": "smolder_frozen_crit",
-      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
-      "expected": 25,
-      "observe_spell": 502628,
-      "cast_power": 1400,
-      "target_auras": [
-        [
-          122,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          560039
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "trials": 130,
-      "parts": 26,
-      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
-    },
-    {
-      "spell": 560039,
-      "name": "Frost Spectre 560039 (Primordial Blast critical chance +25% against Frozen)",
-      "kind": "crit_rate",
-      "variant": "blast_frozen_crit",
-      "label_suffix": "blast_frozen_crit",
-      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
-      "expected": 25,
-      "observe_spell": 502827,
-      "cast_power": 1400,
-      "target_auras": [
-        [
-          122,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          560039
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "trials": 130,
-      "parts": 36,
-      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
-    },
-    {
-      "spell": 561350,
-      "name": "Frost Spectre 561350 (Smolder critical chance +50% against Frozen)",
-      "kind": "crit_rate",
-      "variant": "smolder_frozen_crit",
-      "label_suffix": "smolder_frozen_crit",
-      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
-      "expected": 50,
-      "observe_spell": 502628,
-      "cast_power": 1400,
-      "target_auras": [
-        [
-          122,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          561350
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "trials": 130,
-      "parts": 22,
-      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
-    },
-    {
-      "spell": 561350,
-      "name": "Frost Spectre 561350 (Primordial Blast critical chance +50% against Frozen)",
-      "kind": "crit_rate",
-      "variant": "blast_frozen_crit",
-      "label_suffix": "blast_frozen_crit",
-      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
-      "expected": 50,
-      "observe_spell": 502827,
-      "cast_power": 1400,
-      "target_auras": [
-        [
-          122,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "learn": [
-          561350
-        ],
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "trials": 130,
-      "parts": 26,
-      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
-    },
-    {
       "spell": 804094,
       "name": "Windbreaker 804094 (Hurricane strike damage +30% with Weapon Engraving: Air)",
       "kind": "hit_ratio",
@@ -18582,6 +18426,1611 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "807826 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 19 + DieSides 1 = 20 ($807826s3), 5 s ($807826d). The caster's run speed rate with the marker 808089: Elemental Burst 502838 at the dummy without the sigil reads 1.0; after one sigil cast and the Burst hit it reads 1.2 (read about 800 ms after the hit, well inside the 5 s)."
+    },
+    {
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Smolder critical chance +25% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "smolder_frozen_crit",
+      "label_suffix": "smolder_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 25,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 100,
+      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts (mentor M-8-5, pass 6: 100 / 128 / 84 / 96 parts, a 99% half-width of half the 2 / 2.5 point band)."
+    },
+    {
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Primordial Blast critical chance +25% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "blast_frozen_crit",
+      "label_suffix": "blast_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 25,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 128,
+      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts (mentor M-8-5, pass 6: 100 / 128 / 84 / 96 parts, a 99% half-width of half the 2 / 2.5 point band)."
+    },
+    {
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Smolder critical chance +50% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "smolder_frozen_crit",
+      "label_suffix": "smolder_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 50,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 84,
+      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts (mentor M-8-5, pass 6: 100 / 128 / 84 / 96 parts, a 99% half-width of half the 2 / 2.5 point band)."
+    },
+    {
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Primordial Blast critical chance +50% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "blast_frozen_crit",
+      "label_suffix": "blast_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 50,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 96,
+      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts (mentor M-8-5, pass 6: 100 / 128 / 84 / 96 parts, a 99% half-width of half the 2 / 2.5 point band)."
+    },
+    {
+      "kind": "hit_ratio",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Smolder critical hits +25% of the critical bonus against Frozen)",
+      "variant": "smolder_frozen_crit_damage",
+      "label_suffix": "smolder_frozen_crit_damage",
+      "expected": 1.125,
+      "observe_spell": 502628,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "560039 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 25% (AddPct on crit_bonus): Smolder 502628 is DmgClass 2 (melee): a 100% critical bonus, so a critical hit is 2.00x and with the mod 2.25x: whole-hit ratio 1.1250. Smolder cast at the dummy held Frozen by Frost Nova 122 before every cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 560039.",
+      "force_crit": "melee"
+    },
+    {
+      "kind": "hit_ratio",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Primordial Blast critical hits +25% of the critical bonus against Frozen)",
+      "variant": "blast_frozen_crit_damage",
+      "label_suffix": "blast_frozen_crit_damage",
+      "expected": 1.0833,
+      "observe_spell": 502827,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "560039 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 25% (AddPct on crit_bonus): Primordial Blast 502827 is DmgClass 1 (magic): a 50% critical bonus (default branch of SpellCriticalDamageBonus), a critical hit is 1.50x and with the mod 1.6250x: whole-hit ratio 1.0833 (the class's own critical damage auras are not traced, the contrast arm shows them: expected assumes none). Primordial Blast cast at the dummy held Frozen, critical hits only (forced spell crits, spell_crit_rating), spell penetration 823764, without and with a real learn of 560039.",
+      "force_crit": "spell"
+    },
+    {
+      "kind": "hit_ratio",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Smolder critical hits +50% of the critical bonus against Frozen)",
+      "variant": "smolder_frozen_crit_damage",
+      "label_suffix": "smolder_frozen_crit_damage",
+      "expected": 1.25,
+      "observe_spell": 502628,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "561350 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 50% (AddPct on crit_bonus): Smolder 502628 is DmgClass 2 (melee): a 100% critical bonus, so a critical hit is 2.00x and with the mod 2.50x: whole-hit ratio 1.2500. Smolder cast at the dummy held Frozen by Frost Nova 122 before every cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 561350.",
+      "force_crit": "melee"
+    },
+    {
+      "kind": "hit_ratio",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "critical": true,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Primordial Blast critical hits +50% of the critical bonus against Frozen)",
+      "variant": "blast_frozen_crit_damage",
+      "label_suffix": "blast_frozen_crit_damage",
+      "expected": 1.1667,
+      "observe_spell": 502827,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "expected_source": "561350 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 50% (AddPct on crit_bonus): Primordial Blast 502827 is DmgClass 1 (magic): a 50% critical bonus (default branch of SpellCriticalDamageBonus), a critical hit is 1.50x and with the mod 1.7500x: whole-hit ratio 1.1667 (the class's own critical damage auras are not traced, the contrast arm shows them: expected assumes none). Primordial Blast cast at the dummy held Frozen, critical hits only (forced spell crits, spell_crit_rating), spell penetration 823764, without and with a real learn of 561350.",
+      "force_crit": "spell"
+    },
+    {
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Hoarfrost direct hit critical hits +15% of the critical bonus)",
+      "kind": "hit_ratio",
+      "variant": "crit_hit_hoarfrost",
+      "label_suffix": "crit_hit_hoarfrost",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 572737,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706670
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 on family 38 (F-4 c8219575d1 adds the Hurricane strike 645437). Hoarfrost direct hit 572737 is DmgClass 2 (melee): Unit::SpellCriticalDamageBonus gives a melee spell a 100% critical bonus (a critical hit is 2.00x), and the modifier raises the bonus by 15% (2.15x): whole-hit ratio 2.15 / 2.00 = 1.075 (mentor M-4-2, M-5-5). Hoarfrost 572737 (the level-60 rank, learned) cast at the dummy 5 yd in front; its Effect[1] periodic damage (aura 3, 3000 ms, first tick at the apply, ticks at 0, 3 and 6 s) is the damage: the first tick is read 500 ms after the cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 706670. Runic Invocation 807204 (e1 aura 286 SPELL_AURA_ABILITY_PERIODIC_CRIT, mask word 0 0x800000 = Hoarfrost's SpellFamilyFlags[0]) is learned in both arms so that the periodic ticks can critically strike (CalcPeriodicCritChance, SpellAuraEffects.cpp:1180-1210; mentor M-7-2); the Hoarfrost reads count its ticks (no periodic filter).",
+      "dummy_distance": 5,
+      "learn": [
+        572737,
+        807204
+      ]
+    },
+    {
+      "spell": 520237,
+      "name": "Blade Rift 520237 (a stealthed Warpdagger raises the next magic hit by 10%)",
+      "kind": "metric_delta",
+      "variant": "blade_rift_hit",
+      "label_suffix": "blade_rift_hit",
+      "quote": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        500287
+      ],
+      "setup_wait_ms": 300,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 13948.7,
+      "tolerance": 0,
+      "after_at_least": 13917.9,
+      "after_at_most": 13979.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        520237,
+        502834
+      ],
+      "observe_source": "520238 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 126 (magic schools), +10% ($520238s1), applied to the caster by an untriggered Warpdagger 500287 cast while stealthed with 520237 known (AscensionRunemasterTravel.cpp:244-245), 8000 ms. One landed Elemental Burst 502834 (level-60 rank, no stock level penalty, M-3-5) at 20000 spell power on the dummy: the lot E sp_hit model value 12680.6 +-28 (m1 412.0 incl. the die mean, AP term 11.95, 0.55 x 20000 SP, times 1.11 for the class tuning aura 887020 e0; 823764 and 984954 on the caster: no partial resist, no crit). Treatment: Runeshroud 500288 (stealth) on the caster, Warpdagger cast, Elemental Burst 2000 ms later: 12680.6 x 1.10 = 13948.7 (window +-31, the die range x 1.1). Paired with blade_rift_hit_unstealthed (the same hit without stealth reads the unmodified value)."
+    },
+    {
+      "spell": 520237,
+      "name": "Blade Rift 520237 (control: an unstealthed Warpdagger leaves the magic hit unchanged)",
+      "kind": "metric_delta",
+      "variant": "blade_rift_hit_unstealthed",
+      "label_suffix": "blade_rift_hit_unstealthed",
+      "quote": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        500287
+      ],
+      "setup_wait_ms": 300,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12680.6,
+      "tolerance": 0,
+      "after_at_least": 12652.6,
+      "after_at_most": 12708.6,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        520237,
+        502834
+      ],
+      "observe_source": "520238 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 126 (magic schools), +10% ($520238s1), applied to the caster by an untriggered Warpdagger 500287 cast while stealthed with 520237 known (AscensionRunemasterTravel.cpp:244-245), 8000 ms. One landed Elemental Burst 502834 (level-60 rank, no stock level penalty, M-3-5) at 20000 spell power on the dummy: the lot E sp_hit model value 12680.6 +-28 (m1 412.0 incl. the die mean, AP term 11.95, 0.55 x 20000 SP, times 1.11 for the class tuning aura 887020 e0; 823764 and 984954 on the caster: no partial resist, no crit). Control: the same Warpdagger and hit without Runeshroud: no 520238, the hit reads the sp_hit value 12680.6 (window +-28)."
+    },
+    {
+      "spell": 807376,
+      "name": "Wind Walker (the Rune is castable before its nominal cooldown ends)",
+      "kind": "metric_delta",
+      "variant": "rune_ready_early",
+      "label_suffix": "rune_ready_early",
+      "quote": "While Runic Tattoos: Air is active, the remaining cooldown of Rune spells is reduced by $807529s1% every $t1 sec.",
+      "trigger_spell": 802630,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "setup_casts": [
+        801103
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 801103,
+          "delay_ms": 90000,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801103
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "expected_gain": -67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807376 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL Amplitude 5000 triggers 807529; 807529 Effect[2] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT (192) on Speed Rune 801103, 5% of the cooldown remaining at each tick (EffectAscensionModifyCooldownPct, SpellEffects.cpp:982-1000: change = CalculatePct(remaining, 5)). Speed Rune 801103 (cooldown 120000 ms) is cast right before Runic Tattoos: Air 802630 (indefinite). Remaining time model (mentor M-8-6): r(k) = (r(k-1) - 5000) x 0.95 from 120000 reaches 0 after about 16 ticks (75-85 s). A second Speed Rune cast 90000 ms later is refused SPELL_FAILED_NOT_READY 67 without 807376 (30000 ms left of the nominal cooldown) and goes through with it (the learn between the arms); reset_cooldown false keeps the running cooldown for the second cast (ADR 1161); the refused control attempt is the measurement, so void_on_cast_failure is false."
+    },
+    {
+      "spell": 560037,
+      "name": "Glyph of Disappearance (a second Phase Out right after the first is refused without the talent and accepted with it)",
+      "kind": "metric_delta",
+      "variant": "second_cast_allowed",
+      "label_suffix": "second_cast_allowed",
+      "quote": "Your Phase Out can now be used 1 additional time within $561059d before incurring a cooldown.",
+      "trigger_spell": 500671,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 500671,
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 0,
+            "value": 2600
+          }
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500671
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "expected_gain": -67,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "cast_power": 2600,
+      "observe_source": "560037 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Glyph of Disappearance 561059 (DurationIndex 8 = 15 s window) whose Effect[0] is SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of Phase Out 500671 (RecoveryTime 120000); AscensionRunemasterDisappearance.cpp:57-80 keeps the deferred cooldown on the window: a second cast inside the window removes the window and keeps the normal cooldown (mentor M-7-5). Real Phase Out 500671 cast (reset by the harness before the trigger) and a second Phase Out 1600 ms later with the cooldown kept (reset_cooldown false, ADR 1161): refused SPELL_FAILED_NOT_READY 67 without the talent, accepted with it (the learn between the arms); cast_failure is read after the last cast."
+    },
+    {
+      "spell": 560037,
+      "name": "Glyph of Disappearance (a third Phase Out is refused with the talent too: one additional use only)",
+      "kind": "metric_delta",
+      "variant": "third_cast_refused",
+      "label_suffix": "third_cast_refused",
+      "quote": "Your Phase Out can now be used 1 additional time within $561059d before incurring a cooldown.",
+      "trigger_spell": 500671,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 500671,
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 0,
+            "value": 2600
+          }
+        },
+        {
+          "spell": 500671,
+          "delay_ms": 1600,
+          "in_before": true,
+          "reset_cooldown": false,
+          "set_power": {
+            "power": 0,
+            "value": 2600
+          }
+        }
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 500671
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "expected_gain": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "cast_power": 2600,
+      "observe_source": "560037 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Glyph of Disappearance 561059 (DurationIndex 8 = 15 s window) whose Effect[0] is SPELL_EFFECT_ASCENSION_RESET_COOLDOWN of Phase Out 500671 (RecoveryTime 120000); AscensionRunemasterDisappearance.cpp:57-80 keeps the deferred cooldown on the window: a second cast inside the window removes the window and keeps the normal cooldown (mentor M-7-5). Real Phase Out 500671 cast (reset by the harness before the trigger) and a second Phase Out 1600 ms later with the cooldown kept (reset_cooldown false, ADR 1161): refused SPELL_FAILED_NOT_READY 67 without the talent, accepted with it (the learn between the arms); cast_failure is read after the last cast. Third cast: the window is gone after the second, so the cooldown applies and the last cast is refused in both arms."
+    },
+    {
+      "spell": 705541,
+      "name": "Elemental Assassin 705541 (spell critical rating +10% of Agility)",
+      "kind": "metric_delta",
+      "variant": "spell_crit_rating",
+      "label_suffix": "spell_crit_rating",
+      "quote": "your spell critical strike chance by $s1% of your Agility,",
+      "trigger_spell": 60233,
+      "gate_spell": 705541,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 10
+      },
+      "before_expected": 0,
+      "expected": 36,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705541 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT MiscValue 1024 (rating bit 10 = CR_CRIT_SPELL), MiscValueB 1 (Agility), BasePoints 9 + 1 = 10% ($s1). Greatness 60233 adds 300 Agility (reference 59, so 359 as in the hit rating entries of this spell): 10% of 359 = 35.9, read as the combat rating 10 (spell critical strike rating) before the learn (0) and after it (36, tolerance 1: the hit rating entries read 17.95 as 18)."
+    },
+    {
+      "spell": 705554,
+      "name": "Speedy Attuner 705554 (Runic Tattoos cost of Runic Tattoos: Air -25%)",
+      "kind": "metric_delta",
+      "variant": "tattoo_cost",
+      "label_suffix": "tattoo_cost",
+      "quote": "and reduces the mana cost of your Runic Tattoos by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 705554,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 802630
+      },
+      "before_expected": 444.0,
+      "expected": 333.0,
+      "expected_gain": -111.0,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "tattoo_cost",
+        "tattoo_cost_control"
+      ],
+      "observe_source": "705554 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -26 + 1 = -25% ($s2), class mask words 0x200004 / 0x4020 (family 38). Runic Tattoos: Air 802630 (SpellFamilyFlags[2] 0x20, ManaCostPercentage 30) costs 30% of the class base mana 1480 = 444; -25% of the cost = 333.0. The caster's use-time cost read (spell_power_cost) before and after a real learn of 705554."
+    },
+    {
+      "spell": 705554,
+      "name": "Speedy Attuner 705554 (control: Elemental Burst cost unchanged)",
+      "kind": "metric_delta",
+      "variant": "tattoo_cost_control",
+      "label_suffix": "tattoo_cost_control",
+      "quote": "and reduces the mana cost of your Runic Tattoos by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 705554,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502834
+      },
+      "before_expected": 177.6,
+      "expected": 177.6,
+      "expected_gain": 0,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "tattoo_cost",
+        "tattoo_cost_control"
+      ],
+      "observe_source": "Control arm of 705554 (use_time_contrast): Elemental Burst 502834 (ManaCostPercentage 12 of the base mana 1480 = 177.6; SpellFamilyFlags [0, 0, 131072], outside the Runic Tattoos class mask) keeps its cost before and after the learn (gain 0)."
+    },
+    {
+      "spell": 707746,
+      "name": "Speedy Attuner 707746 (Runic Tattoos cost of Runic Tattoos: Air -50%)",
+      "kind": "metric_delta",
+      "variant": "tattoo_cost",
+      "label_suffix": "tattoo_cost",
+      "quote": "and reduces the mana cost of your Runic Tattoos by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 707746,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 802630
+      },
+      "before_expected": 444.0,
+      "expected": 222.0,
+      "expected_gain": -222.0,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "tattoo_cost",
+        "tattoo_cost_control"
+      ],
+      "observe_source": "707746 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints -51 + 1 = -50% ($s2), class mask words 0x200004 / 0x4020 (family 38). Runic Tattoos: Air 802630 (SpellFamilyFlags[2] 0x20, ManaCostPercentage 30) costs 30% of the class base mana 1480 = 444; -50% of the cost = 222.0. The caster's use-time cost read (spell_power_cost) before and after a real learn of 707746."
+    },
+    {
+      "spell": 707746,
+      "name": "Speedy Attuner 707746 (control: Elemental Burst cost unchanged)",
+      "kind": "metric_delta",
+      "variant": "tattoo_cost_control",
+      "label_suffix": "tattoo_cost_control",
+      "quote": "and reduces the mana cost of your Runic Tattoos by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 707746,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502834
+      },
+      "before_expected": 177.6,
+      "expected": 177.6,
+      "expected_gain": 0,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "use_time_contrast": [
+        "tattoo_cost",
+        "tattoo_cost_control"
+      ],
+      "observe_source": "Control arm of 707746 (use_time_contrast): Elemental Burst 502834 (ManaCostPercentage 12 of the base mana 1480 = 177.6; SpellFamilyFlags [0, 0, 131072], outside the Runic Tattoos class mask) keeps its cost before and after the learn (gain 0)."
+    },
+    {
+      "spell": 560040,
+      "name": "Residual Power 560040 (Weapon Engraving: Air attack speed 10% -> 25%)",
+      "kind": "metric_delta",
+      "variant": "air_haste",
+      "label_suffix": "air_haste",
+      "quote": "and increases the attack speed granted by $s2%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560040,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "phase_auras": [
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2545.4545,
+      "expected": 2240.0,
+      "tolerance": 2.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "653223 Air Engraving Effect[2] (aura 349, turned into MOD_MELEE_RANGED_HASTE by AscensionRunemasterDamageModifiers.cpp:ApplyAirEngravingHaste) BasePoints 9 + 1 = +10% ($653223s3); 560040 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3), BasePoints 14 + 1 = +15 ($s2): the haste becomes 25%. Weapon set Riftblade (spell_weapon_sets 560040), Riftblade 2529 speed_ms 2800: the main-hand attack_time_ms is 2800 / 1.10 = 2545.45 with the engraving aura set by the harness (the enchant cast waits for ADR 1541) and 2800 / 1.25 = 2240 after a real learn of 560040 (the aura is set again in the after phase)."
+    },
+    {
+      "spell": 92154,
+      "name": "Riftblade (every 3rd Runeblade restores mana)",
+      "kind": "metric_delta",
+      "variant": "runeblade_mana",
+      "label_suffix": "runeblade_mana",
+      "quote": "every 3rd Runeblade now restores ${$500466m1+$500466ppl1+$AP*.3} mana",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        573447,
+        573447
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "learn": [
+        573447
+      ],
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          92154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 500466
+      },
+      "before_expected": 0,
+      "expected": 459.7,
+      "tolerance": 0,
+      "after_at_least": 457.4,
+      "after_at_most": 462.0,
+      "wait_ms": 1600,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionRunemasterSecondary.cpp:167-181: a non-triggered cast of Runeblade (chain 707141) by a caster holding Riftblade 92154 casts the counter 500468; at 3 stacks the counter is removed and 500466 is cast (SPELL_EFFECT_ENERGIZE mana, BasePoints 30 + die 1, RealPointsPerLevel 5.95; ModifySpellEffectBaseValue lines 147-155 adds 0.3 x attack power to the base value and, with a Runic Tattoos: Water aura 801107 chain on the caster, raises it by the 802645 Effect[2] value). Three Runeblades 573447 (level-60 rank, 3 charges, recharge 5000 ms: 16000 ms between the phases) are cast in the after phase (the two setup casts also in the before phase, setup_in_before, so that the before read comes from the same spent charges); Riftblade is set on the caster in the after phase only (a learn does not apply the passive, as claim 5). spell_energize_total of 500466 reads 0 without Riftblade and one gain with it: ${$500466m1+$500466ppl1+$AP*.3} = 31 + 5.95 x 60 + 0.3 x 239 = 459.7 (the C0 effect_value read 459 with the measured stats), window +-2.3 (0.5%).",
+      "cast_in_before": false
+    },
+    {
+      "spell": 92154,
+      "name": "Riftblade (the third Runeblade mana is 20% higher with Runic Tattoos: Water active)",
+      "kind": "metric_delta",
+      "variant": "runeblade_mana_water",
+      "label_suffix": "runeblade_mana_water",
+      "quote": "every 3rd Runeblade now restores ${$500466m1+$500466ppl1+$AP*.3} mana",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "setup_casts": [
+        803785,
+        573447,
+        573447
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1600,
+      "learn": [
+        573447,
+        803785
+      ],
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          92154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 500466
+      },
+      "before_expected": 0,
+      "expected": 551.6,
+      "tolerance": 0,
+      "after_at_least": 548.8,
+      "after_at_most": 554.4,
+      "wait_ms": 1600,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionRunemasterSecondary.cpp:167-181: a non-triggered cast of Runeblade (chain 707141) by a caster holding Riftblade 92154 casts the counter 500468; at 3 stacks the counter is removed and 500466 is cast (SPELL_EFFECT_ENERGIZE mana, BasePoints 30 + die 1, RealPointsPerLevel 5.95; ModifySpellEffectBaseValue lines 147-155 adds 0.3 x attack power to the base value and, with a Runic Tattoos: Water aura 801107 chain on the caster, raises it by the 802645 Effect[2] value). Three Runeblades 573447 (level-60 rank, 3 charges, recharge 5000 ms: 16000 ms between the phases) are cast in the after phase (the two setup casts also in the before phase, setup_in_before, so that the before read comes from the same spent charges); Riftblade is set on the caster in the after phase only (a learn does not apply the passive, as claim 5). spell_energize_total of 500466 reads 0 without Riftblade and one gain with it: ${$500466m1+$500466ppl1+$AP*.3} = 31 + 5.95 x 60 + 0.3 x 239 = 459.7 (the C0 effect_value read 459 with the measured stats), window +-2.3 (0.5%). Water leg: Runic Tattoos: Water rank 803785 (level 48, chain root 801107 that HasTattoo reads; 802645 is the helper that carries the +20% of the tooltip, Effect[2] BasePoints 19 + 1 = +20%, $802645s3, read by the script) is cast first in both phases: (31 + 357 + 71.7) x 1.20 = 551.6, window +-2.8.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 705581,
+      "name": "Prismatic Flow (Phase Out raises movement speed by 40% for its first 2 sec)",
+      "kind": "metric_delta",
+      "variant": "phase_out_speed",
+      "label_suffix": "phase_out_speed",
+      "quote": "Casting Phase Out now increases your movement speed by $705582s1% for the first $705582d of its duration.",
+      "trigger_spell": 500671,
+      "gate_spell": 705581,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2600,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 0.7,
+      "expected": 0.98,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "705581 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Prismatic Flow 705582 (Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 39 + 1 = +40% ($705582s1), DurationIndex 39 = 2000 ms = $705582d); the proc row of 705581 is in rev_20260927_71_runemaster_talent_effects.sql (family 38 mask 0x40 = Phase Out 500671). Phase Out 500671 (stealth 6000 ms) applies Runeshroud 500288, whose 808090 MOD_DECREASE_SPEED BasePoints -31 + 1 = -30% sets the caster run speed rate at 0.7; +40% on top reads 0.7 x 1.4 = 0.98 (observed in p53 as 0.98 in both phases of the first design, where the passive was learned at the start). The caster run speed rate is read 500 ms after a real Phase Out cast before the learn (0.7) and after a real learn of 705581 (0.98)."
+    },
+    {
+      "spell": 705581,
+      "name": "Prismatic Flow (the +40% speed ends after 2 sec, inside the Phase Out stealth)",
+      "kind": "metric_delta",
+      "variant": "phase_out_speed_expiry",
+      "label_suffix": "phase_out_speed_expiry",
+      "quote": "Casting Phase Out now increases your movement speed by $705582s1% for the first $705582d of its duration.",
+      "trigger_spell": 500671,
+      "gate_spell": 705581,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "cast_power": 2600,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.98,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0.7,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705581 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Prismatic Flow 705582 (Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 39 + 1 = +40% ($705582s1), DurationIndex 39 = 2000 ms = $705582d); the proc row of 705581 is in rev_20260927_71_runemaster_talent_effects.sql (family 38 mask 0x40 = Phase Out 500671). Phase Out 500671 (stealth 6000 ms) applies Runeshroud 500288, whose 808090 MOD_DECREASE_SPEED BasePoints -31 + 1 = -30% sets the caster run speed rate at 0.7; +40% on top reads 0.7 x 1.4 = 0.98 (observed in p53 as 0.98 in both phases of the first design, where the passive was learned at the start). Passive learned at the start (gate_timing start): the rate is 1.0 without a cast, 0.98 500 ms after Phase Out, and 0.7 2000 ms later once 705582 (2000 ms) has expired inside the 6000 ms stealth.",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 803013,
+      "name": "Melting Runes 803013 (Firebrand explosion +25% on a Frozen enemy)",
+      "kind": "metric_delta",
+      "variant": "melting_frozen",
+      "label_suffix": "melting_frozen",
+      "quote": "Weapon Engraving: Fire now deals $s1% increased damage against Frozen enemies.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 5673.5,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803013 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20007 (ASCENSION_CLASSMASK_AURASTATE_DAMAGE), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1), no class mask. Weapon Engraving: Fire deals its damage as Firebrand 653210 (explodes at expiry, one stack: 4538.8 at 20000 spell power, entry one_stack), cast directly at the dummy; Frost Nova 122 is set on the dummy by the harness (the Frozen aura state); 823764 and 984954 on the caster. With 803013 learned and the dummy Frozen: 4538.8 x 1.25 = 5673.5.",
+      "after_at_least": 5670.5,
+      "after_at_most": 5676.5,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        653210,
+        803013
+      ]
+    },
+    {
+      "spell": 803013,
+      "name": "Melting Runes 803013 (control: a Frozen enemy without the talent takes the plain Firebrand damage)",
+      "kind": "metric_delta",
+      "variant": "melting_frozen_no_talent",
+      "label_suffix": "melting_frozen_no_talent",
+      "quote": "Weapon Engraving: Fire now deals $s1% increased damage against Frozen enemies.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 4538.8,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803013 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20007 (ASCENSION_CLASSMASK_AURASTATE_DAMAGE), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1), no class mask. Weapon Engraving: Fire deals its damage as Firebrand 653210 (explodes at expiry, one stack: 4538.8 at 20000 spell power, entry one_stack), cast directly at the dummy; Frost Nova 122 is set on the dummy by the harness (the Frozen aura state); 823764 and 984954 on the caster. Control without 803013: the frozen dummy takes the unmodified 4538.8.",
+      "after_at_least": 4535.8,
+      "after_at_most": 4541.8,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        653210
+      ]
+    },
+    {
+      "spell": 803013,
+      "name": "Melting Runes 803013 (control: no bonus on an enemy that is not Frozen)",
+      "kind": "metric_delta",
+      "variant": "melting_not_frozen",
+      "label_suffix": "melting_not_frozen",
+      "quote": "Weapon Engraving: Fire now deals $s1% increased damage against Frozen enemies.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 4538.8,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803013 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20007 (ASCENSION_CLASSMASK_AURASTATE_DAMAGE), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1), no class mask. Weapon Engraving: Fire deals its damage as Firebrand 653210 (explodes at expiry, one stack: 4538.8 at 20000 spell power, entry one_stack), cast directly at the dummy; Frost Nova 122 is set on the dummy by the harness (the Frozen aura state); 823764 and 984954 on the caster. Control without the Frozen state: 803013 learned, the dummy takes the unmodified 4538.8.",
+      "after_at_least": 4535.8,
+      "after_at_most": 4541.8,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        653210,
+        803013
+      ]
+    },
+    {
+      "spell": 706671,
+      "name": "Elemental Acuity 706671 (Runeblade landed hit at 20000 attack power: 0.30 -> 0.55 of attack power)",
+      "kind": "metric_delta",
+      "variant": "ap_hit",
+      "label_suffix": "ap_hit",
+      "quote": "and adds $s2% to the attack power scaling of Runeblade.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "dummy_distance": 5,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 7121.4,
+      "expected": 20496.1,
+      "tolerance": 8.0,
+      "after_at_least": 20480.1,
+      "after_at_most": 20512.1,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_attack_power": 20000,
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "observe_source": "Runeblade 573447 Effect[0] SCHOOL_DAMAGE BasePoints 343 + die 1 = 344 ($m1), tooltip $m1+0+$SP*0.3+$AP*0.3; the landed hit at attack power 239 + 20000 fixture = 20239 and spell power 0 (sp0_hit model of claim 247: (344 + 0.3 x AP) x 1.11, the class tuning aura 887020 e0, PvE); 823764, 984954 and 64481 on the caster (no partial resist, no spell or melee crit). 706671 Effect[1] aura 107 ADD_FLAT_MODIFIER MiscValue 32 (the private direct attack power coefficient), BasePoints 24 + 1 = +25 ($s2), turned by AscensionRunemasterDamageModifiers.cpp into ASCENSION_DIRECT_AP_COEFFICIENT_FLAT on the Runeblade family flags (0, 0, 262144): the coefficient 0.30 grows by 0.25 to 0.55 (the DBC flat modifier; a x1.25 reading would give 0.375 and 8806.6). Without the talent (cast_in_before, before read): (344 + 6071.7) x 1.11 = 7121.4; the metric is cumulative, the after read adds the second hit. With the talent: (344 + 0.55 x 20239) x 1.11 = 12737.7. Elemental Acuity 706671 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 28 (Fire, Frost, Nature), BasePoints 4 + 1 = +5% ($s1) also applies to the Runeblade (Elemental damage): the second hit is x1.05 (claim 239 measured +5.40% / +4.72% on Primordial Blast). The after read is 7121.4 + 13374.6 = 20496.1."
+    },
+    {
+      "spell": 705541,
+      "name": "Elemental Assassin 705541 (spell critical strike chance +10% of Agility, read as percent)",
+      "kind": "metric_delta",
+      "variant": "spell_crit_pct",
+      "label_suffix": "spell_crit_pct",
+      "quote": "your spell critical strike chance by $s1% of your Agility,",
+      "trigger_spell": 60233,
+      "gate_spell": 705541,
+      "target": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 3.7175,
+      "expected": 6.2175,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705541 Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT MiscValue 1024 (CR_CRIT_SPELL), MiscValueB 1 (Agility), BasePoints 9 + 1 = 10% ($s1): 10% of 359 Agility (reference 59 + Greatness 60233 +300) = 35.9, an integer rating of 35 (the hit rating entries floor 17.95 to 17). gtCombatRatings.dbc row 10 x 100 + 59 (level 60) = 14.0 and the class scalar gtOCTClassCombatRatingScalar row 31 x 32 + 11 = 1.0: 35 / 14 = 2.5 points of spell critical chance. The class base spell crit is 100 x (gtChanceToSpellCritBase row 31 = 0.02568 + Intellect 95 x gtChanceToSpellCrit row 3159 = 0.000121) = 3.7175 before the learn; the Fire (school 2) spell crit percentage is read before the learn (3.7175) and after it (3.7175 + 2.5 = 6.2175, tolerance 0.01), trigger Greatness 60233 (Agility) as in the hit rating entries."
+    },
+    {
+      "spell": 705580,
+      "name": "Runic Omen 705580 (the third Runeblade itself is not boosted: the next one is)",
+      "kind": "metric_delta",
+      "variant": "omen_third",
+      "label_suffix": "omen_third",
+      "quote": "Every 3rd cast of Runeblade now deals $705596s1% increased damage.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        573447,
+        573447
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1700,
+      "learn": [
+        573447
+      ],
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          705580,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 5,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 920.0,
+      "expected": 2300.0,
+      "tolerance": 3.0,
+      "after_at_least": 2294.0,
+      "after_at_most": 2306.0,
+      "wait_ms": 1700,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "705580 Effect[0] aura 42 PROC_TRIGGER_SPELL (520285 counter) and AscensionRunemasterTalentMechanics.cpp:104-117 (the Runeblade dummy effect hit: at 3 counter stacks it removes the counter and casts 705596; 705596 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = +30% ($705596s1), 'Damage of next Runeblade increased by 30%'; an empowered Runeblade consumes it). Runeblade 573447 landed hit at attack power 239, spell power 0: (344 + int(71.7)) x 1.11 = 460.65, the server integer steps read 460 per hit (sp0_hit model, claim 247; 823764, 984954 and 64481: no partial resist, no spell or melee crit). The caster has the passive aura 705580 set (after_auras) in the after phase only; 3 Runeblades are cast per phase (setup casts 1700 ms apart, the last one 1700 ms after the previous, so the 5000 ms charge recharge is honoured), 16000 ms between the phases. The metric is cumulative over the scenario: before read 2 hits without the passive, after read adds 3 hits with it; expected extra 1.0: the third cast itself is not empowered (the empower arrives with its hit effect)."
+    },
+    {
+      "spell": 705580,
+      "name": "Runic Omen 705580 (the Runeblade after the third deals 30% more)",
+      "kind": "metric_delta",
+      "variant": "omen_fourth",
+      "label_suffix": "omen_fourth",
+      "quote": "Every 3rd cast of Runeblade now deals $705596s1% increased damage.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        573447,
+        573447,
+        573447
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1700,
+      "learn": [
+        573447
+      ],
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          705580,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 5,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 1380.0,
+      "expected": 3358.0,
+      "tolerance": 3.0,
+      "after_at_least": 3352.0,
+      "after_at_most": 3364.0,
+      "wait_ms": 1700,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "705580 Effect[0] aura 42 PROC_TRIGGER_SPELL (520285 counter) and AscensionRunemasterTalentMechanics.cpp:104-117 (the Runeblade dummy effect hit: at 3 counter stacks it removes the counter and casts 705596; 705596 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = +30% ($705596s1), 'Damage of next Runeblade increased by 30%'; an empowered Runeblade consumes it). Runeblade 573447 landed hit at attack power 239, spell power 0: (344 + int(71.7)) x 1.11 = 460.65, the server integer steps read 460 per hit (sp0_hit model, claim 247; 823764, 984954 and 64481: no partial resist, no spell or melee crit). The caster has the passive aura 705580 set (after_auras) in the after phase only; 4 Runeblades are cast per phase (setup casts 1700 ms apart, the last one 1700 ms after the previous, so the 5000 ms charge recharge is honoured), 16000 ms between the phases. The metric is cumulative over the scenario: before read 3 hits without the passive, after read adds 4 hits with it; expected extra 1.3: the empowered cast is the one after the third."
+    },
+    {
+      "spell": 705579,
+      "name": "Surging Slash 705579 (the Runeblade after three casts becomes Surging Slash)",
+      "kind": "metric_delta",
+      "variant": "surging_slash_transform",
+      "label_suffix": "surging_slash_transform",
+      "quote": "Every 3rd cast of Runeblade now transforms your next Runeblade within $572358d into Surging Slash.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "setup_casts": [
+        573447,
+        573447,
+        573447
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1700,
+      "learn": [
+        573447,
+        803736
+      ],
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          705579,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 5,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 803736,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1700,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "observe_source": "705579 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers the stack aura 572358 (SPELL_AURA_DUMMY, DurationIndex 8 = 15000 ms = $572358d); AscensionTalentReplacementData.h row {32, 0, 572358, 707141 (Runeblade), 803736 Surging Slash, requires aura, 3 stacks}: with 3 stacks the Runeblade chain is temporarily replaced by Surging Slash 803736 (AscensionCompat.cpp:1305-1400), consumed by spell_ascension_runemaster_surging_slash_cast (AscensionRunemasterElementalTalents.cpp:256-259). Three Runeblades 573447 cast, then a fourth 1700 ms later (the 5000 ms recharge of the first charge is over): the landed Surging Slash 803736 on the dummy counts 0 before (three Runeblades, no passive set) and 1 after (passive 705579 set in the after phase). If the fourth cast cannot be issued as Runeblade the entry alerts."
+    },
+    {
+      "spell": 707463,
+      "name": "Rift Clones 707463 (Phase Out summons 10 clones that last 5 sec)",
+      "kind": "metric_delta",
+      "variant": "clones_summoned",
+      "label_suffix": "clones_summoned",
+      "quote": "Casting Phase Out now summons $707464s1 clones of yourself that run in a random direction for $707464d.",
+      "trigger_spell": 500671,
+      "gate_spell": 707463,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2600,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 840004
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expiry_wait_ms": 5000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707463 Effect[0] aura 42 PROC_TRIGGER_SPELL triggers Rift Clone 707464 (Effect[0] SPELL_EFFECT_SUMMON BasePoints 9 + 1 = 10 ($707464s1), creature entry 840004, DurationIndex 28 = 5000 ms = $707464d) when Phase Out 500671 is cast. The caster-owned clone count (owned_creature_count, entry 840004) reads 0 before the cast, 10 at 1000 ms and 0 again 5000 ms later (6000 ms after the cast, past the 5000 ms of the clones)."
+    },
+    {
+      "spell": 707653,
+      "name": "Runic Tattoos swap 707653 (swapping to Runic Tattoos: Air dispels one movement slowing effect)",
+      "kind": "metric_delta",
+      "variant": "air_swap_dispel",
+      "label_suffix": "air_swap_dispel",
+      "quote": "Swapping to Runic Tattoos: Air now instantly dispels $712452s1 movement slowing effect on you.",
+      "trigger_spell": 802630,
+      "gate_spell": 707653,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2600,
+      "phase_auras": [
+        [
+          12323,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 12323
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707653 and 712452 (dispel effect, $712452s1 = 1 movement slowing effect). Piercing Howl 12323 (SPELL_AURA_MOD_DECREASE_SPEED -50%, a movement slowing effect) is set on the caster before every cast of Runic Tattoos: Air 802630: it stays (1) without the passive and is dispelled (0) after a real learn."
+    },
+    {
+      "spell": 804061,
+      "name": "Magebreaker 804061 (Hurricane strikes reduce the target's magic damage dealt)",
+      "kind": "metric_delta",
+      "variant": "magebreaker_debuff",
+      "label_suffix": "magebreaker_debuff",
+      "quote": "Dealing damage with Hurricane now also reduces the targets Magic damage dealt by $704430s3% for $704430d",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1480,
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 704430,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804061 Effect[0] aura 42 PROC_TRIGGER_SPELL (MiscValue 1) triggers Magebreaker 704430 (Effect[2] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints -16 + 1 = -15% on the enemy, MiscValue 126 magic schools; Effect[0] SPELL_EFFECT_DISPEL on the caster). Hurricane 645435 cast at the dummy: the Hurricane strikes 645437 land and the aura 704430 of the caster sits on the dummy (0 without the passive, 1 after the learn)."
+    },
+    {
+      "spell": 804061,
+      "name": "Magebreaker 804061 (each Hurricane strike dispels a harmful magic effect from the caster)",
+      "kind": "metric_delta",
+      "variant": "magebreaker_dispel",
+      "label_suffix": "magebreaker_dispel",
+      "quote": "and dispels 1 harmful magic effect from you with each strike.",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1480,
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 122
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "704430 Effect[0] SPELL_EFFECT_DISPEL, TargetA caster, MiscValue 1 (Magic), BasePoints 0 + 1 = 1 effect. Frost Nova 122 (a harmful Magic root) is set on the caster before every Hurricane 645435 cast at the dummy: it is still there (1) without the passive and removed (0) after a real learn."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power 300944 (Primordial Blast makes the target take 2% more spell crits)",
+      "kind": "metric_delta",
+      "variant": "blast_crit_taken",
+      "label_suffix": "blast_crit_taken",
+      "quote": "In addition, Primordial Blast now increases the chance for the target to be critically struck by your spells by $561056s1% for $561056d.",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1480,
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          300944,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 561056,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "300944 Effect[1] aura 42 PROC_TRIGGER_SPELL triggers Runic Power 561056 (Effect[0] aura 179 SPELL_AURA_MOD_ATTACKER_SPELL_CRIT_CHANCE BasePoints 2 + 1 = 3 ($561056s1) on the enemy): Primordial Blast 502827 at the dummy: the caster's 561056 aura sits on the dummy (0 without the passive set, 1 with it set in the after phase)."
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (the runic tattoos flare up for 15 sec)",
+      "kind": "metric_delta",
+      "variant": "fury_duration",
+      "label_suffix": "fury_duration",
+      "quote": "Your runic tattoos flare up for $d,",
+      "trigger_spell": 806543,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 2600,
+      "metric": "aura",
+      "fields": {
+        "spell": 806543
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expiry_wait_ms": 15500,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. The caster's aura 806543 reads 0 before the cast, 1 at 500 ms and 0 again 16000 ms after the cast (15500 ms after the first read, past the 15000 ms)."
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runeblade strikes 5 enemies in all with the +5 jump targets)",
+      "kind": "metric_delta",
+      "variant": "fury_runeblade_targets",
+      "label_suffix": "fury_runeblade_targets",
+      "quote": "causing Runeblade to strike up to $s3 additional enemies.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1400,
+      "learn": [
+        573447
+      ],
+      "dummy_distance": 3,
+      "area_dummies": [
+        2.5,
+        2.75,
+        3.0,
+        3.25,
+        3.5,
+        3.75,
+        4.0,
+        4.25
+      ],
+      "area_sum": true,
+      "after_auras": [
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 1700,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. Runeblade 573447 has no chain target in the DBC (EffectChainTarget 0); a real cast at the dummy lands once on the dummy without the Fury aura (before read 1, summed over the dummy and five area dummies placed 2.5 to 3.5 yd from it) and, with the aura 806543 set in the after phase, on four additional enemies: SPELLMOD_JUMP_TARGETS raises the chain count of the spell to 5, and Spell::SelectImplicitChainTargets (Spell.cpp:1929-1945) takes that count as the total including the primary target (it searches maxTargets - 1 = 4 further targets). Eight area dummies are offered, so the cap, not the number of enemies, limits the hits: the cumulative sum is 1 + 5 = 6. The tooltip says 'up to $s3 (5) additional enemies' (6 hits): DBC before tooltip text, the divergence is recorded in questions.md as a text-align candidate."
+    },
+    {
+      "spell": 806543,
+      "name": "Primordial Fury 806543 (Runic Tattoos: Air speed doubled)",
+      "kind": "metric_delta",
+      "variant": "fury_tattoo_air",
+      "label_suffix": "fury_tattoo_air",
+      "quote": "For the duration, your Runic Tattoos have $s1% increased effectiveness.",
+      "trigger_spell": 802630,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 2600,
+      "after_auras": [
+        [
+          806543,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.2,
+      "expected": 1.4,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. Runic Tattoos: Air 802630 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 19 + 1 = +20%: the caster run speed rate reads 1.2 after a real Tattoo cast without the Fury aura (before) and 1.4 with the aura 806543 set in the after phase (the +100% effectiveness doubles the +20%)."
     }
   ],
   "player_observations": [],
