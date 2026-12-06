@@ -1325,6 +1325,18 @@ the casting ally removes its partial resists). Swing entries refuse them.
 `owned_auras` (`[[spell, stacks, entry], ...]`, ADR draft nf-e) need `caster_entry` and name it in every row: each aura is set on that
 owned creature (harness `set_aura` with `owned_entry`) before every observed cast in both arms, a precondition fixture on the
 creature whose hits are read (Witch Hunter 680255 `hound_crit`: 984954 forces the Shadowhound pet's 706332 crits).
+Per arm (ADR 1599, provisional), the `control` or `treatment` object takes three owned-creature fields, each naming the
+`caster_entry` and refused beside swings. `owned_auras` there sets its rows on that creature in that arm only, before
+every observed cast; 0 stacks removes the aura, so a treatment trial starts without the aura its own cast is about to
+apply (Machine Synergy 707278 on the Sentry Turret, 707277 `synergy_damage`). `gate` asserts that the creature holds a
+named aura (`owned_creature_count` with `spell`, `min` 1, `within_ms` up to 30000): once before the arm's first read
+after its `casts` (504680 `summon_damage`: the X-13's 524935 field on the turret), or with `each_trial_settle_ms` in
+every trial, where both arms wait that long after the observed cast and read their hits there, and the judge counts
+only the hits between that read and the trial's end read (`gate_pairs`). A once gate's `lasts_ms` is how long the
+gated aura stands after the gate; the trial limit then holds only the trials whose waits from the gate to the last
+read fit in it, so the pilot cannot size the arm past the aura. `retire` (`casts`, `entry`, `within_ms`) casts a
+toggle such as Build: Sentry Turret 500239 and asserts that no such creature remains before the arm's warmup builds a
+new one; the first arm refuses it, and it needs a `warmup`.
 `target_auras` (`[[spell, stacks], ...]`, ADR 0542) are set on the cast target by the caster before every observed
 cast in both arms: a precondition fixture on the unit that is hit, such as a frozen state for a crit claim "against
 Frozen targets" (Chilling Presence 300958: Ice Lock 22856 on the dummy before every Ice Barrage). Swing entries and a
