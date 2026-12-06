@@ -1500,6 +1500,7 @@ namespace
         SPELL_LAND_OF_THE_DEAD  = 2119806,
         SPELL_RAISE_DEAD        = 2119807,
         SPELL_CHOKING_CLOUD     = 2119810,
+        SPELL_CLOUD_SILENCE     = 22666,
         SPELL_SPECTRAL_VEIL     = 2119816,
         SPELL_VEIL_TRIGGER      = 2119817,
         SPELL_SPECTRAL_BOMB     = 2119819,
@@ -1537,7 +1538,7 @@ namespace
         NPC_VESSEL_ANCHOR       = 67538,
     };
 
-    enum AtalzulEvents { EA_BOLT = 1, EA_VOLLEY, EA_LAND };
+    enum AtalzulEvents { EA_BOLT = 1, EA_VOLLEY, EA_LAND, TA_SILENCE };
 
     enum VesselState { VESSEL_IDLE, VESSEL_LINKED, VESSEL_SHIELDED, VESSEL_OPEN, VESSEL_BROKEN };
 
@@ -1850,6 +1851,7 @@ namespace
             _phase = false;
             _dormant = true;
             _raise = 0;
+            _clouds.clear();
             me->RemoveAurasDueToSpell(SPELL_VEIL_POWER);
             me->ApplySpellImmune(0, IMMUNITY_EFFECT, SPELL_EFFECT_INTERRUPT_CAST, true);
             me->ApplySpellImmune(0, IMMUNITY_MECHANIC, MECHANIC_INTERRUPT, true);
@@ -1919,6 +1921,29 @@ namespace
             events.ScheduleEvent(EA_BOLT, 700ms);
             events.ScheduleEvent(EA_VOLLEY, 8400ms);
             events.ScheduleEvent(EA_LAND, 11400ms);
+            _clock.ScheduleEvent(TA_SILENCE, 1s);
+        }
+
+        void Tick(uint32 tick) override
+        {
+            if (tick != TA_SILENCE)
+                return;
+            SpellInfo const* info = sSpellMgr->GetSpellInfo(SPELL_CHOKING_CLOUD);
+            for (auto it = _clouds.begin(); it != _clouds.end();)
+            {
+                Creature* cloud = ObjectAccessor::GetCreature(*me, *it);
+                if (!cloud || !cloud->IsAlive())
+                {
+                    it = _clouds.erase(it);
+                    continue;
+                }
+                float const radius = info->Effects[EFFECT_1].CalcRadius(cloud);
+                for (Player* p : Players(me, [&](Player* x) { return x->GetExactDist2d(cloud) <= radius; }))
+                    if (Aura* silence = cloud->AddAura(SPELL_CLOUD_SILENCE, p))
+                        silence->SetDuration(2000);
+                ++it;
+            }
+            _clock.ScheduleEvent(TA_SILENCE, 1s);
         }
 
         void Execute(uint32 eventId) override
@@ -1948,11 +1973,20 @@ namespace
                     return;
                 if (_raise++ % 2 == 0)
                 {
-                    _cloud = t->GetPosition();
+                    float const angle = me->GetAngle(t);
+                    float const dist = frand(8.5f, 10.0f);
+                    _cloud = me->GetPosition();
+                    _cloud.m_positionX += dist * std::cos(angle);
+                    _cloud.m_positionY += dist * std::sin(angle);
+                    _cloud.m_positionZ = me->GetMap()->GetHeight(me->GetPhaseMask(), _cloud.GetPositionX(),
+                        _cloud.GetPositionY(), me->GetPositionZ() + 2.0f);
+                    if (_cloud.GetPositionZ() <= INVALID_HEIGHT)
+                        _cloud.m_positionZ = me->GetPositionZ();
                     if (Creature* cloud = me->SummonCreature(NPC_INVISIBLE_TRIGGER, _cloud,
                             TEMPSUMMON_TIMED_DESPAWN, 60000))
                     {
                         cloud->SetFaction(me->GetFaction());
+                        _clouds.push_back(cloud->GetGUID());
                         cloud->CastSpell(_cloud.GetPositionX(), _cloud.GetPositionY(), _cloud.GetPositionZ(),
                             SPELL_CHOKING_CLOUD, true);
                     }
@@ -2092,6 +2126,7 @@ namespace
         uint8 _nextVeil = 80;
         uint32 _raise = 0;
         Position _cloud;
+        std::vector<ObjectGuid> _clouds;
         bool _phase = false;
         bool _dormant = true;
     };
