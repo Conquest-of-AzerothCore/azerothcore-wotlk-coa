@@ -46,7 +46,8 @@ enum RunemasterSecondarySpells : uint32
     SPELL_ETERNAL_MAGIC_CHARGES = 3,
     SPELL_FIRE_ENGRAVING = 653211,
     SPELL_FIREBRAND = 653210,
-    SPELL_WIZARDRY = 705632
+    SPELL_WIZARDRY = 705632,
+    SPELL_LEYLINE_ADJUSTMENT = 561265
 };
 
 bool IsPrimordialBlast(uint32 spellId)
@@ -123,6 +124,8 @@ public:
             SyncUnleashed(player);
         if (aura->GetCasterGUID() != player->GetGUID())
             return;
+        if (aura->GetId() == SPELL_LEYLINE_ADJUSTMENT)
+            player->GetThreatMgr().UnregisterRedirectThreat(SPELL_LEYLINE_ADJUSTMENT);
         if (root == SPELL_RIFTBLADE)
             player->RemoveAurasDueToSpell(SPELL_RIFTBLADE_COUNTER, player->GetGUID());
         if (root == SPELL_SPELLFIRE_RUNES)
