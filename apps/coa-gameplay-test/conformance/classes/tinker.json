@@ -6410,6 +6410,286 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "653245 Effect[0] 112 puts enchant on the equipped gun (EquippedItemSubClassMask 8) whose equip spell is 653246 (DBC): a real cast moves the caster's aura 653246 from 0 to 1; DurationIndex 42 is 1 hour (data read, not waited)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 572545,
+      "name": "Aether Augmentation talent: Innate Brilliance after the 4th Scrap Shot",
+      "variant": "fourth",
+      "label_suffix": "fourth",
+      "quote": "While Aether Augmentation is active, every 4th Scrap Shot now grants you Innate Brilliance.",
+      "trigger_spell": 500549,
+      "gate_spell": 572545,
+      "learn": [
+        500549
+      ],
+      "setup_casts": [
+        653130,
+        500549,
+        500549,
+        500549
+      ],
+      "setup_wait_ms": 3200,
+      "trigger_reset_after_setup": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653273
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "observe_source": "572545 learned between the phases; Aether Augmentation 653130 and 3 Scrap Shots 500549 are cast first in both phases, then the timed Scrap Shot: the 4th Scrap Shot of the phase. Innate Brilliance 653273 (stack 653282 counts the shots) reads 1 after it and 0 without 572545."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 572545,
+      "name": "Aether Augmentation talent: Innate Brilliance after the 3rd Scrap Shot",
+      "variant": "third",
+      "label_suffix": "third",
+      "quote": "While Aether Augmentation is active, every 4th Scrap Shot now grants you Innate Brilliance.",
+      "trigger_spell": 500549,
+      "gate_spell": 572545,
+      "learn": [
+        500549
+      ],
+      "setup_casts": [
+        653130,
+        500549,
+        500549
+      ],
+      "setup_wait_ms": 3200,
+      "trigger_reset_after_setup": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653273
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "observe_source": "572545 learned between the phases; Aether Augmentation 653130 and 2 Scrap Shots 500549 are cast first in both phases, then the timed Scrap Shot: the 3rd Scrap Shot of the phase. Innate Brilliance 653273 (stack 653282 counts the shots) reads 0 after it and 0 without 572545."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 573247,
+      "name": "Rocket Engineering: extra Tracer stack on a direct crit",
+      "variant": "crit",
+      "label_suffix": "crit",
+      "quote": "Direct harmful ability critical strikes now apply an additional stack of Tracer Augmentation to the target while active on the enemy.",
+      "trigger_spell": 500549,
+      "gate_spell": 573247,
+      "learn": [
+        500549
+      ],
+      "setup_casts": [
+        653245
+      ],
+      "setup_wait_ms": 1700,
+      "force_crit": "ranged",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653247,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "observe_source": "Tracer Augmentation 653245 is cast first and one Tracer mark 653247 is on the dummy (tooltip: while active on the enemy); a forced-crit Scrap Shot 500549 adds Tracer's own stack (2) and with 573247 one additional stack (3)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653239,
+      "name": "Stim Augmentation: the Stim heal can critically strike",
+      "variant": "crit_heal",
+      "label_suffix": "crit_heal",
+      "quote": "Healing done by this can critically strike.",
+      "trigger_spell": 681298,
+      "gate_spell": 653239,
+      "learn": [
+        681298
+      ],
+      "setup_casts": [
+        653239
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "ally",
+      "force_crit": "spell",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 653241,
+        "target": "ally",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "Stim Augmentation 653239 is put on the gun in the treatment phase only (setup_only_after); Zap! 681298 with a forced spell crit at the damaged ally casts the Stim heal 653241 on it, a critical heal event (1); without the augmentation there is none (0)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 805314,
+      "name": "Rocket Engineering rank: Bomb Toss leaving 10 Tracer stacks",
+      "variant": "ten",
+      "label_suffix": "ten",
+      "quote": "and causes damage dealt by Bomb Toss on enemies with 10 stacks to launch a Rocket Barrage at their location.",
+      "trigger_spell": 801005,
+      "gate_spell": 805314,
+      "learn": [
+        801005
+      ],
+      "setup_casts": [
+        653245,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_setup_stacks": [
+        {
+          "spell": 653247,
+          "actor": "dummy",
+          "stacks": 9
+        }
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803438
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "observe_source": "805314 is known in both phases (its +5 stack cap and +7 s duration are then in place); in the treatment phase Tracer Augmentation 653245 and 9 real Bomb Tosses 801005 (no crit stack source) put 9 Tracer stacks 653247 on the dummy (read as a precondition), then the timed Bomb Toss leaves 10: Rocket Barrage 803438 is cast 1 time(s) in the whole phase; the control phase makes no setup (0). The server counts the stacks left after the hit (observation, run b5: 9 stacks plus a hit launched it)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 805314,
+      "name": "Rocket Engineering rank: Bomb Toss leaving 9 Tracer stacks (below 10)",
+      "variant": "nine",
+      "label_suffix": "nine",
+      "quote": "and causes damage dealt by Bomb Toss on enemies with 10 stacks to launch a Rocket Barrage at their location.",
+      "trigger_spell": 801005,
+      "gate_spell": 805314,
+      "learn": [
+        801005
+      ],
+      "setup_casts": [
+        653245,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_setup_stacks": [
+        {
+          "spell": 653247,
+          "actor": "dummy",
+          "stacks": 8
+        }
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803438
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "observe_source": "805314 is known in both phases (its +5 stack cap and +7 s duration are then in place); in the treatment phase Tracer Augmentation 653245 and 8 real Bomb Tosses 801005 (no crit stack source) put 8 Tracer stacks 653247 on the dummy (read as a precondition), then the timed Bomb Toss leaves 9: Rocket Barrage 803438 is cast 0 time(s) in the whole phase; the control phase makes no setup (0). The server counts the stacks left after the hit (observation, run b5: 9 stacks plus a hit launched it)."
     }
   ],
   "player_observations": [],
