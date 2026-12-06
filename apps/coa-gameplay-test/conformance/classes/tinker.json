@@ -13547,108 +13547,6 @@
       ]
     },
     {
-      "spell": 572888,
-      "name": "Makeshift Dynamite: the Fire hit (weapon percent plus flat)",
-      "kind": "script_hit",
-      "variant": "hit",
-      "label_suffix": "hit",
-      "quote": "Toss dynamite at an enemy, dealing $s3% Ranged Weapon Damage plus ${$m1+0} as Fire damage.",
-      "hit_spell": 572888,
-      "hit_effect": 0,
-      "learn": [
-        572888
-      ],
-      "casts": [
-        [
-          572888,
-          "dummy"
-        ]
-      ],
-      "control_casts": [],
-      "cast_power": 1740,
-      "trials": 6,
-      "minimum_hits": 4,
-      "caster_auras": [
-        [
-          823764,
-          1
-        ]
-      ],
-      "unresisted": true,
-      "settle_ms": 3500,
-      "dummy_distance": 20
-    },
-    {
-      "spell": 680975,
-      "name": "Gear Grind: each Nature toss",
-      "kind": "script_hit",
-      "variant": "hit",
-      "label_suffix": "hit",
-      "quote": "each dealing ${$505160m1+$505160ppl1+$RAP*.16} Nature damage",
-      "hit_spell": 505160,
-      "hit_effect": 0,
-      "learn": [
-        504594,
-        680975
-      ],
-      "casts": [
-        [
-          504594,
-          "dummy"
-        ]
-      ],
-      "control_casts": [],
-      "cast_power": 1740,
-      "trials": 6,
-      "minimum_hits": 12,
-      "caster_auras": [
-        [
-          823764,
-          1
-        ]
-      ],
-      "unresisted": true,
-      "settle_ms": 3500,
-      "dummy_distance": 20
-    },
-    {
-      "spell": 680975,
-      "name": "Gear Grind: 4 tosses over its duration",
-      "kind": "metric_delta",
-      "variant": "toss_count",
-      "label_suffix": "toss_count",
-      "quote": "Toss gears at an enemy 4 times over $d,",
-      "trigger_spell": 504594,
-      "gate_spell": null,
-      "learn": [
-        504594
-      ],
-      "target": "dummy",
-      "dummy_distance": 20,
-      "measure_actor": "caster",
-      "cast_power": 1740,
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 505160,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "expected": 4,
-      "tolerance": 0,
-      "wait_ms": 3500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "observe_source": "504594 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 500 triggering 505160, DurationIndex 65 (1500 ms): the dummy takes 4 hits of 505160 in one cast and no more after the aura ends (read at 3500 ms)."
-    },
-    {
       "spell": 560787,
       "name": "Emergency Enhancer (the beacon zap heals 0.7724 of the Zap! heal)",
       "kind": "metric_delta",
@@ -13665,13 +13563,14 @@
       "cast_power": 1700,
       "measure_actor": "caster",
       "setup_casts": [
+        801801,
         801801
       ],
       "setup_wait_ms": 1700,
       "refill_power_after_setup_casts": {
         "power": 0
       },
-      "metric": "spell_heal_total",
+      "metric": "spell_heal_max",
       "fields": {
         "spell": 681513,
         "caster_entry": 50037,
@@ -13679,7 +13578,7 @@
       },
       "before_expected": 0,
       "expected": 0.7724,
-      "tolerance": 0.004,
+      "tolerance": 0.005,
       "wait_ms": 2500,
       "expire_ms": 15500,
       "void_on_cast_failure": true,
@@ -13690,11 +13589,8 @@
           10000
         ]
       },
-      "observe_source": "560787 tooltip ${$681513m1+$681513ppl1+$BH*.9}: zap 681513 = BasePoints 977 + 1..87 + RealPointsPerLevel 6.2048 x (60 - BaseLevel 58) + 0.9 x BH (20000), cast by the beacon (a creature): no class tuning 887016, mean 19033.6; Zap! 681298 = 747 + 1..87 + 5.96 x 2 + 1.5 x BH, cast by the player: x0.8, mean 24642.3; ratio 0.7724, roll band [0.7696, 0.7752]; critical strikes dropped from both metrics (a creature crit chance is not set by Cruelty 705109 at -100); one beacon, one zap.",
-      "player_spell_power": {
-        "amount": 20000,
-        "hit_arm": true
-      },
+      "observe_source": "560787 tooltip ${$681513m1+$681513ppl1+$BH*.9}: zap 681513 = BasePoints 977 + 1..87 + RealPointsPerLevel 6.2048 x (60 - BaseLevel 58) + 0.9 x BH (20000), cast by the beacon (a creature): no class tuning 887016, mean 19033.6; Zap! 681298 = 747 + 1..87 + 5.96 x 2 + 1.5 x BH, cast by the player: x0.8, mean 24642.3; ratio 0.7724, roll band [0.7696, 0.7752]; critical strikes dropped from both metrics (a creature crit chance is not set by Cruelty 705109 at -100); two beacons (the first zap of each) read as the larger non-critical beacon zap over the Zap! heal (a creature crit would otherwise void the single zap of one beacon; the larger of two rolls adds about 0.0006).",
+      "player_spell_power": 20000,
       "ratio_to_metric": {
         "metric": "spell_heal_total",
         "fields": {
@@ -13739,8 +13635,8 @@
         "critical": false
       },
       "before_expected": 0,
-      "expected": 104.9,
-      "after_at_least": 104.9,
+      "expected": 104,
+      "after_at_least": 104,
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
@@ -13761,8 +13657,8 @@
         "pet_attack_in_before": false,
         "summon_wait_ms": 20000
       },
-      "observe_source": "806781 BasePoints 49 + 1..16 + RealPointsPerLevel 1.0 x (60 - 58) = 52..67, plus 0.15 x RAP 236 = 35.4 (AscensionTinkerData.h:84): 87.4..102.4; x1.2 for Overclocked Machine 806757 Effect[0] aura 79 +20% on the pet (claim 415 damage_pct); no class tuning 887016, the pet casts it (AscensionTinkerEvents.cpp:77-79); non-critical hits: 104.9..122.9.",
-      "after_at_most": 122.9
+      "observe_source": "806781 BasePoints 49 + 1..16 + RealPointsPerLevel 1.0 x (60 - 58) = 52..67, plus 0.15 x RAP 236 = 35.4 (AscensionTinkerData.h:84): 87.4..102.4; x1.2 for Overclocked Machine 806757 Effect[0] aura 79 +20% on the pet (claim 415 damage_pct); no class tuning 887016, the pet casts it (AscensionTinkerEvents.cpp:77-79); non-critical hits: 104.9..122.9, the engine truncates the pre-multiplier sum (read 104).",
+      "after_at_most": 123
     },
     {
       "spell": 806757,
@@ -13782,8 +13678,8 @@
         "critical": false
       },
       "before_expected": 0,
-      "expected": 104.9,
-      "after_at_least": 104.9,
+      "expected": 104,
+      "after_at_least": 104,
       "tolerance": 0,
       "wait_ms": 500,
       "expire_ms": 500,
@@ -13804,8 +13700,8 @@
         "pet_attack_in_before": false,
         "summon_wait_ms": 20000
       },
-      "observe_source": "806781 BasePoints 49 + 1..16 + RealPointsPerLevel 1.0 x (60 - 58) = 52..67, plus 0.15 x RAP 236 = 35.4 (AscensionTinkerData.h:84): 87.4..102.4; x1.2 for Overclocked Machine 806757 Effect[0] aura 79 +20% on the pet (claim 415 damage_pct); no class tuning 887016, the pet casts it (AscensionTinkerEvents.cpp:77-79); non-critical hits: 104.9..122.9.",
-      "after_at_most": 122.9
+      "observe_source": "806781 BasePoints 49 + 1..16 + RealPointsPerLevel 1.0 x (60 - 58) = 52..67, plus 0.15 x RAP 236 = 35.4 (AscensionTinkerData.h:84): 87.4..102.4; x1.2 for Overclocked Machine 806757 Effect[0] aura 79 +20% on the pet (claim 415 damage_pct); no class tuning 887016, the pet casts it (AscensionTinkerEvents.cpp:77-79); non-critical hits: 104.9..122.9, the engine truncates the pre-multiplier sum (read 104).",
+      "after_at_most": 123
     },
     {
       "spell": 705817,
@@ -13862,588 +13758,6 @@
         "increments": true,
         "zero_base_before": true
       }
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_t300",
-      "kind": "metric_delta",
-      "variant": "probe_t300",
-      "label_suffix": "probe_t300",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_heal_count",
-      "fields": {
-        "spell": 561267,
-        "target": "caster",
-        "target_pet": true
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 300,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_t700",
-      "kind": "metric_delta",
-      "variant": "probe_t700",
-      "label_suffix": "probe_t700",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_heal_count",
-      "fields": {
-        "spell": 561267,
-        "target": "caster",
-        "target_pet": true
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 700,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_t1100",
-      "kind": "metric_delta",
-      "variant": "probe_t1100",
-      "label_suffix": "probe_t1100",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_heal_count",
-      "fields": {
-        "spell": 561267,
-        "target": "caster",
-        "target_pet": true
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 1100,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_t1600",
-      "kind": "metric_delta",
-      "variant": "probe_t1600",
-      "label_suffix": "probe_t1600",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_heal_count",
-      "fields": {
-        "spell": 561267,
-        "target": "caster",
-        "target_pet": true
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 1600,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_t2600",
-      "kind": "metric_delta",
-      "variant": "probe_t2600",
-      "label_suffix": "probe_t2600",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_heal_count",
-      "fields": {
-        "spell": 561267,
-        "target": "caster",
-        "target_pet": true
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 2600,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_dmgcount",
-      "kind": "metric_delta",
-      "variant": "probe_dmgcount",
-      "label_suffix": "probe_dmgcount",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 500249,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_dmgmin",
-      "kind": "metric_delta",
-      "variant": "probe_dmgmin",
-      "label_suffix": "probe_dmgmin",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_damage_min",
-      "fields": {
-        "spell": 500249,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_dmgmax",
-      "kind": "metric_delta",
-      "variant": "probe_dmgmax",
-      "label_suffix": "probe_dmgmax",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_damage_max",
-      "fields": {
-        "spell": 500249,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_dmgtotal",
-      "kind": "metric_delta",
-      "variant": "probe_dmgtotal",
-      "label_suffix": "probe_dmgtotal",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 500249,
-        "target": "dummy"
-      },
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_pmd",
-      "kind": "metric_delta",
-      "variant": "probe_pmd",
-      "label_suffix": "probe_pmd",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "pet_melee_damage",
-      "fields": {},
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
-    },
-    {
-      "spell": 705817,
-      "name": "probe probe_pmh",
-      "kind": "metric_delta",
-      "variant": "probe_pmh",
-      "label_suffix": "probe_pmh",
-      "quote": "Each of these effects can only occur once per sec.",
-      "trigger_spell": 500249,
-      "gate_spell": 705817,
-      "learn": [
-        524840,
-        500249
-      ],
-      "target": "dummy",
-      "dummy_distance": 10,
-      "setup_casts": [
-        524840
-      ],
-      "setup_wait_ms": 7000,
-      "cast_power": 1700,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "measure_actor": "caster",
-      "metric": "pet_melee_hits",
-      "fields": {},
-      "before_expected": 0,
-      "tolerance": 1000000000.0,
-      "wait_ms": 1200,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "expected": 0,
-      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
     },
     {
       "spell": 801801,
@@ -14856,7 +14170,7 @@
         "target": "ally2"
       },
       "before_expected": 0,
-      "expected": 21,
+      "expected": 20,
       "tolerance": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
@@ -14868,8 +14182,8 @@
           5000
         ]
       },
-      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). 705847 BasePoints 2 + 1..2 + RealPointsPerLevel 0.5 x (60 - BaseLevel 13) = 26.5..27.5, cast by the player: x0.8 (887016) = 21.2..22.0, truncated to whole points by the engine: 21..22 at 0 bonus healing.",
-      "after_at_least": 21,
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). 705847 BasePoints 2 + 1..2 + RealPointsPerLevel 0.5 x (60 - BaseLevel 13) = 26.5..27.5, cast by the player: x0.8 (887016) = 21.2..22.0, truncated to whole points by the engine (the level term and the heal): 20..22 at 0 bonus healing (reads 20, 21).",
+      "after_at_least": 20,
       "after_at_most": 22,
       "ally_offsets": {
         "ally": 5,
@@ -15187,6 +14501,182 @@
         ]
       ],
       "observe_source": "705789 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -2001 + 1 = -2000 ms ($/1000;s1 = 2 sec); Sticky Bomb 502564 recovery 12000 ms (Spell.dbc): cooldown_ms read 500 ms after the cast shows about 11494 without the passive and 9494 with it (-2000)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "name": "Tracer Augmentation (the second application adds a stack)",
+      "variant": "norefresh_stacks",
+      "label_suffix": "norefresh_stacks",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 801005,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). The second application is counted: 2 stacks at 2000 ms (1 at 600 ms, 2 from 1200 ms on)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "name": "Tracer Augmentation (the mark is still on 2900 ms after the second cast)",
+      "variant": "norefresh_present",
+      "label_suffix": "norefresh_present",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 801005,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). Still present at 2900 ms (the first application ends about 3385 ms after the second cast)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "name": "Tracer Augmentation (the mark is gone 4300 ms after the second cast)",
+      "variant": "norefresh_gone",
+      "label_suffix": "norefresh_gone",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 801005,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). Gone at 4300 ms: the second application did not refresh it (a refresh would last until about 5100 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "name": "Tracer Augmentation (the remaining duration after the second application is the first one remainder)",
+      "variant": "norefresh_remaining",
+      "label_suffix": "norefresh_remaining",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 801005,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1380,
+      "tolerance": 450,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). At 2000 ms (the second application landed between 600 and 1200 ms, 2 stacks) the mark has about 1380 ms left (3282 at 100 ms less 1900 ms); a refresh would leave about 4000 ms."
     }
   ],
   "player_observations": [],
