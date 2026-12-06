@@ -20,6 +20,7 @@
     {"action": "assert", "label": "The Alliance player carries the Horde flag", "actor": "alliance", "metric": "aura", "spell": 23333, "equals": 1, "within_ms": 3000},
     {"action": "teleport", "label": "The carrier stands on the Alliance flag room trigger", "actor": "alliance", "map": 489, "x": 1539.89, "y": 1481.36, "z": 352.66, "o": 0},
     {"action": "client_packet", "label": "The client reports area trigger 3646", "actor": "alliance", "opcode": 180, "consumed": false, "fields": [{"u32": 3646}]},
-    {"action": "assert", "label": "The area trigger captured the flag", "actor": "alliance", "metric": "aura", "spell": 23333, "equals": 0, "within_ms": 3000}
+    {"action": "assert", "label": "The area trigger captured the flag", "actor": "alliance", "metric": "aura", "spell": 23333, "equals": 0, "within_ms": 3000},
+    {"action": "assert", "label": "The capture still counts for Capture the Flag (achievement 199)", "actor": "alliance", "metric": "has_achievement", "achievement": 199, "equals": 1}
   ]
 }

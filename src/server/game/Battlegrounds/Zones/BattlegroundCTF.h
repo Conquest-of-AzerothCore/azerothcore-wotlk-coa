@@ -16,9 +16,11 @@ public:
     void StartingEventCloseDoors() override;
     void StartingEventOpenDoors() override;
     GraveyardStruct const* GetClosestGraveyard(Player* player) override;
+    bool UpdatePlayerScore(Player* player, uint32 type, uint32 value, bool doAddHonor = true) override;
 
 protected:
     void PostUpdateImpl(uint32 diff) override;
+    void UpdateEveryTick() override;
 
 private:
     uint32 ObjectSlot(std::size_t index) const { return BG_WS_OBJECT_MAX + uint32(index); }

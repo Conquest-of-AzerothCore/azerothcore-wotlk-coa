@@ -5,6 +5,7 @@
 #include "Position.h"
 #include "SharedDefines.h"
 #include <array>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -59,6 +60,8 @@ namespace Ctf
     AC_GAME_API bool InCaptureRange(Position const& carrier, Position const& stand, float radius);
     AC_GAME_API std::vector<RandomCandidate> RandomCandidates();
     AC_GAME_API BattlegroundTypeId PickWeighted(std::vector<RandomCandidate> const& candidates, uint32 roll);
+    AC_GAME_API std::vector<BattlegroundTypeId> OrderWeighted(std::vector<RandomCandidate> pool,
+        std::function<uint32(uint32 total)> const& roll);
 
     AC_GAME_API void RegisterForTest(MapData data);
     AC_GAME_API void ResetForTest();

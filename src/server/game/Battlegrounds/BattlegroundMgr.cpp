@@ -1161,7 +1161,7 @@ bool BattlegroundMgr::IsBGWeekend(BattlegroundTypeId bgTypeId)
     return IsHolidayActive(BGTypeToWeekendHolidayId(bgTypeId));
 }
 
-BattlegroundTypeId BattlegroundMgr::PickRandomBattleground(uint32 minLevel)
+std::vector<BattlegroundTypeId> BattlegroundMgr::RandomBattlegroundOrder(uint32 minLevel)
 {
     std::vector<Ctf::RandomCandidate> pool;
     if (BattlegroundTemplate const* random = GetBattlegroundTemplateByTypeId(BATTLEGROUND_RB))
@@ -1182,14 +1182,7 @@ BattlegroundTypeId BattlegroundMgr::PickRandomBattleground(uint32 minLevel)
             if (bg->MinLevel <= minLevel)
                 pool.push_back(candidate);
 
-    uint32 totalWeight = 0;
-    for (Ctf::RandomCandidate const& candidate : pool)
-        totalWeight += candidate.Weight;
-
-    if (!totalWeight)
-        return BATTLEGROUND_TYPE_NONE;
-
-    return Ctf::PickWeighted(pool, urand(0, totalWeight - 1));
+    return Ctf::OrderWeighted(std::move(pool), [](uint32 total) { return urand(0, total - 1); });
 }
 
 BattlegroundTypeId BattlegroundMgr::GetRandomBG(BattlegroundTypeId bgTypeId, uint32 minLevel)

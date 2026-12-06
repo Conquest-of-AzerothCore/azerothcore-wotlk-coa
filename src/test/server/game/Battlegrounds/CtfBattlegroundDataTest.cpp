@@ -190,3 +190,32 @@ TEST(CtfBattlegroundData, LoadedMapsAreCaptureTheFlagMaps)
     EXPECT_FALSE(Ctf::IsCaptureTheFlagMap(529));
     Ctf::ResetForTest();
 }
+
+TEST(CtfRandom, OrderWeightedListsEveryCandidateOnceInRollOrder)
+{
+    std::vector<Ctf::RandomCandidate> const pool = {{BATTLEGROUND_WS, 1}, {BattlegroundTypeId(836), 1}, {BATTLEGROUND_AB, 2}};
+    std::vector<uint32> rolls = {1, 0, 0};
+    std::vector<uint32> totals;
+    auto roll = [&rolls, &totals](uint32 total)
+    {
+        totals.push_back(total);
+        uint32 const value = rolls.front();
+        rolls.erase(rolls.begin());
+        return value;
+    };
+
+    std::vector<BattlegroundTypeId> const expected = {BattlegroundTypeId(836), BATTLEGROUND_WS, BATTLEGROUND_AB};
+    EXPECT_EQ(Ctf::OrderWeighted(pool, roll), expected);
+    EXPECT_EQ(totals, (std::vector<uint32>{4, 3, 2}));
+}
+
+TEST(CtfRandom, OrderWeightedOfAnEmptyPoolIsEmpty)
+{
+    EXPECT_TRUE(Ctf::OrderWeighted({}, [](uint32) { return 0u; }).empty());
+}
+
+TEST(CtfRandom, OrderWeightedStopsOnARollPastTheTotal)
+{
+    std::vector<Ctf::RandomCandidate> const pool = {{BATTLEGROUND_WS, 1}};
+    EXPECT_TRUE(Ctf::OrderWeighted(pool, [](uint32 total) { return total; }).empty());
+}

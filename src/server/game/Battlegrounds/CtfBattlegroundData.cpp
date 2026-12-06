@@ -263,6 +263,31 @@ BattlegroundTypeId Ctf::PickWeighted(std::vector<RandomCandidate> const& candida
     return BATTLEGROUND_TYPE_NONE;
 }
 
+std::vector<BattlegroundTypeId> Ctf::OrderWeighted(std::vector<RandomCandidate> pool,
+    std::function<uint32(uint32 total)> const& roll)
+{
+    std::vector<BattlegroundTypeId> order;
+    order.reserve(pool.size());
+    while (!pool.empty())
+    {
+        uint32 total = 0;
+        for (RandomCandidate const& candidate : pool)
+            total += candidate.Weight;
+
+        if (!total)
+            break;
+
+        BattlegroundTypeId const picked = PickWeighted(pool, roll(total));
+        if (picked == BATTLEGROUND_TYPE_NONE)
+            break;
+
+        order.push_back(picked);
+        std::erase_if(pool, [picked](RandomCandidate const& candidate) { return candidate.TypeId == picked; });
+    }
+
+    return order;
+}
+
 void Ctf::RegisterForTest(MapData data)
 {
     BattlegroundTypeId const typeId = data.TypeId;

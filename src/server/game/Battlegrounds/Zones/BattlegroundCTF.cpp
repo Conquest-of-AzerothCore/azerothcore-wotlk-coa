@@ -172,8 +172,16 @@ void BattlegroundCTF::PostUpdateImpl(uint32 diff)
         SpawnObjectsOfKind(Ctf::ObjectKind::Gate, RESPAWN_ONE_DAY);
         _gatesDespawned = true;
     }
+}
 
+void BattlegroundCTF::UpdateEveryTick()
+{
     CaptureFlagsAtStands();
+}
+
+bool BattlegroundCTF::UpdatePlayerScore(Player* player, uint32 type, uint32 value, bool doAddHonor)
+{
+    return Battleground::UpdatePlayerScore(player, type, value, doAddHonor);
 }
 
 void BattlegroundCTF::CaptureFlagsAtStands()

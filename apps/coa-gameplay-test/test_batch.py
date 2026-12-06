@@ -342,7 +342,7 @@ DEFAULT_DATABASES = {'LoginDatabase.WorkerThreads': '1', 'CharacterDatabase.Work
                      'WorldDatabase.TransactionIsolation': ''}
 SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns', 'who-custom-classes',
                      'ctf-akhen-city-ruins-flag-capture', 'warsong-gulch-flag-capture-unchanged',
-                     'random-battleground-still-starts',
+                     'random-battleground-still-starts', 'random-battleground-skips-an-unfillable-map',
                      'who-hides-bots', 'who-lists-bots', 'wildcard-season-event',
                      'native-fixture-descendant-cleanup-producer', 'native-fixture-descendant-cleanup-consumer',
                      'lane-leftover-summon-cleanup-producer', 'lane-leftover-summon-cleanup-consumer',

@@ -787,6 +787,32 @@ void BattlegroundQueue::UpdateEvents(uint32 diff)
     m_events.Update(diff);
 }
 
+Battleground* BattlegroundQueue::CreateRandomMatch(BattlegroundBracketId bracket_id, std::vector<BattlegroundTypeId> const& order)
+{
+    for (BattlegroundTypeId typeId : order)
+    {
+        Battleground* bgTemplate = sBattlegroundMgr->GetBattlegroundTemplate(typeId);
+        PvPDifficultyEntry const* bracketEntry = bgTemplate
+            ? GetBattlegroundBracketById(bgTemplate->GetMapId(), bracket_id) : nullptr;
+        if (!bracketEntry)
+            continue;
+
+        uint32 const minPlayers = sBattlegroundMgr->isTesting() ? 1 : GetMinPlayersPerTeam(bgTemplate, bracketEntry);
+        m_SelectionPools[TEAM_ALLIANCE].Init();
+        m_SelectionPools[TEAM_HORDE].Init();
+        if (!CheckNormalMatch(bgTemplate, bracket_id, minPlayers, bgTemplate->GetMaxPlayersPerTeam()))
+            continue;
+
+        Battleground* bg = sBattlegroundMgr->CreateNewBattleground(BATTLEGROUND_RB, bracketEntry, 0, false, typeId);
+        if (!bg)
+            LOG_ERROR("bg.battleground", "BattlegroundQueue::Update - Cannot create Random battleground as type {}", typeId);
+
+        return bg;
+    }
+
+    return nullptr;
+}
+
 void BattlegroundQueue::BattlegroundQueueUpdate(uint32 diff, BattlegroundTypeId bgTypeId, BattlegroundBracketId bracket_id, uint8 arenaType, bool isRated, uint32 arenaRating)
 {
     // if no players in queue - do nothing
@@ -843,20 +869,12 @@ void BattlegroundQueue::BattlegroundQueueUpdate(uint32 diff, BattlegroundTypeId 
         return;
     }
 
-    // a Random game picks its map first, so the match is sized and bracketed for that map
-    BattlegroundTypeId pickedType = BATTLEGROUND_TYPE_NONE;
+    std::vector<BattlegroundTypeId> randomOrder;
     if (bgTypeId == BATTLEGROUND_RB)
     {
-        pickedType = sBattlegroundMgr->PickRandomBattleground(bracketEntry->minLevel);
-        Battleground* picked = pickedType != BATTLEGROUND_TYPE_NONE
-            ? sBattlegroundMgr->GetBattlegroundTemplate(pickedType) : nullptr;
-        PvPDifficultyEntry const* pickedBracket = picked
-            ? GetBattlegroundBracketById(picked->GetMapId(), bracket_id) : nullptr;
-        if (!pickedBracket)
+        randomOrder = sBattlegroundMgr->RandomBattlegroundOrder(bracketEntry->minLevel);
+        if (randomOrder.empty())
             return;
-
-        bg_template = picked;
-        bracketEntry = pickedBracket;
     }
 
     // get min and max players per team
@@ -903,12 +921,20 @@ void BattlegroundQueue::BattlegroundQueueUpdate(uint32 diff, BattlegroundTypeId 
     // check if can start new normal battleground or non-rated arena
     if (!isRated)
     {
-        if (CheckNormalMatch(bg_template, bracket_id, MinPlayersPerTeam, MaxPlayersPerTeam) ||
+        if (bgTypeId == BATTLEGROUND_RB)
+        {
+            if (Battleground* bg = CreateRandomMatch(bracket_id, randomOrder))
+            {
+                InviteAllGroupsToBg(bg);
+                bg->StartBattleground();
+                sBattlegroundMgr->ScheduleQueueUpdate(0, 0, BATTLEGROUND_QUEUE_RB, BATTLEGROUND_RB, bracket_id);
+            }
+        }
+        else if (CheckNormalMatch(bg_template, bracket_id, MinPlayersPerTeam, MaxPlayersPerTeam) ||
             (bg_template->isArena() && CheckSkirmishForSameFaction(bracket_id, MinPlayersPerTeam)))
         {
             // create new battleground
-            Battleground* bg = sBattlegroundMgr->CreateNewBattleground(bgTypeId, bracketEntry, arenaType, false,
-                pickedType);
+            Battleground* bg = sBattlegroundMgr->CreateNewBattleground(bgTypeId, bracketEntry, arenaType, false);
             if (!bg)
             {
                 LOG_ERROR("bg.battleground", "BattlegroundQueue::Update - Cannot create battleground: {}", bgTypeId);
@@ -919,10 +945,6 @@ void BattlegroundQueue::BattlegroundQueueUpdate(uint32 diff, BattlegroundTypeId 
             InviteAllGroupsToBg(bg);
 
             bg->StartBattleground();
-
-            // players left over in the Random queue are matched on the next update instead of waiting for a queue event
-            if (bgTypeId == BATTLEGROUND_RB)
-                sBattlegroundMgr->ScheduleQueueUpdate(0, 0, BATTLEGROUND_QUEUE_RB, BATTLEGROUND_RB, bracket_id);
         }
     }
     // check if can start new rated arenas (can create many in single queue update)
