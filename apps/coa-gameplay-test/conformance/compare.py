@@ -6246,16 +6246,18 @@ def behaviour_threat_redirect_verdict(base: Verdict, run: Run, model: dict) -> V
                 return replace(base, explanation=missing_measurement(
                     run, moments['before'][holder] if before is None else moments['after'][holder]))
             gained[(phase, holder)] = after - before
-    ally, caster = (holder for holder in model['reads']['control']['before'])
-    control_ok = gained[('control', ally)] > 0 and abs(gained[('control', caster)]) <= FLOAT_EPSILON
-    treatment_ok = abs(gained[('treatment', ally)]) <= FLOAT_EPSILON and gained[('treatment', caster)] > 0
+    redirect = model.get('redirect')
+    attacker, receiver = ((redirect['attacker'], redirect['receiver']) if redirect
+                          else (holder for holder in model['reads']['control']['before']))
+    control_ok = gained[('control', attacker)] > 0 and abs(gained[('control', receiver)]) <= FLOAT_EPSILON
+    treatment_ok = abs(gained[('treatment', attacker)]) <= FLOAT_EPSILON and gained[('treatment', receiver)] > 0
     status = 'ok' if control_ok and treatment_ok else 'alert'
-    return replace(base, status=status, measured=gained[('treatment', caster)],
-                   expected=gained[('control', ally)], low=0.0, high=None,
-                   explanation=f'threat gained on the dummy without the spell: {ally} '
-                               f'{gained[("control", ally)]:g}, {caster} {gained[("control", caster)]:g} (must be '
-                               f'positive and 0); with it: {ally} {gained[("treatment", ally)]:g}, {caster} '
-                               f'{gained[("treatment", caster)]:g} (must be 0 and positive)')
+    return replace(base, status=status, measured=gained[('treatment', receiver)],
+                   expected=gained[('control', attacker)], low=0.0, high=None,
+                   explanation=f'threat gained on the dummy without the spell: {attacker} '
+                               f'{gained[("control", attacker)]:g}, {receiver} {gained[("control", receiver)]:g} '
+                               f'(must be positive and 0); with it: {attacker} {gained[("treatment", attacker)]:g}, '
+                               f'{receiver} {gained[("treatment", receiver)]:g} (must be 0 and positive)')
 
 
 def behaviour_expiry_verdict(base: Verdict, run: Run, model: dict) -> Verdict:

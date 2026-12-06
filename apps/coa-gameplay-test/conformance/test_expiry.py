@@ -925,5 +925,11 @@ class SchoolLockoutTamedPetTests(unittest.TestCase):
                 school_lockout_spec(throat_clamp_entry(**bad))
 
 
+def load_tests(loader, tests, pattern):
+    from importlib import import_module
+    tests.addTests(loader.loadTestsFromModule(import_module('test_school_lockout_cast_end')))
+    return tests
+
+
 if __name__ == '__main__':
     unittest.main()

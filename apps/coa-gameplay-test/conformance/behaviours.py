@@ -5596,6 +5596,7 @@ class CastConditionSpec:
     target: str = CASTER
     corpse: tuple[int, int, float, int] | None = None
     dead_target: bool = False
+    engage_after_cast: bool = False
 
 
 def cast_condition_corpse(raw) -> tuple[int, int, float, int]:
@@ -5662,6 +5663,13 @@ def cast_condition_scenario(class_file: dict, spec: CastConditionSpec) -> tuple[
         channeled = bool(int(records.field('Spell', spec.spell, 'AttributesEx') or 0) & 0x44)
         clear_wait = (max(GCD_WAIT_MS, int(records.duration_ms(spec.spell)) + CAST_MARGIN_MS)
                       if channeled else GCD_WAIT_MS)
+        cast_end_note = ''
+        if spec.engage_after_cast:
+            if not facts.cast_time_ms:
+                raise ValueError(f'{spec.spell} cast_condition engage_after_cast needs a spell with a cast time')
+            clear_wait = max(clear_wait, facts.cast_time_ms + CAST_MARGIN_MS)
+            cast_end_note = (f' The allowed cast lasts {facts.cast_time_ms} ms, so the caster waits {clear_wait} ms '
+                             f'after the allowed read, past the end of that cast, before it attacks.')
         steps = (base_steps(class_file)
                  + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
                  + corpse_steps
@@ -5684,7 +5692,8 @@ def cast_condition_scenario(class_file: dict, spec: CastConditionSpec) -> tuple[
                          f'on {spec.target}, expecting {NO_CAST_FAILURE} (no failure), then its aura is cancelled and '
                          f'the caster attacks the dummy (combat 1) and attempts {spec.spell} again, expecting refusal '
                          f'with code {spec.blocked_result} (SPELL_FAILED_AFFECTING_COMBAT). Each arm verifies its '
-                         f'combat precondition and is unmeasured if combat state was not reached.' + corpse_note),
+                         f'combat precondition and is unmeasured if combat state was not reached.' + corpse_note
+                         + cast_end_note),
             'players': [player_fixture(class_file)],
             'creatures': creatures,
             'steps': steps}
@@ -5870,8 +5879,16 @@ def cast_condition_spec(entry: dict) -> CastConditionSpec:
     if raw_dead_target and (condition != CAST_CONDITION_NOT_IN_ARENA or target != ALLY):
         raise ValueError(f'{entry["spell"]} cast_condition dead_target requires condition '
                          f'{CAST_CONDITION_NOT_IN_ARENA} and target {ALLY!r}')
+    engage_after_cast = entry.get('engage_after_cast', False)
+    if not isinstance(engage_after_cast, bool):
+        raise ValueError(f'{entry["spell"]} cast_condition engage_after_cast must be a boolean, not '
+                         f'{engage_after_cast!r}')
+    if engage_after_cast and condition != CAST_CONDITION_OUT_OF_COMBAT:
+        raise ValueError(f'{entry["spell"]} cast_condition engage_after_cast is only supported for '
+                         f'{CAST_CONDITION_OUT_OF_COMBAT}')
     return CastConditionSpec(entry['spell'], entry['name'], entry['quote'], condition,
-                             blocked_result, tuple(entry.get('learn', ())), target, corpse, raw_dead_target)
+                             blocked_result, tuple(entry.get('learn', ())), target, corpse, raw_dead_target,
+                             engage_after_cast)
 
 
 CAST_COMBAT_SETTLE_MS = CAST_MARGIN_MS
@@ -9499,6 +9516,9 @@ def taken_hit_spec(entry: dict) -> TakenHitSpec:
 THREAT_REDIRECT_SWINGS = 3
 THREAT_REDIRECT_SETTLE_MS = 3500
 THREAT_REDIRECT_PHASES = ('control', 'treatment')
+THREAT_REDIRECT_TO_CASTER = 'to_caster'
+THREAT_REDIRECT_TO_TARGET = 'to_target'
+THREAT_REDIRECT_DIRECTIONS = (THREAT_REDIRECT_TO_CASTER, THREAT_REDIRECT_TO_TARGET)
 
 
 @dataclass(frozen=True)
@@ -9508,6 +9528,7 @@ class ThreatRedirectSpec:
     quote: str
     swings: int = THREAT_REDIRECT_SWINGS
     settle_ms: int = THREAT_REDIRECT_SETTLE_MS
+    direction: str = THREAT_REDIRECT_TO_CASTER
 
 
 def threat_redirect_label(spec: ThreatRedirectSpec, phase: str, moment: str, holder: str) -> str:
@@ -9527,32 +9548,42 @@ def threat_redirect_scenario(class_file: dict, spec: ThreatRedirectSpec) -> tupl
     facts = facts_of(records, spec.spell)
     dummy = {**creature_fixture(class_file), 'reaction': AGGRO_REDIRECT_REACTION}
     swing_ms = swing_interval(class_file)
+    to_target = spec.direction == THREAT_REDIRECT_TO_TARGET
+    attacker, receiver = (CASTER, ALLY) if to_target else (ALLY, CASTER)
 
     def swings(phase: str) -> list[dict]:
         return (threat_redirect_reads(spec, phase, BEFORE) +
-                [{'action': 'attack', 'actor': ALLY, 'target': TARGET},
+                [{'action': 'attack', 'actor': attacker, 'target': TARGET},
                  {'action': 'wait', 'label': f'{phase} swings', 'ms': spec.swings * swing_ms + AGGRO_SETTLE_MS},
-                 {'action': 'stop_attack', 'actor': ALLY},
+                 {'action': 'stop_attack', 'actor': attacker},
                  {'action': 'wait', 'label': f'{phase} settle', 'ms': AGGRO_SETTLE_MS}] +
                 threat_redirect_reads(spec, phase, AFTER))
 
+    cast = {'action': 'cast', 'actor': CASTER, 'spell': spec.spell, **({'target': ALLY} if to_target else {})}
     steps = (base_steps(class_file) +
              [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell},
               {'action': 'group', 'actor': CASTER, 'target': ALLY}] +
-             relocate_steps(ALLY, dummy['distance']) + swings('control') +
+             relocate_steps(attacker, dummy['distance']) + swings('control') +
              [{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spec.spell}] + cast_gate_power_step(facts) +
              required_aura_steps(facts) +
-             [{'action': 'cast', 'actor': CASTER, 'spell': spec.spell},
+             [cast,
               {'action': 'wait', 'label': 'redirect settle', 'ms': facts.cast_time_ms + spec.settle_ms}] +
              swings('treatment'))
+    contract = (f'{ALLY}, grouped with the caster, melee-attacks a REACT_DEFENSIVE dummy for {spec.swings} swing '
+                f'intervals before and after the caster casts {spec.spell} at itself, {spec.settle_ms} ms '
+                f'before the second attack; the dummy\'s threat on {ALLY} and on the caster is read before and '
+                f'after each attack: without {spec.spell} the threat {ALLY} generates is its own, with it the '
+                f'whole of it goes to the caster')
+    if to_target:
+        contract = (f'The caster, grouped with {ALLY}, melee-attacks a REACT_DEFENSIVE dummy for {spec.swings} swing '
+                    f'intervals before and after it casts {spec.spell} at {ALLY}, {spec.settle_ms} ms before the '
+                    f'second attack; the dummy\'s threat on the caster and on {ALLY} is read before and after each '
+                    f'attack: without {spec.spell} the threat the caster generates is its own, with it the whole '
+                    f'of it goes to {ALLY}, the targeted party member, and none to the caster')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour threat redirect',
-        'contract': f'{ALLY}, grouped with the caster, melee-attacks a REACT_DEFENSIVE dummy for {spec.swings} swing '
-                    f'intervals before and after the caster casts {spec.spell} at itself, {spec.settle_ms} ms '
-                    f'before the second attack; the dummy\'s threat on {ALLY} and on the caster is read before and '
-                    f'after each attack: without {spec.spell} the threat {ALLY} generates is its own, with it the '
-                    f'whole of it goes to the caster',
+        'contract': contract,
         'players': [player_fixture(class_file), {**player_fixture(class_file), 'id': ALLY}],
         'creatures': [dummy],
         'steps': steps}
@@ -9560,14 +9591,20 @@ def threat_redirect_scenario(class_file: dict, spec: ThreatRedirectSpec) -> tupl
              'reads': {phase: {moment: {holder: threat_redirect_label(spec, phase, moment, holder)
                                         for holder in (ALLY, CASTER)} for moment in (BEFORE, AFTER)}
                        for phase in THREAT_REDIRECT_PHASES}}
+    if to_target:
+        model['redirect'] = {'attacker': attacker, 'receiver': receiver}
     return scenario, [Expectation(f'{spec.spell} {BEHAVIOUR_THREAT_REDIRECT}', BEHAVIOUR_THREAT_REDIRECT, spec.spell,
                                   spec.spell, None, '1', prose_rule(entry.quote, spec.spell), model)]
 
 
 def threat_redirect_spec(entry: dict) -> ThreatRedirectSpec:
+    direction = entry.get('direction', THREAT_REDIRECT_TO_CASTER)
+    if direction not in THREAT_REDIRECT_DIRECTIONS:
+        raise ValueError(f'{entry["spell"]} threat_redirect direction is one of {list(THREAT_REDIRECT_DIRECTIONS)}, '
+                         f'not {direction!r}')
     return ThreatRedirectSpec(entry['spell'], entry['name'], entry['quote'],
                               entry.get('swings', THREAT_REDIRECT_SWINGS),
-                              entry.get('settle_ms', THREAT_REDIRECT_SETTLE_MS))
+                              entry.get('settle_ms', THREAT_REDIRECT_SETTLE_MS), direction)
 
 
 SCRIPT_HIT_SETTLE_MS = 500

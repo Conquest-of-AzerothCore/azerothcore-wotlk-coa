@@ -8989,6 +8989,87 @@
         "school": 2
       },
       "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 (Fire, in the SchoolMask 28), attack power held."
+    },
+    {
+      "spell": 800995,
+      "name": "Ley Lock (school lockout after its cast)",
+      "kind": "school_lockout",
+      "variant": "lockout",
+      "label_suffix": "lockout",
+      "quote": "preventing any spell in that school from being cast for $d.",
+      "interrupt_spell": 800995,
+      "cast_spell": 800995,
+      "channel_spell": 12051,
+      "lockout_from_cast_end": true,
+      "ten_percent_shift": true,
+      "observe_source": "800995 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex = 2500 ms ($d), CastingTime 500 ms, Range 30 yd (Spell.dbc). The dummy channels Evocation 12051 (Arcane, PreventionType 1); the Arcane lock is polled from the cast end (lockout_from_cast_end, ADR 1562) and judged at 10% (2500 ms leaves no 5% pair from a poll, ADR 1376)."
+    },
+    {
+      "spell": 560316,
+      "name": "Homebound Runestone (not usable in combat)",
+      "kind": "cast_condition",
+      "variant": "out_of_combat",
+      "quote": "Not usable in combat.",
+      "condition": "out_of_combat",
+      "blocked_result": 1,
+      "engage_after_cast": true,
+      "observe_source": "560316 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Attributes 0x10000000) and a 5000 ms cast (Spell.dbc). cast_condition out_of_combat casts it out of combat (cast_failure 0), waits past the end of that cast (engage_after_cast, ADR 1563), engages the dummy (combat 1) and attempts it again expecting SPELL_FAILED_AFFECTING_COMBAT (1). Lot S p08 engaged during the cast: combat read 0."
+    },
+    {
+      "spell": 561265,
+      "name": "Leyline Adjustment (the caster's threat goes to the targeted party member)",
+      "kind": "threat_redirect",
+      "variant": "redirect",
+      "direction": "to_target",
+      "quote": "redirect the threat you generate for $d to the targeted party member.",
+      "observe_source": "561265 Effect[0] 130 SPELL_EFFECT_REDIRECT_THREAT (EffectBasePoints 99 = 100%, TARGET_UNIT_TARGET_PARTY 57), Effect[1] aura 4 on the caster, DurationIndex 30000 ms (Spell.dbc). direction to_target (ADR 1564): the caster melee-attacks the dummy before and after casting 561265 at the grouped ally; the caster's own threat must stay 0 and the ally's must grow."
+    },
+    {
+      "spell": 806996,
+      "name": "Granite Shield (gained every 20 sec while Runic Tattoos: Earth is active)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "you now periodically gain Granite Shield every $t1 sec.",
+      "amplitude": [
+        806996,
+        0
+      ],
+      "stream": "aura_apply",
+      "event_spell": 520822,
+      "on": "caster",
+      "trigger_spell": 801094,
+      "trigger_target": "caster",
+      "learn": [
+        806996
+      ],
+      "window_ms": 62000,
+      "poll_ms": 500,
+      "observe_source": "806996 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 520822, EffectAmplitude 20000 ms (Spell.dbc); aura_ascension_runemaster_granite_shield (AscensionRunemasterRunicTalents.cpp) prevents the tick without the caster's own Runic Tattoos: Earth 801094. Runic Tattoos: Earth is cast for real; the applications of 520822 on the caster (aura_apply stream, ADR 1565) are polled every 500 ms; the period is read from the first to the last application, so the learn-anchored tick phase does not matter."
+    },
+    {
+      "spell": 806996,
+      "name": "Granite Shield (control: no shield with Runic Tattoos: Air instead of Earth)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "While Runic Tattoos: Earth is active, you now periodically gain Granite Shield every $t1 sec.",
+      "amplitude": [
+        806996,
+        0
+      ],
+      "stream": "aura_apply",
+      "event_spell": 520822,
+      "on": "caster",
+      "trigger_spell": 802630,
+      "trigger_target": "caster",
+      "learn": [
+        806996
+      ],
+      "window_ms": 62000,
+      "poll_ms": 500,
+      "control": true,
+      "observe_source": "Control arm of the tick_period entry: the same talent with Runic Tattoos: Air 802630 cast instead of Earth; the script prevents every tick, so no application of 520822 is read over three periods."
     }
   ],
   "player_observations": [],
