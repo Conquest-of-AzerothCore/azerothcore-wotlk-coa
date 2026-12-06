@@ -8989,6 +8989,118 @@
         "school": 2
       },
       "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 (Fire, in the SchoolMask 28), attack power held."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power 300944 (party damage, ally read)",
+      "kind": "hit_ratio",
+      "variant": "party_damage",
+      "label_suffix": "party_damage",
+      "quote": "Increases all damage dealt by party and raid members by",
+      "expected": 1.03,
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "control": {},
+      "treatment": {
+        "learn": [
+          300944
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360,
+      "expected_source": "Treatment: 300944 learned on the Runemaster; control: not learned. Expected ratio 1.03 from $s1 = 3. The grouped ally (ally_distance 0, on the caster's spot) casts Gavel of Wrath 802561 (Physical, instant, category cooldown reset before every cast, attack power 20000 so the weapon roll's spread is small) at the dummy; only its non-critical hits are read (the Sun Cleric 560534 arms use the same read). 300944 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 + 1 = 3 ($s1). spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 300944 with 560534 and the other raid damage-percent spells."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power 300944 (partner 560534 alone)",
+      "kind": "hit_ratio",
+      "variant": "partner_alone",
+      "label_suffix": "partner_alone",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.03,
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            560534,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360,
+      "expected_source": "The partner alone, so the stack-cap arm has two working sources: 560534 set on the caster (same shape, +3%, effect 0 area aura 79). The grouped ally (ally_distance 0, on the caster's spot) casts Gavel of Wrath 802561 (Physical, instant, category cooldown reset before every cast, attack power 20000 so the weapon roll's spread is small) at the dummy; only its non-critical hits are read (the Sun Cleric 560534 arms use the same read). 300944 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 + 1 = 3 ($s1). spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 300944 with 560534 and the other raid damage-percent spells."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power 300944 (stack cap with 560534)",
+      "kind": "hit_ratio",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.03,
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "control": {},
+      "treatment": {
+        "learn": [
+          300944
+        ],
+        "auras": [
+          [
+            560534,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360,
+      "expected_source": "300944 learned together with 560534 set on the caster: the ally's hit grows by the single 3% (1.03); summed it would read 1.0609 (Unit::GetHighestExclusiveSameEffectSpellGroupValue). The grouped ally (ally_distance 0, on the caster's spot) casts Gavel of Wrath 802561 (Physical, instant, category cooldown reset before every cast, attack power 20000 so the weapon roll's spread is small) at the dummy; only its non-critical hits are read (the Sun Cleric 560534 arms use the same read). 300944 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 + 1 = 3 ($s1). spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 300944 with 560534 and the other raid damage-percent spells."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706672,
+      "name": "Wind Runes (Hurricane aura still present at 2500 ms)",
+      "variant": "hurricane_duration",
+      "label_suffix": "hurricane_duration",
+      "quote": "Increases the duration of Hurricane by $/1000;s1 sec,",
+      "trigger_spell": 645435,
+      "gate_spell": 706672,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "metric": "aura",
+      "fields": {
+        "spell": 645435
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2450,
+          2800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "706672 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DURATION, BasePoints 999 + 1 = 1000 ms ($/1000;s1 = 1), class mask on Hurricane. Hurricane 645435 (DurationIndex 39 = 2000 ms, Effect[0] periodic dummy on the caster every 500 ms) cast at the dummy: gone at 2500 ms before the passive is learned (control read, 2000 ms duration), still present at 2500 ms after a real learn (3000 ms), gone again at about 3400 ms."
     }
   ],
   "player_observations": [],
