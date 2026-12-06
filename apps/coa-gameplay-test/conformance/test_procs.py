@@ -2511,7 +2511,7 @@ class ActiveSelfBuffAttackProcTests(unittest.TestCase):
 def load_tests(loader, tests, pattern):
     from importlib import import_module
     for name in ('test_striker_spell_trials', 'test_taken_hit_block', 'test_per_stack_chance',
-                 'test_taken_hit_volley'):
+                 'test_taken_hit_volley', 'test_proc_restore_charges', 'test_proc_critical_exclude_spells'):
         tests.addTests(loader.loadTestsFromModule(import_module(name)))
     return tests
 
