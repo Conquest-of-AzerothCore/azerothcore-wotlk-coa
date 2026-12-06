@@ -264,7 +264,442 @@
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "spell": 92152,
+      "name": "Frost Glyph (Elemental Burst grants it)",
+      "kind": "metric_delta",
+      "variant": "eb_grants",
+      "label_suffix": "eb_grants",
+      "quote": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520090
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "92152 Description: Elemental Burst and Primordial Blast grant Frost Glyph 520090 (Spell.dbc 520090 Effect[0] aura 42 PROC_TRIGGER_SPELL 520096). One real non-triggered Elemental Burst 502838 at the dummy: Frost Glyph reads 1 after the cast with 92152 learned, 0 in the control arm (same cast, passive not learned).",
+      "gate_spell": 92152,
+      "phase_auras": []
+    },
+    {
+      "spell": 92152,
+      "name": "Frost Glyph (Primordial Blast grants it)",
+      "kind": "metric_delta",
+      "variant": "pb_grants",
+      "label_suffix": "pb_grants",
+      "quote": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520090
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "Same read with Primordial Blast 800732 as the cast; the control arm casts it without 92152.",
+      "gate_spell": 92152
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Elemental Burst with Frost Glyph up)",
+      "kind": "metric_delta",
+      "variant": "eb_grants",
+      "label_suffix": "eb_grants",
+      "quote": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520091
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "705625 Description: while Frost Glyph is active the cast grants Flame Glyph 520091. Frost Glyph 520090 is set by the harness as a precondition fixture in both arms and 92152 (the Frost Glyph passive the generator needs) is learned first; the control arm casts without 705625 learned and reads 0 Flame Glyphs.",
+      "gate_spell": 705625,
+      "learn": [
+        92152
+      ],
+      "phase_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Primordial Blast with Frost Glyph up)",
+      "kind": "metric_delta",
+      "variant": "pb_grants",
+      "label_suffix": "pb_grants",
+      "quote": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520091
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "705625 Description: while Frost Glyph is active the cast grants Flame Glyph 520091. Frost Glyph 520090 is set by the harness as a precondition fixture in both arms and 92152 (the Frost Glyph passive the generator needs) is learned first; the control arm casts without 705625 learned and reads 0 Flame Glyphs.",
+      "gate_spell": 705625,
+      "learn": [
+        92152
+      ],
+      "phase_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Elemental Burst with Flame Glyph up)",
+      "kind": "metric_delta",
+      "variant": "eb_grants",
+      "label_suffix": "eb_grants",
+      "quote": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520092
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "805727 Description: while Flame Glyph is active the cast grants Arcane Glyph 520092. Flame Glyph 520091 is set by the harness as a precondition fixture in both arms, 92152 and 705625 are learned first; the control arm casts without 805727 learned and reads 0 Arcane Glyphs.",
+      "gate_spell": 805727,
+      "learn": [
+        92152,
+        705625
+      ],
+      "phase_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Primordial Blast with Flame Glyph up)",
+      "kind": "metric_delta",
+      "variant": "pb_grants",
+      "label_suffix": "pb_grants",
+      "quote": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520092
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "805727 Description: while Flame Glyph is active the cast grants Arcane Glyph 520092. Flame Glyph 520091 is set by the harness as a precondition fixture in both arms, 92152 and 705625 are learned first; the control arm casts without 805727 learned and reads 0 Arcane Glyphs.",
+      "gate_spell": 805727,
+      "learn": [
+        92152,
+        705625
+      ],
+      "phase_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (frost Glyph generated)",
+      "kind": "metric_delta",
+      "variant": "gives_frost",
+      "label_suffix": "gives_frost",
+      "quote": "Instantly generate Frost Glyph, Flame Glyph, and Arcane Glyph on yourself",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520090
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "520099 Description: instantly generates all three Glyphs on the caster. One real cast of Glyphic Overload 520099 on the caster reads 520090 at 1; the before arm (no cast) reads 0.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (flame Glyph generated)",
+      "kind": "metric_delta",
+      "variant": "gives_flame",
+      "label_suffix": "gives_flame",
+      "quote": "Instantly generate Frost Glyph, Flame Glyph, and Arcane Glyph on yourself",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520091
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "520099 Description: instantly generates all three Glyphs on the caster. One real cast of Glyphic Overload 520099 on the caster reads 520091 at 1; the before arm (no cast) reads 0.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (arcane Glyph generated)",
+      "kind": "metric_delta",
+      "variant": "gives_arcane",
+      "label_suffix": "gives_arcane",
+      "quote": "Instantly generate Frost Glyph, Flame Glyph, and Arcane Glyph on yourself",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520092
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "520099 Description: instantly generates all three Glyphs on the caster. One real cast of Glyphic Overload 520099 on the caster reads 520092 at 1; the before arm (no cast) reads 0.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 560995,
+      "name": "Concentrated Magic Rank 1 (Spirit +5%)",
+      "kind": "metric_delta",
+      "variant": "spirit_base",
+      "label_suffix": "spirit_base",
+      "quote": "Increases your Spirit by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 560995,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 100,
+      "expected": 105.0,
+      "expected_gain": 5.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560995 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 4 (Spirit), BasePoints 4 (+5%, $s1). Spirit read as stat_exact with 60229 (Strength, not Spirit) cast in both arms; the control arm reads it before 560995 is learned. Reference Spirit 100."
+    },
+    {
+      "spell": 560995,
+      "name": "Concentrated Magic Rank 1 (Spirit +5% at a higher Spirit)",
+      "kind": "metric_delta",
+      "variant": "spirit_high",
+      "label_suffix": "spirit_high",
+      "quote": "Increases your Spirit by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 560995,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 400,
+      "expected": 420.0,
+      "expected_gain": 20.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560995 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 4 (Spirit), BasePoints 4 (+5%, $s1). Spirit read as stat_exact with 60229 (Strength, not Spirit) cast in both arms; the control arm reads it before 560995 is learned. A second Spirit level: Greatness 60235 (+300 Spirit, aura 29 MiscValue 4, BasePoints 299) set by the harness as a precondition fixture in both arms, so the percent slope is read at 400 Spirit (+1 point of rounding would show as +4 at 10% of 400 or +5 at 5%).",
+      "phase_auras": [
+        [
+          60235,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 561351,
+      "name": "Concentrated Magic Rank 2 (Spirit +10%)",
+      "kind": "metric_delta",
+      "variant": "spirit_base",
+      "label_suffix": "spirit_base",
+      "quote": "Increases your Spirit by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 561351,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 100,
+      "expected": 110.0,
+      "expected_gain": 10.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561351 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 4 (Spirit), BasePoints 9 (+10%, $s1). Spirit read as stat_exact with 60229 (Strength, not Spirit) cast in both arms; the control arm reads it before 561351 is learned. Reference Spirit 100."
+    },
+    {
+      "spell": 561351,
+      "name": "Concentrated Magic Rank 2 (Spirit +10% at a higher Spirit)",
+      "kind": "metric_delta",
+      "variant": "spirit_high",
+      "label_suffix": "spirit_high",
+      "quote": "Increases your Spirit by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 561351,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 400,
+      "expected": 440.0,
+      "expected_gain": 40.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561351 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 4 (Spirit), BasePoints 9 (+10%, $s1). Spirit read as stat_exact with 60229 (Strength, not Spirit) cast in both arms; the control arm reads it before 561351 is learned. A second Spirit level: Greatness 60235 (+300 Spirit, aura 29 MiscValue 4, BasePoints 299) set by the harness as a precondition fixture in both arms, so the percent slope is read at 400 Spirit (+1 point of rounding would show as +4 at 10% of 400 or +5 at 5%).",
+      "phase_auras": [
+        [
+          60235,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705632,
+      "name": "Wizardry (Intellect +10%)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Intellect by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 705632,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 95,
+      "expected": 104.5,
+      "expected_gain": 9.5,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705632 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 (+10%, $s1). Reference Intellect 95; Intellect read as stat_exact, control arm before 705632 is learned."
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (Elemental Burst cast time -0.5 sec)",
+      "kind": "metric_delta",
+      "variant": "eb_cast_time",
+      "label_suffix": "eb_cast_time",
+      "quote": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 802202
+      },
+      "before_expected": 2000,
+      "expected": 1500,
+      "expected_gain": -500,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME), BasePoints -501 (-0.5 s). Elemental Burst 802202 CastingTimeIndex 5 = 2000 ms (SpellCastTimes). Cast time read before and after 807505 is learned; spell haste 0."
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (Glyphic Ruin cast time -0.5 sec)",
+      "kind": "metric_delta",
+      "variant": "gr_cast_time",
+      "label_suffix": "gr_cast_time",
+      "quote": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 2500,
+      "expected": 2000,
+      "expected_gain": -500,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[0] SPELLMOD_CASTING_TIME -0.5 s. Glyphic Ruin 801179 CastingTimeIndex 19 = 2500 ms (SpellCastTimes)."
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (spell hit chance +3%)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your chance to hit by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[1] aura 333 ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 2 (+3%, $s2); spell_hit_chance reads the gain in the hit chance (0 control)."
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
