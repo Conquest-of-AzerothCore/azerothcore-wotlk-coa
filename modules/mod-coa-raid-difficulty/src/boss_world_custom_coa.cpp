@@ -2273,11 +2273,24 @@ namespace
         SPELL_CRUSHING_ROCKS    = 700128,
         SPELL_SEISMIC_SMASH     = 700129,
         SPELL_SWELLING_ANGER    = 700136,
+        SPELL_CHAIN_LIGHTNING   = 700140,
+        SPELL_SIREN_SYNAPSE     = 700142,
 
         NPC_KALDROS_CRAB        = 978083,
+        NPC_KALDROS_WITCH       = 978084,
     };
 
     constexpr uint32 KALDROS_CRAB_PCT = 85;
+    constexpr float KALDROS_CRAB_ANGLE = -float(M_PI) / 2;
+    constexpr float KALDROS_CRAB_MIN_DIST = 10.0f;
+    constexpr float KALDROS_CRAB_MAX_DIST = 40.0f;
+    constexpr float KALDROS_CRAB_MAX_RISE = 4.0f;
+
+    constexpr float KALDROS_WITCH_RADIUS = 38.0f;
+    constexpr float KALDROS_WITCH_BEARING = 2.5114f;
+    constexpr float KALDROS_WITCH_ARCS[] = { 0.0f, float(M_PI) / 2, -float(M_PI) / 2 };
+
+    enum KaldrosWitchEvents { EKW_LIGHTNING = 1, EKW_SYNAPSE };
 
     enum KaldrosEvents
     {
@@ -2301,6 +2314,16 @@ namespace
         {
             ApplyFlexHealth(me);
             custom_world_boss_coa::JustEngagedWith(who);
+            Position const center = me->GetHomePosition();
+            for (float arc : KALDROS_WITCH_ARCS)
+            {
+                float angle = KALDROS_WITCH_BEARING + arc;
+                Position pos(center.GetPositionX() + KALDROS_WITCH_RADIUS * std::cos(angle),
+                    center.GetPositionY() + KALDROS_WITCH_RADIUS * std::sin(angle), center.GetPositionZ());
+                pos.SetOrientation(pos.GetAngle(center.GetPositionX(), center.GetPositionY()));
+                pos.m_positionZ = GroundZ(pos.GetPositionX(), pos.GetPositionY(), center.GetPositionZ());
+                me->SummonCreature(NPC_KALDROS_WITCH, pos, TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
+            }
         }
 
         void JustDied(Unit* /*killer*/) override { _summons.DespawnAll(); }
@@ -2308,8 +2331,10 @@ namespace
         void JustSummoned(Creature* summon) override
         {
             _summons.Summon(summon);
-            if (Unit* t = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true))
-                summon->AI()->AttackStart(t);
+            Unit* target = summon->GetEntry() == NPC_KALDROS_CRAB ? me->GetVictim()
+                : SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true);
+            if (target)
+                summon->AI()->AttackStart(target);
         }
 
         void SummonedCreatureDespawn(Creature* summon) override { _summons.Despawn(summon); }
@@ -2343,7 +2368,16 @@ namespace
                 case EK2_DROWN: DoCastAOE(SPELL_DROWN); events.Repeat(30s); break;
                 case EK2_ROCKFALL:
                     if (Unit* t = RandomPlayer(false))
-                        CastAt(t->GetPosition(), SPELL_ROCKFALL);
+                    {
+                        Position rock = t->GetPosition();
+                        if (Creature* trigger = me->SummonCreature(NPC_INVISIBLE_TRIGGER, rock,
+                                TEMPSUMMON_TIMED_DESPAWN, 10000))
+                        {
+                            trigger->SetFaction(me->GetFaction());
+                            trigger->CastSpell(rock.GetPositionX(), rock.GetPositionY(), rock.GetPositionZ(),
+                                SPELL_ROCKFALL, true);
+                        }
+                    }
                     events.Repeat(30s);
                     break;
                 case EK2_CRUSH: DoCastAOE(SPELL_CRUSHING_ROCKS); events.Repeat(35s); break;
@@ -2357,8 +2391,7 @@ namespace
             if (!_crab && me->HealthBelowPctDamaged(KALDROS_CRAB_PCT, damage))
             {
                 _crab = true;
-                me->SummonCreature(NPC_KALDROS_CRAB, me->GetNearPosition(6.0f, frand(0.0f, 2 * float(M_PI))),
-                    TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
+                me->SummonCreature(NPC_KALDROS_CRAB, CrabPosition(), TEMPSUMMON_CORPSE_TIMED_DESPAWN, 10000);
             }
             if (!_angry && me->HealthBelowPctDamaged(30, damage))
             {
@@ -2368,9 +2401,83 @@ namespace
         }
 
     private:
+        float GroundZ(float x, float y, float fallback) const
+        {
+            float z = me->GetMap()->GetHeight(me->GetPhaseMask(), x, y, fallback + 2.0f);
+            return z > INVALID_HEIGHT ? z : fallback;
+        }
+
+        Position CrabPosition() const
+        {
+            Position fallback = me->GetPosition();
+            bool haveFallback = false;
+            for (float dist = KALDROS_CRAB_MIN_DIST; dist <= KALDROS_CRAB_MAX_DIST; dist += 2.0f)
+            {
+                float angle = me->GetOrientation() + KALDROS_CRAB_ANGLE;
+                float x = me->GetPositionX() + dist * std::cos(angle);
+                float y = me->GetPositionY() + dist * std::sin(angle);
+                float z = me->GetMap()->GetHeight(me->GetPhaseMask(), x, y, me->GetPositionZ() + 2.0f);
+                if (z <= INVALID_HEIGHT || std::fabs(z - me->GetPositionZ()) > KALDROS_CRAB_MAX_RISE)
+                    continue;
+                Position pos(x, y, z, me->GetOrientation());
+                if (!me->GetMap()->IsInWater(me->GetPhaseMask(), x, y, z, 0.0f))
+                    return pos;
+                if (!haveFallback)
+                {
+                    fallback = pos;
+                    haveFallback = true;
+                }
+            }
+            return fallback;
+        }
+
         bool _angry = false;
         bool _crab = false;
         SummonList _summons;
+    };
+
+    struct npc_kaldros_witch_coa : public custom_world_boss_coa
+    {
+        explicit npc_kaldros_witch_coa(Creature* creature) : custom_world_boss_coa(creature) { }
+
+        void Reset() override
+        {
+            custom_world_boss_coa::Reset();
+            me->SetCombatMovement(false);
+            me->SetControlled(true, UNIT_STATE_ROOT);
+            ApplyFlexHealth(me);
+        }
+
+        void JustEngagedWith(Unit* who) override
+        {
+            ApplyFlexHealth(me);
+            custom_world_boss_coa::JustEngagedWith(who);
+        }
+
+        void Schedule() override
+        {
+            events.ScheduleEvent(EKW_LIGHTNING, 4s);
+            events.ScheduleEvent(EKW_SYNAPSE, 12s);
+        }
+
+        void Execute(uint32 eventId) override
+        {
+            Unit* target = SelectTarget(SelectTargetMethod::Random, 0, 100.0f, true);
+            if (!target)
+                target = me->GetVictim();
+            if (!target)
+                return;
+            if (eventId == EKW_LIGHTNING)
+            {
+                DoCast(target, SPELL_CHAIN_LIGHTNING);
+                events.Repeat(8s);
+            }
+            else
+            {
+                DoCast(target, SPELL_SIREN_SYNAPSE);
+                events.Repeat(25s);
+            }
+        }
     };
 
     struct npc_kaldros_crab_coa : public custom_world_boss_coa
@@ -2629,6 +2736,7 @@ void AddCoaCustomWorldBossScripts()
     new custom_script<npc_feather_storm_coa>("npc_feather_storm_coa");
     new custom_script<boss_kaldros_coa>("boss_kaldros_coa");
     new custom_script<npc_kaldros_crab_coa>("npc_kaldros_crab_coa");
+    new custom_script<npc_kaldros_witch_coa>("npc_kaldros_witch_coa");
     void AddCoaKaldrosInstanceScripts();
     AddCoaKaldrosInstanceScripts();
 }
