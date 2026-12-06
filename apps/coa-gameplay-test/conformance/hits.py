@@ -65,6 +65,8 @@ CHARGE_RESTORED_HITS = 'charge_restored_hits'
 RANK_HIT_EFFECTS = 'rank_hit_effects'
 HIT_ROLES = ('hit_mean', 'periodic_total')
 HIT_LOCATION = 'hit_location'
+CAST_MODEL_AURAS = 'model_auras'
+CAST_AURA_READS = 'cast_aura_reads'
 HIT_LOCATION_KEYS = ('map', 'x', 'y', 'z', 'o')
 WEAPON_SCHOOL_PERCENTS = 'weapon_school_percents'
 PLAIN_WEAPON_HITS = 'plain_weapon_hits'
@@ -1293,6 +1295,7 @@ def measured_hit_model(class_file: dict, expectation: Expectation, measured: Map
     auras = [] if expectation.model.get('creature_cast') else [
         aura for aura in class_file.get('known_auras', []) if measured[known_aura_label(aura)] > 0]
     auras += expectation.model.get('model_auras', [])
+    auras += [aura for aura, label in expectation.model.get(CAST_AURA_READS, []) if measured.get(label, 0) > 0]
     if expectation.model['kind'] == 'melee':
         return melee_model(class_file, caster, target, auras)
     if 'tooltip_spell' in expectation.model:
@@ -1382,6 +1385,35 @@ def charge_restore_steps(class_file: dict, rank_id: int) -> list[dict]:
             or any(type(spell) is not int or spell <= 0 for spell in listed)):
         raise ValueError(f'{CHARGE_RESTORED_HITS} must be a list of distinct positive rank ids, not {listed!r}')
     return [{'action': 'restore_charges', 'actor': CASTER, 'spell': rank_id}] if rank_id in listed else []
+
+
+def cast_aura_label(spell_id: int) -> str:
+    return f'cast_aura {spell_id}'
+
+
+def cast_model_auras(class_file: dict, rank_id: int) -> list[int]:
+    found = []
+    for entry in class_file.get('cast_auras', []):
+        if entry['spell'] != rank_id or CAST_MODEL_AURAS not in entry:
+            continue
+        auras = entry[CAST_MODEL_AURAS]
+        if (not isinstance(auras, list) or not auras or len(set(auras)) != len(auras)
+                or any(type(aura) is not int or aura <= 0 for aura in auras)):
+            raise ValueError(f'cast_auras {rank_id} {CAST_MODEL_AURAS} must be a non-empty list of distinct positive '
+                             f'spell ids, not {auras!r}')
+        overlap = set(auras) & set(class_file.get('known_auras', []))
+        if overlap:
+            raise ValueError(f'cast_auras {rank_id} {CAST_MODEL_AURAS} {sorted(overlap)} are already known_auras')
+        found += [aura for aura in auras if aura not in found]
+    return found
+
+
+def with_cast_aura_reads(steps: list[dict], auras: Sequence[int]) -> list[dict]:
+    if not auras:
+        return steps
+    first = next(index for index, step in enumerate(steps) if step['action'] == 'cast')
+    reads = [measurement(cast_aura_label(aura), CASTER, 'aura', spell=aura) for aura in auras]
+    return steps[:first] + reads + steps[first:]
 
 
 def hit_location(class_file: dict, rank_id: int) -> dict | None:
@@ -1554,9 +1586,10 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
     armed_file = armed_for(class_file, records, rank_id)
     facts = facts_of(records, rank_id)
     gap_closing = closes_distance(facts)
+    cast_read_auras = cast_model_auras(armed_file, rank_id)
     try:
         hit = rank_hit(armed_file, rank_id, reference_caster(armed_file), REFERENCE_TARGET,
-                       armed_file.get('known_auras', []), learned, check)
+                       [*armed_file.get('known_auras', []), *cast_read_auras], learned, check)
         if gate is not None and hit.model.kind in HEAL_KINDS:
             raise ValueError(f'{rank_id} target_aura_gate needs a hostile hit model, got {hit.model.kind!r}')
         stacks = (gate_stacks(records, gate[0]) if gate_held is None else gate_held) if gate is not None else 0
@@ -1609,6 +1642,8 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
                     if learned is not None else '')
     resist_note = (f'; listed in {UNRESISTED_RANK_HITS}: the measured target resistance is not subtracted'
                    if hostile and rank_id in class_file.get(UNRESISTED_RANK_HITS, ()) else '')
+    resist_note += (f'; cast auras {cast_read_auras} ({CAST_MODEL_AURAS} of its cast_auras) read right before the '
+                    f'first cast and modelled when present' if cast_read_auras else '')
     charge_steps = charge_restore_steps(class_file, rank_id)
     charge_note = (f'; listed in {CHARGE_RESTORED_HITS}: its native charges are restored before every cast'
                    if charge_steps else '')
@@ -1649,7 +1684,8 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
     for part, performed in enumerate(shares):
         steps = (learn + [dict(step) for step in target]
                  + required_target_health_steps(hit.facts)
-                 + cast_steps(hit.facts, rank_id, cast_target, interval, performed, cast_fixtures)
+                 + with_cast_aura_reads(cast_steps(hit.facts, rank_id, cast_target, interval, performed,
+                                                   cast_fixtures), cast_read_auras)
                  + (gap_steps if part == 0 else [])
                  + hit_measurements(rank_id, hit.hit_spell, hostile, labels, ally, event_filter)
                  + percent_steps)
@@ -1669,6 +1705,8 @@ def hit_parts(class_file: dict, spell: ClassSpell, casts: int, rank_id: int | No
                          * gate_multiplier)
         record = {**model_record(scaled, hit.school_mask, weapon, labels, casts), 'hit_spell': hit.hit_spell,
                   'gate_multiplier': gate_multiplier, **({'learned': learned} if learned is not None else {}),
+                  **({CAST_AURA_READS: [[aura, cast_aura_label(aura)] for aura in cast_read_auras]}
+                     if cast_read_auras else {}),
                   **({SCRIPTED_FACTOR: factor} if factor != 1.0 else {})}
         expectation = Expectation(label, check, spell.spell_id, rank_id, hit.indexes[0],
                                   ' | '.join(model.displayed), rule,
