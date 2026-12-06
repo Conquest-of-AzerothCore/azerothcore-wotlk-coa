@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "name": "Atal'zul, the Soulreaver: the shrine takes the raid to his map (Normal only), he pays every player and leaves a portal back",
+  "name": "Atal'zul, the Soulreaver: the shrine takes the raid to his map (Normal only), he pays every player and leaves no portal",
   "contract": [
     "The shrine (978090) refuses a heroic raid difficulty and on Normal takes the raid leader to",
     "his map (890). His health is per player in his map, 10 to 40, so 12722310 for one",
     "player. Until the four Soul Vessels are clicked he is ghostly and cannot be attacked; the Awaken action (3) stands in for the four clicks. He drops one of his item level 74 items. Every player gets 250 Runes of Ascension, 100 to 150 Bazaar Tokens and a Treasures of",
-    "Azeroth chest; the portal out (978091) opens where he falls and takes the player back.",
+    "Azeroth chest; no exit portal opens after the kill.",
     "His map (890) opens with Molten Core: at release stage 3 (Zul'Gurub) the shrine leaves the raid on",
     "map 0, at stage 4 it takes raid members to his map. The case clears the stage override when it ends."
   ],
@@ -300,30 +300,11 @@
     },
     {
       "action": "assert",
-      "label": "The portal out opens where he fell",
+      "label": "No exit portal appears after the kill",
       "actor": "raider",
       "metric": "nearby_gameobject_count",
       "entry": 978091,
-      "min": 1,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_nearby_gameobject",
-      "actor": "raider",
-      "entry": 978091
-    },
-    {
-      "action": "assert",
-      "label": "The portal takes the player back",
-      "actor": "raider",
-      "metric": "map_id",
-      "equals": 0,
-      "within_ms": 8000
-    },
-    {
-      "action": "console",
-      "label": "CLEANUP: the release stage returns to the configured one",
-      "command": "raidphase clear"
+      "max": 0
     }
   ]
 }

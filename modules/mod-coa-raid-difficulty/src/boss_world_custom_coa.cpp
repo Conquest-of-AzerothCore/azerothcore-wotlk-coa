@@ -26,8 +26,8 @@
  * are open. He drops one of his items for every
  * four players, and every player gets Runes of Ascension, Bazaar Tokens and a
  * Treasures of Azeroth chest.
- * The altar by the Scarab Wall takes players into his map, and the portal he
- * leaves behind takes them back to it.
+ * The altar by the Scarab Wall takes players into his map, and the shrine at the
+ * entrance takes them back out.
  *
  * Korrim Snowgrave (a 62.1-second rotation, every step measured)
  *   Frozen Club         passive       hits stack Frostbite
@@ -60,7 +60,7 @@
  *                                     marked player is hit and explodes (5 yards)
  *   Fierce Blow         every 7.8s    tank
  * His health is per player in his map (10 to 40), and only the Normal difficulties
- * are open; his shrine, rewards and portal out are boss_soggoth_instance_coa.cpp.
+ * are open; his shrine, rewards and way out are boss_soggoth_instance_coa.cpp.
  *
  * Atal'zul, the Soulreaver, with Zul'rogg (map 890; two kills in the log of
  * 25.08.2026, same spell damage on both, see the level table for health)
@@ -302,7 +302,6 @@ namespace
     constexpr int32 SETIS_METEOR_SOLO = 7000;
     constexpr int32 SETIS_METEOR_PER_EXTRA = 1000;
     constexpr int32 SETIS_METEOR_CAP = 14000;
-    constexpr uint32 GO_SETIS_EXIT = 64601;
     constexpr uint32 SETIS_MAP = 880;
     constexpr uint32 SETIS_SHRINE_TEXT = 64600;
     constexpr uint32 ITEM_RUNE_OF_ASCENSION = 375250;
@@ -316,7 +315,6 @@ namespace
     Position const SetisEntrance = { -7922.047f, 1675.575f, 0.046f, 4.773f };
     Position const SetisShrine = { -7864.724f, 1326.674f, -7.357f, 5.4786f };
     constexpr float SETIS_SHRINE_ARRIVAL = 20.0f;
-    Position const SetisExitPortal = { -7970.9f, 1507.22f, 2.61f, 0.0f };
 
     void GiveOrMail(Player* player, uint32 item, uint32 count)
     {
@@ -442,10 +440,6 @@ namespace
                 GiveOrMail(player, ITEM_BAZAAR_TOKEN, urand(SETIS_TOKENS_MIN, SETIS_TOKENS_MAX));
                 GiveOrMail(player, ITEM_TREASURES_OF_AZEROTH, 1);
             });
-            if (me->GetMapId() == SETIS_MAP)
-                me->SummonGameObject(GO_SETIS_EXIT, SetisExitPortal.GetPositionX(), SetisExitPortal.GetPositionY(),
-                    SetisExitPortal.GetPositionZ(), SetisExitPortal.GetOrientation(), 0, 0, 0, 0, 600, true,
-                    GO_SUMMON_TIMED_DESPAWN);
         }
 
         void OnSpellCast(SpellInfo const* spell) override
@@ -2948,7 +2942,6 @@ void AddCoaCustomWorldBossScripts()
     new coa_world_boss_level_loader();
     new custom_script<boss_setis_coa>("boss_setis_coa");
     new go_setis_altar_coa();
-    new go_setis_exit_coa("go_setis_exit_coa");
     new go_setis_exit_coa("go_setis_leave_coa");
     for (auto const& [mapId, checkpoint] : WorldBossCheckpoints)
         CoAAddWorldBossCheckpoint(mapId, checkpoint);

@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionDungeonRelease.h"
+#include "AscensionWorldBossMap.h"
 #include "AscensionRaidEncounter.h"
 #include "Chat.h"
 #include "DataMap.h"
@@ -397,6 +398,12 @@ void CoAAddWorldBossCheckpoint(uint32 mapId, Position const& position)
 {
     std::lock_guard<std::mutex> guard(g_worldBossCheckpointsLock);
     g_worldBossCheckpoints[mapId] = position;
+}
+
+bool CoAIsWorldBossMap(uint32 mapId)
+{
+    std::lock_guard<std::mutex> guard(g_worldBossCheckpointsLock);
+    return g_worldBossCheckpoints.contains(mapId);
 }
 
 class ascension_dungeon_last_player : public PlayerScript
