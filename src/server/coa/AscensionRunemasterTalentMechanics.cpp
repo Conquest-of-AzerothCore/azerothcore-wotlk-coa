@@ -20,6 +20,7 @@ enum RunemasterTalentMechanicSpells : uint32
     SPELL_ELEMENTS_HEED_MY_CALL = 706670,
     SPELL_TURBULENT_SPIRAL = 707153,
     SPELL_GLYPHIC_DESTRUCTION = 800758,
+    SPELL_MELTING_RUNES = 803013,
     SPELL_RUNIC_OMEN = 520285,
     SPELL_RUNIC_OMEN_EMPOWER = 705596,
     SPELL_EXPANSIVE_ENGRAVER = 807496,
@@ -254,6 +255,34 @@ public:
         effect.MiscValueB = ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
     }
 };
+class runemaster_melting_runes_metadata : public GlobalScript
+{
+public:
+    runemaster_melting_runes_metadata() : GlobalScript("runemaster_melting_runes_metadata",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info->Id != SPELL_MELTING_RUNES || info->SpellFamilyName != RUNEMASTER_SPELL_FAMILY)
+            return;
+        SpellEffectInfo& effect = info->Effects[EFFECT_0];
+        int32 const state = AURA_STATE_FROZEN;
+        bool const copied = effect.ApplyAuraName == SPELL_AURA_OVERRIDE_CLASS_SCRIPTS &&
+            effect.MiscValue == ASCENSION_CLASSMASK_AURASTATE_DAMAGE && effect.MiscValueB == state;
+        bool const converted = effect.ApplyAuraName == SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE &&
+            effect.MiscValue == state && effect.MiscValueB == ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
+        if (effect.Effect != SPELL_EFFECT_APPLY_AURA || (!copied && !converted) || effect.BasePoints != 24 ||
+            effect.DieSides != 1 || effect.SpellClassMask != flag96(0, 16, 0) ||
+            effect.TargetA.GetTarget() != TARGET_UNIT_CASTER || effect.TargetB.GetTarget())
+        {
+            LOG_ERROR("coa", "Skipped unexpected Melting Runes record {}", info->Id);
+            return;
+        }
+        effect.ApplyAuraName = SPELL_AURA_MOD_DAMAGE_DONE_VERSUS_AURASTATE;
+        effect.MiscValue = state;
+        effect.MiscValueB = ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
+    }
+};
 }
 
 void AddSC_AscensionRunemasterTalentMechanics()
@@ -264,5 +293,6 @@ void AddSC_AscensionRunemasterTalentMechanics()
     new runemaster_cinderstorm_runes_metadata();
     new runemaster_elements_heed_my_call_metadata();
     new runemaster_glyphic_destruction_metadata();
+    new runemaster_melting_runes_metadata();
     new runemaster_expansive_engraver_earth();
 }
