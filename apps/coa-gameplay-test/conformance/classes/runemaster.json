@@ -10715,6 +10715,178 @@
           "stacks": 1
         }
       ]
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph via 705625 (unleash direct damage, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "flame_unleash_direct",
+      "label_suffix": "flame_unleash_direct",
+      "quote": "@s:520091:0@",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 273.0,
+      "after_at_least": 272.5,
+      "after_at_most": 273.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[0] SCHOOL_DAMAGE BasePoints 249 (+1 = 250) scaled by the payload script to int(250 x 0.98743) = 246 (tooltip 246.86); the tooltip adds $spfi*0.35. Real Thaumaturgy at the dummy with Flame Glyph 520091 set by the harness in the after arm; read before the first 2000 ms tick of the periodic part, control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane)."
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph via 705625 (unleash direct damage at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "flame_unleash_direct_sp",
+      "label_suffix": "flame_unleash_direct_sp",
+      "quote": "@s:520091:0@",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 8043.06,
+      "after_at_least": 8035.0,
+      "after_at_most": 8051.0,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[0] SCHOOL_DAMAGE BasePoints 249 (+1 = 250) scaled by the payload script to int(250 x 0.98743) = 246 (tooltip 246.86); the tooltip adds $spfi*0.35. Real Thaumaturgy at the dummy with Flame Glyph 520091 set by the harness in the after arm; read before the first 2000 ms tick of the periodic part, control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane). Spell power 20000 (spell power arm): (246 + 0.35 x 20000) x 1.110 = 8043.06 (the lane F scenario runemaster-flame-glyph-direct-sp-coefficient.json reads 8043).",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Smolder critical hits +15% of the critical bonus)",
+      "kind": "hit_ratio",
+      "variant": "crit_hit_smolder",
+      "label_suffix": "crit_hit_smolder",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 502628,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706670
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 on family 38 (F-4 c8219575d1 adds the Hurricane strike 645437). Smolder 502628 is DmgClass 2 (melee): Unit::SpellCriticalDamageBonus gives a melee spell a 100% critical bonus (a critical hit is 2.00x), and the modifier raises the bonus by 15% (2.15x): whole-hit ratio 2.15 / 2.00 = 1.075 (mentor M-4-2, M-5-5). Smolder 502628 cast at the dummy, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 706670."
+    },
+    {
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Hurricane strike critical hits +15% of the critical bonus)",
+      "kind": "hit_ratio",
+      "variant": "crit_hit_hurricane",
+      "label_suffix": "crit_hit_hurricane",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 645437,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706670
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 40,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 on family 38 (F-4 c8219575d1 adds the Hurricane strike 645437). Hurricane strike 645437 is DmgClass 2 (melee): Unit::SpellCriticalDamageBonus gives a melee spell a 100% critical bonus (a critical hit is 2.00x), and the modifier raises the bonus by 15% (2.15x): whole-hit ratio 2.15 / 2.00 = 1.075 (mentor M-4-2, M-5-5). Hurricane 645435 cast (ManaCostPercentage 14 paid by cast_power 1480 = the base mana), the 5 strikes 645437 are counted, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 706670.",
+      "cast_spell": 645435,
+      "cast_wait_ms": 2600
     }
   ],
   "player_observations": [],
