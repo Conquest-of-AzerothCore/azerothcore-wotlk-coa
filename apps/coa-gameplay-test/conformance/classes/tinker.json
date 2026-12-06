@@ -32004,6 +32004,16 @@
         801384
       ],
       "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+    },
+    {
+      "spell": 572888,
+      "auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "reason": "spell penetration on the caster for the Fire hit on the dummy (823764 aura 123 -9999 all magic schools); the model drops the resistance through unresisted_rank_hits"
     }
   ],
   "hit_casts": [],
@@ -34039,9 +34049,27 @@
         "801718 behaviour_metric_delta blast_below"
       ],
       "arithmetic": "lot L-END3A: the radius cap of 8 targets: 8 struck of 9 enemies in 8 yd and 7 struck of 7 (blast_cap, blast_below); ok x2 in the final prove f1"
+    },
+    {
+      "label": "572888 effect_value e2 #0",
+      "checked_by": [
+        "572888 hit_mean"
+      ],
+      "arithmetic": "lane T6: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "572888 effect_value e0 #1",
+      "checked_by": [
+        "572888 hit_mean"
+      ],
+      "arithmetic": "lane T6: the clause value is read by the entries checked_by, ok x2 in the final prove"
     }
   ],
-  "weapon_school_hits": [
+  "weapon_school_hits": [],
+  "unresisted_rank_hits": [
+    572888
+  ],
+  "charge_restored_hits": [
     572888
   ]
 }
