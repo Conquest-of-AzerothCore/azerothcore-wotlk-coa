@@ -180,8 +180,10 @@ HWID.Enabled = 1
 #        Important:   During rollout run the server with 0 until the updated clients have shipped:
 #                     an authserver without this change rejects the longer challenge of updated
 #                     clients, so the server goes first. Keep 0 as the emergency switch.
+#                     A config file without this key behaves as 0, so old clients are never locked out
+#                     by a missing key.
 #        Default:     1 - (Enabled)
-#                     0 - (Disabled, challenges with or without trailer are accepted)
+#                     0 - (Disabled, challenges with or without trailer are accepted; also when missing)
 
 HWID.Required = 1
 
