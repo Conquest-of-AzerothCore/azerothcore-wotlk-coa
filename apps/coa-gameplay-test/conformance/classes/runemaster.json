@@ -1240,6 +1240,240 @@
       "quote": "Requires Frozen Target",
       "dummy_distance": 8,
       "observe_source": "804060 TargetAuraState 4 (AURA_STATE_FROZEN), Spell.dbc: attempted at an unfrozen dummy it must be refused with SPELL_FAILED_TARGET_AURASTATE (111), at a dummy frozen by Frost Nova 122 it must go through."
+    },
+    {
+      "spell": 534807,
+      "name": "Palm Sigil: Fire (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts for $d.",
+      "expected_ms": 6000,
+      "applied_aura": 534807,
+      "target": "caster",
+      "cast_spell": 534807,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "observe_source": "534807 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture.",
+      "read_after_ms": 1600
+    },
+    {
+      "spell": 807828,
+      "name": "Cinderwake (lasts 10 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Incinerate the ground beneath you periodically with fire for $d.",
+      "expected_ms": 10000,
+      "applied_aura": 807828,
+      "target": "caster",
+      "cast_spell": 807828,
+      "cast_target": "caster",
+      "caster_auras": [
+        500288
+      ],
+      "observe_source": "807828 DurationIndex 1 = 10000 ms ($d), Effect[0] aura 23 periodic trigger every 1000 ms; Runeshroud 500288 (Stances form 30) is the caster fixture."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (enemies sped up for 2 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "distracting all enemies and increasing their movement speed by $s2% for $d.",
+      "expected_ms": 2000,
+      "applied_aura": 807823,
+      "target": "dummy",
+      "cast_spell": 807823,
+      "cast_target": "dummy",
+      "caster_auras": [
+        500288,
+        823764
+      ],
+      "observe_source": "807823 DurationIndex 39 = 2000 ms ($d), Effect[1] aura 31 on TARGET_DEST_TARGET_ANY area enemies radius index 13; Runeshroud 500288 form fixture, penetration 823764 removes the resist roll.",
+      "dummy_distance": 5
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (freezes a creature for 40 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Blast an enemy with frost magic, freezing them in place for $d (8 sec vs players).",
+      "expected_ms": 40000,
+      "applied_aura": 807822,
+      "target": "dummy",
+      "cast_spell": 807822,
+      "cast_target": "dummy",
+      "caster_auras": [
+        500288,
+        823764
+      ],
+      "observe_source": "807822 DurationIndex 64 = 40000 ms ($d), Effect[0] aura 26 MOD_ROOT; Runeshroud 500288 form fixture, penetration 823764 removes the resist roll. The 8 sec vs players half is read by player_duration.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (8 sec duration vs enemy player)",
+      "kind": "metric_delta",
+      "variant": "player_duration",
+      "label_suffix": "player_duration",
+      "quote": "Blast an enemy with frost magic, freezing them in place for $d (8 sec vs players).",
+      "trigger_spell": 807822,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "measure_actor": "enemy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807822,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 7400,
+      "expiry_wait_ms": 1100,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          7200,
+          7650
+        ],
+        "expired": [
+          8300,
+          8850
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "807822 tooltip states (8 sec vs players); DurationIndex 64 = 40000 ms on a creature. Cast at an enemy player (race 2, instant): reads 0 before, 1 at [7200, 7650] ms and 0 at [8300, 8850] ms in game time (Cultist 560109 player_duration shape)."
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (only one enemy at a time)",
+      "kind": "metric_delta",
+      "variant": "single_target_enemy",
+      "label_suffix": "single_target_enemy",
+      "quote": "Can only affect 1 enemy at a time.",
+      "trigger_spell": 807822,
+      "target": "enemy",
+      "enemy_player_race": 2,
+      "setup_target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        807822
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807822,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807822 AttributesEx5 0x20 (SPELL_ATTR5_SINGLE_TARGET_SPELL): Cryobrand is cast on the dummy (aura 1, read before), then on an enemy player; the dummy loses the aura (0). The single_target kind cannot set the Runeshroud form a hostile cast needs, so the two targets are a dummy and an enemy player."
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (damage ends the freeze)",
+      "kind": "metric_delta",
+      "variant": "damage_breaks",
+      "label_suffix": "damage_breaks",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        807822
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 800732,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms Primordial Blast 800732 landed on the dummy."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807822,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807822 AuraInterruptFlags 4718592 (damage bits), Spell.dbc: with Cryobrand cast on the dummy (aura 1, read before) a Primordial Blast 800732 landing on it removes the aura (0)."
     }
   ],
   "player_observations": [],
