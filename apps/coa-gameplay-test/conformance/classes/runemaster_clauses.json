@@ -130,7 +130,7 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p23",
+    "source_prove": "p46",
     "dropped_labels": [
       "563206 aura_duration_ms #0"
     ],
@@ -143,9 +143,14 @@
       "563206 effect_value e0 #1",
       "563206 aura_amount e0 #1",
       "563206 aura_amplitude_ms #2",
-      "563206 effect_value #3"
+      "563206 effect_value #3",
+      "563206 behaviour_metric_delta tick_damage",
+      "563206 behaviour_metric_delta tick_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p46"
   },
   {
     "spell": 300581,
@@ -279,15 +284,25 @@
     "spell": 502858,
     "clause": "Accumulate $?s707654[30%][20%] of your damage dealt to the target over $d.",
     "labels": [
-      "502858 spell_duration 803225 #1"
+      "502858 spell_duration 803225 #1",
+      "803225 behaviour_metric_delta fusion_window",
+      "803225 behaviour_metric_delta fusion_elements"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p55"
   },
   {
     "spell": 502858,
     "clause": "After the duration, deal it as Frost Damage to the target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803225 behaviour_metric_delta fusion_release"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p55"
   },
   {
     "spell": 500121,
@@ -1523,16 +1538,24 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p59"
   },
   {
     "spell": 645435,
     "clause": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
     "labels": [
       "645435 effect_value 645437e2 #1",
-      "645435 effect_value 645437e2 #2"
+      "645435 effect_value 645437e2 #2",
+      "645435 behaviour_metric_delta creature_strike_max",
+      "645435 behaviour_metric_delta creature_strike_count",
+      "645435 behaviour_metric_delta players_strike_max",
+      "645435 behaviour_metric_delta players_strike_min",
+      "645435 behaviour_metric_delta players_total"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p59"
   },
   {
     "spell": 645435,
@@ -1581,9 +1604,14 @@
     "spell": 653022,
     "clause": "When this effect expires, it explodes, dealing ${$m1+$AP*.075+$spfi*.2} Fire damage per stack.",
     "labels": [
-      "653022 effect_value 653210e0 #2"
+      "653022 effect_value 653210e0 #2",
+      "653210 behaviour_metric_delta one_stack",
+      "653210 behaviour_metric_delta two_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p49"
   },
   {
     "spell": 653022,
@@ -1754,7 +1782,7 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14",
+    "source_prove": "p47",
     "dropped_labels": [
       "653264 effect_value 653231e0 #2"
     ],
@@ -2298,9 +2326,12 @@
     "spell": 705579,
     "clause": "@ext:Damage dealt by this ability will not chain to crowd controlled enemies.:ext@",
     "labels": [
-      "705579 effect_value #3"
+      "705579 effect_value #3",
+      "705579 behaviour_metric_delta stunned_area"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705580,
@@ -2815,7 +2846,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p27",
+    "source_prove": "p50",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261206_04_runemaster_runeblade_recharge_text.sql",
@@ -2854,9 +2885,9 @@
     "spell": 573447,
     "clause": "Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage.",
     "labels": [
-      "573447 effect_value e0 #0",
       "573447 behaviour_hit_ratio ap_slope",
-      "573447 behaviour_hit_ratio sp_slope"
+      "573447 behaviour_hit_ratio sp_slope",
+      "573447 behaviour_metric_delta sp0_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -2870,7 +2901,8 @@
       "ruling": "Owner card Q-rm-5 A (2026-12-06, decisions.md O-h; rule DBC before tooltip text, 2026-11-30): Runeblade recharges in 5000 ms from SpellChargesCategory 110 and the client text is realigned to '5 sec recharge'.",
       "spell": 573447,
       "dbc_differs": "Description differs from Spell.dbc"
-    }
+    },
+    "source_prove": "p50"
   },
   {
     "spell": 707149,
@@ -3153,9 +3185,13 @@
     "spell": 712308,
     "clause": "Critical strikes with Hoarfrost now cause your next spell within $712464d to cast as if the target were Frozen.",
     "labels": [
-      "712308 spell_duration 712464 #0"
+      "712308 spell_duration 712464 #0",
+      "712308 behaviour_metric_delta crit_tick_aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p52"
   },
   {
     "spell": 712325,
@@ -3185,8 +3221,13 @@
   {
     "spell": 712334,
     "clause": "Smash an enemy and 1 nearby enemy with your rune-engraved fists,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712334 behaviour_metric_delta two_targets"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p68"
   },
   {
     "spell": 712334,
@@ -3197,13 +3238,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p29"
+    "source_prove": "p68"
   },
   {
     "spell": 712334,
     "clause": "$?s567233[\r\n\r\nUpon cast, your chance to trigger your Weapon Engravings is increased by $712403s1% for $/1000;567233s1 sec.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712334 behaviour_metric_delta chance_duration",
+      "712334 behaviour_metric_delta chance_amount"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p68"
   },
   {
     "spell": 502827,
@@ -3290,24 +3337,33 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p28"
+    "source_prove": "p65"
   },
   {
     "spell": 801086,
     "clause": "the next 10 Weapon Engravings you trigger will now deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage.",
     "labels": [
-      "801086 effect_value 560241e0 #1"
+      "801086 effect_value 560241e0 #1",
+      "801086 behaviour_metric_delta ten_bonus_hits",
+      "801086 behaviour_metric_delta twelve_triggers"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p65"
   },
   {
     "spell": 502628,
     "clause": "Ignite your blade and strike an enemy, dealing $s3% Weapon Damage plus ${$m1+0} Fire Damage.",
     "labels": [
       "502628 effect_value e2 #0",
-      "502628 effect_value e0 #1"
+      "502628 effect_value e0 #1",
+      "502628 behaviour_metric_delta landed_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p57"
   },
   {
     "spell": 803758,
@@ -3440,9 +3496,13 @@
     "labels": [
       "572737 effect_value e1 #0",
       "572737 aura_amount e1 #0",
-      "572737 effect_value #1"
+      "572737 effect_value #1",
+      "572737 behaviour_metric_delta tick_max"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p46"
   },
   {
     "spell": 572737,
@@ -3451,9 +3511,14 @@
       "572737 effect_value e1 #2",
       "572737 aura_amount e1 #2",
       "572737 aura_amplitude_ms #3",
-      "572737 aura_duration_ms #4"
+      "572737 aura_duration_ms #4",
+      "572737 behaviour_metric_delta tick_min",
+      "572737 behaviour_metric_delta tick_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p46"
   },
   {
     "spell": 572737,
@@ -3465,7 +3530,7 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p46"
   },
   {
     "spell": 803752,
@@ -4673,9 +4738,13 @@
     "spell": 807204,
     "clause": "Increases the critical strike chance of Hoarfrost by $s1% and allows its periodic damage to critically strike.",
     "labels": [
-      "807204 effect_value e0 #0"
+      "807204 effect_value e0 #0",
+      "807204 behaviour_metric_delta periodic_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p51"
   },
   {
     "spell": 807376,
@@ -4902,16 +4971,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p01"
+    "source_prove": "p53"
   },
   {
     "spell": 807838,
     "clause": "and causing melee and ranged attacks against you to slow the attackers movement speed and attack speed by $707731s1% for $707731d.",
     "labels": [
       "807838 effect_value 707731e0 #1",
-      "807838 spell_duration 707731 #2"
+      "807838 spell_duration 707731 #2",
+      "807838 behaviour_metric_delta thorns_slow",
+      "807838 behaviour_metric_delta thorns_slow_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p53"
   },
   {
     "spell": 807842,
