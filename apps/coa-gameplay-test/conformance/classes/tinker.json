@@ -11639,6 +11639,107 @@
       "observe_source": "653273 DurationIndex 1 = 10000 ms: the aura put on the caster reads about 10000 ms of duration 100 ms later (none before)."
     },
     {
+      "spell": 653273,
+      "name": "Innate Brilliance (the next Scrap Shot drains the target's mana)",
+      "kind": "metric_delta",
+      "variant": "mana_drain",
+      "label_suffix": "mana_drain",
+      "quote": "and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana.",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "gate_spell": 572545,
+      "after_auras": [
+        [
+          653273,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_in_before": true,
+      "before_expected": 2435,
+      "expected": 2332,
+      "tolerance": 1,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "enemy_regeneration_off": true,
+      "expected_gain": -103,
+      "observe_source": "Tooltip 572545 (claim 156): \"and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana\". 653244 Effect[0] SPELL_EFFECT_POWER_DRAIN BasePoints 4, DieSides 1, RealPointsPerLevel 3.0, BaseLevel = SpellLevel 20 (Spell.dbc, /srv/coa/server-data/dbc, sha 4e4ed9ba): 4 + 40 x 3 + 1 = 125 at level 60, plus int(0.1 x RAP). The drain then takes the caster's done and the target's taken multipliers; m = 0.70 is the slope read before the fix (F-tk-4 step 0, two RAP arms 236 and 2236: drains 187 and 327, (327 - 187) / (223 - 23) = 0.70, intercept 187 / 0.70 - 23 = 244, the per-level points counted twice). Enemy player (race 2, class 28, no regeneration) at full mana 2435; the before phase (Scrap Shot without Innate Brilliance 653273) is the control and drains nothing. Tolerance 1 absorbs the integer truncation of the two multipliers. RAP 236: 0.70 x (125 + 23) = 103.6, read 103: 2435 - 103 = 2332."
+    },
+    {
+      "spell": 653273,
+      "name": "Innate Brilliance (the next Scrap Shot drains the target's mana, ranged attack power +2000)",
+      "kind": "metric_delta",
+      "variant": "mana_drain_rap",
+      "label_suffix": "mana_drain_rap",
+      "quote": "and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana.",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "gate_spell": 572545,
+      "after_auras": [
+        [
+          653273,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "cast_in_before": true,
+      "before_expected": 2435,
+      "expected": 2192,
+      "tolerance": 1,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "enemy_regeneration_off": true,
+      "player_ranged_attack_power": 2000,
+      "expected_gain": -243,
+      "observe_source": "Tooltip 572545 (claim 156): \"and drains ${$653244m1+$653244ppl1+$RAP*.1} of your target's mana\". 653244 Effect[0] SPELL_EFFECT_POWER_DRAIN BasePoints 4, DieSides 1, RealPointsPerLevel 3.0, BaseLevel = SpellLevel 20 (Spell.dbc, /srv/coa/server-data/dbc, sha 4e4ed9ba): 4 + 40 x 3 + 1 = 125 at level 60, plus int(0.1 x RAP). The drain then takes the caster's done and the target's taken multipliers; m = 0.70 is the slope read before the fix (F-tk-4 step 0, two RAP arms 236 and 2236: drains 187 and 327, (327 - 187) / (223 - 23) = 0.70, intercept 187 / 0.70 - 23 = 244, the per-level points counted twice). Enemy player (race 2, class 28, no regeneration) at full mana 2435; the before phase (Scrap Shot without Innate Brilliance 653273) is the control and drains nothing. Tolerance 1 absorbs the integer truncation of the two multipliers. RAP 236 + 2000 = 2236: 0.70 x (125 + 223) = 243.6, read 243: 2435 - 243 = 2192."
+    },
+    {
       "kind": "metric_delta",
       "spell": 653245,
       "gate_spell": 653245,
@@ -23142,6 +23243,14 @@
         "808009 behaviour_metric_delta stim_shots"
       ],
       "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "572545 effect_value 653244e0 #2",
+      "checked_by": [
+        "653273 behaviour_metric_delta mana_drain",
+        "653273 behaviour_metric_delta mana_drain_rap"
+      ],
+      "arithmetic": "${$653244m1+$653244ppl1+$RAP*.1}: 653244 Effect[0] BasePoints 4 + 1 (DieSides 1) + 40 x RealPointsPerLevel 3.0 = 125 at level 60 (server DBC set 4e4ed9ba; the C0 read 125 is this part, without the RAP term the script adds), plus int(0.1 x RAP); mana_drain and mana_drain_rap read the drain at RAP 236 and 2236 as 0.70 x (125 + 23) and 0.70 x (125 + 223), the multiplier 0.70 being the step-0 slope of F-tk-4 (ADR 0006)"
     }
   ]
 }
