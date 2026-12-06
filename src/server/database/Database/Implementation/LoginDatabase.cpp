@@ -48,10 +48,12 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "WHERE claim_id = ? AND delivered_at IS NULL", CONNECTION_SYNCH);
 
     // Unused hash slots are bound to 32 zero bytes, which never match a stored hash.
+    // The probe row makes a successful lookup return a row (all NULL when nothing matches), so no result means a DB error.
     PrepareStatement(LOGIN_SEL_HWID_BANNED_MATCH,
         "SELECT hb.kind, hb.hash, hb.bandate, hb.unbandate, hb.banreason, hb.bannedby, hb.account_id, "
         "(SELECT COUNT(DISTINCT ah.account_id) FROM account_hwid ah WHERE ah.hash = hb.hash) "
-        "FROM hwid_banned hb WHERE hb.active = 1 AND (hb.unbandate = hb.bandate OR hb.unbandate > UNIX_TIMESTAMP()) "
+        "FROM (SELECT 1 AS present) AS probe LEFT JOIN hwid_banned hb ON hb.active = 1 "
+        "AND (hb.unbandate = hb.bandate OR hb.unbandate > UNIX_TIMESTAMP()) "
         "AND hb.hash IN (?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_BOTH);
     PrepareStatement(LOGIN_INS_HWID_BANNED,
         "INSERT IGNORE INTO hwid_banned (kind, hash, account_id, bandate, unbandate, bannedby, banreason, active) "

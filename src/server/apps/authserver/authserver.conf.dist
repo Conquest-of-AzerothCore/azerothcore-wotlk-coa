@@ -167,6 +167,8 @@ StrictVersionCheck = 0
 #    HWID.Enabled
 #        Description: Check the hardware IDs a client sends at login against the hardware ID ban list
 #                     and record them per account.
+#        Important:   If the ban list cannot be read (database error), the login is allowed without the
+#                     hardware ID check and the error is logged; the account ban check still applies.
 #        Default:     1 - (Enabled)
 #                     0 - (Disabled)
 

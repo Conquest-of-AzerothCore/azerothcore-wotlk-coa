@@ -843,16 +843,20 @@ void WorldSocket::HandleHwidSession(std::shared_ptr<ClientAuthSession> authSessi
     {
         // Same rule as the authserver (HwidMatchCallback): a hash on more than HWID.CommonHashLimit accounts is ignored.
         uint32 const commonHashLimit = sConfigMgr->GetOption<uint32>("HWID.CommonHashLimit", 0);
-        std::set<std::array<uint8, Acore::Hwid::HashSize>> bannedHashes;
-        if (matchResult)
+        if (!matchResult)
         {
-            do
-            {
-                Field* fields = matchResult->Fetch();
-                if (Acore::Hwid::CountsAsMatch(fields[7].Get<uint64>(), commonHashLimit))
-                    bannedHashes.insert(fields[1].Get<Binary, Acore::Hwid::HashSize>());
-            } while (matchResult->NextRow());
+            LOG_ERROR("network", "WorldSocket::HandleAuthSession: Hardware ID ban lookup for account {} failed; login allowed without the hardware ban check.", account.Id);
+            CompleteAuthSession(std::move(authSession), std::move(account), std::move(address), wardenActive);
+            return;
         }
+
+        std::set<std::array<uint8, Acore::Hwid::HashSize>> bannedHashes;
+        do
+        {
+            Field* fields = matchResult->Fetch();
+            if (!fields[0].IsNull() && Acore::Hwid::CountsAsMatch(fields[7].Get<uint64>(), commonHashLimit))
+                bannedHashes.insert(fields[1].Get<Binary, Acore::Hwid::HashSize>());
+        } while (matchResult->NextRow());
 
         auto const isBannedHash = [&](Acore::Hwid::Component const& component) { return bannedHashes.contains(component.hash); };
         uint32 const threshold = Acore::Hwid::EffectiveMatchThreshold(sConfigMgr->GetOption<int32>("HWID.MatchThreshold", 2));

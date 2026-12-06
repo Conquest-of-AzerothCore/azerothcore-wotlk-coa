@@ -272,7 +272,7 @@ public:
             do
             {
                 Field* fields = matchResult->Fetch();
-                if (Acore::Hwid::CountsAsMatch(fields[7].Get<uint64>(), commonHashLimit))
+                if (!fields[0].IsNull() && Acore::Hwid::CountsAsMatch(fields[7].Get<uint64>(), commonHashLimit))
                     bannedHashes.insert(fields[1].Get<Binary, Acore::Hwid::HashSize>());
             } while (matchResult->NextRow());
         }

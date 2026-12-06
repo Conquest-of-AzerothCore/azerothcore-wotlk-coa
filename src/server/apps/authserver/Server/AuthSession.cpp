@@ -157,6 +157,9 @@ std::vector<HwidBanRow> LoadHwidBanRows(PreparedQueryResult const& result)
     do
     {
         Field* fields = result->Fetch();
+        if (fields[0].IsNull())
+            continue;
+
         rows.push_back({ fields[0].Get<uint8>(), fields[1].Get<Binary, Acore::Hwid::HashSize>(),
             { fields[2].Get<uint32>(), fields[3].Get<uint32>() }, fields[4].Get<std::string>(), fields[5].Get<std::string>(),
             fields[6].Get<uint32>(), fields[7].Get<uint64>() });
@@ -1165,6 +1168,14 @@ void AuthSession::CheckHwidThen(uint8 challengeCmd, std::function<void()> procee
 
 void AuthSession::HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult result, std::function<void()> const& proceed)
 {
+    if (!result)
+    {
+        LOG_ERROR("server.authserver", "'{}:{}' {} Account {}: the hardware ID ban lookup failed; login allowed without the hardware ban check",
+            GetRemoteIpAddress().to_string(), GetRemotePort(), ChallengeLogTag(challengeCmd), _accountInfo.Login);
+        proceed();
+        return;
+    }
+
     std::vector<HwidBanRow> const banRows = LoadHwidBanRows(result);
     uint32 const commonHashLimit = sConfigMgr->GetOption<uint32>("HWID.CommonHashLimit", 0);
     auto const countedBanOf = [&](Acore::Hwid::Component const& component) -> HwidBanRow const*
