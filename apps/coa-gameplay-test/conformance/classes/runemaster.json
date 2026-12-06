@@ -11660,6 +11660,42 @@
       "cast_wait_ms": 2600,
       "cast_spell": 645435,
       "expected_source": "Control: the same reads without Weapon Engraving: Air 653223 on the caster, 804094 must not change the Hurricane strike damage (expected ratio 1.00)."
+    },
+    {
+      "spell": 801511,
+      "name": "Spellfire Runes 801511 (next Smolder damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "next_smolder",
+      "label_suffix": "next_smolder",
+      "quote": "to reset the cooldown of Smolder, and increase the damage of your next Smolder by $801512s1%.",
+      "expected": 1.2,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801512,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "801511 triggers 801512 (AscensionRunemasterSecondary.cpp:186-197): 801512 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 19 + 1 = +20% ($801512s1, C0 compare), Effect[2] a -100% cost modifier. Non-critical Smolder 502628 hits on the dummy with spell penetration 823764, without and with the ready aura 801512 set before every cast (it is consumed by the cast): expected mean ratio 1.20."
     }
   ],
   "player_observations": [],
