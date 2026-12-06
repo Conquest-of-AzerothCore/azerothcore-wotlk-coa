@@ -519,7 +519,7 @@ namespace
     float WingForcesFactor(uint32 lfgId)
     {
         std::istringstream in(sConfigMgr->GetOption<std::string>("MythicPlus.Forces.WingFactor",
-            "3320:0.626 2038:1.333"));
+            "3320:0.626 2038:1.333 2032:1.05"));
         std::string pair;
         while (in >> pair)
         {
