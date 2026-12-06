@@ -12,7 +12,6 @@ public:
     static void RegisterLoadedMaps();
 
     bool SetupBattleground() override;
-    void Init() override;
     void StartingEventCloseDoors() override;
     void StartingEventOpenDoors() override;
     GraveyardStruct const* GetClosestGraveyard(Player* player) override;
@@ -29,7 +28,7 @@ private:
     void CaptureFlagsAtStands();
 
     Ctf::MapData const* _data;
-    bool _gatesDespawned;
+    uint32 _gateDespawnMs;
 };
 
 #endif

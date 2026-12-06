@@ -36,7 +36,7 @@ namespace
     }
 }
 
-BattlegroundCTF::BattlegroundCTF(Ctf::MapData const* data) : _data(data), _gatesDespawned(false)
+BattlegroundCTF::BattlegroundCTF(Ctf::MapData const* data) : _data(data), _gateDespawnMs(0)
 {
     BgObjects.resize(BG_WS_OBJECT_MAX + data->Objects.size());
     StartMessageIds[BG_STARTING_EVENT_SECOND] = data->StartTextOneMinute;
@@ -100,12 +100,6 @@ bool BattlegroundCTF::SetupBattleground()
     return true;
 }
 
-void BattlegroundCTF::Init()
-{
-    BattlegroundWS::Init();
-    _gatesDespawned = false;
-}
-
 void BattlegroundCTF::SpawnObjectsOfKind(Ctf::ObjectKind kind, uint32 respawnTime)
 {
     for (std::size_t i = 0; i < _data->Objects.size(); ++i)
@@ -148,6 +142,7 @@ void BattlegroundCTF::StartingEventOpenDoors()
         if (_data->Objects[i].Kind == Ctf::ObjectKind::Gate)
             DoorOpen(ObjectSlot(i));
 
+    _gateDespawnMs = uint32(BG_WS_DOOR_DESPAWN_TIME.count());
     AddStandFlags();
     SpawnObjectsOfKind(Ctf::ObjectKind::Buff, RESPAWN_IMMEDIATELY);
 
@@ -161,14 +156,17 @@ void BattlegroundCTF::PostUpdateImpl(uint32 diff)
 {
     BattlegroundWS::PostUpdateImpl(diff);
 
-    if (GetStatus() != STATUS_IN_PROGRESS)
+    if (!_gateDespawnMs || GetStatus() != STATUS_IN_PROGRESS)
         return;
 
-    if (!_gatesDespawned && Milliseconds(GetStartTime()) >= BG_WS_DOOR_DESPAWN_TIME)
+    if (_gateDespawnMs > diff)
     {
-        SpawnObjectsOfKind(Ctf::ObjectKind::Gate, RESPAWN_ONE_DAY);
-        _gatesDespawned = true;
+        _gateDespawnMs -= diff;
+        return;
     }
+
+    _gateDespawnMs = 0;
+    SpawnObjectsOfKind(Ctf::ObjectKind::Gate, RESPAWN_ONE_DAY);
 }
 
 void BattlegroundCTF::UpdateEveryTick()
