@@ -31472,7 +31472,7 @@
       ],
       "control_casts": [],
       "cast_power": 1740,
-      "trials": 12,
+      "trials": 16,
       "minimum_hits": 6,
       "caster_auras": [
         [
@@ -31639,7 +31639,7 @@
         ]
       ],
       "cast_power": 1740,
-      "trials": 12,
+      "trials": 16,
       "minimum_hits": 5,
       "caster_auras": [
         [
@@ -31679,8 +31679,8 @@
         ]
       ],
       "cast_power": 1740,
-      "trials": 12,
-      "minimum_hits": 6,
+      "trials": 24,
+      "minimum_hits": 8,
       "caster_auras": [
         [
           823764,
@@ -31730,7 +31730,7 @@
         ]
       },
       "critical": false,
-      "trials": 24,
+      "trials": 25,
       "parts": 2,
       "fixture": {
         "ranged_attack_power": 20000,
