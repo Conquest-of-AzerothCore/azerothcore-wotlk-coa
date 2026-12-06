@@ -8989,6 +8989,204 @@
         "school": 2
       },
       "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 (Fire, in the SchoolMask 28), attack power held."
+    },
+    {
+      "spell": 502827,
+      "name": "Primordial Blast (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Launch a primordial missile at an enemy, dealing ${$m1+0+$SP*.66+$AP*.22} Elemental Damage$?s500309[ and generates a Glyph][].",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502827,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15342.5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502827 Description: $m1+0+$SP*.66+$AP*.22 Elemental Damage. Level-60 rank 502827 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (569.5 with die 90), plus the AP term 52.58 (attack power 239 of the reference stats) plus 0.66 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 15342.5, window +-56 (die range and attack power rounding).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 15286.5,
+      "after_at_most": 15398.5,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502827
+      ]
+    },
+    {
+      "spell": 502834,
+      "name": "Elemental Burst (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Blasts an enemy for ${$m1+0+$SP*.55+$AP*.05} Elemental Damage$?s500309[ and generates a Glyph][].",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12680.6,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502834 Description: $m1+0+$SP*.55+$AP*.05 Elemental Damage. Level-60 rank 502834 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (412.0 with die 39), plus the AP term 11.95 (attack power 239 of the reference stats) plus 0.55 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 12680.6, window +-28 (die range and attack power rounding).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 12652.6,
+      "after_at_most": 12708.6,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502834
+      ]
+    },
+    {
+      "spell": 572120,
+      "name": "Glyphic Ruin (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Unleash your active Glyph effect on an enemy and deal ${$m1+0+$SP*1} Elemental Damage.",
+      "trigger_spell": 572120,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572120,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 22781.6,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572120 Description: $m1+0+$SP*1 Elemental Damage. Level-60 rank 572120 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (524.0 with die 135), plus the AP term 0 (attack power 239 of the reference stats) plus 1.0 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 22781.6, window +-82 (die range and attack power rounding).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 22699.6,
+      "after_at_most": 22863.6,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        572120
+      ],
+      "weapon_set": "Glyphic"
+    },
+    {
+      "spell": 520074,
+      "name": "Thaumaturgy (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Blast an enemy for ${$m1+0+$spa*.41+$AP*0.1} Arcane damage and unleash your active Glyph effect.",
+      "trigger_spell": 520074,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520074,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 9721.8,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520074 Description: $m1+0+$spa*.41+$AP*0.1 Arcane damage. Level-60 rank 520074 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (534.5 with die 24), plus the AP term 23.9 (attack power 239 of the reference stats) plus 0.41 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 9721.8, window +-18 (die range and attack power rounding).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 9703.8,
+      "after_at_most": 9739.8,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        520074
+      ],
+      "weapon_set": "Glyphic"
     }
   ],
   "player_observations": [],
