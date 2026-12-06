@@ -90,7 +90,7 @@ namespace Acore::Hwid
     ParseResult ParseTrailer(uint8 const* tail, size_t tailLen, Trailer& out);
     std::optional<std::vector<uint8>> EncodeTrailer(Trailer const& trailer);
     uint8 DeviceClass(uint8 kind);
-    // Counts matching device classes; a threshold below 1 acts as 1, as at least one match is always needed.
+    // Counts matching device classes against the threshold (below 1 acts as 1); one sent class needs one match.
     bool IsBanned(Trailer const& trailer, std::function<bool(Component const&)> const& isBannedHash, uint32 threshold);
     bool IsTrailerAccepted(std::optional<Trailer> const& trailer, bool required);
     TailEvaluation EvaluateTail(uint8 const* tail, int32 tailLength, bool enabled, bool required);

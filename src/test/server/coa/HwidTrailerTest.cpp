@@ -305,6 +305,21 @@ TEST(Hwid, Ban_SingleComponentRuleUnchangedByClasses)
     EXPECT_FALSE(IsBanned(MakeTrailer({ MakeComponent(7, 7) }), BannedKinds({ 5 }), 2));
 }
 
+TEST(Hwid, Ban_SingleSentClassRule)
+{
+    Trailer const wineNic = MakeTrailer({ MakeComponent(5, 5), MakeComponent(7, 7) });
+    EXPECT_TRUE(IsBanned(wineNic, BannedKinds({ 5, 7 }), 2));
+    EXPECT_TRUE(IsBanned(wineNic, BannedKinds({ 5 }), 2));
+    EXPECT_FALSE(IsBanned(wineNic, BannedKinds({}), 2));
+
+    Trailer const wineNicAndUuid = MakeTrailer({ MakeComponent(1, 1), MakeComponent(5, 5), MakeComponent(7, 7) });
+    EXPECT_FALSE(IsBanned(wineNicAndUuid, BannedKinds({ 5, 7 }), 2));
+    EXPECT_TRUE(IsBanned(wineNicAndUuid, BannedKinds({ 1, 7 }), 2));
+
+    EXPECT_TRUE(IsBanned(MakeTrailer({ MakeComponent(2, 2) }), BannedKinds({ 2 }), 3));
+    EXPECT_FALSE(IsBanned(MakeTrailer({ MakeComponent(2, 2) }), BannedKinds({ 1 }), 3));
+}
+
 TEST(Hwid, Ban_NoMatchNeverBans)
 {
     Trailer const trailer = MakeTrailer({ MakeComponent(1, 1), MakeComponent(2, 2) });
