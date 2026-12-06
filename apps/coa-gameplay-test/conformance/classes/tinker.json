@@ -21703,6 +21703,958 @@
       "observe_source": "510176 Strength Bionics Effect[0] SPELL_AURA_MOD_DAMAGE_TAKEN (flat amount, MiscValue 126) BasePoints 74 + 1 = 75 ($s1 = 75, \"by up to\"): Unit::SpellDamageBonusTaken adds the benefit scaled by the strike coefficient and the level factor (Unit.cpp:10296-10315); Light of the Naaru 41394 (1100 exact Holy) carries no coefficient loss, a probe measured 1175 against 1100 (+75, the full benefit, the \"up to\" maximum). The caster takes the strike without and with a real Strength Bionics 510176 cast on itself (TARGET_UNIT_TARGET_PARTY); the healing half (claim 92) is a question: the benefit of a heal measured above 80 (questions.md).",
       "cast_power": 1740,
       "band_points": 1.0
+    },
+    {
+      "spell": 300877,
+      "name": "Fine Tuning (party and raid crit chance +3%, caster)",
+      "kind": "metric_delta",
+      "variant": "raid_crit",
+      "label_suffix": "raid_crit",
+      "quote": "Increases critical strike chance of all party and raid members by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 300877,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "300877 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 2 + 1 = 3 ($s1 = 3): the caster is a member of its own party, so its refreshed melee crit chance gains 3 after the learn (Cogmaster 504525 shape: 60235 settles the stats, crit_field_refresh recomputes the field before both readings).",
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 300877,
+      "kind": "metric_delta",
+      "variant": "field_medic_crit",
+      "label_suffix": "field_medic_crit",
+      "name": "Fine Tuning (ten stacks of Field Medic raise the spell critical strike chance by 10, 13 with the passive itself)",
+      "quote": "In addition, not critically healing now increases your critical strike chance by $560788s1%,",
+      "trigger_spell": 574152,
+      "gate_spell": 300877,
+      "learn": [
+        574152
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_crit_chance",
+      "fields": {},
+      "before_expected": -1000,
+      "expected": -987,
+      "tolerance": 0.01,
+      "after_trigger_casts": [
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        },
+        {
+          "spell": 574152,
+          "delay_ms": 2500,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1700
+          }
+        }
+      ],
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          1,
+          2000000000
+        ]
+      },
+      "observe_source": "560788 Field Medic Effect[0] aura 57 SPELL_AURA_MOD_SPELL_CRIT_CHANCE BasePoints 0 + 1 = 1 ($560788s1 = 1), StackAmount 10: eleven real Repair Shot 574152 heals of the ally with 300877 learned leave 10 stacks (field_medic_cap proves the count), so the caster spell crit chance gains 3 (Effect[0] of 300877 itself, MOD_CRIT_PCT BasePoints 2 + 1) + 1 x 10 stacks = 13 against the control phase that casts the same heals without 300877 (raid_crit proves the 3 alone: gain 3). The cap entry fixture aura 984954 keeps every heal non-critical and puts the baseline near -996, so the floor is stated as -1000.",
+      "expected_gain": 13,
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 560789,
+      "name": "Field Medic 560789 (caster crit chance +5%)",
+      "kind": "metric_delta",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your and your summons critical strike chance by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560789,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560789 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 4 + 1 = 5 ($s1 = 5): the caster refreshed melee crit chance gains 5 after the learn (Cogmaster shape).",
+      "crit_field_refresh": true
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "tolerance": 0.01,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "spell": 560789,
+      "name": "Field Medic 560789 (Sentry Turret crit chance +5%)",
+      "variant": "summon_crit",
+      "label_suffix": "summon_crit",
+      "quote": "Increases your and your summons critical strike chance by $s1%.",
+      "trigger_spell": 57360,
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        500239
+      ],
+      "setup_wait_ms": 2500,
+      "metric": "owned_creature_crit_chance",
+      "fields": {
+        "entry": 50046,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "expected_gain": 5,
+      "observe_source": "560789 Effect[1] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 4 + 1 = 5 ($s1 = 5): the crit chance of the Sentry Turret 500239 (entry 50046) gains 5 after the learn (Fine Tuned 705792 summon_crit shape).",
+      "setup_only_before": true,
+      "gate_spell": 560789
+    },
+    {
+      "spell": 707246,
+      "name": "Short Fuse (Rocket Launcher crit chance +20% with Sparked and Ready!)",
+      "kind": "metric_delta",
+      "variant": "rocket_crit",
+      "label_suffix": "rocket_crit",
+      "quote": "Sparked and Ready now also increases the critical strike chance of Rocket Launcher by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707246,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 500220,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707246 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_EFFECT1 (misc 3) BasePoints 19 + 1 = 20 ($s1 = 20), class mask word 2 134217728 = Sparked and Ready! 537247 (SpellFamilyFlags[2] 134217728) whose Effect[0] is the flat crit chance (SPELLMOD_CRITICAL_CHANCE, BasePoints -1 + 1 = 0) of Rocket Launcher 500220: spell_done_crit_chance of 500220 gains 20 with 537247 on the caster and 707246 learned.",
+      "crit_field_refresh": true,
+      "phase_auras": [
+        [
+          537247,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 802963,
+      "name": "Boom Hour (Bomb Toss crit chance +10%)",
+      "kind": "metric_delta",
+      "variant": "bomb_toss_crit",
+      "label_suffix": "bomb_toss_crit",
+      "quote": "Increases the critical strike chance of Bomb Toss and Firepot Drone by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 802963,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 801005,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "802963 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 9 + 1 = 10 ($s1 = 10), routed by SpellInfo.cpp (root 801005 Bomb Toss): spell_done_crit_chance of Bomb Toss 801005 gains 10 after the learn.",
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 802963,
+      "name": "Boom Hour (Firepot Drone explosion crit chance +10%)",
+      "kind": "metric_delta",
+      "variant": "firepot_crit",
+      "label_suffix": "firepot_crit",
+      "quote": "Increases the critical strike chance of Bomb Toss and Firepot Drone by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 802963,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 500601,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "expected_gain": 10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "802963 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 9 + 1 = 10 ($s1 = 10), routed by SpellInfo.cpp (Id 500601, the Firepot Drone explosion): spell_done_crit_chance of 500601 gains 10 after the learn.",
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 805303,
+      "name": "Emergency Circumvented (Emergency Heal crit chance +15%)",
+      "kind": "metric_delta",
+      "variant": "eheal_crit",
+      "label_suffix": "eheal_crit",
+      "quote": "Increases the critical strike chance of Emergency Heal by $s1% and allows the periodic healing done by Med Pack to critically strike.",
+      "trigger_spell": 60235,
+      "gate_spell": 805303,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 802691,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "expected_gain": 15,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805303 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_CRITICAL_CHANCE (misc 7) BasePoints 14 + 1 = 15 ($s1 = 15), class mask word 0 2147483648 = Emergency Heal 802691: spell_done_crit_chance of 802691 gains 15 after the learn.",
+      "crit_field_refresh": true
+    },
+    {
+      "spell": 520686,
+      "name": "Flak Guns (Mechsuit: Combustion critical damage +15%)",
+      "kind": "hit_ratio",
+      "variant": "combustion_crit_damage",
+      "label_suffix": "combustion_crit_damage",
+      "quote": "and $s2% increased critical damage.",
+      "expected": 1.075,
+      "observe_spell": 801388,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "learn": [
+          520686
+        ]
+      },
+      "critical": true,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "520686 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 14 + 1 = 15 ($s2 = 15), class mask word 2 16384 = Combustion 801388; the server turns the effect into ADD_PCT (AscensionTinkerContracts.cpp). Combustion is DmgClass 3, so a critical hit is 2.0 times the hit; the owner reading of \"critical damage\" (rulings 2026-11-12) grows the bonus part: (1 + 1.15) / 2 = 1.075. Forced weapon crits, only critical hits compared, Mechsuit cast_auras and spell penetration in both arms.",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 801387,
+      "cast_wait_ms": 2500,
+      "learn": [
+        801387
+      ],
+      "dummy_distance": 10,
+      "force_crit": "weapon"
+    },
+    {
+      "spell": 705788,
+      "name": "Arclight Adept (Mechsuit abilities critical damage +15%, Combustion)",
+      "kind": "hit_ratio",
+      "variant": "combustion_crit_damage",
+      "label_suffix": "combustion_crit_damage",
+      "quote": "Increases the critical damage of your Mechsuit abilities by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 801388,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "learn": [
+          705788
+        ]
+      },
+      "critical": true,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705788 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 14 + 1 = 15 ($s1 = 15), routed to the Mechsuit abilities (SpellInfo.cpp: root 801387 / 805372, Id 801388 / 801390). Combustion 801388 is DmgClass 3 (critical hit 2.0 times the hit): the bonus part grows by 15%, (1 + 1.15) / 2 = 1.075. Forced weapon crits, only critical hits compared.",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 801387,
+      "cast_wait_ms": 2500,
+      "learn": [
+        801387
+      ],
+      "dummy_distance": 10,
+      "force_crit": "weapon"
+    },
+    {
+      "spell": 707253,
+      "name": "Buster Scope (Rocket Launcher critical damage +10%)",
+      "kind": "hit_ratio",
+      "variant": "rocket_crit_damage",
+      "label_suffix": "rocket_crit_damage",
+      "quote": "Increases the critical damage of Rocket Launcher by $s1%.",
+      "expected": 1.05,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707253
+        ]
+      },
+      "critical": true,
+      "trials": 37,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "707253 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CRIT_DAMAGE_BONUS (misc 15) BasePoints 9 + 1 = 10 ($s1 = 10), class mask word 2 16777216 = Rocket Launcher hit 500220 (DmgClass 3, critical hit 2.0 times the hit): the bonus part grows by 10%, (1 + 1.10) / 2 = 1.05. Rocket Launcher 500235 is cast at the dummy, forced weapon crits, only critical hits compared, spell penetration in both arms.",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ],
+      "force_crit": "weapon"
+    },
+    {
+      "spell": 560735,
+      "name": "Technician 560735 (critical healing +10%)",
+      "kind": "hit_ratio",
+      "variant": "technician_crit_heal",
+      "label_suffix": "technician_crit_heal",
+      "quote": "and increases your critical healing by $s2%.",
+      "expected": 1.1,
+      "observe_spell": 574152,
+      "cast_power": 1700,
+      "control": {},
+      "treatment": {
+        "learn": [
+          560735
+        ]
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "560735 Effect[1] aura 163 SPELL_AURA_MOD_CRITICAL_HEALING_AMOUNT BasePoints 9 + 1 = 10 ($s2 = 10): the critical heal grows by 10% (whole critical amount, the Starcaller Enchanted Stream 504003 precedent). Repair Shot 574152 heals of the ally at 50% health, forced spell crits, only critical heals compared, without and with 560735 learned.",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "learn": [
+        574152
+      ]
+    },
+    {
+      "spell": 561341,
+      "name": "Technician 561341 (critical healing +20%)",
+      "kind": "hit_ratio",
+      "variant": "technician_crit_heal",
+      "label_suffix": "technician_crit_heal",
+      "quote": "and increases your critical healing by $s2%.",
+      "expected": 1.2,
+      "observe_spell": 574152,
+      "cast_power": 1700,
+      "control": {},
+      "treatment": {
+        "learn": [
+          561341
+        ]
+      },
+      "critical": true,
+      "force_crit": "spell",
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "561341 Effect[1] aura 163 SPELL_AURA_MOD_CRITICAL_HEALING_AMOUNT BasePoints 19 + 1 = 20 ($s2 = 20): the critical heal grows by 20% (whole critical amount, the Starcaller Enchanted Stream 504003 precedent). Repair Shot 574152 heals of the ally at 50% health, forced spell crits, only critical heals compared, without and with 561341 learned.",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "learn": [
+        574152
+      ]
+    },
+    {
+      "spell": 705802,
+      "name": "Scientific Nature (critical strike rating 8: 15% of Intellect)",
+      "kind": "metric_delta",
+      "variant": "rating_8",
+      "label_suffix": "rating_8",
+      "quote": "and your critical strike rating by $s2% of your Intellect.",
+      "expected": 55,
+      "trigger_spell": 60234,
+      "gate_spell": 705802,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 8
+      },
+      "before_expected": 0,
+      "wait_ms": 500,
+      "observe_source": "705802 Effect[1] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, EffectMiscValue[1] 1792 (CR_CRIT_MELEE 8 + CR_CRIT_RANGED 9 + CR_CRIT_SPELL 10), EffectMiscValueB[1] 3 (Intellect), BasePoints 14 + 1 = 15 ($s2 = 15). Greatness 60234 (+300 Intellect, Effect[0] aura 29 BasePoints 299) is cast on the caster in both phases: Intellect 68 (reference_stats stat 3) + 300 = 368, int32(368 x 0.15) = 55 after the learn and 0 before (Light's Chosen 301310 rating_8 shape)."
+    },
+    {
+      "spell": 705802,
+      "name": "Scientific Nature (critical strike rating 10: 15% of Intellect)",
+      "kind": "metric_delta",
+      "variant": "rating_10",
+      "label_suffix": "rating_10",
+      "quote": "and your critical strike rating by $s2% of your Intellect.",
+      "expected": 55,
+      "trigger_spell": 60234,
+      "gate_spell": 705802,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 10
+      },
+      "before_expected": 0,
+      "wait_ms": 500,
+      "observe_source": "705802 Effect[1] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, EffectMiscValue[1] 1792 (CR_CRIT_MELEE 8 + CR_CRIT_RANGED 9 + CR_CRIT_SPELL 10), EffectMiscValueB[1] 3 (Intellect), BasePoints 14 + 1 = 15 ($s2 = 15). Greatness 60234 (+300 Intellect, Effect[0] aura 29 BasePoints 299) is cast on the caster in both phases: Intellect 68 (reference_stats stat 3) + 300 = 368, int32(368 x 0.15) = 55 after the learn and 0 before (Light's Chosen 301310 rating_8 shape)."
+    },
+    {
+      "spell": 706379,
+      "name": "Explosives Expert (a critical Bomb Toss restores 4% of maximum mana)",
+      "kind": "metric_delta",
+      "variant": "crit_mana",
+      "label_suffix": "crit_mana",
+      "quote": "Direct harmful ability critical strikes from you or your summons now restores $503906s1% of your maximum mana.",
+      "trigger_spell": 547209,
+      "gate_spell": 706379,
+      "learn": [
+        547209
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "disable_regeneration": true,
+      "force_crit": "ranged",
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 500244,
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.04,
+      "tolerance": 0.001,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706379 Effect[0] proc 500244 (SPELL_EFFECT_ENERGIZE_PCT BasePoints 3 + 1 = 4, $503906s1 = 4 of the same value): a forced ranged critical Bomb Toss 547209 hit energizes 4% of the maximum mana, read as the energize total of 500244 over max_power; the control phase casts the same forced-crit bomb without 706379 (0)."
+    },
+    {
+      "spell": 706379,
+      "name": "Explosives Expert (a critical Rocket Launcher restores 4% of maximum mana)",
+      "kind": "metric_delta",
+      "variant": "crit_mana_rl",
+      "label_suffix": "crit_mana_rl",
+      "quote": "Direct harmful ability critical strikes from you or your summons now restores $503906s1% of your maximum mana.",
+      "trigger_spell": 500235,
+      "gate_spell": 706379,
+      "learn": [
+        500235
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "disable_regeneration": true,
+      "force_crit": "melee",
+      "dummy_distance": 20,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          537247,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 500244,
+        "power": 0
+      },
+      "ratio_to_metric": {
+        "metric": "max_power",
+        "fields": {
+          "power": 0
+        }
+      },
+      "before_expected": 0,
+      "expected": 0.04,
+      "tolerance": 0.001,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "706379 Effect[0] proc 500244 (SPELL_EFFECT_ENERGIZE_PCT BasePoints 3 + 1 = 4, $503906s1 = 4 of the same value): a forced ranged critical Bomb Toss 547209 hit energizes 4% of the maximum mana, read as the energize total of 500244 over max_power; the control phase casts the same forced-crit bomb without 706379 (0).",
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 500220,
+              "target": "dummy",
+              "critical": true
+            },
+            "before_expected": 1,
+            "expected": 2,
+            "tolerance": 0,
+            "source": "the forced ranged crit makes the one Rocket Launcher hit 500220 of each phase critical (running total 1, then 2)"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 705831,
+      "name": "Mechaplating (one stack of 503535: damage taken -2%)",
+      "kind": "taken_hit",
+      "variant": "mechaplating_taken",
+      "label_suffix": "mechaplating_taken",
+      "judge": "damage_ratio",
+      "expected": 0.98,
+      "quote": "Whenever your summons critically strike, reduce your and your pet's damage taken by $503535s1% for $503535d,",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ],
+            [
+              503535,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "503535 Mechaplating Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 BasePoints -3 + 1 = -2 ($503535s1 = 2): Light of the Naaru 41394 (1100 exact Holy) strikes the caster without and with one stack of 503535: 1100 against 1078.",
+      "cast_power": 1740
+    },
+    {
+      "spell": 705831,
+      "name": "Mechaplating (503535 lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "mechaplating_lasts",
+      "label_suffix": "mechaplating_lasts",
+      "quote": "Whenever your summons critically strike, reduce your and your pet's damage taken by $503535s1% for $503535d,",
+      "trigger_spell": 547209,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 503535
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 13500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13200,
+          14700
+        ],
+        "expired": [
+          16200,
+          17700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "503535 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $503535d): the aura set on the dummy by the caster is present when read 13200..14700 ms after the phase start and gone 16200..17700 ms after it; uncast control 0.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "learn": [
+        547209
+      ],
+      "after_trigger_auras": [
+        [
+          503535,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 653254,
+      "name": "Concussive Spanner (Concussion total primary attributes -5%)",
+      "kind": "metric_delta",
+      "variant": "concussion_stats",
+      "label_suffix": "concussion_stats",
+      "quote": "Your target is unable to critically strike and their total primary attributes are reduced by $s2% for $d.",
+      "learn": [
+        805656
+      ],
+      "trigger_spell": 805656,
+      "target": "dummy",
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653254,
+        "effect": 1,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": -5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653254 Concussion Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE BasePoints -6 + 1 = -5 ($s2 = 5 shown as a reduction): the amount of the aura a real Spanner Smash 805656 puts on the dummy with 704107 learned (0 before, no aura).",
+      "gate_spell": 704107
+    },
+    {
+      "spell": 653254,
+      "name": "Concussive Spanner (Concussion: unable to critically strike, -100% critical strike chance)",
+      "kind": "metric_delta",
+      "variant": "concussion_nocrit",
+      "label_suffix": "concussion_nocrit",
+      "quote": "Your target is unable to critically strike and their total primary attributes are reduced by $s2% for $d.",
+      "learn": [
+        805656
+      ],
+      "trigger_spell": 805656,
+      "target": "dummy",
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653254,
+        "effect": 0,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": -100,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653254 Concussion Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints -101 + 1 = -100 (unable to critically strike): the amount of the aura a real Spanner Smash 805656 puts on the dummy with 704107 learned.",
+      "gate_spell": 704107
+    },
+    {
+      "spell": 653254,
+      "name": "Concussive Spanner (Concussion lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "concussion_lasts",
+      "label_suffix": "concussion_lasts",
+      "quote": "Your target is unable to critically strike and their total primary attributes are reduced by $s2% for $d.",
+      "trigger_spell": 547209,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653254
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7040,
+          7840
+        ],
+        "expired": [
+          8640,
+          9440
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "653254 DurationIndex 31 = 8000 ms (SpellDuration.dbc, $d): the aura set on the dummy by the caster is present when read 7040..7840 ms after the phase start and gone 8640..9440 ms after it; uncast control 0.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "learn": [
+        547209
+      ],
+      "after_trigger_auras": [
+        [
+          653254,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 805303,
+      "name": "Emergency Circumvented (Med Pack ticks may critically strike: 6 of 6 ticks with forced crits)",
+      "kind": "metric_delta",
+      "variant": "medpack_crit",
+      "label_suffix": "medpack_crit",
+      "quote": "Increases the critical strike chance of Emergency Heal by $s1% and allows the periodic healing done by Med Pack to critically strike.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 502536,
+        "target": "ally",
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          10000
+        ]
+      },
+      "expected_source": "Med Pack 502536 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, amplitude 1000 ms, duration index 32 = 6000 ms: 6 ticks ($d*1000/$T1). BasePoints 199 + 1..4 (DieSides 4) + 2.02244 per level over BaseLevel 56 (60-56 = 4: +8) = 208..211 per tick, rolled once per aura; the class tuning aura 887016 takes 20% of healing done (X-1: floor(x0.8) per tick, 166..168), no spell power: 6 x 166..168 = 996..1008. The ally starts at 2000 of 10000 health so every tick is effective.",
+      "gate_spell": 805303,
+      "force_crit": "spell",
+      "observe_source": "805303 Effect[1] aura 237 SPELL_AURA_ABILITY_PERIODIC_CRIT, class mask word 2 32768 = Med Pack 502536 (periodic heal, 6 ticks of 1000 ms over DurationIndex 32 = 6000 ms): with forced spell crits every tick is critical after the learn (6), none before (0)."
     }
   ],
   "player_observations": [],
