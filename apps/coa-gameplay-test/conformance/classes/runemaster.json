@@ -15128,6 +15128,113 @@
       "learn": [
         653272
       ]
+    },
+    {
+      "spell": 653210,
+      "name": "Firebrand (explodes when it expires, one stack)",
+      "kind": "metric_delta",
+      "variant": "one_stack",
+      "label_suffix": "one_stack",
+      "quote": "When this effect expires, it explodes, dealing ${$m1+$AP*.075+$spfi*.2} Fire damage per stack.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 4538.8,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Firebrand (Spell.dbc): Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 15 + 0.97 per level (58 levels = 56) + die 1 = 72 ($m1), amplitude 3000 ms, DurationIndex 27 = 3000 ms, StackAmount 100, so the single tick is at expiry; spell_bonus_data row 653210 dot_bonus 0.2, ap_dot_bonus 0.075 (tooltip $AP*.075+$spfi*.2); attack power 239 (AP term int 17) and 20000 spell power: (72 + 17 + 4000) x 1.11 (class tuning aura 887020 e0, PvE) = 4538.8 per stack (diag p48: 4538 and 9076 for two stacks, one damage event each). 823764 and 984954 on the caster; Firebrand cast directly at the dummy (the engraving proc is claim 135).",
+      "after_at_least": 4535.8,
+      "after_at_most": 4541.8,
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        653210
+      ]
+    },
+    {
+      "spell": 653210,
+      "name": "Firebrand (explodes dealing its damage per stack, two stacks)",
+      "kind": "metric_delta",
+      "variant": "two_stacks",
+      "label_suffix": "two_stacks",
+      "quote": "When this effect expires, it explodes, dealing ${$m1+$AP*.075+$spfi*.2} Fire damage per stack.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy",
+        "periodic": true
+      },
+      "before_expected": 0,
+      "expected": 9077.6,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Firebrand (Spell.dbc): Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 15 + 0.97 per level (58 levels = 56) + die 1 = 72 ($m1), amplitude 3000 ms, DurationIndex 27 = 3000 ms, StackAmount 100, so the single tick is at expiry; spell_bonus_data row 653210 dot_bonus 0.2, ap_dot_bonus 0.075 (tooltip $AP*.075+$spfi*.2); attack power 239 (AP term int 17) and 20000 spell power: (72 + 17 + 4000) x 1.11 (class tuning aura 887020 e0, PvE) = 4538.8 per stack (diag p48: 4538 and 9076 for two stacks, one damage event each). 823764 and 984954 on the caster; Firebrand cast directly at the dummy (the engraving proc is claim 135). A second cast 1700 ms after the first adds a stack (aura_stacks 2): the explosion is twice the single stack.",
+      "after_at_least": 9071.6,
+      "after_at_most": 9083.6,
+      "after_trigger_casts": [
+        {
+          "spell": 653210,
+          "delay_ms": 1700,
+          "target": "dummy"
+        }
+      ],
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        653210
+      ]
     }
   ],
   "player_observations": [],
