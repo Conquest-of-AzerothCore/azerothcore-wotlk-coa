@@ -22086,6 +22086,280 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Fracture 803018 Effect[2] POWER_BURN BasePoints 24 (+1 = 25) and runemaster_fracture_mana_burn (AscensionRunemasterTalentEffects.cpp:115-118) adds 0.35 x attack power: 25 + 0.35 x 239 = 108.65, whole 108 (the effect_value probe reads 108). Spell::EffectPowerBurn (SpellEffects.cpp:2465-2510) subtracts GetSpellCritDamageReduction only from a player (the 97 read on the PvP fixture of lot S was 108 less resilience, gap 8), so the target is the creature 17647 Lordaeron Soldier (unit_class 2, level 60: creature_classlevelstats basemana 2434 x ManaModifier 1). The dummy's mana reads 2434 before and 2434 - 108 = 2326 after the cast, regeneration disabled; Runeshroud 500288 is the form Fracture needs. The read is 300 ms after the cast: the creature regenerates mana in combat (Creature::Regenerate, unit_flags2 REGENERATE_POWER 2048, 17 per 2 s tick), which a diagnostic with waits of 1500 and 3600 ms showed as 2343 and 2360 (+17 and +34), while 300 ms reads exactly 2326."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (the gust reaches an enemy inside 10 yd, not one outside)",
+      "kind": "radius_edge",
+      "variant": "radius",
+      "label_suffix": "radius",
+      "quote": "shifting the wind in a $a1 yd radius,",
+      "gate_spell": 807823,
+      "cast_spell": 807823,
+      "hit_spell": 807823,
+      "hit_metric": "aura",
+      "caster_auras": [
+        500288,
+        823764
+      ],
+      "power": 1000,
+      "radius": 10,
+      "dummy_reach": 1.275,
+      "repeats": 1,
+      "settle_ms": 100,
+      "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, Templar 1161 aggro_redirect edge run 20261112-053731, the same value the Guardian, Knight of Xoroth and Primalist radius entries cite); the judge reads each reach again and refuses a layout that does not bracket the edge. 807823 Effect[0] and [1] TARGET_UNIT_DEST_AREA_ENEMY with SpellRadius 13 = 10 yd. Runeshroud 500288 (the form Whisperwind needs, Stances form 30) and penetration 823764 are held before every cast (ADR 1572). Whisperwind lasts 2000 ms and the cast step waits 1600 ms, so the aura is read 1700 ms after the cast (settle 100 ms)."
+    },
+    {
+      "spell": 802630,
+      "name": "Runic Tattoos: Air (root effects resisted 20% more often)",
+      "kind": "debuff_resist_rate",
+      "variant": "root_resist",
+      "label_suffix": "root_resist",
+      "quote": "and gives you a $s2% chance to resist movement impairing effects.",
+      "mode": "added",
+      "strike_spell": 993738,
+      "base_chance_pct": 3.99,
+      "added_chance_pct": 20,
+      "parts": 16,
+      "observe_source": "802630 Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 7 (MECHANIC_ROOT), BasePoints 19 + 1 = 20 ($s2); Effect[2] the same for MiscValue 11 (snare). Same strike and engine formula as Ranger Dirty Fighter 705044 (Grasping Void 993738, SpellFamilyName 1, no diminishing group): p = 399/10000 = 0.0399, the root resist shares the roll: 0.0399 + 0.20. The tattoo's aura exists only after a real cast of 802630, which a learn does not give: the treatment strikes carry 802630 set on the caster (treatment_auras, ADR 1573), the control strikes run before the learn without it.",
+      "treatment_auras": [
+        [
+          802630,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 807828,
+      "name": "Cinderwake (the Fire Mark lasts 60 sec)",
+      "kind": "metric_delta",
+      "variant": "mark_lasts",
+      "label_suffix": "mark_lasts",
+      "quote": "and marked for $535213d, allowing you to track them on your minimap",
+      "trigger_spell": 535213,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 535213,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 59500,
+      "expiry_wait_ms": 900,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "dummy_distance": 5,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          59300,
+          59950
+        ],
+        "expired": [
+          60100,
+          60900
+        ]
+      },
+      "observe_source": "535213 Fire Mark DurationIndex 3 = 60000 ms ($535213d), Effect[0] aura 68 (SPELL_AURA_MOD_STALKED, the tracked mark), Dispel 1, RangeIndex 4. The persistent area 808023 refreshes the mark every 2000 ms, so the mark is cast directly at the dummy once (no Cinderwake area, no refresh): the aura of the caster on the dummy reads 0 before, 1 at 59.5 s and 0 at 60.4 s after the cast (the end, 60000 ms after the cast, lies between the two reads in game time). The cast needs a stealthed caster (SPELL_FAILED_ONLY_STEALTHED, reason 95 on the first prove), so Runeshroud 500288 is set on the caster with penetration 823764. The mark needs a combo point on its target (SpellInfo::NeedsComboPoints, AttributesEx 1053728 carries a finishing move flag; reason 78 NO_COMBO_POINTS on the second prove), so the caster first casts Seal Fate 14189 at the dummy (Effect[0] 80 ADD_COMBO_POINTS on TARGET_UNIT_TARGET_ENEMY, no cost, range index 13), a precondition fixture. The setup cast breaks the stealth the mark needs (reason 95 on the third prove), so Runeshroud is set again right after it (after_setup_auras).",
+      "setup_casts": [
+        14189
+      ],
+      "setup_target": "dummy",
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            500288,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "target_entry": 26222,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "forced_roll": 653216,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "spell": 653214,
+      "name": "Water Engraving (the drain restores 2% of the maximum mana)",
+      "variant": "restore_amount",
+      "label_suffix": "restore_amount",
+      "quote": "drain up to $653261s1% of your maximum mana from the target, restoring the amount drained",
+      "measure_actor": "caster",
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 653261,
+        "target": "caster",
+        "power": 0
+      },
+      "before_expected": 0,
+      "expected": 52,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "observe_source": "653261 Effect[0] SPELL_EFFECT_POWER_DRAIN, BasePoints 1 + 1 = 2 ($s1); spell_ascension_runemaster_water_engraving::Drain takes min(2% of the caster's maximum mana, the target's mana) from the target and energizes the caster by the amount drained (EnergizeBySpell 653261). The caster's maximum mana at level 60 is 2625 (the reference pool of the Replenishment tick entry), 2% of it is 52.5, whole 52. The target is Twilight Cryomancer 26222 (6229 mana, far above the amount), the equip aura 653214 is the fixture the weapon enchant would grant and the roll of its proc 653216 is forced (the 30% is the proc_rate claim), one landed Elemental Burst 802202 is the source: the caster's energize total of 653261 reads 0 before and the drained amount after."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "target_entry": 26222,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "forced_roll": 653216,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "spell": 653214,
+      "name": "Water Engraving (the drain takes 2% of the caster's maximum mana from the target)",
+      "variant": "drain_amount",
+      "label_suffix": "drain_amount",
+      "quote": "drain up to $653261s1% of your maximum mana from the target",
+      "measure_actor": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "dummy_power_after_trigger": {
+        "power": 0,
+        "value": 6229,
+        "after_ms": 0
+      },
+      "before_expected": 6229,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "observe_source": "Same source as restore_amount, read on the dummy. The target's mana is set to 6229 (Twilight Cryomancer 26222 maximum) at the cast and reads 6229 in the uncast before phase; one landed Elemental Burst 802202 drains 2% of 2625 = 52, so the target reads 6177 after the drain plus the creature's own regeneration of the wait (one 17 point tick measured in both runs, one or two ticks allowed: after between 6177 and 6177 + 2 x 17 = 6211). A drain of 0 reads 6246, of 35 reads 6211 at the edge. The restore_amount entry reads the exact 52 on the caster from the same drain (the amount the script drained is the amount it restores).",
+      "expected": 6177,
+      "after_at_least": 6177,
+      "after_at_most": 6211
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500639,
+      "name": "Palm Sigil: Water (the next direct Magic hit drains 50% of its damage as mana)",
+      "variant": "drain_half",
+      "label_suffix": "drain_half",
+      "quote": "causing your next instance of direct Magic damage within $d to drain the target's mana equal to $s1% of the damage dealt.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "target_entry": 26222,
+      "cast_power": 1480,
+      "measure_actor": "dummy",
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "dummy_distance": 10,
+      "dummy_power_after_trigger": {
+        "power": 0,
+        "value": 6229,
+        "after_ms": 0
+      },
+      "before_expected": 6229,
+      "expected": 4364,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "observe_source": "500639 Effect[0] aura 354 (BasePoints 49 + 1 = 50, $s1) with the helper 807818 (Effect[0] SPELL_EFFECT_POWER_DRAIN, MiscValue 0 mana); aura_ascension_damage_palm_sigil casts 807818 with base points 0 = 50% of the landed direct Magic damage (AscensionRunemasterSecondary.cpp Proc) on the target. The sigil is cast for real (setup cast, marker 808089 and penetration 823764 on the caster) in the after phase only; Elemental Burst 502838 then lands on Twilight Cryomancer 26222 (a creature, so no resilience term: Unit::GetCombatRatingReduction is 0 for a non-player target, M-6-3), whose mana is set to 6229 at each cast. Without the sigil the target keeps 6229. With it the target lost 1865 and 1867 in the two proving runs while the same hit took 3730 and 3735 health from the dummy (read on the dummy in the probe, ratio 0.5 to within the integer rounding of the drain), so after the hit the mana reads 6229 - 1865 = 4364. The hit varies by a die of about 5 points between casts (3730 and 3735 read, 3726 to 3740 allowed), so the drain reads 1863 to 1870 and the mana after it 4359 to 4366; the window to 4400 admits up to two 17 point regeneration ticks of the creature. A drain of 25% reads about 5297, of 100% about 2499: both outside.",
+      "setup_casts": [
+        500639
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "after_at_least": 4359,
+      "after_at_most": 4400
     }
   ],
   "player_observations": [],
