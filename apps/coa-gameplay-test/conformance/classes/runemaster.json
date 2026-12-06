@@ -1474,6 +1474,468 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "807822 AuraInterruptFlags 4718592 (damage bits), Spell.dbc: with Cryobrand cast on the dummy (aura 1, read before) a Primordial Blast 800732 landing on it removes the aura (0)."
+    },
+    {
+      "spell": 500288,
+      "name": "Runeshroud (cannot be used in combat)",
+      "kind": "cast_condition",
+      "variant": "out_of_combat",
+      "quote": "Cannot be used while in combat.",
+      "condition": "out_of_combat",
+      "blocked_result": 1,
+      "observe_source": "500288 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (0x10000000, Spell.dbc): cast_condition out_of_combat casts it out of combat (cast_failure 0), engages the dummy and attempts it again expecting SPELL_FAILED_AFFECTING_COMBAT (1)."
+    },
+    {
+      "spell": 705563,
+      "name": "Shroudwalker (Warpdagger has no cooldown inside Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "no_cooldown",
+      "label_suffix": "no_cooldown",
+      "quote": "Your Warpdagger now incurs no cooldown if used while your Runeshroud is active.",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500287
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warpdagger 500287 RecoveryTime 30000 ms; Shroudwalker 705563 is learned before one Warpdagger cast (AscensionRunemasterTravel.cpp:249-253 removes the cooldown when Shroudwalker and Runeshroud are on the caster). cooldown_ms of 500287 is read 500 ms after the cast: 0 inside Runeshroud, about 29500 (+-1500) without it (control). Warp ready 500289 on the caster confirms the cast went through. A second cast would be the reactivation, so each arm casts once."
+    },
+    {
+      "spell": 705563,
+      "name": "Shroudwalker (control: Warpdagger keeps its cooldown outside Runeshroud)",
+      "kind": "metric_delta",
+      "variant": "cooldown_outside",
+      "label_suffix": "cooldown_outside",
+      "quote": "Your Warpdagger now incurs no cooldown if used while your Runeshroud is active.",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500287
+      },
+      "before_expected": 0,
+      "expected": 29500,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warpdagger 500287 RecoveryTime 30000 ms; Shroudwalker 705563 is learned before one Warpdagger cast (AscensionRunemasterTravel.cpp:249-253 removes the cooldown when Shroudwalker and Runeshroud are on the caster). cooldown_ms of 500287 is read 500 ms after the cast: 0 inside Runeshroud, about 29500 (+-1500) without it (control). Warp ready 500289 on the caster confirms the cast went through. A second cast would be the reactivation, so each arm casts once."
+    },
+    {
+      "spell": 500288,
+      "name": "Runeshroud (Warpdagger has no cooldown while active, with Shroudwalker)",
+      "kind": "metric_delta",
+      "variant": "no_cooldown_shroudwalker",
+      "label_suffix": "no_cooldown_shroudwalker",
+      "quote": "$?s705563[ While active, Warpdagger has no cooldown.][]",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500287
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warpdagger 500287 RecoveryTime 30000 ms; Shroudwalker 705563 is learned before one Warpdagger cast (AscensionRunemasterTravel.cpp:249-253 removes the cooldown when Shroudwalker and Runeshroud are on the caster). cooldown_ms of 500287 is read 500 ms after the cast: 0 inside Runeshroud, about 29500 (+-1500) without it (control). Warp ready 500289 on the caster confirms the cast went through. A second cast would be the reactivation, so each arm casts once."
+    },
+    {
+      "spell": 500288,
+      "name": "Runeshroud (control: no Runeshroud, Warpdagger keeps its cooldown)",
+      "kind": "metric_delta",
+      "variant": "cooldown_outside_shroudwalker",
+      "label_suffix": "cooldown_outside_shroudwalker",
+      "quote": "$?s705563[ While active, Warpdagger has no cooldown.][]",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500287
+      },
+      "before_expected": 0,
+      "expected": 29500,
+      "tolerance": 1500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Warpdagger 500287 RecoveryTime 30000 ms; Shroudwalker 705563 is learned before one Warpdagger cast (AscensionRunemasterTravel.cpp:249-253 removes the cooldown when Shroudwalker and Runeshroud are on the caster). cooldown_ms of 500287 is read 500 ms after the cast: 0 inside Runeshroud, about 29500 (+-1500) without it (control). Warp ready 500289 on the caster confirms the cast went through. A second cast would be the reactivation, so each arm casts once."
+    },
+    {
+      "spell": 500250,
+      "name": "Ley Walker (casting Warpdagger removes root)",
+      "kind": "metric_delta",
+      "variant": "removes_root",
+      "label_suffix": "removes_root",
+      "quote": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+      "trigger_spell": 500287,
+      "gate_spell": 500250,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 122
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 122 (root fixture) on the caster, Warpdagger is cast once with 500250 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
+    },
+    {
+      "spell": 500250,
+      "name": "Ley Walker (control: without it the root stays)",
+      "kind": "metric_delta",
+      "variant": "removes_root_control",
+      "label_suffix": "removes_root_control",
+      "quote": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          122,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 122
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 122 (root fixture) on the caster, Warpdagger is cast once with 705563 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
+    },
+    {
+      "spell": 500250,
+      "name": "Ley Walker (casting Warpdagger removes snare)",
+      "kind": "metric_delta",
+      "variant": "removes_snare",
+      "label_suffix": "removes_snare",
+      "quote": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+      "trigger_spell": 500287,
+      "gate_spell": 500250,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          116,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 116 (snare fixture) on the caster, Warpdagger is cast once with 500250 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
+    },
+    {
+      "spell": 500250,
+      "name": "Ley Walker (control: without it the snare stays)",
+      "kind": "metric_delta",
+      "variant": "removes_snare_control",
+      "label_suffix": "removes_snare_control",
+      "quote": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
+      "trigger_spell": 500287,
+      "gate_spell": 705563,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          116,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 500289
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Confirms the Warpdagger cast started its travel (Warp ready 500289 on the caster)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 116
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Ley Walker 500250 (aura 42 trigger 503734). With 116 (snare fixture) on the caster, Warpdagger is cast once with 705563 known: with Ley Walker the aura is gone (0), the control with Shroudwalker 705563 instead keeps it (1). Warp ready 500289 confirms the cast."
     }
   ],
   "player_observations": [],
