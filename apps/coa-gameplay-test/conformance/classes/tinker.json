@@ -18125,6 +18125,499 @@
       "quote": "Electrify an allies' body, increasing their haste by $s1%",
       "kind": "metric_delta",
       "label_suffix": "ally_spell_haste"
+    },
+    {
+      "spell": 707265,
+      "name": "Frozen Bomb Launcher (Sentry Turret damage slows the enemy by 10%)",
+      "variant": "turret_slow",
+      "trigger_spell": 500549,
+      "gate_spell": 707265,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1428571429,
+      "expected": 1.0285714286,
+      "tolerance": 0.001,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "707266 Freeze Bomb Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -11 + 1 = -10 ($707266s1 = 10; Spell.dbc 4e4ed9ba), cast by the Sentry Turret (50046) when its damage lands once 707265 (Effect[0] ASCENSION_APPLY_AURA_TO_SUMMONS) is learned: the dummy run speed rate reads 1.142857 with the turret up and no Scrap Shot cast (control) and, 3500 ms after one Scrap Shot at it, 1.142857 x 0.9 = 1.028571 with it.",
+      "quote": "Damage dealt by your Sentry Turrets will now slow enemy movement speed by $707266s1% for $707266d,",
+      "kind": "metric_delta",
+      "label_suffix": "turret_slow"
+    },
+    {
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "tolerance": 0.001,
+      "wait_ms": 3000,
+      "expire_ms": 30500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "spell": 560774,
+      "name": "Build: Battery Recharge Station (Depleting Battery: movement speed +10%)",
+      "variant": "depleting_speed",
+      "expected": 1.1,
+      "observe_source": "560774 Depleting Battery Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 9 + 1 = 10 ($s1; Spell.dbc 4e4ed9ba) applied to party members around the station: the ally 3 yd from the station reads run_speed_rate 1.0 before the station is built (control) and 1.1 3000 ms after the cast.",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "kind": "metric_delta",
+      "label_suffix": "depleting_speed"
+    },
+    {
+      "spell": 705786,
+      "name": "Junker (the pet attack power +5%)",
+      "variant": "pet_ap",
+      "trigger_spell": 500549,
+      "gate_spell": 705786,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "owned_scrapmaw",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 121,
+      "expected": 127.05,
+      "tolerance": 1,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "observe_source": "705787 Junker Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT BasePoints 4 + 1 = 5 ($705787s1; Spell.dbc 4e4ed9ba) cast by the Scrapmaw (50048) on itself after each Scrap Shot once 705786 is learned: the pet attack power read before (no Scrap Shot) and 3000 ms after one Scrap Shot.",
+      "quote": "Casting Spanner Smash and Scrap Shot now increases your pet's attack power by $705787s1% for $705787d,",
+      "kind": "metric_delta",
+      "label_suffix": "pet_ap"
+    },
+    {
+      "spell": 547209,
+      "name": "Bomb Toss (the armor cut lasts 15 sec) (still there at 14100 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "bomb_armor_held",
+      "label_suffix": "bomb_armor_held",
+      "quote": "and reducing their armor by $572053s1% for $572053d,",
+      "trigger_spell": 547209,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572053,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14924,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          14924,
+          15024
+        ]
+      },
+      "apply_stamp": {
+        "aura": 572053,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          13500,
+          14850
+        ],
+        "source": "572053 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $572053d): the armor cut is applied by the Bomb Toss missile; the dummy carries 572053 when read 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it; uncast control 0. The reading lies 14100 ms after the stamped apply: a held reading from 13500 ms excludes 13500 ms, 10% off"
+      },
+      "observe_source": "572053 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $572053d): the armor cut is applied by the Bomb Toss missile; the dummy carries 572053 when read 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it; uncast control 0.",
+      "dummy_distance": 10,
+      "cast_power": 1740
+    },
+    {
+      "spell": 547209,
+      "name": "Bomb Toss (the armor cut lasts 15 sec) (gone at 15900 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "bomb_armor_gone",
+      "label_suffix": "bomb_armor_gone",
+      "quote": "and reducing their armor by $572053s1% for $572053d,",
+      "trigger_spell": 547209,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572053,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 16724,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          16724,
+          16824
+        ]
+      },
+      "apply_stamp": {
+        "aura": 572053,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          15150,
+          16500
+        ],
+        "source": "572053 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $572053d): the armor cut is applied by the Bomb Toss missile; the dummy carries 572053 when read 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it; uncast control 0. The reading lies 15900 ms after the stamped apply: a gone reading up to 16500 ms excludes 16500 ms, 10% off"
+      },
+      "observe_source": "572053 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $572053d): the armor cut is applied by the Bomb Toss missile; the dummy carries 572053 when read 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it; uncast control 0.",
+      "dummy_distance": 10,
+      "cast_power": 1740
+    },
+    {
+      "spell": 560774,
+      "name": "Build: Battery Recharge Station (Depleting Battery lasts 30 sec) (still there at 28200 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "depleting_held",
+      "label_suffix": "depleting_held",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 560774
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 30200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          30200,
+          30300
+        ]
+      },
+      "apply_stamp": {
+        "aura": 560774,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          27000,
+          29700
+        ],
+        "source": "560774 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $560774d): the station casts it on the ally on its update tick; the ally carries 560774 0.94 x 30 s after the stamped apply and not 1.06 x 30 s after it. The reading lies 28200 ms after the stamped apply: a held reading from 27000 ms excludes 27000 ms, 10% off"
+      },
+      "observe_source": "560774 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $560774d): the station casts it on the ally on its update tick; the ally carries 560774 0.94 x 30 s after the stamped apply and not 1.06 x 30 s after it.",
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 560774,
+      "name": "Build: Battery Recharge Station (Depleting Battery lasts 30 sec) (gone at 31800 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "depleting_gone",
+      "label_suffix": "depleting_gone",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 560774
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 33800,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          33800,
+          33900
+        ]
+      },
+      "apply_stamp": {
+        "aura": 560774,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          30300,
+          33000
+        ],
+        "source": "560774 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $560774d): the station casts it on the ally on its update tick; the ally carries 560774 0.94 x 30 s after the stamped apply and not 1.06 x 30 s after it. The reading lies 31800 ms after the stamped apply: a gone reading up to 33000 ms excludes 33000 ms, 10% off"
+      },
+      "observe_source": "560774 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $560774d): the station casts it on the ally on its update tick; the ally carries 560774 0.94 x 30 s after the stamped apply and not 1.06 x 30 s after it.",
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 705786,
+      "name": "Junker (the pet attack power bonus lasts 15 sec) (still there at 14100 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "junker_held",
+      "label_suffix": "junker_held",
+      "quote": "Casting Spanner Smash and Scrap Shot now increases your pet's attack power by $705787s1% for $705787d,",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "owned_scrapmaw",
+      "metric": "aura",
+      "fields": {
+        "spell": 705787
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 16100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          16200,
+          16300
+        ]
+      },
+      "apply_stamp": {
+        "aura": 705787,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          13500,
+          14850
+        ],
+        "source": "705787 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $705787d): the Scrapmaw casts 705787 on itself after a Scrap Shot once 705786 is learned; it carries 705787 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it. The reading lies 14100 ms after the stamped apply: a held reading from 13500 ms excludes 13500 ms, 10% off"
+      },
+      "observe_source": "705787 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $705787d): the Scrapmaw casts 705787 on itself after a Scrap Shot once 705786 is learned; it carries 705787 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "gate_spell": 705786,
+      "cast_in_before": false,
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      }
+    },
+    {
+      "spell": 705786,
+      "name": "Junker (the pet attack power bonus lasts 15 sec) (gone at 15900 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "junker_gone",
+      "label_suffix": "junker_gone",
+      "quote": "Casting Spanner Smash and Scrap Shot now increases your pet's attack power by $705787s1% for $705787d,",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "owned_scrapmaw",
+      "metric": "aura",
+      "fields": {
+        "spell": 705787
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 17900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          18000,
+          18100
+        ]
+      },
+      "apply_stamp": {
+        "aura": 705787,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          15150,
+          16500
+        ],
+        "source": "705787 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $705787d): the Scrapmaw casts 705787 on itself after a Scrap Shot once 705786 is learned; it carries 705787 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it. The reading lies 15900 ms after the stamped apply: a gone reading up to 16500 ms excludes 16500 ms, 10% off"
+      },
+      "observe_source": "705787 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $705787d): the Scrapmaw casts 705787 on itself after a Scrap Shot once 705786 is learned; it carries 705787 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "gate_spell": 705786,
+      "cast_in_before": false,
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      }
     }
   ],
   "player_observations": [],
