@@ -12067,6 +12067,88 @@
         ]
       ],
       "observe_source": "Earth, Wind, and Fire 706531 Effect[0] PROC_TRIGGER_SPELL 707458 (ProcFlags 0, no proc entry); the effect is the Runic Explosion spell script spell_ascension_runemaster_earth_wind_and_fire (AscensionRunemasterTalentEffects.cpp CountStruckEnemy): the fifth distinct enemy hit by one Runic Explosion 712324 casts Wild Steam 803737 on the caster while 706531 is held. Runic Explosion is cast directly at the dummy (the Marked: Runic Brand explosion is not the subject), radius 8 yd around its target (runemaster-earth-wind-and-fire regression); the enemies stand 3 to 7 yd from the caster, all within 4 yd of the dummy. Four enemies (the dummy and three copies): no Wild Steam before or after the learn."
+    },
+    {
+      "spell": 520917,
+      "name": "Stone Savant (a critical Weapon Engraving: Earth hit during Earthen Fists grants the extra attacks)",
+      "kind": "metric_delta",
+      "variant": "crit_grant",
+      "label_suffix": "crit_grant",
+      "quote": "critical strikes with Weapon Engraving: Earth now causes you to strike twice with your next auto attack.",
+      "trigger_spell": 653272,
+      "gate_spell": 520917,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520934
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          806982,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Stone Savant 520917 Effect[0] PROC_TRIGGER_SPELL 520934 (ADD_EXTRA_ATTACKS, BasePoints 1 + DieSides 1); spell_proc 520917: family 38 mask1 0x20000 = Weapon Engraving: Earth damage 653272, ProcFlags 0x10000 (magic class damage done), HitMask 2 (critical), caster aura 806982 gate (rev spell_proc, runemaster-stone-savant regression). 653272 is cast directly at the dummy with a forced spell critical (the engraving proc 653221 is not the subject), Earthen Fists 806982 held as a phase aura. Without the talent the critical hit grants nothing (0); with it the extra-attack spell 520934 is cast once."
+    },
+    {
+      "spell": 520917,
+      "name": "Stone Savant (no extra attacks without Earthen Fists)",
+      "kind": "metric_delta",
+      "variant": "no_fists",
+      "label_suffix": "no_fists",
+      "quote": "critical strikes with Weapon Engraving: Earth now causes you to strike twice with your next auto attack.",
+      "trigger_spell": 653272,
+      "gate_spell": 520917,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520934
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Stone Savant 520917 Effect[0] PROC_TRIGGER_SPELL 520934 (ADD_EXTRA_ATTACKS, BasePoints 1 + DieSides 1); spell_proc 520917: family 38 mask1 0x20000 = Weapon Engraving: Earth damage 653272, ProcFlags 0x10000 (magic class damage done), HitMask 2 (critical), caster aura 806982 gate (rev spell_proc, runemaster-stone-savant regression). 653272 is cast directly at the dummy with a forced spell critical (the engraving proc 653221 is not the subject), Earthen Fists 806982 held as a phase aura. Earthen Fists is not held: the critical hit grants nothing before or after the learn."
     }
   ],
   "player_observations": [],
