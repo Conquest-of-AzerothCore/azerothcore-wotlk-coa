@@ -294,6 +294,32 @@ map 1 (-6524.53, -3824.85, -63.3) a collision holds the dummy at 3.51 yd for eve
 not computed: prove a new one with a diagnostic run that reads the dummy's distance and the casts' line_of_sight).
 That spot is under water, so the class file's `cast_auras` sets Water Breathing 7178 before each cast.
 
+## Auras a cast fixture brings (`cast_auras` `model_auras`, ADR 1606)
+
+A class-file `cast_auras` entry may add `"model_auras": [spell, ...]` (distinct positive ids, none of them in
+`known_auras`): auras that its fixture brings on the caster and that change the hit, for example a form's helper aura
+that a script adds when the fixture aura lands. Every hit part of that rank reads each one (`aura`, label
+`cast_aura <spell>`) right after the first cast's fixture and before that cast; the reference model includes them, and
+`compare` adds each aura whose read is above 0 to the measured model, as it does for a `known_aura` read at the
+scenario start. Ranks without the key are unchanged.
+
+Tinker: Mechsuit: Laser Beam 807291 sets Scrap 801816 x100 and the suit aura 801384 before each cast; applying 801384
+runs the class `Refresh`, which adds the helper 801385 at once (Effect[2] aura 79 MOD_DAMAGE_PERCENT_DONE +10%), so the
+hit model reads and applies it (239.20 against 217.52 without it).
+
+## A target creature entry for a hit scenario (`hit_target_entry`, ADR 1607)
+
+A class file may list `hit_target_entry` entries `{"spell": <max rank>, "entry": <creature_template entry>,
+"reason": ...}` for a hostile rank: every hit part of that rank summons the dummy with that creature entry instead of
+the stock entry 36, with the same level, health, distance and stationary flag. The expectation carries
+`hit_target_entry`, the measured model builds its target profile with that entry (the armor and level are still the
+measured ones) and the hit rule names the entry. Ranks without an entry are unchanged; a listed heal rank, a second
+entry for one rank, a missing reason or an entry that is not a positive integer is refused.
+
+Tinker: Spanner Smash 805656 is listed with entry 6 (Kobold Vermin, Humanoid). The stock dummy 36 is Mechanical and
+every Smash on it is a critical hit, so the non-critical mean could not be read there; on entry 6 two runs read 284.46
+and 283.07 (41 hits each) against a model of 283.95, `ok`.
+
 ## Learned weapon parts (`learned_hits`, ADR 0172)
 
 A school hit whose weapon percent effect resolves to 0 until another spell is known ("plus an additional

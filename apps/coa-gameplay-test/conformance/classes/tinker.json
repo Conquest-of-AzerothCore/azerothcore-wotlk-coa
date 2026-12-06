@@ -21335,8 +21335,8 @@
         ]
       ],
       "expected": 5,
-      "wait_ms": 4000,
-      "observe_source": "653247 StackAmount 5 ($653247u), DurationIndex 28 = 5000 ms, no refresh on later applications: after the first Auto Shot (augmentation on the gun) the mark is set to 4 stacks (after_trigger_auras), the next Auto Shots add up to 5 and no more (4+2 = 6 capped), and 4 in the control phase without the augmentation.",
+      "wait_ms": 3300,
+      "observe_source": "653247 StackAmount 5 ($653247u), DurationIndex 28 = 5000 ms, no refresh on later applications: after the first Auto Shot (augmentation on the gun) the mark is set to 4 stacks (after_trigger_auras), the next Auto Shots add up to 5 and no more (4+2 = 6 capped), and 4 in the control phase without the augmentation. Read 3300 ms after the setup: the mark of the Auto Shot left firing from the first phase lands at a shifting time and the fixture keeps its 5000 ms duration, so a read at 4000 ms came within 70 ms of its expiry (a read at 4100 ms measured 0); 3300 ms still holds two applications after the fixture (4+2 = 6 capped) and leaves at least 480 ms of mark.",
       "after_trigger_auras": [
         [
           653247,
@@ -27222,6 +27222,101 @@
       "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at level 60 (scalingbp 0.98743) and ranged attack power 2236 reads int(80 x 0.98743 + 0.08 x 2236) = 257; 887016 multiplies the aura amount by 0.8 against the level 60 dummy (creature-credited read, spell_damage_done 653247 at base 1000 = 800): int(257 x 0.8) = 205."
     },
     {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 300,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653247,
+        "effect": 2,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation (the mark explosion amount is 33 at ranged attack power 115, level 30)",
+      "variant": "tracer_amount_level30",
+      "label_suffix": "tracer_amount_level30",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 33,
+      "wait_ms": 3200,
+      "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the caster is set to level 30 for the treatment phase after equipping (phase_caster_level [60, 30], as lane F5 step 0; caster_level spawns at 30 and the class gear refuses to equip there; the quote's $<scalingbp> is the level curve, G-32, s(30) = 0.33972, Spell.dbc 4e4ed9ba, class ADR 0008); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at ranged attack power 115 (115 at level 30 with the class gear, lane F5 step 0) reads int(80 x 0.33972 + 0.08 x 115) = 36; 887016 multiplies the aura amount by 0.92 at level 30 (spell_damage_done 653247 at base 1000 = 920, lane F5 step 0): int(36 x 0.92) = 33. Before F-tk-6 the curve was applied twice (lane F5 step 0 read 11). Control phase at level 60 without Tracer: 0.",
+      "phase_caster_level": [
+        60,
+        30
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "quote": "After the duration they explode for ${$653247m3*$<scalingbp>+$RAP*0.08+$spfi*.15} Fire damage, increased based on stacks.",
+      "gate_spell": 653245,
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 300,
+      "measure_actor": "dummy",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653247,
+        "effect": 2,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation (the mark explosion amount is 106 at ranged attack power 1115, level 30)",
+      "variant": "tracer_amount_level30_rap",
+      "label_suffix": "tracer_amount_level30_rap",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expected": 106,
+      "wait_ms": 3200,
+      "observe_source": "653247 Effect[2] PERIODIC_DAMAGE BasePoints 79, DieSides 1, RealPointsPerLevel 0 ($653247m3 = 80); the caster is set to level 30 for the treatment phase after equipping (phase_caster_level [60, 30], as lane F5 step 0; caster_level spawns at 30 and the class gear refuses to equip there; the quote's $<scalingbp> is the level curve, G-32, s(30) = 0.33972, Spell.dbc 4e4ed9ba, class ADR 0008); the tooltip ${$653247m3*$<scalingbp>+$RAP*0.08} at ranged attack power 1115 (115 at level 30 with the class gear, lane F5 step 0, plus 1000 by player_ranged_attack_power) reads int(80 x 0.33972 + 0.08 x 1115) = 116; 887016 multiplies the aura amount by 0.92 at level 30 (spell_damage_done 653247 at base 1000 = 920, lane F5 step 0): int(116 x 0.92) = 106. Before F-tk-6 the curve was applied twice (lane F5 step 0 read 35). Control phase at level 60 without Tracer: 0.",
+      "player_ranged_attack_power": 1000,
+      "phase_caster_level": [
+        60,
+        30
+      ]
+    },
+    {
       "spell": 805314,
       "name": "Rocket Engineering rank (the Tracer mark lasts 12 sec: 5 sec and 7 sec more) (still there at 11280 ms after it is applied)",
       "kind": "metric_delta",
@@ -28543,6 +28638,71 @@
       "variant": "z15_lasts",
       "label_suffix": "z15_lasts",
       "observe_source": "524979 learned between the phases; the caster auto-attacks the dummy (the turret shoots Sentry Shot 706689 at the caster's focus every 2000 ms, AscensionTinkerSummons.cpp:473-503) for 24 x 2500 ms per phase. The turret 50046 is summoned before the first phase and bound as owned_turret; each phase clears 573269 on it. Control: no application. Treatment: right after the swings the turret is pacified (Pacified 7056, SPELL_AURA_MOD_PACIFY, which UpdateTurret obeys, AscensionTinkerSummons.cpp:490-493), so the last 30% roll's application is followed by its expiry within the 10000 ms wait; the timeline stamps every application and the removal by AURA_REMOVE_BY_EXPIRE (natural expiries inside the window too), each 8000 ms after the last application before it."
+    },
+    {
+      "spell": 807499,
+      "kind": "metric_delta",
+      "name": "Combat Crafter (each Scrap grant in the Mechsuit adds exactly 5 Scrap)",
+      "variant": "scrap_grant",
+      "label_suffix": "scrap_grant",
+      "quote": "chance to grant you $707579q1",
+      "trigger_spell": 706689,
+      "target": "dummy",
+      "attack_swings": 6,
+      "measure_actor": "caster",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 707579
+      },
+      "phase_auras": [
+        [
+          706692,
+          0,
+          "owned_turret",
+          "caster"
+        ],
+        [
+          706692,
+          1,
+          "owned_turret",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          80,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 1000,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "aura_timeline": {
+        "aura": 801816,
+        "holder": "caster",
+        "judge": "gain",
+        "amount": 5,
+        "ignore_steps": [
+          -1
+        ],
+        "source": "$707579q1: 707579 Effect[0] 175 SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS, EffectTriggerSpell 801816 Scrap, MiscValue 5 (Spell.dbc 4e4ed9ba); the suit 801384 Effect[2] (aura 23, amplitude 200) removes 1 Scrap per tick (the -1 steps, ignored). Scrap starts at 80 so no grant meets the 100 cap and the drain cannot empty it in the 15500 ms phase; with Molten Grenade Turret 706692 the turret makes about 2.4 damage events a second, each a 20% roll ($h, 807499 ProcChance 20): 36 rolls without a grant is 0.8^36 = 3.2e-4 per run"
+      },
+      "observe_source": "807499 learned between the phases; the caster wears the Mechsuit aura 801384 (DeviceEvent rolls 807499 only while it is on, AscensionTinkerEvents.cpp:40) with Scrap 801816 set to 80, and auto-attacks the dummy so the bound Sentry Turret 50046 (Build: Sentry Turret 500239) shoots it; each phase sets Molten Grenade Turret 706692 on the turret afresh (a hit plus three 500 ms ticks per shot, each a turret damage event). Control: no cast of the grant 707579. Treatment: the timeline records every Scrap stack change on the caster with the count before and after; each step other than the suit drain's -1 is exactly +5 (the grant 707579 casts Generate Scrap with MiscValue 5)."
     },
     {
       "spell": 806157,
@@ -32357,6 +32517,71 @@
       "quote": "Casting Sticky Bomb now causes your Sentry Turret to fire a rocket cluster on its next attack, causing ${$706696m1+$706696ppl1} Fire damage to enemies within $706696a1 yds of the target."
     },
     {
+      "spell": 706695,
+      "name": "Rocket Bombardment (the rocket cluster 706696 strikes within 5 yd of its target)",
+      "kind": "metric_delta",
+      "variant": "cluster_radius",
+      "label_suffix": "cluster_radius",
+      "quote": "to enemies within $706696a1 yds of the target.",
+      "trigger_spell": 502564,
+      "gate_spell": 706695,
+      "target": "dummy",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706696,
+        "caster_entry": 50046,
+        "target": "dummy",
+        "periodic": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          706698,
+          0,
+          "owned_turret",
+          "caster"
+        ]
+      ],
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "dummy_distance": 15,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "area_dummies": {
+        "edge": {
+          "radius": 5,
+          "reach": 1.275,
+          "center": "dummy",
+          "leeway": false,
+          "source": "706696 EffectRadiusIndex[0] 8 = SpellRadius 8, 5 yd ($706696a1); TargetA 16 (TARGET_UNIT_DEST_AREA_ENEMY), cast by the turret at the unit its damage event struck (AscensionTinkerEvents.cpp:63-66)",
+          "reach_source": "creature_template_model 36 -> display 367, creature_model_info CombatReach 1.275; the turret is player-controlled (AscensionTinkerSummons.cpp:321-324), so Spell.cpp:9497-9501 adds the target's reach"
+        }
+      },
+      "observe_source": "The Sentry Turret 50046 (Build: Sentry Turret 500239) is summoned once before the first phase and bound as owned_turret (500239 is a toggle: a second cast retires the turret, so a setup cast in both phases left the after phase without one, lane T7 probe d0); each phase clears Rocket Bombardment 706698 on it. Sticky Bomb 502564 at the dummy sets the turret's focus; with 706695 learned it also puts 706698 on the turret (AscensionTinkerAbilities.cpp:185-191), and the turret's next damage event casts the cluster 706696 at the unit it struck (AscensionTinkerEvents.cpp:63-66). Control (706695 unknown): no 706696 hit on the dummy. Treatment: at least one hit on the dummy, area1 (90% of 6.275 yd beyond the dummy) struck and area2 (110%) never. Sticky Bomb's inner Resourceful Tech 560790 cast is refused with SPELL_FAILED_DONT_REPORT 27 in the harness (as for the Sticky Bomb entries of 807635), so that refusal does not void the trial."
+    },
+    {
       "spell": 805519,
       "kind": "hit_ratio",
       "variant": "summon_hit",
@@ -33256,7 +33481,10 @@
         ],
         801384
       ],
-      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350)"
+      "reason": "Mechsuit-only (AscensionTinkerAbilities.cpp:86-88, CasterAuraSpell 801384); Scrap at 100 so the 500 ms refresh does not eject (AscensionTinker.cpp:349-350); the suit aura adds its helper 801385 at once (Refresh on applying 801384, AscensionTinkerAuras.cpp:45-46, AscensionTinker.cpp:328): Effect[2] aura 79 MOD_DAMAGE_PERCENT_DONE +10%, read right before the first cast and modelled (402-suit-bonus.md)",
+      "model_auras": [
+        801385
+      ]
     },
     {
       "spell": 572888,
@@ -35420,5 +35648,12 @@
   ],
   "unresisted_rank_hits": [
     572888
+  ],
+  "hit_target_entry": [
+    {
+      "spell": 805656,
+      "entry": 6,
+      "reason": "Spanner Smash 805656 against the Humanoid Kobold Vermin (creature 6); the default dummy 36 is Mechanical and every Smash on it is a critical hit (lot L-END3b1 gaps), so no non-critical hit is read there; the model reads the measured armor and level of the target"
+    }
   ]
 }

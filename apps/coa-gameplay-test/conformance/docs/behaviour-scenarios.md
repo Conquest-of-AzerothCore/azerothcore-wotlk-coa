@@ -2911,7 +2911,7 @@ Options with a module:
   (ADR 1576, provisional); its creature may hold the entry's phase and after auras (ADR 1579, provisional)
 - [`aura_timeline`](metric_delta_options/aura_timeline.md): an encounter timeline opened in the after phase judges
   the recorded applications and expiries of one aura on one unit, a stack cap held or a duration from the last
-  application (ADR 1580, provisional)
+  application (ADR 1580, provisional), or each recorded stack step equal to a stated gain (ADR 1605, provisional)
 - [`dummy_power_after_trigger`](metric_delta_options/dummy_power_after_trigger.md): the dummy's power set after each
   trigger cast, for a regeneration read (ADR 1173, provisional)
 - [`grouped_ally`](metric_delta_options/grouped_ally.md): a second friendly player beside the caster, grouped or

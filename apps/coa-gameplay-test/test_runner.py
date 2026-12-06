@@ -1491,7 +1491,7 @@ class RunnerTests(unittest.TestCase):
                    'timeline_interval_median_ms')
         for metric in metrics:
             for event in ('cast', 'aura_applied', 'aura_removed', 'death', 'enter_combat', 'evade', 'spawn',
-                          'boss_state'):
+                          'boss_state', 'aura_stack'):
                 scenario = self.with_encounter(self.timeline_step(metric=metric, event=event))
                 with self.subTest(metric=metric, event=event):
                     self.assertIs(run.validate(scenario), scenario)
