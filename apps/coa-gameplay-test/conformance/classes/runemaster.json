@@ -2178,6 +2178,150 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "807013 Effect[0] aura 42 trigger 807826 (aura 147 mechanic immunity x2 and aura 31 speed) on the caster. Elemental Burst 502838 at the dummy without the sigil: 807826 absent; after one sigil cast: present (read about 800 ms after the hit)."
+    },
+    {
+      "spell": 500639,
+      "name": "Palm Sigil: Water (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 500639,
+      "target": "caster",
+      "cast_spell": 500639,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "500639 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 805381,
+      "target": "caster",
+      "cast_spell": 805381,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "805381 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 805382,
+      "name": "Palm Sigil: Earth (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 805382,
+      "target": "caster",
+      "cast_spell": 805382,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "805382 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 807013,
+      "target": "caster",
+      "cast_spell": 807013,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "807013 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (lasts 6 sec)",
+      "kind": "cast_applies_aura",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "within $d",
+      "expected_ms": 6000,
+      "applied_aura": 807323,
+      "target": "caster",
+      "cast_spell": 807323,
+      "cast_target": "caster",
+      "caster_auras": [
+        808089
+      ],
+      "read_after_ms": 1600,
+      "observe_source": "807323 DurationIndex 32 = 6000 ms ($d), Effect[0] aura 354; its gate CasterAuraSpell 808089 is the caster aura fixture."
+    },
+    {
+      "spell": 807323,
+      "name": "Palm Sigil: Arcane (dot_share)",
+      "kind": "metric_delta",
+      "variant": "dot_share",
+      "label_suffix": "dot_share",
+      "quote": "causing your next instance of direct Magic damage within $d to deal an additional $s1% of the damage dealt as Arcane damage every $807819t1 sec for $807819d",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807323
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807819,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0.4,
+      "tolerance": 0.02,
+      "wait_ms": 16000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807323 Effect[0] aura 354 (EffectBasePoints 9 -> $s1 = 10) with the helper 807819 (aura 3 periodic damage every 3000 ms, DurationIndex 29 = 12000 ms: four ticks). Elemental Burst 502838 at the dummy without the sigil: 807819 total / 502838 total = 0; after one sigil cast: the ticks read 14000 ms after the hit total 4 x 10% = 0.40 of the hit.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502838,
+          "target": "dummy"
+        },
+        "increments": true
+      }
     }
   ],
   "player_observations": [],
