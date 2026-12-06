@@ -1629,6 +1629,14 @@ entry is refused when a fixture's SpellDuration is not longer than the longest a
 (TARGET_UNIT_CASTER_AREA_RAID 56) read one "removal" per cast without grouping: Hammer of Justice 853 (3000 ms) expiring
 in its 6200 ms window.
 
+`target` (ADR 1566, provisional) is `ally` (the default, above) or `dummy`, for a spell that steals or purges
+beneficial effects from an enemy. With `dummy` no ally is spawned or grouped (`group: true` is refused): the fixtures
+are the dummy's own buffs (`set_aura` without a caster, so the dummy owns them), read on the dummy before and after
+each cast of `cast_spell` at it, and the verdict counts the buffs it lost (the model carries `holder: "dummy"`).
+Magic Feeder 705546: Leyfeed 520269 takes 2 of Arcane Intellect 1459, Prayer of Fortitude 21562 and Mark of the
+Wild 1126 per cast without the talent and all 3 with it, a no-cast arm none. Leyfeed is a binary spell (a resist
+removes the whole cast), so both cast arms carry spell penetration 823764.
+
 ### Threat-tick periods
 
 A `threat_tick_ratio` entry may set `ticks` (default 1) and `label_suffix`: the wait then lets that many periodic ticks
@@ -1839,6 +1847,13 @@ swing intervals (default 3); the caster then casts `spell` at itself and, `settl
 periodic redirect trigger), the ally attacks again. The dummy's `threat` on the ally and on the caster is read
 before and after each attack. `ok` when, without the spell, the ally gains threat and the caster none, and, with
 it, the ally gains none and the caster some: the whole of the ally's threat goes to the caster.
+
+`direction` (ADR 1564, provisional) is `to_caster` (the default, above) or `to_target`, for a redirect of the
+caster's own threat to the party member it targets (Effect 130 at TARGET_UNIT_TARGET_PARTY). With `to_target` the
+caster is relocated next to the dummy and is the attacker, and it casts `spell` at the grouped ally; `ok` when,
+without the spell, the caster gains threat and the ally none, and, with it, the caster gains none and the ally some.
+The model carries `redirect: {attacker, receiver}`. Leyline Adjustment 561265: control caster 524, ally 0; treatment
+caster 0, ally 564.
 
 ### Script-cast hits (`hit_mean`, `kind: "script_hit"`)
 
@@ -2195,7 +2210,12 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   ChannelInterruptFlags hold the interrupt flag); the caster then casts `cast_spell`, an instant spell, at it. The
   stated end is the DBC duration of `interrupt_spell`, timed from the cast (an act-anchored arm), and read with the
   harness metric `school_prohibited` (`Creature::IsSpellProhibited`) for the channel's school mask. The pair needs
-  the dummy channelling and its school free just before the cast. Divine Force 806153: 807805 casts
+  the dummy channelling and its school free just before the cast. A `cast_spell` with a cast time is `unmodelled`
+  unless the entry sets `lockout_from_cast_end: true` (ADR 1562, provisional): an assert then polls
+  `school_prohibited` after the cast until it reads 1 (within the cast time + 2000 ms), and the pair is timed from
+  that poll (`expiry.expiry_arm`), retried at 10% with `ten_percent_shift`; Ley Lock 800995 (500 ms cast, 2500 ms
+  lockout) is locked 2399-2474 ms and free 2574-2699 ms after the poll that saw it begin.
+  Divine Force 806153: 807805 casts
   SPELL_INTERRUPT_NONPLAYER 32747 at a creature target; Evocation 12051's Arcane school is locked 2876 ms after the
   cast and free 3026 ms after it, against 3000 ms. The 6 s stun of the same cast does not change that read.
   Optional `target_auras` (`[[spell, stacks], ...]`, Witch Hunter ADR 0019): fixture auras set on the dummy before
@@ -2401,6 +2421,9 @@ the one 3 yd behind never.
   `706605`) or `GCD_WAIT_MS` otherwise, then attacks the dummy (`combat == 1`) and attempts `spell` again expecting
   `SPELL_FAILED_AFFECTING_COMBAT` (`1`) before `stop_attack`. Each expectation carries `priming_void` on its `combat`
   measurement so an arm that never reached the expected combat state is judged `unmeasured` rather than `ok` or `alert`.
+  `engage_after_cast: true` (ADR 1563, provisional; `out_of_combat` only, a spell with a cast time) makes that wait at
+  least the cast time + `CAST_MARGIN_MS`, so the attack comes after the allowed cast ends: Homebound Runestone 560316
+  (5000 ms cast) waits 5500 ms. Without it a long cast is still running at the attack and `combat` reads 0.
   Likewise, `metric_delta` `attack_swings` with `gate_cast: true` on a `SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL`
   `gate_spell` casts `gate_spell` first while out of combat (`after`), cancels its aura, and then swings without it
   (`before`) using a symmetric `swing_interval + CAST_MARGIN_MS` (`500 ms`) window (refusing `forced_chance`,

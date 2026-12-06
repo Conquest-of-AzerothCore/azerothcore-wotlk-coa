@@ -14543,6 +14543,154 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 800995,
+      "name": "Ley Lock (school lockout after its cast)",
+      "kind": "school_lockout",
+      "variant": "lockout",
+      "label_suffix": "lockout",
+      "quote": "preventing any spell in that school from being cast for $d.",
+      "interrupt_spell": 800995,
+      "cast_spell": 800995,
+      "channel_spell": 12051,
+      "lockout_from_cast_end": true,
+      "ten_percent_shift": true,
+      "observe_source": "800995 Effect[0] 68 SPELL_EFFECT_INTERRUPT_CAST, DurationIndex = 2500 ms ($d), CastingTime 500 ms, Range 30 yd (Spell.dbc). The dummy channels Evocation 12051 (Arcane, PreventionType 1); the Arcane lock is polled from the cast end (lockout_from_cast_end, ADR 1562) and judged at 10% (2500 ms leaves no 5% pair from a poll, ADR 1376)."
+    },
+    {
+      "spell": 560316,
+      "name": "Homebound Runestone (not usable in combat)",
+      "kind": "cast_condition",
+      "variant": "out_of_combat",
+      "quote": "Not usable in combat.",
+      "condition": "out_of_combat",
+      "blocked_result": 1,
+      "engage_after_cast": true,
+      "observe_source": "560316 carries SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL (Attributes 0x10000000) and a 5000 ms cast (Spell.dbc). cast_condition out_of_combat casts it out of combat (cast_failure 0), waits past the end of that cast (engage_after_cast, ADR 1563), engages the dummy (combat 1) and attempts it again expecting SPELL_FAILED_AFFECTING_COMBAT (1). Lot S p08 engaged during the cast: combat read 0."
+    },
+    {
+      "spell": 561265,
+      "name": "Leyline Adjustment (the caster's threat goes to the targeted party member)",
+      "kind": "threat_redirect",
+      "variant": "redirect",
+      "direction": "to_target",
+      "quote": "redirect the threat you generate for $d to the targeted party member.",
+      "observe_source": "561265 Effect[0] 130 SPELL_EFFECT_REDIRECT_THREAT (EffectBasePoints 99 = 100%, TARGET_UNIT_TARGET_PARTY 57), Effect[1] aura 4 on the caster, DurationIndex 30000 ms (Spell.dbc). direction to_target (ADR 1564): the caster melee-attacks the dummy before and after casting 561265 at the grouped ally; the caster's own threat must stay 0 and the ally's must grow."
+    },
+    {
+      "spell": 806996,
+      "name": "Granite Shield (gained every 20 sec while Runic Tattoos: Earth is active)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "you now periodically gain Granite Shield every $t1 sec.",
+      "amplitude": [
+        806996,
+        0
+      ],
+      "stream": "aura_apply",
+      "event_spell": 520822,
+      "on": "caster",
+      "trigger_spell": 801094,
+      "trigger_target": "caster",
+      "learn": [
+        806996
+      ],
+      "window_ms": 62000,
+      "poll_ms": 500,
+      "observe_source": "806996 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 520822, EffectAmplitude 20000 ms (Spell.dbc); aura_ascension_runemaster_granite_shield (AscensionRunemasterRunicTalents.cpp) prevents the tick without the caster's own Runic Tattoos: Earth 801094. Runic Tattoos: Earth is cast for real; the applications of 520822 on the caster (aura_apply stream, ADR 1565) are polled every 500 ms; the period is read from the first to the last application, so the learn-anchored tick phase does not matter."
+    },
+    {
+      "spell": 806996,
+      "name": "Granite Shield (control: no shield with Runic Tattoos: Air instead of Earth)",
+      "kind": "aura_tick_period",
+      "variant": "tick_period_control",
+      "label_suffix": "tick_period_control",
+      "quote": "While Runic Tattoos: Earth is active, you now periodically gain Granite Shield every $t1 sec.",
+      "amplitude": [
+        806996,
+        0
+      ],
+      "stream": "aura_apply",
+      "event_spell": 520822,
+      "on": "caster",
+      "trigger_spell": 802630,
+      "trigger_target": "caster",
+      "learn": [
+        806996
+      ],
+      "window_ms": 62000,
+      "poll_ms": 500,
+      "control": true,
+      "observe_source": "Control arm of the tick_period entry: the same talent with Runic Tattoos: Air 802630 cast instead of Earth; the script prevents every tick, so no application of 520822 is read over three periods."
+    },
+    {
+      "spell": 705546,
+      "name": "Magic Feeder (Leyfeed steals one more magic effect)",
+      "kind": "dispel_count",
+      "variant": "steal",
+      "label_suffix": "steal",
+      "quote": "Your Leyfeed now steals 1 additional magic effect from the target.",
+      "cast_spell": 520269,
+      "target": "dummy",
+      "debuffs": [
+        [
+          1,
+          [
+            1459,
+            21562,
+            1126
+          ]
+        ]
+      ],
+      "trials": 3,
+      "arms": [
+        {
+          "name": "no_cast",
+          "cast": false,
+          "expected": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "name": "without",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "name": "with",
+          "auras": [
+            [
+              823764,
+              1
+            ]
+          ],
+          "learns": [
+            705546
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "observe_source": "Leyfeed 520269 Effect[0] 126 SPELL_EFFECT_STEAL_BENEFICIAL_BUFF (MiscValue 1 magic, EffectBasePoints 1 + EffectDieSides 1 = 2 auras, Spell::EffectStealBeneficialBuff steals that many); Magic Feeder 705546 Effect[0] aura 107 (Spell.dbc) adds one. The dummy carries three of its own magic buffs (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126; Dispel 1, 30-60 min); dispel_count target dummy (ADR 1566) reads how many it lost per Leyfeed: 2 without the talent, 3 with it, three casts per arm. Lot S p26 saw both of two buffs go. Leyfeed is a binary spell (Effect 126 with a non-zero value: SPELL_ATTR0_CU_BINARY_SPELL, SpellMgr.cpp), so the dummy's resistance can resist it whole: p11 run 1 lost 0 buffs on one cast of 18. Both cast arms carry spell penetration 823764; the no_cast arm is the control (no buff lost without Leyfeed)."
     }
   ],
   "player_observations": [],

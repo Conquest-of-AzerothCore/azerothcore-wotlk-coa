@@ -554,6 +554,7 @@ class SchoolLockoutSpec:
     ten_percent_shift: bool = False
     tamed_pet: object | None = None
     cast_power: int | None = None
+    from_cast_end: bool = False
 
 
 def ten_percent_shift_of(entry: dict) -> bool:
@@ -577,10 +578,32 @@ def school_lockout_spec(entry: dict) -> SchoolLockoutSpec:
     cast_power = entry.get('cast_power')
     if cast_power is not None and (type(cast_power) is not int or cast_power < 0):
         raise ValueError(f'{entry["spell"]} {SCHOOL_LOCKOUT} cast_power must be a non-negative int, not {cast_power!r}')
+    from_cast_end = entry.get('lockout_from_cast_end', False)
+    if not isinstance(from_cast_end, bool):
+        raise ValueError(f'{entry["spell"]} {SCHOOL_LOCKOUT} lockout_from_cast_end {from_cast_end!r} is not true or '
+                         f'false')
     return SchoolLockoutSpec(entry['spell'], entry['name'], entry['quote'], entry['interrupt_spell'],
                              entry['cast_spell'], entry['channel_spell'], entry.get('label_suffix', ''),
                              tuple((int(spell), int(stacks)) for spell, stacks in entry.get('target_auras', ())),
-                             ten_percent_shift_of(entry), pet, cast_power)
+                             ten_percent_shift_of(entry), pet, cast_power, from_cast_end)
+
+
+def lockout_cast_end_arm(prefix: str, expected_ms: float, requires: tuple[tuple[str, float], ...],
+                         ten_percent_shift: bool) -> ExpiryArm:
+    try:
+        return expiry_arm(prefix, 'cast', expected_ms, requires=requires)
+    except NotModelled as refused:
+        if not ten_percent_shift:
+            raise
+        try:
+            return expiry_arm(prefix, 'cast', expected_ms, requires=requires, share=TRAVEL_SHIFT_SHARE)
+        except NotModelled:
+            raise refused
+
+
+def lockout_began_step(arm: ExpiryArm, fields: dict, cast_time_ms: int) -> dict:
+    return {'action': 'assert', 'label': arm.applied_label, 'actor': TARGET, 'metric': LOCKOUT_METRIC, **fields,
+            'min': 1, 'within_ms': cast_time_ms + APPLY_WITHIN_MS}
 
 
 def lockout_fixture_steps(spec: SchoolLockoutSpec) -> list[dict]:
@@ -626,7 +649,10 @@ def school_lockout_scenario(class_file: dict, entry: dict) -> tuple[dict, list[E
     behaviour_entry(records, spec.spell, spec.name, SCHOOL_LOCKOUT, spec.quote, expected_ms)
     school = interruptible_channel_school(records, spec.channel_spell)
     facts = facts_of(records, spec.cast_spell)
-    if facts.cast_time_ms:
+    if spec.from_cast_end and not facts.cast_time_ms:
+        raise ValueError(f'{spec.spell} {SCHOOL_LOCKOUT} lockout_from_cast_end needs a cast_spell with a cast time; '
+                         f'{spec.cast_spell} is instant')
+    if facts.cast_time_ms and not spec.from_cast_end:
         raise NotModelled(f'{spec.cast_spell} has a cast time; the lockout would not begin within its cast step')
     prefix = f'{spec.spell} {spec.interrupt_spell}'
     fixture_reads, fixture_requires = lockout_fixture_reads(spec, prefix)
@@ -636,12 +662,15 @@ def school_lockout_scenario(class_file: dict, entry: dict) -> tuple[dict, list[E
         from metric_delta_options import tamed_pet as pet_option
         pet_steps = pet_option.tame_setup_steps(spec, spec.tamed_pet)
         pet_requires = ((pet_option.ready_label(spec), float(spec.tamed_pet.entry)),)
-    arm = act_anchored_arm_widening(
-        prefix, 'cast', expected_ms,
-        ((f'{prefix} lockout before cast', 0.0), (f'{prefix} channel before cast', 1.0)) + fixture_requires
-        + pet_requires,
-        spec.ten_percent_shift)
+    requires = (((f'{prefix} lockout before cast', 0.0), (f'{prefix} channel before cast', 1.0)) + fixture_requires
+                + pet_requires)
     fields = {'school_mask': school}
+    if spec.from_cast_end:
+        arm = lockout_cast_end_arm(prefix, expected_ms, requires, spec.ten_percent_shift)
+        began = [lockout_began_step(arm, fields, facts.cast_time_ms)]
+    else:
+        arm = act_anchored_arm_widening(prefix, 'cast', expected_ms, requires, spec.ten_percent_shift)
+        began = []
     cast = {'action': 'cast', 'actor': CASTER, 'spell': spec.cast_spell, 'target': TARGET}
     power_steps = ([{'action': 'set_power', 'actor': CASTER, 'power': facts.power_type, 'value': spec.cast_power}]
                    if spec.cast_power is not None else cast_gate_power_step(facts))
@@ -654,12 +683,15 @@ def school_lockout_scenario(class_file: dict, entry: dict) -> tuple[dict, list[E
                 {'action': 'wait', 'label': f'{prefix} channel settle', 'ms': CHANNEL_SETTLE_MS},
                 measurement(f'{prefix} channel before cast', TARGET, 'casting'),
                 measurement(f'{prefix} lockout before cast', TARGET, LOCKOUT_METRIC, **fields)]
-             + power_steps + required_aura_steps(facts) + [acted(cast, arm)]
+             + power_steps + required_aura_steps(facts) + [acted(cast, arm)] + began
              + pair_steps(arm, TARGET, spec.interrupt_spell, metric=LOCKOUT_METRIC, fields=fields) + fixture_reads)
+    anchor = ('timed from the cast' if not spec.from_cast_end else
+              f'timed from the poll that first reads the school locked after the {facts.cast_time_ms} ms cast ends '
+              f'(within {facts.cast_time_ms + APPLY_WITHIN_MS} ms of the cast command)')
     contract = (f'The {TARGET} channels {spec.channel_spell} (school mask {school}); {spec.cast_spell} cast at it '
                 f'interrupts the channel through {spec.interrupt_spell}, whose duration locks that school: locked '
                 f'{arm.before_margin_ms} ms before the stated {expected_ms:g} ms end and free {arm.after_margin_ms} '
-                f'ms after it, timed from the cast; not locked while the channel runs before the cast.'
+                f'ms after it, {anchor}; not locked while the channel runs before the cast.'
                 f'{widened_shift_text(arm)}')
     if spec.target_auras:
         contract += (f' The fixture auras {[list(aura) for aura in spec.target_auras]} are set on the {TARGET} '
@@ -684,7 +716,7 @@ def school_lockout_scenario(class_file: dict, entry: dict) -> tuple[dict, list[E
     label = expiry_label(spec.spell) + (f' {spec.label_suffix}' if spec.label_suffix else '')
     built = (timed(scenario, held_ms(steps) + sum(step.get('within_ms', 0) for step in steps)
                    + len(steps) * CLOCK_STEP_MS, MAX_ACCELERATED_SCENARIO_MS)
-             if spec.tamed_pet is not None else finished(scenario))
+             if spec.tamed_pet is not None or spec.from_cast_end else finished(scenario))
     return built, [expiry_expectation(label, spec.spell, spec.interrupt_spell, str(expected_ms),
                                       prose_rule(spec.quote, spec.spell), [arm], LOCKOUT_METRIC,
                                       lockout_fixtures(spec))]
