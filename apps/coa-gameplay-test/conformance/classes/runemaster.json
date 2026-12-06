@@ -11105,6 +11105,36 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "707463 Rift Clones: Phase Out 500671 summons 10 clones (707464 Effect[0] base 9 + 1, entry 840004) that run in a random direction; each carries 707465 whose Effect[0] aura 23 triggers the explosion 707466 every 999 ms (SCHOOL_DAMAGE, school mask 64 Arcane, EffectBasePoints 59 + 1 = 60, EffectRealPointsPerLevel 2.0 above BaseLevel 24, radius 5 yd). The tooltip's $707465m1 names an aura effect, the number is the explosion's: at level 60 60 + 36 x 2 = 132, plus 0.195 x attack power 239 = 46.6 (AscensionRunemasterRiftClones.cpp scales it by the owner's attack power): 178.6, times 1.11 for the class tuning aura 887020 effect 0 (+11% against a creature, credited to the Runemaster) = 198.2; the server integer steps (132 + 46 = 178 x 1.11) read 197.6, judged in [195, 199.5]. p38 read 197 in both runs against a first expectation of 178.6 without the tuning factor. Read: the landed non-critical damage of 707466 on the dummy 5 yd from the caster 1700 ms after Phase Out, divided by the number of those hits (credited to the caster, W6), 0 without 707463 (no clone). Spell penetration 823764 and crit off 984954 on the caster."
+    },
+    {
+      "kind": "aura_tick_period",
+      "spell": 705575,
+      "name": "Turbulence (Turbulent Spiral ticks every 1 sec)",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $707153t1 sec",
+      "quote_spell": 707153,
+      "amplitude": [
+        707153,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 707153,
+      "on": "dummy",
+      "trigger_spell": 705575,
+      "trigger_target": "caster",
+      "learn": [
+        705575
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "window_ms": 6000,
+      "poll_ms": 10,
+      "observe_source": "707153 Turbulent Spiral Effect[0] persistent area aura applying aura 3 PERIODIC_DAMAGE, EffectAmplitude 1000 ms. A real Turbulence 705575 leaves spirals at the caster; the ticks of 707153 on the dummy 3 yd away are read as game-time events and their spacing is judged against the DBC amplitude."
     }
   ],
   "player_observations": [],
