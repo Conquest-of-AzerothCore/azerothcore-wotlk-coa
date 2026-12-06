@@ -56,6 +56,7 @@ ENERGIZE_EVENTS = 'spell_energize_count'
 EVENT_METRICS = frozenset({CAST_COUNT, 'spell_damage_count', MELEE_EVENTS, MINION_PROC_COUNT, ENERGIZE_EVENTS})
 SUMMON_EVENTS = 'owned_creature_summon_count'
 CHARGES = 'spell_charges'
+CHARGE_SPEND = 'charge_spend'
 SELF = 'self'
 TRIGGER_TARGETS = frozenset({TARGET, ALLY, SELF})
 PERIODIC_DAMAGE_AURA = 3
@@ -739,10 +740,49 @@ def checked_self_trigger(entry: dict, facts) -> None:
 
 def counts_charges(entry: dict) -> bool:
     if entry['event_metric'] != CHARGES:
+        if CHARGE_SPEND in entry:
+            raise ValueError(f'Proc {entry["aura"]} {CHARGE_SPEND} goes with the {CHARGES} event')
         return False
-    if entry['trigger']['action'] != CAST or entry['proc_spell'] != entry['trigger']['spell']:
+    if entry['trigger']['action'] != CAST or (entry['proc_spell'] != entry['trigger']['spell']
+                                              and charge_spend(entry) != entry['proc_spell']):
         raise ValueError(f'Proc {entry["aura"]} counts charges of {entry["proc_spell"]}, not of a cast trigger')
     return True
+
+
+def charge_spend(entry: dict) -> int | None:
+    spend = entry.get(CHARGE_SPEND)
+    if spend is None:
+        return None
+    if not isinstance(spend, dict) or set(spend) != {'spell'} or type(spend['spell']) is not int \
+            or spend['spell'] < 1 or spend['spell'] == entry['trigger'].get('spell') \
+            or spend['spell'] != entry['proc_spell'] or entry['trigger']['action'] != CAST:
+        raise ValueError(f'Proc {entry["aura"]} {CHARGE_SPEND} is {{"spell": the proc_spell whose charge pool a '
+                         f'cast trigger refreshes, other than the trigger}}, not {spend!r}')
+    return spend['spell']
+
+
+def charge_spell(entry: dict) -> int:
+    return charge_spend(entry) or trigger_spell(entry)
+
+
+def charge_spend_ms(class_file: dict, entry: dict) -> int:
+    spend = charge_spend(entry) if entry['event_metric'] == CHARGES else None
+    return cast_interval(class_file, spend) if spend else 0
+
+
+def charge_spend_steps(class_file: dict, entry: dict) -> list[dict]:
+    spend = charge_spend(entry) if entry['event_metric'] == CHARGES else None
+    if not spend:
+        return []
+    from values import required_aura_steps
+    facts = facts_of(records_of(class_file), spend)
+    return (base_mana_steps(class_file, facts) + [{**step, 'actor': CASTER} for step in required_aura_steps(facts)]
+            + [{'action': 'cast', 'actor': CASTER, 'spell': spend},
+               {'action': 'wait', 'ms': charge_spend_ms(class_file, entry)}])
+
+
+def charge_spends_label(aura: int) -> str:
+    return f'{aura} proc charge spends'
 
 
 def charge_label(aura: int, attempt: int) -> str:
@@ -868,7 +908,8 @@ def attempt_interval(class_file: dict, entry: dict) -> int:
         checked_self_trigger(entry, facts)
     elif facts.passive or not (is_hostile(facts) or events_baseline(entry)):
         raise Unmodelled(f'trigger spell {trigger["spell"]} is not cast at an enemy')
-    return max(cast_interval(class_file, trigger['spell'], cooldown), tick_spacing(class_file, facts, trigger['spell']))
+    return (max(cast_interval(class_file, trigger['spell'], cooldown),
+                tick_spacing(class_file, facts, trigger['spell'])) + charge_spend_ms(class_file, entry))
 
 
 def sized_attempts(entry: dict, default: int) -> int:
@@ -1073,9 +1114,10 @@ def attempt_auras(entry: dict) -> list[dict]:
             for aura in auras]
 
 
-def attempt_fixtures(entry: dict) -> list[dict]:
-    spell = trigger_spell(entry)
+def attempt_fixtures(entry: dict, class_file: dict | None = None) -> list[dict]:
+    spell = charge_spell(entry)
     fixtures = [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell}] if counts_charges(entry) else []
+    fixtures += charge_spend_steps(class_file, entry) if class_file is not None else []
     fixtures += attempt_auras(entry)
     if counts_effective_heals(entry):
         fixtures.append({'action': 'set_health', 'actor': ALLY, 'value': 1, 'maximum': HEAL_POOL})
@@ -1106,10 +1148,12 @@ def cast_attempts(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
     for attempt in range(1, plan.per_part + 1):
         steps += modifier_steps(class_file, entry, plan.attempt_ms, attempt, False)
         steps += attempt_power_steps(class_file, entry, facts)
-        steps += [aimed(step, target) for step in cast_steps(facts, spell, cast_target(entry), plan.attempt_ms, 1,
-                                                             attempt_fixtures(entry))]
+        steps += [aimed(step, target) if step.get('spell') == spell else step
+                  for step in cast_steps(facts, spell, cast_target(entry),
+                                         plan.attempt_ms - charge_spend_ms(class_file, entry), 1,
+                                         attempt_fixtures(entry, class_file))]
         if counts_charges(entry):
-            steps.append(measurement(charge_label(entry['aura'], attempt), CASTER, CHARGES, spell=spell))
+            steps.append(measurement(charge_label(entry['aura'], attempt), CASTER, CHARGES, spell=charge_spell(entry)))
         if counts_stacks(entry):
             steps.append(read_step(entry, read_label(entry['aura'], attempt)))
     return steps + modifier_steps(class_file, entry, plan.attempt_ms, plan.per_part, True)
@@ -1118,9 +1162,16 @@ def cast_attempts(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
 def charge_pool_steps(entry: dict) -> list[dict]:
     if not counts_charges(entry):
         return []
-    spell = trigger_spell(entry)
-    return [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell},
-            measurement(charge_pool_label(entry['aura']), CASTER, CHARGES, spell=spell)]
+    spell = charge_spell(entry)
+    learn = [{'action': 'learn', 'actor': CASTER, 'spell': spell}] if charge_spend(entry) else []
+    return learn + [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell},
+                    measurement(charge_pool_label(entry['aura']), CASTER, CHARGES, spell=spell)]
+
+
+def charge_spend_reads(entry: dict) -> list[dict]:
+    if not counts_charges(entry) or not charge_spend(entry):
+        return []
+    return [measurement(charge_spends_label(entry['aura']), CASTER, CAST_COUNT, spell=charge_spend(entry))]
 
 
 def trigger_boundary(entry: dict, index: int) -> dict:
@@ -1190,7 +1241,8 @@ def attempt_steps(class_file: dict, entry: dict, plan: ProcPlan, labels: dict[st
     return ([{'action': 'learn', 'actor': CASTER, 'spell': spell}] + charge_pool_steps(entry)
             + cast_attempts(class_file, entry, plan)
             + (stack_drain_steps(entry, drain) if counts_stacks(entry) else [drain])
-            + [trials_step(entry, labels['trials']), measurement(labels['attempts'], CASTER, CAST_COUNT, spell=spell)])
+            + [trials_step(entry, labels['trials']), measurement(labels['attempts'], CASTER, CAST_COUNT, spell=spell)]
+            + charge_spend_reads(entry))
 
 
 def taken_hit_attempts(entry: dict, plan: ProcPlan, attempts: int, baseline: bool = False) -> list[dict]:
@@ -1836,6 +1888,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         model[TAKEN_HIT_BLOCK_GUARDS] = list(taken_hit_block_guards(entry))
     if counts_charges(entry):
         model['charge_pool'] = charge_pool_label(aura)
+        if charge_spend(entry):
+            model['charge_spends'] = charge_spends_label(aura)
     if counts_stacks(entry):
         model[STACK_EVENTS] = stack_model(entry, labels['attempts'])
     if minion:

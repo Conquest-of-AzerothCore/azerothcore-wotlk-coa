@@ -172,6 +172,10 @@ scenario limit with the 60 s margin of the hit scenarios. Each part learns the a
   again before each cast and measures the charges left after it. A cast leaves the pool less one, or the whole pool
   when it refreshed a charge, and a failed cast leaves the whole pool, so the procs of a part are the summed charges
   plus the completed casts less the pool times the casts.
+  With `charge_spend` (`{"spell": id}`, the `proc_spell`, other than the trigger; ADR 1570, provisional) the pool is
+  another spell's: the part learns it, and each attempt restores its charges, casts it once with no target (its base
+  mana set first) and waits its interval before the trigger cast; the charges read are that spell's, and its
+  completed casts (`<aura> proc charge spends`) replace the trigger casts in the sum.
 
 Each part then measures the event counts, the counts its readings add, and the aura on the character. The `proc_rate`
 expectation of every part has the same label, `<aura> proc_rate`; the comparison sums the trials and the events of the

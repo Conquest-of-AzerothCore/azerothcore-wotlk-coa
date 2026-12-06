@@ -684,6 +684,9 @@ SPELLMOD_CHANCE_OF_SUCCESS +1000% mutant of the `metric_delta` option `forced_ro
 released at the end (ADR 0702); the judge then also requires the first cast to fire exactly once and the mutant to
 read released, else `alert`. An optional `dummy_distance` places the dummy through `dummy_placement` for a
 ranged trigger.
+An optional `force_crit` (`melee`, `spell` or `ranged`; `ranged` added by ADR 1573, provisional) sets that crit
+rating to the forced value on the caster, for a proc that needs a critical hit (Tinker Scrapshielding 806627 with
+Scrap Shot 500549).
 
 The judge (`compare.behaviour_internal_cooldown_gate_verdict`) checks the delta between the first two readings
 first: nonzero is an immediate `alert` (fired again before the window closed). Only then does it check the delta

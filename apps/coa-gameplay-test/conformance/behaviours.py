@@ -3986,7 +3986,8 @@ def oath_consumption_removal_spec(entry: dict) -> OathConsumptionRemovalSpec:
 
 
 ICD_GATE_REOPEN_MARGIN_MS = 500
-ICD_GATE_FORCE_CRIT_RATINGS = {'melee': 'melee_crit_rating', 'spell': 'spell_crit_rating'}
+ICD_GATE_FORCE_CRIT_RATINGS = {'melee': 'melee_crit_rating', 'spell': 'spell_crit_rating',
+                               'ranged': 'ranged_crit_rating'}
 ICD_GATE_KILL = 'kill'
 ICD_GATE_KILL_VICTIMS = ('dummy', 'dummy2', 'dummy3')
 ICD_GATE_KILL_STEP_YD = 2.0

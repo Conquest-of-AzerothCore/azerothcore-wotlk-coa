@@ -2560,3 +2560,51 @@ class EventMinionTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class ChargeSpendTest(unittest.TestCase):
+    def entry(self, **changes):
+        return {**effective_heal_entry(event_metric='spell_charges', proc_spell=SCOURGEBANE_STRIKE,
+                                       charge_spend={'spell': SCOURGEBANE_STRIKE}), **changes}
+
+    def test_each_attempt_spends_one_charge_of_the_other_pool_before_the_trigger_and_reads_that_pool(self):
+        entry = self.entry()
+        plan = proc_plan(CLASS_FILE, entry)
+        scenario, [expectation] = proc_scenario(CLASS_FILE, entry, 0)
+        run.validate(scenario)
+        steps = scenario['steps']
+        self.assertTrue(any(step['action'] == 'learn' and step['spell'] == SCOURGEBANE_STRIKE for step in steps))
+        triggers = [index for index, step in enumerate(steps)
+                    if step['action'] == 'cast' and step['spell'] == TEMPLE_GUARDIAN]
+        self.assertEqual(len(triggers), plan.per_part)
+        for index in triggers:
+            self.assertEqual(steps[index]['target'], 'ally')
+            before = steps[index - 6:index]
+            restore = next(step for step in before if step['action'] == 'restore_charges')
+            spend = next(step for step in before if step['action'] == 'cast')
+            self.assertEqual((restore['spell'], spend['spell']), (SCOURGEBANE_STRIKE, SCOURGEBANE_STRIKE))
+            self.assertNotIn('target', spend)
+            self.assertEqual(steps[index + 2]['metric'], 'spell_charges')
+            self.assertEqual(steps[index + 2]['spell'], SCOURGEBANE_STRIKE)
+        spends = next(step for step in steps if step.get('label') == '804571 proc charge spends')
+        self.assertEqual((spends['metric'], spends['spell']), ('spell_cast_count', SCOURGEBANE_STRIKE))
+        self.assertEqual(expectation.model['charge_spends'], '804571 proc charge spends')
+
+    def test_the_spends_replace_the_trigger_casts_in_the_refund(self):
+        from types import SimpleNamespace
+        from compare import refund_offset
+        model = {'charge_pool': 'pool', 'charge_spends': 'spends', 'measurements': {'attempts': 'casts'},
+                 'part_attempts': 10}
+        values = SimpleNamespace(values={'pool': 3.0, 'spends': 9.0, 'casts': 10.0})
+        self.assertEqual(refund_offset(model, values), -21.0)
+        self.assertEqual(refund_offset({key: value for key, value in model.items() if key != 'charge_spends'},
+                                       values), -20.0)
+
+    def test_a_charge_spend_is_another_spell_named_as_the_proc_spell_of_a_charges_event(self):
+        for changes in ({'charge_spend': {'spell': TEMPLE_GUARDIAN}, 'proc_spell': TEMPLE_GUARDIAN},
+                        {'proc_spell': TEMPLE_GUARDIAN}, {'charge_spend': SCOURGEBANE_STRIKE},
+                        {'charge_spend': {'spell': SCOURGEBANE_STRIKE, 'target': 'ally'}},
+                        {'event_metric': 'spell_cast_count'}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                proc_scenario(CLASS_FILE, self.entry(**changes), 0)

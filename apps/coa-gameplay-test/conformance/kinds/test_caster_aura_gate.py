@@ -93,3 +93,39 @@ class CasterAuraGateTests(unittest.TestCase):
         _, exp_custom = behaviour_scenario(load_fixture_class_file(19), {**plain, 'blocked_reason': 85})
         self.assertEqual(exp_default[0].displayed, '22')
         self.assertEqual(exp_custom[0].displayed, '85')
+
+
+LASER_BEAM, MECHSUIT, SCRAP = 807291, 801384, 801816
+
+
+def laser_entry(**changes) -> dict:
+    return {'spell': LASER_BEAM, 'name': 'Mechsuit: Laser Beam (only in the suit)', 'kind': 'caster_aura_gate',
+            'quote': 'Blast an enemy with a laser', 'blocked_reason': 91, 'gate_auras': [[SCRAP, 100]], **changes}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class CasterAuraGateAurasTests(unittest.TestCase):
+    def test_the_gate_auras_are_cleared_when_blocked_and_set_before_the_caster_aura_when_allowed(self):
+        from profile import load_class_file
+        scenario, expectations = behaviour_scenario(load_class_file(28), laser_entry())
+        steps = run.validate(scenario)['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == LASER_BEAM]
+        self.assertEqual(len(casts), 2)
+        sets = [(index, step['spell'], step['stacks'])
+                for index, step in enumerate(steps) if step['action'] == 'set_aura']
+        before_blocked = [(spell, stacks) for index, spell, stacks in sets if index < casts[0]]
+        between = [(spell, stacks) for index, spell, stacks in sets if casts[0] < index < casts[1]]
+        self.assertEqual(before_blocked[-2:], [(MECHSUIT, 0), (SCRAP, 0)])
+        self.assertEqual(between, [(SCRAP, 100), (MECHSUIT, 1)])
+        self.assertEqual([expectation.displayed for expectation in expectations], ['91', '0'])
+        self.assertIn('[[801816, 100]]', scenario['contract'])
+
+    def test_gate_auras_are_distinct_spell_stack_pairs_without_the_caster_aura_or_an_earned_arm(self):
+        from profile import load_class_file
+        for changes in ({'gate_auras': [[SCRAP]]}, {'gate_auras': [[SCRAP, 0]]},
+                        {'gate_auras': [[SCRAP, 1], [SCRAP, 2]]}, {'gate_auras': [[MECHSUIT, 1]]},
+                        {'gate_auras': {'spell': SCRAP}}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), laser_entry(**changes))
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(19), entry(gate_auras=[[SCRAP, 1]]))
