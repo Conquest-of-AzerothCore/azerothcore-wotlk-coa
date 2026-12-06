@@ -303,6 +303,158 @@
         }
       },
       "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 705550,
+      "name": "Runeslinger",
+      "tooltip": "Direct damage dealt has a $h% chance to increase your spell haste by $520760s1% for $520760d.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Direct damage dealt",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 520760,
+      "proc_spell_source": "EffectTriggerSpell[0] of 705550 (aura 42 PROC_TRIGGER_SPELL): Runeslinger 520760 (aura 216 HASTE_SPELLS, +20%, 5 s) on the caster",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row rev_20260928_60_runemaster_runeslinger.sql (ProcFlags 0x10154, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 5). The trigger is a landed Elemental Burst 802202 (one direct damage event per cast, so one roll per cast); no script covers 705550.",
+      "dbc": {
+        "705550": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "705550": {
+          "ProcFlags": 65876,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 520138,
+      "name": "Cold Elements (Elemental Burst)",
+      "tooltip": "Damage dealt with |cffffffffElemental Burst|r and |cffffffffPrimordial Blast|r now has a $h% chance to reset the cooldown of |cffffffffFrigid Blast|r and make its next use within $802648d instant cast.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Damage dealt with Elemental Burst",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 802648,
+      "proc_spell_source": "EffectTriggerSpell[0] of 520138 (aura 42 PROC_TRIGGER_SPELL): Cold Elements 802648 on the caster (Effect[0] aura 108 ADD_PCT_MODIFIER cast time -101%, Effect[1] effect 165 on Frigid Blast 500118)",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row rev_20261007_53_cold_elements_procs.sql (family 38, SpellFamilyMask2 0x20040, ProcFlags 0x10000, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 20). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast.",
+      "dbc": {
+        "520138": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "520138": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 520138,
+      "name": "Cold Elements (Primordial Blast)",
+      "tooltip": "Damage dealt with |cffffffffElemental Burst|r and |cffffffffPrimordial Blast|r now has a $h% chance to reset the cooldown of |cffffffffFrigid Blast|r and make its next use within $802648d instant cast.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 800732
+      },
+      "trigger_text": "Damage dealt with Primordial Blast",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 802648,
+      "proc_spell_source": "EffectTriggerSpell[0] of 520138 (aura 42 PROC_TRIGGER_SPELL): Cold Elements 802648 on the caster",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row rev_20261007_53_cold_elements_procs.sql (family 38, SpellFamilyMask2 0x20040, ProcFlags 0x10000, SpellTypeMask 1, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 20). The trigger is a landed Primordial Blast 800732 (8000 ms cooldown, one damage event per cast).",
+      "dbc": {
+        "520138": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "520138": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 705560,
+      "name": "Runic Obliteration",
+      "tooltip": "|cFF66DDFFLevel 50 Passive|r\r\nUsing |cffffffffElemental Burst|r now has a $h% chance to transform your next |cffffffffPrimordial Blast|r into |cffffffffRunic Obliteration|r for $805742d.@s:805794:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Using Elemental Burst",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805742,
+      "proc_spell_source": "EffectTriggerSpell[0] of 705560 (aura 42 PROC_TRIGGER_SPELL): the transform buff Runic Obliteration 805742 on the caster",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row rev_20260928_61_runemaster_runic_obliteration.sql (family 38, SpellFamilyMask2 0x20000, ProcFlags 0x10000, SpellPhaseMask 1 cast, Chance 0 so the DBC ProcChance 20): one roll per Elemental Burst cast. The proc count is the casts of 805742 on the caster.",
+      "dbc": {
+        "705560": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "705560": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
     }
   ],
   "triggers": [],
@@ -886,6 +1038,2900 @@
         "glacial_rune",
         "permafrost_rune",
         "elemental_burst_control"
+      ]
+    },
+    {
+      "spell": 92152,
+      "name": "Frost Glyph (Elemental Burst grants it)",
+      "kind": "metric_delta",
+      "variant": "eb_grants",
+      "label_suffix": "eb_grants",
+      "quote": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520090
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "92152 Description: Elemental Burst and Primordial Blast grant Frost Glyph 520090 (Spell.dbc 520090 Effect[0] aura 42 PROC_TRIGGER_SPELL 520096). One real non-triggered Elemental Burst 502838 at the dummy: Frost Glyph reads 1 after the cast with 92152 learned, 0 in the control arm (same cast, passive not learned).",
+      "gate_spell": 92152,
+      "phase_auras": []
+    },
+    {
+      "spell": 92152,
+      "name": "Frost Glyph (Primordial Blast grants it)",
+      "kind": "metric_delta",
+      "variant": "pb_grants",
+      "label_suffix": "pb_grants",
+      "quote": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520090
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "Same read with Primordial Blast 800732 as the cast; the control arm casts it without 92152.",
+      "gate_spell": 92152
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Elemental Burst with Frost Glyph up)",
+      "kind": "metric_delta",
+      "variant": "eb_grants",
+      "label_suffix": "eb_grants",
+      "quote": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520091
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "705625 Description: while Frost Glyph is active the cast grants Flame Glyph 520091. Frost Glyph 520090 is set by the harness as a precondition fixture in both arms and 92152 (the Frost Glyph passive the generator needs) is learned first; the control arm casts without 705625 learned and reads 0 Flame Glyphs.",
+      "gate_spell": 705625,
+      "learn": [
+        92152
+      ],
+      "phase_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Primordial Blast with Frost Glyph up)",
+      "kind": "metric_delta",
+      "variant": "pb_grants",
+      "label_suffix": "pb_grants",
+      "quote": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520091
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "705625 Description: while Frost Glyph is active the cast grants Flame Glyph 520091. Frost Glyph 520090 is set by the harness as a precondition fixture in both arms and 92152 (the Frost Glyph passive the generator needs) is learned first; the control arm casts without 705625 learned and reads 0 Flame Glyphs.",
+      "gate_spell": 705625,
+      "learn": [
+        92152
+      ],
+      "phase_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Elemental Burst with Flame Glyph up)",
+      "kind": "metric_delta",
+      "variant": "eb_grants",
+      "label_suffix": "eb_grants",
+      "quote": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520092
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "805727 Description: while Flame Glyph is active the cast grants Arcane Glyph 520092. Flame Glyph 520091 is set by the harness as a precondition fixture in both arms, 92152 and 705625 are learned first; the control arm casts without 805727 learned and reads 0 Arcane Glyphs.",
+      "gate_spell": 805727,
+      "learn": [
+        92152,
+        705625
+      ],
+      "phase_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Primordial Blast with Flame Glyph up)",
+      "kind": "metric_delta",
+      "variant": "pb_grants",
+      "label_suffix": "pb_grants",
+      "quote": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520092
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "805727 Description: while Flame Glyph is active the cast grants Arcane Glyph 520092. Flame Glyph 520091 is set by the harness as a precondition fixture in both arms, 92152 and 705625 are learned first; the control arm casts without 805727 learned and reads 0 Arcane Glyphs.",
+      "gate_spell": 805727,
+      "learn": [
+        92152,
+        705625
+      ],
+      "phase_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (frost Glyph generated)",
+      "kind": "metric_delta",
+      "variant": "gives_frost",
+      "label_suffix": "gives_frost",
+      "quote": "Instantly generate Frost Glyph, Flame Glyph, and Arcane Glyph on yourself",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520090
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "520099 Description: instantly generates all three Glyphs on the caster. One real cast of Glyphic Overload 520099 on the caster reads 520090 at 1; the before arm (no cast) reads 0.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (flame Glyph generated)",
+      "kind": "metric_delta",
+      "variant": "gives_flame",
+      "label_suffix": "gives_flame",
+      "quote": "Instantly generate Frost Glyph, Flame Glyph, and Arcane Glyph on yourself",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520091
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "520099 Description: instantly generates all three Glyphs on the caster. One real cast of Glyphic Overload 520099 on the caster reads 520091 at 1; the before arm (no cast) reads 0.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (arcane Glyph generated)",
+      "kind": "metric_delta",
+      "variant": "gives_arcane",
+      "label_suffix": "gives_arcane",
+      "quote": "Instantly generate Frost Glyph, Flame Glyph, and Arcane Glyph on yourself",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520092
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "520099 Description: instantly generates all three Glyphs on the caster. One real cast of Glyphic Overload 520099 on the caster reads 520092 at 1; the before arm (no cast) reads 0.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 560995,
+      "name": "Concentrated Magic Rank 1 (Spirit +5%)",
+      "kind": "metric_delta",
+      "variant": "spirit_base",
+      "label_suffix": "spirit_base",
+      "quote": "Increases your Spirit by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 560995,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 100,
+      "expected": 105.0,
+      "expected_gain": 5.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560995 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 4 (Spirit), BasePoints 4 (+5%, $s1). Spirit read as stat_exact with 60229 (Strength, not Spirit) cast in both arms; the control arm reads it before 560995 is learned. Reference Spirit 100."
+    },
+    {
+      "spell": 560995,
+      "name": "Concentrated Magic Rank 1 (Spirit +5% at a higher Spirit)",
+      "kind": "metric_delta",
+      "variant": "spirit_high",
+      "label_suffix": "spirit_high",
+      "quote": "Increases your Spirit by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 560995,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 400,
+      "expected": 420.0,
+      "expected_gain": 20.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560995 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 4 (Spirit), BasePoints 4 (+5%, $s1). Spirit read as stat_exact with 60229 (Strength, not Spirit) cast in both arms; the control arm reads it before 560995 is learned. A second Spirit level: Greatness 60235 (+300 Spirit, aura 29 MiscValue 4, BasePoints 299) set by the harness as a precondition fixture in both arms, so the percent slope is read at 400 Spirit (+1 point of rounding would show as +4 at 10% of 400 or +5 at 5%).",
+      "phase_auras": [
+        [
+          60235,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 561351,
+      "name": "Concentrated Magic Rank 2 (Spirit +10%)",
+      "kind": "metric_delta",
+      "variant": "spirit_base",
+      "label_suffix": "spirit_base",
+      "quote": "Increases your Spirit by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 561351,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 100,
+      "expected": 110.0,
+      "expected_gain": 10.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561351 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 4 (Spirit), BasePoints 9 (+10%, $s1). Spirit read as stat_exact with 60229 (Strength, not Spirit) cast in both arms; the control arm reads it before 561351 is learned. Reference Spirit 100."
+    },
+    {
+      "spell": 561351,
+      "name": "Concentrated Magic Rank 2 (Spirit +10% at a higher Spirit)",
+      "kind": "metric_delta",
+      "variant": "spirit_high",
+      "label_suffix": "spirit_high",
+      "quote": "Increases your Spirit by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 561351,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 400,
+      "expected": 440.0,
+      "expected_gain": 40.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "561351 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 4 (Spirit), BasePoints 9 (+10%, $s1). Spirit read as stat_exact with 60229 (Strength, not Spirit) cast in both arms; the control arm reads it before 561351 is learned. A second Spirit level: Greatness 60235 (+300 Spirit, aura 29 MiscValue 4, BasePoints 299) set by the harness as a precondition fixture in both arms, so the percent slope is read at 400 Spirit (+1 point of rounding would show as +4 at 10% of 400 or +5 at 5%).",
+      "phase_auras": [
+        [
+          60235,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 705632,
+      "name": "Wizardry (Intellect +10%)",
+      "kind": "metric_delta",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Intellect by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 705632,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 95,
+      "expected": 104.5,
+      "expected_gain": 9.5,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705632 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 9 (+10%, $s1). Reference Intellect 95; Intellect read as stat_exact, control arm before 705632 is learned."
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (Elemental Burst cast time -0.5 sec)",
+      "kind": "metric_delta",
+      "variant": "eb_cast_time",
+      "label_suffix": "eb_cast_time",
+      "quote": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 802202
+      },
+      "before_expected": 2000,
+      "expected": 1500,
+      "expected_gain": -500,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME), BasePoints -501 (-0.5 s). Elemental Burst 802202 CastingTimeIndex 5 = 2000 ms (SpellCastTimes). Cast time read before and after 807505 is learned; spell haste 0."
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (Glyphic Ruin cast time -0.5 sec)",
+      "kind": "metric_delta",
+      "variant": "gr_cast_time",
+      "label_suffix": "gr_cast_time",
+      "quote": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 801179
+      },
+      "before_expected": 2500,
+      "expected": 2000,
+      "expected_gain": -500,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[0] SPELLMOD_CASTING_TIME -0.5 s. Glyphic Ruin 801179 CastingTimeIndex 19 = 2500 ms (SpellCastTimes)."
+    },
+    {
+      "spell": 807505,
+      "name": "Expert Elementalist (spell hit chance +3%)",
+      "kind": "metric_delta",
+      "variant": "spell_hit",
+      "label_suffix": "spell_hit",
+      "quote": "and increases your chance to hit by $s2%.",
+      "trigger_spell": 60229,
+      "gate_spell": 807505,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_hit_chance",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "807505 Effect[1] aura 333 ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 2 (+3%, $s2); spell_hit_chance reads the gain in the hit chance (0 control)."
+    },
+    {
+      "spell": 520090,
+      "name": "Frost Glyph (Thaumaturgy unleashes 431 Frost damage)",
+      "kind": "metric_delta",
+      "variant": "unleash_thaum",
+      "label_suffix": "unleash_thaum",
+      "quote": "Unleash: Deals ${$520096m1*$<scalingbp>} Frost Damage",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520096,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 478.5,
+      "after_at_least": 477.5,
+      "after_at_most": 479.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520096 Effect[0] SCHOOL_DAMAGE BasePoints 436 (+1 = 437), DieSides 1; the glyph payload script (AscensionRunemasterGlyphs.cpp spell_ascension_runemaster_glyph_payload) sets it to int(437 x scalingbp(60) 0.98743) = 431 (tooltip 437 x 0.98743 = 431.51). One real Thaumaturgy 804550 at the dummy with Frost Glyph 520090 set by the harness as a precondition fixture in the after arm only (the real grant is proven by the eb_grants entries); control arm: the same Thaumaturgy without a Glyph reads 0 of 520096. 823764 (no partial resist) and 984954 (no spell crit) on the caster in both arms. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane)."
+    },
+    {
+      "spell": 92152,
+      "name": "Frost Glyph (Glyphic Ruin unleashes it too)",
+      "kind": "metric_delta",
+      "variant": "unleash_ruin",
+      "label_suffix": "unleash_ruin",
+      "quote": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520096,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 478.5,
+      "after_at_least": 477.5,
+      "after_at_most": 479.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520096 Effect[0] SCHOOL_DAMAGE BasePoints 436 (+1 = 437), DieSides 1; the glyph payload script (AscensionRunemasterGlyphs.cpp spell_ascension_runemaster_glyph_payload) sets it to int(437 x scalingbp(60) 0.98743) = 431 (tooltip 437 x 0.98743 = 431.51). One real Thaumaturgy 804550 at the dummy with Frost Glyph 520090 set by the harness as a precondition fixture in the after arm only (the real grant is proven by the eb_grants entries); control arm: the same Thaumaturgy without a Glyph reads 0 of 520096. 823764 (no partial resist) and 984954 (no spell crit) on the caster in both arms. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane). Glyphic Ruin 801179 (cast time 2500 ms) is the releaser here."
+    },
+    {
+      "spell": 520090,
+      "name": "Frost Glyph (slow -31%)",
+      "kind": "metric_delta",
+      "variant": "unleash_slow",
+      "label_suffix": "unleash_slow",
+      "quote": "and slows movement speed by $520110s1% for $520110d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520110,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": -30.0,
+      "after_at_least": -30.5,
+      "after_at_most": -29.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520110 Effect[0] aura 33 MOD_DECREASE_SPEED BasePoints -31 with one die side, so the stored amount is -30 and $520110s1 shows 30%; the aura amount is read on the dummy after the Frost Glyph unleash, 0 in the control arm without a Glyph.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 520090,
+      "name": "Frost Glyph (slow lasts 4 sec)",
+      "kind": "metric_delta",
+      "variant": "unleash_slow_duration",
+      "label_suffix": "unleash_slow_duration",
+      "quote": "and slows movement speed by $520110s1% for $520110d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 520110
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 3800.0,
+      "after_at_least": 3500,
+      "after_at_most": 4100,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520110 DurationIndex 35 = 4000 ms (SpellDuration); the remaining time of the slow on the dummy read right after the unleash is under 4000 and above 3500; control without a Glyph reads 0.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph (unleash direct damage, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "unleash_direct",
+      "label_suffix": "unleash_direct",
+      "quote": "Unleash: Deals ${$520097m1*$<scalingbp>+$spfi*0.35} Fire Damage",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 273.0,
+      "after_at_least": 272.5,
+      "after_at_most": 273.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[0] SCHOOL_DAMAGE BasePoints 249 (+1 = 250) scaled by the payload script to int(250 x 0.98743) = 246 (tooltip 246.86); the tooltip adds $spfi*0.35. Real Thaumaturgy at the dummy with Flame Glyph 520091 set by the harness in the after arm; read before the first 2000 ms tick of the periodic part, control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane)."
+    },
+    {
+      "spell": 520092,
+      "name": "Arcane Glyph (unleash damage, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "unleash_direct",
+      "label_suffix": "unleash_direct",
+      "quote": "Unleash: Deals ${$520098m1*$<scalingbp>+$spa*0.18} Arcane Damage to enemies near the primary target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 301.5,
+      "after_at_least": 300.5,
+      "after_at_most": 302.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520098 Effect[0] SCHOOL_DAMAGE BasePoints 275 (+1 = 276) scaled by the payload script to int(276 x 0.98743) = 272 (tooltip 272.53), TargetA enemy, TargetB area enemy radius index 13; the tooltip adds $spa*0.18. Real Thaumaturgy at the dummy with Arcane Glyph 520092 set by the harness in the after arm; the primary target dummy is read; control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane)."
+    },
+    {
+      "spell": 520092,
+      "name": "Arcane Glyph (unleash damage at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "unleash_direct_sp",
+      "label_suffix": "unleash_direct_sp",
+      "quote": "Unleash: Deals ${$520098m1*$<scalingbp>+$spa*0.18} Arcane Damage to enemies near the primary target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 4298.0,
+      "after_at_least": 4290,
+      "after_at_most": 4306,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520098 Effect[0] SCHOOL_DAMAGE BasePoints 275 (+1 = 276) scaled by the payload script to int(276 x 0.98743) = 272 (tooltip 272.53), TargetA enemy, TargetB area enemy radius index 13; the tooltip adds $spa*0.18. Real Thaumaturgy at the dummy with Arcane Glyph 520092 set by the harness in the after arm; the primary target dummy is read; control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane). Spell power 20000 (spell power arm): 301.9 + 0.18 x 1.110 x 20000 = 4297.9.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 705627,
+      "name": "Glyph Seeker (Primordial Blast +20%)",
+      "kind": "hit_ratio",
+      "variant": "pb",
+      "label_suffix": "pb",
+      "quote": "Increases the damage of Primordial Blast and Thaumaturgy by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 800732,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705627
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705627 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 (+20%, $s1), class mask on Primordial Blast / Thaumaturgy. Non-critical hits of Primordial Blast 800732 without (control) and with 705627 learned, 823764 on the caster in both arms (no partial resist): expected mean ratio 1.2."
+    },
+    {
+      "spell": 705627,
+      "name": "Glyph Seeker (Thaumaturgy +20%)",
+      "kind": "hit_ratio",
+      "variant": "thaum",
+      "label_suffix": "thaum",
+      "quote": "Increases the damage of Primordial Blast and Thaumaturgy by $s1%.",
+      "expected": 1.2,
+      "observe_spell": 804550,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705627
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "705627 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 19 (+20%, $s1), class mask on Primordial Blast / Thaumaturgy. Non-critical hits of Thaumaturgy 804550 without (control) and with 705627 learned, 823764 on the caster in both arms (no partial resist): expected mean ratio 1.2."
+    },
+    {
+      "spell": 500121,
+      "name": "Eye of the Beholder (Primordial Blast +25%)",
+      "kind": "hit_ratio",
+      "variant": "pb",
+      "label_suffix": "pb",
+      "quote": "While active, the damage of your Glyphic Ruin and Primordial Blast is increased by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 800732,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500121
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "500121 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 24 (+25%, $s1) while Eye of the Beholder is active (real cast of 500121 in the treatment arm, no cast in the control arm), on Primordial Blast 800732. Non-critical hits, 823764 on the caster in both arms: expected mean ratio 1.25."
+    },
+    {
+      "spell": 500121,
+      "name": "Eye of the Beholder (Glyphic Ruin +25%)",
+      "kind": "hit_ratio",
+      "variant": "gr",
+      "label_suffix": "gr",
+      "quote": "While active, the damage of your Glyphic Ruin and Primordial Blast is increased by $s1%.",
+      "expected": 1.25,
+      "observe_spell": 801179,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          500121
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "500121 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 24 (+25%, $s1) while Eye of the Beholder is active (real cast of 500121 in the treatment arm, no cast in the control arm), on Glyphic Ruin 801179. Non-critical hits, 823764 on the caster in both arms: expected mean ratio 1.25. Spell power 20000 (harness fixture) so that the wide die of Glyphic Ruin (20 sides) is small against the hit and the ratio of means converges at 60 trials; the +25% multiplies the whole hit.",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 804557,
+      "name": "Advanced Magi (Elemental Burst spell power scaling +25%)",
+      "kind": "hit_ratio",
+      "variant": "sp_scaling",
+      "label_suffix": "sp_scaling",
+      "quote": "Increases the spell power scaling of Elemental Burst by $s2%.",
+      "expected": 1.2477,
+      "observe_spell": 802202,
+      "cast_power": 1480,
+      "weapon_set": "Glyphic",
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804557
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "804557 Effect[1] aura 108 ADD_PCT_MODIFIER SpellModOp 41 (BonusMultiplier), BasePoints 24 (+25%, $s2) on Elemental Burst 802202. Spell power 20000 (harness fixture) so the SP term dominates: damage = B + 0.55 x 20000 x (1 + 0.25 with the talent); B = 44.5 (C0 effect_value read 802202 e0) + 0.05 x 239 attack power = 56.5. Expected mean ratio (56.5 + 13750) / (56.5 + 11000) = 1.2477 (a no-op talent reads 1.0, an extra +25% on the whole hit 1.25 only without the base part). Non-critical hits, 823764 on the caster in both arms.",
+      "fixture": {
+        "spell_power": 20000
+      }
+    },
+    {
+      "spell": 500121,
+      "name": "Eye of the Beholder (spell crit +25%)",
+      "kind": "metric_delta",
+      "variant": "crit",
+      "label_suffix": "crit",
+      "quote": "Increases your spell critical strike chance by $s2% for $d.",
+      "trigger_spell": 500121,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_crit_chance",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 25,
+      "expected_gain": 25,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "500121 Effect[1] aura 71 MOD_SPELL_CRIT_CHANCE_SCHOOL MiscValue 126 (magic schools), BasePoints 24 (+25%, $s2). Fire spell crit chance read before and after one real cast of Eye of the Beholder.",
+      "cast_in_before": false,
+      "cast_power": 1480
+    },
+    {
+      "spell": 500121,
+      "name": "Eye of the Beholder (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Increases your spell critical strike chance by $s2% for $d.",
+      "trigger_spell": 500121,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 500121
+      },
+      "before_expected": 0,
+      "expected": 14800,
+      "expected_gain": null,
+      "tolerance": 500,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "500121 DurationIndex 8 = 15000 ms (SpellDuration). The remaining time of the aura read 500 ms after one real cast, about 14.4-15 s (0 before the cast).",
+      "cast_in_before": false,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520156,
+      "name": "Glyph God (Glyphic Overload cooldown -15 sec)",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Reduces the cooldown of Glyphic Overload by $/1000;s1 sec.",
+      "trigger_spell": 520099,
+      "gate_spell": 520156,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 520099
+      },
+      "before_expected": 43000,
+      "expected": 28000,
+      "expected_gain": -15000,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "520156 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -15001 = -15000 ms ($/1000;s1 = 15 s). Glyphic Overload 520099 RecoveryTime 45000 ms: its cooldown read 500 ms after one real cast is about 44.4 s without 520156 and 29.4 s with it; gain -15000.",
+      "cast_power": 1480
+    },
+    {
+      "spell": 805724,
+      "name": "Phase Rush (movement speed +25%)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Casting Thaumaturgy now grants you $805725s1% increased movement speed for $805725d.",
+      "trigger_spell": 804550,
+      "gate_spell": 805724,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.25,
+      "expected_gain": 0.25,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805725 Effect[0] aura 31 MOD_INCREASE_SPEED, BasePoints 24 (+25%, $805725s1), cast on the caster by the Thaumaturgy script (AscensionRunemasterGlyphs.cpp AfterSuccessfulCast, gated by 805724 learned); run speed rate read after a real Thaumaturgy 804550 at the dummy, 1.0 in the control arm (same cast without 805724).",
+      "dummy_distance": 10,
+      "cast_power": 1480
+    },
+    {
+      "spell": 805724,
+      "name": "Phase Rush (lasts 5 sec)",
+      "kind": "metric_delta",
+      "variant": "speed_duration",
+      "label_suffix": "speed_duration",
+      "quote": "Casting Thaumaturgy now grants you $805725s1% increased movement speed for $805725d.",
+      "trigger_spell": 804550,
+      "gate_spell": 805724,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 805725
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "expected_gain": null,
+      "tolerance": 600,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "805725 DurationIndex 28 = 5000 ms (SpellDuration). Remaining time of the speed aura read 500 ms after a real Thaumaturgy at the dummy: about 4.4-5 s; 0 in the control arm without 805724.",
+      "dummy_distance": 10,
+      "cast_power": 1480
+    },
+    {
+      "spell": 707654,
+      "name": "Frigid Elements (Frigid Blast cast time +1 sec)",
+      "kind": "metric_delta",
+      "variant": "cast_time",
+      "label_suffix": "cast_time",
+      "quote": "but the cast time is increased by $/1000;S1 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 707654,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 1500,
+      "expected": 2500,
+      "expected_gain": 1000,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707654 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME), BasePoints 999 = +1000 ms ($/1000;S1 = 1 s). Frigid Blast 500118 CastingTimeIndex 16 = 1500 ms (SpellCastTimes): read before and after 707654 is learned."
+    },
+    {
+      "spell": 804580,
+      "name": "Ley Magician (spell damage 30% of Spirit and 10% of Intellect)",
+      "kind": "metric_delta",
+      "variant": "spell_power",
+      "label_suffix": "spell_power",
+      "quote": "Increases your spell damage by $s3% of Spirit",
+      "trigger_spell": 60229,
+      "gate_spell": 804580,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_power",
+      "fields": {
+        "school": 4
+      },
+      "before_expected": 0,
+      "expected": 39.75,
+      "expected_gain": 39.75,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804580 Effect[1] aura 174 MOD_SPELL_DAMAGE_OF_STAT_PERCENT MiscValue 127 (Intellect part, BasePoints 9 = 10%, $s2) and Effect[2] (Spirit part, BasePoints 29 = 30%, $s3). Reference Intellect 95 and Spirit 100.94 (stat_exact reads of this lot, p02): +0.30 x 100.94 + 0.10 x 95 = 39.78 Fire spell power (judged as 39.75, tolerance 1), read before and after 804580 is learned."
+    },
+    {
+      "spell": 804580,
+      "name": "Ley Magician (spell hit rating 6% of Spirit)",
+      "kind": "metric_delta",
+      "variant": "hit_rating",
+      "label_suffix": "hit_rating",
+      "quote": "and spell hit rating by $s1% of your Spirit.",
+      "trigger_spell": 60229,
+      "gate_spell": 804580,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "before_expected": 0,
+      "expected": 6.0,
+      "expected_gain": 6.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "804580 Effect[0] aura 220 MOD_RATING_FROM_STAT MiscValue 128 (spell hit rating), BasePoints 5 = 6% ($s1) of Spirit 100.94 = 6.06, judged as 6.0, read as the integer rating gain (6) with a tolerance of 1."
+    },
+    {
+      "spell": 705564,
+      "name": "Focusing Crystals Rank 1 (magic damage +3%)",
+      "kind": "metric_delta",
+      "variant": "magic_damage",
+      "label_suffix": "magic_damage",
+      "quote": "Increases your Magic Damage dealt by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 705564,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 802202,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1.03,
+      "expected_gain": null,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705564 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126 (magic schools), BasePoints 2 (+3%, $s1). The caster's damage done multiplier for Elemental Burst 802202 at the dummy read before and after the passive is learned: ratio 1.03.",
+      "expected_ratio": 1.03
+    },
+    {
+      "spell": 707879,
+      "name": "Focusing Crystals Rank 2 (magic damage +6%)",
+      "kind": "metric_delta",
+      "variant": "magic_damage",
+      "label_suffix": "magic_damage",
+      "quote": "Increases your Magic Damage dealt by $s1%",
+      "trigger_spell": 60229,
+      "gate_spell": 707879,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 802202,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1.06,
+      "expected_gain": null,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707879 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126 (magic schools), BasePoints 5 (+6%, $s1). The caster's damage done multiplier for Elemental Burst 802202 at the dummy read before and after the passive is learned: ratio 1.06.",
+      "expected_ratio": 1.06
+    },
+    {
+      "spell": 560527,
+      "name": "Runes of Quickness (spell haste +3%)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Increases the spell haste of all party and raid members by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 560527,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 802202
+      },
+      "before_expected": 2000,
+      "expected": 1941.75,
+      "expected_gain": -58.25,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560527 Effect[0] aura 216 HASTE_SPELLS (area aura on the caster's party and raid, includes the caster), BasePoints 2 (+3%, $s1): Elemental Burst 802202 base cast time 2000 ms (CastingTimeIndex 5) divided by 1.03 = 1941.75 (rounded to a quarter ms) after 560527 is learned."
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Glyphic Ruin unleashes it too)",
+      "kind": "metric_delta",
+      "variant": "unleash_ruin",
+      "label_suffix": "unleash_ruin",
+      "quote": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520097
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 (Unleashed Flame Glyph) StackAmount 3, Effect[0] school damage, Effect[1] periodic damage; the Flame Glyph 520091 is set by the harness in the after arm only and consumed by the unleash. A real Glyphic Ruin 801179 (cast time 2500 ms) at the dummy: the Unleashed Flame Glyph 520097 reads 1 stack on the dummy after the cast, 0 in the control arm without a Glyph. 823764 and 984954 on the caster in both arms.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Glyphic Ruin unleashes it too)",
+      "kind": "metric_delta",
+      "variant": "unleash_ruin",
+      "label_suffix": "unleash_ruin",
+      "quote": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
+      "trigger_spell": 801179,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 301.5,
+      "after_at_least": 300.5,
+      "after_at_most": 302.5,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520098 Effect[0] SCHOOL_DAMAGE BasePoints 275 (+1 = 276) scaled by the payload script to int(276 x 0.98743) = 272, times the caster done multiplier 1.110 = 301.9 (p03). A real Glyphic Ruin 801179 at the dummy with Arcane Glyph 520092 set by the harness in the after arm; control without a Glyph reads 0."
+    },
+    {
+      "spell": 704139,
+      "name": "Harnessing Leylines (a stack every sec, read 3900 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stack_per_sec",
+      "label_suffix": "stack_per_sec",
+      "quote": "You now gain a stack of Harnessed Leylines every $t1 sec for $d.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 3900,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "704139 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 804316, Amplitude 1000 ms ($t1 = 1 s); 704139 is a passive (Attributes 192) so the aura starts when the harness learns it: the first stack is about 480 ms before the cast read starts (p07 read of the first stack's age: 3.0 s at 3500 ms) and 804316 (StackAmount 10) gets one stack at the start and one per second after: 4 stacks at 3900 ms (age 3.4 s), 7 stacks at 6900 ms (age 6.4 s), so the two reads differ by 3 stacks in 3 s; 0 before the cast.",
+      "tolerance": 0.5
+    },
+    {
+      "spell": 704139,
+      "name": "Harnessing Leylines (a stack every sec, read 6900 ms after the cast)",
+      "kind": "metric_delta",
+      "variant": "stack_per_sec_b",
+      "label_suffix": "stack_per_sec_b",
+      "quote": "You now gain a stack of Harnessed Leylines every $t1 sec for $d.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 7,
+      "wait_ms": 6900,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "704139 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL 804316, Amplitude 1000 ms ($t1 = 1 s); 704139 is a passive (Attributes 192) so the aura starts when the harness learns it: the first stack is about 480 ms before the cast read starts (p07 read of the first stack's age: 3.0 s at 3500 ms) and 804316 (StackAmount 10) gets one stack at the start and one per second after: 4 stacks at 3900 ms (age 3.4 s), 7 stacks at 6900 ms (age 6.4 s), so the two reads differ by 3 stacks in 3 s; 0 before the cast.",
+      "tolerance": 0.5
+    },
+    {
+      "spell": 804316,
+      "name": "Harnessing Leylines (stacks do not refresh the duration)",
+      "kind": "metric_delta",
+      "variant": "no_refresh",
+      "label_suffix": "no_refresh",
+      "quote": "Additional applications do not refresh the effect.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 12500,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "804316 DurationIndex 8 = 15000 ms. spell_ascension_runemaster_harnessed_leylines (AscensionRunemasterTalentEffects.cpp) restores the remaining duration at every re-application. First tick at 1000 ms after the cast, read 3500 ms after the cast: remaining = 15000 - 2500 = 12500 ms without refresh (14500 if each stack refreshed it); 0 before the cast.",
+      "tolerance": 700
+    },
+    {
+      "spell": 704139,
+      "name": "Harnessing Leylines (stacks reset after the duration)",
+      "kind": "metric_delta",
+      "variant": "stacks_reset",
+      "label_suffix": "stacks_reset",
+      "quote": "After the duration, the stacks reset.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 16500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "804316 lasts 15000 ms (DurationIndex 8) from its first application, one second after the cast, and 704139 has no duration (DurationIndex 21 = infinite) so its periodic trigger continues: the stacks reached 10 at 10 s, the first aura ends 16 s after the cast and the next tick starts a new one, so 16500 ms after the cast the stacks read 1 (not 10, and not 11 or more), judged between 0.5 and 1.5.",
+      "tolerance": 0.6
+    },
+    {
+      "spell": 300576,
+      "name": "Arcane Student (Glyphic Ruin critical strike chance +100 with Glyphic Overload up)",
+      "kind": "metric_delta",
+      "variant": "ruin_crit",
+      "label_suffix": "ruin_crit",
+      "quote": "While Glyphic Overload is active, your Glyphic Ruin is guaranteed to critically strike.",
+      "trigger_spell": 520099,
+      "gate_spell": 300576,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 801179,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "observe_source": "300576 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 99 (+100), class mask word 2 = 128 = the Glyphic Overload 520099 (SpellFamilyFlags[2] 128): it raises effect 1 of Glyphic Overload from 0 (BasePoints -1, die 1) to +100. Overload Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE MiscValue 7, class mask word 0 = 4096 (Glyphic Ruin 801179 SpellFamilyFlags[0] 5120 contains 4096). Glyphic Overload is cast for real in both phases; Glyphic Ruin spell crit chance (SpellDoneCritChance) read before and after 300576 is learned: +100 at the reference character crit of 0."
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph (periodic damage per tick, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "dot_tick",
+      "label_suffix": "dot_tick",
+      "quote": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520097,
+        "effect": 1
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 273.0,
+      "after_at_least": 272.5,
+      "after_at_most": 273.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 249 (+1 = 250), Amplitude 2000 ms: the stored amount of one tick (aura_amount, effect 1) read on the dummy after a real Thaumaturgy 804550 with Flame Glyph 520091 set in the after arm; control without a Glyph reads 0. Base: int(250 x scalingbp 0.98743) = 246 x done multiplier 1.110 = 273.1 (p03 diag, the same multiplier as the direct part). Tooltip per tick: $m2*$<scalingbp>+$SP*.1. 823764 and 984954 on the caster.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph (periodic damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "dot_tick_sp",
+      "label_suffix": "dot_tick_sp",
+      "quote": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520097,
+        "effect": 1
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2493.0,
+      "after_at_least": 2492.5,
+      "after_at_most": 2493.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 249 (+1 = 250), Amplitude 2000 ms: the stored amount of one tick (aura_amount, effect 1) read on the dummy after a real Thaumaturgy 804550 with Flame Glyph 520091 set in the after arm; control without a Glyph reads 0. Base: int(250 x scalingbp 0.98743) = 246 x done multiplier 1.110 = 273.1 (p03 diag, the same multiplier as the direct part). Tooltip per tick: $m2*$<scalingbp>+$SP*.1. 823764 and 984954 on the caster. Spell power 20000 (fixture): (246.86 + 0.1 x 20000) x 1.110 = 2493.1 (246 + 2000 = 2246 x 1.110 = 2493.06).",
+      "measure_actor": "dummy",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Frost Salvo)",
+      "kind": "metric_delta",
+      "variant": "frost_salvo",
+      "label_suffix": "frost_salvo",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800730,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 127.5,
+      "after_at_least": 126.5,
+      "after_at_most": 128.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Frost Salvo 800730 at the target of every unleashed Glyph while 800752 is on the caster. 800730 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Frost Glyph set in both phases (the before arm unleashes it without 800752: 800730 reads 0) and 800752 learned in the after arm; done multiplier of 800730 1.110 (p10 diag). 823764 and 984954 on the caster. 115 x 1.110 = 127.65 at spell power 0.",
+      "gate_spell": 800752
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Frost Salvo)",
+      "kind": "metric_delta",
+      "variant": "frost_salvo_sp",
+      "label_suffix": "frost_salvo_sp",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800730,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1459.75,
+      "after_at_least": 1458.5,
+      "after_at_most": 1461,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Frost Salvo 800730 at the target of every unleashed Glyph while 800752 is on the caster. 800730 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Frost Glyph set in both phases (the before arm unleashes it without 800752: 800730 reads 0) and 800752 learned in the after arm; done multiplier of 800730 1.110 (p10 diag). 823764 and 984954 on the caster. (115 + 0.06 x 20000) x 1.110 = 1459.65 at spell power 20000.",
+      "player_spell_power": 20000,
+      "gate_spell": 800752
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Flame Salvo)",
+      "kind": "metric_delta",
+      "variant": "flame_salvo",
+      "label_suffix": "flame_salvo",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800729,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 127.5,
+      "after_at_least": 126.5,
+      "after_at_most": 128.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Flame Salvo 800729 at the target of every unleashed Glyph while 800752 is on the caster. 800729 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Flame Glyph set in both phases (the before arm unleashes it without 800752: 800729 reads 0) and 800752 learned in the after arm; done multiplier of 800729 1.110 (p10 diag). 823764 and 984954 on the caster. 115 x 1.110 = 127.65 at spell power 0.",
+      "gate_spell": 800752
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Arcane Salvo)",
+      "kind": "metric_delta",
+      "variant": "arcane_salvo",
+      "label_suffix": "arcane_salvo",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800731,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 127.5,
+      "after_at_least": 126.5,
+      "after_at_most": 128.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Arcane Salvo 800731 at the target of every unleashed Glyph while 800752 is on the caster. 800731 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Arcane Glyph set in both phases (the before arm unleashes it without 800752: 800731 reads 0) and 800752 learned in the after arm; done multiplier of 800731 1.110 (p10 diag). 823764 and 984954 on the caster. 115 x 1.110 = 127.65 at spell power 0.",
+      "gate_spell": 800752
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (usable while stealthed)",
+      "kind": "metric_delta",
+      "variant": "stealth",
+      "label_suffix": "stealth",
+      "quote": "Usable while stealthed.",
+      "trigger_spell": 520099,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520099
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "520099 AttributesEx 32 = SPELL_ATTR1_ALLOW_WHILE_STEALTHED. Runeshroud 500288 (Effect[0] aura 36 MOD_SHAPESHIFT form 30, stealth) is set on the caster in both phases (the same fixture as cast_auras for the stealth-only spells); one real cast of Glyphic Overload then reads its aura at 1 stack (not refused for the form), 0 before the cast."
+    },
+    {
+      "spell": 520106,
+      "name": "Glyphic Overload (Unleashed Arcane Glyph deals 100% more damage)",
+      "kind": "metric_delta",
+      "variant": "arcane_double",
+      "label_suffix": "arcane_double",
+      "quote": "Deals $520099s1% increased damage.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520098,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 604.0,
+      "after_at_least": 602.5,
+      "after_at_most": 605.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520099 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 99 (+100%, $520099s1) on class mask 67108864 (the Glyph payload spells); 520098 base int(276 x 0.98743) = 272, doubled = 544, times the done multiplier 1.110 = 603.8 (p03: 301.9 without Overload). One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520108,
+      "name": "Glyphic Overload (Frost root does not break on damage taken)",
+      "kind": "metric_delta",
+      "variant": "root_holds",
+      "label_suffix": "root_holds",
+      "quote": "Does not break on damage taken.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520108
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520108 Overloaded Frost Glyph Effect[0]/[1] aura 26 MOD_ROOT, DurationIndex 27; the unleash damage lands at once and the Flame Glyph periodic damage (520097, Amplitude 2000 ms, and Overloaded Flame 520107, Amplitude 1500 ms) ticks on the same dummy before the read at 2600 ms, the root still reads 1 stack. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "measure_actor": "dummy",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame periodic damage per tick)",
+      "kind": "metric_delta",
+      "variant": "flame_dot",
+      "label_suffix": "flame_dot",
+      "quote": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520107,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 103.25,
+      "after_at_least": 102.5,
+      "after_at_most": 104,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 94 (+1 = 95), Amplitude 1500 ms, spell_bonus_data dot 0.4 (rev_20260907_22): the payload script sets int(95 x 0.98743) = 93 and the tick (aura_amount, effect 0) is (93 + 0.4 x spell power) x 1.110. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. At spell power 0: 93 x 1.110 = 103.2.",
+      "measure_actor": "dummy",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame periodic damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "flame_dot_sp",
+      "label_suffix": "flame_dot_sp",
+      "quote": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520107,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 8983.5,
+      "after_at_least": 8982.5,
+      "after_at_most": 8984.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 94 (+1 = 95), Amplitude 1500 ms, spell_bonus_data dot 0.4 (rev_20260907_22): the payload script sets int(95 x 0.98743) = 93 and the tick (aura_amount, effect 0) is (93 + 0.4 x spell power) x 1.110. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. At spell power 20000: (93 + 8000) x 1.110 = 8983.2.",
+      "measure_actor": "dummy",
+      "player_spell_power": 20000,
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame reaches the extra enemy area1)",
+      "kind": "metric_delta",
+      "variant": "extra_area1",
+      "label_suffix": "extra_area1",
+      "quote": "Flame Glyph now affects 2 additional enemies,",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520107,
+        "target": "area1"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 description: Flame Glyph now affects 2 additional enemies. Two more dummies (area1, area2, 10 yd from the caster beside the primary) stand near the target; after a real Glyphic Overload and Thaumaturgy at the primary the Overloaded Flame Glyph 520107 is read on each. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "measure_actor": "area1",
+      "area_dummies": [
+        10,
+        10
+      ],
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520107,
+      "name": "Glyphic Overload (Overloaded Flame reaches the extra enemy area2)",
+      "kind": "metric_delta",
+      "variant": "extra_area2",
+      "label_suffix": "extra_area2",
+      "quote": "Flame Glyph now affects 2 additional enemies,",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520107,
+        "target": "area2"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520107 description: Flame Glyph now affects 2 additional enemies. Two more dummies (area1, area2, 10 yd from the caster beside the primary) stand near the target; after a real Glyphic Overload and Thaumaturgy at the primary the Overloaded Flame Glyph 520107 is read on each. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "measure_actor": "area2",
+      "area_dummies": [
+        10,
+        10
+      ],
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 520099,
+      "name": "Glyphic Overload (the overload ends with the next unleash)",
+      "kind": "metric_delta",
+      "variant": "consumed",
+      "label_suffix": "consumed",
+      "quote": "granting all active Glyphs an additional effect the next time you unleash them on an enemy.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520099
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 0,
+      "expected": 0.0,
+      "after_at_least": -0.5,
+      "after_at_most": 0.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionRunemasterGlyphs.cpp removes Glyphic Overload 520099 once a releaser has unleashed an active Glyph; the aura reads 1 right after the cast (gives_* and stealth variants) and 0 after the Thaumaturgy unleash. One real Glyphic Overload 520099 on the caster in the after arm only (it generates Frost, Flame and Arcane Glyphs and stays up), then a real Thaumaturgy 804550 at the dummy (spell_ascension_runemaster_glyph_payload reads the Overload aura); the before arm casts only the Thaumaturgy without Glyphs (reads 0). 823764 and 984954 on the caster in both arms. ",
+      "gate_spell": 520099,
+      "setup_casts": [
+        520099
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "cast_power": 1480
+    },
+    {
+      "spell": 560527,
+      "name": "Runes of Quickness (does not stack with Visions 560526)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60229,
+      "gate_spell": 560527,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 802202
+      },
+      "before_expected": 1941.75,
+      "expected": 1941.75,
+      "expected_gain": 0,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560527 Effect[0] and Visions 560526 Effect[0] are both SPELL_EFFECT_APPLY_AREA_AURA_RAID with aura 216 HASTE_SPELLS, BasePoints 2 (+3%), and both are in spell_group 2000182 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, rev_20260908_05_guardian_completion.sql:345-346). Visions is learned up front as a fixture (its other effect, aura 79 damage done, does not touch cast time): Elemental Burst 802202 reads 2000 / 1.03 = 1941.75 ms before; after also learning 560527 it must stay 1941.75 (the group keeps the single highest +3%), while summing would read 2000 / 1.0609 = 1885.3.",
+      "learn": [
+        560526
+      ]
+    },
+    {
+      "spell": 520138,
+      "kind": "metric_delta",
+      "gate_spell": 520138,
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "forced_roll": 520138,
+      "cast_power": 1480,
+      "wait_ms": 2600,
+      "expire_ms": 600,
+      "void_on_cast_failure": true,
+      "name": "Cold Elements (Frigid Blast cooldown reset)",
+      "variant": "reset",
+      "label_suffix": "reset",
+      "quote": "reset the cooldown of Frigid Blast",
+      "setup_casts": [
+        500118
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 12200,
+      "expected": 0,
+      "tolerance": 1500,
+      "observe_source": "Cold Elements 520138 (ProcChance 20, proven by 520138 proc_rate) is forced for the scenario (forced_roll, the 20% roll is the proc_rate claim, here only the effect is read); a landed Elemental Burst 802202 on the dummy then casts Cold Elements 802648 on the caster. 802648 Effect[1] (effect 165, MiscValue 500118) resets Frigid Blast 500118 (CategoryRecoveryTime 15000). A real Frigid Blast is cast first in both arms; its remaining cooldown is read after the Elemental Burst: 15000 less the 1700 ms setup wait, the 2600 ms read wait and the Elemental Burst cast start: about 12200 without the talent (12191 measured), 0 with it.",
+      "learn": [
+        500118
+      ],
+      "setup_wait_ms": 1700
+    },
+    {
+      "spell": 520138,
+      "kind": "metric_delta",
+      "gate_spell": 520138,
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "weapon_set": "Glyphic",
+      "forced_roll": 520138,
+      "cast_power": 1480,
+      "wait_ms": 2600,
+      "expire_ms": 600,
+      "void_on_cast_failure": true,
+      "name": "Cold Elements (next Frigid Blast is instant)",
+      "variant": "instant",
+      "label_suffix": "instant",
+      "quote": "make its next use within $802648d instant cast",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 500118
+      },
+      "before_expected": 1500,
+      "expected": 0,
+      "tolerance": 2,
+      "observe_source": "Cold Elements 520138 (ProcChance 20, proven by 520138 proc_rate) is forced for the scenario (forced_roll, the 20% roll is the proc_rate claim, here only the effect is read); a landed Elemental Burst 802202 on the dummy then casts Cold Elements 802648 on the caster. 802648 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 (-100%) on the Frigid Blast mask: the cast time of Frigid Blast 500118 (CastingTimeIndex 16 = 1500 ms) reads 1500 without and 0 with the aura."
+    },
+    {
+      "spell": 705634,
+      "name": "Kirin Tor Agent (Eye of the Beholder grants the aura)",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Casting Eye of the Beholder now rapidly reduces the coldown of your Rune spells and Phase Out for the duration.",
+      "trigger_spell": 500121,
+      "gate_spell": 705634,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706422
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705634 Effect[0] aura 42 PROC_TRIGGER_SPELL ProcChance 100 trigger 706422, spell_proc rev_20260928_63_runemaster_kirin_tor_agent.sql (ProcFlags 0x4000, cast phase, family 38 mask1 4): one real Eye of the Beholder 500121 on the caster reads 706422 at 0 stacks without the talent and 1 stack with it (100% chance, one cast)."
+    },
+    {
+      "spell": 706422,
+      "name": "Kirin Tor Agent (Guarding Rune remaining cooldown cut every tick)",
+      "kind": "cooldown_tick_cut",
+      "label_suffix": "tick_cut_500464",
+      "variant": "tick_cut_500464",
+      "quote": "Casting Eye of the Beholder now rapidly reduces the coldown of your Rune spells and Phase Out for the duration.",
+      "cooled_spell": 500464,
+      "phase_aura": 706422,
+      "expected_pct": 5,
+      "cast_power": 1480,
+      "observe_source": "706422 Kirin Tor Agent (the aura Eye of the Beholder grants through 705634, DurationIndex 8) has three PERIODIC_TRIGGER_SPELL effects every 3000 ms casting 807980, 807629 and 807979; each triggered spell has SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT (192) effects, BasePoints 4 + DieSides 1 = 5 percent of the remaining cooldown, MiscValue the cooled spell: 807629 carries 524930 Ice Rune, 500464 Guarding Rune and 572134 Speed Rune, 807979 carries 500671 Phase Out. Guarding Rune 500464 is cast at the dummy with 706422 set on the caster; its remaining cooldown is read every 120 ms, 80 reads: each 3000 ms tick cuts 5% of what remains.",
+      "reads": 80,
+      "read_step_ms": 120
+    },
+    {
+      "spell": 706422,
+      "name": "Kirin Tor Agent (Phase Out remaining cooldown cut every tick)",
+      "kind": "cooldown_tick_cut",
+      "label_suffix": "tick_cut_500671",
+      "variant": "tick_cut_500671",
+      "quote": "Casting Eye of the Beholder now rapidly reduces the coldown of your Rune spells and Phase Out for the duration.",
+      "cooled_spell": 500671,
+      "phase_aura": 706422,
+      "expected_pct": 5,
+      "cast_power": 1480,
+      "observe_source": "706422 Kirin Tor Agent (the aura Eye of the Beholder grants through 705634, DurationIndex 8) has three PERIODIC_TRIGGER_SPELL effects every 3000 ms casting 807980, 807629 and 807979; each triggered spell has SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT (192) effects, BasePoints 4 + DieSides 1 = 5 percent of the remaining cooldown, MiscValue the cooled spell: 807629 carries 524930 Ice Rune, 500464 Guarding Rune and 572134 Speed Rune, 807979 carries 500671 Phase Out. Phase Out 500671 is cast at the dummy with 706422 set on the caster; its remaining cooldown is read every 120 ms, 80 reads: each 3000 ms tick cuts 5% of what remains.",
+      "reads": 80,
+      "read_step_ms": 120
+    },
+    {
+      "spell": 805794,
+      "name": "Runic Obliteration (three missiles of 250, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "missiles",
+      "label_suffix": "missiles",
+      "quote": "Hurl powerful elemental missiles at an enemy, dealing ${$807014m1+$807014ppl1+$SP*0.44} Elemental Damage every $t1 sec for $d.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807014,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          805742,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 831.25,
+      "after_at_least": 829.5,
+      "after_at_most": 833,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runic Obliteration 805742 is set on the caster as a precondition fixture in the after arm (the chance to get it is proven by 705560 proc_rate); the real Primordial Blast 800732 is then replaced by Runic Obliteration 805794 (aura 23 PERIODIC_TRIGGER_SPELL 807014 every 300 ms, DurationIndex 36), whose missile 807014 (Effect[0] SCHOOL_DAMAGE BasePoints 249 + DieSides 1 = 250, EffectRealPointsPerLevel 0.495 x (60 - BaseLevel 60) = 0, spell_bonus_data 0.44 per spell power) lands three times (three missiles, runemaster-runic-obliteration-native-replacement-6381); control arm: the same cast without 805742 is the plain Primordial Blast and casts no 807014. 823764 and 984954 on the caster in both arms. Expected 3 x 250 x the caster's done multiplier 1.110 (observed in p03, source untraced) = 832.5 at spell power 0.",
+      "cast_power": 1480
+    },
+    {
+      "spell": 805794,
+      "name": "Runic Obliteration (three missiles at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "missiles_sp",
+      "label_suffix": "missiles_sp",
+      "quote": "Hurl powerful elemental missiles at an enemy, dealing ${$807014m1+$807014ppl1+$SP*0.44} Elemental Damage every $t1 sec for $d.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807014,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          805742,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 30135.0,
+      "after_at_least": 30130,
+      "after_at_most": 30140,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runic Obliteration 805742 is set on the caster as a precondition fixture in the after arm (the chance to get it is proven by 705560 proc_rate); the real Primordial Blast 800732 is then replaced by Runic Obliteration 805794 (aura 23 PERIODIC_TRIGGER_SPELL 807014 every 300 ms, DurationIndex 36), whose missile 807014 (Effect[0] SCHOOL_DAMAGE BasePoints 249 + DieSides 1 = 250, EffectRealPointsPerLevel 0.495 x (60 - BaseLevel 60) = 0, spell_bonus_data 0.44 per spell power) lands three times (three missiles, runemaster-runic-obliteration-native-replacement-6381); control arm: the same cast without 805742 is the plain Primordial Blast and casts no 807014. 823764 and 984954 on the caster in both arms. Spell power 20000: 3 x (250 + 0.44 x 20000) x 1.110 = 30138.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480
+    },
+    {
+      "spell": 805794,
+      "name": "Runic Obliteration (the missiles grant the flame Glyph)",
+      "kind": "metric_delta",
+      "variant": "glyph_flame",
+      "label_suffix": "glyph_flame",
+      "quote": "Each missile grants you a Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520091
+      },
+      "phase_auras": [],
+      "after_auras": [
+        [
+          805742,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Frost 92152, Flame 705625 and Arcane 805727 Glyph talents are learned; no Glyph held before the cast (phase fixtures of the harness). One plain Primordial Blast grants exactly one Glyph (Frost, proven by 92152 pb_grants), so reading the second Glyph of the chain (Flame) or the third (Arcane) after a Runic Obliteration cast shows one grant per missile (3 missiles = Frost, Flame, Arcane). Control arm: the plain cast reads 0.",
+      "learn": [
+        92152,
+        705625,
+        805727
+      ],
+      "cast_power": 1480
+    },
+    {
+      "spell": 805794,
+      "name": "Runic Obliteration (the missiles grant the arcane Glyph)",
+      "kind": "metric_delta",
+      "variant": "glyph_arcane",
+      "label_suffix": "glyph_arcane",
+      "quote": "Each missile grants you a Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520092
+      },
+      "phase_auras": [],
+      "after_auras": [
+        [
+          805742,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Frost 92152, Flame 705625 and Arcane 805727 Glyph talents are learned; no Glyph held before the cast (phase fixtures of the harness). One plain Primordial Blast grants exactly one Glyph (Frost, proven by 92152 pb_grants), so reading the second Glyph of the chain (Flame) or the third (Arcane) after a Runic Obliteration cast shows one grant per missile (3 missiles = Frost, Flame, Arcane). Control arm: the plain cast reads 0.",
+      "learn": [
+        92152,
+        705625,
+        805727
+      ],
+      "cast_power": 1480
+    },
+    {
+      "spell": 805794,
+      "name": "Runic Obliteration (scales with the Primordial Blast modifier of Glyph Seeker)",
+      "kind": "metric_delta",
+      "variant": "scales",
+      "label_suffix": "scales",
+      "quote": "Scales with modifiers to Primordial Blast.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807014,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          805742,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [],
+      "before_expected": 831,
+      "expected": 1830.0,
+      "after_at_least": 1826,
+      "after_at_most": 1834,
+      "wait_ms": 1500,
+      "expire_ms": 3600,
+      "void_on_cast_failure": true,
+      "observe_source": "Glyph Seeker 705627 (p05: Primordial Blast and Thaumaturgy damage +20%, SPELLMOD_DAMAGE class mask of Primordial Blast) is learned between the arms. Both arms hold Runic Obliteration 805742 and cast Primordial Blast 800732 (replaced by 805794, three missiles of 807014); without the modifier the three missiles read 831 (missiles entry); a missile that follows the modifiers of Primordial Blast reads 3 x int(250 x 1.2 x 1.110) = 3 x 333 = 999; spell_damage_total counts the damage of the whole scenario on the dummy, so the second read is 831 + 999 = 1830. 823764 and 984954 on the caster in both arms (Eye of the Beholder gave the same +25% on the second arm: 831 + 1038 = 1869).",
+      "cast_power": 1480,
+      "gate_spell": 705627
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (damage per tick, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "dot_tick",
+      "label_suffix": "dot_tick",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 525302,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 359.5,
+      "after_at_least": 359,
+      "after_at_most": 360,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525302 Effect[0] aura 3 PERIODIC_DAMAGE BasePoints 323 (+1 = 324), Amplitude 1000 ms, EffectRealPointsPerLevel 0 and BaseLevel 1 against level 60 per the tooltip; the tick is 324 x the done multiplier 1.110 (p03/p10 diag) = 359.6 at spell power 0, read on the dummy. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "dot_tick_sp",
+      "label_suffix": "dot_tick_sp",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 525302,
+        "effect": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 8795.75,
+      "after_at_least": 8795,
+      "after_at_most": 8796.5,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "Same read at spell power 20000 (the tooltip term $SP*0.38): (324 + 0.38 x 20000) x 1.110 = 8795.6. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
+      "measure_actor": "dummy",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (grants Transcribing)",
+      "kind": "metric_delta",
+      "variant": "transcribing",
+      "label_suffix": "transcribing",
+      "quote": "When you cast this ability, you are granted Transcribing for $525609d.",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 525609
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525609 Transcribing (DurationIndex 28) is read on the caster, 0 before the cast, 1 after it. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. "
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (envelops the enemy near the primary target area1)",
+      "kind": "metric_delta",
+      "variant": "area_area1",
+      "label_suffix": "area_area1",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them,",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 525302,
+        "target": "area1"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525302 Effect[0] TargetA 6 (enemy target), EffectRadiusIndex 195 area: two more dummies (area1, area2, 10 yd from the caster beside the primary) stand near the target; after the real cast the periodic aura 525302 is read on each. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
+      "measure_actor": "area1",
+      "area_dummies": [
+        10,
+        10
+      ]
+    },
+    {
+      "spell": 524952,
+      "name": "Manuscription (envelops the enemy near the primary target area2)",
+      "kind": "metric_delta",
+      "variant": "area_area2",
+      "label_suffix": "area_area2",
+      "quote": "Send manuscriptions to envelop an enemy and enemies around them,",
+      "trigger_spell": 524952,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 525302,
+        "target": "area2"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525302 Effect[0] TargetA 6 (enemy target), EffectRadiusIndex 195 area: two more dummies (area1, area2, 10 yd from the caster beside the primary) stand near the target; after the real cast the periodic aura 525302 is read on each. One real Manuscription 524952 at the dummy (instant, 14% base mana) in the after arm only; the before arm does not cast it and reads 0. 823764 and 984954 on the caster. ",
+      "measure_actor": "area2",
+      "area_dummies": [
+        10,
+        10
+      ]
+    },
+    {
+      "spell": 525609,
+      "name": "Transcribing (the next Thaumaturgy grants the Chapter of Flame)",
+      "kind": "metric_delta",
+      "variant": "chapter",
+      "label_suffix": "chapter",
+      "quote": "While active, your next Thaumaturgy or Glyphic Ruin will now grant you a Chapter of the same school as your active Attunement, causing your next 10 direct spell casts to deal additional school damage to nearby enemies,",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 525327
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801106,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 1800,
+      "cast_in_before": true,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525327 Chapter of Flame (Effect[0] aura 42 PROC_TRIGGER_SPELL 525601, ProcCharges 10): read on the caster, 0 before (no Transcribing), 1 after. Fire Tattoo 801106 (the active Attunement, AscensionRunemasterManuscription.cpp TattooChapter) is set on the caster in both arms as a precondition fixture; in the after arm a real Manuscription 524952 (which casts Transcribing 525609) precedes the real Thaumaturgy 804550 at the dummy; the before arm casts only the Thaumaturgy. OnSpellCast then removes Transcribing and casts Chapter of Flame 525327 on the caster. 823764 and 984954 on the caster. ",
+      "setup_casts": [
+        524952
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1200,
+      "learn": [
+        524952
+      ]
+    },
+    {
+      "spell": 525609,
+      "name": "Transcribing (the Chapter of Flame deals damage on the next direct cast)",
+      "kind": "metric_delta",
+      "variant": "chapter_damage",
+      "label_suffix": "chapter_damage",
+      "quote": "While active, your next Thaumaturgy or Glyphic Ruin will now grant you a Chapter of the same school as your active Attunement, causing your next 10 direct spell casts to deal additional school damage to nearby enemies,",
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 525601,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801106,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 359.25,
+      "after_at_least": 358,
+      "after_at_most": 360.5,
+      "wait_ms": 3200,
+      "expire_ms": 1800,
+      "cast_in_before": true,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected: 324 x the done multiplier 1.110 = 359 on the primary target at spell power 0 (first read of the helper). Fire Tattoo 801106 (Attunement) set on the caster in both arms; in the after arm a real Manuscription 524952 then a real Thaumaturgy 804550 leave Chapter of Flame 525327 (10 charges) on the caster, then the trigger is a real Elemental Burst 802202 at the dummy, whose hit casts Chapter of Flame damage 525601 (Effect[0] SCHOOL_DAMAGE BasePoints 323 + 1 = 324, ChainTarget 7, EffectDamageMultiplier 0.8, radius index 197) at its target; the before arm casts only the Elemental Burst. 823764 and 984954 on the caster. ",
+      "setup_casts": [
+        524952,
+        804550
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "learn": [
+        524952
+      ]
+    },
+    {
+      "spell": 525609,
+      "name": "Transcribing (each target hit past the initial takes 20% less)",
+      "kind": "metric_delta",
+      "variant": "chain_reduction",
+      "label_suffix": "chain_reduction",
+      "quote": "reduced by ${(1-$525601f1)*100}% for each target hit past the initial.",
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 525601,
+        "target": "area1"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801106,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 516.5,
+      "after_at_least": 514,
+      "after_at_most": 519,
+      "wait_ms": 3200,
+      "expire_ms": 1800,
+      "cast_in_before": true,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "Two more dummies (area1, area2, 5 yd from the caster beside the primary): the chain of 525601 (ChainTarget 7, EffectDamageMultiplier 0.8) hits them after the primary, the first jump at 0.8 and the second at 0.64 of the primary hit, so the two read 0.8 x 359 + 0.64 x 359 = 517 together. Fire Tattoo 801106 (Attunement) set on the caster in both arms; in the after arm a real Manuscription 524952 then a real Thaumaturgy 804550 leave Chapter of Flame 525327 (10 charges) on the caster, then the trigger is a real Elemental Burst 802202 at the dummy, whose hit casts Chapter of Flame damage 525601 (Effect[0] SCHOOL_DAMAGE BasePoints 323 + 1 = 324, ChainTarget 7, EffectDamageMultiplier 0.8, radius index 197) at its target; the before arm casts only the Elemental Burst. 823764 and 984954 on the caster. ",
+      "area_dummies": [
+        5,
+        5
+      ],
+      "fields_sum": {
+        "spell": 525601,
+        "target": "area2"
+      },
+      "setup_casts": [
+        524952,
+        804550
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "learn": [
+        524952
       ]
     }
   ],
