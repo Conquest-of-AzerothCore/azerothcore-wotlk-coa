@@ -1897,6 +1897,16 @@ SPELL_EFFECT_NORMALIZED_WEAPON_DMG and no school damage effect: the hand's weapo
 normalized speed, times 0.5 for an off-hand strike (`UNIT_MOD_DAMAGE_OFFHAND` TOTAL_PCT), plus the points the value
 spell's tooltip passes (halved and truncated on the off hand), then the hit's school mask mitigation. A non-physical
 off-hand strike is unmodelled (the engine skips the factor there; the expectation is not settled).
+`creature_weapon` (ADR 1603, provisional; with `creature_cast`, `normalized_value` and `caster_entry`) rolls the
+weapon of the casting creature in place of the player's: `{"min_per_level", "max_per_level", "rap", "intellect",
+"attack_time_ms", "source"}` give `Creature::CalculateMinMaxDamage` (level x per-level damage plus attack power / 14,
+times the attack time; damage modifier and variance 1), with the creature's attack power and attack time read after
+the hits (`owned_creature_attack_power`, `owned_creature_attack_time_ms`) and its weapon minimum
+(`owned_creature_weapon_damage_min`) read as a witness: a minimum that differs from the modelled one by more than 0.01
+leaves the hit unmodelled. The reference model sets the attack power to `int(rap x RAP + intellect x Intellect)`. A
+physical strike is unmodelled. `setup_casts` (`[[spell, target], ...]`) are cast once, after the learns and the
+target reads, before the control arm (a pet the trials need). Mechsuit: Laser Beam 807291 `pet_charge` (Sprocket
+Strike 805459 by ZIGGI-6K 500481, summoned once by 524840).
 `effective_school: true` (ADR 0810, only with `normalized_value`) is required for a raw mask that mixes the physical
 bit with a magic school, and refused otherwise: the engine loads such a mask without the physical bit
 (`SpellMgr.cpp:3936-3941`), so neither hand takes the off-hand factor and each hit loses min(resistance roll, armor

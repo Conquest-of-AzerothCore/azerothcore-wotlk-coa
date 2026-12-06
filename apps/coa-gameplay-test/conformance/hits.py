@@ -58,6 +58,9 @@ CLASS_MASK_WORDS = 3
 MAGIC_SCHOOLS = range(1, 7)
 NO_MITIGATION = MitigationModel(mean=1.0, variance=0.0)
 UNRESISTED_RANK_HITS = 'unresisted_rank_hits'
+CREATURE_INTELLECT_STAT = 3
+CREATURE_WEAPON = 'creature_weapon'
+CREATURE_WEAPON_WITNESS_TOLERANCE = 0.01
 CHARGE_RESTORED_HITS = 'charge_restored_hits'
 RANK_HIT_EFFECTS = 'rank_hit_effects'
 HIT_ROLES = ('hit_mean', 'periodic_total')
@@ -91,6 +94,18 @@ class WeaponProfile:
     max_damage: float
     speed_ms: int
     normalized_speed: float
+
+
+@dataclass(frozen=True)
+class CreatureWeapon:
+    entry: int
+    min_per_level: float
+    max_per_level: float
+    rap: float
+    intellect: float
+    attack_time_ms: int
+    attack_power: float | None = None
+    weapon_min: float | None = None
 
 
 @dataclass(frozen=True)
@@ -154,6 +169,21 @@ def moments(distribution: Distribution) -> tuple[float, float]:
 
 def float32(value: float) -> float:
     return FLOAT32.unpack(FLOAT32.pack(value))[0]
+
+
+def creature_attack_power(creature: CreatureWeapon, caster: CasterStats) -> float:
+    if creature.attack_power is not None:
+        return creature.attack_power
+    intellect = caster.stats[CREATURE_INTELLECT_STAT]
+    return float(int(float32(float32(float32(creature.rap) * caster.rap)
+                             + float32(float32(creature.intellect) * intellect))))
+
+
+def creature_weapon_range(creature: CreatureWeapon, level: int, attack_power: float) -> tuple[float, float]:
+    bonus = float32(float32(attack_power) / ATTACK_POWER_PER_DPS)
+    speed = float32(creature.attack_time_ms / 1000)
+    return tuple(float32(float32(float32(level * per_level) + bonus) * speed)
+                 for per_level in (creature.min_per_level, creature.max_per_level))
 
 
 def weapon_profile(class_file: dict) -> WeaponProfile | None:
@@ -975,7 +1005,8 @@ def resisted_within_armor(distribution: Distribution, resist_shares: Sequence[fl
 
 def script_normalized_value_model(class_file: dict, records: Records, facts: RankFacts, hit_spell: int,
                                   readout: Readout, value_effect: int, caster: CasterStats, target: TargetProfile,
-                                  auras: Sequence[int], unresisted: bool, effective_school: bool = False) -> HitModel:
+                                  auras: Sequence[int], unresisted: bool, effective_school: bool = False,
+                                  creature: CreatureWeapon | None = None) -> HitModel:
     weapon_effects = [effect for effect in facts.effects if effect in WEAPON_EFFECTS]
     if weapon_effects != [NORMALIZED_WEAPON_DMG] or SCHOOL_DAMAGE in facts.effects:
         raise Unmodelled(f'a normalized value hit needs one normalized weapon damage effect and no school damage '
@@ -987,6 +1018,10 @@ def script_normalized_value_model(class_file: dict, records: Records, facts: Ran
         raise Unmodelled(f'{hit_spell} has the school mask {raw_mask}, loaded as {school_mask}: effective_school is '
                          f'{"required" if mixed else "only"} for a mask that mixes physical and magic schools')
     physical = bool(school_mask & PHYSICAL_SCHOOL_MASK)
+    if creature is not None:
+        points, texts = fixed_value(readout, value_effect, 'flat')
+        return creature_normalized_value_model(class_file, records, facts, hit_spell, readout, texts, points, caster,
+                                               target, auras, unresisted, school_mask, creature)
     requirement = weapon_requirement(records, hit_spell, class_file)
     off_hand = attack_hand(requirement) == OFF_HAND
     if off_hand and not physical and not mixed:
@@ -1016,6 +1051,28 @@ def script_normalized_value_model(class_file: dict, records: Records, facts: Ran
     return HitModel(kind='weapon', mean=mean, sigma=sigma,
                     tooltip_mean=factor * ((weapon.min_damage + weapon.max_damage) / 2 + bonus) + passed,
                     modifiers=used, displayed=(*ordered(readout, texts), f'{hand} weapon {weapon.item}', *loaded))
+
+
+def creature_normalized_value_model(class_file: dict, records: Records, facts: RankFacts, hit_spell: int,
+                                    readout: Readout, texts: list[str], points: float, caster: CasterStats,
+                                    target: TargetProfile, auras: Sequence[int], unresisted: bool, school_mask: int,
+                                    creature: CreatureWeapon) -> HitModel:
+    if school_mask & PHYSICAL_SCHOOL_MASK:
+        raise Unmodelled(f'a creature weapon strike of {hit_spell} is modelled for a magic school only, not school '
+                         f'mask {school_mask}')
+    attack_power = creature_attack_power(creature, caster)
+    low, high = creature_weapon_range(creature, caster.level, attack_power)
+    if creature.weapon_min is not None and abs(creature.weapon_min - low) > CREATURE_WEAPON_WITNESS_TOLERANCE:
+        raise Unmodelled(f'creature {creature.entry} reads a weapon minimum of {creature.weapon_min:g}, not the '
+                         f'modelled {low:g} (level x {creature.min_per_level:g} plus attack power {attack_power:g} / '
+                         f'{ATTACK_POWER_PER_DPS:g}, times {creature.attack_time_ms} ms)')
+    used = applicable(for_school(aura_modifiers(records, auras, class_file['level']), school_mask), 'weapon')
+    hit = done(mapped(uniform(int(low), int(high)), lambda damage: damage + int(points)), used)
+    landed = hit if unresisted else mitigated(hit, spell_mitigation(
+        records, hit_spell, facts.effects.index(NORMALIZED_WEAPON_DMG), 'weapon', target, caster.level))
+    mean, sigma = moments(landed)
+    return HitModel(kind='weapon', mean=mean, sigma=sigma, tooltip_mean=(low + high) / 2 + int(points), modifiers=used,
+                    displayed=(*ordered(readout, texts), f'creature {creature.entry} weapon'))
 
 
 STATED_HANDS = {'off': OFF_HAND}
@@ -1128,8 +1185,11 @@ def script_hit_model(class_file: dict, tooltip_spell: int, hit_spell: int, caste
                      weapon_only: bool = False, normalized_value: bool = False,
                      effective_school: bool = False, normalized_percent: bool = False,
                      value_rolls: bool = False, taken_auras: Sequence[int] = (),
-                     level_points: bool = False, hand: str | None = None) -> HitModel:
+                     level_points: bool = False, hand: str | None = None,
+                     creature: CreatureWeapon | None = None) -> HitModel:
     records = records_of(class_file)
+    if creature is not None and not normalized_value:
+        raise Unmodelled(f'a creature weapon of {hit_spell} is a part of a normalized value hit')
     facts = facts_of(records, hit_spell)
     from tooltip_corrections import tooltip_readout
     readout = triggered_readout(tooltip_readout(class_file, records, tooltip_spell, caster), value_spell or hit_spell)
@@ -1150,7 +1210,7 @@ def script_hit_model(class_file: dict, tooltip_spell: int, hit_spell: int, caste
             raise Unmodelled(f'a normalized value hit of {hit_spell} reads its points from a value spell, and is not '
                              f'weapon-only')
         return script_normalized_value_model(class_file, records, facts, hit_spell, readout, value_effect, caster,
-                                             target, auras, unresisted, effective_school)
+                                             target, auras, unresisted, effective_school, creature)
     if effective_school:
         raise Unmodelled(f'effective_school of {hit_spell} is a part of a normalized value hit')
     if value_rolls and value_spell is None:
@@ -1200,12 +1260,23 @@ def reference_script_hit_model(class_file: dict, tooltip_spell: int, hit_spell: 
                                effective_school: bool = False, normalized_percent: bool = False,
                                value_rolls: bool = False, level_points: bool = False,
                                taken_auras: Sequence[int] = (), hand: str | None = None,
-                               known_auras: bool = True) -> HitModel:
+                               known_auras: bool = True, creature: CreatureWeapon | None = None) -> HitModel:
     known = class_file.get('known_auras', []) if known_auras else []
     return script_hit_model(class_file, tooltip_spell, hit_spell, reference_caster(class_file), REFERENCE_TARGET,
                             [*known, *model_auras], value_spell, value_effect, unresisted,
                             hit_effect, weapon_only, normalized_value, effective_school,
-                            normalized_percent, value_rolls, taken_auras, level_points, hand=hand)
+                            normalized_percent, value_rolls, taken_auras, level_points, hand=hand,
+                            creature=creature)
+
+
+def measured_creature_weapon(model: Mapping, measured: Mapping[str, float]) -> CreatureWeapon | None:
+    record = model.get(CREATURE_WEAPON)
+    if record is None:
+        return None
+    reads = record['reads']
+    return CreatureWeapon(record['entry'], record['min_per_level'], record['max_per_level'], record['rap'],
+                          record['intellect'], int(measured[reads['attack_time_ms']]),
+                          measured[reads['attack_power']], measured[reads['weapon_min']])
 
 
 def measured_hit_model(class_file: dict, expectation: Expectation, measured: Mapping[str, float]) -> HitModel:
@@ -1236,7 +1307,8 @@ def measured_hit_model(class_file: dict, expectation: Expectation, measured: Map
                                     expectation.model.get('value_rolls', False),
                                     expectation.model.get('taken_auras', []),
                                     expectation.model.get('level_points', False),
-                                    hand=expectation.model.get('hand'))
+                                    hand=expectation.model.get('hand'),
+                                    creature=measured_creature_weapon(expectation.model, measured))
         factor = expectation.model.get('gate_multiplier', 1.0)
         return scripted if factor == 1.0 else replace(scripted, mean=scripted.mean * factor)
     flat = block_value_terms(class_file, expectation.spell_id, measured)

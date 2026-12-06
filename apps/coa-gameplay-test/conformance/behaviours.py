@@ -12,11 +12,12 @@ import hit_ratio_owned
 import hit_ratio_stat_slope
 import hit_ratio_versus
 import hit_ratio_void
-from hits import (ARMOR_LABEL, DAMAGE_TAKEN, DRAIN_MS, HEAL_KINDS, MAIN_HAND, MAX_ACCELERATED_SCENARIO_MS,
-                  MAX_SCENARIO_MS, TIMEOUT_MARGIN_MS, VIEW_LEVEL_LABEL, Unmodelled, aura_modifiers, cast_steps,
-                  creature_fixture,
+from hits import (ARMOR_LABEL, CREATURE_WEAPON, DAMAGE_TAKEN, DRAIN_MS, HEAL_KINDS, MAIN_HAND,
+                  MAX_ACCELERATED_SCENARIO_MS, MAX_SCENARIO_MS, TIMEOUT_MARGIN_MS, VIEW_LEVEL_LABEL, Unmodelled,
+                  aura_modifiers, cast_steps, creature_fixture,
                   SCHOOL_DAMAGE, magic_schools, model_record, reference_script_hit_model, resistance_label, timed)
 from kinds import kind_module, kind_names
+import script_hit_creature
 from metric_delta_options import shield_after_learn
 from metric_delta_options.use_time_contrast import class_model as use_time_class_model
 from metric_delta_options import (checked_options, forbids_expected, option_after_trigger_steps,
@@ -9744,6 +9745,8 @@ class ScriptHitSpec:
     hand: str | None = None
     target_entry: int | None = None
     creature_cast: bool = False
+    setup_casts: tuple[tuple[int, str], ...] = ()
+    creature_weapon: script_hit_creature.CreatureWeaponEntry | None = None
 
 
 def script_hit_label(spec: ScriptHitSpec) -> str:
@@ -9943,7 +9946,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
                                            spec.hit_effect, spec.weapon_only, spec.normalized_value,
                                            spec.effective_school, spec.normalized_percent, spec.value_rolls,
                                            spec.level_points, () if spec.caster_entry else spec.model_auras,
-                                           hand=spec.hand, known_auras=not spec.creature_cast)
+                                           hand=spec.hand, known_auras=not spec.creature_cast,
+                                           creature=spec.creature_weapon.weapon if spec.creature_weapon else None)
     except Unmodelled as error:
         raise NotModelled(f'{spec.spell} script_hit {spec.hit_spell}: {error.reason}') from error
     label = script_hit_label(spec)
@@ -9964,10 +9968,13 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
             reads.append(measurement(resistance_label(school), spec.receiver, 'resistance', school=school))
             labels[f'resistance {school}'] = resistance_label(school)
     control_label = f'{label} control count'
-    learned = dict.fromkeys((*spec.learn, *(spell for spell, _ in spec.casts),
+    learned = dict.fromkeys((*spec.learn, *(spell for spell, _ in spec.setup_casts),
+                             *(spell for spell, _ in spec.casts),
                              *(spell for spell, _ in spec.control_casts or ()),
                              *((spec.spell,) if spec.control_casts is not None else ())))
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned] + reads
+    for spell, target in spec.setup_casts:
+        steps += hit_ratio_cast(records, spell, CASTER, target, spec.cast_power)
     steps += script_hit_engage(spec)
     for trial in range(1, spec.trials + 1):
         steps += script_hit_trial(records, spec, 'control', trial)
@@ -9988,6 +9995,7 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
                              critical=True))
     if spec.strikes_per_cast is not None:
         steps.append(measurement(f'{label} landed', CASTER, f'{family}_count', spell=spec.hit_spell, **receiver))
+    steps += script_hit_creature.reads(spec.creature_weapon, label)
     steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0} for spell, _ in spec.caster_auras]
     steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': spell, 'stacks': 0, 'target': spec.receiver}
               for spell, _ in spec.receiver_auras]
@@ -10050,6 +10058,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
                     + (dummy_placement_text(distance) if creatures else '')
                     + (f' The dummy is creature entry {spec.target_entry}.' if spec.target_entry is not None else '')
                     + (f' {spec.contract_note}' if spec.contract_note else '')
+                    + (f' Before the control arm the caster casts {[spell for spell, _ in spec.setup_casts]} once.'
+                       if spec.setup_casts else '')
                     + (f' Each treatment trial reads the {spec.hit_spell} casts of its creature {spec.caster_entry} '
                        f'before its last cast and after its settle, which must differ by {spec.strikes_per_cast}; the '
                        f'{spec.hit_spell} hits of any outcome are counted as landed.'
@@ -10072,7 +10082,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
            ('; the points carry their per-level term at the caster level (SpellEffectInfo::CalcValue)'
             if spec.level_points else '') + \
            ('; a creature-cast hit: the class known auras are left out of the model, they modify only the damage '
-            'the player is credited with' if spec.creature_cast else '')
+            'the player is credited with' if spec.creature_cast else '') + \
+           script_hit_creature.rule(spec.creature_weapon)
     record = {**model_record(model, school_mask, None, labels, spec.minimum_hits), 'hit_spell': spec.hit_spell,
               'tooltip_spell': spec.spell, 'control_label': control_label, 'gate_multiplier': spec.multiplier,
               'part': 0,
@@ -10106,6 +10117,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
         record['level_points'] = True
     if spec.creature_cast:
         record['creature_cast'] = True
+    if spec.creature_weapon is not None:
+        record[CREATURE_WEAPON] = script_hit_creature.record(spec.creature_weapon, label)
     if spec.target_entry is not None:
         record['target_entry'] = spec.target_entry
     if spec.strikes_per_cast is not None:
@@ -10150,7 +10163,8 @@ def script_hit_spec(entry: dict) -> ScriptHitSpec:
                          else tuple(int(value) for value in entry['stacks_read_before_removal']),
                          script_hit_trial_position(entry),
                          entry.get('level_points', False) is True, entry.get('hand'), entry.get('target_entry'),
-                         entry.get('creature_cast', False) is True)
+                         entry.get('creature_cast', False) is True, script_hit_creature.setup_casts(entry),
+                         script_hit_creature.parse(entry))
 
 
 def script_hit_trial_position(entry: dict) -> tuple[int, float, float, float, float] | None:
