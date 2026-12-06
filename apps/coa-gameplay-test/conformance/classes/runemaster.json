@@ -260,7 +260,14 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 806543,
+      "effect": 2,
+      "base_points": 5,
+      "citation": "AscensionRunemasterTalentMechanics.cpp runemaster_primordial_fury_metadata raises EffectBasePoints[2] (SPELLMOD_JUMP_TARGETS on Runeblade) from 4 to 5: the owner ruled on 2026-12-06 (card Q-rm-10 B) that Runeblade strikes the primary target plus five additional enemies, six in all, against the Spell.dbc value that gives five in all, because the jump count includes the primary target"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
@@ -19693,7 +19700,7 @@
     },
     {
       "spell": 806543,
-      "name": "Primordial Fury 806543 (Runeblade strikes 5 enemies in all with the +5 jump targets)",
+      "name": "Primordial Fury 806543 (Runeblade strikes 6 enemies in all, the primary target and five additional)",
       "kind": "metric_delta",
       "variant": "fury_runeblade_targets",
       "label_suffix": "fury_runeblade_targets",
@@ -19739,12 +19746,12 @@
         "target": "dummy"
       },
       "before_expected": 1,
-      "expected": 6,
+      "expected": 7,
       "tolerance": 0,
       "wait_ms": 1700,
       "expire_ms": 7000,
       "void_on_cast_failure": true,
-      "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. Runeblade 573447 has no chain target in the DBC (EffectChainTarget 0); a real cast at the dummy lands once on the dummy without the Fury aura (before read 1, summed over the dummy and five area dummies placed 2.5 to 3.5 yd from it) and, with the aura 806543 set in the after phase, on four additional enemies: SPELLMOD_JUMP_TARGETS raises the chain count of the spell to 5, and Spell::SelectImplicitChainTargets (Spell.cpp:1929-1945) takes that count as the total including the primary target (it searches maxTargets - 1 = 4 further targets). Eight area dummies are offered, so the cap, not the number of enemies, limits the hits: the cumulative sum is 1 + 5 = 6. The tooltip says 'up to $s3 (5) additional enemies' (6 hits): DBC before tooltip text, the divergence is recorded in questions.md as a text-align candidate."
+      "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), DBC BasePoints 4 + 1 = +5 ($s3) on Runeblade. Runeblade 573447 has no chain target in the DBC (EffectChainTarget 0); the jump count is the total including the primary target (Spell::SelectImplicitChainTargets searches maxTargets - 1 further targets), so the DBC value gives 5 in all. Owner card Q-rm-10 B (2026-12-06) rules six in all (the primary target plus five additional) against the DBC: runemaster_primordial_fury_metadata raises the server BasePoints to 5 (+6). A real cast at the dummy lands once without the Fury aura (before read 1, summed over the dummy and the area dummies placed 2.5 to 4.25 yd from it) and, with the aura 806543 set in the after phase, on five additional enemies; eight area dummies are offered, so the cap limits the hits: the cumulative sum is 1 + 6 = 7."
     },
     {
       "spell": 806543,
