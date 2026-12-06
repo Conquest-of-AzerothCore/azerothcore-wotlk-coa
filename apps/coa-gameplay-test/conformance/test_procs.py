@@ -1499,6 +1499,7 @@ from test_proc_avoided import (AvoidedProcBlocksTest, AvoidedProcJudgeTest, Avoi
                                AvoidedProcMissesTest, AvoidedProcPreconditionTest, AvoidedProcScenarioTest,
                                AvoidedProcStackEventsTest)
 from test_proc_target_state import ProcTargetStateJudgeTests, ProcTargetStateScenarioTests  # noqa: E402,F401
+from test_proc_pet_energize import PetEnergizeJudgeTests, PetEnergizeStepTests  # noqa: E402,F401
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')

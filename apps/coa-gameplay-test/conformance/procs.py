@@ -2019,30 +2019,40 @@ def energize_labels(aura: int, power: int) -> dict[str, str]:
     return {part: f'{aura} proc energize {power} {part}' for part in ('total', 'count', 'max_power')}
 
 
+ENERGIZE_RECIPIENTS = ('pet',)
+
+
 def energize_steps(entry: dict) -> list[dict]:
     steps = []
     for amount in entry.get('energize_amounts', []):
         labels = energize_labels(entry['aura'], amount['power'])
+        pet = {'pet': True} if amount.get('recipient') == 'pet' else {}
         steps += [measurement(labels['total'], CASTER, 'spell_energize_total', spell=entry['proc_spell'],
-                              power=amount['power']),
+                              power=amount['power'], **pet),
                   measurement(labels['count'], CASTER, 'spell_energize_count', spell=entry['proc_spell'],
-                              power=amount['power'])]
+                              power=amount['power'], **pet)]
         if 'percent_of_max' in amount:
-            steps.append(measurement(labels['max_power'], CASTER, 'max_power', power=amount['power']))
+            steps.append(measurement(labels['max_power'], CASTER, 'pet_max_power' if pet else 'max_power',
+                                     power=amount['power']))
     return steps
 
 
 def energize_expectations(entry: dict, part: int, parts: int) -> list[Expectation]:
     expectations = []
     for amount in entry.get('energize_amounts', []):
-        if set(amount) - {'power', 'expected', 'percent_of_max', 'source'} or ('expected' in amount) == \
-                ('percent_of_max' in amount) or not amount.get('source'):
+        if set(amount) - {'power', 'expected', 'percent_of_max', 'source', 'recipient'} or ('expected' in amount) == \
+                ('percent_of_max' in amount) or not amount.get('source') \
+                or amount.get('recipient', 'pet') not in ENERGIZE_RECIPIENTS:
             raise ValueError(f'Proc {entry["aura"]} energize amount is {{"power", "expected" or "percent_of_max", '
-                             f'"source"}}')
+                             f'"source", optional "recipient": "pet"}}')
+        pet = amount.get('recipient') == 'pet'
+        owner = "pet's " if pet else ''
         stated = (f'{amount["expected"]:g}' if 'expected' in amount
-                  else f'{amount["percent_of_max"]:g}% of the maximum')
-        rule = (f'every energize of power {amount["power"]} by {entry["proc_spell"]} restores {stated}, summed over '
-                f'the proc parts ({amount["source"]})')
+                  else f'{amount["percent_of_max"]:g}% of the {owner}maximum')
+        recipient = (' cast by the caster\'s pet (energize logs whose caster is the current pet; its maximum is read '
+                     'as pet_max_power)' if pet else '')
+        rule = (f'every energize of power {amount["power"]} by {entry["proc_spell"]}{recipient} restores {stated}, '
+                f'summed over the proc parts ({amount["source"]})')
         model = {'part': part, 'parts': parts, 'power': amount['power'], 'expected': amount.get('expected'),
                  'percent_of_max': amount.get('percent_of_max'),
                  'measurements': energize_labels(entry['aura'], amount['power'])}
