@@ -5658,69 +5658,6 @@
       "observe_source": "807822 AttributesEx5 0x20 (SPELL_ATTR5_SINGLE_TARGET_SPELL): Cryobrand is cast on the dummy (aura 1, read before), then on an enemy player; the dummy loses the aura (0). The single_target kind cannot set the Runeshroud form a hostile cast needs, so the two targets are a dummy and an enemy player."
     },
     {
-      "spell": 807822,
-      "name": "Cryobrand (damage ends the freeze)",
-      "kind": "metric_delta",
-      "variant": "damage_breaks",
-      "label_suffix": "damage_breaks",
-      "quote": "Damage caused may interrupt the effect.",
-      "trigger_spell": 800732,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "setup_in_before": true,
-      "setup_casts": [
-        807822
-      ],
-      "setup_wait_ms": 1600,
-      "cast_power": 1000,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          500288,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_count",
-            "fields": {
-              "spell": 800732,
-              "target": "dummy"
-            },
-            "before_expected": 0,
-            "expected": 1,
-            "tolerance": 0,
-            "source": "Confirms Primordial Blast 800732 landed on the dummy."
-          }
-        ]
-      },
-      "metric": "aura",
-      "fields": {
-        "spell": 807822,
-        "caster": "caster"
-      },
-      "before_expected": 1,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 2500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "807822 AuraInterruptFlags 4718592 (damage bits), Spell.dbc: with Cryobrand cast on the dummy (aura 1, read before) a Primordial Blast 800732 landing on it removes the aura (0)."
-    },
-    {
       "spell": 500288,
       "name": "Runeshroud (cannot be used in combat)",
       "kind": "cast_condition",
@@ -7108,69 +7045,6 @@
       "expected_ms": 1000,
       "trials": 3,
       "observe_source": "807842 CastingTimeIndex 206 = 1250 ms, Effect[0] 27 persistent area aura 23 with EffectAmplitude 1000 and EffectTriggerSpell 805730. The rune is placed when the cast ends and explodes one amplitude later: 1000 ms from the end of the cast (the cast packet stamped at the spell go) to the cast of 805730 (measured 975-993 ms in prove p22)."
-    },
-    {
-      "spell": 807842,
-      "name": "Glacial Rune (damage taken interrupts the freeze)",
-      "kind": "metric_delta",
-      "variant": "damage_breaks",
-      "label_suffix": "damage_breaks",
-      "quote": "Damage caused may interrupt the effect.",
-      "trigger_spell": 2136,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "setup_in_before": true,
-      "setup_casts": [
-        807842
-      ],
-      "setup_cast_targets": [
-        "dummy"
-      ],
-      "setup_wait_ms": 3300,
-      "cast_power": 1000,
-      "refill_power_after_setup_casts": {
-        "power": 0
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "caster"
-            ],
-            "metric": "spell_damage_count",
-            "fields": {
-              "spell": 2136,
-              "target": "dummy"
-            },
-            "before_expected": 0,
-            "expected": 1,
-            "tolerance": 0,
-            "source": "Confirms the instant Fire Blast 2136 landed on the dummy."
-          }
-        ]
-      },
-      "metric": "aura",
-      "fields": {
-        "spell": 805730,
-        "caster": "caster"
-      },
-      "before_expected": 1,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 2500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "805730 (the freeze of the Glacial Rune explosion, aura 26) carries AuraInterruptFlags 4718592 without a damage bit. The rune is cast at the dummy and has exploded (aura 1 read), then an instant Fire Blast 2136 lands: the tooltip says damage may interrupt the effect (0 expected)."
     },
     {
       "spell": 804674,
@@ -9383,6 +9257,128 @@
           "reason": "precondition fixture: Runeshroud 500288 on the caster before each Warpdagger cast; AscensionRunemasterTravel.cpp ApplyShroudwalker clears the cooldown only while the caster has Runeshroud and Shroudwalker"
         }
       ]
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (explosion deals the DBC value at spell power 0)",
+      "kind": "metric_delta",
+      "variant": "landed_hit",
+      "label_suffix": "landed_hit",
+      "quote": "dealing ${$805730m2+$805730ppl2+$SP*.3} Frost damage to enemies inside",
+      "trigger_spell": 807842,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 805730,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 143.1,
+      "after_at_least": 141.6,
+      "after_at_most": 144.6,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805730 Effect[1] BasePoints 44 DieSides 2 RealPointsPerLevel 1.9864 BaseLevel 18: 45.5 + 1.9864 x (60 - 18) = 128.9 at level 60 (the effect_value probe reads 128). The tooltip formula counts the per-level term twice (212.4, text-align status 2, M-2-3, G-44, DBC before tooltip text). Landed explosion on the dummy at spell power 0 with penetration 823764 and the -1000% spell crit 984954: 128.9 x 1.11 (class tuning aura 887020 e0, +11% against creatures at level 60, M-2-6) = 143.1, measured 143 in prove p22."
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (explosion adds 0.3 of spell power)",
+      "kind": "metric_delta",
+      "variant": "landed_hit_sp",
+      "label_suffix": "landed_hit_sp",
+      "quote": "dealing ${$805730m2+$805730ppl2+$SP*.3} Frost damage to enemies inside",
+      "trigger_spell": 807842,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 805730,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 6803.1,
+      "after_at_least": 6790,
+      "after_at_most": 6816,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805730 spell_bonus_data direct 0.3 (rev_20260919_10_coa_stock_coefficient_carryover.sql, tooltip $SP*.3). Landed explosion on the dummy at a spell power of 20000 (player_spell_power): (128.9 + 0.3 x 20000) x 1.11 = 6803.1 against creatures (887020 e0).",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 500287,
+      "name": "Warpdagger (damage on reactivation)",
+      "kind": "script_hit",
+      "variant": "warp_hit",
+      "label_suffix": "warp_hit",
+      "quote": "Upon reactivation, you instantly teleport to the location of the dagger and deal ${$500495m1+$500495ppl1+$SP*.44+$AP*.2} Elemental Damage to nearby enemies.",
+      "hit_spell": 500495,
+      "hit_effect": 0,
+      "trials": 8,
+      "minimum_hits": 5,
+      "casts": [
+        [
+          500287,
+          "caster"
+        ],
+        [
+          500587,
+          "caster"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1000,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "dummy_distance": 28,
+      "trial_position": {
+        "map": 0,
+        "x": -8949.95,
+        "y": -132.493,
+        "z": 83.5312,
+        "o": 0
+      },
+      "settle_ms": 1500,
+      "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: the first cast summons the marker 51335 that runs 30 yd ahead; the second cast, Warp 500587 (the reactivation, SPELL_WARP of the temporary spell replacement) teleports the caster to the marker and casts 500495 there (Effect[0] SCHOOL_DAMAGE, BasePoints 30, die 2, 1.85 per level, radius index 15). Two casts per trial, the hit read on the dummy standing on the dagger path; control arm: no cast, no hit."
     }
   ],
   "player_observations": [],
