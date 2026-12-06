@@ -1742,25 +1742,6 @@
     },
     {
       "spell": 572888,
-      "name": "probe cast speed",
-      "kind": "metric_delta",
-      "variant": "probe_cs",
-      "label_suffix": "probe_cs",
-      "quote": "Usable while moving.",
-      "trigger_spell": 572888,
-      "target": "dummy",
-      "dummy_distance": 20,
-      "cast_in_before": false,
-      "metric": "cast_speed_multiplier",
-      "fields": {},
-      "before_expected": 1,
-      "expected": 1,
-      "wait_ms": 500,
-      "expire_ms": 500,
-      "observe_source": "probe"
-    },
-    {
-      "spell": 572888,
       "name": "Makeshift Dynamite (generates 10 Scrap)",
       "kind": "metric_delta",
       "variant": "scrap_gain",
@@ -6272,6 +6253,488 @@
       "wait_ms": 300,
       "expire_ms": 500,
       "observe_source": "503549 Effect[0] aura 344 and Effect[1] aura 345, BasePoints 8 + 1 die, RealPointsPerLevel 0.25: plan C1 states the server amount 20 at level 60; the aura is set on the caster after the control read (the proc itself is the rate claim 56) and its effect amount read."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "learn": [
+        801384
+      ],
+      "cast_in_before": false,
+      "spell": 801384,
+      "name": "Build: Mechsuit (Gatling Gun channel: 4 hits of 500577)",
+      "variant": "gatling_ticks",
+      "label_suffix": "gatling_ticks",
+      "quote": "@ext:@s:500213:0@:ext@",
+      "trigger_spell": 500213,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500577,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "observe_source": "500213 DurationIndex 39 = 2000 ms, EffectAmplitude[0] 500 ms: one channel in the suit (801384 + Scrap 100, spell penetration 823764) lands 500577 hits at the dummy 4 times (2000/500)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "learn": [
+        801384
+      ],
+      "cast_in_before": false,
+      "spell": 801384,
+      "name": "Build: Mechsuit (Gatling Gun generates Scrap)",
+      "variant": "gatling_scrap",
+      "label_suffix": "gatling_scrap",
+      "quote": "@ext:@s:500213:0@:ext@",
+      "trigger_spell": 500213,
+      "phase_auras": [
+        [
+          801816,
+          50,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 801816
+      },
+      "before_expected": 50,
+      "expected": 38,
+      "after_at_least": 37,
+      "after_at_most": 39,
+      "wait_ms": 3200,
+      "observe_source": "500213 EffectAmplitude[0] 500 ms for 2000 ms: Scrap 1 per tick = +4; the suit drains 5 per sec (scrap_drain: 100 -> 85 in 3000 ms), so from Scrap 50 the read 3200 ms after the cast is 50 + 4 - 16 = 38 (37..39, one 200 ms drain tick); cast speed read 1.0 (the channel lasts 2000 ms, 4 ticks, see gatling_ticks)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 807291,
+      "gate_spell": 707403,
+      "forced_roll": {
+        "talent": 707403
+      },
+      "wait_ms": 2500,
+      "spell": 681003,
+      "name": "Mechanical Extender (a forced Overload consumes all Mechanical Arm stacks)",
+      "variant": "overload_consumes",
+      "label_suffix": "overload_consumes",
+      "quote": "When Overload triggers, all stacks are consumed.",
+      "learn": [
+        681003
+      ],
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681002,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 681002
+      },
+      "before_expected": 10,
+      "expected": 0,
+      "tolerance": 0,
+      "observe_source": "707403 Effect[0] aura 42 PROC_TRIGGER_SPELL 681000 (remover of 681002, StackAmount 10). Mechanical Arm 681002 fixtured to 10 stacks and 681003 known in both phases; Overload 707403 (ProcChance 40, forced by SPELLMOD_CHANCE_OF_SUCCESS +1000% on 707403) is learned only in the treatment phase: one Laser Beam 807291 in the suit (801384, Scrap 100, spell penetration 823764, crit off 984954) leaves 10 stacks without Overload (Extender +1 capped at 10) and 0 with it."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 807291,
+      "gate_spell": 707403,
+      "forced_roll": {
+        "talent": 707403
+      },
+      "wait_ms": 2500,
+      "spell": 707403,
+      "name": "Overload (a forced Overload casts helper 705798 once per Laser Beam)",
+      "variant": "strike_first_count",
+      "label_suffix": "strike_first_count",
+      "quote": "chance to strike 2 additional times",
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 705798,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "707403 Effects[1], [2] aura 354 trigger spells 705798 and 707469 (the two additional strikes): one Laser Beam 807291 in the suit with Overload forced (+1000% chance of success) lands 705798 on the dummy exactly once; 0 without Overload."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 807291,
+      "gate_spell": 707403,
+      "forced_roll": {
+        "talent": 707403
+      },
+      "wait_ms": 2500,
+      "spell": 707403,
+      "name": "Overload (a forced Overload casts helper 707469 once per Laser Beam)",
+      "variant": "strike_second_count",
+      "label_suffix": "strike_second_count",
+      "quote": "chance to strike 2 additional times",
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 707469,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "707403 Effects[1], [2] aura 354 trigger spells 705798 and 707469 (the two additional strikes): one Laser Beam 807291 in the suit with Overload forced (+1000% chance of success) lands 707469 on the dummy exactly once; 0 without Overload."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "trigger_spell": 807291,
+      "gate_spell": 707403,
+      "forced_roll": {
+        "talent": 707403
+      },
+      "wait_ms": 2500,
+      "spell": 707403,
+      "quote": "of the damage dealt",
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "before_expected": 0,
+      "tolerance": 0.02,
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 807291,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "name": "Overload (first strike 705798 share of the Laser Beam hit)",
+      "variant": "strike_first_share",
+      "label_suffix": "strike_first_share",
+      "fields": {
+        "spell": 705798,
+        "target": "dummy"
+      },
+      "expected": 0.3,
+      "observe_source": "707403 tooltip: strike for $s2% of the damage dealt, $s2 = Effect[1] BasePoints 29 + 1 = 30 (server DBC set 4e4ed9ba): incremental spell_damage_total of 705798 over that of the triggering Laser Beam 807291 on the dummy, forced Overload, crit off, spell penetration."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 803444,
+      "name": "Shared cooldown (803444 then 807291 is refused)",
+      "variant": "shared_block",
+      "label_suffix": "shared_block",
+      "quote": "Shares a cooldown with other",
+      "gate_spell": 803444,
+      "setup_only_after": true,
+      "setup_casts": [
+        803444
+      ],
+      "setup_wait_ms": 2200,
+      "trigger_spell": 807291,
+      "learn": [
+        807291
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 807291
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "probe: 803444 then 807291 within its shared cooldown"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 807291,
+      "name": "Shared cooldown (807291 then 803444 is refused)",
+      "variant": "shared_block",
+      "label_suffix": "shared_block",
+      "quote": "Shares a cooldown with other",
+      "gate_spell": 807291,
+      "setup_only_after": true,
+      "setup_casts": [
+        807291
+      ],
+      "setup_wait_ms": 2200,
+      "trigger_spell": 803444,
+      "learn": [
+        803444
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803444
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "probe: 807291 then 803444 within its shared cooldown"
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 801389,
+      "name": "Shared cooldown (801389 then 803444 is refused)",
+      "variant": "shared_block",
+      "label_suffix": "shared_block",
+      "quote": "Shares a cooldown with other",
+      "gate_spell": 801389,
+      "setup_only_after": true,
+      "setup_casts": [
+        801389
+      ],
+      "setup_wait_ms": 2200,
+      "trigger_spell": 803444,
+      "learn": [
+        803444
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803444
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "probe: 801389 then 803444 within its shared cooldown"
     }
   ],
   "player_observations": [],
@@ -6781,6 +7244,14 @@
         "805306 behaviour_metric_delta gas_tick_count"
       ],
       "arithmetic": "$706255t1 = 706255 EffectAmplitude[0] 2000 ms over DurationIndex 1 = 10000 ms with SPELL_ATTR5_EXTRA_INITIAL_PERIOD (server DBC set 4e4ed9ba): 6 heals; gas_tick_count reads exactly 6 (1000 ms would give 11, 3000 ms 4). Live: 4831 periodic heals of 706255 over 808 applications, 5.98 per application (coa-history)"
+    },
+    {
+      "label": "92141 effect_value #7",
+      "checked_by": [
+        "801384 behaviour_metric_delta gatling_ticks",
+        "801384 behaviour_metric_delta gatling_scrap"
+      ],
+      "arithmetic": "$t1 = 500213 EffectAmplitude[0] 500 ms (0.5 sec; ADR 1390 the arithmetic names 500 ms, the count discriminates 4 from 3 and 5) with DurationIndex 39 = 2000 ms (server DBC set 4e4ed9ba): gatling_ticks reads exactly 4 hits of 500577 per channel and gatling_scrap reads Scrap 50 -> 38 = +4 gained minus 16 drained in 3200 ms"
     }
   ]
 }
