@@ -98,6 +98,8 @@
     "crows-cache-mercenary-wall-12720": "Starts the process-global Crow's Cache event, whose next start removes an unclaimed chest of another running case",
     "crows-cache-carrier-cannot-hide-12720": "Starts the process-global Crow's Cache event, whose next start removes an unclaimed chest of another running case",
     "crows-cache-carrier-drops-12720": "Starts the process-global Crow's Cache event, whose next start removes an unclaimed chest of another running case",
-    "challenges-cache-toctou": "Toggles process-global challenge cache guards and hooks (.coa cachetoctou) shared by other challenge cases"
+    "challenges-cache-toctou": "Toggles process-global challenge cache guards and hooks (.coa cachetoctou) shared by other challenge cases",
+    "ctf-akhen-city-ruins-flag-capture": "Enables the process-global CTF battleground 836 (.ctfbattleground) and uses set_phase 1 inside the battleground",
+    "warsong-gulch-flag-capture-unchanged": "set_phase 1 inside a battleground shared with every case that queues for Warsong Gulch"
   }
 }

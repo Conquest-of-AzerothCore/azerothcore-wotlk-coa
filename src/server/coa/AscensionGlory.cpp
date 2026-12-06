@@ -5,6 +5,7 @@
 #include "Battleground.h"
 #include "BattlegroundScore.h"
 #include "Chat.h"
+#include "CtfBattlegroundData.h"
 #include "Player.h"
 #include "PlayerScript.h"
 #include "StringFormat.h"
@@ -24,7 +25,7 @@ uint32 ObjectiveReward(BattlegroundTypeId bgType, uint32 scoreType, uint32 count
     switch (scoreType)
     {
         case SCORE_FLAG_CAPTURES:
-            each = bgType == BATTLEGROUND_WS ? WarsongFlagCaptureGlory : ObjectiveGlory;
+            each = Ctf::IsCaptureTheFlagType(bgType) ? WarsongFlagCaptureGlory : ObjectiveGlory;
             break;
         case SCORE_BASES_ASSAULTED:
         case SCORE_BASES_DEFENDED:
@@ -133,7 +134,7 @@ public:
 
     void OnBattlegroundUpdatePlayerScore(Battleground* bg, Player* player, uint32 type, uint32 value) override
     {
-        uint32 const glory = ObjectiveReward(bg->GetBgTypeID(), type, value);
+        uint32 const glory = ObjectiveReward(bg->GetBgTypeID(true), type, value);
         if (!glory)
             return;
 

@@ -125,6 +125,8 @@ public:
 
     void LoadBattlegroundTemplates();
     void DeleteAllBattlegrounds();
+    BattlegroundQueueTypeId RegisterCustomBattlegroundType(BattlegroundTypeId typeId, Battleground* templateInstance,
+        bgRef clone);
 
     // Returns false when the teleport could not start (instance gone, or a
     // synchronous TeleportTo failure) so the accept path can release the

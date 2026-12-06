@@ -251,7 +251,7 @@ public:
     uint32 GetAssaultSpellId() const;
     void RemoveAssaultAuras();
 
-private:
+protected:
     EventMap _bgEvents;
 
     ObjectGuid _flagKeepers[2];

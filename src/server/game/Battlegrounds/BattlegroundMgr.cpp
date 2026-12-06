@@ -21,6 +21,7 @@
 #include "BattlegroundAB.h"
 #include "BattlegroundAV.h"
 #include "BattlegroundBE.h"
+#include "BattlegroundCTF.h"
 #include "BattlegroundDS.h"
 #include "BattlegroundEY.h"
 #include "BattlegroundIC.h"
@@ -32,6 +33,7 @@
 #include "BattlegroundWS.h"
 #include "Chat.h"
 #include "Common.h"
+#include "CtfBattlegroundData.h"
 #include "DisableMgr.h"
 #include "Formulas.h"
 #include "GameEventMgr.h"
@@ -81,6 +83,33 @@ BattlegroundMgr* BattlegroundMgr::instance()
 {
     static BattlegroundMgr instance;
     return &instance;
+}
+
+BattlegroundQueueTypeId BattlegroundMgr::RegisterCustomBattlegroundType(BattlegroundTypeId typeId,
+    Battleground* templateInstance, bgRef clone)
+{
+    auto existing = bgToQueue.find(typeId);
+    if (existing != bgToQueue.end())
+    {
+        delete templateInstance;
+        return existing->second;
+    }
+
+    for (uint32 queueId = BATTLEGROUND_QUEUE_CUSTOM_FIRST; queueId < MAX_BATTLEGROUND_QUEUE_TYPES; ++queueId)
+    {
+        if (queueToBg.contains(queueId))
+            continue;
+
+        BattlegroundQueueTypeId const queueTypeId = BattlegroundQueueTypeId(queueId);
+        bgToQueue[typeId] = queueTypeId;
+        queueToBg[queueId] = typeId;
+        bgtypeToBattleground[typeId] = templateInstance;
+        bgTypeToTemplate[typeId] = clone;
+        return queueTypeId;
+    }
+
+    delete templateInstance;
+    return BATTLEGROUND_QUEUE_NONE;
 }
 
 void BattlegroundMgr::DeleteAllBattlegrounds()
@@ -623,9 +652,15 @@ bool BattlegroundMgr::CreateBattleground(BattlegroundTemplate const* bgTemplate)
 
     if (!bg)
     {
-        bg = BattlegroundMgr::bgtypeToBattleground[bgTemplate->Id];
+        auto registered = BattlegroundMgr::bgtypeToBattleground.find(bgTemplate->Id);
+        if (registered == BattlegroundMgr::bgtypeToBattleground.end() || !registered->second)
+        {
+            LOG_ERROR("bg.battleground", "No battleground class registered for type {}. Battleground not created.",
+                bgTemplate->Id);
+            return false;
+        }
 
-        ASSERT(bg);
+        bg = registered->second;
 
         if (bgTemplate->Id == BATTLEGROUND_RB)
             bg->SetRandom(true);
@@ -665,6 +700,9 @@ bool BattlegroundMgr::CreateBattleground(BattlegroundTemplate const* bgTemplate)
 
 void BattlegroundMgr::LoadBattlegroundTemplates()
 {
+    Ctf::Load();
+    BattlegroundCTF::RegisterLoadedMaps();
+
     uint32 oldMSTime = getMSTime();
 
     _battlegroundMapTemplates.clear();
