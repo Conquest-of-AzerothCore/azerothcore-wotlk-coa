@@ -18,7 +18,8 @@ CREATE TABLE IF NOT EXISTS `hwid_banned` (
   `bannedby`   VARCHAR(50) NOT NULL,
   `banreason`  VARCHAR(255) NOT NULL,
   `active`     TINYINT UNSIGNED NOT NULL DEFAULT 1,
-  PRIMARY KEY (`kind`, `hash`, `bandate`)
+  PRIMARY KEY (`kind`, `hash`, `bandate`),
+  KEY `idx_hash` (`hash`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Banned hardware IDs';
 
 CREATE TABLE IF NOT EXISTS `account_hwid_session` (
@@ -29,9 +30,12 @@ CREATE TABLE IF NOT EXISTS `account_hwid_session` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Hardware IDs of the latest authserver login';
 
 -- Ban/unban hwid permissions, linked where ban ip / unban ip are (role 198).
-INSERT IGNORE INTO `rbac_permissions` (`id`, `name`) VALUES
+DELETE FROM `rbac_permissions` WHERE `id` IN (1012, 1013);
+INSERT INTO `rbac_permissions` (`id`, `name`) VALUES
 (1012, 'Command: ban hwid'),
 (1013, 'Command: unban hwid');
-INSERT IGNORE INTO `rbac_linked_permissions` (`id`, `linkedId`) VALUES
+
+DELETE FROM `rbac_linked_permissions` WHERE `linkedId` IN (1012, 1013);
+INSERT INTO `rbac_linked_permissions` (`id`, `linkedId`) VALUES
 (198, 1012),
 (198, 1013);
