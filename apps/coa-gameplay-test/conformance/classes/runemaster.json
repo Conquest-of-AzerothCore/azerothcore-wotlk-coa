@@ -9293,6 +9293,31 @@
         ]
       },
       "observe_source": "573447 SpellCharges.dbc -> SpellChargesCategory 110 (MaxCharges 3, RecoveryTime 5000 ms; the tooltip text says '6 sec recharge', the DBC governs: text-align item, claim 246). Casts 573447 at t=0, 1600 and 3200 ms with reset_cooldown false (GCD 1500 ms) and a 4th cast at ~4800 ms (96% of 5000 ms): exactly 3 hits of 573447 land on the dummy 5 yd in front of the caster (control 0) and the 4th attempt fails NOT_READY (67). The recharge length itself is not judged here (fix-notes/runeblade-recharge-6s-vs-dbc-5s.md)."
+    },
+    {
+      "spell": 801086,
+      "name": "Convergence (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "For $d,",
+      "trigger_spell": 801086,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801086
+      },
+      "before_expected": 0,
+      "expected": 14500,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801086 DurationIndex 8 = 15000 ms ($d). The remaining time of Convergence on the caster read right after one real cast: under 15000 and above 14000; 0 before the cast.",
+      "after_at_least": 14000,
+      "after_at_most": 15000
     }
   ],
   "player_observations": [],
