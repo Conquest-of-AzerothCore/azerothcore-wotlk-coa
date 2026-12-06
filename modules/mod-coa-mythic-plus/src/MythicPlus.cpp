@@ -154,6 +154,7 @@ namespace
     // dungeons show 2191077's Rallying Cry 2191074 and 2191080.
     constexpr uint32 AFFIX_AVENGER = 80044;
     constexpr uint32 AFFIX_PACK_TACTICS = 80054;
+    constexpr uint32 SPELL_PACK_TACTICS_ALLIES = 80055;
     constexpr std::array<uint32, 3> AVENGER_BY_EXPANSION = { 2191077, 2191078, 2191079 };
 
     struct Run
@@ -698,6 +699,7 @@ namespace
         for (uint32 affix : run.affixes)
             if (uint32 spell = PlayerAffixSpell(affix))
                 player->RemoveAurasDueToSpell(spell);
+        player->RemoveOwnedAura(SPELL_PACK_TACTICS_ALLIES, player->GetGUID());
     }
 
     // ---------------------------------------------------------------- wings

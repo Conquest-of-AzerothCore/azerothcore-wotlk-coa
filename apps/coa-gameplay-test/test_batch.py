@@ -342,6 +342,7 @@ DEFAULT_DATABASES = {'LoginDatabase.WorkerThreads': '1', 'CharacterDatabase.Work
                      'WorldDatabase.TransactionIsolation': ''}
 SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'mythic-plus-release-stage-0-and-caps',
                      'mythic-plus-release-stage-keystone-stays-at-cap',
+                     'mythic-plus-pack-tactics-ends-with-run',
                      'deadmines-sneed-gives-the-credit-12662',
                      'mythic-dungeon-loot-and-edrim-fixes',
                      'mythic-plus-boon-click-from-afar',
