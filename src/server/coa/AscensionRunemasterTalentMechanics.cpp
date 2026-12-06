@@ -15,6 +15,7 @@ enum RunemasterTalentMechanicSpells : uint32
 {
     SPELL_RUNIC_BRAND = 712299,
     SPELL_CINDERSTORM_RUNES = 706458,
+    SPELL_ELEMENTS_HEED_MY_CALL = 706670,
     SPELL_TURBULENT_SPIRAL = 707153,
     SPELL_GLYPHIC_DESTRUCTION = 800758,
     SPELL_RUNIC_OMEN = 520285,
@@ -171,6 +172,31 @@ public:
     }
 };
 
+class runemaster_elements_heed_my_call_metadata : public GlobalScript
+{
+public:
+    runemaster_elements_heed_my_call_metadata() : GlobalScript("runemaster_elements_heed_my_call_metadata",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info->Id != SPELL_ELEMENTS_HEED_MY_CALL || info->SpellFamilyName != RUNEMASTER_SPELL_FAMILY)
+            return;
+        SpellEffectInfo& effect = info->Effects[EFFECT_0];
+        flag96 const hurricaneStrike(0, 0, 4);
+        flag96 const recorded(8389376, 0, 0);
+        bool const covered = effect.SpellClassMask == (recorded | hurricaneStrike);
+        if (effect.Effect != SPELL_EFFECT_APPLY_AURA || effect.ApplyAuraName != SPELL_AURA_ADD_PCT_MODIFIER ||
+            effect.MiscValue != SPELLMOD_CRIT_DAMAGE_BONUS || effect.BasePoints != 14 ||
+            (effect.SpellClassMask != recorded && !covered))
+        {
+            LOG_ERROR("coa", "Skipped unexpected Elements, Heed My Call! record {}", info->Id);
+            return;
+        }
+        effect.SpellClassMask = recorded | hurricaneStrike;
+    }
+};
+
 class runemaster_glyphic_destruction_metadata : public GlobalScript
 {
 public:
@@ -207,5 +233,6 @@ void AddSC_AscensionRunemasterTalentMechanics()
     RegisterSpellScript(spell_ascension_runemaster_runic_omen_empower);
     RegisterSpellScript(aura_ascension_runemaster_turbulence);
     new runemaster_cinderstorm_runes_metadata();
+    new runemaster_elements_heed_my_call_metadata();
     new runemaster_glyphic_destruction_metadata();
 }
