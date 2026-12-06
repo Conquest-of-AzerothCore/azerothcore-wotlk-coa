@@ -6312,6 +6312,162 @@
       "control_buff_spell": 48161,
       "target": "ally",
       "observe_source": "803552 has Dispel 0 (DISPEL_NONE) in Spell.dbc; Unit::GetDispellableAuraList (Unit.cpp:6834-6873) keeps only auras whose GetDispelMask() meets the dispel mask (Magic = 2 for Dispel Magic 527). A passive hostile striker casts 527 at a grouped ally: control 48161 Power Word: Fortitude (Dispel 1) alone survives 0 of 50 per run; after the real learn of 803552 the ally holds 803552 and 48161 together in each trial: 803552 survives 50 of 50 while 48161 is dispelled in the same trial (0 of 50)."
+    },
+    {
+      "spell": 503552,
+      "name": "Eureka! (the granted aura is spent by the next Repair Shot)",
+      "kind": "metric_delta",
+      "variant": "spent_repair",
+      "label_suffix": "spent_repair",
+      "quote": "increase the healing done by your next Repair Shot or Emergency Heal by",
+      "trigger_spell": 574152,
+      "learn": [
+        574152
+      ],
+      "target": "ally",
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          503553,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503553
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "503553 Eureka! is a one-use boost for the next Repair Shot or Emergency Heal: set on the caster (1 stack), read 1 with no cast, a real Repair Shot 574152 at the damaled ally leaves none (0), so the shot after it reads x1.00 (tooltip: your next)."
+    },
+    {
+      "spell": 503552,
+      "name": "Eureka! (the granted aura is spent by the next Emergency Heal)",
+      "kind": "metric_delta",
+      "variant": "spent_emergency",
+      "label_suffix": "spent_emergency",
+      "quote": "increase the healing done by your next Repair Shot or Emergency Heal by",
+      "trigger_spell": 802691,
+      "learn": [
+        802691
+      ],
+      "target": "ally",
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "phase_auras": [
+        [
+          503553,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 503553
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "503553 Eureka! is a one-use boost for the next Repair Shot or Emergency Heal: set on the caster (1 stack), read 1 with no cast, a real Emergency Heal 802691 at the damaled ally leaves none (0), so the shot after it reads x1.00 (tooltip: your next)."
+    },
+    {
+      "spell": 503552,
+      "name": "Eureka! (Repair Shot +30% with the granted aura)",
+      "kind": "hit_ratio",
+      "variant": "next_repair",
+      "label_suffix": "next_repair",
+      "quote": "increase the healing done by your next Repair Shot or Emergency Heal by",
+      "expected": 1.3,
+      "observe_spell": 574152,
+      "learn": [
+        574152
+      ],
+      "second_hit_expected": 1.0,
+      "cast_power": 1740,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            503553,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "503553 Eureka! Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($503553s1), class mask word 0 2147483648 and word 1 2 (Repair Shot and Emergency Heal); the aura is set on the caster before every treatment cast and absent in the control arm; non-critical heals read the ratio of the same spell, so the stated 30% is read directly."
+    },
+    {
+      "spell": 503552,
+      "name": "Eureka! (Emergency Heal +30% with the granted aura)",
+      "kind": "hit_ratio",
+      "variant": "next_emergency",
+      "label_suffix": "next_emergency",
+      "quote": "increase the healing done by your next Repair Shot or Emergency Heal by",
+      "expected": 1.3,
+      "observe_spell": 802691,
+      "learn": [
+        802691
+      ],
+      "second_hit_expected": 1.0,
+      "cast_power": 1740,
+      "fixture": {
+        "spell_power": 20000
+      },
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            503553,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected_source": "503553 Eureka! Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30% ($503553s1), class mask word 0 2147483648 and word 1 2 (Repair Shot and Emergency Heal); the aura is set on the caster before every treatment cast and absent in the control arm; non-critical heals read the ratio of the same spell, so the stated 30% is read directly."
     }
   ],
   "player_observations": [],
@@ -6821,6 +6977,14 @@
         "805306 behaviour_metric_delta gas_tick_count"
       ],
       "arithmetic": "$706255t1 = 706255 EffectAmplitude[0] 2000 ms over DurationIndex 1 = 10000 ms with SPELL_ATTR5_EXTRA_INITIAL_PERIOD (server DBC set 4e4ed9ba): 6 heals; gas_tick_count reads exactly 6 (1000 ms would give 11, 3000 ms 4). Live: 4831 periodic heals of 706255 over 808 applications, 5.98 per application (coa-history)"
+    },
+    {
+      "label": "503552 effect_value 503553e0 #0",
+      "checked_by": [
+        "503552 behaviour_hit_ratio next_repair",
+        "503552 behaviour_hit_ratio next_emergency"
+      ],
+      "arithmetic": "$503553s1 = 503553 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30 (server DBC set 4e4ed9ba); next_repair reads the Repair Shot heal ratio 1.3008 (bonus +30.08%) and next_emergency the Emergency Heal ratio 1.2992 with the aura set against none, both inside +-2 points; the shot after reads 1.000 and 0.9996"
     }
   ]
 }
