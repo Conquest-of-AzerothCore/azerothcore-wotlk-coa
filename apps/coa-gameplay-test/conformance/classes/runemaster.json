@@ -8989,6 +8989,603 @@
         "school": 2
       },
       "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 (Fire, in the SchoolMask 28), attack power held."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power 300944 (party damage, ally read)",
+      "kind": "hit_ratio",
+      "variant": "party_damage",
+      "label_suffix": "party_damage",
+      "quote": "Increases all damage dealt by party and raid members by",
+      "expected": 1.03,
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "control": {},
+      "treatment": {
+        "learn": [
+          300944
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360,
+      "expected_source": "Treatment: 300944 learned on the Runemaster; control: not learned. Expected ratio 1.03 from $s1 = 3. The grouped ally (ally_distance 0, on the caster's spot) casts Gavel of Wrath 802561 (Physical, instant, category cooldown reset before every cast, attack power 20000 so the weapon roll's spread is small) at the dummy; only its non-critical hits are read (the Sun Cleric 560534 arms use the same read). 300944 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 + 1 = 3 ($s1). spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 300944 with 560534 and the other raid damage-percent spells."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power 300944 (partner 560534 alone)",
+      "kind": "hit_ratio",
+      "variant": "partner_alone",
+      "label_suffix": "partner_alone",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.03,
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "control": {},
+      "treatment": {
+        "auras": [
+          [
+            560534,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360,
+      "expected_source": "The partner alone, so the stack-cap arm has two working sources: 560534 set on the caster (same shape, +3%, effect 0 area aura 79). The grouped ally (ally_distance 0, on the caster's spot) casts Gavel of Wrath 802561 (Physical, instant, category cooldown reset before every cast, attack power 20000 so the weapon roll's spread is small) at the dummy; only its non-critical hits are read (the Sun Cleric 560534 arms use the same read). 300944 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 + 1 = 3 ($s1). spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 300944 with 560534 and the other raid damage-percent spells."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power 300944 (stack cap with 560534)",
+      "kind": "hit_ratio",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "expected": 1.03,
+      "observe_spell": 802561,
+      "caster": "ally",
+      "ally_distance": 0,
+      "control": {},
+      "treatment": {
+        "learn": [
+          300944
+        ],
+        "auras": [
+          [
+            560534,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "fixture": {
+        "attack_power": 20000
+      },
+      "cast_power": 1360,
+      "expected_source": "300944 learned together with 560534 set on the caster: the ally's hit grows by the single 3% (1.03); summed it would read 1.0609 (Unit::GetHighestExclusiveSameEffectSpellGroupValue). The grouped ally (ally_distance 0, on the caster's spot) casts Gavel of Wrath 802561 (Physical, instant, category cooldown reset before every cast, attack power 20000 so the weapon roll's spread is small) at the dummy; only its non-critical hits are read (the Sun Cleric 560534 arms use the same read). 300944 Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 127, BasePoints 2 + 1 = 3 ($s1). spell_group 2000184 (stack_rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT) lists 300944 with 560534 and the other raid damage-percent spells."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706672,
+      "name": "Wind Runes (Hurricane aura still present at 2500 ms)",
+      "variant": "hurricane_duration",
+      "label_suffix": "hurricane_duration",
+      "quote": "Increases the duration of Hurricane by $/1000;s1 sec,",
+      "trigger_spell": 645435,
+      "gate_spell": 706672,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "metric": "aura",
+      "fields": {
+        "spell": 645435
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2450,
+          2800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "706672 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DURATION, BasePoints 999 + 1 = 1000 ms ($/1000;s1 = 1), class mask on Hurricane. Hurricane 645435 (DurationIndex 39 = 2000 ms, Effect[0] periodic dummy on the caster every 500 ms) cast at the dummy: gone at 2500 ms before the passive is learned (control read, 2000 ms duration), still present at 2500 ms after a real learn (3000 ms), gone again at about 3400 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705577,
+      "name": "Freezing Codex 705577 (Ice Rune mana cost +50%)",
+      "variant": "ice_rune_cost",
+      "label_suffix": "ice_rune_cost",
+      "quote": "and increases the mana cost by $s3%",
+      "trigger_spell": 60229,
+      "gate_spell": 705577,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 177.6,
+      "expected": 266.4,
+      "expected_gain": 88.79999999999998,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705577 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints 49 + 1 = +50% ($s3), class mask SpellFamilyFlags[0] 2 on family 38. Ice Rune 524930 ManaCostPercentage 12 of the class base mana 1480 (base_mana, SpellInfo::CalcPowerCost) = 177.6, +50% of the cost = 18% = 266.4. The caster's use-time cost read (spell_power_cost) before and after a real learn of 705577.",
+      "use_time_contrast": [
+        "ice_rune_cost",
+        "elemental_burst_control"
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705577,
+      "name": "Freezing Codex 705577 (Ice Rune range -10 yd)",
+      "variant": "ice_rune_range",
+      "label_suffix": "ice_rune_range",
+      "quote": "but reduces its range by $s2 yds.",
+      "trigger_spell": 60229,
+      "gate_spell": 705577,
+      "target": "caster",
+      "metric": "spell_max_range",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 20,
+      "expected": 10,
+      "expected_gain": -10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705577 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RANGE), BasePoints -11 + 1 = -10 ($s2), class mask SpellFamilyFlags[0] 2 on family 38. Ice Rune 524930 RangeIndex 3 = 20 yd (SpellRange.dbc RangeMax 20): 20 yd before, 10 yd after a real learn of 705577 (spell_max_range, use-time read)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705577,
+      "name": "Freezing Codex 705577 (Ice Rune cooldown -20 sec)",
+      "variant": "ice_rune",
+      "label_suffix": "ice_rune",
+      "quote": "Reduces the cooldown of Ice Rune by $/1000;s1 sec",
+      "gated_spell": 524930,
+      "resource": "cooldown",
+      "reduction": 20000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "observe_source": "705577 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -20001 + 1 = -20000 ms ($/1000;s1 = 20), class mask SpellFamilyFlags[0] 2 on family 38. Ice Rune 524930 RecoveryTime 60000 ms: recast refused at 39 s and allowed after 40 s with the passive.",
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705592,
+      "name": "Frozen Earth 705592 (Ice Rune lasts 1 sec longer)",
+      "variant": "ice_rune_duration",
+      "label_suffix": "ice_rune_duration",
+      "quote": "Increases the duration of Ice Rune and the stun effect from Palm Sigil: Earth by $/1000;s1 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 705592,
+      "target": "caster",
+      "metric": "spell_duration_ms",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 4000,
+      "expected": 5000,
+      "expected_gain": 1000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705592 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 (SPELLMOD_DURATION), BasePoints 999 + 1 = 1000 ms ($s1 = 1 sec), class mask SpellFamilyFlags[0] 130 on family 38. Ice Rune 524930 DurationIndex 35 = 4000 ms (SpellDuration.dbc): 4000 before, 5000 after a real learn of 705592 (spell_duration_ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802669,
+      "name": "Mind Over Matter 802669 (Ley Lock lasts 0.5 sec longer)",
+      "variant": "longer_lock",
+      "label_suffix": "longer_lock",
+      "quote": "Increases the duration of Ley Lock by $/1000;S1 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 802669,
+      "target": "caster",
+      "metric": "spell_duration_ms",
+      "fields": {
+        "spell": 800995
+      },
+      "before_expected": 2500,
+      "expected": 3000,
+      "expected_gain": 500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "802669 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 (SPELLMOD_DURATION), BasePoints 499 + 1 = +500 ms, class mask SpellFamilyFlags[2] 524288 on family 38 (Ley Lock 800995, DurationIndex 66 = 2500 ms). Same read as Battle Engravings 706674 (-500): 2500 before, 3000 after a real learn."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 804531,
+      "name": "Master of Runes 804531 (Ice Rune cooldown -25%)",
+      "variant": "ice_rune",
+      "label_suffix": "ice_rune",
+      "quote": "Reduces the cooldown of your Rune spells by $s1%.",
+      "gated_spell": 524930,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "observe_source": "804531 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -26 + 1 = -25% ($s1), EffectSpellClassMask[0] words 16777216 and 33554432 on family 38 (Ice Rune SpellFamilyFlags[0] 16777218 contains 16777216). Ice Rune 524930 RecoveryTime 60000 ms goes to 45000 ms: recast refused at 44 s and allowed after 45 s.",
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Smolder critical damage +15%)",
+      "variant": "crit_smolder",
+      "label_suffix": "crit_smolder",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706670,
+      "target": "dummy",
+      "metric": "spell_critical_damage",
+      "fields": {
+        "spell": 502628,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2000,
+      "expected": 2150,
+      "expected_gain": 150,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 (bits 8, 9, 23) on family 38; Unit::SpellCriticalDamageBonus applies it to the crit bonus above the normal hit only (ApplySpellMod after the aura pool). Use-time read (spell_critical_damage, the engine's own SpellCriticalDamageBonus) of Smolder 502628 on the dummy before and after a real learn: the class reads 2000 before (a 1000 critical bonus; its source is not traced here, an observation), so +15% of the bonus is a gain of 150. Forced-crit hit_ratio arms counted no critical hit for Smolder (0 of 180 casts in p24), so the landed critical damage is not proven."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Hurricane strike critical damage +15%)",
+      "variant": "crit_hurricane",
+      "label_suffix": "crit_hurricane",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706670,
+      "target": "dummy",
+      "metric": "spell_critical_damage",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2000,
+      "expected": 2150,
+      "expected_gain": 150,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 (bits 8, 9, 23) on family 38; Unit::SpellCriticalDamageBonus applies it to the crit bonus above the normal hit only (ApplySpellMod after the aura pool). Use-time read (spell_critical_damage, the engine's own SpellCriticalDamageBonus) of Hurricane strike 645437 on the dummy before and after a real learn: the class reads 2000 before (a 1000 critical bonus; its source is not traced here, an observation), so +15% of the bonus is a gain of 150. Forced-crit hit_ratio arms counted no critical hit for Smolder (0 of 180 casts in p24), so the landed critical damage is not proven."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Hoarfrost critical damage +15%)",
+      "variant": "crit_hoarfrost",
+      "label_suffix": "crit_hoarfrost",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706670,
+      "target": "dummy",
+      "metric": "spell_critical_damage",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2000,
+      "expected": 2150,
+      "expected_gain": 150,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 (bits 8, 9, 23) on family 38; Unit::SpellCriticalDamageBonus applies it to the crit bonus above the normal hit only (ApplySpellMod after the aura pool). Use-time read (spell_critical_damage, the engine's own SpellCriticalDamageBonus) of Hoarfrost 572737 on the dummy before and after a real learn: the class reads 2000 before (a 1000 critical bonus; its source is not traced here, an observation), so +15% of the bonus is a gain of 150. Forced-crit hit_ratio arms counted no critical hit for Smolder (0 of 180 casts in p24), so the landed critical damage is not proven."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705577,
+      "name": "Freezing Codex 705577 (control: Elemental Burst mana cost unchanged at 12%)",
+      "variant": "elemental_burst_control",
+      "label_suffix": "elemental_burst_control",
+      "quote": "and increases the mana cost by $s3%",
+      "trigger_spell": 60229,
+      "gate_spell": 705577,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 502834
+      },
+      "before_expected": 177.6,
+      "expected": 177.6,
+      "expected_gain": 0,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Control arm for 705577 (use_time_contrast): Elemental Burst 502834 (ManaCostPercentage 12 of the base mana 1480 = 177.6; SpellFamilyFlags [0, 0, 131072], outside the Freezing Codex class mask SpellFamilyFlags[0] 2 on family 38) keeps its cost before and after the learn (gain 0).",
+      "use_time_contrast": [
+        "ice_rune_cost",
+        "elemental_burst_control"
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502628,
+      "wait_ms": 300,
+      "expire_ms": 5600,
+      "spell": 92154,
+      "name": "Riftblade (Smolder refreshes a Runeblade charge)",
+      "variant": "runeblade_smolder",
+      "label_suffix": "runeblade_smolder",
+      "quote": "now refresh a charge of Runeblade",
+      "cast_in_before": false,
+      "learn": [
+        573447,
+        502628
+      ],
+      "setup_casts": [
+        573447
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 573447
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Riftblade 92154 tooltip: 'Your Primordial Blast and Smolder now refresh a charge of Runeblade.' Runeblade 573447 has 3 charges (spent by casts: NOT_READY 67 in the proc entries). One Runeblade is cast in both phases (one charge spent, 2 left), then Smolder 502628 at the dummy: 2 charges without the passive, 3 with it (the charge recharge cannot have run in the 0.3 s between). Pattern of Knight of Xoroth Ripper 706331 (spell_charges). Reference search 2026-12-06: nothing found beyond the tooltip. Riftblade 92154 is an aura read by AscensionRunemasterSecondary.cpp:167 (HasAura 92154): set on the caster for the second phase only (after_auras); the refresh is RestoreSpellCharge of the known Runeblade rank (lines 168-175). Runeblade charges: SpellCharges 573447 category 110, SpellChargesCategory 110 MaxCharges 3, RecoveryTime 5000 ms; the 5600 ms between the phases lets the spent charge come back.",
+      "after_auras": [
+        [
+          92154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502827,
+      "wait_ms": 300,
+      "expire_ms": 5600,
+      "spell": 92154,
+      "name": "Riftblade (Primordial Blast refreshes a Runeblade charge)",
+      "variant": "runeblade_primordial_blast",
+      "label_suffix": "runeblade_primordial_blast",
+      "quote": "now refresh a charge of Runeblade",
+      "cast_in_before": false,
+      "learn": [
+        573447,
+        502827
+      ],
+      "setup_casts": [
+        573447
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1500,
+      "cast_power": 1400,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 573447
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Riftblade 92154 tooltip: 'Your Primordial Blast and Smolder now refresh a charge of Runeblade.' Runeblade 573447 has 3 charges (spent by casts: NOT_READY 67 in the proc entries). One Runeblade is cast in both phases (one charge spent, 2 left), then Primordial Blast 502827 at the dummy: 2 charges without the passive, 3 with it (the charge recharge cannot have run in the 0.3 s between). Pattern of Knight of Xoroth Ripper 706331 (spell_charges). Reference search 2026-12-06: nothing found beyond the tooltip. Riftblade 92154 is an aura read by AscensionRunemasterSecondary.cpp:167 (HasAura 92154): set on the caster for the second phase only (after_auras); the refresh is RestoreSpellCharge of the known Runeblade rank (lines 168-175). Runeblade charges: SpellCharges 573447 category 110, SpellChargesCategory 110 MaxCharges 3, RecoveryTime 5000 ms; the 5600 ms between the phases lets the spent charge come back.",
+      "after_auras": [
+        [
+          92154,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705600,
+      "name": "Swift Etching 705600 (swift haste)",
+      "variant": "swift_haste",
+      "label_suffix": "swift_haste",
+      "quote": "After Hurricane ends, your melee attack speed is increased by $500506s1%",
+      "trigger_spell": 645435,
+      "gate_spell": 705600,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500506,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 15,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionRunemasterHurricane.cpp:155-158: a Hurricane that ends with 705600 (passive aura, learned) casts the ready aura 500506 on the caster. Hurricane 645435 lasts 2000 ms (cast at the dummy), read 2300 ms after the cast, before the learn (control, aura absent: 0) and after a real learn. 500506 Effect[0] aura 138 SPELL_AURA_MOD_MELEE_HASTE BasePoints 14 + 1 = 15 ($500506s1)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705600,
+      "name": "Swift Etching 705600 (swift crit)",
+      "variant": "swift_crit",
+      "label_suffix": "swift_crit",
+      "quote": "and critical strike chance by $500506s2% for $500506d.",
+      "trigger_spell": 645435,
+      "gate_spell": 705600,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 500506,
+        "effect": 1
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionRunemasterHurricane.cpp:155-158: a Hurricane that ends with 705600 (passive aura, learned) casts the ready aura 500506 on the caster. Hurricane 645435 lasts 2000 ms (cast at the dummy), read 2300 ms after the cast, before the learn (control, aura absent: 0) and after a real learn. 500506 Effect[1] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10 ($500506s2)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705600,
+      "name": "Swift Etching 705600 (swift duration)",
+      "variant": "swift_duration",
+      "label_suffix": "swift_duration",
+      "quote": "and critical strike chance by $500506s2% for $500506d.",
+      "trigger_spell": 645435,
+      "gate_spell": 705600,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 500506
+      },
+      "before_expected": 0,
+      "expected": 9700,
+      "tolerance": 500,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionRunemasterHurricane.cpp:155-158: a Hurricane that ends with 705600 (passive aura, learned) casts the ready aura 500506 on the caster. Hurricane 645435 lasts 2000 ms (cast at the dummy), read 2300 ms after the cast, before the learn (control, aura absent: 0) and after a real learn. 500506 DurationIndex 1 = 10000 ms ($500506d); the Hurricane ends about 2000 ms after the cast, so about 9700 ms remain at the read (tolerance 500)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705565,
+      "name": "Waveforged 705565 (waveforged duration)",
+      "variant": "waveforged_duration",
+      "label_suffix": "waveforged_duration",
+      "quote": "After Hurricane ends, you may now use abilties that require Runeshroud for $500469d",
+      "trigger_spell": 645435,
+      "gate_spell": 705565,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 500469
+      },
+      "before_expected": 0,
+      "expected": 3700,
+      "tolerance": 500,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "AscensionRunemasterHurricane.cpp:155-156: a Hurricane that ends with Waveforged 705565 (passive aura, learned) casts the window aura 500469 on the caster. 500469 DurationIndex 35 = 4000 ms ($500469d); Hurricane lasts 2000 ms, read 2300 ms after the cast: about 3700 ms remain (tolerance 500), 0 before the learn (control)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 806737,
+      "name": "Elemental Inscription 806737 (Smolder reduces the cooldown of Primordial Fury by 10 sec)",
+      "variant": "primordial_fury_cd",
+      "label_suffix": "primordial_fury_cd",
+      "quote": "Casting Smolder now reduces the cooldown of Primordial Fury by $/1000;706522s2 s",
+      "gated_spell": 806543,
+      "resource": "cooldown",
+      "reduction": 10000,
+      "after_casts": [
+        [
+          502628,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "after_cast_gap_ms": 6500,
+      "margin_ms": 400,
+      "target": "dummy",
+      "observe_source": "806737 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 706522; 706522 Effect[1] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (165), MiscValue 806543, BasePoints -10001 + 1 = -10000 ms. Primordial Fury 806543 RecoveryTime 90000 ms: after a Smolder 502628 cast the recast is refused before 80000 ms and allowed after it (pattern of Blood Mage The Council Assembled 504103, cost_gate cooldown after_casts). Reference search 2026-12-06: nothing found beyond the tooltip."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 806737,
+      "name": "Elemental Inscription 806737 (Smolder reduces the cooldown of Zenith by 5 sec)",
+      "variant": "zenith_cd",
+      "label_suffix": "zenith_cd",
+      "quote": "and Zenith by $/1000;706522s1 sec",
+      "gated_spell": 712325,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "after_casts": [
+        [
+          502628,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 2000,
+      "after_cast_gap_ms": 6500,
+      "margin_ms": 400,
+      "target": "dummy",
+      "observe_source": "806737 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 706522; 706522 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (165), MiscValue 712325, BasePoints -5001 + 1 = -5000 ms. Zenith 712325 RecoveryTime 45000 ms: after a Smolder 502628 cast the recast is refused before 40000 ms and allowed after it (pattern of Blood Mage The Council Assembled 504103, cost_gate cooldown after_casts). Reference search 2026-12-06: nothing found beyond the tooltip."
     }
   ],
   "player_observations": [],
