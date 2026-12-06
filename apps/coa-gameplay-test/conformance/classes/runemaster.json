@@ -3129,6 +3129,188 @@
         10,
         10
       ]
+    },
+    {
+      "spell": 525609,
+      "name": "Transcribing (the next Thaumaturgy grants the Chapter of Flame)",
+      "kind": "metric_delta",
+      "variant": "chapter",
+      "label_suffix": "chapter",
+      "quote": "While active, your next Thaumaturgy or Glyphic Ruin will now grant you a Chapter of the same school as your active Attunement, causing your next 10 direct spell casts to deal additional school damage to nearby enemies,",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 525327
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801106,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1.0,
+      "after_at_least": 0.5,
+      "after_at_most": 1.5,
+      "wait_ms": 1500,
+      "expire_ms": 1800,
+      "cast_in_before": true,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "525327 Chapter of Flame (Effect[0] aura 42 PROC_TRIGGER_SPELL 525601, ProcCharges 10): read on the caster, 0 before (no Transcribing), 1 after. Fire Tattoo 801106 (the active Attunement, AscensionRunemasterManuscription.cpp TattooChapter) is set on the caster in both arms as a precondition fixture; in the after arm a real Manuscription 524952 (which casts Transcribing 525609) precedes the real Thaumaturgy 804550 at the dummy; the before arm casts only the Thaumaturgy. OnSpellCast then removes Transcribing and casts Chapter of Flame 525327 on the caster. 823764 and 984954 on the caster. ",
+      "setup_casts": [
+        524952
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1200,
+      "learn": [
+        524952
+      ]
+    },
+    {
+      "spell": 525609,
+      "name": "Transcribing (the Chapter of Flame deals damage on the next direct cast)",
+      "kind": "metric_delta",
+      "variant": "chapter_damage",
+      "label_suffix": "chapter_damage",
+      "quote": "While active, your next Thaumaturgy or Glyphic Ruin will now grant you a Chapter of the same school as your active Attunement, causing your next 10 direct spell casts to deal additional school damage to nearby enemies,",
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 525601,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801106,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 359.25,
+      "after_at_least": 358,
+      "after_at_most": 360.5,
+      "wait_ms": 3200,
+      "expire_ms": 1800,
+      "cast_in_before": true,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "Expected: 324 x the done multiplier 1.110 = 359 on the primary target at spell power 0 (first read of the helper). Fire Tattoo 801106 (Attunement) set on the caster in both arms; in the after arm a real Manuscription 524952 then a real Thaumaturgy 804550 leave Chapter of Flame 525327 (10 charges) on the caster, then the trigger is a real Elemental Burst 802202 at the dummy, whose hit casts Chapter of Flame damage 525601 (Effect[0] SCHOOL_DAMAGE BasePoints 323 + 1 = 324, ChainTarget 7, EffectDamageMultiplier 0.8, radius index 197) at its target; the before arm casts only the Elemental Burst. 823764 and 984954 on the caster. ",
+      "setup_casts": [
+        524952,
+        804550
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "learn": [
+        524952
+      ]
+    },
+    {
+      "spell": 525609,
+      "name": "Transcribing (each target hit past the initial takes 20% less)",
+      "kind": "metric_delta",
+      "variant": "chain_reduction",
+      "label_suffix": "chain_reduction",
+      "quote": "reduced by ${(1-$525601f1)*100}% for each target hit past the initial.",
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 525601,
+        "target": "area1"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801106,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 516.5,
+      "after_at_least": 514,
+      "after_at_most": 519,
+      "wait_ms": 3200,
+      "expire_ms": 1800,
+      "cast_in_before": true,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "Two more dummies (area1, area2, 5 yd from the caster beside the primary): the chain of 525601 (ChainTarget 7, EffectDamageMultiplier 0.8) hits them after the primary, the first jump at 0.8 and the second at 0.64 of the primary hit, so the two read 0.8 x 359 + 0.64 x 359 = 517 together. Fire Tattoo 801106 (Attunement) set on the caster in both arms; in the after arm a real Manuscription 524952 then a real Thaumaturgy 804550 leave Chapter of Flame 525327 (10 charges) on the caster, then the trigger is a real Elemental Burst 802202 at the dummy, whose hit casts Chapter of Flame damage 525601 (Effect[0] SCHOOL_DAMAGE BasePoints 323 + 1 = 324, ChainTarget 7, EffectDamageMultiplier 0.8, radius index 197) at its target; the before arm casts only the Elemental Burst. 823764 and 984954 on the caster. ",
+      "area_dummies": [
+        5,
+        5
+      ],
+      "fields_sum": {
+        "spell": 525601,
+        "target": "area2"
+      },
+      "setup_casts": [
+        524952,
+        804550
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "learn": [
+        524952
+      ]
     }
   ],
   "player_observations": [],
