@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: every Last Checkpoint stands on its floor (#15064, #15070)",
+  "contract": [
+    "#15064/#15070: a player revived at Zul'Gurub's Last Checkpoint after a wipe at Jin'do fell through the map. The",
+    "checkpoint (zg_coa_checkpoints.cpp, docs/coa/zul-gurub.md) stood at Z 77.48, 0.68 yards under the floor of the",
+    "map 309 vmaps and maps, so the client sometimes dropped the player through it. Each of the eight checkpoints is",
+    "checked against the floor under it (point_ground_gap): every one stands within 0.05 yards below and 0.1 yards",
+    "above it. The other seven measured between -0.005 and +0.022 yards before the fix and are unchanged; Jin'do's",
+    "now stands at Z 78.17, his floor. raid-checkpoint-activates-on-pull revives a player there."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Mar'li's checkpoint stands on its floor",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -12314.134,
+      "y": -1649.9927,
+      "z": 130.26102,
+      "min": -0.05,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "Mandokir's checkpoint stands on its floor",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -12291.713,
+      "y": -1898.7659,
+      "z": 130.28117,
+      "min": -0.05,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "Arlokk's checkpoint stands on its floor",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -11535.33,
+      "y": -1622.0432,
+      "z": 71.32377,
+      "min": -0.05,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "the Edge of Madness's checkpoint stands on its floor",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -11938.061,
+      "y": -1841.0674,
+      "z": 56.711193,
+      "min": -0.05,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "Jeklik's checkpoint stands on its floor",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -12092.36,
+      "y": -1477.7301,
+      "z": 123.008354,
+      "min": -0.05,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Jin'do's checkpoint stands on its floor, not 0.68 yards under it (#15064, #15070)",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -11589.544,
+      "y": -1324.3002,
+      "z": 78.167824,
+      "min": -0.05,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "Thekal's checkpoint stands on its floor",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -11716.114,
+      "y": -1903.292,
+      "z": 54.995417,
+      "min": -0.05,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar's checkpoint stands on its floor",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -11791.329,
+      "y": -1555.1622,
+      "z": 19.605633,
+      "min": -0.05,
+      "max": 0.1
+    }
+  ]
+}
