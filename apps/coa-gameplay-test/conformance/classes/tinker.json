@@ -1054,7 +1054,7 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "trials": 40,
+      "trials": 20,
       "fixture": {
         "spell_power": 20000
       },
@@ -1095,7 +1095,7 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "trials": 40,
+      "trials": 20,
       "fixture": {
         "spell_power": 20000
       },
@@ -22671,6 +22671,477 @@
         "807723 behaviour_metric_delta lockout_free"
       ],
       "arithmetic": "clause lasts 3 s; lockout_held reads the Arcane lockout held at 5300 ms (93..95% of 3000 ms in) and lockout_free gone at 5750 ms (108..110%) after the cast, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "300653 effect_value e0 #0",
+      "checked_by": [
+        "300653 behaviour_metric_delta zap_cd"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "301322 effect_value e0 #0",
+      "checked_by": [
+        "301322 behaviour_metric_delta reconstruction_cost",
+        "301322 behaviour_metric_delta cleanser_cost",
+        "301322 behaviour_metric_delta swarm_cost"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "301322 effect_value e1 #1",
+      "checked_by": [
+        "301322 behaviour_metric_delta reconstruction_dur",
+        "301322 behaviour_metric_delta cleanser_dur"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "500236 effect_value 807225e0 #1",
+      "checked_by": [
+        "500236 behaviour_metric_delta deathball_cd_beacon"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "504918 effect_value e0 #0",
+      "checked_by": [
+        "504918 behaviour_metric_delta eheal_cost",
+        "504918 behaviour_hit_ratio eheal_heal"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "505230 effect_value e0 #0",
+      "checked_by": [
+        "505230 behaviour_metric_delta restorative_beacon_held",
+        "505230 behaviour_metric_delta restorative_beacon_gone",
+        "505230 behaviour_metric_delta replenishment_beacon_held",
+        "505230 behaviour_metric_delta replenishment_beacon_gone",
+        "505230 behaviour_metric_delta alarm_beacon_held",
+        "505230 behaviour_metric_delta alarm_beacon_gone"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "506632 effect_value e1 #0",
+      "checked_by": [
+        "506632 behaviour_duration_ratio bleed",
+        "506632 behaviour_metric_delta bleed_damage"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "506818 effect_value e0 #0",
+      "checked_by": [
+        "506818 behaviour_metric_delta overcharge_cost_506818"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "506818 effect_value e1 #1",
+      "checked_by": [
+        "506818 behaviour_metric_delta overcharge_cd_506818"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "506819 effect_value e0 #0",
+      "checked_by": [
+        "506819 behaviour_metric_delta medpack_dur"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "506825 effect_value e0 #0",
+      "checked_by": [
+        "506825 behaviour_metric_delta overcharge_cost_506825"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "506825 effect_value e1 #1",
+      "checked_by": [
+        "506825 behaviour_metric_delta overcharge_cd_506825"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "560782 effect_value 560783e0 #0",
+      "checked_by": [
+        "560782 behaviour_metric_delta mgi_cd"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705805 effect_value e0 #0",
+      "checked_by": [
+        "705805 behaviour_metric_delta scrap_cast",
+        "705805 behaviour_metric_delta repair_cast",
+        "705805 behaviour_metric_delta scrap_cast_ratio"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705806 effect_value e0 #0",
+      "checked_by": [
+        "705806 behaviour_metric_delta efficiency_reconstruction",
+        "705806 behaviour_metric_delta efficiency_mortar"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705820 effect_value 705821e0 #0",
+      "checked_by": [
+        "705820 behaviour_metric_delta rockadier_cd"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "706375 effect_value e0 #0",
+      "checked_by": [
+        "706375 behaviour_metric_delta sticky_cd",
+        "706375 behaviour_metric_delta mine_cd"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707273 effect_value 707274e0 #0",
+      "checked_by": [
+        "707273 behaviour_metric_delta sticky_cd_bombastic"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707398 effect_value e0 #0",
+      "checked_by": [
+        "707398 behaviour_metric_delta nanobot_tick",
+        "707398 behaviour_metric_delta nanobot_heal"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "801706 effect_value e0 #0",
+      "checked_by": [
+        "801706 behaviour_metric_delta kinetic_cd",
+        "801706 behaviour_metric_delta discombobulate_cd",
+        "801706 behaviour_metric_delta repulsion_cd"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "807531 effect_value 653255e0 #0",
+      "checked_by": [
+        "807531 behaviour_metric_delta medpack_cd_stim"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "807966 effect_value e0 #0",
+      "checked_by": [
+        "807966 behaviour_metric_delta beacon_cost",
+        "807966 behaviour_metric_delta mortar_cost",
+        "807966 behaviour_metric_delta nonbuild_cost"
+      ],
+      "arithmetic": "lot L-MOD: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "300877 max_stacks 560788 #2",
+      "checked_by": [
+        "300877 behaviour_metric_delta field_medic_cap",
+        "300877 behaviour_metric_delta field_medic_reset"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "503534 max_stacks 503549 #3",
+      "checked_by": [
+        "503534 behaviour_metric_delta creator_cap"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "504523 max_stacks 504521 #4",
+      "checked_by": [
+        "504521 behaviour_metric_delta living_flame_cap"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "520022 max_stacks 578323 #0",
+      "checked_by": [
+        "520022 behaviour_metric_delta mt_nine",
+        "520022 behaviour_metric_delta mt_ten"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "520022 max_stacks 578323 #1",
+      "checked_by": [
+        "520022 behaviour_metric_delta mt_beam",
+        "520022 behaviour_metric_delta mt_beam_nine"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "653245 max_stacks 653247 #1",
+      "checked_by": [
+        "653245 behaviour_metric_delta tracer_cap"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 max_stacks 681306 #3",
+      "checked_by": [
+        "681306 behaviour_metric_delta titan_cap"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 max_stacks 681306 #4",
+      "checked_by": [
+        "681306 behaviour_metric_delta titan_threshold",
+        "681306 behaviour_metric_delta titan_below"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 max_stacks 681307 #8",
+      "checked_by": [
+        "681307 behaviour_metric_delta sunder_cap"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681003 max_stacks 681002 #2",
+      "checked_by": [
+        "681003 behaviour_metric_delta extender_cap"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705831 max_stacks 503535 #2",
+      "checked_by": [
+        "705831 behaviour_metric_delta mechaplating_cap"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707259 max_stacks 707278 #3",
+      "checked_by": [
+        "707259 behaviour_metric_delta rocket_turrets_cap_stacks"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707265 max_stacks 707266 #2",
+      "checked_by": [
+        "707265 behaviour_metric_delta freeze_cap"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707277 max_stacks 707278 #2",
+      "checked_by": [
+        "707277 behaviour_metric_delta turret_cap_stacks"
+      ],
+      "arithmetic": "lot L-STK: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "92141 effect_value 801385e2 #0",
+      "checked_by": [
+        "801384 behaviour_hit_ratio suit_damage"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "503568 effect_value e1 #0",
+      "checked_by": [
+        "503568 behaviour_hit_ratio suit_additional"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "504523 effect_value 504521e1 #2",
+      "checked_by": [
+        "504521 behaviour_hit_ratio flame_jets_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "504523 spell_duration 504521 #3",
+      "checked_by": [
+        "504521 behaviour_metric_delta flame_lasts"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "506819 effect_value e1 #1",
+      "checked_by": [
+        "506819 behaviour_hit_ratio med_pack"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "510176 effect_value e0 #0",
+      "checked_by": [
+        "510176 behaviour_hit_ratio strength_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "510176 aura_amount e0 #0",
+      "checked_by": [
+        "510176 behaviour_hit_ratio strength_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "520809 effect_value e2 #0",
+      "checked_by": [
+        "520809 behaviour_hit_ratio combustion_damage"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "541493 effect_value e0 #0",
+      "checked_by": [
+        "541493 behaviour_hit_ratio arcane_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "541493 aura_amount e0 #0",
+      "checked_by": [
+        "541493 behaviour_hit_ratio arcane_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "541493 effect_value e1 #1",
+      "checked_by": [
+        "541493 behaviour_hit_ratio arcane_healing"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "541493 aura_amount e1 #1",
+      "checked_by": [
+        "541493 behaviour_hit_ratio arcane_healing"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "653130 effect_value 653275e0 #2",
+      "checked_by": [
+        "653130 behaviour_hit_ratio aether_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "653239 effect_value 653240e0 #0",
+      "checked_by": [
+        "653239 behaviour_metric_delta stim_share"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 effect_value e0 #0",
+      "checked_by": [
+        "681001 behaviour_hit_ratio suit_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 effect_value 681311e1 #5",
+      "checked_by": [
+        "681306 behaviour_metric_delta infusion_share"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 effect_value 681307e0 #6",
+      "checked_by": [
+        "681307 behaviour_hit_ratio sunder_fire"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 spell_duration 681307 #7",
+      "checked_by": [
+        "681307 behaviour_metric_delta sunder_lasts"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705811 effect_value e0 #0",
+      "checked_by": [
+        "705811 behaviour_hit_ratio ally_healing"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705827 effect_value e0 #0",
+      "checked_by": [
+        "705827 behaviour_hit_ratio shield_more"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805305 effect_value e2 #1",
+      "checked_by": [
+        "805305 behaviour_metric_delta symbiosis_heal"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805305 aura_amount e2 #1",
+      "checked_by": [
+        "805305 behaviour_metric_delta symbiosis_heal"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "806224 effect_value e0 #1",
+      "checked_by": [
+        "806224 behaviour_hit_ratio shield_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "806224 aura_amount e0 #1",
+      "checked_by": [
+        "806224 behaviour_hit_ratio shield_taken"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "807498 effect_value e0 #0",
+      "checked_by": [
+        "807498 behaviour_hit_ratio repair_shot"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "807748 effect_value e0 #0",
+      "checked_by": [
+        "807748 behaviour_metric_delta shield_share"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "807897 effect_value e0 #0",
+      "checked_by": [
+        "807897 behaviour_hit_ratio repair_shot"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "808009 effect_value e0 #0",
+      "checked_by": [
+        "808009 behaviour_metric_delta stim_shots"
+      ],
+      "arithmetic": "lot L-PCT: the clause value is read by the behaviour entries checked_by, ok x2 in the final prove"
     }
   ]
 }

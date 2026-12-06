@@ -129,9 +129,12 @@
     "spell": 92141,
     "clause": "increasing damage dealt by $801385s3%,",
     "labels": [
-      "92141 effect_value 801385e2 #0"
+      "801384 behaviour_hit_ratio suit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 92141,
@@ -216,9 +219,12 @@
     "spell": 300653,
     "clause": "Reduces the cooldown of Zap! by $/1000;s1 sec.",
     "labels": [
-      "300653 effect_value e0 #0"
+      "300653 behaviour_metric_delta zap_cd"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 300877,
@@ -251,25 +257,38 @@
     "spell": 300877,
     "clause": "stacking $560788u times, until your next effective critical heal.",
     "labels": [
-      "300877 max_stacks 560788 #2"
+      "300877 behaviour_metric_delta field_medic_cap",
+      "300877 behaviour_metric_delta field_medic_reset"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 301322,
     "clause": "Reduces the mana cost of your Nanobots by $s1%",
     "labels": [
-      "301322 effect_value e0 #0"
+      "301322 behaviour_metric_delta reconstruction_cost",
+      "301322 behaviour_metric_delta cleanser_cost",
+      "301322 behaviour_metric_delta swarm_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 301322,
     "clause": "and they now last $/1000;s2 additional sec.",
     "labels": [
-      "301322 effect_value e1 #1"
+      "301322 behaviour_metric_delta reconstruction_dur",
+      "301322 behaviour_metric_delta cleanser_dur"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 502564,
@@ -352,9 +371,12 @@
     "spell": 500236,
     "clause": "Build abilities reduce the cooldown of this ability by $/1000;807225s1 sec.",
     "labels": [
-      "500236 effect_value 807225e0 #1"
+      "500236 behaviour_metric_delta deathball_cd_beacon"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 500239,
@@ -630,9 +652,12 @@
     "spell": 503534,
     "clause": "stacking $503549u times.",
     "labels": [
-      "503534 max_stacks 503549 #3"
+      "503534 behaviour_metric_delta creator_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 503550,
@@ -667,9 +692,12 @@
     "spell": 503568,
     "clause": "Your Mechsuit now increases your damage by an additional $s2% while active.",
     "labels": [
-      "503568 effect_value e1 #0"
+      "503568 behaviour_hit_ratio suit_additional"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 503569,
@@ -747,18 +775,24 @@
     "spell": 504523,
     "clause": "and increases the damage the target takes from your Mechsuit: Combustion by $s2% for $504521d,",
     "labels": [
-      "504523 effect_value 504521e1 #2",
-      "504523 spell_duration 504521 #3"
+      "504521 behaviour_hit_ratio flame_jets_taken",
+      "504521 behaviour_metric_delta flame_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 504523,
     "clause": "stacking $504521u times.",
     "labels": [
-      "504523 max_stacks 504521 #4"
+      "504521 behaviour_metric_delta living_flame_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 504525,
@@ -841,17 +875,29 @@
     "spell": 504918,
     "clause": "Increases the healing and reduces the mana cost of Emergency Heal by $s1%.",
     "labels": [
-      "504918 effect_value e0 #0"
+      "504918 behaviour_metric_delta eheal_cost",
+      "504918 behaviour_hit_ratio eheal_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 505230,
     "clause": "Increases the duration of your Beacons by $/1000;s1 sec",
     "labels": [
-      "505230 effect_value e0 #0"
+      "505230 behaviour_metric_delta restorative_beacon_held",
+      "505230 behaviour_metric_delta restorative_beacon_gone",
+      "505230 behaviour_metric_delta replenishment_beacon_held",
+      "505230 behaviour_metric_delta replenishment_beacon_gone",
+      "505230 behaviour_metric_delta alarm_beacon_held",
+      "505230 behaviour_metric_delta alarm_beacon_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 505230,
@@ -895,66 +941,90 @@
     "spell": 506632,
     "clause": "Reduces your damage taken from bleed effects and the duration of bleed effects on you by $s2%.",
     "labels": [
-      "506632 effect_value e1 #0"
+      "506632 behaviour_duration_ratio bleed",
+      "506632 behaviour_metric_delta bleed_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 506818,
     "clause": "Reduces the cost of Overcharge by $s1%",
     "labels": [
-      "506818 effect_value e0 #0"
+      "506818 behaviour_metric_delta overcharge_cost_506818"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 506818,
     "clause": "and reduces its cooldown by $s2%.",
     "labels": [
-      "506818 effect_value e1 #1"
+      "506818 behaviour_metric_delta overcharge_cd_506818"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 506819,
     "clause": "Increases the duration of Med Pack by $s1%",
     "labels": [
-      "506819 effect_value e0 #0"
+      "506819 behaviour_metric_delta medpack_dur"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 506819,
     "clause": "and it's healing by $s2%.",
     "labels": [
-      "506819 effect_value e1 #1"
+      "506819 behaviour_hit_ratio med_pack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 506825,
     "clause": "Reduces the cost of Overcharge by $s1%",
     "labels": [
-      "506825 effect_value e0 #0"
+      "506825 behaviour_metric_delta overcharge_cost_506825"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 506825,
     "clause": "and reduces its cooldown by $s2%.",
     "labels": [
-      "506825 effect_value e1 #1"
+      "506825 behaviour_metric_delta overcharge_cd_506825"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 510176,
     "clause": "Amplifies magic used against the targeted party member, increasing damage taken from spells by up to $s1",
     "labels": [
-      "510176 effect_value e0 #0",
-      "510176 aura_amount e0 #0"
+      "510176 behaviour_hit_ratio strength_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 510176,
@@ -980,17 +1050,25 @@
     "spell": 520022,
     "clause": "Scrap Shot and Mechsuit abilities now grants your Sentry Turret a stack of Master Technician, stacking $578323u times.",
     "labels": [
-      "520022 max_stacks 578323 #0"
+      "520022 behaviour_metric_delta mt_nine",
+      "520022 behaviour_metric_delta mt_ten"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 520022,
     "clause": "At $578323u stacks,",
     "labels": [
-      "520022 max_stacks 578323 #1"
+      "520022 behaviour_metric_delta mt_beam",
+      "520022 behaviour_metric_delta mt_beam_nine"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 520022,
@@ -1086,9 +1164,12 @@
     "spell": 520809,
     "clause": "and its damage is increased by $s3%.",
     "labels": [
-      "520809 effect_value e2 #0"
+      "520809 behaviour_hit_ratio combustion_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 520811,
@@ -1253,19 +1334,23 @@
     "spell": 541493,
     "clause": "Augment a party member with the essence of arcane, decreasing damage taken from spells by up to $s1%",
     "labels": [
-      "541493 effect_value e0 #0",
-      "541493 aura_amount e0 #0"
+      "541493 behaviour_hit_ratio arcane_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 541493,
     "clause": "and healing spells by up to $s2%.",
     "labels": [
-      "541493 effect_value e1 #1",
-      "541493 aura_amount e1 #1"
+      "541493 behaviour_hit_ratio arcane_healing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 541493,
@@ -1517,9 +1602,12 @@
     "spell": 560782,
     "clause": "Casting Beacon abilities now reduces the cooldown of My Greatest Invention! by $/1000;560783s1 sec.",
     "labels": [
-      "560782 effect_value 560783e0 #0"
+      "560782 behaviour_metric_delta mgi_cd"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 560785,
@@ -1734,9 +1822,12 @@
     "spell": 653130,
     "clause": "and reduces your Magic damage taken by $653275s1%.",
     "labels": [
-      "653130 effect_value 653275e0 #2"
+      "653130 behaviour_hit_ratio aether_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 653234,
@@ -1832,9 +1923,12 @@
     "spell": 653239,
     "clause": "causing your direct healing abilities to heal up to $?s705780[5][3] nearby allies for an additional $653240s1% of the amount healed.",
     "labels": [
-      "653239 effect_value 653240e0 #0"
+      "653239 behaviour_metric_delta stim_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 653239,
@@ -1906,9 +2000,12 @@
     "spell": 653245,
     "clause": "stacking $653247u times.",
     "labels": [
-      "653245 max_stacks 653247 #1"
+      "653245 behaviour_metric_delta tracer_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 653245,
@@ -2115,9 +2212,12 @@
     "spell": 681001,
     "clause": "While inside your Mechsuit, all damage taken is reduced by $s1% and dealing damage with Living Flame now grants a stack of Blazewrought Titan.",
     "labels": [
-      "681001 effect_value e0 #0"
+      "681001 behaviour_hit_ratio suit_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 681001,
@@ -2132,42 +2232,58 @@
     "spell": 681001,
     "clause": "stacking $u times.",
     "labels": [
-      "681001 max_stacks 681306 #3"
+      "681306 behaviour_metric_delta titan_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 681001,
     "clause": "At $u stacks,",
     "labels": [
-      "681001 max_stacks 681306 #4"
+      "681306 behaviour_metric_delta titan_threshold",
+      "681306 behaviour_metric_delta titan_below"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 681001,
     "clause": "your damaging abilties become infused with fire dealing an additional $681311s2% of the damage dealt instantly as Fire Damage and sundering your target and an additional nearby enemy.",
     "labels": [
-      "681001 effect_value 681311e1 #5"
+      "681306 behaviour_metric_delta infusion_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 681001,
     "clause": "Increases your Fire and Nature Damage dealt to this target by $s1% for $d,",
     "labels": [
-      "681001 effect_value 681307e0 #6",
-      "681001 spell_duration 681307 #7"
+      "681307 behaviour_hit_ratio sunder_fire",
+      "681307 behaviour_metric_delta sunder_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 681001,
     "clause": "stacking $u times.",
     "labels": [
-      "681001 max_stacks 681307 #8"
+      "681307 behaviour_metric_delta sunder_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 681003,
@@ -2182,9 +2298,12 @@
     "spell": 681003,
     "clause": "stacking $681002u times.",
     "labels": [
-      "681003 max_stacks 681002 #2"
+      "681003 behaviour_metric_delta extender_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 681003,
@@ -2443,17 +2562,26 @@
     "spell": 705805,
     "clause": "Reduces the cast time of Scrap Shot and Repair Shot by $s1%.",
     "labels": [
-      "705805 effect_value e0 #0"
+      "705805 behaviour_metric_delta scrap_cast",
+      "705805 behaviour_metric_delta repair_cast",
+      "705805 behaviour_metric_delta scrap_cast_ratio"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 705806,
     "clause": "Reduces the mana cost of all spells and abilities by $s1%.",
     "labels": [
-      "705806 effect_value e0 #0"
+      "705806 behaviour_metric_delta efficiency_reconstruction",
+      "705806 behaviour_metric_delta efficiency_mortar"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 705810,
@@ -2476,9 +2604,12 @@
     "spell": 705811,
     "clause": "All nearby allies receive $s1% more healing.",
     "labels": [
-      "705811 effect_value e0 #0"
+      "705811 behaviour_hit_ratio ally_healing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 705811,
@@ -2575,9 +2706,12 @@
     "spell": 705820,
     "clause": "Fire critical strikes now reduce the remaining cooldown of Rockadier by $/1000;705821s1 sec.",
     "labels": [
-      "705820 effect_value 705821e0 #0"
+      "705820 behaviour_metric_delta rockadier_cd"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 705825,
@@ -2599,9 +2733,12 @@
     "spell": 705827,
     "clause": "Increases the damage reduced by Kinetic Shield by $s1%",
     "labels": [
-      "705827 effect_value e0 #0"
+      "705827 behaviour_hit_ratio shield_more"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 705827,
@@ -2624,9 +2761,12 @@
     "spell": 705831,
     "clause": "stacking $503535u times.",
     "labels": [
-      "705831 max_stacks 503535 #2"
+      "705831 behaviour_metric_delta mechaplating_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 705846,
@@ -2647,9 +2787,13 @@
     "spell": 706375,
     "clause": "Reduces the cooldown of Sticky Bomb and Deploy Blast Mine by $/1000;s1 sec.",
     "labels": [
-      "706375 effect_value e0 #0"
+      "706375 behaviour_metric_delta sticky_cd",
+      "706375 behaviour_metric_delta mine_cd"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 706379,
@@ -3115,12 +3259,12 @@
     "spell": 707259,
     "clause": "stacking $u times,",
     "labels": [
-      "707259 behaviour_metric_delta rocket_turrets_cap"
+      "707259 behaviour_metric_delta rocket_turrets_cap_stacks"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p05"
+    "source_prove": "final"
   },
   {
     "spell": 707259,
@@ -3176,9 +3320,12 @@
     "spell": 707265,
     "clause": "stacking $707266u times.",
     "labels": [
-      "707265 max_stacks 707266 #2"
+      "707265 behaviour_metric_delta freeze_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 707269,
@@ -3231,9 +3378,12 @@
     "spell": 707273,
     "clause": "While Bombastic is active, your Bomb Tosses will additionally reduce the cooldown of Sticky Bomb by $/1000;707274s1 sec.",
     "labels": [
-      "707273 effect_value 707274e0 #0"
+      "707273 behaviour_metric_delta sticky_cd_bombastic"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 707277,
@@ -3270,12 +3420,12 @@
     "spell": 707277,
     "clause": "stacking $u times,",
     "labels": [
-      "707277 behaviour_metric_delta turret_cap"
+      "707277 behaviour_metric_delta turret_cap_stacks"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p05"
+    "source_prove": "final"
   },
   {
     "spell": 707277,
@@ -3323,9 +3473,13 @@
     "spell": 707398,
     "clause": "Increases the tick rate and healing done of Nanobot Reconstruction by $s1%.",
     "labels": [
-      "707398 effect_value e0 #0"
+      "707398 behaviour_metric_delta nanobot_tick",
+      "707398 behaviour_metric_delta nanobot_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 707403,
@@ -3520,9 +3674,14 @@
     "spell": 801706,
     "clause": "Reduces the cooldown of Kinetic Shield, Discombobulate!, and Repulsion Unit by $s1%.",
     "labels": [
-      "801706 effect_value e0 #0"
+      "801706 behaviour_metric_delta kinetic_cd",
+      "801706 behaviour_metric_delta discombobulate_cd",
+      "801706 behaviour_metric_delta repulsion_cd"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 574152,
@@ -4146,10 +4305,12 @@
     "spell": 805305,
     "clause": "and causing damage dealt by them to heal nearby allies for $s3% of the value.",
     "labels": [
-      "805305 effect_value e2 #1",
-      "805305 aura_amount e2 #1"
+      "805305 behaviour_metric_delta symbiosis_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   },
   {
     "spell": 805305,
@@ -4373,10 +4534,12 @@
     "spell": 806224,
     "clause": "reducing damage taken by $s1% and making them immune to stun effects.",
     "labels": [
-      "806224 effect_value e0 #1",
-      "806224 aura_amount e0 #1"
+      "806224 behaviour_hit_ratio shield_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 806224,
@@ -4560,9 +4723,12 @@
     "spell": 807498,
     "clause": "Increases the healing done by Repair Shot by $s1%.",
     "labels": [
-      "807498 effect_value e0 #0"
+      "807498 behaviour_hit_ratio repair_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 807499,
@@ -4614,9 +4780,12 @@
     "spell": 807531,
     "clause": "Effective healing with Stim Augmentation now reduces the cooldown of Med Pack by $/1000;653255s1 sec.",
     "labels": [
-      "807531 effect_value 653255e0 #0"
+      "807531 behaviour_metric_delta medpack_cd_stim"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 807635,
@@ -4672,9 +4841,12 @@
     "spell": 807748,
     "clause": "Effective healing done by Stim Augmentation now applies a shield to the target equal to $s1% of the healing done.",
     "labels": [
-      "807748 effect_value e0 #0"
+      "807748 behaviour_metric_delta shield_share"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "d6"
   },
   {
     "spell": 807748,
@@ -4724,24 +4896,35 @@
     "spell": 807897,
     "clause": "Increases the healing done by Repair Shot by $s1%.",
     "labels": [
-      "807897 effect_value e0 #0"
+      "807897 behaviour_hit_ratio repair_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 807966,
     "clause": "Reduces the mana cost of all Build abilities by $s1%.",
     "labels": [
-      "807966 effect_value e0 #0"
+      "807966 behaviour_metric_delta beacon_cost",
+      "807966 behaviour_metric_delta mortar_cost",
+      "807966 behaviour_metric_delta nonbuild_cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 808009,
     "clause": "Your Stim Augmentation now heals for an additional $s1% of the amount healed.",
     "labels": [
-      "808009 effect_value e0 #0"
+      "808009 behaviour_metric_delta stim_shots"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f3"
   }
 ]
