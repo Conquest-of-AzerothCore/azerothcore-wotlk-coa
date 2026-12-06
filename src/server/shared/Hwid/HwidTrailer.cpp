@@ -16,6 +16,7 @@
  */
 
 #include "HwidTrailer.h"
+#include "HMAC.h"
 #include <algorithm>
 #include <set>
 
@@ -42,6 +43,25 @@ namespace Acore::Hwid
                     return false;
             }
             return true;
+        }
+    }
+
+    bool IsUsableSecret(std::string_view secret)
+    {
+        return secret.size() >= MinSecretLength;
+    }
+
+    void SealComponents(std::vector<Component>& components, std::string_view secret)
+    {
+        for (Component& component : components)
+        {
+            std::array<uint8, ComponentSize> clientValue;
+            clientValue[0] = component.kind;
+            std::copy(component.hash.begin(), component.hash.end(), clientValue.begin() + 1);
+            Acore::Crypto::HMAC_SHA256 hmac(reinterpret_cast<uint8 const*>(secret.data()), secret.size());
+            hmac.UpdateData(clientValue.data(), clientValue.size());
+            hmac.Finalize();
+            component.hash = hmac.GetDigest();
         }
     }
 

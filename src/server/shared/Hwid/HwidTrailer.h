@@ -53,6 +53,7 @@ namespace Acore::Hwid
     constexpr uint64 MaxBanRowsPerAccount = 16;
     // Leading hash bytes shown to staff: enough to compare two machines, too few to forge a trailer from.
     constexpr size_t FingerprintBytes = 8;
+    constexpr size_t MinSecretLength = 32;
 
     struct Component
     {
@@ -97,6 +98,10 @@ namespace Acore::Hwid
         bool IsPermanent() const { return unbandate == bandate; }
     };
 
+    bool IsUsableSecret(std::string_view secret);
+    // The client's hash key ships in the client, so its hashes can be reversed by guessing serials. Each hash becomes
+    // HMAC-SHA256(secret, kind || hash) before it is stored or matched; the secret never enters the database.
+    void SealComponents(std::vector<Component>& components, std::string_view secret);
     ParseResult ParseTrailer(uint8 const* tail, size_t tailLen, Trailer& out);
     std::optional<std::vector<uint8>> EncodeTrailer(Trailer const& trailer);
     uint8 DeviceClass(uint8 kind);
