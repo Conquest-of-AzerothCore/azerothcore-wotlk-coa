@@ -38,6 +38,10 @@ namespace Acore::Hwid
     constexpr uint8 PlatformWindows = 0;
     constexpr uint8 MinKind = 1;
     constexpr uint8 MaxKind = 7;
+    constexpr uint8 KindSystemDisk = 3;
+    constexpr uint8 KindPrimaryMac = 5;
+    constexpr uint8 KindHostDisk = 6;
+    constexpr uint8 KindHostMac = 7;
 
     struct Component
     {
@@ -71,6 +75,7 @@ namespace Acore::Hwid
 
     ParseResult ParseTrailer(uint8 const* tail, size_t tailLen, Trailer& out);
     std::optional<std::vector<uint8>> EncodeTrailer(Trailer const& trailer);
+    uint8 DeviceClass(uint8 kind);
     // Counts matching device classes; a threshold below 1 acts as 1, as at least one match is always needed.
     bool IsBanned(Trailer const& trailer, std::function<bool(Component const&)> const& isBannedHash, uint32 threshold);
     bool IsTrailerAccepted(std::optional<Trailer> const& trailer, bool required);

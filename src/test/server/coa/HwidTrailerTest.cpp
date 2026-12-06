@@ -276,6 +276,30 @@ TEST(Hwid, Ban_ZeroComponents)
     EXPECT_FALSE(IsBanned(MakeTrailer({}), BannedKinds({ 1 }), 0));
 }
 
+TEST(Hwid, Ban_WineNicPairIsOneDeviceClass)
+{
+    Trailer const wine = MakeTrailer({ MakeComponent(1, 1), MakeComponent(5, 5), MakeComponent(6, 6), MakeComponent(7, 7) });
+    EXPECT_FALSE(IsBanned(wine, BannedKinds({ 5, 7 }), 2));
+    EXPECT_FALSE(IsBanned(wine, BannedKinds({ 3, 6 }), 2));
+    EXPECT_TRUE(IsBanned(wine, BannedKinds({ 1, 5 }), 2));
+    EXPECT_TRUE(IsBanned(wine, BannedKinds({ 6, 7 }), 2));
+    EXPECT_TRUE(IsBanned(wine, BannedKinds({ 5, 7 }), 1));
+}
+
+TEST(Hwid, Ban_DeviceClasses)
+{
+    EXPECT_EQ(DeviceClass(7), DeviceClass(5));
+    EXPECT_EQ(DeviceClass(6), DeviceClass(3));
+    for (uint8 kind : { 1, 2, 3, 4, 5 })
+        EXPECT_EQ(DeviceClass(kind), kind);
+}
+
+TEST(Hwid, Ban_SingleComponentRuleUnchangedByClasses)
+{
+    EXPECT_TRUE(IsBanned(MakeTrailer({ MakeComponent(7, 7) }), BannedKinds({ 7 }), 2));
+    EXPECT_FALSE(IsBanned(MakeTrailer({ MakeComponent(7, 7) }), BannedKinds({ 5 }), 2));
+}
+
 TEST(Hwid, Ban_NoMatchNeverBans)
 {
     Trailer const trailer = MakeTrailer({ MakeComponent(1, 1), MakeComponent(2, 2) });

@@ -113,17 +113,31 @@ namespace Acore::Hwid
         return bytes;
     }
 
+    uint8 DeviceClass(uint8 kind)
+    {
+        switch (kind)
+        {
+            case KindHostMac:
+                return KindPrimaryMac;
+            case KindHostDisk:
+                return KindSystemDisk;
+            default:
+                return kind;
+        }
+    }
+
     bool IsBanned(Trailer const& trailer, std::function<bool(Component const&)> const& isBannedHash, uint32 threshold)
     {
         size_t const count = trailer.components.size();
         if (count == 0)
             return false;
 
-        size_t matches = 0;
+        std::set<uint8> matchedClasses;
         for (Component const& component : trailer.components)
             if (isBannedHash(component))
-                ++matches;
+                matchedClasses.insert(DeviceClass(component.kind));
 
+        size_t const matches = matchedClasses.size();
         return matches > 0 && (matches >= threshold || count == 1);
     }
 
