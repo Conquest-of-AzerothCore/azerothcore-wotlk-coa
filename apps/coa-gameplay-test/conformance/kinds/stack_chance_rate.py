@@ -261,7 +261,8 @@ def isolation_reading(runs: list[Run], bounds: list[dict]) -> tuple[str, str] | 
     return None
 
 
-def stream_scenario(scenario: dict, isolation: Isolation, streams: list[Stream]) -> dict:
+def stream_scenario(scenario: dict, isolation: Isolation, streams: list[Stream],
+                    grouped_between_arms: bool = False) -> dict:
     if isolation.streams == 1:
         return scenario
     spacing = stream_spacing(isolation.streams)
@@ -272,10 +273,11 @@ def stream_scenario(scenario: dict, isolation: Isolation, streams: list[Stream])
     scenario['players'] = [{**caster, 'id': stream.caster} for stream in streams]
     scenario['creatures'] = [{**dummy, 'id': stream.dummy, 'owner': stream.caster,
                               'distance': round(stream.index * spacing, 3)} for stream in streams]
+    grouping = 'no group initially' if grouped_between_arms else 'no group'
     scenario['contract'] += (f'; {isolation.streams} streams, each its own caster and dummy: the dummies stand '
                              f'{spacing:.2f} yd apart along x on flat open ground at map {STREAM_LOCATION["map"]} '
                              f'({STREAM_LOCATION["x"]:g}, {STREAM_LOCATION["y"]:g}, {STREAM_LOCATION["z"]:g}), each '
-                             f'caster {isolation.offset_yd:g} yd from its own dummy and facing it, no group, every '
+                             f'caster {isolation.offset_yd:g} yd from its own dummy and facing it, {grouping}, every '
                              f'cast at its own stream\'s dummy or caster by id; reads per stream, summed per part; '
                              f'isolation: {isolation.source}; asserted: ground, positions, combat reaches and the '
                              f'distance from every caster to every dummy'

@@ -57,6 +57,9 @@ PERIODIC_DAMAGE_AURA = 3
 PERIODIC_LEECH_AURA = 53
 TICKS_PER_ATTEMPT = 2
 TRIGGERING_HITS = 'triggering hits only'
+EXTRA_ATTACKS = 'extra_attacks'
+MINUS_EVENTS_FACTOR = 'minus_events_factor'
+SPELL_EFFECT_ADD_EXTRA_ATTACKS = 19
 TRIGGER_SPELLS = 'trigger_spells'
 TRIGGER_SPELLS_SOURCE = 'trigger_spells_source'
 LANDED_HIT_METRIC = 'spell_damage_count'
@@ -426,8 +429,11 @@ def chance_source(entry: dict) -> tuple[int, str]:
     granted = applied_by(entry)
     if granted is None:
         return entry['aura'], CHANCE_KIND
+    if entry['chance_token'] == f'${entry["aura"]}h':
+        return granted, CHANCE_KIND
     if entry['chance_token'] != f'${entry["aura"]}s1':
-        raise ValueError(f'Proc {entry["aura"]} applied by {granted} must show its chance as ${entry["aura"]}s1')
+        raise ValueError(f'Proc {entry["aura"]} applied by {granted} must show its chance as ${entry["aura"]}s1 or '
+                         f'${entry["aura"]}h')
     return granted, PERCENT_KIND
 
 
@@ -1481,6 +1487,37 @@ def trial_readings(entry: dict) -> list[dict]:
             for reading in readings]
 
 
+def extra_attacks_per_proc(records, entry: dict) -> int:
+    spell = entry['proc_spell']
+    effects = [effect for effect in EFFECTS
+               if records.field('Spell', spell, f'Effect[{effect}]') == SPELL_EFFECT_ADD_EXTRA_ATTACKS]
+    if len(effects) != 1:
+        raise ValueError(f'Proc {entry["aura"]} subtracts the extra attacks of {spell}, which needs exactly one '
+                         f'SPELL_EFFECT_ADD_EXTRA_ATTACKS effect, not {len(effects)}')
+    effect = effects[0]
+    sides = int(records.field('Spell', spell, f'EffectDieSides[{effect}]') or 0)
+    if sides not in (0, 1) or float(records.field('Spell', spell, f'EffectRealPointsPerLevel[{effect}]') or 0):
+        raise ValueError(f'Proc {entry["aura"]} subtracts the extra attacks of {spell} effect {effect}, whose count '
+                         f'is not fixed')
+    attacks = int(records.field('Spell', spell, f'EffectBasePoints[{effect}]')) + sides
+    if attacks < 1:
+        raise ValueError(f'Proc {entry["aura"]}: {spell} effect {effect} grants {attacks} extra attacks')
+    return attacks
+
+
+def reading_model(class_file: dict, entry: dict, reading: dict) -> dict:
+    model = {key: reading[key] for key in ('name', 'labels', 'minus_events')}
+    if reading['minus_events'] == EXTRA_ATTACKS:
+        if entry.get('events_per_proc', 1) != 1:
+            raise ValueError(f'Proc {entry["aura"]} subtracts extra attacks per event, which needs one event per proc')
+        model.update({'minus_events': True,
+                      MINUS_EVENTS_FACTOR: extra_attacks_per_proc(records_of(class_file), entry)})
+    elif not isinstance(reading['minus_events'], bool):
+        raise ValueError(f'Reading {reading["name"]!r} of proc {entry["aura"]} sets minus_events to '
+                         f'{reading["minus_events"]!r}, not true, false or {EXTRA_ATTACKS!r}')
+    return model
+
+
 def added_trial_steps(entry: dict) -> list[dict]:
     terms = {added_trials_label(entry['aura'], term): term
              for reading in trial_readings(entry) for term in reading['adds']}
@@ -1753,8 +1790,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
              'exclude_trigger_casts': excludes_trigger_casts(entry),
              **({TRIGGER_LANDS_NO_HIT: True} if trigger_lands_no_hit(entry) else {}),
              **({EVENTS_BASELINE: events_baseline(entry)} if events_baseline(entry) else {}),
-             'readings': [{key: reading[key] for key in ('name', 'labels', 'minus_events')}
-                          for reading in trial_readings(entry)]}
+             'readings': [reading_model(class_file, entry, reading) for reading in trial_readings(entry)]}
     if presence_read(entry):
         model[PRESENCE_READ] = dict(presence_read(entry))
     if taken_hit_blocks(entry):

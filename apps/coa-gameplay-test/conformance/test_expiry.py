@@ -13,7 +13,7 @@ from expiry import (APPLY_WITHIN_MS, BEHAVIOUR_EXPIRIES, BEHAVIOUR_EXPIRY, CLOCK
                     SCHOOL_LOCKOUT, TRAVEL_ANCHOR_ERROR_MS, TRAVEL_SHIFT_SHARE,
                     act_margins_of, arm_model, behaviour_expiry, expiry_arm, lands_within_its_cast_step, margins_of,
                     pair_steps, school_lockout_scenario, shift_of, trigger_expiry)
-from hits import MAX_ACCELERATED_SCENARIO_MS
+from hits import MAX_ACCELERATED_SCENARIO_MS, TIMEOUT_MARGIN_MS, timed
 from profile import DBC_DIR, load_fixture_class_file
 from tooltip import Records
 from values import dataset
@@ -923,6 +923,17 @@ class SchoolLockoutTamedPetTests(unittest.TestCase):
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 school_lockout_spec(throat_clamp_entry(**bad))
+
+
+class HourEndAcceleratedCapTest(unittest.TestCase):
+    def test_a_pair_around_an_hour_end_fits_only_the_two_hour_accelerated_cap(self):
+        self.assertEqual({MAX_ACCELERATED_SCENARIO_MS}, set(run.MAX_SIMULATED_TIMEOUT_MS.values()))
+        scenario = timed({'name': 'hour end', 'schema': 1, 'players': [{'id': 'caster'}], 'steps': []}, 3610000,
+                         MAX_ACCELERATED_SCENARIO_MS)
+        self.assertEqual(scenario['timeout_ms'], 3610000 + TIMEOUT_MARGIN_MS)
+        self.assertGreater(scenario['timeout_ms'], 3600000)
+        with self.assertRaisesRegex(ValueError, 'split its casts'):
+            timed(dict(scenario), MAX_ACCELERATED_SCENARIO_MS - TIMEOUT_MARGIN_MS + 1, MAX_ACCELERATED_SCENARIO_MS)
 
 
 if __name__ == '__main__':

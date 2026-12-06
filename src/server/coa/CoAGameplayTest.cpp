@@ -167,7 +167,7 @@ uint32 MaximumPlayers(uint32 schema)
 uint32 MaximumTimeoutMs(uint32 schema, bool accelerated)
 {
     if (accelerated)
-        return 3600000;
+        return 7200000;
     return schema == 2 ? 1200000 : 600000;
 }
 

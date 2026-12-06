@@ -6,7 +6,7 @@ from behaviours import behaviour_scenario
 from compare import judge_behaviour
 from kinds.power_term_direction import (ARMS, CONTROL_PROBABILITY, DIRECTION_PROBABILITY, control_alerts,
                                         direction_passes, judged_samples)
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file, load_fixture_class_file
 import run
 from stack import student_t_quantile
 from test_behaviours import FakeRun, base_verdict
@@ -363,6 +363,53 @@ class PowerTermDirectionDefenseRatingTests(unittest.TestCase):
                        {'power_settle_ms': True}, {'restore_charges': 1}, {'expected': 180}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 built({**DEFENSE_ENTRY, **change})
+
+
+BLOCK_ENTRY = {'spell': 705376, 'name': "Footman's Call (Pulverize block value term direction)",
+               'kind': 'power_term_direction', 'label_suffix': 'block_value_direction',
+               'quote': 'plus an additional amount scaling with your block value.', 'talent': 705376,
+               'cast_spell': 800311, 'power_aura': 10037, 'power_metric': 'block_value', 'power_stacks': 10,
+               'power_aura_source': 'QA Test +100 Block Value 10037, aura 158, seeded', 'power_settle_ms': 1100,
+               'casts': 12, 'cast_wait_ms': 1600, 'cast_power': 100}
+BLOCK = {'control low': 72.0, 'control high': 1072.0, 'learned high': 1072.0, 'learned low': 72.0}
+BLOCK_TERM = {'control low': 154.0, 'control high': 154.0, 'learned high': 460.0, 'learned low': 187.0}
+
+
+def block_judged(means, power=BLOCK, **options):
+    _, [expectation] = behaviour_scenario(load_class_file(18), BLOCK_ENTRY)
+    values = variant_values(expectation, means, power, **options)
+    return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PowerTermDirectionBlockValueTests(unittest.TestCase):
+    def test_block_value_arms_read_block_value_and_the_attack_power_around_each_arm(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(18), BLOCK_ENTRY)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = {step['label']: step for step in scenario['steps'] if step['action'] == 'assert'}
+        arm = expectation.model['reads']['learned high']
+        self.assertEqual(reads[arm['power']]['metric'], 'block_value')
+        self.assertEqual(reads[arm['power after']]['metric'], 'block_value')
+        self.assertEqual(reads[arm['attack power']]['metric'], 'attack_power')
+        self.assertEqual(expectation.model['power_name'], 'block value')
+        self.assertIn({'action': 'set_aura', 'actor': 'caster', 'spell': 10037, 'stacks': 10}, scenario['steps'])
+
+    def test_a_term_that_grows_with_block_value_only_with_the_passive_passes(self):
+        verdict = block_judged(BLOCK_TERM)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertIn('block value 72 / 1072 (control)', verdict.explanation)
+
+    def test_mutant_without_the_talent_term_or_with_control_growth_alerts(self):
+        self.assertEqual(block_judged({**BLOCK_TERM, 'learned high': 187.0}).status, 'alert')
+        self.assertEqual(block_judged({**BLOCK_TERM, 'control high': 460.0}).status, 'alert')
+
+    def test_unmeasured_when_the_block_value_or_attack_power_moves(self):
+        self.assertEqual(block_judged(BLOCK_TERM, after={**BLOCK, 'learned high': 72.0}).status, 'unmeasured')
+        self.assertEqual(block_judged(BLOCK_TERM, attack_after={'learned low': 500.0}).status, 'unmeasured')
+
+    def test_an_aura_without_shield_block_value_is_refused(self):
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_class_file(18), {**BLOCK_ENTRY, 'power_aura': 24774})
 
 
 class PowerTermDirectionNullRateTests(unittest.TestCase):
