@@ -1576,245 +1576,6 @@
       "observe_source": "520098 Effect[0] SCHOOL_DAMAGE BasePoints 275 (+1 = 276) scaled by the payload script to int(276 x 0.98743) = 272, times the caster done multiplier 1.110 = 301.9 (p03). A real Glyphic Ruin 801179 at the dummy with Arcane Glyph 520092 set by the harness in the after arm; control without a Glyph reads 0."
     },
     {
-      "spell": 520091,
-      "name": "diag Flame Glyph stacks after Thaumaturgy",
-      "kind": "metric_delta",
-      "variant": "diag_flame_stacks",
-      "label_suffix": "diag_flame_stacks",
-      "quote": "Unleash",
-      "trigger_spell": 804550,
-      "target": "dummy",
-      "dummy_distance": 10,
-      "weapon_set": "Glyphic",
-      "metric": "aura_stacks",
-      "fields": {
-        "spell": 520097
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_auras": [
-        [
-          520091,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "before_expected": 0,
-      "expected": 1.0,
-      "after_at_least": 0.5,
-      "after_at_most": 1.5,
-      "wait_ms": 1100,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "diagnostic, not a claim label",
-      "measure_actor": "dummy"
-    },
-    {
-      "spell": 520091,
-      "name": "diag Flame Glyph amount after Thaumaturgy",
-      "kind": "metric_delta",
-      "variant": "diag_flame_amount",
-      "label_suffix": "diag_flame_amount",
-      "quote": "Unleash",
-      "trigger_spell": 804550,
-      "target": "dummy",
-      "dummy_distance": 10,
-      "weapon_set": "Glyphic",
-      "metric": "aura_amount",
-      "fields": {
-        "spell": 520097,
-        "effect": 1
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_auras": [
-        [
-          520091,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "before_expected": 0,
-      "expected": 49999.5,
-      "after_at_least": 0,
-      "after_at_most": 99999,
-      "wait_ms": 1100,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "diagnostic, not a claim label",
-      "measure_actor": "dummy"
-    },
-    {
-      "spell": 520091,
-      "name": "diag Flame count at 20000 SP",
-      "kind": "metric_delta",
-      "variant": "diag_flame_count",
-      "label_suffix": "diag_flame_count",
-      "quote": "Unleash",
-      "trigger_spell": 804550,
-      "target": "dummy",
-      "dummy_distance": 10,
-      "weapon_set": "Glyphic",
-      "metric": "spell_damage_count",
-      "fields": {
-        "spell": 520097,
-        "target": "dummy"
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_auras": [
-        [
-          520091,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "before_expected": 0,
-      "expected": 49.75,
-      "after_at_least": 0.5,
-      "after_at_most": 99,
-      "wait_ms": 1100,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "diagnostic, not a claim label",
-      "player_spell_power": 20000
-    },
-    {
-      "spell": 520091,
-      "name": "diag Flame total at 20000 SP",
-      "kind": "metric_delta",
-      "variant": "diag_flame_total_sp",
-      "label_suffix": "diag_flame_total_sp",
-      "quote": "Unleash",
-      "trigger_spell": 804550,
-      "target": "dummy",
-      "dummy_distance": 10,
-      "weapon_set": "Glyphic",
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 520097,
-        "target": "dummy"
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_auras": [
-        [
-          520091,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "before_expected": 0,
-      "expected": 49999.75,
-      "after_at_least": 0.5,
-      "after_at_most": 99999,
-      "wait_ms": 1100,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "diagnostic, not a claim label",
-      "player_spell_power": 20000
-    },
-    {
-      "spell": 520091,
-      "name": "diag Flame total at 20000 SP wait 300",
-      "kind": "metric_delta",
-      "variant": "diag_flame_total_sp300",
-      "label_suffix": "diag_flame_total_sp300",
-      "quote": "Unleash",
-      "trigger_spell": 804550,
-      "target": "dummy",
-      "dummy_distance": 10,
-      "weapon_set": "Glyphic",
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 520097,
-        "target": "dummy"
-      },
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "after_auras": [
-        [
-          520091,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "before_expected": 0,
-      "expected": 49999.75,
-      "after_at_least": 0.5,
-      "after_at_most": 99999,
-      "wait_ms": 300,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "diagnostic, not a claim label",
-      "player_spell_power": 20000
-    },
-    {
       "spell": 704139,
       "name": "Harnessing Leylines (a stack every sec, read 3900 ms after the cast)",
       "kind": "metric_delta",
@@ -1905,6 +1666,345 @@
       "cast_power": 1480,
       "observe_source": "804316 lasts 15000 ms (DurationIndex 8) from its first application, one second after the cast, and 704139 has no duration (DurationIndex 21 = infinite) so its periodic trigger continues: the stacks reached 10 at 10 s, the first aura ends 16 s after the cast and the next tick starts a new one, so 16500 ms after the cast the stacks read 1 (not 10, and not 11 or more), judged between 0.5 and 1.5.",
       "tolerance": 0.6
+    },
+    {
+      "spell": 300576,
+      "name": "Arcane Student (Glyphic Ruin critical strike chance +100 with Glyphic Overload up)",
+      "kind": "metric_delta",
+      "variant": "ruin_crit",
+      "label_suffix": "ruin_crit",
+      "quote": "While Glyphic Overload is active, your Glyphic Ruin is guaranteed to critically strike.",
+      "trigger_spell": 520099,
+      "gate_spell": 300576,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 801179,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 100,
+      "expected_gain": 100,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "observe_source": "300576 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 12 (SPELLMOD_EFFECT2), BasePoints 99 (+100), class mask word 2 = 128 = the Glyphic Overload 520099 (SpellFamilyFlags[2] 128): it raises effect 1 of Glyphic Overload from 0 (BasePoints -1, die 1) to +100. Overload Effect[1] aura 107 SPELLMOD_CRITICAL_CHANCE MiscValue 7, class mask word 0 = 4096 (Glyphic Ruin 801179 SpellFamilyFlags[0] 5120 contains 4096). Glyphic Overload is cast for real in both phases; Glyphic Ruin spell crit chance (SpellDoneCritChance) read before and after 300576 is learned: +100 at the reference character crit of 0."
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph (periodic damage per tick, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "dot_tick",
+      "label_suffix": "dot_tick",
+      "quote": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520097,
+        "effect": 1
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 273.0,
+      "after_at_least": 272.5,
+      "after_at_most": 273.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 249 (+1 = 250), Amplitude 2000 ms: the stored amount of one tick (aura_amount, effect 1) read on the dummy after a real Thaumaturgy 804550 with Flame Glyph 520091 set in the after arm; control without a Glyph reads 0. Base: int(250 x scalingbp 0.98743) = 246 x done multiplier 1.110 = 273.1 (p03 diag, the same multiplier as the direct part). Tooltip per tick: $m2*$<scalingbp>+$SP*.1. 823764 and 984954 on the caster.",
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 520091,
+      "name": "Flame Glyph (periodic damage per tick at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "dot_tick_sp",
+      "label_suffix": "dot_tick_sp",
+      "quote": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520097,
+        "effect": 1
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 2493.0,
+      "after_at_least": 2492.5,
+      "after_at_most": 2493.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[1] aura 3 PERIODIC_DAMAGE BasePoints 249 (+1 = 250), Amplitude 2000 ms: the stored amount of one tick (aura_amount, effect 1) read on the dummy after a real Thaumaturgy 804550 with Flame Glyph 520091 set in the after arm; control without a Glyph reads 0. Base: int(250 x scalingbp 0.98743) = 246 x done multiplier 1.110 = 273.1 (p03 diag, the same multiplier as the direct part). Tooltip per tick: $m2*$<scalingbp>+$SP*.1. 823764 and 984954 on the caster. Spell power 20000 (fixture): (246.86 + 0.1 x 20000) x 1.110 = 2493.1 (246 + 2000 = 2246 x 1.110 = 2493.06).",
+      "measure_actor": "dummy",
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Frost Salvo)",
+      "kind": "metric_delta",
+      "variant": "frost_salvo",
+      "label_suffix": "frost_salvo",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800730,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 127.5,
+      "after_at_least": 126.5,
+      "after_at_most": 128.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Frost Salvo 800730 at the target of every unleashed Glyph while 800752 is on the caster. 800730 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Frost Glyph set in both phases (the before arm unleashes it without 800752: 800730 reads 0) and 800752 learned in the after arm; done multiplier of 800730 1.110 (p10 diag). 823764 and 984954 on the caster. 115 x 1.110 = 127.65 at spell power 0.",
+      "gate_spell": 800752
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Frost Salvo)",
+      "kind": "metric_delta",
+      "variant": "frost_salvo_sp",
+      "label_suffix": "frost_salvo_sp",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800730,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1459.75,
+      "after_at_least": 1458.5,
+      "after_at_most": 1461,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Frost Salvo 800730 at the target of every unleashed Glyph while 800752 is on the caster. 800730 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Frost Glyph set in both phases (the before arm unleashes it without 800752: 800730 reads 0) and 800752 learned in the after arm; done multiplier of 800730 1.110 (p10 diag). 823764 and 984954 on the caster. (115 + 0.06 x 20000) x 1.110 = 1459.65 at spell power 20000.",
+      "player_spell_power": 20000,
+      "gate_spell": 800752
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Flame Salvo)",
+      "kind": "metric_delta",
+      "variant": "flame_salvo",
+      "label_suffix": "flame_salvo",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800729,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 127.5,
+      "after_at_least": 126.5,
+      "after_at_most": 128.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Flame Salvo 800729 at the target of every unleashed Glyph while 800752 is on the caster. 800729 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Flame Glyph set in both phases (the before arm unleashes it without 800752: 800729 reads 0) and 800752 learned in the after arm; done multiplier of 800729 1.110 (p10 diag). 823764 and 984954 on the caster. 115 x 1.110 = 127.65 at spell power 0.",
+      "gate_spell": 800752
+    },
+    {
+      "spell": 800752,
+      "name": "Primordial Salvos (Arcane Salvo)",
+      "kind": "metric_delta",
+      "variant": "arcane_salvo",
+      "label_suffix": "arcane_salvo",
+      "quote": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 800731,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520092,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 127.5,
+      "after_at_least": 126.5,
+      "after_at_most": 128.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "800752 Effect[0] aura 4 DUMMY: spell_ascension_runemaster_glyph_payload (AscensionRunemasterGlyphs.cpp LaunchPrimordialSalvo) casts the Arcane Salvo 800731 at the target of every unleashed Glyph while 800752 is on the caster. 800731 Effect[0] SCHOOL_DAMAGE BasePoints 114 (+1 = 115), spell_bonus_data direct 0.06 (rev_20260926_61). Real Thaumaturgy 804550 at the dummy with the Arcane Glyph set in both phases (the before arm unleashes it without 800752: 800731 reads 0) and 800752 learned in the after arm; done multiplier of 800731 1.110 (p10 diag). 823764 and 984954 on the caster. 115 x 1.110 = 127.65 at spell power 0.",
+      "gate_spell": 800752
     }
   ],
   "player_observations": [],
