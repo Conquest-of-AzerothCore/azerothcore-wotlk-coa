@@ -1621,9 +1621,9 @@
     "clause": "Show off your Greatest Invention, healing party and raid members in a $560746a1 yd radius for ${$560746ppl1+$560746m1+$BH*.65} every $560745t1 sec for $d.",
     "labels": [
       "560744 effect_radius 560746e0 #0",
-      "560744 aura_amplitude_ms #1",
-      "560744 aura_duration_ms #2",
-      "560744 effect_value #3",
+      "560744 effect_value 560746e0 #1",
+      "560744 aura_amplitude_ms #2",
+      "560744 aura_duration_ms #3",
       "560744 behaviour_metric_delta mgi_lifetime",
       "560744 behaviour_metric_delta mgi_pulses_5600",
       "560744 behaviour_metric_delta mgi_pulses_6200",
@@ -2230,7 +2230,9 @@
       "653245 behaviour_metric_delta tracer_amount_236",
       "653245 behaviour_metric_delta tracer_amount_2236",
       "653245 behaviour_metric_delta tracer_amount_level30",
-      "653245 behaviour_metric_delta tracer_amount_level30_rap"
+      "653245 behaviour_metric_delta tracer_amount_level30_rap",
+      "653245 behaviour_metric_delta tracer_explosion_236",
+      "653245 behaviour_metric_delta tracer_explosion_2236"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -2290,7 +2292,7 @@
     "spell": 681298,
     "clause": "Fires a long range zap of electricity that heals an ally for ${$m1+0+$BH*1.5}.",
     "labels": [
-      "681298 effect_value #0",
+      "681298 effect_value e0 #0",
       "681298 behaviour_hit_ratio bh_slope"
     ],
     "kind": "claim",
@@ -4666,7 +4668,8 @@
       "803663 effect_value e0 #0",
       "803663 aura_amount e0 #0",
       "803663 aura_duration_ms #1",
-      "803663 behaviour_metric_delta ally_regen"
+      "803663 behaviour_metric_delta ally_regen",
+      "803663 behaviour_metric_delta ally_mana"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4693,7 +4696,8 @@
       "803665 effect_value e0 #0",
       "803665 aura_amount e0 #0",
       "803665 aura_duration_ms #1",
-      "803665 behaviour_metric_delta ally_regen"
+      "803665 behaviour_metric_delta ally_regen",
+      "803665 behaviour_metric_delta ally_mana"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -5351,7 +5355,7 @@
     "labels": [
       "807499 effect_value #0",
       "807499 effect_value #2",
-      "807499 proc_rate",
+      "807499 proc_rate 707579",
       "807499 behaviour_metric_delta scrap_grant"
     ],
     "kind": "claim",

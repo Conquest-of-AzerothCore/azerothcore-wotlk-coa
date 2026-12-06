@@ -17530,6 +17530,12 @@
             850023,
             false
           ]
+        ],
+        "pet_auras": [
+          [
+            43689,
+            1
+          ]
         ]
       },
       "gate_spell": 704449,
@@ -17537,7 +17543,7 @@
       "name": "Arclight Core (mark consumption hit amount)",
       "variant": "mark_amount",
       "label_suffix": "mark_amount",
-      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Amount of the one 524903 hit (non-critical): EffectBasePoints[0] 61 + DieSides 1 = 62, RealPointsPerLevel 9.33 x (pet level 60 - BaseLevel 14) = 429.18, plus 0.2 x the owner's RAP 236 = 47.2 (AscensionTinkerData.h:39, sp 0.2 on spell power 0): 538.38; the pet casts it (AscensionTinkerEvents.cpp:72), so no 887016; Fire, dummy resistance 0."
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Amount of the one 524903 hit (non-critical): EffectBasePoints[0] 61 + DieSides 1 = 62, RealPointsPerLevel 9.33 x (pet level 60 - BaseLevel 14) = 429.18, plus 0.2 x the owner's RAP 236 = 47.2 (AscensionTinkerData.h:39, sp 0.2 on spell power 0): 538.38; the pet casts it (AscensionTinkerEvents.cpp:72), so no 887016; Fire, dummy resistance 0. The pet carries +20% Hit Chance 43689 (aura 333 SPELL_AURA_ASCENSION_MOD_HIT_CHANCE_ALL_PCT, BasePoints 19 + 1, set once after the summon by summoned_pet pet_auras): Scrapmaw has no spell hit of its own (owned_creature_spell_hit_chance 0), so 524903 missed at the base 4% magic rate (Unit.cpp:4101, 96 - level difference); with +20 the hit chance is clamped to 100% (Unit.cpp:4145-4148) and every consumption leaves a hit to read (gap G-T9-1, design A)."
     },
     {
       "spell": 707395,
@@ -34811,13 +34817,6 @@
       "arithmetic": "$801803t1 = 801803 Effect[0] EffectAmplitude 3000 ms, PERIODIC_TRIGGER_SPELL of the beacon heal 706829 (server DBC set 4e4ed9ba); the beacon stands 0.1 s after the build, three heals of 706829 on the damaged caster are counted 11.4 s after it and four 12.6 s after it, bracketing the period to (2.75, 3.15] s, inside 3.0 s +-10%"
     },
     {
-      "label": "681298 effect_value #0",
-      "checked_by": [
-        "681298 behaviour_hit_ratio bh_slope"
-      ],
-      "arithmetic": "${$m1+0+$BH*1.5}: bh_slope reads the per-hit difference of Zap! heals on a grouped ally at two flat spell powers (QA Test aura 10030 at 1000 and 3000), +2403 and +2409 per hit against 1.5 x 2000 x 0.8 = 2400 (the 0.8 being the class tuning aura 887016, measured 1.2016 and 1.2046 per point); the base part reads a control mean of 1840 and 1838 at 1000 power against (818 + 1.5 x 1000) x 0.8 = 1854 with 818 the C0 read of $m1 (observation)"
-    },
-    {
       "label": "520453 effect_value e0 #0",
       "checked_by": [
         "520453 behaviour_hit_ratio scrap_shot"
@@ -34870,7 +34869,7 @@
       "arithmetic": "706632 Effect[1] aura 107 ADD_FLAT_MODIFIER BasePoints 9 + 1 = 10 (server DBC set 4e4ed9ba); range_cast reads Scrap Shot 500549 cast at 40 yd failing 97 -> 0 with the aura against the base 35 yd, +10 yd, both runs"
     },
     {
-      "label": "560744 aura_amplitude_ms #1",
+      "label": "560744 aura_amplitude_ms #2",
       "checked_by": [
         "560744 behaviour_metric_delta mgi_pulses_5600",
         "560744 behaviour_metric_delta mgi_pulses_6200"
@@ -34878,19 +34877,11 @@
       "arithmetic": "$560745t1 = 560745 My Greatest Heal! Effect[0] EffectAmplitude 1500 ms (server DBC set 4e4ed9ba); the invention 500362 pulses its heal 560746 every 1500 ms from 1500 ms after the summon (AscensionTinkerSummons.cpp:363, :591-592); three heals on the grouped ally 5.6 s after the cast and four 6.2 s after it bracket the period to (1.4, 1.55] s, inside 1.5 s +-10% (lane F2, after F-tk-2)"
     },
     {
-      "label": "560744 aura_duration_ms #2",
+      "label": "560744 aura_duration_ms #3",
       "checked_by": [
         "560744 behaviour_metric_delta mgi_lifetime"
       ],
       "arithmetic": "$d = 560744 DurationIndex 105 = SpellDuration 9000 ms (server DBC set 4e4ed9ba), the lifetime of the invention 500362 summoned by Effect[1] 28 (C0 read unmodelled: the spell applies no aura on the caster); mgi_lifetime reads it present 8.2 s after the cast and gone at 9.8 s"
-    },
-    {
-      "label": "560744 effect_value #3",
-      "checked_by": [
-        "560744 behaviour_metric_delta mgi_heal_min",
-        "560744 behaviour_metric_delta mgi_heal_max"
-      ],
-      "arithmetic": "${$560746ppl1+$560746m1+$BH*.65}: 560746 Effect[0] BasePoints 750 + 1..33 (DieSides 33) + int32(60 x RealPointsPerLevel 1.2) = 823..855 at the invention's level 60 (AscensionTinkerSummons.cpp:100), plus 0.65 x the owner's bonus healing (TinkerCoefficients row 560746, AscensionTinkerData.h:47): at 20000 bonus healing 13823..13855 per heal, no 887016 (the heal is cast by the creature); mgi_heal_min and mgi_heal_max read the smallest and largest non-critical heal of four pulses inside that band (lane F2, after F-tk-2)"
     },
     {
       "label": "803802 effect_value #2",
