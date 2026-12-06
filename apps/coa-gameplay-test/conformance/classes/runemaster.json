@@ -997,6 +997,76 @@
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true,
       "restore_charges": true
+    },
+    {
+      "aura": 560053,
+      "name": "Sky and Stone (Earth damage)",
+      "tooltip": "Damage dealt by |cFFFFFFFFWeapon Engraving: Air|r and |cffffffffWeapon Engraving: Earth|r now have a $h% chance to increase your melee haste for your next 10 attacks within $653228d by $653228s1%.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 653272
+      },
+      "trigger_text": "Damage dealt by Weapon Engraving: Air and Weapon Engraving: Earth",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653228,
+      "proc_spell_source": "EffectTriggerSpell[0] of 560053 (aura 42 PROC_TRIGGER_SPELL): Sky and Stone 653228 (Effect[0] aura 138 MOD_MELEE_HASTE, BasePoints 9 + 1 = 10%) on the caster",
+      "events_per_proc": 1,
+      "handler": "Spell.dbc ProcFlags 0 and no spell_proc row for 560053; ProcChance 10. W4 chance per damage event of Weapon Engraving: Earth 653272 (cast directly at the dummy: the engraving proc 653221 that normally casts it is not the subject), W2 triggered damage not tested",
+      "dbc": {
+        "560053": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560053": {}
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 805743,
+      "name": "Steam Conjurer (Earth damage)",
+      "tooltip": "Damage dealt by |cffffffffWeapon Engraving: Earth|r now has a $h% chance to cast |CffffffffWild Steam|r. Can only occur once every 3 sec.@s:803737:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 653272
+      },
+      "trigger_text": "Damage dealt by Weapon Engraving: Earth",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 803737,
+      "proc_spell_source": "EffectTriggerSpell[0] of 805743 (aura 42 PROC_TRIGGER_SPELL): Wild Steam 803737 on the caster",
+      "events_per_proc": 1,
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 805743 family 38 mask1 0x20000, ProcFlags 0x10000, AttributesMask 2 (TRIGGERED_CAN_PROC), Cooldown 3000, Chance 0 so DBC ProcChance 5. W4 chance per cast of Weapon Engraving: Earth 653272 at one enemy, W3 each attempt spaced past the 3000 ms cooldown",
+      "dbc": {
+        "805743": {
+          "ProcChance": 5,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "805743": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 3000,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 3000,
+      "base_mana_per_attempt": true
     }
   ],
   "triggers": [
@@ -11060,6 +11130,3472 @@
       "setup_wait_ms": 1700,
       "gate_spell": 712307,
       "weapon_set": "Engravement"
+    },
+    {
+      "spell": 712389,
+      "name": "Echoes of Eternity (Zenith 712389: charges_2)",
+      "kind": "metric_delta",
+      "variant": "charges_2",
+      "label_suffix": "charges_2",
+      "quote": "2 Charges,",
+      "specialization": 61,
+      "learn_after_specialization": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "trigger_spell": 712389,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 712389,
+          "delay_ms": 6600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 712389,
+          "delay_ms": 6600,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712389
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 712389
+            },
+            "before_expected": 0,
+            "expected": 67,
+            "tolerance": 0,
+            "source": "third attempt at 13200 ms, both charges spent, fails SPELL_FAILED_NOT_READY (67)"
+          }
+        ]
+      },
+      "observe_source": "AscensionRunemasterEchoes.cpp HasContract: Zenith 712325 RecoveryTime 45000 without charges, variant 712389 MaxCharges 2, ChargeRecoveryTime 45000, ChargeCategoryId 542, Duration 6000 and ExcludeCasterAuraSpell 712389 (no recast while the 6 s aura is up); WantsVariant needs the Runic specialization (61), Zenith and Echoes 521211 learned: the entry switches to specialization 61, learns Zenith after the switch (learn_after_specialization) and Echoes is the gate learned in the after phase only. Casts of 712389 at 0, 6600 and 13200 ms (after the 6 s aura): two land, the third is refused with NOT_READY (67) inside the 45 s recharge."
+    },
+    {
+      "spell": 712389,
+      "name": "Echoes of Eternity (Zenith 712389: recharge_early)",
+      "kind": "metric_delta",
+      "variant": "recharge_early",
+      "label_suffix": "recharge_early",
+      "quote": "45 sec recharge",
+      "specialization": 61,
+      "learn_after_specialization": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "trigger_spell": 712389,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 712389,
+          "delay_ms": 6600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 712389,
+          "delay_ms": 37400,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712389
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 712389
+            },
+            "before_expected": 0,
+            "expected": 67,
+            "tolerance": 0,
+            "source": "third attempt at 44000 ms, 1000 ms before the 45000 ms recharge, fails SPELL_FAILED_NOT_READY (67)"
+          }
+        ]
+      },
+      "observe_source": "AscensionRunemasterEchoes.cpp HasContract: Zenith 712325 RecoveryTime 45000 without charges, variant 712389 MaxCharges 2, ChargeRecoveryTime 45000, ChargeCategoryId 542, Duration 6000 and ExcludeCasterAuraSpell 712389 (no recast while the 6 s aura is up); WantsVariant needs the Runic specialization (61), Zenith and Echoes 521211 learned: the entry switches to specialization 61, learns Zenith after the switch (learn_after_specialization) and Echoes is the gate learned in the after phase only. Casts at 0 and 6600 ms spend both charges; the first charge returns 45000 ms after the first cast; the attempt at 44000 ms is still refused (recharge not shorter than 44 s)."
+    },
+    {
+      "spell": 712389,
+      "name": "Echoes of Eternity (Zenith 712389: recharge_late)",
+      "kind": "metric_delta",
+      "variant": "recharge_late",
+      "label_suffix": "recharge_late",
+      "quote": "45 sec recharge",
+      "specialization": 61,
+      "learn_after_specialization": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "trigger_spell": 712389,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 712389,
+          "delay_ms": 6600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 712389,
+          "delay_ms": 39400,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712389
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 712389
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "third attempt at 46000 ms, 1000 ms after the 45000 ms recharge, lands (no cast failure)"
+          }
+        ]
+      },
+      "observe_source": "AscensionRunemasterEchoes.cpp HasContract: Zenith 712325 RecoveryTime 45000 without charges, variant 712389 MaxCharges 2, ChargeRecoveryTime 45000, ChargeCategoryId 542, Duration 6000 and ExcludeCasterAuraSpell 712389 (no recast while the 6 s aura is up); WantsVariant needs the Runic specialization (61), Zenith and Echoes 521211 learned: the entry switches to specialization 61, learns Zenith after the switch (learn_after_specialization) and Echoes is the gate learned in the after phase only. The attempt at 46000 ms lands: the first charge came back by then (recharge not longer than 46 s)."
+    },
+    {
+      "spell": 560540,
+      "name": "Leyline Disturbance (melee haste +10%)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Increases melee and ranged haste of party and raid members within $a1 yds by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560540,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2090.9091,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560540 Leyline Disturbance Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) aura 192 MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = +10% ($s1; Spell.dbc), in spell_group 2000182 (stack_rule 3 EXCLUSIVE_SAME_EFFECT) with Elune's Blessing 300876 (aura 192 +10%, same group). Weapon set Engravement (spell_weapon_sets 560540), Scimitar 2027 speed_ms 2300: the main-hand attack_time_ms moves from 2300 ms to 2300 / 1.10 = 2090.91 ms (tol 2 excludes 2300 and 1900) after a real learn of 560540."
+    },
+    {
+      "spell": 806984,
+      "name": "Runelord (Zenith strike at attack power 239)",
+      "kind": "metric_delta",
+      "variant": "hit_base",
+      "label_suffix": "hit_base",
+      "quote": "deal ${$806997m1*$<scalingbp>+$AP*.33} Elemental Damage to your target",
+      "target": "dummy",
+      "trigger_spell": 712325,
+      "gate_spell": 806984,
+      "learn": [
+        712325
+      ],
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806997,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1073.2,
+      "after_at_least": 1020,
+      "after_at_most": 1127,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runelord 806984 Effect[1] aura 42 PROC_TRIGGER_SPELL triggers 806997 (Effect[0] SCHOOL_DAMAGE, BasePoints 899 (DieSides 17 reduced to 1 by ApplyAscensionRunemasterZenithContracts, so 900), MaxAffectedTargets 1, spell_bonus_data 806997 ap_bonus 0.33, no SP) when Zenith 712325 is activated; the hit is read on the dummy with spell penetration 823764 and spell crit off (984954) on the caster, the class tuning aura 887020 x1.11 against creatures, $<scalingbp> 0.98743 at level 60 on the base term. At attack power 239: (int(900 x 0.98743) = 888 + 0.33 x AP) x 1.11, band +-5% (G-tolerance) = 1020..1127; 0 before the learn (no Zenith cast in the before phase: the Echoes ledger keeps the 45 s base cooldown across a reset)."
+    },
+    {
+      "spell": 806984,
+      "name": "Runelord (Zenith strike at attack power 20239)",
+      "kind": "metric_delta",
+      "variant": "hit_ap",
+      "label_suffix": "hit_ap",
+      "quote": "deal ${$806997m1*$<scalingbp>+$AP*.33} Elemental Damage to your target",
+      "target": "dummy",
+      "trigger_spell": 712325,
+      "gate_spell": 806984,
+      "learn": [
+        712325
+      ],
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 806997,
+        "target": "dummy",
+        "critical": false,
+        "periodic": false
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 8399.2,
+      "after_at_least": 7979,
+      "after_at_most": 8819,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Runelord 806984 Effect[1] aura 42 PROC_TRIGGER_SPELL triggers 806997 (Effect[0] SCHOOL_DAMAGE, BasePoints 899 (DieSides 17 reduced to 1 by ApplyAscensionRunemasterZenithContracts, so 900), MaxAffectedTargets 1, spell_bonus_data 806997 ap_bonus 0.33, no SP) when Zenith 712325 is activated; the hit is read on the dummy with spell penetration 823764 and spell crit off (984954) on the caster, the class tuning aura 887020 x1.11 against creatures, $<scalingbp> 0.98743 at level 60 on the base term. At attack power 20239: (int(900 x 0.98743) = 888 + 0.33 x AP) x 1.11, band +-5% (G-tolerance) = 7979..8819; 0 before the learn (no Zenith cast in the before phase: the Echoes ledger keeps the 45 s base cooldown across a reset).",
+      "player_attack_power": 20000
+    },
+    {
+      "spell": 521219,
+      "name": "Explosive Runes (Firebrand lasts 2 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Your Weapon Engraving: Fire now detonates after 2 sec",
+      "trigger_spell": 653210,
+      "gate_spell": 521219,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653210,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "wait_ms": 1850,
+      "expiry_wait_ms": 400,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1800,
+          1950
+        ],
+        "expired": [
+          2200,
+          2390
+        ]
+      },
+      "observe_source": "Explosive Runes 521219 Effect[0] flat SPELLMOD_DURATION -1000 and Effect[2] flat SPELLMOD_ACTIVATION_TIME -1000 on family 38 mask1 0x10 (Weapon Engraving: Fire 653210, DurationIndex 27 = 3000 ms, periodic 3000 ms, runemaster-explosive-runes regression): Firebrand cast directly at the dummy as a fixture (the 30% engraving proc is not the subject), spell pen 823764 on the caster. The aura is on the dummy at 1850 ms (game_time [1800, 1950], excludes -10% 1800 ms) and gone at 2250 ms (game_time [2200, 2390], excludes +10% 2200 ms); 3000 ms without the talent would still read 1 at 2250 ms."
+    },
+    {
+      "spell": 521219,
+      "name": "Explosive Runes (Firebrand detonates after 2 sec)",
+      "kind": "metric_delta",
+      "variant": "detonation",
+      "label_suffix": "detonation",
+      "quote": "Your Weapon Engraving: Fire now detonates after 2 sec",
+      "trigger_spell": 653210,
+      "gate_spell": 521219,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy"
+      },
+      "expected": 1,
+      "wait_ms": 2600,
+      "observe_source": "Explosive Runes 521219 Effect[0] flat SPELLMOD_DURATION -1000 and Effect[2] flat SPELLMOD_ACTIVATION_TIME -1000 on family 38 mask1 0x10 (Weapon Engraving: Fire 653210, DurationIndex 27 = 3000 ms, periodic 3000 ms, runemaster-explosive-runes regression): Firebrand cast directly at the dummy as a fixture (the 30% engraving proc is not the subject), spell pen 823764 on the caster. Firebrand (periodic damage 653210, amplitude 2000 ms with the talent) deals its one detonation tick at 2000 ms: spell_damage_count 0 before and 1 at 2600 ms; without the talent the first tick comes at 3000 ms."
+    },
+    {
+      "spell": 805750,
+      "name": "Wind Surge (Air copy strikes a first additional enemy)",
+      "kind": "metric_delta",
+      "variant": "extra_first",
+      "label_suffix": "extra_first",
+      "quote": "Your Weapon Engraving: Air will now strike 2 additional enemies near its target.",
+      "trigger_spell": 802202,
+      "gate_spell": 805750,
+      "target": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 653225,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653226,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "Wind Surge 805750 Effect[0] flat SPELLMOD_JUMP_TARGETS (misc 17) BasePoints 2 + 1 = 2 additional targets on class mask (0, 0x40000, 0) = Weapon Engraving: Air copy 653226 (runemaster-audit-3563-wind-surge regression). The Air engraving equip aura 653223 is held as a fixture (the engraving enchant cast waits for ADR 1541), the roll of its proc is forced (forced_roll 653223), a direct Elemental Burst 802202 at the dummy is the source; dummies at 4, 5 and 6 yd. Air copy 653226 hits on area1 (nearest after the dummy): 0 before the learn (the copy hits the primary only), 1 after."
+    },
+    {
+      "spell": 805750,
+      "name": "Wind Surge (Air copy strikes a second additional enemy)",
+      "kind": "metric_delta",
+      "variant": "extra_second",
+      "label_suffix": "extra_second",
+      "quote": "Your Weapon Engraving: Air will now strike 2 additional enemies near its target.",
+      "trigger_spell": 802202,
+      "gate_spell": 805750,
+      "target": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 653225,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653226,
+        "target": "area2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "Wind Surge 805750 Effect[0] flat SPELLMOD_JUMP_TARGETS (misc 17) BasePoints 2 + 1 = 2 additional targets on class mask (0, 0x40000, 0) = Weapon Engraving: Air copy 653226 (runemaster-audit-3563-wind-surge regression). The Air engraving equip aura 653223 is held as a fixture (the engraving enchant cast waits for ADR 1541), the roll of its proc is forced (forced_roll 653223), a direct Elemental Burst 802202 at the dummy is the source; dummies at 4, 5 and 6 yd. Air copy 653226 hits on area2: 0 before the learn, 1 after (two additional targets)."
+    },
+    {
+      "spell": 805750,
+      "name": "Wind Surge (Air copy does not strike a third additional enemy)",
+      "kind": "metric_delta",
+      "variant": "no_third",
+      "label_suffix": "no_third",
+      "quote": "Your Weapon Engraving: Air will now strike 2 additional enemies near its target.",
+      "trigger_spell": 802202,
+      "gate_spell": 805750,
+      "target": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 653225,
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653226,
+        "target": "area3"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "Wind Surge 805750 Effect[0] flat SPELLMOD_JUMP_TARGETS (misc 17) BasePoints 2 + 1 = 2 additional targets on class mask (0, 0x40000, 0) = Weapon Engraving: Air copy 653226 (runemaster-audit-3563-wind-surge regression). The Air engraving equip aura 653223 is held as a fixture (the engraving enchant cast waits for ADR 1541), the roll of its proc is forced (forced_roll 653223), a direct Elemental Burst 802202 at the dummy is the source; dummies at 4, 5 and 6 yd. Dummies at 4, 5, 6 and 7 yd: the copy strikes the primary and two additional enemies (area1, area2) and not area3 (0 before and after)."
+    },
+    {
+      "spell": 560540,
+      "name": "Leyline Disturbance group stack cap (with Elune's Blessing 300876)",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 300876,
+      "partner_effect": 0,
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "melee_hit",
+        "hand": 0,
+        "since_spell": 60235
+      },
+      "marker_spell": 60235,
+      "swing_ms": 30000,
+      "wait_ms": 2000,
+      "tolerance": 50,
+      "observe_source": "560540 Effect[0] aura 192 +10% and Elune's Blessing 300876 Effect[0] aura 192 +10% are both in spell_group 2000182 (stack_rule 3 EXCLUSIVE_SAME_EFFECT): the median main-hand swing interval with both learned equals the interval with the stronger one alone (shape of Witch Hunter Monster Hunting 300872), not the stacked +21%."
+    },
+    {
+      "spell": 705609,
+      "name": "Leyborn (Marked: Runic Brand explodes on three Runeblades)",
+      "kind": "metric_delta",
+      "variant": "three_explosions",
+      "label_suffix": "three_explosions",
+      "quote": "now stacks 3 times.",
+      "trigger_spell": 712323,
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 6500,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712324
+      },
+      "before_expected": 1,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Leyborn 705609 Effect[0] flat SPELLMOD_CHARGES (misc 4) BasePoints 1 + 1 = +2 on family 38 mask 0x100000 = Marked: Runic Brand 712323 (ProcCharges 1 with 3 after the talent; runemaster-leyborn regression). The mark is cast directly at the dummy as the Runic Brand trigger does, then four Runeblades 573447 (1100 ms apart, the fourth 6500 ms after so a charge has recharged; mana set to 1480 before each, hit/expertise fixture 984948) in both phases; Runic Explosion 712324 is counted on the caster. Without the talent the mark spends its one charge on the first Runeblade (1 Runic Explosion for 4 Runeblades), with it on the first three, the fourth does not explode (the count is cumulative over the scenario: 1 from the control phase plus 3 = 4, a fourth explosion would read 5)."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Water Carving restores 72 mana a second for 6 seconds)",
+      "kind": "metric_delta",
+      "variant": "water_total",
+      "label_suffix": "water_total",
+      "quote": "Restores $707142o1 mana over $707142d.",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 432,
+      "wait_ms": 7500,
+      "trigger_spell": 707142,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 707142
+      },
+      "observe_source": "Elemental Carvings 705618 (Fist of the Ancients unleashes one of four carvings, the unleash is claim 215): the carving is set by casting its aura spell at the caster as a fixture so the unleash roll is not the subject. Water Carving 707142 Effect[0] PERIODIC_ENERGIZE mana, BasePoints 49, DieSides 1, RealPointsPerLevel 0.75, BaseLevel 30, amplitude 1000 ms, DurationIndex 32 = 6000 ms: per tick 49 + int((60 - 30) x 0.75) + 1 = 72 at level 60 (SpellInfo.cpp CalcValue:498-508), 6 ticks = 432 = $707142o1."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Water Carving energizes six times over 6 seconds)",
+      "kind": "metric_delta",
+      "variant": "water_ticks",
+      "label_suffix": "water_ticks",
+      "quote": "Restores $707142o1 mana over $707142d.",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 6,
+      "wait_ms": 7500,
+      "trigger_spell": 707142,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 707142
+      },
+      "observe_source": "Elemental Carvings 705618 (Fist of the Ancients unleashes one of four carvings, the unleash is claim 215): the carving is set by casting its aura spell at the caster as a fixture so the unleash roll is not the subject. Amplitude 1000 ms, duration 6000 ms: 6 energize events in a 7500 ms window."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Earth Carving first tick restores 3% of the missing health)",
+      "kind": "metric_delta",
+      "variant": "earth_first_tick",
+      "label_suffix": "earth_first_tick",
+      "quote": "Restores $712356s1% missing health every $712300T1 sec for $712300d.",
+      "void_on_cast_failure": true,
+      "tolerance": 60,
+      "expire_ms": 500,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1500,
+      "wait_ms": 1500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 712356,
+        "target": "caster"
+      },
+      "trigger_spell": 712300,
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "observe_source": "Elemental Carvings 705618 (Fist of the Ancients unleashes one of four carvings, the unleash is claim 215): the carving is set by casting its aura spell at the caster as a fixture so the unleash roll is not the subject. Earth Carving 712300 (periodic trigger spell, 1000 ms, 6000 ms) triggers 712356 HEAL_PCT with MiscValueB 1 = percent of missing health, BasePoints 2 + 1 = 3%: at 50000 of 100000 health (regeneration disabled) the first tick restores 1500 (the runemaster-elemental-carvings regression), not 3% of the maximum, 3000."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Earth Carving heals six times over 6 seconds)",
+      "kind": "metric_delta",
+      "variant": "earth_ticks",
+      "label_suffix": "earth_ticks",
+      "quote": "Restores $712356s1% missing health every $712300T1 sec for $712300d.",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 6,
+      "wait_ms": 7500,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 712356,
+        "target": "caster"
+      },
+      "trigger_spell": 712300,
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "observe_source": "Elemental Carvings 705618 (Fist of the Ancients unleashes one of four carvings, the unleash is claim 215): the carving is set by casting its aura spell at the caster as a fixture so the unleash roll is not the subject. EffectAmplitude 1000 ms (T1), DurationIndex 32 = 6000 ms (d): 6 heal events in a 7500 ms window."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (one Primeval Carving per Fist of the Ancients cast)",
+      "kind": "metric_delta",
+      "variant": "once_per_cast",
+      "label_suffix": "once_per_cast",
+      "quote": "now unleashes an elemental carving at random.",
+      "trigger_spell": 712326,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712327
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected": 40,
+      "observe_source": "Elemental Carvings 705618 Effect[0] PROC_TRIGGER_SPELL 712327 Primeval Carving (Ascension effect 184, trigger random spell, AscensionRunemasterElementalTalents.cpp spell_ascension_runemaster_primeval_carving picks one of Fire 706520, Water 707142, Earth 712300, Air 653253 uniformly); Fist of the Ancients 712326 (RecoveryTime 18000, reset before every cast by after_trigger_casts) is cast N times at the dummy in both phases, mana set to 1480 before each (hit/expertise fixture 984948). N = 40: Primeval Carving 712327 is cast once per Fist cast, 0 without the talent and 40 with it (W5)."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Fire Carving 706520 is unleashed among the Fist casts)",
+      "kind": "metric_delta",
+      "variant": "fire_appears",
+      "label_suffix": "fire_appears",
+      "quote": "now unleashes an elemental carving at random.",
+      "trigger_spell": 712326,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 706520
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "Elemental Carvings 705618 Effect[0] PROC_TRIGGER_SPELL 712327 Primeval Carving (Ascension effect 184, trigger random spell, AscensionRunemasterElementalTalents.cpp spell_ascension_runemaster_primeval_carving picks one of Fire 706520, Water 707142, Earth 712300, Air 653253 uniformly); Fist of the Ancients 712326 (RecoveryTime 18000, reset before every cast by after_trigger_casts) is cast N times at the dummy in both phases, mana set to 1480 before each (hit/expertise fixture 984948). N = 40: each cast unleashes one of four carvings at random, so a given carving is never applied in 40 casts with probability 0.75^40 = 1.0e-5 (four entries, 4e-5 per run); Fire Carving 706520 applied 0 times without the talent and at least once with it."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Water Carving 707142 is unleashed among the Fist casts)",
+      "kind": "metric_delta",
+      "variant": "water_appears",
+      "label_suffix": "water_appears",
+      "quote": "now unleashes an elemental carving at random.",
+      "trigger_spell": 712326,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 707142
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "Elemental Carvings 705618 Effect[0] PROC_TRIGGER_SPELL 712327 Primeval Carving (Ascension effect 184, trigger random spell, AscensionRunemasterElementalTalents.cpp spell_ascension_runemaster_primeval_carving picks one of Fire 706520, Water 707142, Earth 712300, Air 653253 uniformly); Fist of the Ancients 712326 (RecoveryTime 18000, reset before every cast by after_trigger_casts) is cast N times at the dummy in both phases, mana set to 1480 before each (hit/expertise fixture 984948). N = 40: each cast unleashes one of four carvings at random, so a given carving is never applied in 40 casts with probability 0.75^40 = 1.0e-5 (four entries, 4e-5 per run); Water Carving 707142 applied 0 times without the talent and at least once with it."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Earth Carving 712300 is unleashed among the Fist casts)",
+      "kind": "metric_delta",
+      "variant": "earth_appears",
+      "label_suffix": "earth_appears",
+      "quote": "now unleashes an elemental carving at random.",
+      "trigger_spell": 712326,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 712300
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "Elemental Carvings 705618 Effect[0] PROC_TRIGGER_SPELL 712327 Primeval Carving (Ascension effect 184, trigger random spell, AscensionRunemasterElementalTalents.cpp spell_ascension_runemaster_primeval_carving picks one of Fire 706520, Water 707142, Earth 712300, Air 653253 uniformly); Fist of the Ancients 712326 (RecoveryTime 18000, reset before every cast by after_trigger_casts) is cast N times at the dummy in both phases, mana set to 1480 before each (hit/expertise fixture 984948). N = 40: each cast unleashes one of four carvings at random, so a given carving is never applied in 40 casts with probability 0.75^40 = 1.0e-5 (four entries, 4e-5 per run); Earth Carving 712300 applied 0 times without the talent and at least once with it."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Air Carving 653253 is unleashed among the Fist casts)",
+      "kind": "metric_delta",
+      "variant": "air_appears",
+      "label_suffix": "air_appears",
+      "quote": "now unleashes an elemental carving at random.",
+      "trigger_spell": 712326,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "after_trigger_casts": [
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 712326,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 653253
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "expected": 1,
+      "after_at_least": 1,
+      "observe_source": "Elemental Carvings 705618 Effect[0] PROC_TRIGGER_SPELL 712327 Primeval Carving (Ascension effect 184, trigger random spell, AscensionRunemasterElementalTalents.cpp spell_ascension_runemaster_primeval_carving picks one of Fire 706520, Water 707142, Earth 712300, Air 653253 uniformly); Fist of the Ancients 712326 (RecoveryTime 18000, reset before every cast by after_trigger_casts) is cast N times at the dummy in both phases, mana set to 1480 before each (hit/expertise fixture 984948). N = 40: each cast unleashes one of four carvings at random, so a given carving is never applied in 40 casts with probability 0.75^40 = 1.0e-5 (four entries, 4e-5 per run); Air Carving 653253 applied 0 times without the talent and at least once with it."
+    },
+    {
+      "spell": 706531,
+      "name": "Earth, Wind, and Fire (Runic Explosion strikes five enemies: Wild Steam)",
+      "kind": "metric_delta",
+      "variant": "five_enemies",
+      "label_suffix": "five_enemies",
+      "quote": "Striking at least 5 enemies with Runic Explosion now unleashes Wild Steam.",
+      "trigger_spell": 712324,
+      "gate_spell": 706531,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803737
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Earth, Wind, and Fire 706531 Effect[0] PROC_TRIGGER_SPELL 707458 (ProcFlags 0, no proc entry); the effect is the Runic Explosion spell script spell_ascension_runemaster_earth_wind_and_fire (AscensionRunemasterTalentEffects.cpp CountStruckEnemy): the fifth distinct enemy hit by one Runic Explosion 712324 casts Wild Steam 803737 on the caster while 706531 is held. Runic Explosion is cast directly at the dummy (the Marked: Runic Brand explosion is not the subject), radius 8 yd around its target (runemaster-earth-wind-and-fire regression); the enemies stand 3 to 7 yd from the caster, all within 4 yd of the dummy. Five enemies (the dummy and four copies): Wild Steam cast 0 times before the learn and exactly once after (not once per further enemy)."
+    },
+    {
+      "spell": 706531,
+      "name": "Earth, Wind, and Fire (Runic Explosion strikes four enemies: no Wild Steam)",
+      "kind": "metric_delta",
+      "variant": "four_enemies",
+      "label_suffix": "four_enemies",
+      "quote": "Striking at least 5 enemies with Runic Explosion now unleashes Wild Steam.",
+      "trigger_spell": 712324,
+      "gate_spell": 706531,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 803737
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Earth, Wind, and Fire 706531 Effect[0] PROC_TRIGGER_SPELL 707458 (ProcFlags 0, no proc entry); the effect is the Runic Explosion spell script spell_ascension_runemaster_earth_wind_and_fire (AscensionRunemasterTalentEffects.cpp CountStruckEnemy): the fifth distinct enemy hit by one Runic Explosion 712324 casts Wild Steam 803737 on the caster while 706531 is held. Runic Explosion is cast directly at the dummy (the Marked: Runic Brand explosion is not the subject), radius 8 yd around its target (runemaster-earth-wind-and-fire regression); the enemies stand 3 to 7 yd from the caster, all within 4 yd of the dummy. Four enemies (the dummy and three copies): no Wild Steam before or after the learn."
+    },
+    {
+      "spell": 520917,
+      "name": "Stone Savant (a critical Weapon Engraving: Earth hit during Earthen Fists grants the extra attacks)",
+      "kind": "metric_delta",
+      "variant": "crit_grant",
+      "label_suffix": "crit_grant",
+      "quote": "critical strikes with Weapon Engraving: Earth now causes you to strike twice with your next auto attack.",
+      "trigger_spell": 653272,
+      "gate_spell": 520917,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520934
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          806982,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Stone Savant 520917 Effect[0] PROC_TRIGGER_SPELL 520934 (ADD_EXTRA_ATTACKS, BasePoints 1 + DieSides 1); spell_proc 520917: family 38 mask1 0x20000 = Weapon Engraving: Earth damage 653272, ProcFlags 0x10000 (magic class damage done), HitMask 2 (critical), caster aura 806982 gate (rev spell_proc, runemaster-stone-savant regression). 653272 is cast directly at the dummy with a forced spell critical (the engraving proc 653221 is not the subject), Earthen Fists 806982 held as a phase aura. Without the talent the critical hit grants nothing (0); with it the extra-attack spell 520934 is cast once."
+    },
+    {
+      "spell": 520917,
+      "name": "Stone Savant (no extra attacks without Earthen Fists)",
+      "kind": "metric_delta",
+      "variant": "no_fists",
+      "label_suffix": "no_fists",
+      "quote": "critical strikes with Weapon Engraving: Earth now causes you to strike twice with your next auto attack.",
+      "trigger_spell": 653272,
+      "gate_spell": 520917,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "force_crit": "spell",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520934
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Stone Savant 520917 Effect[0] PROC_TRIGGER_SPELL 520934 (ADD_EXTRA_ATTACKS, BasePoints 1 + DieSides 1); spell_proc 520917: family 38 mask1 0x20000 = Weapon Engraving: Earth damage 653272, ProcFlags 0x10000 (magic class damage done), HitMask 2 (critical), caster aura 806982 gate (rev spell_proc, runemaster-stone-savant regression). 653272 is cast directly at the dummy with a forced spell critical (the engraving proc 653221 is not the subject), Earthen Fists 806982 held as a phase aura. Earthen Fists is not held: the critical hit grants nothing before or after the learn."
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver (Earth Engraving deals 10% more to the first target while Air Engraving is active)",
+      "kind": "metric_delta",
+      "variant": "earth_first",
+      "label_suffix": "earth_first",
+      "quote": "Earth: While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit,",
+      "trigger_spell": 653272,
+      "gate_spell": 807496,
+      "target": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_since": true,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653272,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1.1,
+      "expected_ratio": 1.1,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expansive Engraver 807496 (Effect[0..2] SPELL_AURA_DUMMY, BasePoints 29 / 59 / 29; no script or SQL names 807496) Earth text: \"While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit, plus an additional 10% for each subsequent target.\" Weapon Engraving: Earth damage 653272 (TARGET_UNIT_DEST_AREA_ENEMY around the primary, family 38 mask1 0x20000) is cast directly at the dummy with one enemy 5 yd beside it (area1); Air Engraving 653223 held as a phase aura; crits suppressed (34640 amounts -100000) and misses prevented (803393), spell penetration 823764, phase_since isolates the single hit of each phase (Elemental Berserker 706338 shape). Expected ratio of the after hit to the before hit on the primary: 1.10."
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver (Earth Engraving deals 20% more to the second target while Air Engraving is active)",
+      "kind": "metric_delta",
+      "variant": "earth_second",
+      "label_suffix": "earth_second",
+      "quote": "plus an additional 10% for each subsequent target.",
+      "trigger_spell": 653272,
+      "gate_spell": 807496,
+      "target": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_since": true,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653272,
+        "target": "area1"
+      },
+      "before_expected": 1,
+      "expected": 1.2,
+      "expected_ratio": 1.2,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expansive Engraver 807496 (Effect[0..2] SPELL_AURA_DUMMY, BasePoints 29 / 59 / 29; no script or SQL names 807496) Earth text: \"While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit, plus an additional 10% for each subsequent target.\" Weapon Engraving: Earth damage 653272 (TARGET_UNIT_DEST_AREA_ENEMY around the primary, family 38 mask1 0x20000) is cast directly at the dummy with one enemy 5 yd beside it (area1); Air Engraving 653223 held as a phase aura; crits suppressed (34640 amounts -100000) and misses prevented (803393), spell penetration 823764, phase_since isolates the single hit of each phase (Elemental Berserker 706338 shape). Expected ratio on the second enemy hit (area1): 1.10 + 0.10 = 1.20."
+    },
+    {
+      "spell": 807496,
+      "name": "Expansive Engraver (control: no increase without Air Engraving)",
+      "kind": "metric_delta",
+      "variant": "earth_no_air",
+      "label_suffix": "earth_no_air",
+      "quote": "Earth: While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit,",
+      "trigger_spell": 653272,
+      "gate_spell": 807496,
+      "target": "dummy",
+      "area_dummies": [
+        5
+      ],
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_since": true,
+      "phase_auras": [
+        [
+          34640,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803393,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          34640,
+          0,
+          -100000
+        ],
+        [
+          34640,
+          1,
+          -100000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653272,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 1.0,
+      "expected_ratio": 1.0,
+      "tolerance": 0.02,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Expansive Engraver 807496 (Effect[0..2] SPELL_AURA_DUMMY, BasePoints 29 / 59 / 29; no script or SQL names 807496) Earth text: \"While Air Engraving is active, Earth Engraving deals 10% increased damage to the first target hit, plus an additional 10% for each subsequent target.\" Weapon Engraving: Earth damage 653272 (TARGET_UNIT_DEST_AREA_ENEMY around the primary, family 38 mask1 0x20000) is cast directly at the dummy with one enemy 5 yd beside it (area1); Air Engraving 653223 held as a phase aura; crits suppressed (34640 amounts -100000) and misses prevented (803393), spell penetration 823764, phase_since isolates the single hit of each phase (Elemental Berserker 706338 shape). Air Engraving 653223 is not held: the first target takes the unchanged damage (ratio 1.00)."
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (Harvested Ley Energy stacks cap at 10 with twelve enemies in the radius)",
+      "kind": "metric_delta",
+      "variant": "cap_stacks",
+      "label_suffix": "cap_stacks",
+      "quote": "up to 100%,",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "trigger_spell": 801096,
+      "target": "dummy",
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "dummy_distance": 3,
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 803258
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 1500,
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Twelve enemies stand within 14 yd of the caster (the dummy and eleven copies, the most the harness admits), so twelve applications meet the 10-stack cap: 10 stacks of 10% = 100%, not 12."
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (a Runeblade grants one Harnessed Leylines)",
+      "kind": "metric_delta",
+      "variant": "ability_grant",
+      "label_suffix": "ability_grant",
+      "quote": "While active, melee attacks and abilities grant you",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801096
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Ley Power is cast as a treatment-only setup, then Runeblade 573447 (DmgClass melee) is cast at the dummy: 0 stacks without Ley Power, 1 with."
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (melee auto attacks grant Harnessed Leylines)",
+      "kind": "metric_delta",
+      "variant": "melee_grant",
+      "label_suffix": "melee_grant",
+      "quote": "While active, melee attacks and abilities grant you",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "wait_ms": 300,
+      "target": "dummy",
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "gate_spell": 801096,
+      "gate_cast": true,
+      "attack_swings": 1,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Auto attacks at the dummy for one reference swing interval (Engravement weapon set: main hand and off hand, one swing each, hit/expertise fixture 984948 so both land), Ley Power cast between the phases: one stack per landed swing, 0 before and 2 after."
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (a second Harnessed Leylines does not refresh the duration)",
+      "kind": "metric_delta",
+      "variant": "duration_kept",
+      "label_suffix": "duration_kept",
+      "quote": "grant you Harnessed Leylines",
+      "void_on_cast_failure": true,
+      "tolerance": 1200,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 6500,
+      "wait_ms": 500,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 8000,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Claim 299 \"Additional applications do not refresh the effect.\" is the tooltip line of Harnessed Leylines 804316 (embedded in 801096 by @s:804316:0@, so the quote names the embedding sentence). The first Runeblade grants stack 1 (15000 ms); a second Runeblade 8000 ms later grants stack 2 and the duration read 500 ms after it is about 15000 - 8000 - 500 = 6500 ms (a refresh would read about 15000).",
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801096
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (Harnessed Leylines is still up 13 seconds after its first application)",
+      "kind": "metric_delta",
+      "variant": "kept_present",
+      "label_suffix": "kept_present",
+      "quote": "grant you Harnessed Leylines",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 5000,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 8000,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). Claim 299 \"Additional applications do not refresh the effect.\" is the tooltip line of Harnessed Leylines 804316 (embedded in 801096). First Runeblade grants stack 1 (15000 ms), a second 8000 ms later grants stack 2, read 5000 ms after it (about 13.1 s after the first): aura held, 0 without Ley Power.",
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801096
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 801096,
+      "name": "Ley Power (a second Harnessed Leylines does not keep it past the first application's 15 seconds)",
+      "kind": "metric_delta",
+      "variant": "kept_expired",
+      "label_suffix": "kept_expired",
+      "quote": "grant you Harnessed Leylines",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "cast_power": 1480,
+      "metric": "aura",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 7600,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 8000,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "observe_source": "Ley Power 801096 (instant, 90 s cooldown, ManaCost 14%): Effect[0] SCRIPT_EFFECT on TARGET_UNIT_SRC_AREA_ENEMY radius index 9 (20 yd) force-casts Harvested Ley Energy 803258 (StackAmount 10, aura 354 9 + 1 = 10 per stack) once per enemy, Effect[2] PROC_TRIGGER_SPELL 804316 with spell_proc 801096 ProcFlags 0x14 (DONE_MELEE_AUTO_ATTACK | DONE_SPELL_MELEE_DMG_CLASS), phase hit, DisableEffectsMask 0x3 (rev_20260930_74_runemaster_ley_power.sql); Harnessed Leylines 804316 StackAmount 10, 15 s (AscensionRunemasterTalentEffects.cpp harnessed_leylines script restores the remaining duration). As kept_present, read 7600 ms after the second Runeblade (about 15.7 s after the first): the 15000 ms aura has ended (a refresh by the second application would hold it to about 23 s); kept_present shows the aura was held at 13.1 s in the same shape.",
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "trigger_spell": 573447,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801096
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
