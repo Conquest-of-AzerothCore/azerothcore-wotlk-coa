@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "name": "Runemaster Ice and Arcane Engraving payloads scale with spell power and attack power",
+  "contract": "Weapon Engraving: Ice 653266 tooltip '${$653217m1+$653217ppl1+$SP*.36+$AP*.24} Frost damage' and Weapon Engraving: Arcane 653263 '${$m1+$ppl1+$SP*.3+$AP*.05} Arcane damage'; the DBC gives no coefficient and no row existed, so spell_bonus_data rows 653217 (0.36 / 0.24) and 653263 (0.3 / 0.05) give the stated terms, as the Earth sibling 653272 row does (mentor M-8-3). Level 60 bases from SpellInfo: 653217 = 11 + 1 (die 1) + int(4.8 x (60 - 6)) = 271; 653263 = 52 + 1..3 + int(1.3 x (60 - 30)) = 92..94. CalculateLevelPenalty is 1 for both (MaxLevel 0, so SpellLevel >= MaxLevel). Each payload is cast directly at the dummy by two Runemasters with the same weapon: one at spell power 20000 and attack power 239, one at spell power 0 and attack power 5239, so each term is read on its own arm; every landed hit (count, smallest and largest) carries the class tuning aura 887020 effect 0 (+11% against creatures). Penetration 823764 removes partial resists; 984954 removes spell crits (both payloads are magic damage class).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster_sp",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "caster_ap",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "attack_power": 5000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster_sp",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster_sp",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "caster_sp",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_sp",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_sp",
+      "skill": 116,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_sp",
+      "skill": 117,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_sp",
+      "skill": 119,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster_sp",
+      "spell": 653217
+    },
+    {
+      "action": "learn",
+      "actor": "caster_sp",
+      "spell": 653263
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_sp",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_sp",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "caster_ap",
+      "item": 2529
+    },
+    {
+      "action": "equip",
+      "actor": "caster_ap",
+      "item": 2529,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_ap",
+      "skill": 55,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_ap",
+      "skill": 116,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_ap",
+      "skill": 117,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster_ap",
+      "skill": 119,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster_ap",
+      "spell": 653217
+    },
+    {
+      "action": "learn",
+      "actor": "caster_ap",
+      "spell": 653263
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_ap",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_ap",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 239 with spell power 20000",
+      "actor": "caster_sp",
+      "metric": "attack_power",
+      "min": 238,
+      "max": 240
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attack power 5239 with spell power 0",
+      "actor": "caster_ap",
+      "metric": "attack_power",
+      "min": 5238,
+      "max": 5240
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 20000",
+      "actor": "caster_sp",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 20000,
+      "max": 20000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Arcane spell power 0",
+      "actor": "caster_ap",
+      "metric": "spell_power",
+      "school": 6,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "action": "cast",
+      "label": "Ice Engraving payload by caster_sp",
+      "actor": "caster_sp",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Arcane Engraving payload by caster_sp",
+      "actor": "caster_sp",
+      "spell": 653263,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Ice Engraving payload by caster_ap",
+      "actor": "caster_ap",
+      "spell": 653217,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Arcane Engraving payload by caster_ap",
+      "actor": "caster_ap",
+      "spell": 653263,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ice payload landed at spell power 20000",
+      "actor": "caster_sp",
+      "metric": "spell_damage_count",
+      "spell": 653217,
+      "target": "dummy",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: smallest hit Ice (271 + 0.36 x 20000 + int(0.24 x 239)) x 1.11 = 8356 (301 without the row)",
+      "actor": "caster_sp",
+      "metric": "spell_damage_min",
+      "spell": 653217,
+      "target": "dummy",
+      "min": 8351,
+      "max": 8362
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: largest hit Ice (271 + 0.36 x 20000 + int(0.24 x 239)) x 1.11 = 8356 (301 without the row)",
+      "actor": "caster_sp",
+      "metric": "spell_damage_max",
+      "spell": 653217,
+      "target": "dummy",
+      "min": 8351,
+      "max": 8362
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ice payload landed at attack power 5239",
+      "actor": "caster_ap",
+      "metric": "spell_damage_count",
+      "spell": 653217,
+      "target": "dummy",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: smallest hit Ice (271 + int(0.24 x 5239)) x 1.11 = 1696 (301 without the row)",
+      "actor": "caster_ap",
+      "metric": "spell_damage_min",
+      "spell": 653217,
+      "target": "dummy",
+      "min": 1694,
+      "max": 1700
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: largest hit Ice (271 + int(0.24 x 5239)) x 1.11 = 1696 (301 without the row)",
+      "actor": "caster_ap",
+      "metric": "spell_damage_max",
+      "spell": 653217,
+      "target": "dummy",
+      "min": 1694,
+      "max": 1700
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Arcane payload landed at spell power 20000",
+      "actor": "caster_sp",
+      "metric": "spell_damage_count",
+      "spell": 653263,
+      "target": "dummy",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: smallest hit Arcane (92..94 + 0.3 x 20000 + int(0.05 x 239)) x 1.11 = 6775..6778 (102..104 without the row)",
+      "actor": "caster_sp",
+      "metric": "spell_damage_min",
+      "spell": 653263,
+      "target": "dummy",
+      "min": 6773,
+      "max": 6780
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: largest hit Arcane (92..94 + 0.3 x 20000 + int(0.05 x 239)) x 1.11 = 6775..6778 (102..104 without the row)",
+      "actor": "caster_sp",
+      "metric": "spell_damage_max",
+      "spell": 653263,
+      "target": "dummy",
+      "min": 6773,
+      "max": 6780
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Arcane payload landed at attack power 5239",
+      "actor": "caster_ap",
+      "metric": "spell_damage_count",
+      "spell": 653263,
+      "target": "dummy",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: smallest hit Arcane (92..94 + int(0.05 x 5239)) x 1.11 = 391..394 (102..104 without the row)",
+      "actor": "caster_ap",
+      "metric": "spell_damage_min",
+      "spell": 653263,
+      "target": "dummy",
+      "min": 390,
+      "max": 396
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: largest hit Arcane (92..94 + int(0.05 x 5239)) x 1.11 = 391..394 (102..104 without the row)",
+      "actor": "caster_ap",
+      "metric": "spell_damage_max",
+      "spell": 653263,
+      "target": "dummy",
+      "min": 390,
+      "max": 396
+    }
+  ]
+}
