@@ -73,7 +73,11 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "SELECT COUNT(DISTINCT account_id) FROM account_hwid WHERE hash = ?", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_SEL_HWID_ACCOUNT_COUNTS,
         "SELECT hash, COUNT(DISTINCT account_id) FROM account_hwid WHERE hash IN (?, ?, ?, ?, ?, ?, ?, ?) GROUP BY hash", CONNECTION_BOTH);
-    PrepareStatement(LOGIN_SEL_HWID_BANNED_ACTIVE_COUNT, "SELECT COUNT(*) FROM hwid_banned WHERE account_id = ? AND active = 1", CONNECTION_SYNCH);
+    PrepareStatement(LOGIN_SEL_HWID_BANNED_ACTIVE_COUNT,
+        "SELECT COUNT(*) FROM hwid_banned WHERE account_id = ? AND active = 1 "
+        "AND (unbandate = bandate OR unbandate > UNIX_TIMESTAMP())", CONNECTION_SYNCH);
+    PrepareStatement(LOGIN_SEL_HWID_ACCOUNTS_WITH_HASHES,
+        "SELECT DISTINCT account_id FROM account_hwid WHERE hash IN (?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_SYNCH);
     PrepareStatement(LOGIN_UPD_HWID_UNBAN, "UPDATE hwid_banned SET active = 0 WHERE account_id = ? AND active = 1", CONNECTION_BOTH);
     PrepareStatement(LOGIN_UPD_EXPIRED_HWID_BANS,
         "UPDATE hwid_banned SET active = 0 WHERE active = 1 AND unbandate <> bandate AND unbandate <= UNIX_TIMESTAMP()", CONNECTION_ASYNC);

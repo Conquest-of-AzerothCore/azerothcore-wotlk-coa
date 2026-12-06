@@ -285,41 +285,69 @@ public:
         return Acore::Hwid::IsBanned(trailer, isBannedHash, threshold);
     }
 
-    static uint32 KickHardwareBannedSessions(uint32 targetAccountId, WorldSession const* issuer)
+    static std::set<uint32> LoadAccountsWithHashes(std::vector<Acore::Hwid::Component> const& components)
+    {
+        std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_ACCOUNTS_WITH_HASHES);
+        for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
+            stmt->SetData(slot, slot < components.size() ? components[slot].hash : unusedSlot);
+
+        std::set<uint32> accountIds;
+        if (PreparedQueryResult result = LoginDatabase.Query(stmt))
+        {
+            do
+            {
+                accountIds.insert(result->Fetch()[0].Get<uint32>());
+            } while (result->NextRow());
+        }
+
+        return accountIds;
+    }
+
+    static bool KickHardwareBannedSession(WorldSession* session, WorldSession const* issuer)
+    {
+        if (!session || session == issuer)
+            return false;
+
+        bool const connected = !session->IsSocketClosed();
+        session->KickPlayer("Ban HWID");
+        return connected;
+    }
+
+    // Login records every session hash in account_hwid, so only accounts holding a newly banned hash can change state.
+    static uint32 KickHardwareBannedSessions(uint32 targetAccountId,
+        std::vector<Acore::Hwid::Component> const& bannedNow, WorldSession const* issuer)
     {
         uint32 const threshold =
             Acore::Hwid::EffectiveMatchThreshold(sConfigMgr->GetOption<int32>("HWID.MatchThreshold", 2));
         uint32 const commonHashLimit = sConfigMgr->GetOption<uint32>("HWID.CommonHashLimit", 0);
 
-        std::vector<uint32> onlineAccountIds;
-        for (auto const& [accountId, session] : sWorldSessionMgr->GetAllSessions())
-            onlineAccountIds.push_back(accountId);
+        std::set<uint32> candidates = LoadAccountsWithHashes(bannedNow);
+        candidates.insert(targetAccountId);
 
         uint32 kicked = 0;
-        for (uint32 accountId : onlineAccountIds)
+        for (uint32 accountId : candidates)
         {
+            WorldSession* session = sWorldSessionMgr->FindSession(accountId);
+            WorldSession* offlineSession = sWorldSessionMgr->FindOfflineSession(accountId);
+            if (!session && !offlineSession)
+                continue;
+
             if (accountId != targetAccountId && !IsSessionHardwareBanned(accountId, threshold, commonHashLimit))
                 continue;
 
-            WorldSession* session = sWorldSessionMgr->FindSession(accountId);
-            if (!session || session == issuer)
-                continue;
-
-            session->KickPlayer("Ban HWID");
-            ++kicked;
+            if (KickHardwareBannedSession(session, issuer))
+                ++kicked;
+            if (KickHardwareBannedSession(offlineSession, issuer))
+                ++kicked;
         }
-
-        if (WorldSession* session = sWorldSessionMgr->FindOfflineSession(targetAccountId))
-            if (session != issuer)
-                session->KickPlayer("Ban HWID");
 
         return kicked;
     }
 
     static bool BanHardwareIds(ChatHandler* handler, std::string const& target, std::string const& duration,
-        std::string const& reason, std::string const& author)
+        std::string const& reason, std::string const& author, std::string& accountName)
     {
-        std::string accountName;
         uint32 const accountId = ResolveHwidBanTarget(target, accountName);
         if (!accountId)
         {
@@ -361,9 +389,9 @@ public:
         }
         LoginDatabase.DirectCommitTransaction(trans);
 
-        uint32 const kicked = KickHardwareBannedSessions(accountId, handler->GetSession());
-        handler->PSendSysMessage("Banned {} hardware IDs of {}, skipped {} common hardware IDs, kicked {} sessions.",
-            bannable.size(), accountName, skipped, kicked);
+        uint32 const kicked = KickHardwareBannedSessions(accountId, bannable, handler->GetSession());
+        handler->PSendSysMessage("{} hardware IDs of account {} now banned, {} common hardware IDs skipped, "
+            "{} sessions kicked.", bannable.size(), accountName, skipped, kicked);
 
         if (sWorld->getBoolConfig(CONFIG_SHOW_BAN_IN_WORLD))
         {
@@ -431,11 +459,15 @@ public:
                 banReturn = sBan->BanAccountByPlayerName(nameOrIP, durationStr, reasonStr, handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console");
                 break;
             case BAN_HWID:
+            {
+                std::string accountName;
                 if (!BanHardwareIds(handler, nameOrIP, durationStr, reasonStr,
-                    handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console"))
+                    handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console", accountName))
                     return false;
+                nameOrIP = accountName;
                 banReturn = BAN_SUCCESS;
                 break;
+            }
             case BAN_IP:
             default:
                 banReturn = sBan->BanIP(nameOrIP, durationStr, reasonStr, handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console");
