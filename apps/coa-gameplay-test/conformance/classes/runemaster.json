@@ -1031,6 +1031,38 @@
       "base_mana_per_attempt": true
     },
     {
+      "aura": 560053,
+      "name": "Sky and Stone (Air damage)",
+      "tooltip": "Damage dealt by |cFFFFFFFFWeapon Engraving: Air|r and |cffffffffWeapon Engraving: Earth|r now have a $h% chance to increase your melee haste for your next 10 attacks within $653228d by $653228s1%.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 653226
+      },
+      "trigger_text": "Damage dealt by Weapon Engraving: Air",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 653228,
+      "proc_spell_source": "EffectTriggerSpell[0] of 560053 (aura 42 PROC_TRIGGER_SPELL): Sky and Stone 653228 (Effect[0] aura 138 MOD_MELEE_HASTE, BasePoints 9 + 1 = 10%) on the caster",
+      "events_per_proc": 1,
+      "handler": "Spell.dbc ProcFlags 0 and no spell_proc row for 560053; ProcChance 10. W4 chance per damage event of Weapon Engraving: Air 653226 (cast directly at the dummy: the engraving proc 653225 that normally casts it is not the subject; one roll of 560053 per damage), W2 triggered damage not tested",
+      "dbc": {
+        "560053": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "560053": {}
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
       "aura": 805743,
       "name": "Steam Conjurer (Earth damage)",
       "tooltip": "Damage dealt by |cffffffffWeapon Engraving: Earth|r now has a $h% chance to cast |CffffffffWild Steam|r. Can only occur once every 3 sec.@s:803737:0@",
@@ -22080,12 +22112,14 @@
         "power": 0
       },
       "before_expected": 2434,
-      "expected": 2326,
+      "expected": 2334.5,
       "tolerance": 0,
       "wait_ms": 300,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Fracture 803018 Effect[2] POWER_BURN BasePoints 24 (+1 = 25) and runemaster_fracture_mana_burn (AscensionRunemasterTalentEffects.cpp:115-118) adds 0.35 x attack power: 25 + 0.35 x 239 = 108.65, whole 108 (the effect_value probe reads 108). Spell::EffectPowerBurn (SpellEffects.cpp:2465-2510) subtracts GetSpellCritDamageReduction only from a player (the 97 read on the PvP fixture of lot S was 108 less resilience, gap 8), so the target is the creature 17647 Lordaeron Soldier (unit_class 2, level 60: creature_classlevelstats basemana 2434 x ManaModifier 1). The dummy's mana reads 2434 before and 2434 - 108 = 2326 after the cast, regeneration disabled; Runeshroud 500288 is the form Fracture needs. The read is 300 ms after the cast: the creature regenerates mana in combat (Creature::Regenerate, unit_flags2 REGENERATE_POWER 2048, 17 per 2 s tick), which a diagnostic with waits of 1500 and 3600 ms showed as 2343 and 2360 (+17 and +34), while 300 ms reads exactly 2326."
+      "observe_source": "Fracture 803018 Effect[2] POWER_BURN BasePoints 24 (+1 = 25) and runemaster_fracture_mana_burn (AscensionRunemasterTalentEffects.cpp:115-118) adds 0.35 x attack power: 25 + 0.35 x 239 = 108.65, whole 108 (the effect_value probe reads 108). Spell::EffectPowerBurn (SpellEffects.cpp:2465-2510) subtracts GetSpellCritDamageReduction only from a player (the 97 read on the PvP fixture of lot S was 108 less resilience, gap 8), so the target is the creature 17647 Lordaeron Soldier (unit_class 2, level 60: creature_classlevelstats basemana 2434 x ManaModifier 1). The dummy's mana reads 2434 before and 2434 - 108 = 2326 after the cast, regeneration disabled; Runeshroud 500288 is the form Fracture needs. The read is 300 ms after the cast and is judged as the window [2326, 2343] (the burn of 108, plus 0 or 1 regeneration tick of 17 of the creature: Creature::Regenerate, unit_flags2 REGENERATE_POWER 2048, 17 per 2 s tick). A diagnostic with waits of 1500 and 3600 ms read 2343 and 2360 (+17 and +34); 300 ms reads 2326 in most runs and 2343 in the runs that meet a tick (hypothesis from the 2000 ms tick period: about 300/2000). The before read stays exact (2434). A burn without the attack power term (25, window 2409) and a burn of the resilience-reduced 97 both fall outside the window.",
+      "after_at_least": 2326,
+      "after_at_most": 2343
     },
     {
       "spell": 807823,
@@ -22122,6 +22156,26 @@
       "added_chance_pct": 20,
       "parts": 16,
       "observe_source": "802630 Effect[1] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 7 (MECHANIC_ROOT), BasePoints 19 + 1 = 20 ($s2); Effect[2] the same for MiscValue 11 (snare). Same strike and engine formula as Ranger Dirty Fighter 705044 (Grasping Void 993738, SpellFamilyName 1, no diminishing group): p = 399/10000 = 0.0399, the root resist shares the roll: 0.0399 + 0.20. The tattoo's aura exists only after a real cast of 802630, which a learn does not give: the treatment strikes carry 802630 set on the caster (treatment_auras, ADR 1573), the control strikes run before the learn without it.",
+      "treatment_auras": [
+        [
+          802630,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 802630,
+      "name": "Runic Tattoos: Air (snare effects resisted 20% more often)",
+      "kind": "debuff_resist_rate",
+      "variant": "snare_resist",
+      "label_suffix": "snare_resist",
+      "quote": "and gives you a $s2% chance to resist movement impairing effects.",
+      "mode": "added",
+      "strike_spell": 915288,
+      "base_chance_pct": 3.99,
+      "added_chance_pct": 20,
+      "parts": 16,
+      "observe_source": "802630 Effect[2] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE, MiscValue 11 (MECHANIC_SNARE), BasePoints 19 + 1 = 20 ($s2 of the tooltip is Effect[1], the root; this arm reads the snare effect). Strike: Lesser Curse of Exhaustion 915288 (Spell.dbc: Mechanic 11, one Effect[0] APPLY_AURA 33 MOD_DECREASE_SPEED, BaseLevel and SpellLevel 0 like Grasping Void, DmgClass magic, shadow school mask 32), the same shape as the root strike Grasping Void 993738 (Mechanic 7, no dispel type) with the snare mechanic; SpellMgr.cpp GetDiminishingReturnsGroupForSpell gives it DIMINISHING_NONE (its family 5 has no explicit group for it and the mechanic mask holds no charm/silence/sleep/root/stun, and the prove read 177 and 168 control resists of 4352 and 4259 and 4334 treatment resists of 17792: no group), so no diminishing group. Same engine formula as the root arm: p = 399/10000 = 0.0399 and the snare resist shares the roll: 0.0399 + 0.20. The tattoo's aura exists only after a real cast of 802630, which a learn does not give: the treatment strikes carry 802630 set on the caster (treatment_auras), the control strikes run before the learn without it.",
       "treatment_auras": [
         [
           802630,
@@ -22279,6 +22333,54 @@
       "void_on_cast_failure": true,
       "dummy_distance": 10,
       "spell": 653214,
+      "name": "Water Engraving (the drained mana is dealt as Frost damage)",
+      "variant": "frost_damage",
+      "label_suffix": "frost_damage",
+      "quote": "restoring the amount drained and dealing Frost damage based on how much mana was drained",
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712492,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 52,
+      "tolerance": 1,
+      "wait_ms": 3500,
+      "observe_source": "Same drain as restore_amount (653261 Effect[0] POWER_DRAIN, 2% of the caster's maximum mana 2625 = 52 drained from Twilight Cryomancer 26222 by one forced, landed Elemental Burst 802202); the drained mana is dealt back as Frost damage by the helper 712492 (repo scenario runemaster-water-engraving-frost-drain: damage over drained = 1.0 +- 0.001). The caster's spell_damage_total of 712492 on the dummy reads 0 before and the drained amount 52 after (tolerance 1); spell penetration 823764 and spell crit off 984954 held. The restore_amount entry reads the 52 drained."
+    },
+    {
+      "kind": "metric_delta",
+      "trigger_spell": 802202,
+      "target": "dummy",
+      "target_entry": 26222,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "forced_roll": 653216,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "dummy_distance": 10,
+      "spell": 653214,
       "name": "Water Engraving (the drain takes 2% of the caster's maximum mana from the target)",
       "variant": "drain_amount",
       "label_suffix": "drain_amount",
@@ -22346,10 +22448,10 @@
         "after_ms": 0
       },
       "before_expected": 6229,
-      "expected": 4364,
+      "expected": 4387,
       "tolerance": 0,
       "wait_ms": 2800,
-      "observe_source": "500639 Effect[0] aura 354 (BasePoints 49 + 1 = 50, $s1) with the helper 807818 (Effect[0] SPELL_EFFECT_POWER_DRAIN, MiscValue 0 mana); aura_ascension_damage_palm_sigil casts 807818 with base points 0 = 50% of the landed direct Magic damage (AscensionRunemasterSecondary.cpp Proc) on the target. The sigil is cast for real (setup cast, marker 808089 and penetration 823764 on the caster) in the after phase only; Elemental Burst 502838 then lands on Twilight Cryomancer 26222 (a creature, so no resilience term: Unit::GetCombatRatingReduction is 0 for a non-player target, M-6-3), whose mana is set to 6229 at each cast. Without the sigil the target keeps 6229. With it the target lost 1865 and 1867 in the two proving runs while the same hit took 3730 and 3735 health from the dummy (read on the dummy in the probe, ratio 0.5 to within the integer rounding of the drain), so after the hit the mana reads 6229 - 1865 = 4364. The hit varies by a die of about 5 points between casts (3730 and 3735 read, 3726 to 3740 allowed), so the drain reads 1863 to 1870 and the mana after it 4359 to 4366; the window to 4400 admits up to two 17 point regeneration ticks of the creature. A drain of 25% reads about 5297, of 100% about 2499: both outside.",
+      "observe_source": "500639 Effect[0] aura 354 (BasePoints 49 + 1 = 50, $s1) with the helper 807818 (Effect[0] SPELL_EFFECT_POWER_DRAIN, MiscValue 0 mana); aura_ascension_damage_palm_sigil casts 807818 with base points 0 = 50% of the landed direct Magic damage (AscensionRunemasterSecondary.cpp Proc: amount = damage x 50 / 100, integer) on the target. The sigil is cast for real (setup cast, marker 808089 and penetration 823764 on the caster) in the after phase only; Elemental Burst 502838 then lands on Twilight Cryomancer 26222 (a creature, so no resilience term: Unit::GetCombatRatingReduction is 0 for a non-player target, M-6-3), whose mana is set to 6229 at each cast. Without the sigil the target keeps 6229. WINDOW FROM THE DBC, not from a measured hit: Elemental Burst 502838 (Rank 12) Effect[0] SCHOOL_DAMAGE BasePoints 3310, DieSides 55, RealPointsPerLevel 2.7, BaseLevel = MaxLevel = SpellLevel = 80, so SpellEffectInfo::CalcValue adds the level term level x 2.7 with level clamped to 80 and then reduced by max(BaseLevel, SpellLevel) = 80: 0 for any caster level; the roll adds irand(1, 55): a base amount of 3311..3365. spell_bonus_data 502838 (rev_20260907_22_runemaster_glyphs.sql): direct_bonus 0.55, ap_bonus 0.05; the caster has attack power 239 (the harness base used by the Runemaster base-attack-power entries) and spell power 0 (no gear, no spell power fixture), so the coefficient terms add 0.05 x 239 = 11.95 and 0.55 x 0 = 0; the class tuning aura 887020 multiplies by 1.11 against creatures. The hit is floor((3311..3365 + 11.95) x 1.11) = 3688..3748 (crits off by 984954, spell penetration 823764, no resistance on this creature). The drain is half of it, rounded down: 1844..1874. After the hit the target's mana reads 6229 - drain + 0..2 regeneration ticks of 17 (the creature regenerates mana in combat, 17 per 2 s tick): [6229 - 1874, 6229 - 1844 + 34] = [4355, 4419]. A drain of 25% (about 930) reads about 5300 and of 100% (about 3720) about 2510: both outside; no drain reads 6229.",
       "setup_casts": [
         500639
       ],
@@ -22358,8 +22460,8 @@
       ],
       "setup_only_after": true,
       "setup_wait_ms": 1700,
-      "after_at_least": 4359,
-      "after_at_most": 4400
+      "after_at_least": 4355,
+      "after_at_most": 4419
     }
   ],
   "player_observations": [],
