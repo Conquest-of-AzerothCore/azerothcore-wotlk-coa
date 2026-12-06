@@ -26722,176 +26722,6 @@
       ]
     },
     {
-      "spell": 500249,
-      "name": "Hyperblast Barrage: the Sentry Turret echo echo_lands",
-      "kind": "metric_delta",
-      "variant": "echo_lands",
-      "label_suffix": "echo_lands",
-      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
-      "trigger_spell": 500249,
-      "learn": [
-        500249,
-        500549
-      ],
-      "target": "dummy",
-      "dummy_distance": 20,
-      "setup_casts": [
-        500239,
-        500549
-      ],
-      "setup_wait_ms": 2500,
-      "cast_in_before": false,
-      "cast_power": 1740,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_go_count",
-      "fields": {
-        "spell": 500579,
-        "entry": 50046
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
-      "tolerance": 0,
-      "wait_ms": 6000,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "setup_cast_targets": [
-        "caster",
-        "dummy"
-      ]
-    },
-    {
-      "spell": 500249,
-      "name": "Hyperblast Barrage: the Sentry Turret echo echo_not_yet",
-      "kind": "metric_delta",
-      "variant": "echo_not_yet",
-      "label_suffix": "echo_not_yet",
-      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
-      "trigger_spell": 500249,
-      "learn": [
-        500249,
-        500549
-      ],
-      "target": "dummy",
-      "dummy_distance": 20,
-      "setup_casts": [
-        500239,
-        500549
-      ],
-      "setup_wait_ms": 2500,
-      "cast_in_before": false,
-      "cast_power": 1740,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_go_count",
-      "fields": {
-        "spell": 500579,
-        "entry": 50046
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 2400,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "setup_cast_targets": [
-        "caster",
-        "dummy"
-      ]
-    },
-    {
-      "spell": 500249,
-      "name": "Hyperblast Barrage: the Sentry Turret echo echo_turret_control",
-      "kind": "metric_delta",
-      "variant": "echo_turret_control",
-      "label_suffix": "echo_turret_control",
-      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
-      "trigger_spell": 500249,
-      "learn": [
-        500249,
-        500549
-      ],
-      "target": "dummy",
-      "dummy_distance": 20,
-      "setup_casts": [
-        500239,
-        500549
-      ],
-      "setup_wait_ms": 2500,
-      "cast_in_before": false,
-      "cast_power": 1740,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "spell_go_count",
-      "fields": {
-        "spell": 706689,
-        "entry": 50046
-      },
-      "before_expected": 0,
-      "expected": 1,
-      "after_at_least": 1,
-      "tolerance": 0,
-      "wait_ms": 6000,
-      "expire_ms": 500,
-      "void_on_cast_failure": {
-        "except": [
-          [
-            707698,
-            27
-          ],
-          [
-            560790,
-            27
-          ]
-        ]
-      },
-      "setup_cast_targets": [
-        "caster",
-        "dummy"
-      ]
-    },
-    {
       "spell": 653273,
       "name": "Innate Brilliance (the next Scrap Shot drains the target's mana)",
       "kind": "metric_delta",
@@ -30764,6 +30594,675 @@
         "source": "tooltip ${$m1+0+$BH*0.385} of Emergency Heal 802691 (Effect[0] SPELL_EFFECT_HEAL, Nature, tooltip_readers BH school 3): 0.385 of the bonus healing, QA Test +1000 SP aura 10030 at 1000 (control) and 3000 (treatment); the per-hit difference is 0.385 x the read difference x 0.8 of the class tuning 887016, non-critical heals on a grouped ally at 50% health."
       },
       "expected_source": "tooltip ${$m1+0+$BH*0.385} of Emergency Heal 802691 (Effect[0] SPELL_EFFECT_HEAL, Nature, tooltip_readers BH school 3): 0.385 of the bonus healing, QA Test +1000 SP aura 10030 at 1000 (control) and 3000 (treatment); the per-hit difference is 0.385 x the read difference x 0.8 of the class tuning 887016, non-critical heals on a grouped ally at 50% health."
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_lands",
+      "kind": "metric_delta",
+      "variant": "echo_lands",
+      "label_suffix": "echo_lands",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 500579,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "observe_source": "Hyperblast Barrage 500249 (SpellFamilyFlags[2] 262144): after the Barrage hits, the owner script schedules 3000 ms and the Sentry Turret 50046 casts Hyperblast Barrage 500579 (AscensionTinkerAbilities.cpp:240-249, a code reading only); $707298d is the delay the tooltip names. The turret 500239 is summoned and the focus is set by a real Scrap Shot 500549 (a turret fires only at a hostile Tinker target). read 6000 ms after the cast: the turret has cast 500579 once.",
+      "setup_in_before": true,
+      "setup_only_before": true
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_not_yet",
+      "kind": "metric_delta",
+      "variant": "echo_not_yet",
+      "label_suffix": "echo_not_yet",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 500579,
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "observe_source": "Hyperblast Barrage 500249 (SpellFamilyFlags[2] 262144): after the Barrage hits, the owner script schedules 3000 ms and the Sentry Turret 50046 casts Hyperblast Barrage 500579 (AscensionTinkerAbilities.cpp:240-249, a code reading only); $707298d is the delay the tooltip names. The turret 500239 is summoned and the focus is set by a real Scrap Shot 500549 (a turret fires only at a hostile Tinker target). read 2400 ms after the cast: before the 3000 ms delay it has cast 500579 0 times.",
+      "setup_in_before": true,
+      "setup_only_before": true
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage: the Sentry Turret echo echo_turret_control",
+      "kind": "metric_delta",
+      "variant": "echo_turret_control",
+      "label_suffix": "echo_turret_control",
+      "quote": "After $707298d, your active Sentry Turret will also fire a Hyperblast Barrage.",
+      "trigger_spell": 500249,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "setup_casts": [
+        500239,
+        500549
+      ],
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "owned_creature_spell_cast_count",
+      "fields": {
+        "spell": 706689,
+        "entry": 50046
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "after_at_least": 2,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "observe_source": "Hyperblast Barrage 500249 (SpellFamilyFlags[2] 262144): after the Barrage hits, the owner script schedules 3000 ms and the Sentry Turret 50046 casts Hyperblast Barrage 500579 (AscensionTinkerAbilities.cpp:240-249, a code reading only); $707298d is the delay the tooltip names. The turret 500239 is summoned and the focus is set by a real Scrap Shot 500549 (a turret fires only at a hostile Tinker target). control: the same read of the turret own attack spell 706689, which it has cast once, so the count does read the owned turret casts.",
+      "setup_in_before": true,
+      "setup_only_before": true
+    },
+    {
+      "spell": 560750,
+      "name": "Build: Replenishment Beacon (the beacon charge pool is spent by three other beacons: the fourth cast is refused)",
+      "variant": "pool_block",
+      "gate_spell": 803802,
+      "learn": [
+        560750,
+        560754,
+        801801
+      ],
+      "setup_only_after": true,
+      "setup_casts": [
+        803802,
+        801801,
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "trigger_spell": 560750,
+      "target": "caster",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 560750
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "SpellCharges.dbc puts the beacons in Category 13: 3 charges, 15000 ms (SpellChargesCategory.dbc, Spell.dbc 4e4ed9ba). The after phase casts three other beacons [803802, 801801, 560754] (one charge each) and then 560750: refused (SPELL_FAILED_NOT_READY 67) for want of a charge in the shared pool; the control phase casts 560750 alone and it goes through (0).",
+      "quote": "@ext:Shares a cooldown with other Beacons:ext@",
+      "kind": "metric_delta",
+      "label_suffix": "pool_block"
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (the beacon charge pool is spent by three other beacons: the fourth cast is refused)",
+      "variant": "pool_block",
+      "gate_spell": 801801,
+      "learn": [
+        803802,
+        560750,
+        560754
+      ],
+      "setup_only_after": true,
+      "setup_casts": [
+        801801,
+        560750,
+        560754
+      ],
+      "setup_wait_ms": 1700,
+      "trigger_spell": 803802,
+      "target": "caster",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 803802
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "SpellCharges.dbc puts the beacons in Category 13: 3 charges, 15000 ms (SpellChargesCategory.dbc, Spell.dbc 4e4ed9ba). The after phase casts three other beacons [801801, 560750, 560754] (one charge each) and then 803802: refused (SPELL_FAILED_NOT_READY 67) for want of a charge in the shared pool; the control phase casts 803802 alone and it goes through (0).",
+      "quote": "@ext:Shares a cooldown with other Beacons:ext@",
+      "kind": "metric_delta",
+      "label_suffix": "pool_block"
+    },
+    {
+      "spell": 808008,
+      "kind": "metric_delta",
+      "quote": "and increases the damage and healing done by your summons by a percentage equal to 10% of your healing",
+      "trigger_spell": 502536,
+      "gate_spell": 560785,
+      "target": "ally",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 500481,
+        "spell": 808008,
+        "cumulative": true
+      },
+      "phase_auras": [
+        [
+          808008,
+          0,
+          "owned_ziggi",
+          "owned_ziggi"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 13500,
+      "expire_ms": 13500,
+      "void_on_cast_failure": true,
+      "bind_owned": {
+        "entry": 500481,
+        "as": "owned_ziggi",
+        "summon": 524840,
+        "summon_wait_ms": 7000
+      },
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": [
+          1,
+          10000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally2",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally3",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally4",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally5",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally6",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "aura_timeline": {
+        "aura": 808008,
+        "holder": "owned_ziggi",
+        "judge": "expiry",
+        "window": [
+          5700,
+          6300
+        ],
+        "source": "808008 DurationIndex 32 = 6000 ms = $808008d (SpellDuration.dbc, Spell.dbc 4e4ed9ba), G-19 band 5700..6300 ms (5%, excludes 5000 and 7000 ms); each 25% roll of an effective Med Pack tick makes ZIGGI-6K cast it on itself (AscensionTinkerEvents.cpp:194, 196): six Med Packs on six injured allies tick 36 times, no application at all is 0.75^36 = 3e-5 per run; the timeline stamps every application and the removal by expiry"
+      },
+      "name": "Graftbolts (808008 on ZIGGI-6K expires 6 sec after its last application)",
+      "variant": "graftbolts_lasts",
+      "label_suffix": "graftbolts_lasts",
+      "observe_source": "560785 learned between the phases. ZIGGI-6K 500481 (524840) is summoned before the first phase and bound as owned_ziggi; each phase clears 808008 on it and sets the six grouped allies to 1 of 10000 health; one Med Pack 502536 on each ally, 1600 ms apart. Control: no application (cleared). Treatment: the recorded removal by expiry lies 5700..6300 ms after the last application before it."
+    },
+    {
+      "spell": 707265,
+      "name": "Frozen Bomb Launcher (707266 on the dummy lasts 8 sec after the pacified Sentry Turret echo hit)",
+      "kind": "metric_delta",
+      "variant": "freeze_lasts",
+      "label_suffix": "freeze_lasts",
+      "quote": "Damage dealt by your Sentry Turrets will now slow enemy movement speed by $707266s1% for $707266d,",
+      "trigger_spell": 500549,
+      "gate_spell": 707265,
+      "learn": [
+        500249,
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": true,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 707266
+      },
+      "phase_auras": [
+        [
+          7056,
+          1,
+          "owned_turret",
+          "caster"
+        ],
+        [
+          707266,
+          0,
+          "dummy",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "owned_turret",
+          "owned_turret"
+        ]
+      ],
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 12500,
+      "expire_ms": 500,
+      "after_trigger_casts": [
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 500249,
+          "delay_ms": 3500,
+          "target": "dummy",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "aura_timeline": {
+        "aura": 707266,
+        "holder": "dummy",
+        "judge": "expiry",
+        "window": [
+          7600,
+          8400
+        ],
+        "source": "707266 DurationIndex 31 = 8000 ms = $707266d (SpellDuration.dbc, Spell.dbc 4e4ed9ba), G-19 band 7600..8400 ms (excludes 7000 and 9000 ms); every Sentry Turret damage event casts it on the target (AscensionTinkerEvents.cpp:56-57, no roll); the turret is pacified (Pacified 7056, which UpdateTurret obeys, AscensionTinkerSummons.cpp:473-476) so its only damage event is the Hyperblast echo 500579 that a Hyperblast Barrage 500249 makes it cast 3000 ms later (AscensionTinkerAbilities.cpp:240-249), and the timeline stamps that application and the removal by expiry"
+      },
+      "observe_source": "707265 learned between the phases; the Sentry Turret 50046 (500239) is summoned before the first phase, bound as owned_turret and pacified, so it shoots nothing by itself. A Scrap Shot 500549 at the dummy (it sets the turret focus) and then ten Hyperblast Barrages 500249 at the dummy, 3500 ms apart (cooldown and mana reset), in both phases; each makes the turret cast the echo 500579 after 3000 ms, and the turret cast of 707266 on the dummy lands about 3 times in 5 in earlier reads, so ten rolls leave 0.4^10 = 1e-4 per run with no application at all. The talent is the only contrast: without 707265 the control phase applies nothing. Control: no Barrage, no application. Treatment: the recorded removal by expiry lies 7600..8400 ms after the last application before it."
+    },
+    {
+      "spell": 801718,
+      "name": "Deploy Blast Mine (Remote Detonation blasts 8 of 9 enemies inside the 8 yd radius)",
+      "kind": "metric_delta",
+      "variant": "blast_cap",
+      "label_suffix": "blast_cap",
+      "quote": "When the mine is destroyed, or upon using Remote Detonation, up to $802336i nearby targets are blasted away and enemies take a minor amount of Fire damage.",
+      "trigger_spell": 801718,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "gate_spell": 801718,
+      "after_trigger_casts": [
+        {
+          "spell": 801798,
+          "delay_ms": 1700
+        }
+      ],
+      "area_dummies": [
+        2.0,
+        2.5,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5,
+        6.0
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802336,
+        "caster_entry": 50045,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "802336 MaxAffectedTargets 8 = $802336i (Spell.dbc 4e4ed9ba), Effect[0] radius index 14 = 8 yd: Deploy Blast Mine 801718 summons the Blast Mine 50045 (Effect[1]), Remote Detonation 801798 cast 1700 ms later makes the mine cast 802336 on the valid enemies within 8 yd, the nearest-list cut at 8 (AscensionTinkerSummons.cpp:415-427, a code reading only). Nine enemies stand within 6 yd of the mine on the caster line (the dummy at 3 yd and eight area dummies), all inside the radius: the summed 802336 damage events read 8, one target too many would read 9. Control: the before phase casts nothing (0)."
+    },
+    {
+      "spell": 801718,
+      "name": "Deploy Blast Mine (Remote Detonation blasts 7 of 7 enemies inside the 8 yd radius)",
+      "kind": "metric_delta",
+      "variant": "blast_below",
+      "label_suffix": "blast_below",
+      "quote": "When the mine is destroyed, or upon using Remote Detonation, up to $802336i nearby targets are blasted away and enemies take a minor amount of Fire damage.",
+      "trigger_spell": 801718,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "gate_spell": 801718,
+      "after_trigger_casts": [
+        {
+          "spell": 801798,
+          "delay_ms": 1700
+        }
+      ],
+      "area_dummies": [
+        2.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5
+      ],
+      "area_sum": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 802336,
+        "caster_entry": 50045,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "802336 MaxAffectedTargets 8 = $802336i (Spell.dbc 4e4ed9ba), Effect[0] radius index 14 = 8 yd: Deploy Blast Mine 801718 summons the Blast Mine 50045 (Effect[1]), Remote Detonation 801798 cast 1700 ms later makes the mine cast 802336 on the valid enemies within 8 yd, the nearest-list cut at 8 (AscensionTinkerSummons.cpp:415-427, a code reading only). Seven enemies inside the radius: the summed damage events read 7, all of them struck, so the cap of 8 is not what limits the nine-enemy arm. Control: the before phase casts nothing (0)."
+    },
+    {
+      "spell": 804707,
+      "name": "Build: Portable Sawmill (Refine Forestwood Plank 13977861 needs a sawmill: refused without, past the focus check with one)",
+      "variant": "sawmill_focus",
+      "gate_spell": 804707,
+      "learn": [
+        13977861,
+        804707
+      ],
+      "setup_only_after": true,
+      "setup_casts": [
+        804707
+      ],
+      "setup_wait_ms": 11000,
+      "trigger_spell": 13977861,
+      "target": "caster",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 13977861
+      },
+      "before_expected": 102,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "observe_source": "Refine Forestwood Plank 13977861 has RequiresSpellFocus 1653 (Spell.dbc 4e4ed9ba; Spell.cpp:8104-8110 checks a gameobject whose focus is 1653 within range) and one reagent stack of 2 items (8210210), 1500 ms cast time; the Portable Sawmill 804707 summons GO 2201005 (type 8, Data0 1653) at the caster (AscensionTinkerSummons.cpp:203-204). Control: without the sawmill the recipe is refused with SPELL_FAILED_REQUIRES_SPELL_FOCUS 102. The harness adds the 2 reagent items before each cast. After a real Portable Sawmill cast (10000 ms cast time, waited out) the same recipe is accepted (no failure, 0).",
+      "quote": "This object serves as a sawmill crafting station.",
+      "kind": "metric_delta",
+      "label_suffix": "sawmill_focus"
     }
   ],
   "player_observations": [],
