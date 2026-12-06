@@ -9101,6 +9101,227 @@
       },
       "void_on_cast_failure": true,
       "observe_source": "706672 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DURATION, BasePoints 999 + 1 = 1000 ms ($/1000;s1 = 1), class mask on Hurricane. Hurricane 645435 (DurationIndex 39 = 2000 ms, Effect[0] periodic dummy on the caster every 500 ms) cast at the dummy: gone at 2500 ms before the passive is learned (control read, 2000 ms duration), still present at 2500 ms after a real learn (3000 ms), gone again at about 3400 ms."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705577,
+      "name": "Freezing Codex 705577 (Ice Rune mana cost +50%)",
+      "variant": "ice_rune_cost",
+      "label_suffix": "ice_rune_cost",
+      "quote": "and increases the mana cost by $s3%",
+      "trigger_spell": 60229,
+      "gate_spell": 705577,
+      "target": "caster",
+      "metric": "spell_power_cost",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 177.6,
+      "expected": 266.4,
+      "expected_gain": 88.79999999999998,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705577 Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 14 (SPELLMOD_COST), BasePoints 49 + 1 = +50% ($s3), class mask SpellFamilyFlags[0] 2 on family 38. Ice Rune 524930 ManaCostPercentage 12 of the class base mana 1480 (base_mana, SpellInfo::CalcPowerCost) = 177.6, +50% of the cost = 18% = 266.4. The caster's use-time cost read (spell_power_cost) before and after a real learn of 705577."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705577,
+      "name": "Freezing Codex 705577 (Ice Rune range -10 yd)",
+      "variant": "ice_rune_range",
+      "label_suffix": "ice_rune_range",
+      "quote": "but reduces its range by $s2 yds.",
+      "trigger_spell": 60229,
+      "gate_spell": 705577,
+      "target": "caster",
+      "metric": "spell_max_range",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 20,
+      "expected": 10,
+      "expected_gain": -10,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705577 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 5 (SPELLMOD_RANGE), BasePoints -11 + 1 = -10 ($s2), class mask SpellFamilyFlags[0] 2 on family 38. Ice Rune 524930 RangeIndex 3 = 20 yd (SpellRange.dbc RangeMax 20): 20 yd before, 10 yd after a real learn of 705577 (spell_max_range, use-time read)."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 705577,
+      "name": "Freezing Codex 705577 (Ice Rune cooldown -20 sec)",
+      "variant": "ice_rune",
+      "label_suffix": "ice_rune",
+      "quote": "Reduces the cooldown of Ice Rune by $/1000;s1 sec",
+      "gated_spell": 524930,
+      "resource": "cooldown",
+      "reduction": 20000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "observe_source": "705577 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -20001 + 1 = -20000 ms ($/1000;s1 = 20), class mask SpellFamilyFlags[0] 2 on family 38. Ice Rune 524930 RecoveryTime 60000 ms: recast refused at 39 s and allowed after 40 s with the passive.",
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705592,
+      "name": "Frozen Earth 705592 (Ice Rune lasts 1 sec longer)",
+      "variant": "ice_rune_duration",
+      "label_suffix": "ice_rune_duration",
+      "quote": "Increases the duration of Ice Rune and the stun effect from Palm Sigil: Earth by $/1000;s1 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 705592,
+      "target": "caster",
+      "metric": "spell_duration_ms",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 4000,
+      "expected": 5000,
+      "expected_gain": 1000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705592 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 (SPELLMOD_DURATION), BasePoints 999 + 1 = 1000 ms ($s1 = 1 sec), class mask SpellFamilyFlags[0] 130 on family 38. Ice Rune 524930 DurationIndex 35 = 4000 ms (SpellDuration.dbc): 4000 before, 5000 after a real learn of 705592 (spell_duration_ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 802669,
+      "name": "Mind Over Matter 802669 (Ley Lock lasts 0.5 sec longer)",
+      "variant": "longer_lock",
+      "label_suffix": "longer_lock",
+      "quote": "Increases the duration of Ley Lock by $/1000;S1 sec.",
+      "trigger_spell": 60229,
+      "gate_spell": 802669,
+      "target": "caster",
+      "metric": "spell_duration_ms",
+      "fields": {
+        "spell": 800995
+      },
+      "before_expected": 2500,
+      "expected": 3000,
+      "expected_gain": 500,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "802669 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 1 (SPELLMOD_DURATION), BasePoints 499 + 1 = +500 ms, class mask SpellFamilyFlags[2] 524288 on family 38 (Ley Lock 800995, DurationIndex 66 = 2500 ms). Same read as Battle Engravings 706674 (-500): 2500 before, 3000 after a real learn."
+    },
+    {
+      "kind": "cost_gate",
+      "spell": 804531,
+      "name": "Master of Runes 804531 (Ice Rune cooldown -25%)",
+      "variant": "ice_rune",
+      "label_suffix": "ice_rune",
+      "quote": "Reduces the cooldown of your Rune spells by $s1%.",
+      "gated_spell": 524930,
+      "resource": "cooldown",
+      "reduction": 15000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "observe_source": "804531 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -26 + 1 = -25% ($s1), EffectSpellClassMask[0] words 16777216 and 33554432 on family 38 (Ice Rune SpellFamilyFlags[0] 16777218 contains 16777216). Ice Rune 524930 RecoveryTime 60000 ms goes to 45000 ms: recast refused at 44 s and allowed after 45 s.",
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Smolder critical damage +15%)",
+      "variant": "crit_smolder",
+      "label_suffix": "crit_smolder",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706670,
+      "target": "dummy",
+      "metric": "spell_critical_damage",
+      "fields": {
+        "spell": 502628,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2000,
+      "expected": 2150,
+      "expected_gain": 150,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 (bits 8, 9, 23) on family 38; Unit::SpellCriticalDamageBonus applies it to the crit bonus above the normal hit only (ApplySpellMod after the aura pool). Use-time read (spell_critical_damage, the engine's own SpellCriticalDamageBonus) of Smolder 502628 on the dummy before and after a real learn: the class reads 2000 before (a 1000 critical bonus; its source is not traced here, an observation), so +15% of the bonus is a gain of 150. Forced-crit hit_ratio arms counted no critical hit for Smolder (0 of 180 casts in p24), so the landed critical damage is not proven."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Hurricane strike critical damage +15%)",
+      "variant": "crit_hurricane",
+      "label_suffix": "crit_hurricane",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706670,
+      "target": "dummy",
+      "metric": "spell_critical_damage",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2000,
+      "expected": 2150,
+      "expected_gain": 150,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 (bits 8, 9, 23) on family 38; Unit::SpellCriticalDamageBonus applies it to the crit bonus above the normal hit only (ApplySpellMod after the aura pool). Use-time read (spell_critical_damage, the engine's own SpellCriticalDamageBonus) of Hurricane strike 645437 on the dummy before and after a real learn: the class reads 2000 before (a 1000 critical bonus; its source is not traced here, an observation), so +15% of the bonus is a gain of 150. Forced-crit hit_ratio arms counted no critical hit for Smolder (0 of 180 casts in p24), so the landed critical damage is not proven."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Hoarfrost critical damage +15%)",
+      "variant": "crit_hoarfrost",
+      "label_suffix": "crit_hoarfrost",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "trigger_spell": 60229,
+      "gate_spell": 706670,
+      "target": "dummy",
+      "metric": "spell_critical_damage",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 2000,
+      "expected": 2150,
+      "expected_gain": 150,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 (bits 8, 9, 23) on family 38; Unit::SpellCriticalDamageBonus applies it to the crit bonus above the normal hit only (ApplySpellMod after the aura pool). Use-time read (spell_critical_damage, the engine's own SpellCriticalDamageBonus) of Hoarfrost 572737 on the dummy before and after a real learn: the class reads 2000 before (a 1000 critical bonus; its source is not traced here, an observation), so +15% of the bonus is a gain of 150. Forced-crit hit_ratio arms counted no critical hit for Smolder (0 of 180 casts in p24), so the landed critical damage is not proven."
     }
   ],
   "player_observations": [],
