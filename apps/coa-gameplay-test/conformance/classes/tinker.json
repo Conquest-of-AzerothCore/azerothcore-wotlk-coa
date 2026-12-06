@@ -4412,6 +4412,257 @@
       "after_expiry_expected": 0,
       "void_on_cast_failure": true,
       "observe_source": "801718 DurationIndex 3 = 60000 ms ($d = 1 min) and Effect[1] summons creature 50045: no Blast Mine owned before the cast, one at 50 s, none 15 s later (65 s)."
+    },
+    {
+      "spell": 500239,
+      "name": "Build: Sentry Turret (lasts 5 min)",
+      "kind": "metric_delta",
+      "variant": "sentry_lasts",
+      "label_suffix": "sentry_lasts",
+      "quote": "Build a Sentry Turret for $d that shoots bullets at enemies,",
+      "trigger_spell": 500239,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50046
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 280000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 30000,
+      "after_expiry_expected": 0,
+      "observe_source": "500239 DurationIndex 5 = 300000 ms ($d = 5 min) and Effect[0] summons creature 50046: no Sentry Turret owned before the cast, one at 280 s, none 30 s later (310 s)."
+    },
+    {
+      "spell": 706904,
+      "name": "Build: Repulsion Unit (lasts 20 sec)",
+      "kind": "metric_delta",
+      "variant": "repulsion_lasts",
+      "label_suffix": "repulsion_lasts",
+      "quote": "Build a Repulsion Unit that periodically knocks nearby enemies back every 5 sec for $d.",
+      "trigger_spell": 706904,
+      "target": "caster",
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 500366
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 15000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 10000,
+      "after_expiry_expected": 0,
+      "observe_source": "706904 DurationIndex 18 = 20000 ms ($d) and Effect[0] summons creature 500366: no Repulsion Unit owned before the cast, one at 15 s, none 10 s later (25 s)."
+    },
+    {
+      "spell": 502564,
+      "name": "Sticky Bomb (sticks for 5 sec)",
+      "kind": "metric_delta",
+      "variant": "sticky_lasts",
+      "label_suffix": "sticky_lasts",
+      "quote": "Throw a bomb that sticks to the enemy for $d.",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 5,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 502564,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 4200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1600,
+      "after_expiry_expected": 0,
+      "observe_source": "502564 DurationIndex 28 = 5000 ms ($d = 5 sec): no Sticky Bomb aura on the dummy before the cast, one at 4.4 s, none 1.2 s later (5.6 s). Spell penetration 823764 so the binary spell is not resisted (M-2-1). Dummy 5 yd away so the throw lands at once (at 20 yd the aura appeared between 0.3 s and 3 s after the cast)."
+    },
+    {
+      "spell": 807197,
+      "name": "Discombobulate! (disorients for 4 sec)",
+      "kind": "metric_delta",
+      "variant": "disco_lasts",
+      "label_suffix": "disco_lasts",
+      "quote": "Discombobulate an enemy, disorienting them for $d.",
+      "trigger_spell": 807197,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 807197,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "807197 DurationIndex 35 = 4000 ms ($d = 4 sec), Effect[0] aura 5 MOD_CONFUSE: no aura on the dummy before the cast, one at 3.5 s, none 1 s later (4.5 s)."
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (charm lasts up to 5 min)",
+      "kind": "metric_delta",
+      "variant": "control_duration",
+      "label_suffix": "control_duration",
+      "quote": "forcing them to do your bidding for up to $d (8 sec vs players).",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 807846
+      },
+      "before_expected": 0,
+      "expected": 300000,
+      "tolerance": 2000,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 DurationIndex 5 = 300000 ms ($d = 5 min); the aura's remaining duration read 0.5 s after the cast must lie within 1.5 s of 300000 (remaining time, so it starts below the full duration). The 8 sec versus players half is not read (no player target). The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (short-circuit every 3 sec)",
+      "kind": "metric_delta",
+      "variant": "control_period",
+      "label_suffix": "control_period",
+      "quote": "will short-circuit over time, taking $s3% of its maximum health as Nature damage every $t3 sec.",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amplitude_ms",
+      "fields": {
+        "spell": 807846,
+        "effect": 2
+      },
+      "before_expected": 0,
+      "expected": 3000,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT EffectAmplitude 3000 ($t3 = 3 sec): the charm's third effect period on the dummy. The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (up to level 60)",
+      "kind": "metric_delta",
+      "variant": "control_level",
+      "label_suffix": "control_level",
+      "quote": "Control a Mechanical enemy up to level ${1*$PL},",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 807846,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 Effect[0] aura 6 MOD_CHARM, RealPointsPerLevel 1.0, BasePoints 0: the tooltip $PL is the caster's level 60, so the charm's amount on the level-60 dummy is read against 60. The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
+    },
+    {
+      "spell": 502564,
+      "name": "Sticky Bomb (remaining duration right after the cast)",
+      "kind": "metric_delta",
+      "variant": "sticky_remaining",
+      "label_suffix": "sticky_remaining",
+      "quote": "Throw a bomb that sticks to the enemy for $d.",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 5,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 502564,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 5000,
+      "tolerance": 700,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502564 DurationIndex 28 = 5000 ms ($d = 5 sec): the bomb aura's remaining duration read 0.3 s after the cast must lie within 0.5 s of 5000. Dummy 5 yd away so the throw lands at once (at 20 yd the aura appeared between 0.3 s and 3 s after the cast)."
     }
   ],
   "player_observations": [],
