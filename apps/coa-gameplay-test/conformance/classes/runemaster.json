@@ -9687,6 +9687,71 @@
       "observe_source": "573447 SpellCharges.dbc -> SpellChargesCategory 110 (MaxCharges 3, RecoveryTime 5000 ms; the tooltip text says '6 sec recharge', the DBC governs: text-align item, claim 246). Casts 573447 at t=0, 1600 and 3200 ms with reset_cooldown false (GCD 1500 ms) and a 4th cast at ~4800 ms (96% of 5000 ms): exactly 3 hits of 573447 land on the dummy 5 yd in front of the caster (control 0) and the 4th attempt fails NOT_READY (67). The recharge length itself is not judged here (fix-notes/runeblade-recharge-6s-vs-dbc-5s.md)."
     },
     {
+      "spell": 573447,
+      "name": "Runeblade (one charge back after the 5 sec recharge)",
+      "kind": "metric_delta",
+      "variant": "charges_after_recharge",
+      "label_suffix": "charges_after_recharge",
+      "quote": "5 sec recharge",
+      "trigger_spell": 573447,
+      "learn": [
+        573447
+      ],
+      "target": "dummy",
+      "dummy_distance": 5,
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 2200,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 573447
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "4th cast of 573447 at ~5400 ms (charges spent at 0/1600/3200 ms; the first charge is back at 5000 ms, SpellChargesCategory 110 RecoveryTime) succeeds: no cast failure (0)"
+          }
+        ]
+      },
+      "observe_source": "573447 SpellCharges.dbc -> SpellChargesCategory 110 (MaxCharges 3, RecoveryTime 5000 ms). The tooltip text said '6 sec recharge' and the server forced 6000 ms (AscensionClassMechanics.cpp ApplyClientSpellCharges, root 707141, added by #1498 from the text); owner card Q-rm-5 A (2026-12-06, rule DBC before tooltip text): recharge 5000 ms from the DBC and the text realigned to '5 sec recharge' (coa_client_spell_description, rev_20261206_04_runemaster_runeblade_recharge_text.sql). Casts 573447 at t=0, 1600 and 3200 ms with reset_cooldown false (GCD 1000 ms) and a 4th cast at ~5400 ms (108% of 5000 ms): 4 hits of 573447 land on the dummy 5 yd in front of the caster (control 0) and no cast fails (0). With the charges_before_recharge entry (4th cast at ~4800 ms refused NOT_READY, 3 hits) it brackets the recharge in (4.8, 5.4] s; the 6000 ms override read refused at 5.4 and 5.6 s (lot E p25 p26). The charge_recharge kind cannot time it: 3 charges and the over-cast at its 1500 ms interval (StartRecoveryTime 1000 + 500 margin) already reach the 4750 ms lower bound."
+    },
+    {
       "spell": 801086,
       "name": "Convergence (lasts 15 sec)",
       "kind": "metric_delta",

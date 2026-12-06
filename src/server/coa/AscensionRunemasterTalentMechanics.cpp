@@ -3,10 +3,12 @@
 #include "Log.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
 #include <vector>
 
 namespace
@@ -19,8 +21,14 @@ enum RunemasterTalentMechanicSpells : uint32
     SPELL_TURBULENT_SPIRAL = 707153,
     SPELL_GLYPHIC_DESTRUCTION = 800758,
     SPELL_RUNIC_OMEN = 520285,
-    SPELL_RUNIC_OMEN_EMPOWER = 705596
+    SPELL_RUNIC_OMEN_EMPOWER = 705596,
+    SPELL_EXPANSIVE_ENGRAVER = 807496,
+    SPELL_AIR_ENGRAVING = 653223,
+    SPELL_WEAPON_ENGRAVING_EARTH = 653272
 };
+
+constexpr uint32 EXPANSIVE_EARTH_PCT_PER_TARGET = 10;
+constexpr uint64 EXPANSIVE_EARTH_TARGET_CAP = 5;
 
 constexpr uint32 RUNEMASTER_SPELL_FAMILY = uint32(CLASS_SPIRIT_MAGE) + 6;
 
@@ -197,6 +205,27 @@ public:
     }
 };
 
+class runemaster_expansive_engraver_earth : public AllSpellScript
+{
+public:
+    runemaster_expansive_engraver_earth() : AllSpellScript("runemaster_expansive_engraver_earth",
+        {ALLSPELLHOOK_ON_CALCULATED_TARGET}) { }
+
+    void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
+    {
+        Unit* caster = spell->GetCaster();
+        if (spell->GetSpellInfo()->Id != SPELL_WEAPON_ENGRAVING_EARTH || !target || hit.damage <= 0 ||
+            !IsRunemaster(caster) || !caster->HasAura(SPELL_EXPANSIVE_ENGRAVER) ||
+            !caster->HasAura(SPELL_AIR_ENGRAVING))
+            return;
+        uint64 const order = spell->GetScriptValue(SPELL_EXPANSIVE_ENGRAVER) + 1;
+        spell->SetScriptValue(SPELL_EXPANSIVE_ENGRAVER, order);
+        uint32 const bonusPct = uint32(std::min(order, EXPANSIVE_EARTH_TARGET_CAP)) * EXPANSIVE_EARTH_PCT_PER_TARGET;
+        AddPct(hit.damage, bonusPct);
+        AddPct(hit.damageBeforeTakenMods, bonusPct);
+    }
+};
+
 class runemaster_glyphic_destruction_metadata : public GlobalScript
 {
 public:
@@ -235,4 +264,5 @@ void AddSC_AscensionRunemasterTalentMechanics()
     new runemaster_cinderstorm_runes_metadata();
     new runemaster_elements_heed_my_call_metadata();
     new runemaster_glyphic_destruction_metadata();
+    new runemaster_expansive_engraver_earth();
 }
