@@ -26016,6 +26016,178 @@
         "502564 script_hit 801009 explosion"
       ],
       "arithmetic": "designs-m6 table A, M-6-3: M-4-4: the C0 aura_amount read of the dummy carrier is replaced by the explosion script_hit, not a contradiction; behaviour label ok x2"
+    },
+    {
+      "label": "300877 effect_value e0 #0",
+      "checked_by": [
+        "300877 behaviour_metric_delta raid_crit"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "300877 effect_value 560788e0 #1",
+      "checked_by": [
+        "300877 behaviour_metric_delta field_medic_crit"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "520686 effect_value e1 #1",
+      "checked_by": [
+        "520686 behaviour_hit_ratio combustion_crit_damage"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "560735 effect_value e1 #1",
+      "checked_by": [
+        "560735 behaviour_hit_ratio technician_crit_heal"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "560789 effect_value e0 #0",
+      "checked_by": [
+        "560789 behaviour_metric_delta melee_crit",
+        "560789 behaviour_metric_delta summon_crit"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "561341 effect_value e1 #1",
+      "checked_by": [
+        "561341 behaviour_hit_ratio technician_crit_heal"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "704107 effect_value 653254e1 #0",
+      "checked_by": [
+        "653254 behaviour_metric_delta concussion_stats",
+        "653254 behaviour_metric_delta concussion_nocrit",
+        "653254 behaviour_metric_delta concussion_lasts"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "704107 spell_duration 653254 #1",
+      "checked_by": [
+        "653254 behaviour_metric_delta concussion_stats",
+        "653254 behaviour_metric_delta concussion_nocrit",
+        "653254 behaviour_metric_delta concussion_lasts"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705788 effect_value e0 #0",
+      "checked_by": [
+        "705788 behaviour_hit_ratio combustion_crit_damage"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705802 effect_value e1 #1",
+      "checked_by": [
+        "705802 behaviour_metric_delta rating_8",
+        "705802 behaviour_metric_delta rating_10"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705831 effect_value 503535e0 #0",
+      "checked_by": [
+        "705831 behaviour_hit_ratio mechaplating_taken",
+        "705831 behaviour_metric_delta mechaplating_lasts"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705831 spell_duration 503535 #1",
+      "checked_by": [
+        "705831 behaviour_hit_ratio mechaplating_taken",
+        "705831 behaviour_metric_delta mechaplating_lasts"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "706379 effect_value 503906e0 #0",
+      "checked_by": [
+        "706379 behaviour_metric_delta crit_mana",
+        "706379 behaviour_metric_delta crit_mana_rl"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707246 effect_value e0 #0",
+      "checked_by": [
+        "707246 behaviour_metric_delta rocket_crit"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707253 effect_value e0 #0",
+      "checked_by": [
+        "707253 behaviour_hit_ratio rocket_crit_damage"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "802963 effect_value e0 #0",
+      "checked_by": [
+        "802963 behaviour_metric_delta bomb_toss_crit",
+        "802963 behaviour_metric_delta firepot_crit"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805303 effect_value e0 #0",
+      "checked_by": [
+        "805303 behaviour_metric_delta eheal_crit",
+        "805303 behaviour_metric_delta medpack_crit"
+      ],
+      "arithmetic": "lot L-CRT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "573268 effect_value e0 #0",
+      "checked_by": [
+        "573268 script_hit 500220 hit"
+      ],
+      "arithmetic": "lot L-AMT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "806627 effect_value 806628e0 #0",
+      "checked_by": [
+        "806627 behaviour_metric_delta shield_absorb"
+      ],
+      "arithmetic": "lot L-AMT: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "300636 effect_value 802477e0 #0",
+      "checked_by": [
+        "300636 script_hit 802477 hit"
+      ],
+      "arithmetic": "lot L-AMT: the clause value is read by the entries checked_by, tolerated x2 (within 1 point of the DBC arithmetic, round-off) in the final prove"
+    },
+    {
+      "label": "500239 effect_value 706689e0 #1",
+      "checked_by": [
+        "500239 script_hit 706689 hit"
+      ],
+      "arithmetic": "lot L-AMT: the clause value is read by the entries checked_by, tolerated x2 (within 1 point of the DBC arithmetic, round-off) in the final prove"
+    },
+    {
+      "label": "803444 effect_value e0 #0",
+      "checked_by": [
+        "803444 script_hit 801388 hit"
+      ],
+      "arithmetic": "lot L-AMT: the clause value is read by the entries checked_by, tolerated x2 (within 1 point of the DBC arithmetic, round-off) in the final prove"
+    },
+    {
+      "label": "802052 effect_value 801982e0 #1",
+      "checked_by": [
+        "802052 script_hit 801982 hit"
+      ],
+      "arithmetic": "lot L-AMT: the clause value is read by the entries checked_by, tolerated x2 (within 1 point of the DBC arithmetic, round-off) in the final prove"
     }
   ],
   "weapon_school_hits": [

@@ -208,9 +208,12 @@
     "spell": 300636,
     "clause": "Heavy Spider Bombs move slowly, and deal ${$802477m1+$802477ppl1+$RAP*.55} Fire damage when they reach their target",
     "labels": [
-      "300636 effect_value 802477e0 #0"
+      "300636 script_hit 802477 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 300636,
@@ -236,9 +239,12 @@
     "spell": 300877,
     "clause": "Increases critical strike chance of all party and raid members by $s1%.",
     "labels": [
-      "300877 effect_value e0 #0"
+      "300877 behaviour_metric_delta raid_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b10"
   },
   {
     "spell": 300877,
@@ -255,9 +261,12 @@
     "spell": 300877,
     "clause": "In addition, not critically healing now increases your critical strike chance by $560788s1%,",
     "labels": [
-      "300877 effect_value 560788e0 #1"
+      "300877 behaviour_metric_delta field_medic_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b10"
   },
   {
     "spell": 300877,
@@ -350,9 +359,12 @@
     "spell": 573268,
     "clause": "Fire a powerful rocket at an enemy that deals ${$m1+0+$RAP*0.35+$spfi*.8} Fire damage.",
     "labels": [
-      "573268 effect_value e0 #0"
+      "573268 script_hit 500220 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 500236,
@@ -399,9 +411,12 @@
     "spell": 500239,
     "clause": "dealing ${$706689m1*$<scalingbp>+$AP*0.07} Physical damage.",
     "labels": [
-      "500239 effect_value 706689e0 #1"
+      "500239 script_hit 706689 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 500239,
@@ -1154,9 +1169,12 @@
     "spell": 520686,
     "clause": "and $s2% increased critical damage.",
     "labels": [
-      "520686 effect_value e1 #1"
+      "520686 behaviour_hit_ratio combustion_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b11"
   },
   {
     "spell": 520809,
@@ -1426,9 +1444,12 @@
     "spell": 560735,
     "clause": "and increases your critical healing by $s2%.",
     "labels": [
-      "560735 effect_value e1 #1"
+      "560735 behaviour_hit_ratio technician_crit_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b11"
   },
   {
     "spell": 560742,
@@ -1676,9 +1697,13 @@
     "spell": 560789,
     "clause": "Increases your and your summons critical strike chance by $s1%.",
     "labels": [
-      "560789 effect_value e0 #0"
+      "560789 behaviour_metric_delta melee_crit",
+      "560789 behaviour_metric_delta summon_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 560791,
@@ -1703,9 +1728,12 @@
     "spell": 561341,
     "clause": "and increases your critical healing by $s2%.",
     "labels": [
-      "561341 effect_value e1 #1"
+      "561341 behaviour_hit_ratio technician_crit_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b11"
   },
   {
     "spell": 572367,
@@ -2370,10 +2398,14 @@
     "spell": 704107,
     "clause": "Your target is unable to critically strike and their total primary attributes are reduced by $s2% for $d.",
     "labels": [
-      "704107 effect_value 653254e1 #0",
-      "704107 spell_duration 653254 #1"
+      "653254 behaviour_metric_delta concussion_stats",
+      "653254 behaviour_metric_delta concussion_nocrit",
+      "653254 behaviour_metric_delta concussion_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b4"
   },
   {
     "spell": 704111,
@@ -2492,9 +2524,12 @@
     "spell": 705788,
     "clause": "Increases the critical damage of your Mechsuit abilities by $s1%.",
     "labels": [
-      "705788 effect_value e0 #0"
+      "705788 behaviour_hit_ratio combustion_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b11"
   },
   {
     "spell": 705789,
@@ -2578,9 +2613,13 @@
     "spell": 705802,
     "clause": "and your critical strike rating by $s2% of your Intellect.",
     "labels": [
-      "705802 effect_value e1 #1"
+      "705802 behaviour_metric_delta rating_8",
+      "705802 behaviour_metric_delta rating_10"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 705803,
@@ -2796,10 +2835,13 @@
     "spell": 705831,
     "clause": "Whenever your summons critically strike, reduce your and your pet's damage taken by $503535s1% for $503535d,",
     "labels": [
-      "705831 effect_value 503535e0 #0",
-      "705831 spell_duration 503535 #1"
+      "705831 behaviour_hit_ratio mechaplating_taken",
+      "705831 behaviour_metric_delta mechaplating_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b3"
   },
   {
     "spell": 705831,
@@ -2843,9 +2885,13 @@
     "spell": 706379,
     "clause": "Direct harmful ability critical strikes from you or your summons now restores $503906s1% of your maximum mana.",
     "labels": [
-      "706379 effect_value 503906e0 #0"
+      "706379 behaviour_metric_delta crit_mana",
+      "706379 behaviour_metric_delta crit_mana_rl"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b12"
   },
   {
     "spell": 706632,
@@ -3117,9 +3163,12 @@
     "spell": 707246,
     "clause": "Sparked and Ready now also increases the critical strike chance of Rocket Launcher by $s1%.",
     "labels": [
-      "707246 effect_value e0 #0"
+      "707246 behaviour_metric_delta rocket_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 707249,
@@ -3150,9 +3199,12 @@
     "spell": 707253,
     "clause": "Increases the critical damage of Rocket Launcher by $s1%.",
     "labels": [
-      "707253 effect_value e0 #0"
+      "707253 behaviour_hit_ratio rocket_crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b11"
   },
   {
     "spell": 707254,
@@ -3634,9 +3686,14 @@
     "spell": 547209,
     "clause": "Lob a bomb at an enemy, dealing ${$m1+0+$RAP*.3+$spfi*.5} Fire damage",
     "labels": [
-      "547209 effect_value e0 #0"
+      "547209 effect_value e0 #0",
+      "547209 behaviour_hit_ratio ap_slope",
+      "547209 behaviour_hit_ratio sp_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 547209,
@@ -3666,9 +3723,12 @@
     "spell": 803444,
     "clause": "Launch a massive ball of fire at an enemy that also damages nearby enemies, dealing ${$m1+0+$RAP*.2} Fire damage.",
     "labels": [
-      "803444 effect_value e0 #0"
+      "803444 script_hit 801388 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 803444,
@@ -4071,9 +4131,12 @@
     "spell": 802052,
     "clause": "that will immediately run towards your target and detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage.",
     "labels": [
-      "802052 effect_value 801982e0 #1"
+      "802052 script_hit 801982 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 802052,
@@ -4138,9 +4201,13 @@
     "spell": 802963,
     "clause": "Increases the critical strike chance of Bomb Toss and Firepot Drone by $s1%.",
     "labels": [
-      "802963 effect_value e0 #0"
+      "802963 behaviour_metric_delta bomb_toss_crit",
+      "802963 behaviour_metric_delta firepot_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 803074,
@@ -4346,9 +4413,13 @@
     "spell": 805303,
     "clause": "Increases the critical strike chance of Emergency Heal by $s1% and allows the periodic healing done by Med Pack to critically strike.",
     "labels": [
-      "805303 effect_value e0 #0"
+      "805303 behaviour_metric_delta eheal_crit",
+      "805303 behaviour_metric_delta medpack_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1"
   },
   {
     "spell": 805305,
@@ -4623,9 +4694,12 @@
     "spell": 806627,
     "clause": "Your critical strikes now grant you a shield that absorbs ${$806628m1+$806628ppl1+$AP*.15+$SP*.6} damage.",
     "labels": [
-      "806627 effect_value 806628e0 #0"
+      "806627 behaviour_metric_delta shield_absorb"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 806627,
