@@ -6315,6 +6315,23 @@
       "observe_source": "705810 tooltip: Rocket Boots 500241 has 3 native charges; both phases cast it once (2 left) at 36% health (3600 of 10000). The treatment, with 705810 learned, is struck for 1100 (Light of the Naaru 41394, 1099+1) so health falls to 2500, below 35%, and the charges read 3; the control is not struck and reads 2."
     },
     {
+      "spell": 705810,
+      "kind": "internal_cooldown_gate",
+      "variant": "icd",
+      "label_suffix": "icd",
+      "name": "Backup Fuel (once every 3 min)",
+      "quote": "Can occur only once every 3 min.",
+      "trigger_spell": 32247,
+      "trigger_actor": "striker",
+      "striker_entry": 36,
+      "observe_spell": 570189,
+      "internal_cooldown_ms": 180000,
+      "closed_gap_ms": 171000,
+      "target": null,
+      "caster_health_pct": 36,
+      "observe_source": "Backup Fuel 705810: the Check case is IsAlive && HealthBelowPct(35) && health + damage >= 35% of maximum && Chance(player,705810,180000) (AscensionTinkerEvents.cpp:108-111): ProcChance 100 and a 180000 ms per-player timer (AscensionTinker.cpp:210-218); the Proc case casts 570189 on the caster (AscensionTinkerEvents.cpp:189). Before each attempt the caster is set to 3600 of 10000 health (36%), then a passive striker (entry 36) casts 32247 at it (a flat 1000 physical SPELL_ATTR3_ALWAYS_HIT hit, the Templar 705306 striker), which takes it below 35%. Attempts 171000 ms (95%, G-19) then 9500 ms apart: the 570189 casts read +0 then +1."
+    },
+    {
       "spell": 707104,
       "kind": "metric_delta",
       "trigger_spell": 707104,
