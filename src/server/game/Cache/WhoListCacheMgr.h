@@ -26,7 +26,8 @@ class WhoListPlayerInfo
 {
 public:
     WhoListPlayerInfo(ObjectGuid guid, TeamId team, AccountTypes security, uint8 level, uint8 clss, uint8 race, uint32 zoneid, uint8 gender, bool visible, std::wstring const& widePlayerName,
-        std::wstring const& wideGuildName, std::string const& playerName, std::string const& guildName) :
+        std::wstring const& wideGuildName, std::string const& playerName, std::string const& guildName, bool highRisk,
+        bool mercenary) :
         _guid(guid),
         _team(team),
         _security(security),
@@ -39,7 +40,9 @@ public:
         _widePlayerName(widePlayerName),
         _wideGuildName(wideGuildName),
         _playerName(playerName),
-        _guildName(guildName) { }
+        _guildName(guildName),
+        _highRisk(highRisk),
+        _mercenary(mercenary) { }
 
     ObjectGuid GetGuid() const { return _guid; }
     TeamId GetTeamId() const { return _team; }
@@ -54,6 +57,8 @@ public:
     std::wstring const& GetWideGuildName() const { return _wideGuildName; }
     std::string const& GetPlayerName() const { return _playerName; }
     std::string const& GetGuildName() const { return _guildName; }
+    bool IsHighRisk() const { return _highRisk; }
+    bool IsMercenary() const { return _mercenary; }
 
 private:
     ObjectGuid _guid;
@@ -69,6 +74,8 @@ private:
     std::wstring _wideGuildName;
     std::string _playerName;
     std::string _guildName;
+    bool _highRisk;
+    bool _mercenary;
 };
 
 using WhoListInfoVector = std::vector<WhoListPlayerInfo>;

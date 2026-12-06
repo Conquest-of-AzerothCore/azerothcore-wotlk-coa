@@ -16,6 +16,7 @@
  */
 
 #include "AccountMgr.h"
+#include "AscensionPresencePrivacy.h"
 #include "Language.h"
 #include "RBAC.h"
 #include "Log.h"
@@ -86,7 +87,11 @@ void WorldSession::HandleAddFriendOpcode(WorldPacket& recv_data)
                 else
                     friendResult = FRIEND_ADDED_OFFLINE;
                 if (GetPlayer()->GetSocial()->AddToSocialList(friendGuid, SOCIAL_FLAG_FRIEND))
+                {
                     GetPlayer()->GetSocial()->SetFriendNote(friendGuid, friendNote);
+                    if (friendResult == FRIEND_ADDED_ONLINE && !PresencePrivacy::CanSee(GetPlayer(), pFriend))
+                        friendResult = FRIEND_ADDED_OFFLINE;
+                }
                 else
                 friendResult = FRIEND_LIST_FULL;
             }

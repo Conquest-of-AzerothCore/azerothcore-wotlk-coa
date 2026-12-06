@@ -16,6 +16,7 @@
  */
 
 #include "AccountMgr.h"
+#include "AscensionPresencePrivacy.h"
 #include "BattlefieldMgr.h"
 #include "RBAC.h"
 #include "Battleground.h"
@@ -418,6 +419,14 @@ void WorldSession::HandleWhoOpcode(WorldPacket& recvData)
             (AccountMgr::IsPlayerAccount(_player->GetSession()->GetSecurity()) || target.GetSecurity() > _player->GetSession()->GetSecurity()))
         {
             continue;
+        }
+
+        if (_player->GetGUID() != target.GetGuid() && !IsGMAccount() &&
+            PresencePrivacy::Hidden(target.GetTeamId() == team, target.IsHighRisk(), target.IsMercenary()))
+        {
+            Player* hidden = ObjectAccessor::FindConnectedPlayer(target.GetGuid());
+            if (!hidden || !PresencePrivacy::MutualFriends(_player, hidden))
+                continue;
         }
 
         // check if target's level is in level range

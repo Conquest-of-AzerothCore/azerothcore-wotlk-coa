@@ -27,6 +27,7 @@
 #include "WorldPacket.h"
 #include "WorldSession.h"
 #include "AccountFriends.h"
+#include "AscensionPresencePrivacy.h"
 
 PlayerSocial::PlayerSocial(): m_playerGUID() { }
 
@@ -270,7 +271,7 @@ void SocialMgr::GetFriendInfo(Player* player, ObjectGuid const& friendGUID, Frie
         !player->GetSession()->HasPermission(rbac::RBAC_PERM_TWO_SIDE_WHO_LIST))
         return;
 
-    if (pFriend->IsVisibleGloballyFor(player))
+    if (pFriend->IsVisibleGloballyFor(player) && PresencePrivacy::CanSee(player, pFriend))
     {
         friendInfo.Status = FRIEND_STATUS_ONLINE;
         if (pFriend->isAFK())
@@ -375,7 +376,7 @@ void SocialMgr::BroadcastToFriendListers(Player* player, WorldPacket* packet)
                 !session->HasPermission(rbac::RBAC_PERM_TWO_SIDE_WHO_LIST))
                 continue;
 
-            if (player->IsVisibleGloballyFor(pFriend))
+            if (player->IsVisibleGloballyFor(pFriend) && PresencePrivacy::CanSee(pFriend, player))
                 pFriend->SendDirectMessage(packet);
         }
     }

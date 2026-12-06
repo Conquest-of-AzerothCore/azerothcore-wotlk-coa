@@ -179,7 +179,8 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'spellbook_cues_in_last_buy', 'spellbook_last_buy_cued',
     'spellbook_silent_buys', 'spellbook_multi_announced_buys',
     'cast_speed_multiplier', 'spell_crit_chance', 'spell_power_cost', 'skill_line_for_spell', 'spell_damage_done', 'melee_damage_done',
-    'who_count', 'who_class', 'player_name', 'name_lookup', 'loot_count', 'loot_entry', 'loot_received',
+    'who_count', 'who_class', 'friend_status', 'friend_area',
+    'player_name', 'name_lookup', 'loot_count', 'loot_entry', 'loot_received',
     'loot_offered_item_count', 'loot_gold', 'loot_bloodforged', 'loot_required_level', 'loot_item_level', 'loot_base_entry', 'loot_item_armor',
     'carried_item_level', 'carried_item_required_level', 'carried_item_armor', 'carried_item_scaling_level',
     'carried_item_stat',
@@ -391,6 +392,7 @@ ACTIONS = {
     'encounter_start': ({'actor', 'boss_entry'}, {'actor', 'boss_entry', 'radius'}),
     'leave_group': ({'actor'}, {'actor'}),
     'ignore': ({'actor', 'target'}, {'actor', 'target'}),
+    'befriend': ({'actor', 'target'}, {'actor', 'target'}),
     'die': ({'actor'}, {'actor', 'revived', 'pet'}),
     'release_spirit': ({'actor'}, {'actor', 'refused'}),
     'cast_charm': ({'actor', 'spell'}, {'actor', 'spell', 'target', 'pet', 'destination', 'destination_unit'}),
@@ -1081,9 +1083,9 @@ def validate(scenario, clock=REAL_CLOCK):
             if 'master_looter' in step:
                 require('loot_method' in step and step['master_looter'] in player_ids,
                         f'{where}: master looter needs a loot method and a player')
-        if action == 'ignore':
+        if action in {'ignore', 'befriend'}:
             require(step['target'] in player_ids and step['target'] != step['actor'],
-                    f'{where}: ignore needs another player')
+                    f'{where}: {action} needs another player')
         if action == 'loot_roll':
             number(step['vote'], f'{where}.vote', 0, 3, True)
         if action == 'master_loot_give':
@@ -1802,6 +1804,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('title' in step, f'{where}: metric needs title')
             if metric == 'who_class':
                 require(step.get('target') in player_ids, f'{where}: Who class metric needs a target player')
+            if metric in {'friend_status', 'friend_area'}:
+                require(step.get('target') in player_ids and step['target'] != step.get('actor'),
+                        f'{where}: friend metric needs another target player')
             if metric in {'controlled_aura_count', 'controlled_aura_min_damage', 'controlled_aura_max_damage'}:
                 require('spell' in step, f'{where}: metric needs the aura spell')
             if metric == 'owned_creature_count':
@@ -2014,7 +2019,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'spellbook_cues_in_last_buy', 'spellbook_last_buy_cued',
                           'cast_speed_multiplier', 'spell_crit_chance', 'spell_power_cost', 'skill_line_for_spell',
                           'spell_damage_done', 'melee_damage_done',
-                          'who_count', 'who_class',
+                          'who_count', 'who_class', 'friend_status', 'friend_area',
                           'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_received',
                           'loot_offered_item_count', 'quest_rewarded', 'has_achievement',
                           'loot_base_entry', 'loot_item_armor',
