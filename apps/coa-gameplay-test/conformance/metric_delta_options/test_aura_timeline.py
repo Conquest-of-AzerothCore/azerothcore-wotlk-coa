@@ -33,6 +33,9 @@ def z15_entry(timeline: dict, **changes) -> dict:
 CAP = {'aura': STACKS, 'holder': 'owned_turret', 'judge': 'cap', 'cap': 5, 'source': 'StackAmount 5'}
 EXPIRY = {'aura': STACKS, 'holder': 'owned_turret', 'judge': 'expiry', 'window': [7600, 8400],
           'stop_aura': PACIFIED, 'source': 'DurationIndex 31 = 8000 ms'}
+SCRAP = 801816
+GAIN = {'aura': SCRAP, 'holder': 'caster', 'judge': 'gain', 'amount': 5, 'ignore_steps': [-1],
+        'source': '707579 MiscValue 5'}
 
 
 @dataclass(frozen=True)
@@ -49,6 +52,15 @@ def applied(at: int, stacks: int, target: str = 'owned_turret', spell: int = STA
 def removed(at: int, mode: int = aura_timeline.AURA_REMOVE_BY_EXPIRE) -> dict:
     return {'at_ms': str(at), 'event': 'aura_removed', 'source_entry': '0', 'spell': str(STACKS),
             'target': 'owned_turret', 'value': str(mode)}
+
+
+def stacked(at: int, previous: int, stacks: int, target: str = 'caster', spell: int = SCRAP) -> dict:
+    return {'at_ms': str(at), 'event': 'aura_stack', 'source_entry': '0', 'spell': str(spell), 'target': target,
+            'value': str(stacks), 'previous': str(previous)}
+
+
+def drained(start: int, ticks: int, at: int = 0) -> list[dict]:
+    return [stacked(at + 200 * tick, start - tick + 1, start - tick) for tick in range(1, ticks + 1)]
 
 
 def judged(timeline: dict, events: list[dict], status: str = 'ok') -> FakeVerdict:
@@ -102,6 +114,24 @@ class AuraTimelineScenarioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_class_file(TINKER), without)
 
+    def test_the_gain_judge_opens_after_the_phase_auras_and_states_its_steps(self):
+        entry = z15_entry(GAIN, measure_actor='caster', metric='spell_cast_count', fields={'spell': 707579},
+                          phase_auras=[[STACKS, 0, 'owned_turret', 'caster'], [SCRAP, 80, 'caster', 'caster']])
+        scenario, [expectation] = behaviour_scenario(load_class_file(TINKER), entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        opening = next(index for index, step in enumerate(steps) if step['action'] == 'encounter_start')
+        self.assertEqual(steps[opening - 1], {'action': 'set_aura', 'actor': 'caster', 'spell': SCRAP, 'stacks': 80})
+        self.assertEqual(expectation.model[aura_timeline.NAME],
+                         {'aura': SCRAP, 'holder': 'caster', 'judge': 'gain', 'amount': 5, 'ignore_steps': [-1],
+                          'source': '707579 MiscValue 5'})
+        self.assertIn('every step other than the ignored ones (-1) is exactly +5', scenario['contract'])
+
+    def test_the_cap_model_keeps_its_keys(self):
+        _, [expectation] = behaviour_scenario(load_class_file(TINKER), z15_entry(CAP))
+        self.assertEqual(set(expectation.model[aura_timeline.NAME]),
+                         {'aura', 'holder', 'judge', 'cap', 'window', 'source'})
+
     def test_another_dummy_entry_is_refused(self):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_class_file(TINKER), z15_entry(CAP, target_entry=6))
@@ -112,9 +142,19 @@ class AuraTimelineParseTests(unittest.TestCase):
         for raw in ({**CAP, 'cap': 1}, {**CAP, 'window': [1, 2]}, {**CAP, 'judge': 'other'},
                     {**EXPIRY, 'window': [8400, 7600]}, {**EXPIRY, 'cap': 5}, {**CAP, 'stop_aura': PACIFIED},
                     {**EXPIRY, 'stop_aura': 0}, {**CAP, 'source': ' '}, {**CAP, 'extra': 1},
-                    {key: value for key, value in CAP.items() if key != 'holder'}):
+                    {key: value for key, value in CAP.items() if key != 'holder'},
+                    {**GAIN, 'amount': 0}, {**GAIN, 'amount': True}, {**GAIN, 'amount': '5'},
+                    {key: value for key, value in GAIN.items() if key != 'amount'}, {**GAIN, 'ignore_steps': [0]},
+                    {**GAIN, 'ignore_steps': [5]}, {**GAIN, 'ignore_steps': [-1, -1]},
+                    {**GAIN, 'ignore_steps': -1}, {**GAIN, 'cap': 5}, {**GAIN, 'window': [1, 2]},
+                    {**GAIN, 'stop_aura': PACIFIED}, {**CAP, 'amount': 5}, {**EXPIRY, 'ignore_steps': [-1]}):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 aura_timeline.parse(raw)
+
+    def test_the_gain_judge_without_ignored_steps(self):
+        self.assertEqual(aura_timeline.parse({**GAIN, 'ignore_steps': []}).ignore_steps, ())
+        without = {key: value for key, value in GAIN.items() if key != 'ignore_steps'}
+        self.assertEqual(aura_timeline.parse(without).amount, 5)
 
 
 class AuraTimelineVerdictTests(unittest.TestCase):
@@ -150,6 +190,32 @@ class AuraTimelineVerdictTests(unittest.TestCase):
         for events in ([applied(1000, 1)], [applied(1000, 1), removed(9000, mode=1)], [removed(9000)]):
             with self.subTest(events=events):
                 self.assertEqual(judged(EXPIRY, events).status, 'unmeasured')
+
+    def test_seeded_grants_of_exactly_the_amount_between_drain_ticks_are_ok(self):
+        events = drained(80, 10) + [stacked(2100, 70, 75)] + drained(75, 10, at=2100) + [stacked(4200, 65, 70)]
+        verdict = judged(GAIN, events)
+        self.assertEqual(verdict.status, 'ok')
+        self.assertIn('22 stack steps, 20 ignored (-1), 2 judged against +5', verdict.explanation)
+
+    def test_mutant_grant_of_another_amount_alerts(self):
+        for step in (4, 6, 10, 3):
+            with self.subTest(step=step):
+                events = drained(80, 3) + [stacked(700, 77, 77 + step)] + [stacked(900, 70, 75)]
+                verdict = judged(GAIN, events)
+                self.assertEqual(verdict.status, 'alert')
+                self.assertIn(f'steps {step:+d} differ from +5', verdict.explanation)
+
+    def test_mutant_drain_of_another_size_alerts(self):
+        self.assertEqual(judged(GAIN, [stacked(200, 80, 78), stacked(400, 78, 83)]).status, 'alert')
+
+    def test_drain_only_or_other_units_and_auras_are_unmeasured(self):
+        for events in (drained(80, 20), [], [stacked(100, 70, 75, target='dummy'), stacked(200, 70, 75, spell=1)],
+                       [stacked(100, 70, 70)]):
+            with self.subTest(events=len(events)):
+                self.assertEqual(judged(GAIN, events).status, 'unmeasured')
+
+    def test_application_and_removal_events_are_not_steps(self):
+        self.assertEqual(judged(GAIN, [applied(100, 80, target='caster', spell=SCRAP)]).status, 'unmeasured')
 
     def test_an_alert_or_unmeasured_base_verdict_is_kept(self):
         events = [applied(1000, 1), removed(9000)]
