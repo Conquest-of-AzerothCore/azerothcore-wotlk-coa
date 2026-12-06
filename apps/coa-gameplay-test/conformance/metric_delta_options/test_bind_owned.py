@@ -102,6 +102,16 @@ class BindOwnedTests(unittest.TestCase):
                                        'target': 'owned_turret', 'caster': 'caster'})
         self.assertIn('phase auras listed on owned_turret', scenario['contract'])
 
+    def test_a_phase_aura_cast_by_the_bound_creature_itself_names_no_caster(self):
+        entry = junker_entry(phase_auras=[[705787, 0, 'owned_scrapmaw', 'owned_scrapmaw']])
+        scenario, _ = behaviour_scenario(load_class_file(TINKER), entry)
+        cleared = [step for step in scenario['steps'] if step.get('spell') == 705787 and step['action'] == 'set_aura']
+        self.assertEqual(cleared[0], {'action': 'set_aura', 'actor': 'caster', 'spell': 705787, 'stacks': 0,
+                                      'target': 'owned_scrapmaw'})
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_class_file(TINKER),
+                               junker_entry(phase_auras=[[705787, 0, 'caster', 'owned_scrapmaw']]))
+
     def test_a_phase_aura_on_an_owned_creature_needs_that_bound_creature(self):
         aura = [[573269, 5, 'owned_turret', 'caster']]
         for entry in (junker_entry(after_auras=aura), turret_entry(after_auras=[[573269, 5, 'owned_other', 'caster']])):

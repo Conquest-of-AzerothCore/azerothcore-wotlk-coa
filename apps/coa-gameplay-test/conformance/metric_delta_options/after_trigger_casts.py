@@ -7,7 +7,8 @@ NAME = 'after_trigger_casts'
 ORDER = 28
 UNITS = ('caster', 'dummy')
 ALLY = 'ally'
-TARGETS = (*UNITS, ALLY)
+FURTHER_ALLIES = tuple(f'ally{index}' for index in range(2, 17))
+TARGETS = (*UNITS, ALLY, *FURTHER_ALLIES)
 ALLY_OPTIONS = ('ally_arm', 'grouped_ally')
 PET_OPTIONS = ('summoned_pet', 'tamed_pet')
 MAX_RELOCATE_YD = 20
@@ -118,6 +119,10 @@ def check(spec, casts):
         raise ValueError(f'{spec.spell} after_trigger_casts names the dummy without the dummy in its scenario')
     if ALLY in units and not any(name in dict(spec.options) for name in ALLY_OPTIONS):
         raise ValueError(f'{spec.spell} after_trigger_casts casts at the ally only with {" or ".join(ALLY_OPTIONS)}')
+    further = sorted(units & set(FURTHER_ALLIES))
+    arm = dict(spec.options).get('ally_arm') if further else None
+    if further and (arm is None or set(further) - set(arm.ally_ids)):
+        raise ValueError(f'{spec.spell} after_trigger_casts casts at {further}, which are only allies of its ally_arm')
     if any(cast.pet for cast in casts) and not any(dict(spec.options).get(name) is not None for name in PET_OPTIONS):
         raise ValueError(f'{spec.spell} after_trigger_casts pet casts need {" or ".join(PET_OPTIONS)}')
     window = [cast for cast in casts if cast.in_pet_window]

@@ -73,6 +73,17 @@ class AfterTriggerCastsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
 
+    def test_a_cast_at_a_further_ally_needs_that_ally_in_the_ally_arm(self):
+        raw = [{'spell': 801661, 'delay_ms': 1700, 'target': 'ally3', 'reset_cooldown': False}]
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23),
+                                         channel_entry(after_trigger_casts=raw, ally_arm={'allies': 3}))
+        run.validate(scenario)
+        cast = next(step for step in scenario['steps'] if step['action'] == 'cast' and step['spell'] == 801661)
+        self.assertEqual(cast['target'], 'ally3')
+        for options in ({'ally_arm': {'allies': 2}}, {'grouped_ally': {}}, {}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw, **options))
+
     def test_a_cast_at_an_owned_creature_names_its_entry_and_no_target(self):
         raw = [{'spell': 801661, 'delay_ms': 1700, 'target_owned_entry': 50037}]
         scenario, _ = behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))

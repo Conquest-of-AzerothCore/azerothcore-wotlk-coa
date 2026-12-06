@@ -89,6 +89,19 @@ class AuraTimelineScenarioTests(unittest.TestCase):
         scenario, _ = behaviour_scenario(load_class_file(TINKER), entry)
         self.assertNotIn('encounter_start', [step['action'] for step in scenario['steps']])
 
+    def test_without_a_dummy_the_timeline_opens_on_the_bound_creature(self):
+        entry = z15_entry(CAP, target='caster', attack_swings=0, trigger_spell=800349, gate_timing='start',
+                          trigger_only_after=True, metric='aura', fields={'spell': STACKS}, after_at_least=None,
+                          expected=1)
+        entry = {key: value for key, value in entry.items() if value is not None}
+        scenario, _ = behaviour_scenario(load_class_file(TINKER), entry)
+        opening = next(step for step in scenario['steps'] if step['action'] == 'encounter_start')
+        self.assertEqual(opening['boss_entry'], TURRET)
+        without = {key: value for key, value in entry.items() if key != 'bind_owned'}
+        without.update(measure_actor='caster', phase_auras=[], **{aura_timeline.NAME: {**CAP, 'holder': 'caster'}})
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_class_file(TINKER), without)
+
     def test_another_dummy_entry_is_refused(self):
         with self.assertRaises(ValueError):
             behaviour_scenario(load_class_file(TINKER), z15_entry(CAP, target_entry=6))

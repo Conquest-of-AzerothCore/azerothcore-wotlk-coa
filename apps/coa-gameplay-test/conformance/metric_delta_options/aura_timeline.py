@@ -54,32 +54,45 @@ def parse(raw) -> AuraTimeline:
     raise ValueError(f'{NAME} judge is {CAP!r} or {EXPIRY!r}, not {judge!r}')
 
 
+def bound(spec):
+    return dict(spec.options).get('bind_owned')
+
+
+def uses_dummy(spec) -> bool:
+    from behaviours import TARGET
+    return TARGET in (spec.target, spec.measure_actor, spec.fields.get('target'))
+
+
 def check(spec, value: AuraTimeline | None):
     from behaviours import CASTER, TARGET
     if value is None:
         return
     if spec.target_entry is not None:
         raise ValueError(f'{spec.spell} {NAME} opens its timeline on the dummy entry, so the dummy keeps its entry')
-    if TARGET not in (spec.target, spec.measure_actor, spec.fields.get('target')):
-        raise ValueError(f'{spec.spell} {NAME} opens its timeline on the dummy, which the entry must use')
-    if value.holder not in (spec.measure_actor, CASTER, TARGET):
-        raise ValueError(f'{spec.spell} {NAME} holder {value.holder} is the measured unit, the caster or the dummy')
+    if not uses_dummy(spec) and bound(spec) is None:
+        raise ValueError(f'{spec.spell} {NAME} opens its timeline on the dummy or, without one, on the bind_owned '
+                         f'creature, which the entry must have')
+    owned = None if bound(spec) is None else bound(spec).unit
+    if value.holder not in (spec.measure_actor, CASTER, TARGET, owned):
+        raise ValueError(f'{spec.spell} {NAME} holder {value.holder} is the measured unit, the caster, the dummy or '
+                         f'the bind_owned creature')
     if spec.game_time is not None or 'apply_stamp' in dict(spec.options):
         raise ValueError(f'{spec.spell} {NAME} opens the one encounter timeline of its scenario')
 
 
-def opening():
+def opening(spec):
     from behaviours import CASTER
     from values import DUMMY_ENTRY
-    return {'action': 'encounter_start', 'actor': CASTER, 'boss_entry': DUMMY_ENTRY}
+    return {'action': 'encounter_start', 'actor': CASTER,
+            'boss_entry': DUMMY_ENTRY if uses_dummy(spec) else bound(spec).entry}
 
 
 def phase_steps(spec, value: AuraTimeline, after: bool) -> list[dict]:
-    return [opening()] if after and not spec.attack_swings else []
+    return [opening(spec)] if after and not spec.attack_swings else []
 
 
 def attack_phase_steps(spec, value: AuraTimeline, after: bool) -> list[dict]:
-    return [opening()] if after else []
+    return [opening(spec)] if after else []
 
 
 def after_trigger_steps(spec, value: AuraTimeline, after: bool) -> list[dict]:

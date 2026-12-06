@@ -2,11 +2,11 @@
 
 `aura_timeline` is `{"aura": spell, "holder": unit, "judge": "cap" | "expiry", "source": text}` with `"cap": N`
 (at least 2) for the cap judge, or `"window": [low, high]` (ms) and an optional `"stop_aura": spell` for the expiry
-judge. The holder is the measured unit (a `bind_owned` creature), the caster or the dummy; the entry keeps the dummy
-(no `target_entry`) and opens no other timeline (`game_time`, `apply_stamp`).
+judge. The holder is the measured unit, the caster, the dummy or the entry's `bind_owned` creature (ADR 1581); the
+entry keeps the dummy's entry (no `target_entry`) and opens no other timeline (`game_time`, `apply_stamp`).
 
 At the start of the after phase, after its phase auras, the harness `encounter_start` step opens an encounter
-timeline on the dummy entry. It records every application of the aura (`aura_applied`, each new aura, added stack and
+timeline on the dummy entry, or on the `bind_owned` creature's entry when the entry has no dummy (ADR 1581). It records every application of the aura (`aura_applied`, each new aura, added stack and
 refresh, with the stack count) and every removal (`aura_removed`, with the native `AuraRemoveMode`) on the holder, in
 game time; `compare` reads the run's recorded timeline (`result.json` `timeline`).
 
@@ -28,3 +28,6 @@ Named points: `phase_steps` and `attack_phase_steps` (the opening), `after_trigg
 Tinker: Turret Upgrade Z-15 524979 `z15_cap` (573269 on the bound Sentry Turret, cap 5, with Molten Grenade Turret
 706692 set so that each shot rolls four times) and `z15_lasts` (573269, 8000 ms after its last application, the turret
 pacified by Pacified 7056 after the swings).
+
+Graftbolts 808008 `graftbolts_cap` (ADR 1581): 808008 on the bound ZIGGI-6K, cap 3, with 18 Med Packs on six injured
+allies (108 periodic heals, each a 25% roll); the timeline opens on ZIGGI's entry.

@@ -11,7 +11,8 @@ phases do not summon (a turret) exists at the first read. The id must be read by
 be alive at every read (the harness refuses a read on a creature that disappeared). Absent, the scenario is unchanged.
 
 The creature may also hold the entry's `phase_auras` and `after_auras` (ADR 1579, provisional): `on` names the `as` id
-and the harness `set_aura` step sets the aura on it, with the listed caster. The creature is then bound before the
+and the harness `set_aura` step sets the aura on it, with the listed caster; `by` may also be that `owned_<name>`
+id, so the creature is the aura's caster (no `caster` sent), as for an aura it casts on itself (ADR 1581). The creature is then bound before the
 before reading at the latest, so a read of an owned-creature stat taken by the caster (`owned_creature_crit_chance`)
 finds it in both phases. An aura on an `owned_<name>` id needs a `bind_owned` of that id.
 
