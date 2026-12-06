@@ -1,0 +1,323 @@
+{
+  "schema": 1,
+  "name": "Runemaster Power Engraving reaches up to 5 allies",
+  "contract": "Power Engraving 500296 tooltip: 'granting $s1% increased Magic Damage dealt and $s2% increased critical strike chance to up to $i allies standing in the area', $i = MaxAffectedTargets 5 (Spell.dbc). The persistent area aura (effects 27, TargetB 31) went to every friendly unit in the radius (DynObjAura::FillTargetMap reads no MaxAffectedTargets; lot T p14 measured 6 of 6). The caster and five grouped allies stand at the shared spawn (6 candidates); one cast: 1.5 s and 4.5 s later exactly 5 players hold the caster's 500296. The holder count is the sum of the six 0/1 aura reads, built as a running sum through snapshots (each 'negated running sum' snapshot subtracts the sum from a read that is 0: aura 823764, never applied here). Which player is left out follows the area aura's target map order, which the tooltip does not decide: the per-player snapshots record it, no priority is asserted.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally3",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally4",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally5",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally2"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally3"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally4"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally5"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 500296
+    },
+    {
+      "action": "cast",
+      "label": "Power Engraving beneath the caster, 6 players inside",
+      "actor": "caster",
+      "spell": 500296,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "label": "first: caster holds the caster's Power Engraving (running sum)",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "first_sum_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "first_sum_0",
+      "save_as": "first_neg_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: ally holds the caster's Power Engraving (running sum)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "first_sum_1",
+      "relative_to": "first_neg_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "first_sum_1",
+      "save_as": "first_neg_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: ally2 holds the caster's Power Engraving (running sum)",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "first_sum_2",
+      "relative_to": "first_neg_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "first_sum_2",
+      "save_as": "first_neg_2"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: ally3 holds the caster's Power Engraving (running sum)",
+      "actor": "ally3",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "first_sum_3",
+      "relative_to": "first_neg_2"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "first_sum_3",
+      "save_as": "first_neg_3"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: ally4 holds the caster's Power Engraving (running sum)",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "first_sum_4",
+      "relative_to": "first_neg_3"
+    },
+    {
+      "action": "snapshot",
+      "label": "first: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "first_sum_4",
+      "save_as": "first_neg_4"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 5 of the 6 players hold the aura, up to $i = 5 (6 before the fix)",
+      "actor": "ally5",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "relative_to": "first_neg_4",
+      "equals": 5
+    },
+    {
+      "action": "wait",
+      "label": "later area updates keep the cap",
+      "ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "label": "later: caster holds the caster's Power Engraving (running sum)",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "later_sum_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "later_sum_0",
+      "save_as": "later_neg_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: ally holds the caster's Power Engraving (running sum)",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "later_sum_1",
+      "relative_to": "later_neg_0"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "later_sum_1",
+      "save_as": "later_neg_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: ally2 holds the caster's Power Engraving (running sum)",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "later_sum_2",
+      "relative_to": "later_neg_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "later_sum_2",
+      "save_as": "later_neg_2"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: ally3 holds the caster's Power Engraving (running sum)",
+      "actor": "ally3",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "later_sum_3",
+      "relative_to": "later_neg_2"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "later_sum_3",
+      "save_as": "later_neg_3"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: ally4 holds the caster's Power Engraving (running sum)",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "save_as": "later_sum_4",
+      "relative_to": "later_neg_3"
+    },
+    {
+      "action": "snapshot",
+      "label": "later: negated running sum",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 823764,
+      "relative_to": "later_sum_4",
+      "save_as": "later_neg_4"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: still 5 of 6 holders 4.5 s after the cast",
+      "actor": "ally5",
+      "metric": "aura",
+      "spell": 500296,
+      "caster": "caster",
+      "relative_to": "later_neg_4",
+      "equals": 5
+    }
+  ]
+}

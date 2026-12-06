@@ -47,7 +47,8 @@ enum RunemasterSecondarySpells : uint32
     SPELL_FIRE_ENGRAVING = 653211,
     SPELL_FIREBRAND = 653210,
     SPELL_WIZARDRY = 705632,
-    SPELL_LEYLINE_ADJUSTMENT = 561265
+    SPELL_LEYLINE_ADJUSTMENT = 561265,
+    SPELL_POWER_ENGRAVING = 500296
 };
 
 bool IsPrimordialBlast(uint32 spellId)
@@ -338,6 +339,22 @@ class aura_ascension_runemaster_fire_engraving : public AuraScript
     }
 };
 
+class aura_ascension_runemaster_power_engraving : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_runemaster_power_engraving);
+
+    bool CheckTarget(Unit* target)
+    {
+        return GetAura()->GetApplicationOfTarget(target->GetGUID()) ||
+            GetAura()->GetApplicationMap().size() < GetSpellInfo()->MaxAffectedTargets;
+    }
+
+    void Register() override
+    {
+        DoCheckAreaTarget += AuraCheckAreaTargetFn(aura_ascension_runemaster_power_engraving::CheckTarget);
+    }
+};
+
 class runemaster_secondary_metadata : public GlobalScript
 {
 public:
@@ -400,4 +417,5 @@ void AddSC_AscensionRunemasterSecondary()
     RegisterSpellScript(aura_ascension_arcane_palm_sigil);
     RegisterSpellScript(aura_ascension_damage_palm_sigil);
     RegisterSpellScript(aura_ascension_runemaster_fire_engraving);
+    RegisterSpellScript(aura_ascension_runemaster_power_engraving);
 }
