@@ -7362,23 +7362,23 @@ SpellCastResult Spell::CheckRange(bool strict)
     if (!strict && m_casttime == 0)
         return SPELL_CAST_OK;
 
+    SpellRangeEntry const* castRange = DungeonSpellReach::CastRange(m_caster, m_spellInfo);
+    SpellRangeEntry const* range = castRange ? castRange : m_spellInfo->RangeEntry;
     uint32 range_type = 0;
 
-    if (m_spellInfo->RangeEntry)
+    if (range)
     {
         // check needed by 68766 51693 - both spells are cast on enemies and have 0 max range
         // these are triggered by other spells - possibly we should omit range check in that case?
-        if (m_spellInfo->RangeEntry->ID == 1)
+        if (range->ID == 1)
             return SPELL_CAST_OK;
 
-        range_type = m_spellInfo->RangeEntry->Flags;
+        range_type = range->Flags;
     }
 
     Unit* target = m_targets.GetUnitTarget();
-    float max_range = m_caster->GetSpellMaxRangeForTarget(target, m_spellInfo);
-    float min_range = m_caster->GetSpellMinRangeForTarget(target, m_spellInfo);
-    if (SpellRangeEntry const* wider = DungeonSpellReach::WiderRange(m_caster, m_spellInfo))
-        max_range = std::max(max_range, wider->RangeMax[target && !m_caster->IsHostileTo(target) ? 1 : 0]);
+    float max_range = m_caster->GetSpellMaxRangeForTarget(target, m_spellInfo, castRange);
+    float min_range = m_caster->GetSpellMinRangeForTarget(target, m_spellInfo, castRange);
 
     // xinef: hack for npc shooters
     if (min_range && GetCaster()->IsCreature() && !GetCaster()->GetOwnerGUID().IsPlayer() && min_range <= 6.0f)
@@ -7421,7 +7421,7 @@ SpellCastResult Spell::CheckRange(bool strict)
         }
 
         // Check min range - for ranged spells, min range is the spell's min range + melee range (no leeway)
-        if (range_type == SPELL_RANGE_RANGED && !m_caster->IgnoresSpellMinRange(m_spellInfo))
+        if (range_type == SPELL_RANGE_RANGED && !m_caster->IgnoresSpellMinRange(m_spellInfo, castRange))
         {
             float minRangeCombined = min_range + m_caster->GetMeleeRange(target);
             if (m_caster->IsWithinRange(target, minRangeCombined))

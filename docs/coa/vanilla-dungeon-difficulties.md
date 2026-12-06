@@ -139,11 +139,21 @@ not reach the others:
 | `coa_dungeon_spell_reach` | `modes` | 15 | the range and line-of-sight correction holds on these modes |
 | `coa_dungeon_boss_control` | `modes` | 15 | the boss's control rules hold on these modes |
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:db1c44744d739621d46f9cecfcd56a5234b2b6b02e7565d0e959f75258808cd5 -->
+
 `coa_dungeon_boss_control.rules` is 1 to spare tanks and healers, 2 to spare a player who fights the boss alone, 3 for
-both. A boss without a `coa_dungeon_boss_control` row spares tanks and healers on every mode. A spell reach row for every
-mode changes the spell when spells load; a row for some modes keeps the shorter range on the spell, so creature AI
-casts from close enough everywhere, and applies the longer range and the line of sight requirement per cast on its
-modes. The `dungeon_mode` harness checks the mode rules.
+both. A boss without a `coa_dungeon_boss_control` row spares tanks and healers on every mode.
+
+A spell reach row for every mode changes the spell when spells load. A row for some modes keeps the shorter maximum
+for each target type on the spell so creature AI casts from close enough everywhere. A widening row applies its
+longer range on the modes in its mask. A shortening row applies its shorter range on those modes and restores the
+original longer range on modes outside the mask. Cast checks also use the minimum and range flags for the selected
+mode. Either row applies its line of sight requirement on the modes in its mask. The `dungeon_mode` harness checks
+the mode rules.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Heroic and Mythic difficulty settings
 

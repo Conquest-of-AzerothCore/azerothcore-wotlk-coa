@@ -1,6 +1,55 @@
 #include "../../../src/server/game/Maps/DungeonModePolicy.h"
+#include "../../../src/server/game/Spells/DungeonSpellReach.h"
 #include <cassert>
 #include <cstdint>
+
+struct SpellRangeEntry
+{
+    float RangeMin[2];
+    float RangeMax[2];
+    std::uint32_t Flags;
+};
+
+struct Target
+{
+    bool hostile;
+};
+
+struct Caster
+{
+    bool IsHostileTo(Target const* target) const { return target->hostile; }
+};
+
+static void CheckSpellReach()
+{
+    using namespace DungeonMode;
+    using namespace DungeonSpellReach;
+
+    SpellRangeEntry const original{{0, 0}, {40, 25}, 0};
+    SpellRangeEntry const corrected{{5, 10}, {20, 45}, 2};
+    Limit const limit{&original, &corrected, Heroic, Heroic};
+
+    SpellRangeEntry const aiRange = ConservativeRange(original, corrected);
+    assert(aiRange.RangeMax[0] == 20 && aiRange.RangeMax[1] == 25);
+
+    Caster const caster;
+    Target const hostile{true};
+    Target const friendly{false};
+    Target const* noTarget = nullptr;
+    for (auto mode : {Normal, Mythic, Manastorm})
+    {
+        auto const* range = limit.RangeForMode(mode);
+        assert(range->RangeMax[RangeSlot(&caster, &hostile)] == 40);
+        assert(range->RangeMax[RangeSlot(&caster, &friendly)] == 25);
+        assert(range->RangeMin[RangeSlot(&caster, &hostile)] == 0 && range->Flags == original.Flags);
+    }
+
+    auto const* range = limit.RangeForMode(Heroic);
+    assert(range->RangeMax[RangeSlot(&caster, &hostile)] == 20);
+    assert(range->RangeMax[RangeSlot(&caster, &friendly)] == 45);
+    assert(range->RangeMax[RangeSlot(&caster, noTarget)] == 45);
+    assert(range->RangeMin[RangeSlot(&caster, &hostile)] == 5 && range->Flags == corrected.Flags);
+}
 
 int main()
 {
@@ -38,5 +87,6 @@ int main()
     assert(!IsValid(0x10));
     assert(!IsValid(0x1F));
     assert(!IsValid(256));
+    CheckSpellReach();
     return 0;
 }

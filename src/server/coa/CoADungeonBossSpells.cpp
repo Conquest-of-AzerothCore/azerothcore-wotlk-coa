@@ -521,22 +521,15 @@ public:
                 "skipping its range", info->Id, reach.modes);
         else if (range && range != info->RangeEntry)
         {
-            if (LongestReach(range) > LongestReach(info->RangeEntry))
-            {
-                limit.widerRange = range;
-                limit.widerRangeModes = reach.modes;
-            }
-            else
-            {
-                limit.widerRange = info->RangeEntry;
-                limit.widerRangeModes = uint8(DungeonMode::All & ~reach.modes);
-                info->RangeEntry = range;
-            }
+            limit.originalRange = info->RangeEntry;
+            limit.modeRange = range;
+            limit.rangeModes = reach.modes;
         }
         if (reach.lineOfSight && info->HasAttribute(SPELL_ATTR2_IGNORE_LINE_OF_SIGHT))
             limit.sightModes = reach.modes;
-        if (limit.widerRange || limit.sightModes)
-            DungeonSpellReach::Set(info->Id, limit);
+        if (limit.modeRange || limit.sightModes)
+            if (SpellRangeEntry const* aiRange = DungeonSpellReach::Set(info->Id, limit))
+                info->RangeEntry = aiRange;
     }
 
 private:
@@ -546,11 +539,6 @@ private:
         bool lineOfSight = false;
         uint8 modes = DungeonMode::All;
     };
-
-    static float LongestReach(SpellRangeEntry const* range)
-    {
-        return std::max(range->RangeMax[0], range->RangeMax[1]);
-    }
 
     void Load()
     {

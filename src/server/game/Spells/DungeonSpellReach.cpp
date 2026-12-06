@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "DungeonSpellReach.h"
+#include "DBCStructure.h"
 #include "DungeonMode.h"
 #include "SpellInfo.h"
 #include "Unit.h"
@@ -7,7 +8,13 @@
 
 namespace
 {
-    std::unordered_map<uint32, DungeonSpellReach::Limit> Limits;
+    struct Entry
+    {
+        DungeonSpellReach::Limit limit;
+        SpellRangeEntry aiRange;
+    };
+
+    std::unordered_map<uint32, Entry> Limits;
 
     DungeonSpellReach::Limit const* Find(SpellInfo const* spellInfo)
     {
@@ -15,22 +22,28 @@ namespace
             return nullptr;
 
         auto const itr = Limits.find(spellInfo->Id);
-        return itr != Limits.end() ? &itr->second : nullptr;
+        return itr != Limits.end() ? &itr->second.limit : nullptr;
     }
 }
 
-void DungeonSpellReach::Set(uint32 spellId, Limit const& limit)
+SpellRangeEntry const* DungeonSpellReach::Set(uint32 spellId, Limit const& limit)
 {
-    Limits[spellId] = limit;
-}
-
-SpellRangeEntry const* DungeonSpellReach::WiderRange(Unit const* caster, SpellInfo const* spellInfo)
-{
-    Limit const* limit = Find(spellInfo);
-    if (!limit || !limit->widerRange || !caster)
+    Entry& entry = Limits[spellId];
+    entry.limit = limit;
+    if (!limit.modeRange)
         return nullptr;
 
-    return DungeonMode::Allows(caster->FindMap(), limit->widerRangeModes) ? limit->widerRange : nullptr;
+    entry.aiRange = ConservativeRange(*limit.originalRange, *limit.modeRange);
+    return &entry.aiRange;
+}
+
+SpellRangeEntry const* DungeonSpellReach::CastRange(Unit const* caster, SpellInfo const* spellInfo)
+{
+    Limit const* limit = Find(spellInfo);
+    if (!limit || !limit->modeRange || !caster)
+        return nullptr;
+
+    return limit->RangeForMode(DungeonMode::Of(caster->FindMap()));
 }
 
 bool DungeonSpellReach::RequiresSight(Unit const* caster, SpellInfo const* spellInfo)
