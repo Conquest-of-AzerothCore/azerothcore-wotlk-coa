@@ -15634,6 +15634,261 @@
       ],
       "after_at_least": 710.6,
       "after_at_most": 794.6
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (each strike deals the scaled Weapon Damage as Nature damage, largest strike)",
+      "kind": "metric_delta",
+      "variant": "creature_strike_max",
+      "label_suffix": "creature_strike_max",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 241.11816428571433,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against the dummy (a creature): x1.11 (class tuning aura 887020 e0, PvE).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 216.4,
+      "after_at_most": 265.9,
+      "dummy_distance": 5
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (five strikes over the 2 sec)",
+      "kind": "metric_delta",
+      "variant": "creature_strike_count",
+      "label_suffix": "creature_strike_count",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5.0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against the dummy (a creature): x1.11 (class tuning aura 887020 e0, PvE).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 5,
+      "after_at_most": 5,
+      "dummy_distance": 5
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (80% damage versus players, largest strike)",
+      "kind": "metric_delta",
+      "variant": "players_strike_max",
+      "label_suffix": "players_strike_max",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 645437,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 65.16707142857143,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 58.5,
+      "after_at_most": 71.9,
+      "enemy_player_race": 2
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (80% damage versus players, smallest strike)",
+      "kind": "metric_delta",
+      "variant": "players_strike_min",
+      "label_suffix": "players_strike_min",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 645437,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 65.16707142857143,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 58.5,
+      "after_at_most": 71.9,
+      "enemy_player_race": 2
+    },
+    {
+      "spell": 645435,
+      "name": "Hurricane (80% damage versus players, five strikes)",
+      "kind": "metric_delta",
+      "variant": "players_total",
+      "label_suffix": "players_total",
+      "quote": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
+      "trigger_spell": 645435,
+      "target": "enemy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 645437,
+        "target": "enemy"
+      },
+      "before_expected": 0,
+      "expected": 325.83535714285716,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "645437 Hurricane strike (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG (no flat), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 151 + 1 = 152% x level scale 0.98743 at level 60 (the Hurricane script, tooltip 'scaling with level') = int 150%; Riftblade 2529 73.62-103.34, normalized speed 3.3, AP 239 of the reference stats: weapon plus AP bonus 130.0-159.7, one cast gives 5 strikes (500 ms amplitude, first at the apply, 2 s). 823764, 984954 and 64481 on the caster.  Against an enemy player (race 2): the 80% of the Hurricane script (tooltip 'versus players'), the class tuning aura 887120 (BasePoints -11 + 1, -0.3 per level over 50 levels = -25%, x0.75) and Resilient Constitution of the victim (50% PvP non-crit damage, ADR 1537): weapon part x 0.8 x 0.75 x 0.5. Without the 0.8 the strikes would read 73-90 each, not 58-72.",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        645435
+      ],
+      "after_at_least": 292.4,
+      "after_at_most": 359.3,
+      "enemy_player_race": 2
     }
   ],
   "player_observations": [],
