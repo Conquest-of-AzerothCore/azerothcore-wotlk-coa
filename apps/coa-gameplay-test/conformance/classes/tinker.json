@@ -5796,6 +5796,132 @@
       "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051 (DurationIndex 9 = 30000 ms); its sGossipHello charges a grouped interacting player (Charged Battery 570716) only when used.insert(guid) succeeds (AscensionTinkerSummons.cpp:623-642): once per player per station. The ally 3 yd from the station interacts twice per phase, 570716 removed before the second try: ungrouped (before phase) 0 applications, grouped (after phase) 1, not 2. The phases are 30500 ms apart so the before phase's station is gone."
     },
     {
+      "spell": 570716,
+      "name": "Battery Recharge Station (the station's charge gives the ally +30% movement speed)",
+      "kind": "metric_delta",
+      "variant": "battery_speed",
+      "label_suffix": "battery_speed",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "tolerance": 0.001,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "Charged Battery 570716 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 29 + 1 = 30 ($s1; Spell.dbc 4e4ed9ba). The Battery Recharge Station 506051 (805308 Effect[1]) casts it on a grouped player who interacts with it, after removing Depleting Battery 560774 (sGossipHello, AscensionTinkerSummons.cpp:623-642). Control: the ally 3 yd away leaves the group and interacts: the station refuses it (creator or raid member only) and its run_speed_rate stays 1.0. Treatment: grouped again, it interacts and reads 1.3 (1.0 x 1.30) 3000 ms later."
+    },
+    {
+      "spell": 570716,
+      "name": "Battery Recharge Station (Charged Battery lasts 12 sec: still +30% 11000 ms after the charge)",
+      "kind": "metric_delta",
+      "variant": "battery_held",
+      "label_suffix": "battery_held",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.3,
+      "tolerance": 0.001,
+      "wait_ms": 11000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "570716 DurationIndex 29 = 12000 ms (SpellDuration.dbc, $d). The grouped ally's run_speed_rate still reads 1.3 11000 ms after its interaction (0.917 of $d, inside the 10% before the end); the ungrouped control reads 1.0."
+    },
+    {
+      "spell": 570716,
+      "name": "Battery Recharge Station (Charged Battery lasts 12 sec: the +30% is gone 13500 ms after the charge)",
+      "kind": "metric_delta",
+      "variant": "battery_gone",
+      "label_suffix": "battery_gone",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": true,
+      "measure_actor": "ally",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "tolerance": 0.001,
+      "wait_ms": 13500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "ally_interact": {
+        "entry": 506051,
+        "aura": 570716
+      },
+      "observe_source": "570716 DurationIndex 29 = 12000 ms (SpellDuration.dbc, $d). 13500 ms after the interaction (1.125 of $d) the +30% is gone: the station, alive for 30000 ms (805308 DurationIndex 9), pulses every 1000 ms and gives Depleting Battery 560774 (+10%, BasePoints 9 + 1) to a grouped ally without 570716 or 560774 (AscensionTinkerSummons.cpp:546,615-618), so the ally reads 1.1, not 1.3; the ungrouped control reads 1.0."
+    },
+    {
       "spell": 524834,
       "name": "Beacon Charging (Repair Shot on a Beacon overcharges it)",
       "kind": "metric_delta",
