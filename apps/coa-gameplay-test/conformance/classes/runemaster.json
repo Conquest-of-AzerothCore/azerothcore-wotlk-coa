@@ -16792,6 +16792,382 @@
         ]
       ],
       "observe_source": "Riftblade 92154 tooltip: 'Your Primordial Blast and Smolder now refresh a charge of Runeblade.' Runeblade 573447 has 3 charges (category 110, 5000 ms recovery). Two Runeblades are cast in both phases (2 charges spent), then Smolder at the dummy. The client is sent SMSG_SET_SPELL_CHARGES (2501: category, remaining ms, missing charges) at each charge change; the last packet's third word is the missing count read 300 ms after the cast: 2 without Riftblade, 1 with it (exactly one charge back; Riftblade 92154 is an aura read by AscensionRunemasterSecondary.cpp:167, set on the caster for the second phase only)."
+    },
+    {
+      "spell": 653211,
+      "name": "Weapon Engraving: Fire (Firebrand stacks stop at 100)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking up to $653210u times.",
+      "trigger_spell": 653210,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "learn": [
+        653210
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 653210,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          653210,
+          99,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653210
+      },
+      "before_expected": 2,
+      "expected": 100,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 3500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "653210 Weapon Engraving: Fire (StackAmount 100, DurationIndex 27 = 3000 ms) StackAmount 100 ($u). Two real casts of 653210 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 99 stacks set on the dummy first (after_auras, caster = the player) the first cast reaches 100 and the second would make 101: the read is 100 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 712490,
+      "name": "Ice Engraving (Icebound Momentum stacks stop at 8)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "Stacks up to $u times and lasts $d.",
+      "trigger_spell": 712490,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "learn": [
+        712490
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 712490,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          712490,
+          7,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 712490
+      },
+      "before_expected": 2,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 12500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "712490 Icebound Momentum (StackAmount 8, DurationIndex 29 = 12000 ms) StackAmount 8 ($u). Two real casts of 712490 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 7 stacks set on the dummy first (after_auras, caster = the player) the first cast reaches 8 and the second would make 9: the read is 8 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura.",
+      "dummy_distance": 10
+    },
+    {
+      "spell": 520015,
+      "name": "Scroll of Magic (stacks stop at 3)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $520077u times.",
+      "trigger_spell": 520077,
+      "target": "caster",
+      "measure_actor": "caster",
+      "learn": [
+        520077
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 520077,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          520077,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520077
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 15500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "520077 Scroll of Magic (StackAmount 3, DurationIndex 8) StackAmount 3 ($u). Two real casts of 520077 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 2 stacks set on the caster first (after_auras, caster = the player) the first cast reaches 3 and the second would make 4: the read is 3 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura."
+    },
+    {
+      "spell": 802204,
+      "name": "Scroll of Magic (stacks stop at 3)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $520077u times.",
+      "trigger_spell": 520077,
+      "target": "caster",
+      "measure_actor": "caster",
+      "learn": [
+        520077
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 520077,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          520077,
+          2,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 520077
+      },
+      "before_expected": 2,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 15500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "520077 Scroll of Magic (StackAmount 3, DurationIndex 8) StackAmount 3 ($u). Two real casts of 520077 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 2 stacks set on the caster first (after_auras, caster = the player) the first cast reaches 3 and the second would make 4: the read is 3 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura."
+    },
+    {
+      "spell": 805796,
+      "name": "Fists of Power (Earthen Fists stacks stop at 5)",
+      "kind": "metric_delta",
+      "variant": "stack_cap",
+      "label_suffix": "stack_cap",
+      "quote": "stacking $806982u times.",
+      "trigger_spell": 806982,
+      "target": "caster",
+      "measure_actor": "caster",
+      "learn": [
+        806982
+      ],
+      "cast_in_before": true,
+      "after_trigger_casts": [
+        {
+          "spell": 806982,
+          "delay_ms": 1700,
+          "target": "caster",
+          "in_before": true,
+          "reset_cooldown": true
+        }
+      ],
+      "after_auras": [
+        [
+          806982,
+          4,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 806982
+      },
+      "before_expected": 2,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 10500,
+      "cast_power": 1480,
+      "void_on_cast_failure": true,
+      "observe_source": "806982 Earthen Fists (StackAmount 5, DurationIndex 1) StackAmount 5 ($u). Two real casts of 806982 1700 ms apart in both phases: without a preset they leave 2 stacks (control); with 4 stacks set on the caster first (after_auras, caster = the player) the first cast reaches 5 and the second would make 6: the read is 5 only if the cap holds. Read 300 ms after the second cast, inside the aura's duration; expire_ms outlasts the first phase's aura."
+    },
+    {
+      "spell": 804316,
+      "name": "Harnessed Leylines (5 stacks raise Elemental Burst damage by 15%, landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_5_stacks",
+      "label_suffix": "damage_5_stacks",
+      "quote": "by $s1%, stacking up to $u times.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 14582.7,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804316 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 2 + 1 = +3% per stack ($s1 = 3), StackAmount 10, SPELLMOD_DAMAGE (Unit::SpellDamageBonusDone applies it to (base + coefficient terms) x damage-done modifiers, Unit.cpp:10116). Elemental Burst 502834 landed hit at 20000 spell power, spell penetration 823764 and spell crits off 984954 on the caster: 12680.6 without the aura (entry sp_hit: (412.0 + 11.95 + 0.55 x 20000) x 1.11, window +-28), so 5 stacks set on the caster before the cast give 12680.6 x (1 + 0.03 x 5) = 14582.7 (window +-32.2). Read once per phase: the aura is set once, not before every trial (a hit_ratio arm that re-sets it before each trial read only +12.1% for 5 stacks and +24.2% for 10 at 0, 2000 and 20000 spell power while this read and the spell_modifier read give +15% and +30%; see fix-notes).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 14550.5,
+      "after_at_most": 14614.9,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502834
+      ],
+      "after_auras": [
+        [
+          804316,
+          5,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 804316,
+      "name": "Harnessed Leylines (10 stacks raise Elemental Burst damage by 30%, landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "damage_10_stacks",
+      "label_suffix": "damage_10_stacks",
+      "quote": "by $s1%, stacking up to $u times.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 16484.8,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804316 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 2 + 1 = +3% per stack ($s1 = 3), StackAmount 10, SPELLMOD_DAMAGE (Unit::SpellDamageBonusDone applies it to (base + coefficient terms) x damage-done modifiers, Unit.cpp:10116). Elemental Burst 502834 landed hit at 20000 spell power, spell penetration 823764 and spell crits off 984954 on the caster: 12680.6 without the aura (entry sp_hit: (412.0 + 11.95 + 0.55 x 20000) x 1.11, window +-28), so 10 stacks set on the caster before the cast give 12680.6 x (1 + 0.03 x 10) = 16484.8 (window +-36.4). Read once per phase: the aura is set once, not before every trial (a hit_ratio arm that re-sets it before each trial read only +12.1% for 5 stacks and +24.2% for 10 at 0, 2000 and 20000 spell power while this read and the spell_modifier read give +15% and +30%; see fix-notes).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 16448.4,
+      "after_at_most": 16521.2,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502834
+      ],
+      "after_auras": [
+        [
+          804316,
+          10,
+          "caster",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
