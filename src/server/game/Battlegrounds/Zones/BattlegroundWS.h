@@ -263,6 +263,7 @@ protected:
     uint32 _honorWinKills;
     uint32 _honorEndKills;
     uint32 _configurableMaxTeamScore;
+    uint32 _flagReturnAfterCaptureMs;
 
     void PostUpdateImpl(uint32 diff) override;
 };

@@ -12,6 +12,8 @@ CREATE TABLE IF NOT EXISTS `coa_ctf_battleground` (
   `HordeFlagZ` float NOT NULL DEFAULT 0,
   `HordeFlagO` float NOT NULL DEFAULT 0,
   `CaptureRadius` float NOT NULL DEFAULT 5,
+  `CapturesToWin` tinyint unsigned NOT NULL DEFAULT 3,
+  `FlagReturnAfterCaptureSeconds` smallint unsigned NOT NULL DEFAULT 23,
   `AllianceRezLoc` int unsigned NOT NULL DEFAULT 0,
   `HordeRezLoc` int unsigned NOT NULL DEFAULT 0,
   `StartTextOneMinute` int unsigned NOT NULL DEFAULT 0,
@@ -72,9 +74,10 @@ INSERT INTO `command` (`name`, `security`, `help`) VALUES
 DELETE FROM `coa_ctf_battleground` WHERE `BattlemasterListId` = 836;
 INSERT INTO `coa_ctf_battleground` (`BattlemasterListId`, `Enabled`, `InRandom`, `RandomWeight`, `AllianceFlagX`,
     `AllianceFlagY`, `AllianceFlagZ`, `AllianceFlagO`, `HordeFlagX`, `HordeFlagY`, `HordeFlagZ`, `HordeFlagO`,
-    `CaptureRadius`, `AllianceRezLoc`, `HordeRezLoc`, `StartTextOneMinute`, `StartTextHalfMinute`, `Comment`) VALUES
-(836, 0, 1, 1, 4048.165, 1783.2023, 6.113423, 3.178061, 4352.7866, 1783.2495, 6.44887, 3.1191788, 5, 7102, 7103,
-    9991911, 9991912, 'Akhen City Ruins');
+    `CaptureRadius`, `CapturesToWin`, `FlagReturnAfterCaptureSeconds`, `AllianceRezLoc`, `HordeRezLoc`,
+    `StartTextOneMinute`, `StartTextHalfMinute`, `Comment`) VALUES
+(836, 0, 1, 1, 4048.165, 1783.2023, 6.113423, 3.178061, 4352.7866, 1783.2495, 6.44887, 3.1191788, 5, 3, 23, 7102,
+    7103, 9991911, 9991912, 'Akhen City Ruins');
 
 DELETE FROM `coa_ctf_battleground_object` WHERE `BattlemasterListId` = 836;
 INSERT INTO `coa_ctf_battleground_object` (`BattlemasterListId`, `Slot`, `Kind`, `Entry`, `Team`, `X`, `Y`, `Z`, `O`,

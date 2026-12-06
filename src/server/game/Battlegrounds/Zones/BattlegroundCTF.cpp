@@ -102,6 +102,14 @@ bool BattlegroundCTF::SetupBattleground()
     return true;
 }
 
+void BattlegroundCTF::Init()
+{
+    BattlegroundWS::Init();
+    _configurableMaxTeamScore = _data->CapturesToWin;
+    _flagReturnAfterCaptureMs = _data->FlagReturnAfterCaptureSeconds * IN_MILLISECONDS;
+    _gateDespawnMs = 0;
+}
+
 void BattlegroundCTF::SpawnObjectsOfKind(Ctf::ObjectKind kind, uint32 respawnTime)
 {
     for (std::size_t i = 0; i < _data->Objects.size(); ++i)

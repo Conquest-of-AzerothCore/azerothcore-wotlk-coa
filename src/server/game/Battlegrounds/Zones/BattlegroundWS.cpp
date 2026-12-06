@@ -216,8 +216,8 @@ void BattlegroundWS::EventPlayerCapturedFlag(Player* player)
             RewardReputationToTeam(889, _reputationCapture, TEAM_HORDE);
     }
 
-    SpawnBGObject(BG_WS_OBJECT_H_FLAG, BG_WS_FLAG_RESPAWN_TIME);
-    SpawnBGObject(BG_WS_OBJECT_A_FLAG, BG_WS_FLAG_RESPAWN_TIME);
+    SpawnBGObject(BG_WS_OBJECT_H_FLAG, _flagReturnAfterCaptureMs);
+    SpawnBGObject(BG_WS_OBJECT_A_FLAG, _flagReturnAfterCaptureMs);
 
     UpdateWorldState(player->GetTeamId() == TEAM_ALLIANCE ? WORLD_STATE_BATTLEGROUND_WS_FLAG_CAPTURES_ALLIANCE : WORLD_STATE_BATTLEGROUND_WS_FLAG_CAPTURES_HORDE, GetTeamScore(player->GetTeamId()));
     UpdatePlayerScore(player, SCORE_FLAG_CAPTURES, 1);      // +1 flag captures
@@ -231,7 +231,7 @@ void BattlegroundWS::EventPlayerCapturedFlag(Player* player)
         EndBattleground(GetTeamScore(TEAM_HORDE) == _configurableMaxTeamScore ? TEAM_HORDE : TEAM_ALLIANCE);
     }
     else
-        _bgEvents.ScheduleEvent(BG_WS_EVENT_RESPAWN_BOTH_FLAGS, Milliseconds(BG_WS_FLAG_RESPAWN_TIME));
+        _bgEvents.ScheduleEvent(BG_WS_EVENT_RESPAWN_BOTH_FLAGS, Milliseconds(_flagReturnAfterCaptureMs));
 
     _bgEvents.CancelEvent(BG_WS_EVENT_BOTH_FLAGS_KEPT10);
     _bgEvents.CancelEvent(BG_WS_EVENT_BOTH_FLAGS_KEPT15);
@@ -507,6 +507,7 @@ void BattlegroundWS::Init()
     _configurableMaxTeamScore = bgWarsongFlagsConfig > 0
         ? bgWarsongFlagsConfig
         : static_cast<uint32>(BG_WS_MAX_TEAM_SCORE);
+    _flagReturnAfterCaptureMs = BG_WS_FLAG_RESPAWN_TIME;
 }
 
 void BattlegroundWS::EndBattleground(TeamId winnerTeamId)

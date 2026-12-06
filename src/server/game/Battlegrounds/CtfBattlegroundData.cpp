@@ -77,6 +77,12 @@ std::string Ctf::ValidateMapData(MapData const& data)
     if (data.CaptureRadius <= 0.0f)
         return "CaptureRadius must be above 0";
 
+    if (!data.CapturesToWin)
+        return "CapturesToWin must be at least 1";
+
+    if (!data.FlagReturnAfterCaptureSeconds)
+        return "FlagReturnAfterCaptureSeconds must be at least 1";
+
     if (!data.RezGraveyards[TEAM_ALLIANCE] || !data.RezGraveyards[TEAM_HORDE])
         return "both rez locations are required";
 
@@ -157,8 +163,8 @@ void Ctf::Load()
 
     QueryResult result = WorldDatabase.Query("SELECT BattlemasterListId, Enabled, InRandom, RandomWeight, "
         "AllianceFlagX, AllianceFlagY, AllianceFlagZ, AllianceFlagO, HordeFlagX, HordeFlagY, HordeFlagZ, HordeFlagO, "
-        "CaptureRadius, AllianceRezLoc, HordeRezLoc, StartTextOneMinute, StartTextHalfMinute "
-        "FROM coa_ctf_battleground");
+        "CaptureRadius, AllianceRezLoc, HordeRezLoc, StartTextOneMinute, StartTextHalfMinute, CapturesToWin, "
+        "FlagReturnAfterCaptureSeconds FROM coa_ctf_battleground");
     if (!result)
     {
         LOG_INFO("server.loading", ">> Loaded 0 CTF battlegrounds. DB table `coa_ctf_battleground` is empty.");
@@ -181,6 +187,8 @@ void Ctf::Load()
         data->RezGraveyards = {fields[13].Get<uint32>(), fields[14].Get<uint32>()};
         data->StartTextOneMinute = fields[15].Get<uint32>();
         data->StartTextHalfMinute = fields[16].Get<uint32>();
+        data->CapturesToWin = fields[17].Get<uint8>();
+        data->FlagReturnAfterCaptureSeconds = fields[18].Get<uint16>();
         data->Objects = std::move(objects[data->TypeId]);
 
         std::string error = ValidateMapData(*data);

@@ -36,6 +36,8 @@ namespace Ctf
         uint8 RandomWeight = 1;
         std::array<Position, PVP_TEAMS_COUNT> FlagStands;
         float CaptureRadius = 0.0f;
+        uint8 CapturesToWin = 3;
+        uint32 FlagReturnAfterCaptureSeconds = 23;
         std::array<uint32, PVP_TEAMS_COUNT> RezGraveyards{};
         uint32 StartTextOneMinute = 0;
         uint32 StartTextHalfMinute = 0;

@@ -12,6 +12,7 @@ public:
     static void RegisterLoadedMaps();
 
     bool SetupBattleground() override;
+    void Init() override;
     void StartingEventCloseDoors() override;
     void StartingEventOpenDoors() override;
     GraveyardStruct const* GetClosestGraveyard(Player* player) override;

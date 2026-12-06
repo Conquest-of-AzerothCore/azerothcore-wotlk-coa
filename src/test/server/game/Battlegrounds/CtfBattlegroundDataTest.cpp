@@ -85,6 +85,20 @@ TEST(CtfBattlegroundData, ZeroCaptureRadiusIsRejected)
     EXPECT_NE(Ctf::ValidateMapData(WithCaptureRadius(0.0f)), "");
 }
 
+TEST(CtfBattlegroundData, ZeroCapturesToWinIsRejected)
+{
+    Ctf::MapData data = AkhenData();
+    data.CapturesToWin = 0;
+    EXPECT_NE(Ctf::ValidateMapData(data), "");
+}
+
+TEST(CtfBattlegroundData, ZeroFlagReturnTimeIsRejected)
+{
+    Ctf::MapData data = AkhenData();
+    data.FlagReturnAfterCaptureSeconds = 0;
+    EXPECT_NE(Ctf::ValidateMapData(data), "");
+}
+
 TEST(CtfBattlegroundData, BuffEntryMustBeAStockBuff)
 {
     EXPECT_NE(Ctf::ValidateMapData(WithBuffEntry(12345)), "");
