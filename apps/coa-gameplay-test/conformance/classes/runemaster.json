@@ -8989,6 +8989,400 @@
         "school": 2
       },
       "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 (Fire, in the SchoolMask 28), attack power held."
+    },
+    {
+      "spell": 705586,
+      "name": "Sigilist (a Palm Sigil casts in 1000 ms instead of 1500 ms)",
+      "kind": "metric_delta",
+      "variant": "sigil_cast_time",
+      "label_suffix": "sigil_cast_time",
+      "quote": "Reduces the cast time of all Palm Sigils by $/1000;S2 sec",
+      "trigger_spell": 805381,
+      "gate_spell": 705586,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 6500,
+      "void_on_cast_failure": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1250,
+      "game_time": {
+        "after": [
+          1100,
+          1450
+        ]
+      },
+      "observe_source": "Sigilist 705586 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CASTING_TIME (MiscValue 10) BasePoints -501 (-500 ms) on the Palm Sigil family mask word 2 0x2000; Palm Sigil: Frost 805381 CastingTimeIndex 16 = 1500 ms. The caster casts the sigil and the casting state is read 1250 ms later, before and after 705586 is learned: casting (1) at 1250 of 1500 ms, not casting (0) at 1250 of 1000 ms."
+    },
+    {
+      "spell": 705586,
+      "name": "Sigilist (Palm Sigil buffs last 9 sec instead of 6 sec)",
+      "kind": "metric_delta",
+      "variant": "sigil_duration",
+      "label_suffix": "sigil_duration",
+      "quote": "and increases the duration of your Palm Sigil buffs by $s3%.",
+      "trigger_spell": 805381,
+      "gate_spell": 705586,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 805381
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 8500,
+      "game_time": {
+        "after": [
+          8200,
+          8900
+        ]
+      },
+      "observe_source": "Sigilist 705586 Effect[2] aura 108 ADD_PCT_MODIFIER SPELLMOD_DURATION (MiscValue 1) BasePoints 49 (+50%) on the Palm Sigil family mask word 2 0x2000 (EffectSpellClassMask[8]); Palm Sigil: Frost 805381 DurationIndex 32 = 6000 ms. The sigil is cast and its aura on the caster is read 8500 ms after the cast starts: past the end of the 6 sec buff (1500 ms cast + 6000 ms = 7500 ms) without 705586, inside the 9 sec buff (1000 ms cast + 9000 ms = 10000 ms) with it."
+    },
+    {
+      "spell": 705586,
+      "name": "Sigilist (one 706525 proc per Palm Sigil cast)",
+      "kind": "metric_delta",
+      "variant": "once_per_cast",
+      "label_suffix": "once_per_cast",
+      "quote": "After using a Palm Sigil, the duration of your crowd control effects is increased by $706525s1%.",
+      "trigger_spell": 805381,
+      "gate_spell": 705586,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_apply_count",
+      "fields": {
+        "spell": 706525
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1700,
+      "observe_source": "W5 (once per cast): spell_proc 705586 (SpellFamilyMask2 0x2000, SpellPhaseMask 1, DisableEffectsMask 6) casts 706525 on the caster. One cast of Palm Sigil: Frost 805381 applies 706525 exactly once (before 705586: 0, after: 1; the read is the running count of the harness)."
+    },
+    {
+      "spell": 705586,
+      "name": "Sigilist (Ice Rune stuns for 4.8 sec instead of 4 sec after a Palm Sigil)",
+      "kind": "metric_delta",
+      "variant": "cc_duration",
+      "label_suffix": "cc_duration",
+      "quote": "After using a Palm Sigil, the duration of your crowd control effects is increased by $706525s1%.",
+      "trigger_spell": 524930,
+      "gate_spell": 705586,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0,
+      "expire_ms": 16000,
+      "void_on_cast_failure": true,
+      "metric": "aura",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4400,
+      "setup_casts": [
+        122,
+        805381
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "caster"
+      ],
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "game_time": {
+        "after": [
+          4100,
+          4700
+        ]
+      },
+      "observe_source": "706525 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DURATION (MiscValue 1) BasePoints 19 (+20%) for 5 sec (DurationIndex 28) on the family mask 25165954 word 0, which holds Ice Rune 524930 (0x2, DurationIndex 35 = 4000 ms, aura 12 stun). Frost Nova 122 freezes the dummy (Ice Rune needs a Frozen target), the sigil 805381 is cast 1700 ms later (the 706525 proc), Ice Rune 1700 ms after that; its aura on the dummy is read 4400 ms after the rune: gone at 4000 ms without 705586 (the sigil alone changes nothing), still there with it (4800 ms)."
+    },
+    {
+      "spell": 707413,
+      "name": "Elements of Fury (a Frost Palm Sigil affects 2 instances of damage)",
+      "kind": "metric_delta",
+      "variant": "two_instances_frost",
+      "label_suffix": "two_instances_frost",
+      "quote": "Your Palm Sigils now affect $s1 additional instance of damage.",
+      "trigger_spell": 122,
+      "gate_spell": 707413,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805381,
+        2136,
+        2136
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807825,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "707413 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CHARGES (MiscValue 4) +1 on the Palm Sigil family mask (word 2 0x2000); Palm Sigil: Frost 805381 holds 1 charge. The sigil and two instant Fire Blast 2136 hits and an instant Frost Nova 122 hit 1700 ms apart inside its 6 sec buff: the Frost helper 807825 hits the dummy once without 707413 (one charge) and twice with it. The read is the running count of the harness: 1 from the first phase, 1 + 2 = 3 after."
+    },
+    {
+      "spell": 707413,
+      "name": "Elements of Fury (a Earth Palm Sigil affects 2 instances of damage)",
+      "kind": "metric_delta",
+      "variant": "two_instances_earth",
+      "label_suffix": "two_instances_earth",
+      "quote": "Your Palm Sigils now affect $s1 additional instance of damage.",
+      "trigger_spell": 122,
+      "gate_spell": 707413,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805382,
+        2136,
+        2136
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_wait_ms": 1700,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 807824
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 1000,
+      "void_on_cast_failure": true,
+      "observe_source": "707413 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_CHARGES (MiscValue 4) +1 on the Palm Sigil family mask (word 2 0x2000); Palm Sigil: Earth 805382 holds 1 charge. The sigil and two instant Fire Blast 2136 hits and an instant Frost Nova 122 hit 1700 ms apart inside its 6 sec buff: the stun 807824 is cast once without 707413 (one charge) and twice with it. The read is the running count of the harness: 1 from the first phase, 1 + 2 = 3 after."
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (not active 2400 ms after the cast starts)",
+      "kind": "metric_delta",
+      "variant": "delay_before_2400",
+      "label_suffix": "delay_before_2400",
+      "quote": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803745
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2400,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2300,
+          2490
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "802631 CastingTimeIndex 16 = 1500 ms, Effect[0] 183 ASCENSION_TRIGGER_SPELL_DELAYED with EffectBasePoints 999 (+1 = 1000 ms, $t1 = 1 sec after the cast ends): the silence aura 803745 is applied about 2500 ms after the cast starts. Read 2400 ms after the cast starts (100 ms before the 2500 ms mark, the +-10% band of the 1000 ms delay): absent."
+    },
+    {
+      "spell": 802631,
+      "name": "Silencing Rune (active 2600 ms after the cast starts)",
+      "kind": "metric_delta",
+      "variant": "delay_after_2600",
+      "label_suffix": "delay_after_2600",
+      "quote": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
+      "trigger_spell": 802631,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 803745
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          2510,
+          2700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "802631 CastingTimeIndex 16 = 1500 ms, Effect[0] 183 ASCENSION_TRIGGER_SPELL_DELAYED with EffectBasePoints 999 (+1 = 1000 ms, $t1 = 1 sec after the cast ends): the silence aura 803745 is applied about 2500 ms after the cast starts. Read 2600 ms after the cast starts (100 ms after the 2500 ms mark, the +-10% band of the 1000 ms delay): present."
+    },
+    {
+      "spell": 705563,
+      "name": "Shroudwalker (Warpdagger can be recast at once inside Runeshroud)",
+      "kind": "cost_gate",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "Your Warpdagger now incurs no cooldown if used while your Runeshroud is active.",
+      "gated_spell": 500287,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "caster",
+      "setup_casts": [
+        [
+          500287,
+          "caster"
+        ]
+      ],
+      "cast_auras": [
+        {
+          "spell": 500287,
+          "auras": [
+            500288
+          ],
+          "reason": "precondition fixture: Runeshroud 500288 on the caster before each Warpdagger cast; AscensionRunemasterTravel.cpp ApplyShroudwalker clears the cooldown only while the caster has Runeshroud and Shroudwalker"
+        }
+      ]
+    },
+    {
+      "spell": 500288,
+      "name": "Runeshroud (Warpdagger can be recast at once while active, with Shroudwalker)",
+      "kind": "cost_gate",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "$?s705563[ While active, Warpdagger has no cooldown.][]",
+      "gated_spell": 500287,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "target": "caster",
+      "talent_aura": 705563,
+      "setup_casts": [
+        [
+          500287,
+          "caster"
+        ]
+      ],
+      "cast_auras": [
+        {
+          "spell": 500287,
+          "auras": [
+            500288
+          ],
+          "reason": "precondition fixture: Runeshroud 500288 on the caster before each Warpdagger cast; AscensionRunemasterTravel.cpp ApplyShroudwalker clears the cooldown only while the caster has Runeshroud and Shroudwalker"
+        }
+      ]
     }
   ],
   "player_observations": [],
