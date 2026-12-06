@@ -8174,6 +8174,128 @@
       "observe_source": "800736 Effect[2] aura 72 MOD_POWER_COST_SCHOOL_PCT MiscValue 127, BasePoints -11 + DieSides 1 = -10 ($s3). The cost of the 400 mana probe spell 501518 read on the caster before and after 800736 is learned (400 then 360, the Mark of Zeliek 803671 probe).",
       "expected_gain": -40,
       "gate_spell": 800736
+    },
+    {
+      "spell": 653266,
+      "name": "Ice Engraving (movement speed reduced by 50%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "and reduce the target's movement speed by ${0-$653231m1}% for $653231d.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 653231,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": -50,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653231 Effect[0] aura 33 MOD_DECREASE_SPEED, BasePoints -51 + 1 = -50 ($653231m1). Ice Engraving 653266 held by the harness (the enchant cast waits for ADR 1541); one real cast of Weapon Engraving: Ice 653217 at the dummy 5 yd away; the slow aura 653231 amount on the dummy reads -50; 0 before the cast.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 653266,
+      "name": "Ice Engraving (slow lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "slow_duration",
+      "label_suffix": "slow_duration",
+      "quote": "and reduce the target's movement speed by ${0-$653231m1}% for $653231d.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653231
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653231 DurationIndex 31 = 8000 ms ($653231d). One real 653217 with 653266 held: the remaining time of 653231 on the dummy 500 ms after the cast is under 8000 and above 7000; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 7000,
+      "after_at_most": 8000
+    },
+    {
+      "spell": 712490,
+      "name": "Ice Engraving (Icebound Momentum lasts 12 sec)",
+      "kind": "metric_delta",
+      "variant": "momentum_duration",
+      "label_suffix": "momentum_duration",
+      "quote": "and lasts $d.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 712490
+      },
+      "before_expected": 0,
+      "expected": 11500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712490 DurationIndex 29 = 12000 ms ($d). The remaining time of 712490 on the dummy 500 ms after one trigger is under 12000 and above 11000; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 11000,
+      "after_at_most": 12000
     }
   ],
   "player_observations": [],
