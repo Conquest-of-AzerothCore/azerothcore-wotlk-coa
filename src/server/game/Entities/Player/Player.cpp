@@ -1497,7 +1497,6 @@ bool Player::TeleportTo(uint32 mapid, float x, float y, float z, float orientati
     MapEntry const* mEntry = sMapStore.LookupEntry(mapid);
 
     // don't let enter battlegrounds without assigned battleground id (for example through areatrigger)...
-    // ...except game masters, who get a copy of the map without a battleground
     if (!InBattleground() && mEntry->IsBattlegroundOrArena())
     {
         if (!IsGameMaster())
