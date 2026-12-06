@@ -51,7 +51,7 @@ DELETE FROM `battleground_template` WHERE `ID` = 836;
 INSERT INTO `battleground_template` (`ID`, `MinPlayersPerTeam`, `MaxPlayersPerTeam`, `MinLvl`, `MaxLvl`,
     `AllianceStartLoc`, `AllianceStartO`, `HordeStartLoc`, `HordeStartO`, `StartMaxDist`, `Weight`, `ScriptName`,
     `Comment`) VALUES
-(836, 1, 5, 10, 80, 7100, 0, 7101, 3.14159, 75, 1, '', 'Akhen City Ruins (battleground)');
+(836, 2, 5, 10, 80, 7100, 0, 7101, 3.14159, 75, 1, '', 'Akhen City Ruins (battleground)');
 
 DELETE FROM `broadcast_text` WHERE `ID` IN (9991911, 9991912);
 INSERT INTO `broadcast_text` (`ID`, `LanguageID`, `MaleText`, `FemaleText`, `EmoteID1`, `EmoteID2`, `EmoteID3`,
