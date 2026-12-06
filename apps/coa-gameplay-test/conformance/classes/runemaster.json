@@ -2534,6 +2534,258 @@
           }
         ]
       }
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune (affected enemies are considered Frozen)",
+      "kind": "metric_delta",
+      "variant": "considered_frozen",
+      "label_suffix": "considered_frozen",
+      "quote": "Affected enemies are considered Frozen.",
+      "trigger_spell": 804060,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        122,
+        2136,
+        524930
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 3000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804060
+      },
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 (the fixture that makes the first target Frozen) is gone from the dummy when the gated cast is attempted: the rune, not the nova, is what keeps the state."
+          }
+        ]
+      },
+      "observe_source": "Ice Rune 524930 Effect[1] aura 271 with EffectMechanic 13 (freeze). Frost Nova 122 (8000 ms) freezes the dummy at 0 sec (the fixture Ice Rune itself requires), Ice Rune (4000 ms) is cast at 6000 ms, and the Frozen-gated Permafrost Rune 804060 (TargetAuraState 4) is attempted at 9000 ms, after the nova ended and inside the rune: cast_failure 0, against 111 (SPELL_FAILED_TARGET_AURASTATE) before any setup. Paired with considered_frozen_control. A filler Fire Blast 2136 takes the 3000 ms step between them."
+    },
+    {
+      "spell": 524930,
+      "name": "Ice Rune (control: the nova alone is gone after the damage)",
+      "kind": "metric_delta",
+      "variant": "considered_frozen_control",
+      "label_suffix": "considered_frozen_control",
+      "quote": "Affected enemies are considered Frozen.",
+      "trigger_spell": 804060,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        122,
+        2136,
+        2136
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 3000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 804060
+      },
+      "before_expected": 111,
+      "expected": 111,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 (the fixture that makes the first target Frozen) is gone from the dummy when the gated cast is attempted: the rune, not the nova, is what keeps the state."
+          }
+        ]
+      },
+      "observe_source": "Control of considered_frozen: the same Frost Nova and two Fire Blast fillers without the Ice Rune cast: Permafrost Rune 804060 attempted at 9000 ms is refused with 111, so the Frozen state of the treatment arm comes from Ice Rune."
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (affected enemies are considered Frozen)",
+      "kind": "metric_delta",
+      "variant": "considered_frozen",
+      "label_suffix": "considered_frozen",
+      "quote": "Affected enemies are considered Frozen.",
+      "trigger_spell": 524930,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        122,
+        804060
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 6000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 111,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 (the fixture that makes the first target Frozen) is gone from the dummy when the gated cast is attempted: the rune, not the nova, is what keeps the state."
+          }
+        ]
+      },
+      "observe_source": "Permafrost Rune 804060 Effect[1] aura 12 with EffectMechanic 13 (freeze), DurationIndex 64 = 40000 ms. Frost Nova 122 (8000 ms) freezes the dummy, Permafrost is cast 6000 ms later, and the Frozen-gated Ice Rune 524930 is attempted at 12000 ms, after the nova ended: cast_failure 0, against 111 before any setup. Paired with considered_frozen_control."
+    },
+    {
+      "spell": 804060,
+      "name": "Permafrost Rune (control: the nova alone is gone after 12 sec)",
+      "kind": "metric_delta",
+      "variant": "considered_frozen_control",
+      "label_suffix": "considered_frozen_control",
+      "quote": "Affected enemies are considered Frozen.",
+      "trigger_spell": 524930,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        122,
+        2136
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 6000,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 524930
+      },
+      "before_expected": 111,
+      "expected": 111,
+      "tolerance": 0,
+      "wait_ms": 1800,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "dummy"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 122,
+              "caster": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Nova 122 (the fixture that makes the first target Frozen) is gone from the dummy when the gated cast is attempted: the rune, not the nova, is what keeps the state."
+          }
+        ]
+      },
+      "observe_source": "Control of considered_frozen: Frost Nova and an instant Fire Blast (it breaks the nova root at 6000 ms) without Permafrost: Ice Rune 524930 attempted at 12000 ms is refused with 111."
     }
   ],
   "player_observations": [],
