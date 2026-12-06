@@ -629,12 +629,16 @@
       "503552 effect_value 503553e0 #0",
       "503552 spell_duration 503553 #1",
       "503552 trigger_count 574152",
-      "503552 trigger_count 802691"
+      "503552 trigger_count 802691",
+      "503552 behaviour_hit_ratio next_repair",
+      "503552 behaviour_hit_ratio next_emergency",
+      "503552 behaviour_metric_delta spent_repair",
+      "503552 behaviour_metric_delta spent_emergency"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c3"
+    "source_prove": "a2"
   },
   {
     "spell": 503568,
@@ -730,9 +734,14 @@
     "spell": 504525,
     "clause": "Increases your critical strike chance by $s2%",
     "labels": [
-      "504525 effect_value e1 #0"
+      "504525 effect_value e1 #0",
+      "504525 behaviour_metric_delta melee_crit",
+      "504525 behaviour_metric_delta spell_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 504525,
@@ -743,7 +752,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p20"
+    "source_prove": "f1"
   },
   {
     "spell": 572888,
@@ -991,9 +1000,13 @@
     "spell": 520453,
     "clause": "Increases the damage dealt by you and your summons by $s1%.",
     "labels": [
-      "520453 effect_value e0 #0"
+      "520453 effect_value e0 #0",
+      "520453 behaviour_hit_ratio scrap_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 520686,
@@ -1045,9 +1058,13 @@
     "spell": 520876,
     "clause": "Increases the damage dealt by you and your summons by $s1%.",
     "labels": [
-      "520876 effect_value e0 #0"
+      "520876 effect_value e0 #0",
+      "520876 behaviour_hit_ratio scrap_shot"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 524834,
@@ -1849,9 +1866,13 @@
     "spell": 681298,
     "clause": "Fires a long range zap of electricity that heals an ally for ${$m1+0+$BH*1.5}.",
     "labels": [
-      "681298 effect_value #0"
+      "681298 effect_value #0",
+      "681298 behaviour_hit_ratio bh_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a7b"
   },
   {
     "spell": 681298,
@@ -1868,9 +1889,14 @@
     "spell": 680200,
     "clause": "Increases the damage of Sticky Bomb Explosion and Mechsuit abilities by $s1%.",
     "labels": [
-      "680200 effect_value e0 #0"
+      "680200 effect_value e0 #0",
+      "680200 behaviour_hit_ratio sticky_explosion",
+      "680200 behaviour_hit_ratio mechsuit_laser"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 680315,
@@ -1940,7 +1966,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p24"
+    "source_prove": "f1"
   },
   {
     "spell": 680975,
@@ -1960,18 +1986,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p24"
+    "source_prove": "f1"
   },
   {
     "spell": 680975,
     "clause": "Scales with modifiers to Makeshift Dynamite.",
     "labels": [
-      "504594 behaviour_metric_delta dynamite_range"
+      "504594 behaviour_metric_delta dynamite_range",
+      "504594 behaviour_metric_delta dynamite_range_cast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p24"
+    "source_prove": "f1"
   },
   {
     "spell": 681001,
@@ -2075,9 +2102,14 @@
     "spell": 681482,
     "clause": "Increases the damage of Sticky Bomb Explosion and Mechsuit abilities by $s1%.",
     "labels": [
-      "681482 effect_value e0 #0"
+      "681482 effect_value e0 #0",
+      "681482 behaviour_hit_ratio sticky_explosion",
+      "681482 behaviour_hit_ratio mechsuit_laser"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 704107,
@@ -2473,9 +2505,13 @@
     "spell": 706632,
     "clause": "Increases all party and raid member's melee and ranged haste by $s1%.",
     "labels": [
-      "706632 effect_value e0 #0"
+      "706632 effect_value e0 #0",
+      "706632 behaviour_metric_delta haste_ally"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 706632,
@@ -2487,15 +2523,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p25"
+    "source_prove": "f1"
   },
   {
     "spell": 706632,
     "clause": "In addition, the range of your offensive ranged abilities and Auto Shot is increased by $s2 yds.",
     "labels": [
-      "706632 effect_value e1 #1"
+      "706632 effect_value e1 #1",
+      "706632 behaviour_metric_delta range_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 706680,
@@ -3296,9 +3336,14 @@
       "803449 effect_value e0 #0",
       "803449 aura_amount e0 #0",
       "803449 aura_amplitude_ms #1",
-      "803449 aura_duration_ms #2"
+      "803449 aura_duration_ms #2",
+      "803449 behaviour_metric_delta swarm_count",
+      "803449 behaviour_metric_delta swarm_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a5c"
   },
   {
     "spell": 803449,
@@ -3480,9 +3525,15 @@
     "clause": "and party members in the area for ${$706829m1*$<scalingbp>+$SP*0.12} every $801803t1 sec.",
     "labels": [
       "801801 effect_value 706829e0 #1",
-      "801801 aura_amplitude_ms #2"
+      "801801 aura_amplitude_ms #2",
+      "801801 behaviour_metric_delta pulses_11400",
+      "801801 behaviour_metric_delta pulses_12600",
+      "801801 behaviour_metric_delta summoned_100"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a6c"
   },
   {
     "spell": 801801,
@@ -3516,8 +3567,14 @@
   {
     "spell": 502561,
     "clause": "Nanobot Reconstruction can only be sent to 1 target at a time and cannot be dispelled.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "502561 behaviour_single_target",
+      "502561 behaviour_metric_delta undispellable"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 801821,
@@ -3720,8 +3777,14 @@
   {
     "spell": 803552,
     "clause": "Nanobot Recharger can only be sent to 1 target at a time and cannot be dispelled.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803552 behaviour_single_target",
+      "803552 behaviour_metric_delta undispellable"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 803663,
@@ -3884,12 +3947,16 @@
       "805306 spell_duration 706255 #2",
       "805306 effect_value #3",
       "805306 behaviour_metric_delta gas_ticks",
-      "805306 behaviour_metric_delta gas_tick_count"
+      "805306 behaviour_metric_delta gas_tick_count",
+      "805306 behaviour_metric_delta gas_cap",
+      "805306 behaviour_metric_delta gas_radius_in",
+      "805306 behaviour_metric_delta gas_radius_edge_in",
+      "805306 behaviour_metric_delta gas_radius_out"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "q3"
+    "source_prove": "a3d"
   },
   {
     "spell": 805308,
@@ -4122,12 +4189,13 @@
     "spell": 806757,
     "clause": "Overclock your pet for for $d,",
     "labels": [
-      "806757 behaviour_metric_delta duration"
+      "806757 behaviour_metric_delta duration",
+      "806757 behaviour_metric_delta smash_count"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p25"
+    "source_prove": "f1"
   },
   {
     "spell": 806757,
@@ -4139,18 +4207,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p25"
+    "source_prove": "f1"
   },
   {
     "spell": 806757,
     "clause": "Additionally, your pet will trigger Overclocked Smash every $806778t1 sec.",
     "labels": [
-      "806757 behaviour_metric_delta smash_period"
+      "806757 behaviour_metric_delta smash_period",
+      "806757 behaviour_metric_delta smash_count"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p25"
+    "source_prove": "f1"
   },
   {
     "spell": 806757,

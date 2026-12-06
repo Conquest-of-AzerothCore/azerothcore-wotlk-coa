@@ -13732,6 +13732,58 @@
         "681298 behaviour_hit_ratio bh_slope"
       ],
       "arithmetic": "${$m1+0+$BH*1.5}: bh_slope reads the per-hit difference of Zap! heals on a grouped ally at two flat spell powers (QA Test aura 10030 at 1000 and 3000), +2403 and +2409 per hit against 1.5 x 2000 x 0.8 = 2400 (the 0.8 being the class tuning aura 887016, measured 1.2016 and 1.2046 per point); the base part reads a control mean of 1840 and 1838 at 1000 power against (818 + 1.5 x 1000) x 0.8 = 1854 with 818 the C0 read of $m1 (observation)"
+    },
+    {
+      "label": "520453 effect_value e0 #0",
+      "checked_by": [
+        "520453 behaviour_hit_ratio scrap_shot"
+      ],
+      "arithmetic": "$s1 = 520453 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 3 + 1 = 4 (server DBC set 4e4ed9ba), the caster half of Effect[0]/[1] (Effect[1] applies the same to summons); scrap_shot reads the Scrap Shot 500549 hit ratio +3.99% with the aura against none, both runs"
+    },
+    {
+      "label": "520876 effect_value e0 #0",
+      "checked_by": [
+        "520876 behaviour_hit_ratio scrap_shot"
+      ],
+      "arithmetic": "$s1 = 520876 Effect[0] aura 79 MOD_DAMAGE_PERCENT_DONE BasePoints 7 + 1 = 8 (server DBC set 4e4ed9ba), the caster half; scrap_shot reads the Scrap Shot 500549 hit ratio +8.00% with the aura against none, both runs"
+    },
+    {
+      "label": "680200 effect_value e0 #0",
+      "checked_by": [
+        "680200 behaviour_hit_ratio sticky_explosion",
+        "680200 behaviour_hit_ratio mechsuit_laser"
+      ],
+      "arithmetic": "$s1 = 680200 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 14 + 1 = 15 (server DBC set 4e4ed9ba); sticky_explosion reads Sticky Bomb Explosion 801009 at +15.00% and mechsuit_laser Mechsuit: Laser Beam 807291 at +15.0%, both runs"
+    },
+    {
+      "label": "681482 effect_value e0 #0",
+      "checked_by": [
+        "681482 behaviour_hit_ratio sticky_explosion",
+        "681482 behaviour_hit_ratio mechsuit_laser"
+      ],
+      "arithmetic": "$s1 = 681482 Effect[0] aura 108 ADD_PCT_MODIFIER BasePoints 29 + 1 = 30 (server DBC set 4e4ed9ba); sticky_explosion reads Sticky Bomb Explosion 801009 at +30.00% and mechsuit_laser Mechsuit: Laser Beam 807291 at +30.0%, both runs"
+    },
+    {
+      "label": "504525 effect_value e1 #0",
+      "checked_by": [
+        "504525 behaviour_metric_delta melee_crit",
+        "504525 behaviour_metric_delta spell_crit"
+      ],
+      "arithmetic": "$s2 = 504525 Effect[1] aura 290 MOD_CRIT_PCT BasePoints 1 + 1 = 2 (server DBC set 4e4ed9ba); melee_crit and spell_crit read the state metrics melee_crit_chance and spell_crit_chance +2 with the aura, both runs"
+    },
+    {
+      "label": "706632 effect_value e0 #0",
+      "checked_by": [
+        "706632 behaviour_metric_delta haste_ally"
+      ],
+      "arithmetic": "$s1 = 706632 Effect[0] aura 192 MOD_MELEE_RANGED_HASTE BasePoints 9 + 1 = 10 (server DBC set 4e4ed9ba); haste_ally reads the grouped ally melee attack time 1900 -> 1727.27 ms (+10% haste), both runs"
+    },
+    {
+      "label": "706632 effect_value e1 #1",
+      "checked_by": [
+        "706632 behaviour_metric_delta range_cast"
+      ],
+      "arithmetic": "706632 Effect[1] aura 107 ADD_FLAT_MODIFIER BasePoints 9 + 1 = 10 (server DBC set 4e4ed9ba); range_cast reads Scrap Shot 500549 cast at 40 yd failing 97 -> 0 with the aura against the base 35 yd, +10 yd, both runs"
     }
   ]
 }
