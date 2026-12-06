@@ -787,14 +787,13 @@ void BattlegroundQueue::UpdateEvents(uint32 diff)
     m_events.Update(diff);
 }
 
-Battleground* BattlegroundQueue::CreateRandomMatch(BattlegroundBracketId bracket_id, std::vector<BattlegroundTypeId> const& order)
+Battleground* BattlegroundQueue::CreateRandomMatch(PvPDifficultyEntry const* bracketEntry, BattlegroundBracketId bracket_id,
+    std::vector<BattlegroundTypeId> const& order)
 {
     for (BattlegroundTypeId typeId : order)
     {
         Battleground* bgTemplate = sBattlegroundMgr->GetBattlegroundTemplate(typeId);
-        PvPDifficultyEntry const* bracketEntry = bgTemplate
-            ? GetBattlegroundBracketById(bgTemplate->GetMapId(), bracket_id) : nullptr;
-        if (!bracketEntry)
+        if (!bgTemplate)
             continue;
 
         uint32 const minPlayers = sBattlegroundMgr->isTesting() ? 1 : GetMinPlayersPerTeam(bgTemplate, bracketEntry);
@@ -923,7 +922,7 @@ void BattlegroundQueue::BattlegroundQueueUpdate(uint32 diff, BattlegroundTypeId 
     {
         if (bgTypeId == BATTLEGROUND_RB)
         {
-            if (Battleground* bg = CreateRandomMatch(bracket_id, randomOrder))
+            if (Battleground* bg = CreateRandomMatch(bracketEntry, bracket_id, randomOrder))
             {
                 InviteAllGroupsToBg(bg);
                 bg->StartBattleground();
