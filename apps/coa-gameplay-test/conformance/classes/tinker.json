@@ -5297,6 +5297,275 @@
         ]
       },
       "observe_source": "Overcharge 524835 with Beacon Charging 524834 casts Overcharge: Alarm 560757 (AscensionTinkerSummons.cpp:209-221): Effect[0] SPELL_EFFECT_DISPEL MiscValue 1 (magic) and Effect[1] MiscValue 2 (curse), BasePoints 0 + 1 = one effect each ($560757s1). Without the gate Overcharge is refused (before reading). The ally carries Curse of the Elements 1490 (Dispel 2 curse): removed."
+    },
+    {
+      "spell": 803663,
+      "name": "Mana Module (an ally regenerates 33 mana every 5 seconds)",
+      "kind": "metric_delta",
+      "variant": "ally_regen",
+      "label_suffix": "ally_regen",
+      "quote": "Empower an ally with a mana module, restoring $s1 mana every 5 seconds for $d.",
+      "learn": [
+        803663
+      ],
+      "trigger_spell": 803663,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6.6,
+      "expected_gain": 6.6,
+      "tolerance": 0.05,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_arm": {
+        "allies": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "803663 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN (mana), BasePoints 32 + 1 = 33 mana per 5 seconds ($s1; C0 aura_amount reads 33), i.e. a flat regeneration rate of 6.6 mana per second on the recipient (UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER)."
+    },
+    {
+      "spell": 803665,
+      "name": "Greater Mana Module (an ally regenerates 33 mana every 5 seconds)",
+      "kind": "metric_delta",
+      "variant": "ally_regen",
+      "label_suffix": "ally_regen",
+      "quote": "Empower nearby party and raid members with a mana module, restoring $s1 mana every 5 seconds for $d.",
+      "learn": [
+        803665
+      ],
+      "trigger_spell": 803665,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "ally",
+      "metric": "mana_regen",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 6.6,
+      "expected_gain": 6.6,
+      "tolerance": 0.05,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "ally_arm": {
+        "allies": 1
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "803665 Effect[0] aura 85 SPELL_AURA_MOD_POWER_REGEN (mana), BasePoints 32 + 1 = 33 mana per 5 seconds ($s1; C0 aura_amount reads 33), i.e. a flat regeneration rate of 6.6 mana per second on the recipient (UNIT_FIELD_POWER_REGEN_FLAT_MODIFIER)."
+    },
+    {
+      "spell": 502536,
+      "name": "Med Pack (heals 6 ticks of 208-211, x0.8, over 6 s)",
+      "kind": "metric_delta",
+      "variant": "heal_total",
+      "label_suffix": "heal_total",
+      "quote": "Toss a med pack to an ally, healing for ${($d*1000/$T1)*($m1+$SP*.2)} over $d and cleanses all bleed, poison and disease effects.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_effective_heal_total",
+      "fields": {
+        "spell": 502536,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1002,
+      "after_at_least": 996,
+      "after_at_most": 1008,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          10000
+        ]
+      },
+      "expected_source": "Med Pack 502536 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, amplitude 1000 ms, duration index 32 = 6000 ms: 6 ticks ($d*1000/$T1). BasePoints 199 + 1..4 (DieSides 4) + 2.02244 per level over BaseLevel 56 (60-56 = 4: +8) = 208..211 per tick, rolled once per aura; the class tuning aura 887016 takes 20% of healing done (X-1: floor(x0.8) per tick, 166..168), no spell power: 6 x 166..168 = 996..1008. The ally starts at 2000 of 10000 health so every tick is effective."
+    },
+    {
+      "spell": 502536,
+      "name": "Med Pack (cleanses bleeds, poisons and diseases)",
+      "kind": "metric_delta",
+      "variant": "cleanse",
+      "label_suffix": "cleanse",
+      "quote": "Toss a med pack to an ally, healing for ${($d*1000/$T1)*($m1+$SP*.2)} over $d and cleanses all bleed, poison and disease effects.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 772
+      },
+      "fields_sum": {
+        "spell": 1822
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            772,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            1822,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            55095,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            55078,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            2818,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            25810,
+            1,
+            "ally",
+            "ally"
+          ]
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 55095
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Frost Fever 55095 (disease) is removed by the Med Pack cleanse 806158"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 55078
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Blood Plague 55078 (disease)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 2818
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Deadly Poison 2818 (poison)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 25810
+            },
+            "before_expected": 1,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Crippling Poison 25810 (poison)"
+          }
+        ]
+      },
+      "expected_source": "Med Pack 502536 Effect[2] SPELL_EFFECT_TRIGGER_SPELL 806158 (misc 524287 mechanic mask) cleanses bleeds, poisons and diseases from the target ally. The ally carries Rend 772 and Rake 1822 (bleeds), Frost Fever 55095 and Blood Plague 55078 (diseases), Deadly Poison 2818 and Crippling Poison 25810 (poisons), all longer than the 1.5 s window; all six are gone after the cast."
+    },
+    {
+      "spell": 502536,
+      "name": "Med Pack (at 5000 spell power each tick adds 20%: 6 ticks of 1208-1211, x0.8)",
+      "kind": "metric_delta",
+      "variant": "heal_total_sp",
+      "label_suffix": "heal_total_sp",
+      "quote": "Toss a med pack to an ally, healing for ${($d*1000/$T1)*($m1+$SP*.2)} over $d and cleanses all bleed, poison and disease effects.",
+      "learn": [
+        502536
+      ],
+      "trigger_spell": 502536,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 502536,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 5802,
+      "after_at_least": 5796,
+      "after_at_most": 5808,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          10000
+        ]
+      },
+      "expected_source": "Med Pack 502536 Effect[0] aura 8 SPELL_AURA_PERIODIC_HEAL, amplitude 1000 ms, duration index 32 = 6000 ms: 6 ticks ($d*1000/$T1). BasePoints 199 + 1..4 (DieSides 4) + 2.02244 per level over BaseLevel 56 (60-56 = 4: +8) = 208..211 per tick, rolled once per aura; the class tuning aura 887016 takes 20% of healing done (X-1: floor(x0.8) per tick, 166..168), no spell power: 6 x 166..168 = 996..1008. The ally starts at 2000 of 10000 health so every tick is effective. With 5000 spell power each tick gains 0.2 x 5000 = 1000 ($SP*.2, the coefficient row 502536 0.2): (1208..1211) x 0.8 floored = 966..968 per tick, 5796..5808 in all.",
+      "player_spell_power": {
+        "amount": 5000,
+        "hit_arm": true
+      }
     }
   ],
   "player_observations": [],
