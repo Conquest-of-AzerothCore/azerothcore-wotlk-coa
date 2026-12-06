@@ -14756,6 +14756,987 @@
         }
       ],
       "observe_source": "Leyfeed 520269 Effect[0] 126 SPELL_EFFECT_STEAL_BENEFICIAL_BUFF (MiscValue 1 magic, EffectBasePoints 1 + EffectDieSides 1 = 2 auras, Spell::EffectStealBeneficialBuff steals that many); Magic Feeder 705546 Effect[0] aura 107 (Spell.dbc) adds one. The dummy carries three of its own magic buffs (Arcane Intellect 1459, Prayer of Fortitude 21562, Mark of the Wild 1126; Dispel 1, 30-60 min); dispel_count target dummy (ADR 1566) reads how many it lost per Leyfeed: 2 without the talent, 3 with it, three casts per arm. Lot S p26 saw both of two buffs go. Leyfeed is a binary spell (Effect 126 with a non-zero value: SPELL_ATTR0_CU_BINARY_SPELL, SpellMgr.cpp), so the dummy's resistance can resist it whole: p11 run 1 lost 0 buffs on one cast of 18. Both cast arms carry spell penetration 823764; the no_cast arm is the control (no buff lost without Leyfeed)."
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph via 705625 (unleash direct damage, spell power 0)",
+      "kind": "metric_delta",
+      "variant": "flame_unleash_direct",
+      "label_suffix": "flame_unleash_direct",
+      "quote": "@s:520091:0@",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 273.0,
+      "after_at_least": 272.5,
+      "after_at_most": 273.5,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[0] SCHOOL_DAMAGE BasePoints 249 (+1 = 250) scaled by the payload script to int(250 x 0.98743) = 246 (tooltip 246.86); the tooltip adds $spfi*0.35. Real Thaumaturgy at the dummy with Flame Glyph 520091 set by the harness in the after arm; read before the first 2000 ms tick of the periodic part, control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane)."
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph via 705625 (unleash direct damage at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "flame_unleash_direct_sp",
+      "label_suffix": "flame_unleash_direct_sp",
+      "quote": "@s:520091:0@",
+      "trigger_spell": 804550,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "weapon_set": "Glyphic",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520097,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 8043.06,
+      "after_at_least": 8035.0,
+      "after_at_most": 8051.0,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520097 Effect[0] SCHOOL_DAMAGE BasePoints 249 (+1 = 250) scaled by the payload script to int(250 x 0.98743) = 246 (tooltip 246.86); the tooltip adds $spfi*0.35. Real Thaumaturgy at the dummy with Flame Glyph 520091 set by the harness in the after arm; read before the first 2000 ms tick of the periodic part, control without a Glyph reads 0. The caster's own damage done multiplier reads 1.110 for 520096 (spell_damage_done diag_done: 1110 of 1000, the source of the 11% not traced, no talent learned), so the stated value is the scaled int base points times 1.110: 431 x 1.110 = 478.4 (Frost), 246 x 1.110 = 273.1 (Flame), 272 x 1.110 = 301.9 (Arcane). Spell power 20000 (spell power arm): (246 + 0.35 x 20000) x 1.110 = 8043.06 (the lane F scenario runemaster-flame-glyph-direct-sp-coefficient.json reads 8043).",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      }
+    },
+    {
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Smolder critical hits +15% of the critical bonus)",
+      "kind": "hit_ratio",
+      "variant": "crit_hit_smolder",
+      "label_suffix": "crit_hit_smolder",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 502628,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706670
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 on family 38 (F-4 c8219575d1 adds the Hurricane strike 645437). Smolder 502628 is DmgClass 2 (melee): Unit::SpellCriticalDamageBonus gives a melee spell a 100% critical bonus (a critical hit is 2.00x), and the modifier raises the bonus by 15% (2.15x): whole-hit ratio 2.15 / 2.00 = 1.075 (mentor M-4-2, M-5-5). Smolder 502628 cast at the dummy, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 706670."
+    },
+    {
+      "spell": 706670,
+      "name": "Elements, Heed My Call! 706670 (Hurricane strike critical hits +15% of the critical bonus)",
+      "kind": "hit_ratio",
+      "variant": "crit_hit_hurricane",
+      "label_suffix": "crit_hit_hurricane",
+      "quote": "Increases the critical damage of Smolder, Hurricane, and Hoarfrost by $s1%.",
+      "expected": 1.075,
+      "observe_spell": 645437,
+      "cast_power": 1480,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706670
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": true,
+      "force_crit": "melee",
+      "trials": 40,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 on family 38 (F-4 c8219575d1 adds the Hurricane strike 645437). Hurricane strike 645437 is DmgClass 2 (melee): Unit::SpellCriticalDamageBonus gives a melee spell a 100% critical bonus (a critical hit is 2.00x), and the modifier raises the bonus by 15% (2.15x): whole-hit ratio 2.15 / 2.00 = 1.075 (mentor M-4-2, M-5-5). Hurricane 645435 cast (ManaCostPercentage 14 paid by cast_power 1480 = the base mana), the 5 strikes 645437 are counted, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 706670.",
+      "cast_spell": 645435,
+      "cast_wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500501,
+      "trigger_spell": 502827,
+      "learn": [
+        500501,
+        502827
+      ],
+      "setup_casts": [
+        500501
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "dummy_distance": 4,
+      "measure_actor": "caster",
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Genesis (the brand releases 50% of the damage dealt as Elemental Damage)",
+      "variant": "accumulate_release",
+      "label_suffix": "accumulate_release",
+      "quote": "accumulating 50% of your damage dealt,",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500502,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502827,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "expected": 0.5,
+      "tolerance": 0.005,
+      "observe_source": "Genesis 500501 (DurationIndex 31 = 8000 ms) Effect[0] dummy aura naming the release 500502 (SCHOOL_DAMAGE, school mask 28, SPELL_ATTR2_CANT_CRIT), Effect[1] MiscValueB 50 ($s2 accumulation share in the tooltip 'accumulating 50% of your damage dealt'). Genesis is cast at the dummy 4 yd in front (Genesis RangeIndex 192 = 5 yd), then a real Primordial Blast 502827 (level-60 rank) after 2000 ms; the brand lasts 8000 ms, the read comes 9500 ms after the blast so the release has fired. Control: the same Primordial Blast without Genesis (Genesis is learned in both phases and cast only in the treatment phase, setup_only_after) leaves 500502 at 0. Spell penetration 823764 and crit off 984954 on the caster, so the release is not partly resisted. Measured: 500502 damage on the dummy divided by the Primordial Blast 502827 damage on the dummy over the phase (the tooltip states a share, so the ratio is independent of stats): 0 without Genesis, 0.50 with it (the 500502 total is the amount the brand stored, 50% of the blast)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500501,
+      "trigger_spell": 500562,
+      "learn": [
+        500501,
+        502827,
+        500562
+      ],
+      "setup_casts": [
+        500501,
+        502827
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "dummy_distance": 4,
+      "measure_actor": "caster",
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Genesis (the release triggers the active Weapon Engraving)",
+      "variant": "release_engraving",
+      "label_suffix": "release_engraving",
+      "quote": "When this deals damage, it triggers your Weapon Engraving.",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 653217
+      },
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "Genesis 500501 (8000 ms) Effect[0] dummy aura naming the release 500502, Effect[1] accumulation. Genesis and a real Primordial Blast 502827 are cast at the dummy 4 yd in front (Genesis RangeIndex 192 = 5 yd), 2000 ms apart; only after the blast has landed is Ice Engraving 653266 (the equip aura of enchant 1004, 40% chance on direct damage: one Weapon Engraving, Ice strike 653217) set on the caster, so the blast cannot roll it. The timed cast is Warpdagger 500562 (teleport, no damage), the brand expires 9500 ms later and its release 500502 is the only damage after the aura is set: one cast of 653217 is the engraving the release triggers (0 in the control phase, which makes no setup cast). p33 and p34 showed the race of the earlier design (aura set right after the blast: the blast rolled the 40% itself, control 1 and after 3 in p34 run 2).",
+      "after_setup_auras": {
+        "index": 1,
+        "auras": [
+          [
+            653266,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705575,
+      "name": "Turbulence (Turbulent Spiral landed tick at 20000 attack power)",
+      "variant": "spiral_tick_ap",
+      "label_suffix": "spiral_tick_ap",
+      "quote": "@s:707153:0@",
+      "trigger_spell": 705575,
+      "target": "dummy",
+      "dummy_distance": 2,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707153,
+        "target": "dummy",
+        "critical": false,
+        "periodic": true
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "player_attack_power": 20000,
+      "before_expected": 0,
+      "expected": 3145.0,
+      "after_at_least": 3138.0,
+      "after_at_most": 3151.0,
+      "wait_ms": 4000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "observe_source": "707153 Turbulent Spiral tooltip 'Enemies in the area take an additional ${$707153m1+$707153ppl1+$AP*0.135} Nature Damage every $707153t1 sec': Effect[0] persistent area aura applying aura 3 periodic damage (Amplitude 1000 ms), EffectBasePoints 96, EffectDieSides 9 (roll 97..105, mean 101), no per-level term, SpellLevel 58, DmgClass 2. A real Turbulence 705575 leaves a spiral at the caster each 500 ms; the dummy 2 yd away stands inside the 3 yd spirals and takes their ticks: the landed periodic damage of 707153 on the dummy divided by the number of ticks (spell_damage_total over spell_damage_count, periodic, non critical; the aura's stored amount reads the raw 105 without bonuses, p36) is the mean tick, 0 without the cast. Attack power: reference 239 + the fixture 20000 = 20239, 0.135 x 20239 = 2732 (int); the base roll 97..105 gives 2829..2837 before the class tuning aura 887020 (+11% on a creature): 3140.2..3149.1, judged in [3138, 3151]. Without the attack power term the tick would read 108..117, at the 0.17 of the helper text on 706526 3925..3934.",
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 707153,
+          "target": "dummy",
+          "critical": false,
+          "periodic": true
+        },
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707463,
+      "name": "Rift Clones (a clone explosion deals the DBC value plus 0.195 attack power)",
+      "variant": "clone_explosion",
+      "label_suffix": "clone_explosion",
+      "quote": "Rift Clones periodically explode dealing ${$707465m1+$707465ppl1+$AP*.195} Arcane damage to all enemies within 5 yds of them.",
+      "trigger_spell": 500671,
+      "gate_spell": 707463,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707466,
+        "target": "dummy",
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 707466,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 198.2,
+      "after_at_least": 195.0,
+      "after_at_most": 199.5,
+      "wait_ms": 1700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707463 Rift Clones: Phase Out 500671 summons 10 clones (707464 Effect[0] base 9 + 1, entry 840004) that run in a random direction; each carries 707465 whose Effect[0] aura 23 triggers the explosion 707466 every 999 ms (SCHOOL_DAMAGE, school mask 64 Arcane, EffectBasePoints 59 + 1 = 60, EffectRealPointsPerLevel 2.0 above BaseLevel 24, radius 5 yd). The tooltip's $707465m1 names an aura effect, the number is the explosion's: at level 60 60 + 36 x 2 = 132, plus 0.195 x attack power 239 = 46.6 (AscensionRunemasterRiftClones.cpp scales it by the owner's attack power): 178.6, times 1.11 for the class tuning aura 887020 effect 0 (+11% against a creature, credited to the Runemaster) = 198.2; the server integer steps (132 + 46 = 178 x 1.11) read 197.6, judged in [195, 199.5]. p38 read 197 in both runs against a first expectation of 178.6 without the tuning factor. Read: the landed non-critical damage of 707466 on the dummy 5 yd from the caster 1700 ms after Phase Out, divided by the number of those hits (credited to the caster, W6), 0 without 707463 (no clone). Spell penetration 823764 and crit off 984954 on the caster."
+    },
+    {
+      "kind": "aura_tick_period",
+      "spell": 705575,
+      "name": "Turbulence (Turbulent Spiral ticks every 1 sec)",
+      "variant": "tick_period",
+      "label_suffix": "tick_period",
+      "quote": "every $707153t1 sec",
+      "quote_spell": 707153,
+      "amplitude": [
+        707153,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 707153,
+      "on": "dummy",
+      "trigger_spell": 705575,
+      "trigger_target": "caster",
+      "learn": [
+        705575
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "window_ms": 6000,
+      "poll_ms": 10,
+      "observe_source": "707153 Turbulent Spiral Effect[0] persistent area aura applying aura 3 PERIODIC_DAMAGE, EffectAmplitude 1000 ms. A real Turbulence 705575 leaves spirals at the caster; the ticks of 707153 on the dummy 3 yd away are read as game-time events and their spacing is judged against the DBC amplitude."
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 806795,
+      "name": "Mystical Etchings 806795 (Fire, Nature, Frost, Arcane damage taken -8%)",
+      "variant": "arcane_taken",
+      "label_suffix": "arcane_taken",
+      "judge": "damage_ratio",
+      "expected": 0.92,
+      "quote": "Reduces all Fire, Nature, Frost, and Arcane damage taken by $s1%.",
+      "strike_spell": 101423,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            806795
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 806795,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            806795
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 806795,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "806795 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 92 (Fire 4 + Nature 8 + Frost 16 + Arcane 64), BasePoints -9 + DieSides 1 + 1 = -8% ($s1, C0 compare: -8). Arcane Volley 101423 (SchoolMask 64, DmgClass 1, 1000 fixed Arcane damage, instant, Effect[0] target enemy; the Starcaller Mu'sha's Resilience 704774 arcane_taken strike) strikes the caster 10 times per arm, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms: control without 806795 (real unlearn) against treatment with it (real learn): expected ratio 0.92. Only the Arcane school of the four is struck.",
+      "striker_spell_hit": true
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 807921,
+      "name": "Mystical Etchings 807921 (Fire, Nature, Frost, Arcane damage taken -15%)",
+      "variant": "arcane_taken",
+      "label_suffix": "arcane_taken",
+      "judge": "damage_ratio",
+      "expected": 0.85,
+      "quote": "Reduces all Fire, Nature, Frost, and Arcane damage taken by $s1%.",
+      "strike_spell": 101423,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            807921
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807921,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            807921
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 807921,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        }
+      ],
+      "observe_source": "807921 Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, MiscValue 92 (Fire 4 + Nature 8 + Frost 16 + Arcane 64), BasePoints -16 + DieSides 1 + 1 = -15% ($s1, C0 compare: -15). Arcane Volley 101423 (SchoolMask 64, DmgClass 1, 1000 fixed Arcane damage, instant, Effect[0] target enemy; the Starcaller Mu'sha's Resilience 704774 arcane_taken strike) strikes the caster 10 times per arm, striker_spell_hit true, fixture 33143 -1000% crit taken on both arms: control without 807921 (real unlearn) against treatment with it (real learn): expected ratio 0.85. Only the Arcane school of the four is struck.",
+      "striker_spell_hit": true
+    },
+    {
+      "kind": "taken_hit",
+      "spell": 705636,
+      "name": "Primal Rune 705636 (Granite Resolve reduces Physical damage taken by an additional 10%)",
+      "variant": "granite_taken",
+      "label_suffix": "granite_taken",
+      "judge": "damage_ratio",
+      "expected": 0.857,
+      "quote": "Granite Resolve now reduces damage taken by an additional $s1%.",
+      "strike_spell": 92559,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 10,
+      "strikes": 1,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "unlearn": [
+            705636
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 705636,
+              "equals": 0
+            }
+          ],
+          "auras": [
+            [
+              520229,
+              1
+            ]
+          ],
+          "refresh": true
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            705636
+          ],
+          "checks": [
+            {
+              "metric": "aura",
+              "spell": 705636,
+              "equals": 1
+            }
+          ],
+          "auras": [
+            [
+              520229,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "observe_source": "705636 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, MiscValue 3 (SPELLMOD_ALL_EFFECTS), BasePoints -11 + 1 = -10 ($s1, C0 compare: -10) on Granite Resolve 520229 (Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN, MiscValue 1 Physical, BasePoints -31 + 1 = -30, 8000 ms). Void Zone 92559 (1000 Physical, DmgClass none, never misses or crits) strikes the caster 10 times per arm with Granite Resolve set on the caster after the learn state of the arm: -30% alone (0.70) against -40% with the passive (0.60), expected ratio 0.60 / 0.70 = 0.857."
+    },
+    {
+      "kind": "duration_ratio",
+      "spell": 806718,
+      "name": "Unbound 806718 (harmful magic effect duration -20%)",
+      "variant": "magic",
+      "label_suffix": "magic",
+      "quote": "Reduces the duration of harmful magic and curse effects on you by $s1%.",
+      "expected_ratio": 0.8,
+      "vehicle_spell": 29991,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "806718 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 2 (DISPEL_CURSE) and Effect[1] MiscValue 1 (DISPEL_MAGIC), BasePoints -21 + 1 = -20% ($s1, C0 compare: -20), consumed by Unit::ModSpellDuration (pattern of Cultist Ungodly Blessing 301241 and Starcaller Way of the Goddess 801976). Vehicle Chains of Ice 29991 (Dispel 1 Magic, 10000 ms) cast once per phase by striker entry 36 at the caster before and after a real learn of 806718: ratio 0.8."
+    },
+    {
+      "kind": "duration_ratio",
+      "spell": 806718,
+      "name": "Unbound 806718 (curse effect duration -20%)",
+      "variant": "curse",
+      "label_suffix": "curse",
+      "quote": "Reduces the duration of harmful magic and curse effects on you by $s1%.",
+      "expected_ratio": 0.8,
+      "vehicle_spell": 51340,
+      "striker_entry": 36,
+      "attempts": 1,
+      "margin_ms": 50,
+      "observe_source": "806718 Effect[0] aura 245 SPELL_AURA_MOD_AURA_DURATION_BY_DISPEL MiscValue 2 (DISPEL_CURSE) and Effect[1] MiscValue 1 (DISPEL_MAGIC), BasePoints -21 + 1 = -20% ($s1, C0 compare: -20), consumed by Unit::ModSpellDuration (pattern of Cultist Ungodly Blessing 301241 and Starcaller Way of the Goddess 801976). Vehicle Curse of Impotence 51340 (Dispel 2 Curse, 15000 ms) cast once per phase by striker entry 36 at the caster before and after a real learn of 806718: ratio 0.8."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520237,
+      "name": "Blade Rift 520237 (stealthed Warpdagger: +10% Magic Damage)",
+      "variant": "blade_rift_amount",
+      "label_suffix": "blade_rift_amount",
+      "quote": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
+      "trigger_spell": 500287,
+      "target": "caster",
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520238,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "520237 Effect[0] aura 42 PROC_TRIGGER_SPELL (passive) triggering 520238 Blade Rift (Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 9 + 1 = +10% ($520238s1), DurationIndex 31 = 8000 ms). AscensionRunemasterTravel.cpp:244-245: an untriggered Warpdagger 500287 cast by a stealthed caster (HasStealthAura) that holds 520237 casts 520238 on itself. Runeshroud 500288 (aura 16 stealth) is set on the caster in both phases; Warpdagger 500287 is cast at the caster before and after a real learn of 520237 and the aura amount read 300 ms later: 0 before, 10 after. The harness casts Warpdagger once, in the treatment phase only (cast_in_before false): a first cast creates the dagger marker and replaces 500287 with the reactivation Warp 500587 (StartTravel, AscensionRunemasterTravel.cpp:121-153), so a second cast in the after phase would be the Warp and cast no 520238.",
+      "phase_auras": [
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520237,
+      "name": "Blade Rift 520237 (stealthed Warpdagger: lasts 8 sec)",
+      "variant": "blade_rift_duration",
+      "label_suffix": "blade_rift_duration",
+      "quote": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
+      "trigger_spell": 500287,
+      "target": "caster",
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 520238
+      },
+      "before_expected": 0,
+      "expected": 7700,
+      "tolerance": 400,
+      "void_on_cast_failure": true,
+      "observe_source": "520237 Effect[0] aura 42 PROC_TRIGGER_SPELL (passive) triggering 520238 Blade Rift (Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 9 + 1 = +10% ($520238s1), DurationIndex 31 = 8000 ms). AscensionRunemasterTravel.cpp:244-245: an untriggered Warpdagger 500287 cast by a stealthed caster (HasStealthAura) that holds 520237 casts 520238 on itself. Same two phases, the aura remaining duration read 300 ms after the cast: about 7700 ms of the 8000 ms (tolerance 400), 0 before the learn. The harness casts Warpdagger once, in the treatment phase only (cast_in_before false): a first cast creates the dagger marker and replaces 500287 with the reactivation Warp 500587 (StartTravel, AscensionRunemasterTravel.cpp:121-153), so a second cast in the after phase would be the Warp and cast no 520238.",
+      "phase_auras": [
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_in_before": false
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 520237,
+      "name": "Blade Rift 520237 (control: no aura without stealth)",
+      "variant": "blade_rift_unstealthed",
+      "label_suffix": "blade_rift_unstealthed",
+      "quote": "While stealthed, using Warpdagger now increases your Magic Damage dealt by $520238s1% for $520238d.",
+      "trigger_spell": 500287,
+      "target": "caster",
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 520238,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "520237 Effect[0] aura 42 PROC_TRIGGER_SPELL (passive) triggering 520238 Blade Rift (Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints 9 + 1 = +10% ($520238s1), DurationIndex 31 = 8000 ms). AscensionRunemasterTravel.cpp:244-245: an untriggered Warpdagger 500287 cast by a stealthed caster (HasStealthAura) that holds 520237 casts 520238 on itself. Control arm without Runeshroud: Warpdagger 500287 is cast out of stealth before and after the learn and 520238 stays absent (0 and 0). The harness casts Warpdagger once, in the treatment phase only (cast_in_before false): a first cast creates the dagger marker and replaces 500287 with the reactivation Warp 500587 (StartTravel, AscensionRunemasterTravel.cpp:121-153), so a second cast in the after phase would be the Warp and cast no 520238.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Smolder critical chance +25% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "smolder_frozen_crit",
+      "label_suffix": "smolder_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 25,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 26,
+      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
+    },
+    {
+      "spell": 560039,
+      "name": "Frost Spectre 560039 (Primordial Blast critical chance +25% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "blast_frozen_crit",
+      "label_suffix": "blast_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 25,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          560039
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 36,
+      "expected_source": "560039 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1; C0 compare 25). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 560039 learned: the critical share must rise by 25 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
+    },
+    {
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Smolder critical chance +50% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "smolder_frozen_crit",
+      "label_suffix": "smolder_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 50,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 22,
+      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
+    },
+    {
+      "spell": 561350,
+      "name": "Frost Spectre 561350 (Primordial Blast critical chance +50% against Frozen)",
+      "kind": "crit_rate",
+      "variant": "blast_frozen_crit",
+      "label_suffix": "blast_frozen_crit",
+      "quote": "Increases the critical strike chance and critical damage of Smolder and Primordial Blast against Frozen targets by $s1%.",
+      "expected": 50,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "target_auras": [
+        [
+          122,
+          1
+        ]
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          561350
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "trials": 130,
+      "parts": 26,
+      "expected_source": "561350 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20000 (masked critical strike chance), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1; C0 compare 50). Smolder / Primordial Blast hits on the dummy held Frozen by Frost Nova 122 before every cast, spell penetration 823764, without and with 561350 learned: the critical share must rise by 50 points (Newcombe 99% interval). Pilot p45 (130 casts per arm, one part): +24.62 and +23.85 / +20.77 points, interval +14.96..+35.42 (effect present, not final); an interval inside the band needs about 3079 (Smolder) and 3936-4391 (Blast) hits per arm, hence parts."
+    },
+    {
+      "spell": 804094,
+      "name": "Windbreaker 804094 (Hurricane strike damage +30% with Weapon Engraving: Air)",
+      "kind": "hit_ratio",
+      "variant": "air_hurricane",
+      "label_suffix": "air_hurricane",
+      "quote": "While Weapon Engraving: Air is active, the damage of each strike of your Hurricane is increased by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 645437,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653223,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804094
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653223,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "cast_wait_ms": 2600,
+      "cast_spell": 645435,
+      "expected_source": "804094 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, SpellMod 12, BasePoints 29 + 1 = +30 ($s1). Non-critical Hurricane strike 645437 hits (cast through 645435) on the dummy with spell penetration 823764 and Weapon Engraving: Air 653223 set on the caster in both arms, without and with 804094 learned: expected mean ratio 1.30 (observation, expected_source of Cinderstorm Runes 706458 for the Hurricane read)."
+    },
+    {
+      "spell": 804094,
+      "name": "Windbreaker 804094 (control: no change without Weapon Engraving: Air)",
+      "kind": "hit_ratio",
+      "variant": "no_air_hurricane",
+      "label_suffix": "no_air_hurricane",
+      "quote": "While Weapon Engraving: Air is active, the damage of each strike of your Hurricane is increased by $s1%.",
+      "expected": 1.0,
+      "observe_spell": 645437,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          804094
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "cast_wait_ms": 2600,
+      "cast_spell": 645435,
+      "expected_source": "Control: the same reads without Weapon Engraving: Air 653223 on the caster, 804094 must not change the Hurricane strike damage (expected ratio 1.00)."
+    },
+    {
+      "spell": 801511,
+      "name": "Spellfire Runes 801511 (next Smolder damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "next_smolder",
+      "label_suffix": "next_smolder",
+      "quote": "to reset the cooldown of Smolder, and increase the damage of your next Smolder by $801512s1%.",
+      "expected": 1.2,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801512,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "801511 triggers 801512 (AscensionRunemasterSecondary.cpp:186-197): 801512 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, BasePoints 19 + 1 = +20% ($801512s1, C0 compare), Effect[2] a -100% cost modifier. Non-critical Smolder 502628 hits on the dummy with spell penetration 823764, without and with the ready aura 801512 set before every cast (it is consumed by the cast): expected mean ratio 1.20."
     }
   ],
   "player_observations": [],
