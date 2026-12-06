@@ -2639,6 +2639,58 @@
       "expected": 0,
       "tolerance": 2,
       "observe_source": "Cold Elements 520138 (ProcChance 20, proven by 520138 proc_rate) is forced for the scenario (forced_roll, the 20% roll is the proc_rate claim, here only the effect is read); a landed Elemental Burst 802202 on the dummy then casts Cold Elements 802648 on the caster. 802648 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 (-100%) on the Frigid Blast mask: the cast time of Frigid Blast 500118 (CastingTimeIndex 16 = 1500 ms) reads 1500 without and 0 with the aura."
+    },
+    {
+      "spell": 705634,
+      "name": "Kirin Tor Agent (Eye of the Beholder grants the aura)",
+      "kind": "metric_delta",
+      "variant": "grant",
+      "label_suffix": "grant",
+      "quote": "Casting Eye of the Beholder now rapidly reduces the coldown of your Rune spells and Phase Out for the duration.",
+      "trigger_spell": 500121,
+      "gate_spell": 705634,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 706422
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "705634 Effect[0] aura 42 PROC_TRIGGER_SPELL ProcChance 100 trigger 706422, spell_proc rev_20260928_63_runemaster_kirin_tor_agent.sql (ProcFlags 0x4000, cast phase, family 38 mask1 4): one real Eye of the Beholder 500121 on the caster reads 706422 at 0 stacks without the talent and 1 stack with it (100% chance, one cast)."
+    },
+    {
+      "spell": 706422,
+      "name": "Kirin Tor Agent (Guarding Rune remaining cooldown cut every tick)",
+      "kind": "cooldown_tick_cut",
+      "label_suffix": "tick_cut_500464",
+      "variant": "tick_cut_500464",
+      "quote": "Casting Eye of the Beholder now rapidly reduces the coldown of your Rune spells and Phase Out for the duration.",
+      "cooled_spell": 500464,
+      "phase_aura": 706422,
+      "expected_pct": 5,
+      "cast_power": 1480,
+      "observe_source": "706422 Kirin Tor Agent (the aura Eye of the Beholder grants through 705634, DurationIndex 8) has three PERIODIC_TRIGGER_SPELL effects every 3000 ms casting 807980, 807629 and 807979; each triggered spell has SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT (192) effects, BasePoints 4 + DieSides 1 = 5 percent of the remaining cooldown, MiscValue the cooled spell: 807629 carries 524930 Ice Rune, 500464 Guarding Rune and 572134 Speed Rune, 807979 carries 500671 Phase Out. Guarding Rune 500464 is cast at the dummy with 706422 set on the caster; its remaining cooldown is read every 120 ms, 80 reads: each 3000 ms tick cuts 5% of what remains.",
+      "reads": 80,
+      "read_step_ms": 120
+    },
+    {
+      "spell": 706422,
+      "name": "Kirin Tor Agent (Phase Out remaining cooldown cut every tick)",
+      "kind": "cooldown_tick_cut",
+      "label_suffix": "tick_cut_500671",
+      "variant": "tick_cut_500671",
+      "quote": "Casting Eye of the Beholder now rapidly reduces the coldown of your Rune spells and Phase Out for the duration.",
+      "cooled_spell": 500671,
+      "phase_aura": 706422,
+      "expected_pct": 5,
+      "cast_power": 1480,
+      "observe_source": "706422 Kirin Tor Agent (the aura Eye of the Beholder grants through 705634, DurationIndex 8) has three PERIODIC_TRIGGER_SPELL effects every 3000 ms casting 807980, 807629 and 807979; each triggered spell has SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT (192) effects, BasePoints 4 + DieSides 1 = 5 percent of the remaining cooldown, MiscValue the cooled spell: 807629 carries 524930 Ice Rune, 500464 Guarding Rune and 572134 Speed Rune, 807979 carries 500671 Phase Out. Phase Out 500671 is cast at the dummy with 706422 set on the caster; its remaining cooldown is read every 120 ms, 80 reads: each 3000 ms tick cuts 5% of what remains.",
+      "reads": 80,
+      "read_step_ms": 120
     }
   ],
   "player_observations": [],
