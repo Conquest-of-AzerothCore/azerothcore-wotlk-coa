@@ -1,11 +1,13 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "BossControlTargeting.h"
 #include "Creature.h"
+#include "DungeonMode.h"
 #include "Map.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellInfo.h"
 #include "ThreatManager.h"
+#include <unordered_map>
 
 namespace
 {
@@ -28,21 +30,23 @@ namespace
     // Doctor Theolen Krastinov's Ghoulish Potion picks a damage dealer, but its splash still reaches anyone near them.
     constexpr uint32 SPELL_KRASTINOV_GHOULISH_POTION = 92624;
 
-    // On Ascension, Archmage Arugal's curses still take tanks and healers, but never a player who fights him alone.
-    constexpr uint32 NPC_ARCHMAGE_ARUGAL = 4275;
+    std::unordered_map<uint32, BossControl::Rules> BossRules;
 
-    bool IsArchmageArugal(Unit const* caster)
+    BossControl::Rules RulesFor(Unit const* caster)
     {
-        return caster->GetEntry() == NPC_ARCHMAGE_ARUGAL;
+        auto const itr = BossRules.find(caster->GetEntry());
+        return itr != BossRules.end() ? itr->second : BossControl::Rules();
     }
+}
 
-    // Magister Kalendris' Dominate Mind would leave a lone player's fight with nobody to hold him, so he evades.
-    constexpr uint32 NPC_MAGISTER_KALENDRIS = 11487;
+void BossControl::SetRules(uint32 entry, Rules const& rules)
+{
+    BossRules[entry] = rules;
+}
 
-    bool IsMagisterKalendris(Unit const* caster)
-    {
-        return caster->GetEntry() == NPC_MAGISTER_KALENDRIS;
-    }
+void BossControl::ClearRules()
+{
+    BossRules.clear();
 }
 
 bool BossControl::IsControlSpell(SpellInfo const* spellInfo)
@@ -79,6 +83,10 @@ bool BossControl::Applies(Unit const* caster, SpellInfo const* spellInfo)
     Map const* map = caster->FindMap();
     MapEntry const* entry = map ? map->GetEntry() : nullptr;
     if (!entry || !entry->IsNonRaidDungeon() || entry->Expansion() != 0)
+        return false;
+
+    Rules const rules = RulesFor(caster);
+    if (!(rules.flags & RULE_ALL) || !DungeonMode::Allows(map, rules.modes))
         return false;
 
     return IsControlSpell(spellInfo);
@@ -127,13 +135,14 @@ bool BossControl::Forbids(Unit const* caster, Unit const* target, SpellInfo cons
     if (!target || !Applies(caster, spellInfo))
         return false;
 
-    if (IsArchmageArugal(caster))
-        return !HasSeveralEngagedPlayers(caster);
-
-    if (IsMagisterKalendris(caster) && !HasSeveralEngagedPlayers(caster))
+    Rules const rules = RulesFor(caster);
+    if (rules.flags & RULE_SPARE_EVERY_PLAYER)
         return true;
 
-    if (IsProtectedTarget(target))
+    if ((rules.flags & RULE_SPARE_LONE_PLAYER) && !HasSeveralEngagedPlayers(caster))
+        return true;
+
+    if ((rules.flags & RULE_SPARE_TANKS_AND_HEALERS) && IsProtectedTarget(target))
         return true;
 
     return spellInfo->Id == SPELL_HEX_OF_JAMMAL_AN_TIMER && !HasAnotherEngagedPlayer(caster, target);
@@ -147,13 +156,14 @@ bool BossControl::ForbidsCast(Unit const* caster, Unit const* explicitTarget, Sp
     if (explicitTarget && explicitTarget != caster)
         return Forbids(caster, explicitTarget, spellInfo);
 
-    if (IsArchmageArugal(caster))
-        return !HasSeveralEngagedPlayers(caster);
-
-    if (IsMagisterKalendris(caster) && !HasSeveralEngagedPlayers(caster))
+    Rules const rules = RulesFor(caster);
+    if (rules.flags & RULE_SPARE_EVERY_PLAYER)
         return true;
 
-    return !HasEngagedUnprotectedPlayer(caster);
+    if ((rules.flags & RULE_SPARE_LONE_PLAYER) && !HasSeveralEngagedPlayers(caster))
+        return true;
+
+    return (rules.flags & RULE_SPARE_TANKS_AND_HEALERS) && !HasEngagedUnprotectedPlayer(caster);
 }
 
 bool BossControl::SparesAreaTargets(SpellInfo const* spellInfo)

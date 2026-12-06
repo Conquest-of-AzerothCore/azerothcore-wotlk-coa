@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Witch Hunter: Auto Shot's +15% ranged attack speed stacks multiplicatively with Hail of Gunfire (O-21)",
-  "contract": "Auto Shot 75 reads 'Increases your ranged Attack Speed by 15%.' for a holder of 552011, which the live baseline grants to the Witch Hunter (owner ruling O-21, mentor D-127). Witch Hunter code applies it through Unit::ApplyAttackTimePercentMod(RANGED_ATTACK, 15, apply), the call an aura 140 of amount 15 makes, so the ranged base attack time (UNIT_FIELD_BASEATTACKTIME + 2) is the weapon delay x 100 / 115. A CustomData flag makes the sync idempotent on login, learn and forget. Every assert window is the expected value +-1 ms; it excludes the lost bonus (the weapon delay) and a doubled bonus (delay x (100 / 115)^2 = delay / 1.3225). Weapon delays: Old Blunderbuss 2508 2300 ms, Light Crossbow 15807 2500 ms, Heavy Crossbow 15809 2800 ms (item_template delay). Hail of Gunfire 804187 is an aura 140 of 10% through the same engine call; each removal divides out its own percentage only.",
+  "name": "Witch Hunter: Auto Shot's +33% ranged attack speed stacks multiplicatively with Hail of Gunfire (O-21)",
+  "contract": "Auto Shot 75 reads 'Increases your ranged Attack Speed by 33%.' for a holder of 560034, which the live baseline grants to the Witch Hunter (owner ruling O-21, mentor D-127). Shared CoA script AscensionAutoShotHaste applies it through Unit::ApplyAttackTimePercentMod(RANGED_ATTACK, 33, apply), the call an aura 140 of amount 33 makes, so the ranged base attack time (UNIT_FIELD_BASEATTACKTIME + 2) is the weapon delay x 100 / 133. A CustomData flag makes the sync idempotent on login, learn and forget. Every assert window is the expected value +-1 ms; it excludes the lost bonus (the weapon delay) and a doubled bonus (delay x (100 / 133)^2 = delay / 1.3225). Weapon delays: Old Blunderbuss 2508 2300 ms, Light Crossbow 15807 2500 ms, Heavy Crossbow 15809 2800 ms (item_template delay). Hail of Gunfire 804187 is an aura 140 of 10% through the same engine call; each removal divides out its own percentage only.",
   "timeout_ms": 120000,
   "players": [
     {
@@ -47,12 +47,12 @@
     },
     {
       "action": "assert",
-      "label": "Before Hail of Gunfire: 2300 x 100 / 115 = 2000.00 ms",
+      "label": "Before Hail of Gunfire: 2300 x 100 / 133 = 2000.00 ms",
       "actor": "wh",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 1999.0,
-      "max": 2001.0,
+      "min": 1728.32,
+      "max": 1730.32,
       "within_ms": 3000
     },
     {
@@ -72,12 +72,12 @@
     },
     {
       "action": "assert",
-      "label": "Auto Shot and Hail of Gunfire: 2300 / (1.15 x 1.10) = 2300 / 1.265 = 1818.18 ms",
+      "label": "Auto Shot and Hail of Gunfire: 2300 / (1.33 x 1.10) = 2300 / 1.463 = 1572.11 ms",
       "actor": "wh",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 1817.18,
-      "max": 1819.18,
+      "min": 1571.11,
+      "max": 1573.11,
       "within_ms": 3000
     },
     {
@@ -104,12 +104,12 @@
     },
     {
       "action": "assert",
-      "label": "Both again: 2300 / 1.265 = 1818.18 ms",
+      "label": "Both again: 2300 / 1.463 = 1572.11 ms",
       "actor": "wh",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 1817.18,
-      "max": 1819.18,
+      "min": 1571.11,
+      "max": 1573.11,
       "within_ms": 3000
     },
     {
@@ -120,12 +120,12 @@
     },
     {
       "action": "assert",
-      "label": "Auto Shot alone: 2300 x 100 / 115 = 2000.00 ms",
+      "label": "Auto Shot alone: 2300 x 100 / 133 = 2000.00 ms",
       "actor": "wh",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 1999.0,
-      "max": 2001.0,
+      "min": 1728.32,
+      "max": 1730.32,
       "within_ms": 3000
     }
   ]

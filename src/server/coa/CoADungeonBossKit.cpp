@@ -8,6 +8,7 @@
 #include "CreatureAI.h"
 #include "DatabaseEnv.h"
 #include "DataMap.h"
+#include "DungeonMode.h"
 #include "Field.h"
 #include "Log.h"
 #include "Map.h"
@@ -51,6 +52,7 @@ namespace
         uint32 spell = 0;
         uint8 event = KIT_TIMER;
         uint8 difficulty = 0;
+        uint8 modes = DungeonMode::All;
         uint32 initialMin = 0, initialMax = 0, repeatMin = 0, repeatMax = 0;
         uint8 healthPct = 0;
         uint8 target = KIT_TARGET_VICTIM;
@@ -129,8 +131,9 @@ public:
     {
         Kits.clear();
         uint32 count = 0;
-        if (QueryResult result = WorldDatabase.Query("SELECT entry, spell, event, difficulty, initial_min, initial_max, repeat_min, "
-            "repeat_max, health_pct, target, cast_flags, base_points FROM coa_dungeon_boss_kit ORDER BY entry, id"))
+        if (QueryResult result = WorldDatabase.Query("SELECT entry, spell, event, difficulty, initial_min, initial_max, "
+            "repeat_min, repeat_max, health_pct, target, cast_flags, base_points, modes FROM coa_dungeon_boss_kit "
+            "ORDER BY entry, id"))
         {
             do
             {
@@ -147,6 +150,13 @@ public:
                 kit.target = f[9].Get<uint8>();
                 kit.castFlags = f[10].Get<uint8>();
                 kit.basePoints = f[11].Get<int32>();
+                kit.modes = f[12].Get<uint8>();
+                if (!DungeonMode::IsValid(kit.modes))
+                {
+                    LOG_ERROR("sql.sql", "coa_dungeon_boss_kit entry {} spell {} has invalid modes {}, using all modes",
+                        f[0].Get<uint32>(), kit.spell, kit.modes);
+                    kit.modes = DungeonMode::All;
+                }
                 Kits[f[0].Get<uint32>()].push_back(kit);
                 ++count;
             } while (result->NextRow());
@@ -180,6 +190,7 @@ public:
         }
 
         bool mythic = map->GetDifficulty() == DUNGEON_DIFFICULTY_EPIC;
+        uint8 mode = DungeonMode::Of(map);
         KitState* state = me->CustomData.GetDefault<KitState>("coa_boss_kit");
         if (!state->running)
         {
@@ -189,6 +200,8 @@ public:
             {
                 KitEntry const& kit = kits[i];
                 if ((kit.difficulty & KIT_ONLY_HEROIC && mythic) || (kit.difficulty & KIT_ONLY_MYTHIC && !mythic))
+                    continue;
+                if (!DungeonMode::Allows(kit.modes, mode))
                     continue;
                 if (kit.event == KIT_PULL)
                     state->timers[i] = 0;

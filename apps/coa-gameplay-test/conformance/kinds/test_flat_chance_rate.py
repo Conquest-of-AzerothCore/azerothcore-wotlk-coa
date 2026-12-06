@@ -205,6 +205,7 @@ class FlatChanceRateTests(unittest.TestCase):
                  if step.get('metric') == 'spell_damage_count' and step.get('periodic')]
         self.assertTrue(all(step['target'] == own_dummy(step['actor']) for step in reads))
         self.assertEqual([len(arm['segments']) for arm in expectation.model['arms']], [8, 8])
+        self.assertIn(', no group,', scenario['contract'])
 
     def test_streams_place_every_caster_and_assert_ground_and_distances(self):
         scenario, _ = self.built(TICK_STREAMS)
@@ -1118,6 +1119,132 @@ class FlatChanceCertainTests(unittest.TestCase):
             with self.subTest(why), self.assertRaises(ValueError):
                 self.built(**changes)
         self.built(cycles=359)
+
+
+
+MARCH = 801774
+SOUND_OF_WAR = 572612
+GUARDIAN = {'class_id': 18, 'name': 'Guardian', 'race': 1, 'level': 60, 'skill_lines': [], 'reference_stats': {}}
+ALLY_RATE = {'spell': MARCH, 'name': "Hero's March (allies' Sound of War chance)", 'kind': 'flat_chance_rate',
+             'variant': 'ally_sow_rate', 'label_suffix': 'ally_sow_rate',
+             'quote': 'In addition, allies within $803524a1 yds of you have a $803524h% chance to trigger a Sound of '
+                      'War on any damage dealt.',
+             'chance_pct': 5, 'talents': [], 'trigger_spell': MARCH, 'trigger_target': 'caster',
+             'layout': [{'do': 'trigger', 'wait_ms': 1000}, {'do': 'ally_attack', 'wait_ms': 13500},
+                        {'do': 'wait', 'wait_ms': 1000}],
+             'trial': {'metric': 'melee_damage_count', 'actor': 'ally'},
+             'event': {'metric': 'spell_cast_count', 'spell': SOUND_OF_WAR, 'actor': 'ally'},
+             'ally': {'source': 'the raid aura rolls on the damage of a grouped ally other than its caster'},
+             'cycles': 32, 'unlearned_cycles': 1, 'trials_per_cycle': 5, 'parts': 4, 'streams': 8,
+             'isolation': {'reach_yd': 10, 'source': 'raid aura 10 yd, group per stream; Sound of War 8 yd'}}
+
+
+def allies(count: int) -> list[str]:
+    return ['ally'] + [f'ally{index}' for index in range(1, count)]
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceAllyTests(unittest.TestCase):
+    def built(self, **changes):
+        return behaviour_scenario(GUARDIAN, {**ALLY_RATE, **changes})
+
+    def test_every_stream_adds_an_ally_that_swings_at_its_own_dummy_between_the_casts(self):
+        scenario, [expectation] = self.built()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertEqual(scenario['schema'], 2)
+        self.assertEqual([player['id'] for player in scenario['players']][8:], allies(8))
+        steps = scenario['steps']
+        attacks = [step for step in steps if step['action'] == 'attack']
+        self.assertEqual(len(attacks), 8 * 33)
+        self.assertTrue(all(step['target'] == step['actor'].replace('ally', 'dummy') for step in attacks))
+        self.assertEqual(sum(1 for step in steps if step['action'] == 'stop_attack'), 8 * 33)
+        windows = [step['ms'] for step in steps if step.get('label') == 'ally attack']
+        self.assertEqual(set(windows), {13500})
+        casts = [step for step in steps if step['action'] == 'cast']
+        self.assertTrue(all(step['spell'] == MARCH and step['target'] == step['actor'] for step in casts))
+        reads = [step for step in steps if step.get('metric') in ('melee_damage_count', 'spell_cast_count')]
+        self.assertEqual({step['actor'] for step in reads}, set(allies(8)))
+        self.assertTrue(all(step.get('spell') == SOUND_OF_WAR for step in reads
+                            if step['metric'] == 'spell_cast_count'))
+        self.assertEqual(expectation.model['control'], 'ungrouped')
+        self.assertEqual(expectation.model['arms'][0]['name'], 'ungrouped')
+        self.assertIn(', no group initially,', scenario['contract'])
+        self.assertNotIn(', no group,', scenario['contract'])
+        self.assertIn('ungrouped against grouped', scenario['contract'])
+
+    def test_each_ally_joins_its_own_casters_group_between_the_arms(self):
+        scenario, _ = self.built()
+        steps = scenario['steps']
+        groups = [index for index, step in enumerate(steps) if step['action'] == 'group']
+        self.assertEqual([(steps[index]['actor'], steps[index]['target']) for index in groups],
+                         list(zip(['caster'] + [f'caster{index}' for index in range(1, 8)], allies(8))))
+        self.assertEqual(groups, list(range(groups[0], groups[0] + 8)))
+        labels = [step.get('label', '') for step in steps]
+        last_control = max(index for index, label in enumerate(labels) if ' unlearned s7 end ' in label)
+        first_treatment = min(index for index, label in enumerate(labels) if ' treatment s0 start ' in label)
+        self.assertTrue(last_control < groups[0] and groups[-1] < first_treatment)
+        self.assertFalse([step for step in steps if step['action'] == 'learn' and step['spell'] != MARCH])
+
+    def test_each_ally_stands_at_its_caster_with_the_casters_weapons(self):
+        scenario, [expectation] = self.built()
+        steps = scenario['steps']
+        for unit in ('caster7', 'ally7'):
+            moves = [step for step in steps if step['action'] == 'relocate' and step['actor'] == unit]
+            self.assertEqual(round(sum(step.get('dx', 0) for step in moves), 3), 100.0)
+            self.assertEqual(sum(step.get('dy', 0) for step in moves), -3)
+        distances = {step['label'].split(' isolation ')[1]: step for step in steps
+                     if step.get('metric') == 'distance' and ' ally to ' in step['label']}
+        self.assertEqual(len(distances), 16)
+        self.assertEqual((distances['s3 ally to dummy distance']['min'], distances['s3 ally to dummy distance']['max'],
+                          distances['s3 ally to dummy distance']['target']), (2.5, 3.5, 'dummy3'))
+        self.assertEqual((distances['s3 ally to caster distance']['max'],
+                          distances['s3 ally to caster distance']['target']), (0.5, 'caster3'))
+        bounds = {item['label']: item['status'] for item in expectation.model['isolation']}
+        self.assertEqual(bounds[distances['s3 ally to caster distance']['label']], 'unmeasured')
+
+    def test_an_ally_hit_on_another_streams_dummy_alerts(self):
+        scenario, [expectation] = self.built()
+        crossing = [step for step in scenario['steps'] if step.get('label', '').endswith(' ally')
+                    and step.get('metric') == 'spell_damage_count']
+        self.assertEqual(len(crossing), 8 * 7 * 2)
+        self.assertTrue(all(step['caster'].startswith('ally') and step['max'] == 0 for step in crossing))
+        part = counted_run(expectation, {'ungrouped': (48, 0), 'treatment': (1536, 77)})
+        label = next(step['label'] for step in crossing if f'dummy {SOUND_OF_WAR} from s1 ally' in step['label'])
+        part.values[label] = 1
+        verdict = flat_chance_verdict(base_verdict(expectation), part, expectation.model)
+        self.assertEqual(verdict.status, 'alert')
+
+    def test_the_rate_is_judged_with_the_group_as_its_condition(self):
+        _, [expectation] = self.built()
+        runs = [counted_run(expectation, {'ungrouped': (48, 0), 'treatment': (1536, 77)}) for _ in range(4)]
+        verdict = POOLED_JUDGE(base_verdict(expectation), runs, expectation.model)
+        self.assertEqual(verdict.status, 'ok')
+        self.assertEqual(verdict.detail[CONTRAST], 'condition')
+        runs[0] = counted_run(expectation, {'ungrouped': (48, 1), 'treatment': (1536, 77)})
+        self.assertEqual(POOLED_JUDGE(base_verdict(expectation), runs, expectation.model).status, 'alert')
+
+    def test_refused_ally_inputs(self):
+        melee = ALLY_RATE['trial']
+        refused = {
+            'an ally without streams': {'streams': 1, 'isolation': None, 'cycles': 300},
+            'a talent besides the group': {'talents': [MARCH]},
+            'an out of combat control': {'out_of_combat_control': True},
+            'no ally swing step': {'layout': [{'do': 'trigger', 'wait_ms': 15500}]},
+            'a caster trial': {'trial': {'metric': 'spell_damage_count', 'spell': SOUND_OF_WAR}},
+            'a melee trial of the caster': {'trial': {'metric': 'melee_damage_count'}},
+            'a melee trial with a spell': {'trial': {**melee, 'spell': SOUND_OF_WAR}},
+            'a melee event': {'event': {**melee}},
+            'an ally aura event': {'event': {'metric': 'aura', 'spell': 803524, 'actor': 'ally'}},
+            'an unknown actor': {'trial': {**melee, 'actor': 'dummy'}},
+            'an empty source': {'ally': {'source': ' '}},
+            'an extra ally key': {'ally': {**ALLY_RATE['ally'], 'raid': True}},
+        }
+        for why, changes in refused.items():
+            with self.subTest(why), self.assertRaises(ValueError):
+                self.built(**changes)
+        without = {key: value for key, value in ALLY_RATE.items() if key != 'ally'}
+        with self.assertRaisesRegex(ValueError, 'without the ally option'):
+            behaviour_scenario(GUARDIAN, without)
 
 
 if __name__ == '__main__':

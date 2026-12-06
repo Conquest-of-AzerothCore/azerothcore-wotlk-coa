@@ -14,6 +14,7 @@
 #include "MailMgr.h"
 #include "Map.h"
 #include "ManastormRun.h"
+#include "ManastormMgr.h"
 #include "ManastormModuleConfig.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
@@ -119,6 +120,11 @@ ManastormRewards& ManastormRewards::Instance()
 bool ManastormRewards::Load()
 {
     _loaded = false;
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        ++_cacheGeneration;
+        _characterCaches.clear();
+    }
     _cacheBrackets.clear();
     _cacheUnlockRequirements.clear();
     _releasedItemLevelCaps.fill(std::numeric_limits<uint32>::max());
@@ -1085,6 +1091,41 @@ bool ManastormRewards::LoadCoATokenState(ObjectGuid::LowType characterGuid, Mana
     return true;
 }
 
+bool ManastormRewards::LoadCachedCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const
+{
+    state = {};
+    bool const resetsWithWindow = ManastormModuleConfig::CoAFirstClearResetsWithWindow();
+    uint32 const now = uint32(GameTime::GetGameTime().count());
+    uint64 generation = 0;
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        auto itr = _characterCaches.find(characterGuid);
+        if (itr != _characterCaches.end() && itr->second.CoATokenState)
+        {
+            CachedCoATokenState const& cached = *itr->second.CoATokenState;
+            bool const windowValid = cached.State.Window.Start == 0 ||
+                (now >= cached.State.Window.Start && now < cached.State.Window.End);
+            if (cached.FirstClearResetsWithWindow == resetsWithWindow && windowValid)
+            {
+                state = cached.State;
+                return true;
+            }
+        }
+        generation = _cacheGeneration;
+    }
+
+    if (!LoadCoATokenState(characterGuid, state))
+        return false;
+
+    if (ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)))
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        if (_cacheGeneration == generation)
+            _characterCaches[characterGuid].CoATokenState = CachedCoATokenState{state, resetsWithWindow};
+    }
+    return true;
+}
+
 bool ManastormRewards::IsCoAFirstClear(ManastormCoATokenState const& state, ManastormMode mode,
     bool endgame, uint32 depth) const
 {
@@ -1207,6 +1248,7 @@ bool ManastormRewards::AwardCoAGreedyReward(Player* player, ManastormRun const& 
         return false;
     }
     claims.Keep();
+    InvalidateCharacterCache(guid);
     PublishCommitted(publications);
     player->SendSystemMessage(Acore::StringFormat("Greedy Demon: +{} Bazaar Tokens.", quantity));
     return true;
@@ -1218,7 +1260,7 @@ std::string ManastormRewards::CoATokenClientState(ObjectGuid::LowType characterG
     if (!IsCoALootMode(characterGuid))
         return "{enabled=false}";
     ManastormCoATokenState state;
-    if (!LoadCoATokenState(characterGuid, state))
+    if (!LoadCachedCoATokenState(characterGuid, state))
         return "{enabled=true,unavailable=true}";
     std::ostringstream lua;
     uint32 bonusItem = 0;
@@ -1377,6 +1419,54 @@ bool ManastormRewards::LoadWeeklyCacheAllowance(ObjectGuid::LowType characterGui
     return true;
 }
 
+bool ManastormRewards::LoadCachedWeeklyCacheAllowance(ObjectGuid::LowType characterGuid,
+    ManastormWeeklyCacheAllowance& allowance) const
+{
+    if (!ManastormModuleConfig::WeeklyCacheLockoutEnabled())
+        return LoadWeeklyCacheAllowance(characterGuid, allowance);
+
+    uint32 const limit = ManastormModuleConfig::WeeklyCacheLockoutLimit();
+    auto const now = GameTime::GetGameTime();
+    auto reset = sWorld->GetNextWeeklyQuestsResetTime();
+    if (reset <= now)
+        reset = Seconds(Acore::Time::GetNextTimeWithDayAndHour(4, 6, now.count()));
+    uint32 const resetTime = uint32(reset.count());
+
+    uint64 generation = 0;
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        auto itr = _characterCaches.find(characterGuid);
+        if (itr != _characterCaches.end() && itr->second.WeeklyCacheAllowance)
+        {
+            ManastormWeeklyCacheAllowance const& cached = *itr->second.WeeklyCacheAllowance;
+            if (cached.Enabled && cached.Limit == limit && cached.ResetTime == resetTime)
+            {
+                allowance = cached;
+                return true;
+            }
+        }
+        generation = _cacheGeneration;
+    }
+
+    if (!LoadWeeklyCacheAllowance(characterGuid, allowance))
+        return false;
+
+    if (ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)))
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        if (_cacheGeneration == generation)
+            _characterCaches[characterGuid].WeeklyCacheAllowance = allowance;
+    }
+    return true;
+}
+
+void ManastormRewards::InvalidateCharacterCache(ObjectGuid::LowType characterGuid) const
+{
+    std::lock_guard<std::mutex> lock(_cacheMutex);
+    ++_cacheGeneration;
+    _characterCaches.erase(characterGuid);
+}
+
 bool ManastormRewards::LoadState(
     ObjectGuid::LowType characterGuid,
     ManastormMode mode,
@@ -1398,39 +1488,44 @@ bool ManastormRewards::LoadState(
     QueryResult result =
         CharacterDatabase.Query(
             "SELECT "
-            "cache_chance_pct, "
-            "bedlam_remainder_bp, "
-            "bonzo_remainder_bp, "
-            "caches_earned, "
-            "bedlam_earned, "
-            "bonzo_earned "
+            "MAX(cache_chance_pct) AS cache_chance_pct, "
+            "MAX(bedlam_remainder_bp) AS bedlam_remainder_bp, "
+            "MAX(bonzo_remainder_bp) AS bonzo_remainder_bp, "
+            "MAX(caches_earned) AS caches_earned, "
+            "MAX(bedlam_earned) AS bedlam_earned, "
+            "MAX(bonzo_earned) AS bonzo_earned "
             "FROM character_manastorm_reward_state "
             "WHERE guid = {} "
             "AND mode = {} "
-            "AND track = {} "
-            "LIMIT 1",
+            "AND track = {}",
             characterGuid,
             uint32(uint8(mode)),
             uint32(
                 TrackBit(endgame)));
 
     if (!result)
-        return true;
+    {
+        error = "Failed to query Manastorm reward state.";
+        return false;
+    }
 
     Field* fields =
         result->Fetch();
 
+    if (fields[0].IsNull())
+        return true;
+
     snapshot.CacheChancePct =
         std::min<uint32>(
             100,
-            fields[0].Get<uint32>());
+            fields[0].Get<uint8>());
 
     snapshot.BedlamRemainderBp =
-        fields[1].Get<uint32>() %
+        uint32(fields[1].Get<uint16>()) %
             BASIS_POINTS;
 
     snapshot.BonzoRemainderBp =
-        fields[2].Get<uint32>() %
+        uint32(fields[2].Get<uint16>()) %
             BASIS_POINTS;
 
     snapshot.CachesEarned =
@@ -1442,6 +1537,52 @@ bool ManastormRewards::LoadState(
     snapshot.BonzoEarned =
         fields[5].Get<uint64>();
 
+    return true;
+}
+
+bool ManastormRewards::LoadCachedState(
+    ObjectGuid::LowType characterGuid,
+    ManastormMode mode,
+    bool endgame,
+    ManastormRewardStateSnapshot& snapshot,
+    std::string& error) const
+{
+    snapshot = {};
+    error.clear();
+
+    if (!_loaded)
+    {
+        error =
+            "Manastorm reward policy is not loaded.";
+        return false;
+    }
+
+    uint16 const key = (uint16(uint8(mode)) << 8) | uint16(endgame ? 1 : 0);
+    uint64 generation = 0;
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        auto itr = _characterCaches.find(characterGuid);
+        if (itr != _characterCaches.end())
+        {
+            auto stateItr = itr->second.RewardStates.find(key);
+            if (stateItr != itr->second.RewardStates.end())
+            {
+                snapshot = stateItr->second;
+                return true;
+            }
+        }
+        generation = _cacheGeneration;
+    }
+
+    if (!LoadState(characterGuid, mode, endgame, snapshot, error))
+        return false;
+
+    if (ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)))
+    {
+        std::lock_guard<std::mutex> lock(_cacheMutex);
+        if (_cacheGeneration == generation)
+            _characterCaches[characterGuid].RewardStates.insert_or_assign(key, snapshot);
+    }
     return true;
 }
 
@@ -2305,25 +2446,47 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
     if (!_loaded)
         return false;
 
+    {
+        std::lock_guard<std::mutex> lock(_settlementMutex);
+        if (_inFlightSettlements.count(characterGuid))
+        {
+            _deferredSettlements.insert(characterGuid);
+            return true;
+        }
+
+        _deferredSettlements.erase(characterGuid);
+        _inFlightSettlements.insert(characterGuid);
+    }
+
     QueryResult result = CharacterDatabase.Query(
         "SELECT item_entry, quantity FROM character_manastorm_pending_currency "
         "WHERE guid = {} ORDER BY item_entry", characterGuid);
     if (!result)
+    {
+        OnPendingCurrencySettled(characterGuid, true);
         return true;
+    }
 
+    std::vector<std::pair<uint32, uint64>> settledEntries;
     std::vector<std::pair<uint32, uint32>> stacks;
     do
     {
         Field* fields = result->Fetch();
         uint32 const entry = fields[0].Get<uint32>();
-        uint64 remaining = fields[1].Get<uint64>();
+        uint64 const entryQuantity = fields[1].Get<uint64>();
+        if (!entryQuantity)
+            continue;
+
         ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(entry);
         if (!itemTemplate)
         {
             LOG_ERROR(LOG_FILTER, "Cannot settle Manastorm currency item {} for {}.", entry, characterGuid);
+            OnPendingCurrencySettled(characterGuid, false);
             return false;
         }
 
+        settledEntries.emplace_back(entry, entryQuantity);
+        uint64 remaining = entryQuantity;
         uint32 const maxStack = std::max<uint32>(1, itemTemplate->GetMaxStackSize());
         while (remaining)
         {
@@ -2334,6 +2497,15 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
     }
     while (result->NextRow());
 
+    if (settledEntries.empty())
+    {
+        CharacterDatabase.Execute(
+            "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
+            characterGuid);
+        OnPendingCurrencySettled(characterGuid, true);
+        return true;
+    }
+
     auto transaction = CharacterDatabase.BeginTransaction();
     std::vector<std::shared_ptr<ManastormRewardPublication>> publications;
     std::string error;
@@ -2341,21 +2513,55 @@ bool ManastormRewards::SettlePendingCurrency(ObjectGuid::LowType characterGuid) 
         "Manastorm: accumulated currency"))
     {
         LOG_ERROR(LOG_FILTER, "Manastorm settlement preparation failed for {}: {}.", characterGuid, error);
+        OnPendingCurrencySettled(characterGuid, false);
         return false;
     }
 
-    // Publish only after both the payout and removal of the unpaid balance commit.
-    // Manager calls are serialized on the world thread; retries see no paid rows.
-    transaction->Append(
-        "DELETE FROM character_manastorm_pending_currency WHERE guid = {}", characterGuid);
-    if (!CharacterDatabase.AsyncCommitTransaction(transaction).m_future.get())
+    // Publish only after both the payout and exact subtraction of the read balance commit.
+    // Subtract only the settled delta so an async stage commit between SELECT and T2 is kept.
+    for (auto const& [entry, settled] : settledEntries)
     {
-        LOG_ERROR(LOG_FILTER, "Manastorm settlement commit failed for {}. Balance retained.", characterGuid);
-        return false;
+        transaction->Append(
+            "UPDATE character_manastorm_pending_currency "
+            "SET quantity = quantity - {} "
+            "WHERE guid = {} AND item_entry = {}",
+            settled, characterGuid, entry);
+    }
+    transaction->Append(
+        "DELETE FROM character_manastorm_pending_currency WHERE guid = {} AND quantity = 0",
+        characterGuid);
+
+    TransactionCallback callback = CharacterDatabase.AsyncCommitTransaction(transaction);
+    callback.AfterComplete(
+        [this, characterGuid, settled = std::move(publications)](bool success) mutable
+        {
+            if (success)
+            {
+                std::vector<std::shared_ptr<ManastormRewardPublication>> publications = std::move(settled);
+                PublishCommitted(publications);
+            }
+            else
+                LOG_ERROR(LOG_FILTER, "Manastorm settlement commit failed for {}. Balance retained.",
+                    characterGuid);
+
+            OnPendingCurrencySettled(characterGuid, success);
+        });
+    ManastormMgr::Instance().QueueTransactionCallback(std::move(callback));
+    return true;
+}
+
+void ManastormRewards::OnPendingCurrencySettled(ObjectGuid::LowType characterGuid, bool success) const
+{
+    bool retryDeferred = false;
+    {
+        std::lock_guard<std::mutex> lock(_settlementMutex);
+        _inFlightSettlements.erase(characterGuid);
+        bool const hadDeferred = (_deferredSettlements.erase(characterGuid) != 0);
+        retryDeferred = success && hadDeferred;
     }
 
-    PublishCommitted(publications);
-    return true;
+    if (retryDeferred)
+        SettlePendingCurrency(characterGuid);
 }
 
 void ManastormRewards::PublishCommitted(
@@ -2420,6 +2626,18 @@ void ManastormRewards::PublishCommitted(
             sMailMgr->OnMailSent(
                 publication->
                     CharacterGuid);
+
+            continue;
+        }
+
+        if (player->GetMail(publication->MailData.messageID))
+        {
+            LOG_DEBUG(
+                LOG_FILTER,
+                "Manastorm reward mail {} for character {} is already loaded in mailbox; "
+                "leaving mailbox delivery intact.",
+                publication->MailData.messageID,
+                publication->CharacterGuid);
 
             continue;
         }
@@ -2691,7 +2909,7 @@ ManastormRewards::BuildVisibilityRecords(ObjectGuid::LowType characterGuid, bool
         _potentialRewards.size());
 
     ManastormWeeklyCacheAllowance allowance;
-    bool const allowanceAvailable = coaLoot || !endgame || LoadWeeklyCacheAllowance(characterGuid, allowance);
+    bool const allowanceAvailable = coaLoot || !endgame || LoadCachedWeeklyCacheAllowance(characterGuid, allowance);
 
     for (PotentialReward const& reward :
         _potentialRewards)
@@ -2761,7 +2979,7 @@ ManastormRewards::BuildVisibilityRecords(ObjectGuid::LowType characterGuid, bool
         ManastormRewardVisibilityRecord token;
         token.ItemEntry = ManastormCoALoot::TokenItem;
         ManastormCoATokenState state;
-        bool const available = LoadCoATokenState(characterGuid, state);
+        bool const available = LoadCachedCoATokenState(characterGuid, state);
         AscensionBazaarTokenCap::Allowance const allowance = CoAAccountAllowance(characterGuid);
         token.MaxQuantity = allowance.cap;
         token.EarnedQuantity = allowance.earned;

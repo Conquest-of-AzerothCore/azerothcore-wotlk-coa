@@ -6,7 +6,7 @@
     "Spell.dbc, and Arugal's two also ignore line of sight. Our tester saw Jergosh's Incinerate hit from any distance and Curse",
     "of Arugal through a wall. Incinerate 2102540, Immolate 2102536, Wrath of Arugal 2102677 and Curse of Arugal 2102679 now",
     "reach 30 yards (SpellRange 4) and need line of sight. The bosses' other spells keep their data.",
-    "Wrath and Curse of Arugal later got their Spell.dbc range and line-of-sight rule back (rev_20261117_31): at 30 yards with line of sight Arugal left his desk for players at the lair door. He resets instead when his target leaves his lair."
+    "Wrath and Curse of Arugal later got their Spell.dbc range and line-of-sight rule back (rev_20261117_31): at 30 yards with line of sight Arugal left his desk for players at the lair door. Since 2026-12-06 he does not reset when his target leaves his lair, on any mode."
   ],
   "timeout_ms": 30000,
   "location": {

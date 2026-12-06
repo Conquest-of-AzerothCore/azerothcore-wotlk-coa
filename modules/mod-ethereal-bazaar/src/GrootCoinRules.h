@@ -19,7 +19,7 @@ namespace GrootCoin
 {
     // Allocated once; the world migration, the client item registration and
     // the docs use the same numbers. Display 990001 is the custom INV_GrootCoin
-    // icon; it needs the client patch in client-art/.
+    // icon; it needs the client patch described in GROOT_COINS.md.
     constexpr uint32_t COIN_ITEM = 910001;
     constexpr uint32_t COIN_DISPLAY = 990001;
     constexpr uint32_t COIN_STACK_SIZE = 1000;

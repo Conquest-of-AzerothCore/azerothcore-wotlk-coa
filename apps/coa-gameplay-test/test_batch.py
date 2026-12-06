@@ -340,7 +340,27 @@ POLICY = {'schema': 1, 'exclusive': {'alpha': 'The fake worldserver treats alpha
 DEFAULT_DATABASES = {'LoginDatabase.WorkerThreads': '1', 'CharacterDatabase.WorkerThreads': '1',
                      'LoginDatabase.TransactionIsolation': '', 'CharacterDatabase.TransactionIsolation': '',
                      'WorldDatabase.TransactionIsolation': ''}
-SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'coa-prestige-chromie-spawns', 'who-custom-classes',
+SHIPPED_EXCLUSIVE = {'bloodforged-high-risk-drop', 'mythic-plus-release-stage-0-and-caps',
+                     'mythic-plus-release-stage-keystone-stays-at-cap',
+                     'deadmines-sneed-gives-the-credit-12662',
+                     'mythic-dungeon-loot-and-edrim-fixes',
+                     'mythic-plus-boon-click-from-afar',
+                     'mythic-plus-boon-never-by-mail',
+                     'mythic-plus-boon-pickup-gives-items-11381',
+                     'mythic-plus-chests-give-no-loot-11757',
+                     'mythic-plus-edrim-mass-recycle-window-6547',
+                     'mythic-plus-edrim-sells-brc-items-8177',
+                     'mythic-plus-edrim-sells-normal-items-8313',
+                     'mythic-plus-edrim',
+                     'mythic-plus-member-leaves-group-bricks',
+                     'mythic-plus-owner-leaves-group-bricks-7354',
+                     'mythic-plus-owner-leaves-instance-bricks-7354',
+                     'mythic-plus-progress-probe',
+                     'mythic-plus-recycle-menu-cap-6523',
+                     'mythic-plus-ring-of-law',
+                     'mythic-plus-start-window-and-preparation',
+                     'mythic-plus-wing-rewards',
+                     'coa-prestige-chromie-spawns', 'who-custom-classes',
                      'who-hides-bots', 'who-lists-bots', 'wildcard-season-event',
                      'native-fixture-descendant-cleanup-producer', 'native-fixture-descendant-cleanup-consumer',
                      'lane-leftover-summon-cleanup-producer', 'lane-leftover-summon-cleanup-consumer',
@@ -1265,6 +1285,16 @@ class BatchTests(unittest.TestCase):
 
     def test_max_player_level_cases_run_exclusively_without_a_policy_entry(self):
         self.write(self.definitions / 'scenarios' / 'beta.json', {**SCENARIOS['beta'], 'max_player_level': 60})
+        code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        admissions = self.events('lanes.log')
+        self.assertEqual((admissions[0]['name'], admissions[0]['exclusive'], admissions[0]['running']),
+                         ('Beta', True, []))
+        self.assertEqual(result['simulation']['exclusive'], ['beta'])
+
+    def test_lfg_mail_item_on_full_inventory_cases_run_exclusively_without_a_policy_entry(self):
+        self.write(self.definitions / 'scenarios' / 'beta.json',
+                   {**SCENARIOS['beta'], 'lfg_mail_item_on_full_inventory': 2})
         code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
         self.assertEqual(code, 0, self.stderr.getvalue())
         admissions = self.events('lanes.log')

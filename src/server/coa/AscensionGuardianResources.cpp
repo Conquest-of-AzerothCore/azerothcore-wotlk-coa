@@ -69,11 +69,6 @@ void ApplyAscensionGuardianResourceContracts(SpellInfo* info)
         info->Effects[EFFECT_1].TriggerSpell == 504721)
         info->Effects[EFFECT_1].Effect = 0;
 
-    if (info->Id == 504383 && info->Effects[EFFECT_1].IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) &&
-        info->Effects[EFFECT_1].MiscValue == SPELLMOD_CRITICAL_CHANCE &&
-        info->Effects[EFFECT_1].BasePoints == 24 && info->Effects[EFFECT_1].DieSides == 1)
-        info->Effects[EFFECT_1].BasePoints = -26;
-
     if (info->Id == 504383 && info->Effects[EFFECT_0].IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) &&
         info->Effects[EFFECT_0].MiscValue == SPELLMOD_COOLDOWN &&
         info->Effects[EFFECT_0].BasePoints == -4001 && info->Effects[EFFECT_0].DieSides == 1 &&

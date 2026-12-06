@@ -9,8 +9,9 @@
     "grants no floor XP to anyone. This realm's effective MaxPlayerLevel is 80, so the carrier is level 80.",
     "In a dungeon every group member on the map shares kill XP regardless of distance, so the carried member holds",
     "Servant's Errand (192), whose SPELL_AURA_MOD_XP_PCT -100 covers only the kill XP source; the floor reward is",
-    "quest XP and stays payable. Floor XP settles in the same update as the objective death, so XP is read right",
-    "after the kill, before the next floor's teleport can add exploration XP. Kill XP sharing is unchanged.",
+    "quest XP and stays payable. Floor XP settles once the floor commits asynchronously, before the stage portal",
+    "spawns and before the next floor's teleport can add exploration XP, so XP is read right after the portal",
+    "appears. Kill XP sharing is unchanged.",
     "manastorm-floor-xp-without-max-level is the control: the same layout pays floor XP when no member is at",
     "max level."
   ],
@@ -111,6 +112,16 @@
       "actor": "carrier",
       "entry": 11520,
       "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "The stage portal spawns after the async floor commit and any XP settlement",
+      "actor": "carrier",
+      "metric": "nearest_creature_distance",
+      "entry": 80910,
+      "radius": 40,
+      "min": 0,
+      "within_ms": 3000
     },
     {
       "action": "assert",

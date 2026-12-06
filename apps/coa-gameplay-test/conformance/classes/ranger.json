@@ -847,8 +847,8 @@
       "fields": {
         "hand": 2
       },
-      "before_expected": 2400,
-      "expected": 2285.7143,
+      "before_expected": 1800,
+      "expected": 1714.29,
       "expected_ratio": 0.952381,
       "tolerance": 0.001,
       "wait_ms": 4500,
@@ -896,8 +896,8 @@
       "fields": {
         "hand": 2
       },
-      "before_expected": 2400,
-      "expected": 2181.8182,
+      "before_expected": 1800,
+      "expected": 1636.36,
       "expected_ratio": 0.909091,
       "tolerance": 0.001,
       "wait_ms": 4500,
@@ -5402,20 +5402,20 @@
         "target": "dummy",
         "since_spell": 807330
       },
-      "before_expected": 3000,
+      "before_expected": 2255,
       "tolerance": 100,
       "wait_ms": 7500,
       "expire_ms": 25000,
       "cast_power": 100,
       "void_on_cast_failure": true,
       "spell": 705055,
-      "name": "Lethal Wounds (Toxic Dart ticks every 2400 ms)",
+      "name": "Lethal Wounds (Toxic Dart ticks every 1804 ms)",
       "variant": "tick_rate",
       "label_suffix": "tick_rate",
       "quote": "Increases the tick rate of your periodic damage effects by $s1%.",
       "gate_spell": 705055,
-      "expected": 2400,
-      "observe_source": "Lethal Wounds 705055 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20% ($s1 = 20), no class mask (applies to every periodic effect of the caster). Toxic Dart 807330 (SpellFamilyFlags[0] 32768, Stances 536870912 = form 30, so Elude 801345 is set on the caster as a precondition fixture, with the spell penetration fixture 823764) has Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000, DurationIndex 106 = 24000 ms and AttributesEx5 512 (a tick at the cast). It is cast at a dummy 15 yd away (a 5 yd minimum range) and the median interval of the 807330 damage events on the dummy since the cast is read 7500 ms later (about 3 ticks): 3000 ms before the learn (control: 705055 not learned) and 3000 x 0.8 = 2400 ms after, within 100 ms (about 4% of 2400; excludes 2160 and 2640, 10% off). expire_ms 25000 ends the first 24000 ms aura before the second cast. The passive's own claim also names Viper's Bite, whose 250 ms trigger keeps its period (lot A Q-A2, owner question): not read here."
+      "expected": 1804,
+      "observe_source": "Lethal Wounds 705055 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20% ($s1 = 20), no class mask (applies to every periodic effect of the caster). Toxic Dart 807330 (SpellFamilyFlags[0] 32768, Stances 536870912 = form 30, so Elude 801345 is set on the caster as a precondition fixture, with the spell penetration fixture 823764) has Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 (2255 ms on Ranger under Auto Shot 75 +33% ranged haste via AscensionRangerScaling::RangedHasteFactor), DurationIndex 106 = 24000 ms (18045 ms hasted) and AttributesEx5 512 (a tick at the cast). It is cast at a dummy 15 yd away (a 5 yd minimum range) and the median interval of the 807330 damage events on the dummy since the cast is read 7500 ms later: 2255 ms before the learn (control: 705055 not learned) and int(2255 x 0.8) = 1804 ms after, within 100 ms. expire_ms 25000 ends the first dart aura before the second cast."
     },
     {
       "spell": 803115,
@@ -5553,14 +5553,14 @@
     },
     {
       "spell": 705072,
-      "name": "Razorquills (control: Toxic Dart ticks every 3000 ms)",
+      "name": "Razorquills (control: Toxic Dart ticks every 2255 ms)",
       "kind": "hit_period",
       "variant": "tick_period_control",
       "label_suffix": "tick_period_control",
       "quote": "Increases the tick rate of Toxic Dart",
       "trigger_spell": 807330,
       "hit_spell": 807330,
-      "expected_ms": 3000,
+      "expected_ms": 2255,
       "window": [
         0,
         7500
@@ -5577,18 +5577,18 @@
       ],
       "poll_ms": 10,
       "dummy_distance": 10,
-      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1354); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. Control arm of 705072 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20 ($s1 = 20), EffectSpellClassMask[0] 32768 = SpellFamilyFlags[0] of Toxic Dart (the mask word 2, 64, is the other named spell, Emerald Arrow). Without 705072 Toxic Dart ticks every 3000 ms over [0, 7500] ms (two ticks at least). Reference search 2026-11-27: coa-history spell 705072: 0 events in 186 logs (a passive leaves no event; positive control 803115 Snatch has events); coa-history spell 807330: 253 casts and 4012 periodic damage events in 18 logs, aggregates only (no tick timestamps), so no tick spacing is available."
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), scaled by baseline Auto Shot 75 (+33% ranged haste) via RangedHasteFactor to 2255 ms, Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1354); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. Control arm of 705072 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 19 (SPELLMOD_ACTIVATION_TIME), BasePoints -21 + 1 = -20 ($s1 = 20), EffectSpellClassMask[0] 32768 = SpellFamilyFlags[0] of Toxic Dart. Without 705072 Toxic Dart ticks every 2255 ms over [0, 7500] ms."
     },
     {
       "spell": 705072,
-      "name": "Razorquills (Toxic Dart ticks every 2400 ms)",
+      "name": "Razorquills (Toxic Dart ticks every 1804 ms)",
       "kind": "hit_period",
       "variant": "tick_period",
       "label_suffix": "tick_period",
       "quote": "Increases the tick rate of Toxic Dart",
       "trigger_spell": 807330,
       "hit_spell": 807330,
-      "expected_ms": 2400,
+      "expected_ms": 1804,
       "window": [
         0,
         8200
@@ -5605,21 +5605,21 @@
       ],
       "poll_ms": 10,
       "dummy_distance": 10,
-      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1354); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. 705072 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% ($s1 = 20, bp -21 + 1) on 807330's EffectAmplitude 3000: AuraEffect::CalculatePeriodic applies SPELLMOD_ACTIVATION_TIME to the amplitude (SpellAuraEffects.cpp:723-725), so the period is 3000 x 0.8 = 2400 ms, the data reading used for the other classes (Cultist 301317, Felsworn 300485: the data governs; the tooltip's rate reading would be 3000 / 1.2 = 2500, 4% from the data value and inside the same 5% band, so the pair does not separate the two readings). Paired with tick_period_control. The Emerald Arrow half of the clause is not measured here (806921-806925 are held spells). Reference search 2026-11-27: coa-history spell 705072: 0 events in 186 logs (a passive leaves no event; positive control 803115 Snatch has events); coa-history spell 807330: 253 casts and 4012 periodic damage events in 18 logs, aggregates only (no tick timestamps), so no tick spacing is available.",
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc) x (1 / 1.33) Auto Shot 75 ranged haste = 2255 ms, Stances 536870912 (form 30), so Elude 801345 is set on the caster; RangeIndex 54 (5 to 30 yd), dummy 10 yd away; 823764 (spellpen) keeps the Nature dart from being resisted. 705072 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% ($s1 = 20, bp -21 + 1) takes the hasted amplitude to int(2255 x 0.8) = 1804 ms. Paired with tick_period_control.",
       "learn": [
         705072
       ]
     },
     {
       "spell": 705055,
-      "name": "Lethal Wounds (control: Toxic Dart ticks every 3000 ms)",
+      "name": "Lethal Wounds (control: Toxic Dart ticks every 2255 ms)",
       "kind": "hit_period",
       "variant": "toxic_dart_control",
       "label_suffix": "toxic_dart_control",
       "quote": "Increases the tick rate of your periodic damage effects",
       "trigger_spell": 807330,
       "hit_spell": 807330,
-      "expected_ms": 3000,
+      "expected_ms": 2255,
       "window": [
         0,
         7500
@@ -5636,18 +5636,18 @@
       ],
       "poll_ms": 10,
       "dummy_distance": 10,
-      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1354); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. Control arm: 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME, BasePoints -21 + 1 = -20 ($s1 = 20), EffectSpellClassMask [134316032, 3321889792, 2147484896]: word 0 holds 32768 (Toxic Dart) and word 2 holds 128 (Serrated Shot 575836 SpellFamilyFlags[2]). Without 705055 Toxic Dart ticks every 3000 ms. Reference search 2026-11-27: coa-history spell 705055: 0 events in 186 logs (a passive leaves no event; positive control 803115 Snatch has events); coa-history spell 807330: 253 casts and 4012 periodic damage events in 18 logs, aggregates only (no tick timestamps), so no tick spacing is available."
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc) x (1 / 1.33) Auto Shot 75 ranged haste = 2255 ms, Stances 536870912 (form 30), so Elude 801345 is set on the caster; dummy 10 yd away; 823764 prevents Nature resists. Without 705055 Toxic Dart ticks every 2255 ms."
     },
     {
       "spell": 705055,
-      "name": "Lethal Wounds (Toxic Dart ticks every 2400 ms)",
+      "name": "Lethal Wounds (Toxic Dart ticks every 1804 ms)",
       "kind": "hit_period",
       "variant": "toxic_dart",
       "label_suffix": "toxic_dart",
       "quote": "Increases the tick rate of your periodic damage effects",
       "trigger_spell": 807330,
       "hit_spell": 807330,
-      "expected_ms": 2400,
+      "expected_ms": 1804,
       "window": [
         0,
         8200
@@ -5664,7 +5664,7 @@
       ],
       "poll_ms": 10,
       "dummy_distance": 10,
-      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30), so Elude 801345 is set on the caster as in the advantage entry; RangeIndex 54 (5 to 30 yd), so the dummy stands 10 yd away (dummy_distance, ADR 1354); the travelling dart lands after its flight, so the first tick is read from the cast, not at it; 823764 (spellpen) keeps the Nature dart from being resisted. The hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period. 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME, BasePoints -21 + 1 = -20 ($s1 = 20), EffectSpellClassMask [134316032, 3321889792, 2147484896]: word 0 holds 32768 (Toxic Dart) and word 2 holds 128 (Serrated Shot 575836 SpellFamilyFlags[2]). 3000 x 0.8 = 2400 ms (the data governs, as for Razorquills). Paired with toxic_dart_control. Reference search 2026-11-27: coa-history spell 705055: 0 events in 186 logs (a passive leaves no event; positive control 803115 Snatch has events); coa-history spell 807330: 253 casts and 4012 periodic damage events in 18 logs, aggregates only (no tick timestamps), so no tick spacing is available.",
+      "observe_source": "Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc) x (1 / 1.33) Auto Shot 75 ranged haste = 2255 ms; 705055 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -20% takes it to int(2255 x 0.8) = 1804 ms. Paired with toxic_dart_control.",
       "learn": [
         705055
       ]
@@ -10466,7 +10466,7 @@
     },
     {
       "spell": 560698,
-      "name": "Elven Enchantments (five stacks: an Incendiary Shot completes by 1.5 s)",
+      "name": "Elven Enchantments (five stacks: an Incendiary Shot completes by 1.1 s)",
       "kind": "metric_delta",
       "variant": "cast_halved",
       "label_suffix": "cast_halved",
@@ -10482,7 +10482,7 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 1500,
+      "wait_ms": 1100,
       "expire_ms": 4000,
       "phase_since": true,
       "after_auras": [
@@ -10498,7 +10498,7 @@
     },
     {
       "spell": 560698,
-      "name": "Elven Enchantments (five stacks: an Incendiary Shot is not complete at 0.9 s)",
+      "name": "Elven Enchantments (five stacks: an Incendiary Shot is not complete at 0.5 s)",
       "kind": "metric_delta",
       "variant": "cast_not_early",
       "label_suffix": "cast_not_early",
@@ -10514,7 +10514,7 @@
       },
       "before_expected": 0,
       "expected": 0,
-      "wait_ms": 900,
+      "wait_ms": 500,
       "expire_ms": 4000,
       "phase_since": true,
       "after_auras": [
@@ -10530,7 +10530,7 @@
     },
     {
       "spell": 560698,
-      "name": "Elven Enchantments (control: an Incendiary Shot completes by 3 s in both phases)",
+      "name": "Elven Enchantments (control: an Incendiary Shot completes by 2.0 s in both phases)",
       "kind": "metric_delta",
       "variant": "cast_completes",
       "label_suffix": "cast_completes",
@@ -10546,7 +10546,7 @@
       },
       "before_expected": 1,
       "expected": 1,
-      "wait_ms": 3000,
+      "wait_ms": 2000,
       "expire_ms": 4000,
       "phase_since": true,
       "after_auras": [
@@ -13635,14 +13635,14 @@
     },
     {
       "spell": 92115,
-      "name": "Skirmisher (control: Toxic Dart ticks every 3000 ms)",
+      "name": "Skirmisher (control: Toxic Dart ticks every 2255 ms)",
       "kind": "hit_period",
       "variant": "tick_period_control",
       "label_suffix": "tick_period_control",
       "quote": "Increases the damage and tick rate of",
       "trigger_spell": 807330,
       "hit_spell": 807330,
-      "expected_ms": 3000,
+      "expected_ms": 2255,
       "window": [
         0,
         10200
@@ -13659,11 +13659,11 @@
       ],
       "poll_ms": 10,
       "dummy_distance": 10,
-      "observe_source": "Control of tick_period. Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc), Stances 536870912 (form 30): Elude 801345 is a caster fixture; the dummy stands 10 yd away (RangeIndex 54); 823764 keeps the Nature dart from being resisted. Without Skirmisher the ticks are 3000 ms apart."
+      "observe_source": "Control of tick_period. Toxic Dart 807330 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, EffectAmplitude 3000 ms (Spell.dbc) x (1 / 1.33) Auto Shot 75 ranged haste = 2255 ms, Stances 536870912 (form 30): Elude 801345 is a caster fixture; the dummy stands 10 yd away (RangeIndex 54); 823764 keeps the Nature dart from being resisted. Without Skirmisher the ticks are 2255 ms apart."
     },
     {
       "spell": 92115,
-      "name": "Skirmisher (Toxic Dart ticks every 2100 ms)",
+      "name": "Skirmisher (Toxic Dart ticks every 1579 ms)",
       "kind": "hit_period",
       "variant": "tick_period",
       "label_suffix": "tick_period",
@@ -13673,7 +13673,7 @@
       "learn": [
         92115
       ],
-      "expected_ms": 2100,
+      "expected_ms": 1579,
       "window": [
         0,
         7200
@@ -13690,7 +13690,7 @@
       ],
       "poll_ms": 10,
       "dummy_distance": 10,
-      "observe_source": "92115 carries 500022 (spell_linked_spell (92115, 500022, 2), Ranger ADR 0013): 500022 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -30% ($500022s1 = 30; Spell.dbc) on Toxic Dart 807330 (EffectAmplitude 3000 ms x 0.70 = 2100 ms). Elude 801345 and 823764 fixtures as the control; the hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period."
+      "observe_source": "92115 carries 500022 (spell_linked_spell (92115, 500022, 2), Ranger ADR 0013): 500022 Effect[0] aura 108 SPELLMOD_ACTIVATION_TIME -30% ($500022s1 = 30; Spell.dbc) on Toxic Dart 807330 (2255 ms under Auto Shot 75 +33% ranged haste, 2255 x 0.70 = 1578.5 ms). Elude 801345 and 823764 fixtures as the control; the hits of 807330 on the dummy are polled with game-time stamps and (last - first) / (hits - 1) is the tick period."
     },
     {
       "spell": 92115,
@@ -13702,7 +13702,7 @@
       "quote": "Increases the damage and tick rate of",
       "expected": 1.3,
       "observe_spell": 807330,
-      "cast_wait_ms": 6500,
+      "cast_wait_ms": 5500,
       "cast_power": 100,
       "dummy_distance": 10,
       "void_on_cast_failure": true,
@@ -13735,7 +13735,7 @@
       },
       "critical": false,
       "trials": 20,
-      "expected_source": "92115 carries 500022 (Ranger ADR 0013): Effect[1] aura 108 SPELLMOD_DOT +30% ($500022s1 = 30) on Toxic Dart 807330 (class mask 0x8000). The ticks of Toxic Dart read at the dummy 10 yd away (RangeIndex 54) without Skirmisher (control) and with it learned: expected mean tick ratio 1.30 (stated +30%, band 2 points). Elude 801345 (form 30) and 823764 (no Nature resist) are set in both arms; each trial waits 6500 ms after the cast (2 ticks without, 3 with Skirmisher), non-critical ticks only; the dart is recast for every trial."
+      "expected_source": "92115 carries 500022 (Ranger ADR 0013): Effect[1] aura 108 SPELLMOD_DOT +30% ($500022s1 = 30) on Toxic Dart 807330 (class mask 0x8000). The ticks of Toxic Dart read at the dummy 10 yd away (RangeIndex 54) without Skirmisher (control) and with it learned: expected mean tick ratio 1.30 (stated +30%, band 2 points). Elude 801345 (form 30) and 823764 (no Nature resist) are set in both arms; each trial waits 5500 ms after the cast (at least 2 ticks without, 3 with Skirmisher under Auto Shot 75 +33% haste), non-critical ticks only; the dart is recast for every trial."
     },
     {
       "spell": 92115,
@@ -15208,19 +15208,19 @@
         "reach_yd": 0,
         "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
       },
-      "observe_source": "Rapid Strikes 560341 ProcChance 25 (spell_proc row rev_20261127_06: ProcFlags 68, SpellPhaseMask 2, Chance 0, Cooldown 1000; aura_ascension_ranger_rapid_strikes, AscensionRangerTalents.cpp:437-480). Auto Shot 75 hits are the trials (2400 ms apart, over the 1000 ms cooldown, so every shot is eligible); the event is the cast of Rapid Strike 560342. Control: talent unlearned for four cycles per stream and part, no 560342 cast may appear. Below the gate a proc blocks the next shot 949 ms later, so the rate is 25 / (1 + 0.25) = 20% (pr1 report, claim 108 design 2); the twin period_above_gate (1048 ms, 25%) completes the bracket.",
+      "observe_source": "Rapid Strikes 560341 ProcChance 25 (spell_proc row rev_20261127_06: ProcFlags 68, SpellPhaseMask 2, Chance 0, Cooldown 1000; aura_ascension_ranger_rapid_strikes, AscensionRangerTalents.cpp:437-480). Auto Shot 75 hits are the trials (1804.51 ms apart at baseline under Auto Shot +33% ranged haste); the event is the cast of Rapid Strike 560342. Control: talent unlearned for four cycles per stream and part, no 560342 cast may appear. Below the gate a proc blocks the next shot 950 ms later, so the rate is 25 / (1 + 0.25) = 20% (pr1 report, claim 108 design 2); the twin period_above_gate (1049 ms, 25%) completes the bracket.",
       "attempt_auras": [
         {
           "spell": 94757,
           "stacks": 1,
-          "source": "Hasty 94757 Effect[1] aura 140 SPELL_AURA_MOD_RANGED_HASTE (infinite duration) with its amount set to 153 by harness set_aura before every Auto Shot cast: the bow 3027 (2400 ms) then shoots every 2400 / 2.53 = 949 ms, below the 1000 ms Rapid Strikes cooldown (a precondition fixture, the subject is the proc gate)",
+          "source": "Hasty 94757 Effect[1] aura 140 SPELL_AURA_MOD_RANGED_HASTE (infinite duration) with its amount set to 90 by harness set_aura before every Auto Shot cast: combined multiplicatively with Auto Shot 75 (+33%), the bow 3027 (2400 ms) shoots every 2400 / 1.33 / 1.90 = 950 ms, below the 1000 ms Rapid Strikes cooldown (a precondition fixture, the subject is the proc gate)",
           "effect": 1,
-          "amount": 153
+          "amount": 90
         }
       ],
       "attack_time": {
         "hand": 2,
-        "expected_ms": 949,
+        "expected_ms": 950,
         "tolerance_ms": 15
       }
     },
@@ -15255,19 +15255,19 @@
         "reach_yd": 0,
         "source": "Auto Shot 75 is a single-target ranged shot at the stream's own dummy; the proc spells are casts on the caster itself (Beatdown 801437, Rapid Strike 560342 on the shot's target) and no chain, radius or owned creature is involved."
       },
-      "observe_source": "Rapid Strikes 560341 ProcChance 25 (spell_proc row rev_20261127_06: ProcFlags 68, SpellPhaseMask 2, Chance 0, Cooldown 1000; aura_ascension_ranger_rapid_strikes, AscensionRangerTalents.cpp:437-480). Auto Shot 75 hits are the trials (2400 ms apart, over the 1000 ms cooldown, so every shot is eligible); the event is the cast of Rapid Strike 560342. Control: talent unlearned for four cycles per stream and part, no 560342 cast may appear. Above the gate (shots 1048 ms apart, over the 1000 ms cooldown) a proc does not block the next shot, so the rate is the stated 25%: twin of period_below_gate (949 ms, 20%) that brackets the once-per-second rule (claim 108, ADR 1373).",
+      "observe_source": "Rapid Strikes 560341 ProcChance 25 (spell_proc row rev_20261127_06: ProcFlags 68, SpellPhaseMask 2, Chance 0, Cooldown 1000; aura_ascension_ranger_rapid_strikes, AscensionRangerTalents.cpp:437-480). Auto Shot 75 hits are the trials (1804.51 ms apart at baseline under Auto Shot +33% ranged haste); the event is the cast of Rapid Strike 560342. Control: talent unlearned for four cycles per stream and part, no 560342 cast may appear. Above the gate (shots 1049 ms apart, over the 1000 ms cooldown) a proc does not block the next shot, so the rate is the stated 25%: twin of period_below_gate (950 ms, 20%) that brackets the once-per-second rule (claim 108, ADR 1373).",
       "attempt_auras": [
         {
           "spell": 94757,
           "stacks": 1,
-          "source": "Hasty 94757 Effect[1] aura 140 SPELL_AURA_MOD_RANGED_HASTE (infinite duration) with its amount set to 129 by harness set_aura before every Auto Shot cast: the bow 3027 (2400 ms) then shoots every 2400 / 2.29 = 1048 ms, above the 1000 ms Rapid Strikes cooldown (a precondition fixture, the subject is the proc gate)",
+          "source": "Hasty 94757 Effect[1] aura 140 SPELL_AURA_MOD_RANGED_HASTE (infinite duration) with its amount set to 72 by harness set_aura before every Auto Shot cast: combined multiplicatively with Auto Shot 75 (+33%), the bow 3027 (2400 ms) shoots every 2400 / 1.33 / 1.72 = 1049 ms, above the 1000 ms Rapid Strikes cooldown (a precondition fixture, the subject is the proc gate)",
           "effect": 1,
-          "amount": 129
+          "amount": 72
         }
       ],
       "attack_time": {
         "hand": 2,
-        "expected_ms": 1048,
+        "expected_ms": 1049,
         "tolerance_ms": 15
       }
     },
@@ -15897,8 +15897,8 @@
       "fields": {
         "hand": 2
       },
-      "before_expected": 2400,
-      "expected": 2339.18,
+      "before_expected": 1804.51,
+      "expected": 1758.78,
       "tolerance": 1.0,
       "wait_ms": 500,
       "expire_ms": 500,
@@ -15918,8 +15918,8 @@
       "fields": {
         "hand": 2
       },
-      "before_expected": 2400,
-      "expected": 2209.94,
+      "before_expected": 1804.51,
+      "expected": 1661.61,
       "tolerance": 1.0,
       "wait_ms": 500,
       "expire_ms": 500,
@@ -17825,7 +17825,7 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 7000,
+      "wait_ms": 6100,
       "enemy_player_race": 2,
       "void_on_cast_failure": true,
       "name": "Whipvine Arrow (still rooted 7.6 s after it lands: 8 s on a player)",
@@ -17835,15 +17835,15 @@
       "after_expiry_expected": 1,
       "game_time": {
         "after": [
-          7000,
-          7400
+          6100,
+          6500
         ],
         "expired": [
-          10350,
-          10650
+          9450,
+          9750
         ]
       },
-      "observe_source": "Whipvine Arrow 806342 Effect[0] aura 26 SPELL_AURA_MOD_ROOT (EffectMechanic 7, DIMINISHING_CONTROLLED_ROOT, a duration-limited group), DurationIndex 64 = 40000 ms ($d), CastingTimeIndex 90 = 1700 ms, Speed 25; the tooltip says 8 sec vs players. The target is an enemy player (race 2), the caster moved 15 yd away right before the cast (relocate_before_trigger dx -15; Whipvine's range is 5 to 30 yd, prove-01 read SPELL_FAILED_TOO_CLOSE without it); the root lands 2750 ms after the cast (regression ranger-whipvine-eight-seconds-versus-players, same geometry: 7741 ms left 3009 ms after the cast, both runs of verify 20261128-033538 and -033622). The 8 s limit is the diminishing-returns limit duration of 806342 (Ranger ADR 0035); one root per player per scenario (level 1, no diminishing factor), nothing damages the player after the arrow; the creature control is the proved root_creature entry (40 s). Present 7000 ms after the cast and still present 10350 to 10650 ms after it, that is 7.60 to 7.90 s after the root lands (the 5% band of 8000 ms is 7600 to 8400)."
+      "observe_source": "Whipvine Arrow 806342 Effect[0] aura 26 SPELL_AURA_MOD_ROOT (EffectMechanic 7, DIMINISHING_CONTROLLED_ROOT, a duration-limited group), DurationIndex 64 = 40000 ms ($d), CastingTimeIndex 90 = 1700 ms (1278 ms under Auto Shot 75 +33% ranged haste), Speed 25; the tooltip says 8 sec vs players. The target is an enemy player (race 2), the caster moved 15 yd away right before the cast (relocate_before_trigger dx -15; Whipvine's range is 5 to 30 yd); the root lands ~1880 ms after the cast. The 8 s limit is the diminishing-returns limit duration of 806342 (Ranger ADR 0035); one root per player per scenario (level 1, no diminishing factor), nothing damages the player after the arrow. Present 6100 ms after the cast and still present 9450 to 9750 ms after it (about 7.60 to 7.87 s after the root lands)."
     },
     {
       "spell": 806342,
@@ -18559,12 +18559,12 @@
     },
     {
       "spell": 807330,
-      "name": "Toxic Dart (the dart lasts 24 s)",
+      "name": "Toxic Dart (the dart lasts 18.045 s under Auto Shot haste)",
       "kind": "cast_applies_aura",
       "variant": "lasts",
       "label_suffix": "lasts",
       "quote": "Toss a poison-coated dart at an enemy, dealing $o1 Nature damage over $d,",
-      "expected_ms": 24000,
+      "expected_ms": 18045,
       "applied_aura": 807330,
       "target": "dummy",
       "cast_spell": 807330,
@@ -18575,7 +18575,7 @@
       ],
       "dummy_distance": 10,
       "read_after_ms": 400,
-      "observe_source": "807330 DurationIndex 106 = 24000 ms ($d; Spell.dbc 4e4ed9ba, read with coa-dbc-viewer on /srv/coa/server-data/dbc). The dart's own aura 807330 on the dummy is read present before and absent after 24000 ms. Ranged haste factor 1 on the reference character, so the Ranger duration scaling (spell_ascension_ranger_toxic_dart::HasteDuration) leaves it at 24000 ms. Speed 40 and RangeIndex 54 (5 to 30 yd): the dummy stands 10 yd away and the pair is timed from the poll that first sees the aura (ADR 0880). Elude 801345 (form 30) and 823764 are the caster fixtures."
+      "observe_source": "807330 DurationIndex 106 = 24000 ms ($d; Spell.dbc 4e4ed9ba), scaled by baseline Auto Shot 75 (+33% ranged haste) via spell_ascension_ranger_toxic_dart::HasteDuration to int(24000 / 1.33) = 18045 ms. The dart's own aura 807330 on the dummy is read present before and absent after 18045 ms. Speed 40 and RangeIndex 54 (5 to 30 yd): dummy 10 yd away, timed from first poll (ADR 0880). Elude 801345 and 823764 are the caster fixtures."
     },
     {
       "spell": 706399,
@@ -20546,13 +20546,13 @@
         "spell": 807330,
         "caster": "caster"
       },
-      "before_expected": 23500,
-      "expected": 29375,
+      "before_expected": 17500,
+      "expected": 21875,
       "tolerance": 0.02,
       "wait_ms": 500,
       "expire_ms": 25000,
       "void_on_cast_failure": true,
-      "observe_source": "807668 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 1 (SPELLMOD_DURATION), EffectBasePoints[1] 24 + 1 = +25% ($s1 = 25), EffectSpellClassMask word 0 = 32768 = SpellFamilyFlags[0] of Toxic Dart 807330 (Spell.dbc 4e4ed9ba, read with coa-dbc-viewer on /srv/coa/server-data/dbc). Toxic Dart 807330 DurationIndex 106 = 24000 ms: 24000 x 1.25 = 30000 ms. Each phase casts Toxic Dart at the dummy 10 yd away (RangeIndex 54, 5 to 30 yd) and reads the remaining duration of 807330 on the dummy 500 ms later: about 23700 without 807668 (the before phase, the control: 807668 not learned; the read comes about 294 ms after the aura starts, not 500 ms: the apply delay is not traced, prove-01 read 23706) and about 29700 with it learned between the phases (prove-01 read 29700 and 29701), judged as the after reading over the before reading, 1.25 within 0.02 (29700 over 23706 = 1.253; a +20% duration would read 1.20), so the apply delay cancels. Stances 536870912 (form 30): Elude 801345 is set on the caster in both phases as the precondition fixture (owner Q-rg-1, Elude kept for Toxic Dart), with 823764 against Nature resist. expire_ms 25000 ends the 24000 ms aura before the second cast.",
+      "observe_source": "807668 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[1] 1 (SPELLMOD_DURATION), EffectBasePoints[1] 24 + 1 = +25% ($s1 = 25), EffectSpellClassMask word 0 = 32768 = SpellFamilyFlags[0] of Toxic Dart 807330 (Spell.dbc 4e4ed9ba). Under baseline Auto Shot 75 (+33% ranged haste), Toxic Dart lasts 18045 ms before 807668 and 18045 x 1.25 = 22556 ms with it learned; read 500 ms after the cast at 10 yd (~294 ms after apply, ~17500 before and ~21875 after), judged as ratio 1.25 within 0.02. Stances 536870912 (form 30): Elude 801345 and 823764 fixtures in both phases; expire_ms 25000 ends the dart before the second cast.",
       "expected_ratio": 1.25
     },
     {
@@ -22026,7 +22026,7 @@
   "hit_casts": [],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1); its tooltip is class-neutral and the Ranger kit listing does not hold it; Necromancer owner ruling Q-n1 covers Necromancer only"
     },
@@ -22310,6 +22310,23 @@
     "560341": "Polearm"
   },
   "honour_min_range": true,
+  "value_reagents": [
+    {
+      "spell": 524870,
+      "cast_time_ms": 1503,
+      "reason": "Incendiary Shot 524870 has live CastTimeEntry 5 (2000 ms) restored in SpellInfoCorrections and casts in int(2000 / 1.33) = 1503 ms under Ranger baseline Auto Shot 75 (+33% ranged haste)."
+    },
+    {
+      "spell": 570014,
+      "cast_time_ms": 1503,
+      "reason": "Brutal Shot 570014 has CastTimeEntry 5 (2000 ms) and casts in int(2000 / 1.33) = 1503 ms under Ranger baseline Auto Shot 75 (+33% ranged haste)."
+    },
+    {
+      "spell": 806342,
+      "cast_time_ms": 1278,
+      "reason": "Whipvine Arrow 806342 has CastTimeEntry 90 (1700 ms) and casts in int(1700 / 1.33) = 1278 ms under Ranger baseline Auto Shot 75 (+33% ranged haste)."
+    }
+  ],
   "value_links": [
     {
       "label": "800077 effect_value #2",

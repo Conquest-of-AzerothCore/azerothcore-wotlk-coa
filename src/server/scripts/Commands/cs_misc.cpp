@@ -23,6 +23,7 @@
 #include "Chat.h"
 #include "CommandScript.h"
 #include "Common.h"
+#include "Config.h"
 #include "GameGraveyard.h"
 #include "GameObject.h"
 #include "GameTime.h"
@@ -30,6 +31,7 @@
 #include "GridTerrainLoader.h"
 #include "Group.h"
 #include "GuildMgr.h"
+#include "HwidTrailer.h"
 #include "IPLocation.h"
 #include "InstanceSaveMgr.h"
 #include "LFG.h"
@@ -2108,6 +2110,22 @@ public:
     }
 
     // show info of player
+    static std::string DescribeLastLoginHardwareIds(uint32 accountId)
+    {
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_ACCOUNT_HWID_SESSION);
+        stmt->SetData(0, accountId);
+        PreparedQueryResult result = LoginDatabase.Query(stmt);
+        if (!result)
+            return "none";
+
+        std::optional<std::vector<Acore::Hwid::Component>> const components =
+            Acore::Hwid::DecodeSessionHashes(result->Fetch()[0].Get<Binary>());
+        if (!components)
+            return "unreadable";
+
+        return components->empty() ? "none" : Acore::Hwid::DescribeComponents(*components);
+    }
+
     static bool HandlePInfoCommand(ChatHandler* handler, Optional<PlayerIdentifier> target)
     {
         if (!target)
@@ -2133,6 +2151,7 @@ public:
         std::string regMail           = handler->GetAcoreString(LANG_ERROR);
         uint32 security               = 0;
         std::string lastIp            = handler->GetAcoreString(LANG_ERROR);
+        std::string hardwareIds       = handler->GetAcoreString(LANG_ERROR);
         uint8 locked                  = 0;
         std::string lastLogin         = handler->GetAcoreString(LANG_ERROR);
         uint32 failedLogins           = 0;
@@ -2268,12 +2287,15 @@ public:
                     lastIp.append(location->CountryName);
                     lastIp.append(")");
                 }
+
+                hardwareIds = DescribeLastLoginHardwareIds(accId);
             }
             else
             {
                 eMail     = handler->GetAcoreString(LANG_UNAUTHORIZED);
                 regMail   = handler->GetAcoreString(LANG_UNAUTHORIZED);
                 lastIp    = handler->GetAcoreString(LANG_UNAUTHORIZED);
+                hardwareIds = handler->GetAcoreString(LANG_UNAUTHORIZED);
                 lastLogin = handler->GetAcoreString(LANG_UNAUTHORIZED);
             }
 
@@ -2394,6 +2416,10 @@ public:
 
         // Output IX. LANG_PINFO_ACC_IP
         handler->PSendSysMessage(LANG_PINFO_ACC_IP, lastIp, locked ? handler->GetAcoreString(LANG_YES) : handler->GetAcoreString(LANG_NO));
+
+        // Hardware IDs of the account's latest login, shown to the same commanders as the IP
+        if (sConfigMgr->GetOption<bool>("HWID.Enabled", true))
+            handler->PSendSysMessage("| Hardware IDs: {}", hardwareIds);
 
         // Output X. LANG_PINFO_CHR_LEVEL
         if (level != sWorld->getIntConfig(CONFIG_MAX_PLAYER_LEVEL))

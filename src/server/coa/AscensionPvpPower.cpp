@@ -103,7 +103,7 @@ public:
     void OnBeforeHealAbsorb(HealInfo& healInfo) override
     {
         auto const* spell = healInfo.GetSpellInfo();
-        if (spell && spell->SpellFamilyName != SPELLFAMILY_POTION)
+        if (spell && spell->SpellFamilyName != SPELLFAMILY_POTION && !spell->AscensionInheritsPowerScaling)
             healInfo.SetHeal(Scale(healInfo.GetHeal(), HealingPower(healInfo.GetHealer()), 2));
     }
 

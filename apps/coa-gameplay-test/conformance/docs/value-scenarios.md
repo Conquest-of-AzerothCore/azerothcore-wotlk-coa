@@ -88,6 +88,10 @@ the cast. A `value_reagents` entry may then set `"settle_ms"` (whole ms
 in [0, 5000], default 0 = no step), which adds a `wait` labelled `area aura settle` after the cast (and any cast time
 or missile wait) and before the `cast_failure` and aura reads; the duration judge counts that wait in its elapsed
 window. The key is refused on a rank without effect 27, with `Speed` > 0, or without a generated cast (ADR 1433).
+An entry may also set `"cast_time_ms"` (whole ms in (0, 30000]) to override the DBC cast time used for the `cast time`
+wait when a baseline passive (such as Auto Shot 75 +33% ranged haste) shortens the server cast time below the DBC
+base so `cooldown_ms` and aura metrics are read right after the real cast completes; refused when the spell has no DBC
+cast time or no generated cast.
 Reaper: Harvesting Grounds 705413 (`TARGET_DEST_DYNOBJ_ENEMY`) takes
 `{"spell": 705413, "destination_unit": "dummy", "settle_ms": 1000}`, so the aura is read on the dummy inside the ground.
 A rank whose record names a `TargetAuraState` gets a health fixture on its hostile target before the cast

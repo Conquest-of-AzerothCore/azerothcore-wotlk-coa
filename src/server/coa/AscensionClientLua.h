@@ -34,6 +34,8 @@ constexpr std::size_t AscensionClientLuaQueueLimit = 128 * 1024;
 void BeginAscensionClientLuaSession(uint32 accountId);
 std::size_t SetAscensionClientLuaCapability(WorldSession* session, uint32 protocolVersion, uint8 mode);
 void ForgetAscensionClientLuaCapability(uint32 accountId);
+void MarkAscensionClientLuaTokenRefused(uint32 accountId, std::string_view token);
+bool IsAscensionClientLuaTokenRefused(uint32 accountId, std::string_view token);
 AscensionClientLuaRoute GetAscensionClientLuaRoute(uint32 accountId);
 void SendAscensionClientLuaHotPatch(WorldSession* session, AscensionClientLuaChunk const& chunk);
 std::string BuildAscensionClientLuaFormatter(std::string_view token, std::string_view lua);

@@ -12,6 +12,8 @@ Routine self-checks do not require a formal report, a clean working tree, or a c
   `python apps/codestyle/codestyle-cpp.py` or `python apps/codestyle/codestyle-sql.py`.
   Do not run unrelated linters or full-tree scans for a small diff. Documentation-only changes need no code lint.
 - Title and description follow the [commit message guidelines](https://www.azerothcore.org/wiki/commit-message-guidelines).
+- A diff that adds or modifies client files (UI Lua/XML, `.toc`, client assets, client packaging or patching
+  tools) is a blocking finding under `.agents/rules/client-files.md`; the client half belongs in CoA64.
 - Prefer data over code: when a C++ or script change is also achievable through world DB data
   (SmartAI, conditions, templates), flag the DB-only alternative (see `cpp-scripts.md`).
 - Never take a claim as fact, neither the PR description's nor a comment's. Verify game-data

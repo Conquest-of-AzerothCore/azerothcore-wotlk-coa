@@ -178,14 +178,14 @@ void SyncOaths(Player* player)
 }
 void GrantOath(Player* player, uint32 oath)
 {
-    Aura* chain = player->GetAura(704576);
-    int32 duration = chain ? chain->GetDuration() : 15000;
+    Aura* existing = player->GetAura(704576);
+    bool const hadChain = existing != nullptr;
+    int32 const remaining = existing ? existing->GetDuration() : 0;
     Cast(player, player, oath);
-    if (Aura* aura = player->GetAura(oath))
-        aura->SetDuration(duration);
     Cast(player, player, 704576);
-    if (Aura* aura = player->GetAura(704576))
-        aura->SetDuration(aura->GetMaxDuration());
+    if (hadChain)
+        if (Aura* chain = player->GetAura(704576))
+            chain->SetDuration(remaining);
     SyncOaths(player);
 }
 bool IsBreakerDamageAura(uint32 spellId)

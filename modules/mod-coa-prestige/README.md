@@ -154,14 +154,8 @@ Its scoped integration is in [integrations/area52](integrations/area52/README.md
 resets only the active, unlocked build and enchant specializations, preserving other specializations
 and collections. The full Area 52 backend is deliberately not part of this change.
 
-The stock client's Prestige window has its own level-60 checks. Prepare its existing UI file with:
-
-```sh
-python tools/patch_prestige_client.py /extracted/PrestigeMode.lua /staging/PrestigeMode.lua
-```
-
-The tool changes only the MAX_LEVEL assignment to the existing client GetMaxLevel() API and refuses an
-unknown baseline or overwriting the input. Distribute the staged file at
-Interface/AddOns/AscensionUI/Gossips/PrestigeMode.lua using the realm's normal client patch process.
-This is an existing UI replacement, not a new addon or DLL. It updates the threshold and all labels which
-already read MAX_LEVEL. No client installation or binary is included.
+The stock client's Prestige window has its own level-60 checks: `PrestigeModeUI.MAX_LEVEL = 60` in
+Interface/AddOns/AscensionUI/Gossips/PrestigeMode.lua. A realm with another cap needs that assignment read
+from the existing client GetMaxLevel() API, which also updates every label that reads MAX_LEVEL. That
+replacement is a client change and is not kept in this repository; distribute it with the realm's normal
+client patch process.

@@ -274,6 +274,8 @@ void AscensionGuardian::ApplyContracts(SpellInfo* info)
         info->ProcFlags = 0;
     if (id == 500673)
         info->Stances = 0;
+    if (id == 803963)
+        info->AttributesEx |= SPELL_ATTR1_IMMUNITY_PURGES_EFFECT;
     if (id == 524610 && info->Effects[EFFECT_1].TriggerSpell == 524609)
         info->Effects[EFFECT_1].Effect = 0;
     if (id == 524608)

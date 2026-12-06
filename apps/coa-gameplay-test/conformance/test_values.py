@@ -1656,5 +1656,51 @@ class MissileWaitAtDummyTest(unittest.TestCase):
         self.assertEqual(wait['ms'], 600)
 
 
+class ValueReagentCastTimeTest(unittest.TestCase):
+    def test_cast_time_ms_validation_and_lookup(self):
+        from values import (
+            MAX_VALUE_CAST_TIME_MS,
+            VALUE_CAST_TIME_KEY,
+            VALUE_REAGENTS_KEY,
+            value_cast_time_ms,
+            value_reagent_entry,
+        )
+        for good in (1, 1503, MAX_VALUE_CAST_TIME_MS):
+            entries = {VALUE_REAGENTS_KEY: [{'spell': 524870, VALUE_CAST_TIME_KEY: good}]}
+            with self.subTest(good=good):
+                self.assertEqual(value_reagent_entry(entries, 524870), ((), None))
+                self.assertEqual(value_cast_time_ms(entries, 524870), good)
+        self.assertIsNone(value_cast_time_ms({VALUE_REAGENTS_KEY: [{'spell': 524870, 'distance': 10}]}, 524870))
+        self.assertIsNone(value_cast_time_ms({}, 524870))
+        for bad in (0, -1, MAX_VALUE_CAST_TIME_MS + 1, True, 1503.0, '1503', None):
+            entries = {VALUE_REAGENTS_KEY: [{'spell': 524870, VALUE_CAST_TIME_KEY: bad}]}
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                value_reagent_entry(entries, 524870)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_cast_time_ms_overrides_cast_wait_only_when_opted_in_with_cast_time(self):
+        from values import CAST_MARGIN_MS, CAST_WAIT_LABEL, VALUE_CAST_TIME_KEY, VALUE_REAGENTS_KEY
+        ranger = load_class_file(21)
+        incendiary = ClassSpell(524870, 'Incendiary Shot', (524870,), 524870, 0, False)
+        without = {key: value for key, value in ranger.items() if key != VALUE_REAGENTS_KEY}
+        with_opt = {**without, VALUE_REAGENTS_KEY: [{'spell': 524870, VALUE_CAST_TIME_KEY: 1503}]}
+        plain_sc, plain_exp, _ = value_scenario(without, incendiary, 524870)
+        opt_sc, opt_exp, _ = value_scenario(with_opt, incendiary, 524870)
+        self.assertEqual(opt_exp, plain_exp)
+        plain_wait = next(step for step in plain_sc['steps'] if step.get('label') == CAST_WAIT_LABEL)
+        opt_wait = next(step for step in opt_sc['steps'] if step.get('label') == CAST_WAIT_LABEL)
+        self.assertGreater(plain_wait['ms'], opt_wait['ms'])
+        self.assertEqual(opt_wait['ms'], 1503 + CAST_MARGIN_MS)
+
+        toxic_dart = ClassSpell(807330, 'Toxic Dart', (807330,), 807330, 0, False)
+        with self.assertRaises(ValueError):
+            value_scenario({**without, VALUE_REAGENTS_KEY: [{'spell': 807330, VALUE_CAST_TIME_KEY: 1000}]},
+                           toxic_dart, 807330)
+        passive = ClassSpell(705072, 'Razorquills', (705072,), 705072, 0, True)
+        with self.assertRaises(ValueError):
+            value_scenario({**without, VALUE_REAGENTS_KEY: [{'spell': 705072, VALUE_CAST_TIME_KEY: 1000}]},
+                           passive, 705072)
+
+
 if __name__ == '__main__':
     unittest.main()

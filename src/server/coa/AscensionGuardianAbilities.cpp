@@ -161,7 +161,10 @@ class spell_ascension_guardian_ability : public SpellScript
         if (sSpellMgr->GetFirstSpellInChain(id) == 805150 && player->HasAura(805155))
             player->CastSpell(player, 806081, true);
         if (id == 803963)
-            player->CastSpell(player, 807140, true);
+        {
+            Unit* ally = GetExplTargetUnit();
+            player->CastSpell(ally ? ally : player, 807140, true);
+        }
         if (_perilStacks)
         {
             uint32 remaining = player->GetSpellCooldownDelay(300983);

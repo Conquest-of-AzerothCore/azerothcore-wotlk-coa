@@ -13,6 +13,8 @@ references below.
 - Investigating reported defects → @.agents/rules/defects.md
 - Verification through `tools/verify_all.py` → @.agents/rules/verification.md
 - Git safety, branches, worktrees and ownership → @.agents/rules/git-safety.md
+- Client files never enter this repository (UI Lua/XML, assets, client packaging tools) →
+  @.agents/rules/client-files.md
 
 ## Skill
 

@@ -51,6 +51,7 @@ static constexpr uint32 infinityCooldownDelayCheck = 0x4D3F6400; // MONTH*IN_MIL
 
 struct CharmInfo;
 struct FactionTemplateEntry;
+struct SpellRangeEntry;
 struct SpellValue;
 
 namespace AscensionBattlegroundBracketsPolicy
@@ -1643,9 +1644,11 @@ public:
     void InterruptNonMeleeSpells(bool withDelayed, uint32 spellid = 0, bool withInstant = true, bool bySelf = false);
 
     // target dependent range checks
-    float GetSpellMaxRangeForTarget(Unit const* target, SpellInfo const* spellInfo) const;
-    float GetSpellMinRangeForTarget(Unit const* target, SpellInfo const* spellInfo) const;
-    bool IgnoresSpellMinRange(SpellInfo const* spellInfo) const;
+    float GetSpellMaxRangeForTarget(Unit const* target, SpellInfo const* spellInfo,
+        SpellRangeEntry const* rangeOverride = nullptr) const;
+    float GetSpellMinRangeForTarget(Unit const* target, SpellInfo const* spellInfo,
+        SpellRangeEntry const* rangeOverride = nullptr) const;
+    bool IgnoresSpellMinRange(SpellInfo const* spellInfo, SpellRangeEntry const* rangeOverride = nullptr) const;
 
     // Spell interrupt
     [[nodiscard]] uint32 GetInterruptMask() const { return m_interruptMask; }

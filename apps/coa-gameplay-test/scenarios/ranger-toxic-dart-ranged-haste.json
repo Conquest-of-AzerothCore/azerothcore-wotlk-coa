@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Toxic Dart ranged haste on period and duration (807330)",
-  "contract": "Ranger ADR 0006 regression (Toxic Dart 807330, rank 8 of 807237, level 60): 'Periodic damage dealt by this benefits from your ranged haste.' Ruling M-r11-1: the caster's ranged haste factor divides both the period and the duration, so the tick count (ticks include the one at application, SPELL_ATTR5_EXTRA_INITIAL_PERIOD) does not change. spell_ascension_ranger_toxic_dart multiplies the amplitude by m_modAttackSpeedPct[RANGED_ATTACK] before SPELLMOD_ACTIVATION_TIME and sets the aura duration at BeforeHit, for a new aura and a refresh. Daggers set and bow 3027 (base ranged attack time 2400), Elude 801345 (form 30) and 823764 set before every cast, the previous dart removed. Arms: control 3000 ms / 24000 ms / 9 ticks; ranged haste from Light Quiver 800261 (set) and Deft Hands 707417 (learned), attack time 2077.92 ms, factor 0.8658: 2597 ms / 20779 ms / 9 ticks; refresh, a recast 5 s into a hasted dart: 2597 ms and 20779 ms again (an unrefreshed dart reads about 15.8 s, a 24000 ms refresh about 23.6 s); Razorquills 705072 and 500022 on top (SPELLMOD_ACTIVATION_TIME -20% and -30%, summed x0.5): 1298 ms (2597 x 0.5 truncated) / 20779 ms / 17 ticks. Durations are read 600 ms after the cast, so within 600 ms below the maximum (the read is about 400 ms after the application). Cast speed stays 1 in every arm, and the caster neither knows nor carries 707699 (the DBC's ungranted Toxic Dart PERIODIC_HASTE passive, which would add cast speed). A cast-speed-only arm is not included: no cast-speed-only source available to the class was identified. Needs the spell_script_names rows of Q-sql-1 (rows 13-20); without them the hasted arms read 3000 ms and 24000 ms. Before the fix: N20 pair 20261127-191658 / -191850 and run 20261127-203526 read 3000 / 1500 ms and 23600 ms under the same ranged haste.",
+  "contract": "Ranger ADR 0006 regression (Toxic Dart 807330, rank 8 of 807237, level 60): 'Periodic damage dealt by this benefits from your ranged haste.' Ruling M-r11-1: the caster's ranged haste factor multiplies both the period and the duration, so the tick count (ticks include the one at application, SPELL_ATTR5_EXTRA_INITIAL_PERIOD) does not change. spell_ascension_ranger_toxic_dart multiplies the amplitude by m_modAttackSpeedPct[RANGED_ATTACK] before SPELLMOD_ACTIVATION_TIME and sets the aura duration at BeforeHit, for a new aura and a refresh. Daggers set and bow 3027 (base ranged attack time 2400, hasted by baseline Auto Shot 75 +33% to 1804.51 ms, factor 1 / 1.33 = 0.75188), Elude 801345 (form 30) and 823764 set before every cast, the previous dart removed. Arms: control 2255 ms / 18045 ms / 9 ticks; ranged haste from Light Quiver 800261 (set) and Deft Hands 707417 (learned), attack time 1562.35 ms, factor 1 / 1.33 / 1.155 = 0.65098: 1952 ms / 15623 ms / 9 ticks; refresh, a recast 5 s into a hasted dart: 1952 ms and 15623 ms again; Razorquills 705072 and 500022 on top (SPELLMOD_ACTIVATION_TIME -20% and -30%, summed x0.5): 976 ms / 15623 ms / 17 ticks. Durations are read 600 ms after the cast, so within 600 ms below the maximum. Cast speed stays 1 in every arm, and the caster neither knows nor carries 707699 (the DBC's ungranted Toxic Dart PERIODIC_HASTE passive, which would add cast speed).",
   "timeout_ms": 200000,
   "players": [
     {
@@ -150,8 +150,8 @@
       "actor": "caster",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2399.5,
-      "max": 2400.5
+      "min": 1804.0,
+      "max": 1805.0
     },
     {
       "action": "assert",
@@ -207,8 +207,8 @@
       "metric": "aura_amplitude_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 3000,
-      "max": 3000
+      "min": 2255,
+      "max": 2256
     },
     {
       "action": "assert",
@@ -217,12 +217,12 @@
       "metric": "aura_duration_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 23400,
-      "max": 24000
+      "min": 17445,
+      "max": 18045
     },
     {
       "action": "wait",
-      "ms": 24700
+      "ms": 18700
     },
     {
       "action": "assert",
@@ -255,8 +255,8 @@
       "spell": 807330,
       "target": "dummy",
       "since_spell": 807330,
-      "min": 2900,
-      "max": 3100
+      "min": 2155,
+      "max": 2355
     },
     {
       "action": "set_aura",
@@ -317,8 +317,8 @@
       "actor": "caster",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2077.5,
-      "max": 2078.5
+      "min": 1561.8,
+      "max": 1562.9
     },
     {
       "action": "assert",
@@ -374,8 +374,8 @@
       "metric": "aura_amplitude_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 2597,
-      "max": 2597
+      "min": 1952,
+      "max": 1953
     },
     {
       "action": "assert",
@@ -384,12 +384,12 @@
       "metric": "aura_duration_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 20179,
-      "max": 20779
+      "min": 15023,
+      "max": 15623
     },
     {
       "action": "wait",
-      "ms": 21400
+      "ms": 16300
     },
     {
       "action": "assert",
@@ -422,8 +422,8 @@
       "spell": 807330,
       "target": "dummy",
       "since_spell": 807330,
-      "min": 2500,
-      "max": 2700
+      "min": 1850,
+      "max": 2055
     },
     {
       "action": "set_aura",
@@ -495,8 +495,8 @@
       "metric": "aura_duration_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 15179,
-      "max": 16379
+      "min": 10023,
+      "max": 11223
     },
     {
       "action": "set_aura",
@@ -547,8 +547,8 @@
       "metric": "aura_amplitude_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 2597,
-      "max": 2597
+      "min": 1952,
+      "max": 1953
     },
     {
       "action": "assert",
@@ -557,8 +557,8 @@
       "metric": "aura_duration_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 20179,
-      "max": 20779
+      "min": 15023,
+      "max": 15623
     },
     {
       "action": "learn",
@@ -619,8 +619,8 @@
       "actor": "caster",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2077.5,
-      "max": 2078.5
+      "min": 1561.8,
+      "max": 1562.9
     },
     {
       "action": "assert",
@@ -676,8 +676,8 @@
       "metric": "aura_amplitude_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 1298,
-      "max": 1299
+      "min": 976,
+      "max": 977
     },
     {
       "action": "assert",
@@ -686,12 +686,12 @@
       "metric": "aura_duration_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 20179,
-      "max": 20779
+      "min": 15023,
+      "max": 15623
     },
     {
       "action": "wait",
-      "ms": 21400
+      "ms": 16300
     },
     {
       "action": "assert",
@@ -724,8 +724,8 @@
       "spell": 807330,
       "target": "dummy",
       "since_spell": 807330,
-      "min": 1250,
-      "max": 1350
+      "min": 925,
+      "max": 1025
     }
   ]
 }

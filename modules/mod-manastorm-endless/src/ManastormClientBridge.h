@@ -38,6 +38,10 @@ public:
     void BroadcastStageCompleted(
         ManastormRun const& run) const;
 
+    void SendChaoticLink(
+        Player* player,
+        uint32 stacks) const;
+
 private:
     ManastormClientBridge() = default;
 
@@ -53,10 +57,6 @@ private:
         Player* player,
         uint32 zeroBasedSlot,
         char const* result) const;
-
-    void SendChaoticLink(
-        Player* player,
-        uint32 stacks) const;
 
     void SendFailed(
         Player* player) const;

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Whipvine Arrow roots a player for 8 s and a creature for 40 s (806342)",
-  "contract": "Ranger ADR 0035 regression (mentor decision 23, M-r31-3). Whipvine Arrow 806342 \"rooting them for $d (8 sec vs players)\": DurationIndex 64 = 40000 ms, Effect[0] aura 26 SPELL_AURA_MOD_ROOT with EffectMechanic 7 (root, DIMINISHING_CONTROLLED_ROOT, a duration-limited group), cast time 1700 ms, Speed 25. GetDiminishingReturnsLimitDuration returns 8000 ms for 806342, which Unit::ApplyDiminishingToDuration applies to a player target of a player caster before diminishing returns. Level-60 Ranger with one Advantage 804329 stack (the target script clears the target list without it) and 823764 set before each cast, PvP on for both players. Arm 1: the caster stands 15 yd from an enemy player (race 2, level 60); the root lands about 2.75 s after the cast (read from the remaining duration and game time 3 s after it), has 7000 to 8000 ms left then, is still present at 3 + 7.35 s (about 7.6 s after it lands) and gone at 3 + 8.13 s (about 8.4 s after it lands); the old 10 s limit kept it past that read. Arm 2, control: Kobold Vermin 6 (a Humanoid creature without the all-diminish flag) 15 yd from the caster and from the enemy player (outside the 10 yd extra-target radius) keeps the full 40 s: 39000 to 40000 ms left 3 s after the cast, present with 30600 to 32000 ms left about 8.4 s after the root lands. Game time stamps around each read record the timing.",
+  "contract": "Ranger ADR 0035 regression (mentor decision 23, M-r31-3). Whipvine Arrow 806342 \"rooting them for $d (8 sec vs players)\": DurationIndex 64 = 40000 ms, Effect[0] aura 26 SPELL_AURA_MOD_ROOT with EffectMechanic 7 (root, DIMINISHING_CONTROLLED_ROOT, a duration-limited group), cast time 1700 ms (1278 ms on Ranger under Auto Shot 75 +33% ranged haste), Speed 25. GetDiminishingReturnsLimitDuration returns 8000 ms for 806342, which Unit::ApplyDiminishingToDuration applies to a player target of a player caster before diminishing returns. Level-60 Ranger with one Advantage 804329 stack (the target script clears the target list without it) and 823764 set before each cast, PvP on for both players. Arm 1: the caster stands 15 yd from an enemy player (race 2, level 60); the root lands about 1.88 s after the cast (read from the remaining duration and game time 2.1 s after it), has 7000 to 8000 ms left then, is still present at 2.1 + 7.35 s (about 7.6 s after it lands) and gone at 2.1 + 7.35 + 0.78 s (about 8.4 s after it lands); the old 10 s limit kept it past that read. Arm 2, control: Kobold Vermin 6 (a Humanoid creature without the all-diminish flag) 15 yd from the caster and from the enemy player (outside the 10 yd extra-target radius) keeps the full 40 s: 39000 to 40000 ms left 2.1 s after the cast, present with 30600 to 32000 ms left about 8.4 s after the root lands. Game time stamps around each read record the timing.",
   "players": [
     {
       "id": "caster",
@@ -166,11 +166,11 @@
     },
     {
       "action": "wait",
-      "ms": 3000
+      "ms": 2100
     },
     {
       "action": "assert",
-      "label": "Game time 3 s after the cast on the enemy player",
+      "label": "Game time 2.1 s after the cast on the enemy player",
       "actor": "caster",
       "metric": "game_time_ms",
       "min": 0,
@@ -281,11 +281,11 @@
     },
     {
       "action": "wait",
-      "ms": 3000
+      "ms": 2100
     },
     {
       "action": "assert",
-      "label": "Game time 3 s after the cast on the creature",
+      "label": "Game time 2.1 s after the cast on the creature",
       "actor": "caster",
       "metric": "game_time_ms",
       "min": 0,

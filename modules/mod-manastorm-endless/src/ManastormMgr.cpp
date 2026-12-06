@@ -11,6 +11,7 @@
 #include "Pet.h"
 #include "CreatureAI.h"
 #include "GameObject.h"
+#include "PassiveAI.h"
 #include "DBCStores.h"
 #include "DatabaseEnv.h"
 #include "GameTime.h"
@@ -514,6 +515,22 @@ namespace
     // Vengeful Phantoms. The native instance script does not summon him.
     // Only exact recovered Manastorm routes use the private bootstrap.
     constexpr uint32 MANASTORM_MAP_STRATHOLME = 329;
+    constexpr uint32 MANASTORM_MAP_SCARLET_MONASTERY = 189;
+    constexpr float SCARLET_MONASTERY_WING_SPLIT_X = 1400.0f;
+    constexpr float SCARLET_MONASTERY_WING_SPLIT_Y = 500.0f;
+
+    bool IsPositionInStagePreloadScope(uint32 mapId, GameTele const& entrance, float x, float y)
+    {
+        if (mapId == MANASTORM_MAP_SCARLET_MONASTERY)
+        {
+            bool const entranceEast = entrance.position_x >= SCARLET_MONASTERY_WING_SPLIT_X;
+            bool const entranceNorth = entrance.position_y >= SCARLET_MONASTERY_WING_SPLIT_Y;
+            return (x >= SCARLET_MONASTERY_WING_SPLIT_X) == entranceEast &&
+                (y >= SCARLET_MONASTERY_WING_SPLIT_Y) == entranceNorth;
+        }
+
+        return true;
+    }
     constexpr uint32 NPC_STRATHOLME_UNFORGIVEN = 10516;
     constexpr uint32 NPC_STRATHOLME_VENGEFUL_PHANTOM = 10387;
     constexpr uint32 SEGMENT_UNFORGIVEN_NORMAL = 130;
@@ -3682,6 +3699,9 @@ void ManastormMgr::SendClientState(
     if (!player || !player->GetSession())
         return;
 
+    ObjectGuid::LowType const characterGuid = player->GetGUID().GetCounter();
+    bool const coaLoot = ManastormRewards::Instance().IsCoALootMode(characterGuid);
+
     std::ostringstream message;
 
     message << CLIENT_ADDON_PREFIX
@@ -3730,7 +3750,7 @@ void ManastormMgr::SendClientState(
             ManastormExperienceFormula::EffectiveDepth(
                 run->GetDepth(),
                 run->IsGroupRun(),
-                run->GetMemberPersonalBestDepth(player->GetGUID().GetCounter()));
+                run->GetMemberPersonalBestDepth(characterGuid));
 
         uint64 const xpBonusTenths =
             GetEndlessExperienceBonusTenths(
@@ -3776,7 +3796,7 @@ void ManastormMgr::SendClientState(
                 LOG_FILTER,
                 "Unable to resolve addon Manastorm cache item for {}: "
                 "track={} depth={} level={}.",
-                player->GetGUID().GetCounter(),
+                characterGuid,
                 run->IsEndgame()
                     ? uint32(
                         ManastormTrackBits::Endgame)
@@ -3787,30 +3807,33 @@ void ManastormMgr::SendClientState(
                     player->GetLevel()));
         }
 
-        if (ManastormRewards::Instance()
-            .LoadState(
-                player->GetGUID().GetCounter(),
-                run->GetMode(),
-                run->IsEndgame(),
-                rewardState,
-                rewardError))
+        if (!coaLoot)
         {
-            cacheChancePct =
-                int32(
-                    rewardState.CacheChancePct);
-        }
-        else
-        {
-            LOG_ERROR(
-                LOG_FILTER,
-                "Unable to load Manastorm reward state for {}: {}",
-                player->GetGUID().GetCounter(),
-                rewardError);
+            if (ManastormRewards::Instance()
+                .LoadCachedState(
+                    characterGuid,
+                    run->GetMode(),
+                    run->IsEndgame(),
+                    rewardState,
+                    rewardError))
+            {
+                cacheChancePct =
+                    int32(
+                        rewardState.CacheChancePct);
+            }
+            else
+            {
+                LOG_ERROR(
+                    LOG_FILTER,
+                    "Unable to load Manastorm reward state for {}: {}",
+                    characterGuid,
+                    rewardError);
+            }
         }
 
         ManastormCoALoot::ClientCache const clientCache = ManastormCoALoot::ClientCacheState(
             { cacheItemId, float(cacheChancePct) },
-            ManastormRewards::Instance().IsCoALootMode(player->GetGUID().GetCounter()));
+            coaLoot);
         cacheItemId = clientCache.Item;
         cacheChancePct = int32(clientCache.ChancePct);
 
@@ -3843,12 +3866,12 @@ void ManastormMgr::SendClientState(
             << cacheItemId;
     }
 
-    if (ManastormRewards::Instance().IsCoALootMode(player->GetGUID().GetCounter()))
+    if (coaLoot)
     {
         ManastormCoATokenState tokens;
-        bool const available = ManastormRewards::Instance().LoadCoATokenState(player->GetGUID().GetCounter(), tokens);
+        bool const available = ManastormRewards::Instance().LoadCachedCoATokenState(characterGuid, tokens);
         AscensionBazaarTokenCap::Allowance const allowance =
-            ManastormRewards::Instance().CoAAccountAllowance(player->GetGUID().GetCounter());
+            ManastormRewards::Instance().CoAAccountAllowance(characterGuid);
         uint32 quantity = 0;
         if (available && active)
         {
@@ -4245,6 +4268,27 @@ void ManastormMgr::BroadcastClientState(
     }
 }
 
+void ManastormMgr::BroadcastChaoticLink(
+    ManastormRun const& run) const
+{
+    if (!ManastormModuleConfig::IsNativeClientMode())
+    {
+        BroadcastClientState(run);
+        return;
+    }
+
+    uint32 const stacks = run.GetState() != ManastormRunState::StageComplete ? run.GetChaoticLinkStacks() : 0;
+    for (ObjectGuid::LowType memberGuid : run.GetMembers())
+    {
+        Player* member =
+            ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(memberGuid));
+        if (!member || !member->GetSession())
+            continue;
+
+        ManastormClientBridge::Instance().SendChaoticLink(member, stacks);
+    }
+}
+
 void ManastormMgr::SyncClientState(
     Player* player)
 {
@@ -4363,6 +4407,12 @@ void ManastormMgr::QueueQueryCallback(QueryCallback&& callback)
 {
     std::lock_guard<std::mutex> lock(_queryProcessorMutex);
     _queuedQueries.emplace_back(std::move(callback));
+}
+
+void ManastormMgr::QueueTransactionCallback(TransactionCallback&& callback)
+{
+    std::lock_guard<std::mutex> lock(_transactionProcessorMutex);
+    _queuedTransactions.emplace_back(std::move(callback));
 }
 
 void ManastormMgr::ApplyLoadedMemberGadgetLoadout(
@@ -5154,6 +5204,9 @@ void ManastormMgr::HandlePlayerDeath(
         return;
     }
 
+    if (run->IsStageCompletionPending())
+        return;
+
     ManastormSegment const& segment =
         run->GetSegment();
 
@@ -5589,6 +5642,9 @@ void ManastormMgr::InitializeStageGridPreload(
             if (!data)
                 continue;
 
+            if (!IsPositionInStagePreloadScope(map->GetId(), entrance, data->posX, data->posY))
+                continue;
+
             GridCoord const gridCoord = Acore::ComputeGridCoord(data->posX, data->posY);
             if (!gridCoord.IsCoordValid())
                 continue;
@@ -5626,6 +5682,9 @@ void ManastormMgr::InitializeStageGridPreload(
         {
             GameObjectData const* data = sObjectMgr->GetGameObjectData(spawnId);
             if (!data)
+                continue;
+
+            if (!IsPositionInStagePreloadScope(map->GetId(), entrance, data->posX, data->posY))
                 continue;
 
             GridCoord const gridCoord = Acore::ComputeGridCoord(data->posX, data->posY);
@@ -7311,10 +7370,6 @@ bool ManastormMgr::OnPlayerEnterMap(Map* map, Player* player)
                     *run);
         }
 
-        SendClientState(
-            player,
-            run);
-
         LOG_INFO(
             LOG_FILTER,
             "Manastorm run {} activated stage with scaling: "
@@ -7339,10 +7394,6 @@ bool ManastormMgr::OnPlayerEnterMap(Map* map, Player* player)
 
         player->SendSystemMessage(
             "Manastorm: stage ACTIVE. Instance transport succeeded.");
-
-        SendClientState(
-            player,
-            run);
     }
     SendClientState(player, run);
     if (run->GetState() == ManastormRunState::StageComplete)
@@ -7996,7 +8047,7 @@ void ManastormMgr::ApplyChaoticLinkBossHealth(
     boss->SetHealth(
         finalHealth);
 
-    LOG_INFO(
+    LOG_DEBUG(
         LOG_FILTER,
         "Manastorm run {} recalculated Chaotic Link boss HP: "
         "guid={} stacks={} baseEndlessMax={} finalMax={} "
@@ -8099,14 +8150,23 @@ bool ManastormMgr::SpawnHeartProjectile(
         }
     }
 
-    projectileCaster->CastSpell(
-        destination.GetPositionX(),
-        destination.GetPositionY(),
-        destination.GetPositionZ() - HEART_LANDING_DEPTH,
-        SPELL_MANASTORM_HEART_PROJECTILE,
-        true);
+    projectileCaster->m_Events.AddEventAtOffset(
+        [projectileCaster, persistentLauncher, destination]()
+        {
+            if (!projectileCaster->IsInWorld())
+                return;
+            if (!persistentLauncher && !projectileCaster->IsAlive())
+                return;
+            projectileCaster->CastSpell(
+                destination.GetPositionX(),
+                destination.GetPositionY(),
+                destination.GetPositionZ() - HEART_LANDING_DEPTH,
+                SPELL_MANASTORM_HEART_PROJECTILE,
+                true);
+        },
+        1ms);
 
-    LOG_INFO(
+    LOG_DEBUG(
         LOG_FILTER,
         "Manastorm run {} launched Manastorm Heart projectile from "
         "creature entry={} guid={} toward ({}, {}, {}).",
@@ -8173,7 +8233,7 @@ bool ManastormMgr::IsPlayerProtectedDuringTransition(Player const* player) const
     if (!run)
         return false;
 
-    if (run->GetState() == ManastormRunState::StageComplete &&
+    if ((run->GetState() == ManastormRunState::StageComplete || run->IsStageCompletionPending()) &&
         map->GetId() == run->GetSegment().MapId && map->GetInstanceId() == run->GetInstanceId())
         return true;
 
@@ -8601,12 +8661,13 @@ void ManastormMgr::OnDamage(
             {
                 if (SpawnHeartProjectile(
                     creature,
-                    *run))
+                    *run,
+                    true))
                 {
                     run->MarkBossHeartThreshold(
                         threshold);
 
-                    LOG_INFO(
+                    LOG_DEBUG(
                         LOG_FILTER,
                         "Manastorm run {} objective boss crossed {}% HP "
                         "and launched a Manastorm Heart.",
@@ -8879,12 +8940,17 @@ void ManastormMgr::OnCreatureAddWorld(Creature* creature)
             creature->GetGUID(),
             HEART_PICKUP_ARM_DELAY_MS);
 
+        creature->SetReactState(REACT_PASSIVE);
+        auto* heartAI = new NullCreatureAI(creature);
+        if (!creature->AIM_Initialize(heartAI))
+            delete heartAI;
+
         creature->CastSpell(
             creature,
             SPELL_MANASTORM_HEART_VISUAL,
             true);
 
-        LOG_INFO(
+        LOG_DEBUG(
             LOG_FILTER,
             "Manastorm run {} activated Manastorm Heart visual: "
             "heartGuid={} level={} map={} instance={}.",
@@ -9372,7 +9438,8 @@ void ManastormMgr::OnCreatureRemoveWorld(Creature* creature)
         creature->GetGUID());
 
     if (run->GetState() ==
-        ManastormRunState::StageComplete)
+        ManastormRunState::StageComplete ||
+        run->IsStageCompletionPending())
     {
         return;
     }
@@ -9710,6 +9777,9 @@ void ManastormMgr::OnUnitDeath(
         return;
     }
 
+    if (run->IsStageCompletionPending())
+        return;
+
     if (run->IsStageCreature(creature->GetGUID()))
         run->IncrementStageKillCount();
 
@@ -9911,7 +9981,7 @@ void ManastormMgr::OnUnitDeath(
                 healthPct);
         }
 
-        LOG_INFO(
+        LOG_DEBUG(
             LOG_FILTER,
             "Manastorm run {} broke one Chaotic Link: "
             "segment={} killedEntry={} spawnId={} "
@@ -9924,7 +9994,7 @@ void ManastormMgr::OnUnitDeath(
             uint32(newStacks),
             run->GetUnusedChaoticLinkSpawnCount());
 
-        BroadcastClientState(
+        BroadcastChaoticLink(
             *run);
 
         //
@@ -9952,47 +10022,96 @@ void ManastormMgr::OnUnitDeath(
     }
 
     //
- // The objective boss is dead.
- //
- // Persist progression BEFORE allowing the stage
- // transition. The next-stage generator may need the
- // newly queued or newly completed unlock immediately.
- //
-    std::vector<ManastormProgressionToastEvent>
-        progressionToasts;
+    // The objective boss is dead.
+    //
+    // Persist progression BEFORE allowing the stage transition so the
+    // next-stage generator sees newly completed or queued unlocks.
+    //
+    uint64 const runId = run->GetRunId();
+    uint32 const completedDepth = run->GetDepth();
+    uint32 const segmentId = segment.SegmentId;
+    uint32 const mapId = segment.MapId;
+    uint32 const instanceId = run->GetInstanceId();
+    uint32 const objectiveEntry = segment.ObjectiveCreatureEntry;
+    Position const portalPos = creature->GetPosition();
+
+    run->SetStageCompletionPending(true);
 
     std::string progressionError;
-
-    if (!ManastormProgression::RecordStageCompletion(
+    if (!ManastormProgression::CommitStageCompletion(
         *run,
-        progressionToasts,
+        [this, runId, completedDepth, segmentId, mapId, instanceId, objectiveEntry, objectiveGuid, portalPos](
+            bool success, std::vector<ManastormProgressionToastEvent> const& progressionToasts)
+        {
+            CompleteStageAfterCommit(
+                runId,
+                completedDepth,
+                segmentId,
+                mapId,
+                instanceId,
+                objectiveEntry,
+                objectiveGuid,
+                portalPos,
+                success,
+                progressionToasts);
+        },
         progressionError))
     {
+        run->SetStageCompletionPending(false);
+
         LOG_ERROR(
             LOG_FILTER,
             "Manastorm run {} could not persist "
             "progression after completing depth {}: {}",
-            run->GetRunId(),
-            run->GetDepth(),
+            runId,
+            completedDepth,
             progressionError);
 
         FailRun(
             *run,
             "Progression persistence failed.");
+    }
+}
+
+void ManastormMgr::CompleteStageAfterCommit(
+    uint64 runId,
+    uint32 completedDepth,
+    uint32 segmentId,
+    uint32 mapId,
+    uint32 instanceId,
+    uint32 objectiveEntry,
+    ObjectGuid objectiveGuid,
+    Position portalPos,
+    bool success,
+    std::vector<ManastormProgressionToastEvent> const& progressionToasts)
+{
+    if (!success)
+    {
+        LOG_ERROR(
+            LOG_FILTER,
+            "Manastorm run {} could not persist "
+            "progression after completing depth {}: "
+            "Unable to commit shared Manastorm progression and rewards.",
+            runId,
+            completedDepth);
+
+        if (ManastormRun* activeRun = FindRunById(runId))
+        {
+            if (activeRun->GetState() == ManastormRunState::Active &&
+                activeRun->IsStageCompletionPending() &&
+                activeRun->GetDepth() == completedDepth &&
+                activeRun->GetInstanceId() == instanceId)
+            {
+                activeRun->SetStageCompletionPending(false);
+                FailRun(
+                    *activeRun,
+                    "Progression persistence failed.");
+            }
+        }
 
         return;
     }
 
-    run->AdvanceMemberPersonalDepths();
-
-    //
-// Progression persistence succeeded.
-//
-// Now present every unlock event generated by
-// this stage completion.
-//
-// There can deliberately be more than one.
-//
     for (ManastormProgressionToastEvent const& toast :
         progressionToasts)
     {
@@ -10010,32 +10129,48 @@ void ManastormMgr::OnUnitDeath(
             toast.MessageId);
     }
 
+    ManastormRun* activeRun = FindRunById(runId);
+    if (!activeRun ||
+        activeRun->GetState() != ManastormRunState::Active ||
+        !activeRun->IsStageCompletionPending() ||
+        activeRun->GetDepth() != completedDepth ||
+        activeRun->GetInstanceId() != instanceId)
+    {
+        return;
+    }
+
+    activeRun->SetStageCompletionPending(false);
+    activeRun->AdvanceMemberPersonalDepths();
+
     //
     // Objective is dead: clear the Skull marker before transitioning.
     //
     SetEndlessObjectiveSkull(
-        *run,
+        *activeRun,
         ObjectGuid::Empty);
 
-    run->SetState(
+    activeRun->SetState(
         ManastormRunState::StageComplete);
 
-    for (ObjectGuid::LowType guid : run->GetMembers())
-        if (Player* member = ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(guid)))
-            if (member->FindMap() == map)
-                ClearStageDebuffs(member);
+    if (Map* map = sMapMgr->FindMap(mapId, instanceId))
+    {
+        for (ObjectGuid::LowType guid : activeRun->GetMembers())
+            if (Player* member = ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(guid)))
+                if (member->FindMap() == map)
+                    ClearStageDebuffs(member);
 
-    // Spawn the recovered Ascension presentation at the dead objective:
-    //
-    //     80910 invisible controller
-    //       + 93305 Manastorm Portal Effect
-    //
-    // A player may interact with it to advance immediately. If nobody does,
-    // the existing five-second automatic transition remains the fallback.
-    SpawnStagePortal(
-        map,
-        *run,
-        creature->GetPosition());
+        // Spawn the recovered Ascension presentation at the dead objective:
+        //
+        //     80910 invisible controller
+        //       + 93305 Manastorm Portal Effect
+        //
+        // A player may interact with it to advance immediately. If nobody does,
+        // the existing five-second automatic transition remains the fallback.
+        SpawnStagePortal(
+            map,
+            *activeRun,
+            portalPos);
+    }
 
     //
     // One recovered BossKill/portal line is chosen for this completion.
@@ -10043,48 +10178,48 @@ void ManastormMgr::OnUnitDeath(
     // they cannot precede the actual portal summon above.
     //
     ManastormVoiceOfMillhouse::OnObjectiveComplete(
-        *run);
+        *activeRun);
 
     ManastormClientBridge::Instance()
-        .BroadcastStageCompleted(*run);
+        .BroadcastStageCompleted(*activeRun);
 
     _transitionTimers[
-        run->GetRunId()] =
+        activeRun->GetRunId()] =
         STAGE_TRANSITION_DELAY_MS;
 
-        BroadcastClientState(
-            *run);
+    BroadcastClientState(
+        *activeRun);
 
-        LOG_INFO(
-            LOG_FILTER,
-            "Manastorm objective complete: run={} depth={} segment={} "
-            "map={} instance={} entry={} guid={}. "
-            "Transition scheduled in {} ms.",
-            run->GetRunId(),
-            run->GetDepth(),
-            segment.SegmentId,
-            segment.MapId,
-            run->GetInstanceId(),
-            segment.ObjectiveCreatureEntry,
-            objectiveGuid.GetRawValue(),
-            STAGE_TRANSITION_DELAY_MS);
+    LOG_INFO(
+        LOG_FILTER,
+        "Manastorm objective complete: run={} depth={} segment={} "
+        "map={} instance={} entry={} guid={}. "
+        "Transition scheduled in {} ms.",
+        runId,
+        completedDepth,
+        segmentId,
+        mapId,
+        instanceId,
+        objectiveEntry,
+        objectiveGuid.GetRawValue(),
+        STAGE_TRANSITION_DELAY_MS);
 
-        for (ObjectGuid::LowType memberGuid :
-        run->GetMembers())
+    for (ObjectGuid::LowType memberGuid :
+        activeRun->GetMembers())
+    {
+        Player* member =
+            ObjectAccessor::FindConnectedPlayer(
+                ObjectGuid::Create<HighGuid::Player>(
+                    memberGuid));
+
+        if (member)
         {
-            Player* member =
-                ObjectAccessor::FindConnectedPlayer(
-                    ObjectGuid::Create<HighGuid::Player>(
-                        memberGuid));
-
-            if (member)
-            {
-                member->SendSystemMessage(
-                    "Manastorm: objective complete. "
-                    "Use the portal to continue now, or the next depth "
-                    "will begin automatically in 5 seconds.");
-            }
+            member->SendSystemMessage(
+                "Manastorm: objective complete. "
+                "Use the portal to continue now, or the next depth "
+                "will begin automatically in 5 seconds.");
         }
+    }
 }
 
 bool ManastormMgr::UseStagePortal(
@@ -10756,7 +10891,7 @@ void ManastormMgr::UpdateHeartPickups(uint32 diff)
                 SPELL_MANASTORM_HEART_HEALING,
                 true);
 
-            LOG_INFO(
+            LOG_DEBUG(
                 LOG_FILTER,
                 "Manastorm run {} player {} consumed Manastorm Heart {}.",
                 run.GetRunId(),
@@ -10765,7 +10900,16 @@ void ManastormMgr::UpdateHeartPickups(uint32 diff)
 
             itr = activeHearts.erase(itr);
 
+            Creature* launcher = nullptr;
+            if (TempSummon* summon = heart->ToTempSummon())
+                if (Unit* owner = summon->GetSummonerUnit())
+                    if (Creature* ownerCreature = owner->ToCreature())
+                        if (ownerCreature->GetEntry() == WORLD_TRIGGER && ownerCreature->ToTempSummon())
+                            launcher = ownerCreature;
+
             heart->DespawnOrUnsummon();
+            if (launcher && launcher->IsInWorld())
+                launcher->DespawnOrUnsummon();
         }
     }
 }
@@ -10782,6 +10926,17 @@ void ManastormMgr::Update(uint32 diff)
         _queryProcessor.AddCallback(std::move(callback));
 
     _queryProcessor.ProcessReadyCallbacks();
+
+    std::vector<TransactionCallback> readyTransactions;
+    {
+        std::lock_guard<std::mutex> lock(_transactionProcessorMutex);
+        readyTransactions.swap(_queuedTransactions);
+    }
+
+    for (TransactionCallback& callback : readyTransactions)
+        _transactionProcessor.AddCallback(std::move(callback));
+
+    _transactionProcessor.ProcessReadyCallbacks();
 
     std::vector<uint64> activeRunIds;
     if (_activeRunCount.load(std::memory_order_relaxed))

@@ -14,7 +14,8 @@ namespace CoAAsyncSave
 enum class Tag : uint8
 {
     AetherialReliquary = 0,
-    Prestige = 1
+    Prestige = 1,
+    ManastormExperience = 2
 };
 
 class Reservation

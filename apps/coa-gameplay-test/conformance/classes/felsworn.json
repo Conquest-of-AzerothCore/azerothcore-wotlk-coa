@@ -19312,7 +19312,7 @@
           }
         }
       ],
-      "observe_source": "560641 Warlock Training: Effect[0] aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell 704397 (Crippling Pain, Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT -100000, DurationIndex 35 = 4000 ms, tooltip 'Unable to critically strike.'); AscensionFelswornAbilities.cpp:336-337 casts 704397 on the target of Cripple 704371 when 560641 is known; on a player 290 is read by Player::UpdateAllSpellCritChances (SpellAuraEffects.cpp HandleAuraModCritPct). A PvP-flagged player striker (race 2) holding 100000 spell crit rating (every strike crits, the Resilient Constitution 552011 pattern) casts Light of the Naaru 41394 at the caster once per trial; before each strike the caster (the player fixture's 10000 spell hit rating) casts Cripple at the striker. Control unlearns 560641, treatment learns it (D-67, a real learn). After each trial the Cripple and Crippling Pain auras of the caster on the striker are read as states: a trial without Cripple on the striker is void; a judged trial must read 1 critical strike and no Crippling Pain in control, 0 critical strikes with Crippling Pain in treatment. A trial is judged when its strike landed. Reference search 2026-11-23: coa-history spell 704397: 0 events in 186 logs; 560641 is a passive with no event; bindmysoul talents snapshot (fetched 2026-07-22): Warlock Training 560641 'Cripple now causes the enemy target to be unable to critically strike for 4 seconds.'; expected values come from the tooltip and the DBC only."
+      "observe_source": "560641 Warlock Training: Effect[0] aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell 704397 (Crippling Pain, Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT -100000, DurationIndex 35 = 4000 ms, tooltip 'Unable to critically strike.'); AscensionFelswornAbilities.cpp:336-337 casts 704397 on the target of Cripple 704371 when 560641 is known; on a player 290 is read by Player::UpdateAllSpellCritChances (SpellAuraEffects.cpp HandleAuraModCritPct). A PvP-flagged player striker (race 2) holding 100000 spell crit rating (every strike crits, the Resilient Constitution 560034 pattern) casts Light of the Naaru 41394 at the caster once per trial; before each strike the caster (the player fixture's 10000 spell hit rating) casts Cripple at the striker. Control unlearns 560641, treatment learns it (D-67, a real learn). After each trial the Cripple and Crippling Pain auras of the caster on the striker are read as states: a trial without Cripple on the striker is void; a judged trial must read 1 critical strike and no Crippling Pain in control, 0 critical strikes with Crippling Pain in treatment. A trial is judged when its strike landed. Reference search 2026-11-23: coa-history spell 704397: 0 events in 186 logs; 560641 is a passive with no event; bindmysoul talents snapshot (fetched 2026-07-22): Warlock Training 560641 'Cripple now causes the enemy target to be unable to critically strike for 4 seconds.'; expected values come from the tooltip and the DBC only."
     },
     {
       "spell": 804613,
@@ -34553,7 +34553,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling Q-fs-ex-4: 712483 expiry Copy(807554) deals 1 * CalcValue(712483) = 176 Chaos damage; against the L60 enemy player carrying CoA class passive Resilient Constitution 552011 (-45% PvP damage taken, AscensionCustomClassData.h:99), int(176 * 0.55) = 96."
+      "observe_source": "Owner ruling Q-fs-ex-4: 712483 expiry Copy(807554) deals 1 * CalcValue(712483) = 176 Chaos damage; against the L60 enemy player carrying CoA class passive Resilient Constitution 560034 (-50% PvP damage taken with 1.1x Fel/Felsworn multiplier -> 0.55, AscensionCustomClassData.h:99), int(176 * 0.55) = 96."
     },
     {
       "spell": 712483,
@@ -34594,7 +34594,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner ruling Q-fs-ex-4: 712483 expiry Copy(807554) deals 3 * CalcValue(712483) = 528 Chaos damage; against the L60 enemy player carrying CoA class passive Resilient Constitution 552011 (-45% PvP damage taken, AscensionCustomClassData.h:99), int(528 * 0.55) = 290 (exact 3x scaling over expiry_damage_one 96)."
+      "observe_source": "Owner ruling Q-fs-ex-4: 712483 expiry Copy(807554) deals 3 * CalcValue(712483) = 528 Chaos damage; against the L60 enemy player carrying CoA class passive Resilient Constitution 560034 (-50% PvP damage taken with 1.1x Fel/Felsworn multiplier -> 0.55, AscensionCustomClassData.h:99), int(528 * 0.55) = 290 (exact 3x scaling over expiry_damage_one 96)."
     },
     {
       "spell": 712483,
@@ -38758,7 +38758,7 @@
   },
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Generic 21-class PvP passive (AscensionCustomClassData.h:99 / AscensionLiveBaselineData.h:59 / trainer_spell L1), zero Felsworn overrides in src/server/ or data/sql/, already conformance-proved on Necromancer (class 23, owner ruling Q-n1 2026-11-13)."
     }

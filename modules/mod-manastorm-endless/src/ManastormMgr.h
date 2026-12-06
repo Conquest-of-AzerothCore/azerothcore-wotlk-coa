@@ -6,6 +6,7 @@
 #include "ManastormRun.h"
 #include "QueryCallback.h"
 #include "SharedDefines.h"
+#include "Transaction.h"
 
 #include <atomic>
 #include <memory>
@@ -19,6 +20,7 @@
 class Creature;
 struct GameTele;
 class Map;
+struct ManastormProgressionToastEvent;
 class Player;
 class Unit;
 
@@ -51,6 +53,12 @@ public:
 
     ManastormRun* GetRunFor(Player const* player);
     ManastormRun const* GetRunFor(Player const* player) const;
+
+    ManastormRun* GetRunForGuid(
+        ObjectGuid::LowType guid);
+
+    ManastormRun const* GetRunForGuid(
+        ObjectGuid::LowType guid) const;
 
     void SyncClientState(Player* player);
     void OnPlayerLogin(Player* player);
@@ -151,6 +159,8 @@ public:
         uint32 affixId,
         std::string& error);
 
+    void QueueTransactionCallback(TransactionCallback&& callback);
+
 private:
     ManastormMgr() = default;
 
@@ -175,6 +185,9 @@ private:
         uint32 messageId) const;
 
     void BroadcastClientState(
+        ManastormRun const& run) const;
+
+    void BroadcastChaoticLink(
         ManastormRun const& run) const;
 
     enum class ManastormFailureExit : uint8
@@ -236,12 +249,6 @@ private:
         ManastormRun& run,
         double healthPct);
 
-    ManastormRun* GetRunForGuid(
-        ObjectGuid::LowType guid);
-
-    ManastormRun const* GetRunForGuid(
-        ObjectGuid::LowType guid) const;
-
     ManastormRun* GetRunForStage(
         uint32 mapId,
         uint32 instanceId);
@@ -271,6 +278,18 @@ private:
         uint64 runId,
         ObjectGuid::LowType guid,
         PreparedQueryResult loadout);
+
+    void CompleteStageAfterCommit(
+        uint64 runId,
+        uint32 completedDepth,
+        uint32 segmentId,
+        uint32 mapId,
+        uint32 instanceId,
+        uint32 objectiveEntry,
+        ObjectGuid objectiveGuid,
+        Position portalPos,
+        bool success,
+        std::vector<ManastormProgressionToastEvent> const& progressionToasts);
 
     void ActivateStageCreatureOnDemand(
         Unit* unit,
@@ -317,6 +336,9 @@ private:
     std::mutex _queryProcessorMutex;
     std::vector<QueryCallback> _queuedQueries;
     QueryCallbackProcessor _queryProcessor;
+    std::mutex _transactionProcessorMutex;
+    std::vector<TransactionCallback> _queuedTransactions;
+    AsyncCallbackProcessor<TransactionCallback> _transactionProcessor;
     std::atomic<std::size_t> _activeRunCount{ 0 };
     std::atomic<std::size_t> _activeGroupRunCount{ 0 };
     std::unordered_map<uint64, std::unique_ptr<ManastormRun>> _runs;
