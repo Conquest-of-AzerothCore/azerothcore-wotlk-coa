@@ -1,11 +1,13 @@
 {
   "schema": 1,
-  "name": "Archmage Arugal resets when his target leaves his lair, on Normal",
+  "name": "Archmage Arugal stays engaged when his target leaves his lair, on Normal",
   "contract": [
-    "Archmage Arugal (4275) does not move in combat and reaches the whole lair from his desk, so his own leash never trips.",
-    "His leash has `target` set: when the player he attacks stands outside the lair polygon, he resets, on every difficulty.",
-    "The test pulls a summoned Arugal next to his spawn; it runs the same SmartAI and leash as his spawn.",
-    "p steps 36 yards west (still inside) and then 18 more, past the west edge of the lair polygon."
+    "Since 2026-12-06 Archmage Arugal (4275) does not reset when his target leaves the lair polygon, on any mode",
+    "(coa_boss_leash.target_modes 0); #12621 had added that reset. Normal has no leash either (coa_boss_leash.modes 6",
+    "is Heroic and Mythic), so he stays in combat when the player leaves the lair;",
+    "manastorm-arugal-stays-engaged-when-target-leaves-lair covers Manastorm. The test pulls a summoned Arugal next",
+    "to his spawn; it runs the same SmartAI and leash. p steps 36 yards west (still inside) and then 18 more, past",
+    "the west edge of the lair polygon."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -120,37 +122,24 @@
       "dx": -18.0
     },
     {
-      "action": "assert",
-      "label": "Arugal resets and vanishes once his target is outside the lair",
-      "actor": "p",
-      "metric": "nearby_creature_at_client",
-      "entry": 4275,
-      "equals": 0,
-      "within_ms": 5000
+      "action": "wait",
+      "label": "Give the leash time to act",
+      "ms": 5000
     },
     {
       "action": "assert",
-      "label": "p leaves combat with him",
-      "actor": "p",
-      "metric": "combat",
-      "equals": 0,
-      "within_ms": 3000
-    },
-    {
-      "action": "assert",
-      "label": "He returns about 10 s after the reset",
-      "actor": "p",
-      "metric": "nearby_creature_at_client",
-      "entry": 4275,
-      "equals": 1,
-      "within_ms": 15000
-    },
-    {
-      "action": "assert",
-      "label": "He is not in combat after returning",
+      "label": "Arugal is still in combat with p outside the lair",
       "actor": "arugal",
       "metric": "combat",
-      "equals": 0
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Arugal did not reset and vanish",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 4275,
+      "equals": 1
     }
   ]
 }

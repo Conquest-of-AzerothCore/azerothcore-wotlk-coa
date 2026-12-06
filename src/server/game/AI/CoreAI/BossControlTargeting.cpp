@@ -136,6 +136,9 @@ bool BossControl::Forbids(Unit const* caster, Unit const* target, SpellInfo cons
         return false;
 
     Rules const rules = RulesFor(caster);
+    if (rules.flags & RULE_SPARE_EVERY_PLAYER)
+        return true;
+
     if ((rules.flags & RULE_SPARE_LONE_PLAYER) && !HasSeveralEngagedPlayers(caster))
         return true;
 
@@ -154,6 +157,9 @@ bool BossControl::ForbidsCast(Unit const* caster, Unit const* explicitTarget, Sp
         return Forbids(caster, explicitTarget, spellInfo);
 
     Rules const rules = RulesFor(caster);
+    if (rules.flags & RULE_SPARE_EVERY_PLAYER)
+        return true;
+
     if ((rules.flags & RULE_SPARE_LONE_PLAYER) && !HasSeveralEngagedPlayers(caster))
         return true;
 

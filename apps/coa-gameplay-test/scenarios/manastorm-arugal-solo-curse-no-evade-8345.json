@@ -2,18 +2,16 @@
   "schema": 1,
   "name": "Manastorm Shadowfang Keep: solo Archmage Arugal cannot charm the only attacker with his Curse and keeps fighting (#8345)",
   "contract": [
-    "#8345: in a solo Manastorm run of Shadowfang Keep, Arugal's Curse 7621 charmed the lone player and Arugal",
-    "evaded to full health, soft-locking the floor. Setup: a private run of segment 49, phase match, combat",
-    "engaged, Chaotic Link present, player not pre-charmed.",
-    "Rule (2026-11-14): Archmage Arugal 4275 never mind-controls a player who fights him alone, even inside a group.",
-    "BossControlTargeting.h lets his charms, Arugal's Curse 7621 and the Ascension kit's Curse of Arugal 2102679",
-    "(both SPELL_AURA_MOD_CHARM on effect 0), land only while at least two players are on his threat list; his",
-    "SmartAI finds no target otherwise, and AscensionBossControlGuard refuses any other cast, a forced triggered one",
+    "#8345: in a solo Manastorm run of Shadowfang Keep, Arugal's Curse 7621 charmed the lone player and Arugal evaded",
+    "to full health, soft-locking the floor. Setup: a private run of segment 49, phase match, combat engaged, Chaotic",
+    "Link present, player not pre-charmed. Rule (2026-12-06): in Manastorm Archmage Arugal 4275 never mind-controls a",
+    "player, alone or in a group (coa_dungeon_boss_control rules 4, modes 8). BossControlTargeting.h refuses his",
+    "charms, Arugal's Curse 7621 and the Ascension kit's Curse of Arugal 2102679 (both SPELL_AURA_MOD_CHARM on effect",
+    "0): his SmartAI finds no target, and AscensionBossControlGuard refuses any other cast, a forced triggered one",
     "included, with SPELL_FAILED_BAD_TARGETS. The case selects Arugal and forces the charm with '.cast back <spell>",
     "triggered' (select_nearby sends the CMSG_SET_SELECTION that ChatHandler::getSelectedCreature() needs) to probe",
-    "that guard. The closing assertions confirm the lone engaged player stays uncharmed and Arugal keeps fighting:",
-    "an evade would strip his Chaotic Link encounter aura 93459 (Unit::RemoveEvadeAuras()) and make him",
-    "unattackable."
+    "that guard. The closing assertions confirm the lone engaged player stays uncharmed and Arugal keeps fighting: an",
+    "evade would strip his Chaotic Link encounter aura 93459 (Unit::RemoveEvadeAuras()) and make him unattackable."
   ],
   "timeout_ms": 90000,
   "players": [

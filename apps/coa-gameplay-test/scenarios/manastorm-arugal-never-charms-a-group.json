@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "name": "Manastorm Shadowfang Keep: Archmage Arugal charms neither player of a group fighting him",
+  "contract": [
+    "Rule (2026-12-06): in Manastorm Archmage Arugal 4275 never mind-controls a player, alone or in a group",
+    "(coa_dungeon_boss_control rules 4, modes 8); on Normal, Heroic and Mythic his curses take any player",
+    "(arugal-charms-a-lone-player-on-normal, arugal-curse-still-takes-healer). His charms are Arugal's Curse 7621",
+    "(event 5) and the Ascension kit's Curse of Arugal 2102679 (event 9001, first after 10.2-12.2 s, then every 25-27",
+    "s), both SPELL_AURA_MOD_CHARM on effect 0 and both in event phase 1, which his 50% health teleport ends. A Duo",
+    "Manastorm segment test brings n1 and n2 into one private instance; both engage Arugal, so two players are on his",
+    "threat list, which the earlier lone-player rule (rules 2) would have let him charm. They stop attacking after 3",
+    "s, so he stays above 50% health, and a health fixture keeps them alive. Within 40 s of the engagement, two event",
+    "9001 windows, neither charm may land on either player. The case then selects Arugal and forces each charm with",
+    "'.cast back <spell> triggered', which AscensionBossControlGuard must refuse with SPELL_FAILED_BAD_TARGETS. An",
+    "evade would strip his Chaotic Link encounter aura 93459 (Unit::RemoveEvadeAuras()), so the case checks it stays."
+  ],
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "n1",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "security": 2,
+      "allow_regeneration": false
+    },
+    {
+      "id": "n2",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "label": "n2 joins n1's group so the run starts in Duo mode",
+      "actor": "n1",
+      "target": "n2"
+    },
+    {
+      "action": "add_item",
+      "actor": "n1",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "n1",
+      "item": 25,
+      "slot": 15
+    },
+    {
+      "action": "command",
+      "actor": "n1",
+      "command": ".manastorm segment test 49"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: n1 (the leader) entered a private Manastorm instance",
+      "actor": "n1",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: n2 was brought along into the same private Manastorm instance",
+      "actor": "n2",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "set_phase",
+      "label": "Match the native phase 1 Manastorm room so the boss is visible to this lane",
+      "actor": "n1",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "label": "n2 matches the native phase 1 Manastorm room too",
+      "actor": "n2",
+      "value": 1
+    },
+    {
+      "action": "teleport_to_spawn",
+      "label": "n1 walks up to Arugal",
+      "actor": "n1",
+      "guid": 16255
+    },
+    {
+      "action": "teleport_to_spawn",
+      "label": "n2 walks up to Arugal",
+      "actor": "n2",
+      "guid": 16255
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: leaving the preparation bubble clears n1's safety aura",
+      "actor": "n1",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: leaving the preparation bubble clears n2's safety aura",
+      "actor": "n2",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "n1",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "n2",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "n1",
+      "boss_entry": 4275,
+      "radius": 20
+    },
+    {
+      "action": "attack_nearby",
+      "label": "n1 engages Arugal",
+      "actor": "n1",
+      "entry": 4275
+    },
+    {
+      "action": "attack_nearby",
+      "label": "n2 engages Arugal",
+      "actor": "n2",
+      "entry": 4275
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: n1 is in combat",
+      "actor": "n1",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: n2 is in combat",
+      "actor": "n2",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "stop_attack",
+      "label": "n1 keeps Arugal above his 50% health teleport",
+      "actor": "n1"
+    },
+    {
+      "action": "stop_attack",
+      "label": "n2 keeps Arugal above his 50% health teleport",
+      "actor": "n2"
+    },
+    {
+      "action": "wait",
+      "label": "Two Curse of Arugal windows pass",
+      "ms": 37000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both players are still in combat with Arugal",
+      "actor": "n2",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Arugal's Curse charmed neither player",
+      "actor": "n1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 7621,
+      "source_entry": 4275,
+      "target_actors": [
+        "n1",
+        "n2"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Curse of Arugal charmed neither player",
+      "actor": "n1",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2102679,
+      "source_entry": 4275,
+      "target_actors": [
+        "n1",
+        "n2"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "select_nearby",
+      "label": "Select Arugal so '.cast back' can resolve him as the caster",
+      "actor": "n1",
+      "entry": 4275
+    },
+    {
+      "action": "command",
+      "label": "A forced Arugal's Curse on n1 is refused",
+      "actor": "n1",
+      "command": ".cast back 7621 triggered",
+      "rejected": true
+    },
+    {
+      "action": "command",
+      "label": "A forced Curse of Arugal on n1 is refused",
+      "actor": "n1",
+      "command": ".cast back 2102679 triggered",
+      "rejected": true
+    },
+    {
+      "action": "wait",
+      "label": "Give the forced casts time to resolve",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "n1 has no Arugal's Curse",
+      "actor": "n1",
+      "metric": "aura",
+      "spell": 7621,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "n1 has no Curse of Arugal",
+      "actor": "n1",
+      "metric": "aura",
+      "spell": 2102679,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Arugal did not evade: his Chaotic Link encounter aura survives",
+      "actor": "n1",
+      "metric": "nearby_creature_aura_count",
+      "entry": 4275,
+      "spell": 93459,
+      "min": 1
+    }
+  ]
+}
