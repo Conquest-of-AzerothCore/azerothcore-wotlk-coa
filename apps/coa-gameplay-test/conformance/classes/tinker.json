@@ -14496,6 +14496,330 @@
       "after_at_least": 18380,
       "after_at_most": 18400,
       "player_spell_power": 20000
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_cap",
+      "kind": "metric_delta",
+      "variant": "radiator_cap",
+      "label_suffix": "radiator_cap",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 705847,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": {
+          "ally": [
+            1000,
+            5000
+          ],
+          "ally2": [
+            2000,
+            5000
+          ],
+          "ally3": [
+            3000,
+            5000
+          ],
+          "ally4": [
+            4000,
+            5000
+          ],
+          "ally5": [
+            4500,
+            5000
+          ],
+          "ally6": [
+            4750,
+            5000
+          ]
+        },
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "second lowest health percent (40%), inside the five chosen"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally3"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "third (60%), chosen"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally4"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "fourth (80%), chosen"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally5"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "fifth (90%), the last chosen: MaxAffectedTargets 5 of 705847 (Spell.dbc)",
+            "reach_source": "AscensionTinker.cpp:192-209 Allies() keeps the caster and every unit the caster IsInRaidWith (raid subgroups included) that is friendly and inside the 705847 radius, then keeps at most MaxAffectedTargets (5), lowest health percent first; every grouped ally stands within 5 yd of the affected target"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally6"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "sixth damaged ally (95%): beyond MaxAffectedTargets 5, not healed",
+            "reach_source": "AscensionTinker.cpp:192-209 Allies() keeps the caster and every unit the caster IsInRaidWith (raid subgroups included) that is friendly and inside the 705847 radius, then keeps at most MaxAffectedTargets (5), lowest health percent first; every grouped ally stands within 5 yd of the affected target"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the Tinker at full health is the seventh candidate and is not chosen"
+          }
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). Seven candidates (the Tinker at full health and six damaged grouped allies at 20/40/60/80/90/95% health within 5 yd of the target) and one periodic tick in the window: the five lowest allies are healed once each, the sixth ally and the Tinker not at all.",
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 8,
+        "ally3": 8.5,
+        "ally4": 9,
+        "ally5": 9.5,
+        "ally6": 7
+      }
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_near",
+      "kind": "metric_delta",
+      "variant": "radiator_near",
+      "label_suffix": "radiator_near",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 705847,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). The ally 5 yd from the affected target is healed once by the one tick in the window.",
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 10,
+        "ally3": 10,
+        "ally4": 10
+      }
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_far",
+      "kind": "metric_delta",
+      "variant": "radiator_far",
+      "label_suffix": "radiator_far",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 705847,
+        "target": "ally4"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). The ally 16 yd from the affected target (radius 10 yd plus the 3 yd of both combat reaches = 13 yd) is not healed: 0 heals.",
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 10,
+        "ally3": 10,
+        "ally4": 21
+      }
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_amount_0",
+      "kind": "metric_delta",
+      "variant": "radiator_amount_0",
+      "label_suffix": "radiator_amount_0",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 705847,
+        "critical": false,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 21,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). 705847 BasePoints 2 + 1..2 + RealPointsPerLevel 0.5 x (60 - BaseLevel 13) = 26.5..27.5, cast by the player: x0.8 (887016) = 21.2..22.0, truncated to whole points by the engine: 21..22 at 0 bonus healing.",
+      "after_at_least": 21,
+      "after_at_most": 22,
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 10,
+        "ally3": 10,
+        "ally4": 10
+      }
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_amount_bh",
+      "kind": "metric_delta",
+      "variant": "radiator_amount_bh",
+      "label_suffix": "radiator_amount_bh",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 705847,
+        "critical": false,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 662,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). (26.5..27.5 + 0.0402857 x BH 20000 = 805.7) x0.8 = 665.8..666.6, engine truncation of the level points and of the heal reads 664..665 (runs a9, p9); the band 662..670 is the computed 665.8..666.6 within 0.6%, at 20000 bonus healing (slope 0.03223 per point, tooltip $bh*0.0402857, AscensionTinkerData.h row 705847).",
+      "after_at_least": 662,
+      "after_at_most": 670,
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 10,
+        "ally3": 10,
+        "ally4": 10
+      },
+      "player_spell_power": 20000
     }
   ],
   "player_observations": [],
