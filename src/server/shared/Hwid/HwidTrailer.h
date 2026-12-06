@@ -72,6 +72,7 @@ namespace Acore::Hwid
     bool CountsAsMatch(uint64 accountsWithHash, uint32 commonHashLimit);
     bool OutlastsBan(BanTerm const& candidate, BanTerm const& current);
     std::vector<uint8> EncodeSessionHashes(Trailer const& trailer);
+    std::optional<std::vector<Component>> DecodeSessionHashes(std::vector<uint8> const& bytes);
 }
 
 #endif

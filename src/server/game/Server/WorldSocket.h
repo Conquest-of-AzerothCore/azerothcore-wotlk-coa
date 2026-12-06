@@ -66,6 +66,7 @@ struct ClientPktHeader
 #pragma pack(pop)
 
 struct ClientAuthSession;
+struct AccountInfo;
 
 class AC_GAME_API WorldSocket final : public Socket<WorldSocket>
 {
@@ -114,6 +115,8 @@ private:
     void HandleSendAuthSession();
     void HandleAuthSession(WorldPacket& recvPacket);
     void HandleAuthSessionCallback(std::shared_ptr<ClientAuthSession> authSession, PreparedQueryResult result);
+    void HandleHwidSession(std::shared_ptr<ClientAuthSession> authSession, AccountInfo account, std::string address, bool wardenActive, PreparedQueryResult sessionResult);
+    void CompleteAuthSession(std::shared_ptr<ClientAuthSession> authSession, AccountInfo account, std::string address, bool wardenActive);
     void LoadSessionPermissionsCallback(PreparedQueryResult result);
     void SendAuthResponseError(uint8 code);
 

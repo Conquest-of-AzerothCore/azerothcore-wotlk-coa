@@ -141,4 +141,19 @@ namespace Acore::Hwid
         }
         return bytes;
     }
+
+    std::optional<std::vector<Component>> DecodeSessionHashes(std::vector<uint8> const& bytes)
+    {
+        if (bytes.size() % ComponentSize != 0 || bytes.size() / ComponentSize > MaxComponents)
+            return std::nullopt;
+
+        std::vector<Component> components;
+        for (size_t offset = 0; offset < bytes.size(); offset += ComponentSize)
+        {
+            Component component{ bytes[offset], {} };
+            std::copy_n(bytes.begin() + offset + 1, HashSize, component.hash.begin());
+            components.push_back(component);
+        }
+        return components;
+    }
 }

@@ -282,3 +282,30 @@ TEST(Hwid, SessionHashes_EmptyForNoComponents)
 {
     EXPECT_TRUE(EncodeSessionHashes(MakeTrailer({})).empty());
 }
+
+TEST(Hwid, SessionHashes_DecodeRoundTrip)
+{
+    Trailer const original = MakeTrailer({ MakeComponent(1, 0x11), MakeComponent(7, 0xAB) });
+    std::optional<std::vector<Component>> const decoded = DecodeSessionHashes(EncodeSessionHashes(original));
+    ASSERT_TRUE(decoded.has_value());
+    ASSERT_EQ(decoded->size(), 2u);
+    EXPECT_EQ((*decoded)[0].kind, 1);
+    EXPECT_EQ((*decoded)[0].hash, original.components[0].hash);
+    EXPECT_EQ((*decoded)[1].kind, 7);
+    EXPECT_EQ((*decoded)[1].hash, original.components[1].hash);
+}
+
+TEST(Hwid, SessionHashes_DecodeEmptyIsEmpty)
+{
+    std::optional<std::vector<Component>> const decoded = DecodeSessionHashes({});
+    ASSERT_TRUE(decoded.has_value());
+    EXPECT_TRUE(decoded->empty());
+}
+
+TEST(Hwid, SessionHashes_DecodeRejectsTruncatedAndOversized)
+{
+    EXPECT_FALSE(DecodeSessionHashes(std::vector<uint8>(ComponentSize - 1, 0x11)).has_value());
+    EXPECT_FALSE(DecodeSessionHashes(std::vector<uint8>(ComponentSize + 1, 0x11)).has_value());
+    EXPECT_FALSE(DecodeSessionHashes(std::vector<uint8>((MaxComponents + 1) * ComponentSize, 0x11)).has_value());
+    EXPECT_TRUE(DecodeSessionHashes(std::vector<uint8>(MaxComponents * ComponentSize, 0x11)).has_value());
+}

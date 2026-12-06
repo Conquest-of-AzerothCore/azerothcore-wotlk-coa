@@ -23,6 +23,7 @@
 #include "CryptoRandom.h"
 #include "DatabaseEnv.h"
 #include "GameTime.h"
+#include "HwidTrailer.h"
 #include "IPLocation.h"
 #include "Opcodes.h"
 #include "PacketLog.h"
@@ -34,7 +35,9 @@
 #include "WorldSessionMgr.h"
 #include "RBAC.h"
 #include "zlib.h"
+#include <algorithm>
 #include <memory>
+#include <set>
 
 #include "ServerPktHeader.h"
 
@@ -745,6 +748,27 @@ void WorldSocket::HandleAuthSessionCallback(std::shared_ptr<ClientAuthSession> a
             return;
         }
 
+        // Hardware ID bans can be issued after the authserver let the client in
+        if (sConfigMgr->GetOption<bool>("HWID.Enabled", true))
+        {
+            LoginDatabasePreparedStatement* sessionStmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_ACCOUNT_HWID_SESSION);
+            sessionStmt->SetData(0, account.Id);
+            _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(sessionStmt).WithPreparedCallback(
+                [this, authSession, account, address, wardenActive](PreparedQueryResult sessionResult)
+            {
+                HandleHwidSession(authSession, account, address, wardenActive, std::move(sessionResult));
+            }));
+            return;
+        }
+    }
+
+    CompleteAuthSession(std::move(authSession), std::move(account), std::move(address), wardenActive);
+}
+
+void WorldSocket::CompleteAuthSession(std::shared_ptr<ClientAuthSession> authSession, AccountInfo account, std::string address, bool wardenActive)
+{
+    if (!sToCloud9Sidecar->ClusterModeEnabled())
+    {
         // Check locked state for server
         AccountTypes allowedAccountType = sWorld->GetPlayerSecurityLimit();
         LOG_DEBUG("network", "Allowed Level: {} Player Level {}", allowedAccountType, account.Security);
@@ -760,7 +784,7 @@ void WorldSocket::HandleAuthSessionCallback(std::shared_ptr<ClientAuthSession> a
         LOG_DEBUG("network", "WorldSocket::HandleAuthSession: Client '{}' authenticated successfully from {}.", authSession->Account, address);
 
         // Update the last_ip in the database as it was successful for login
-        stmt = LoginDatabase.GetPreparedStatement(LOGIN_UPD_LAST_IP);
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_UPD_LAST_IP);
         stmt->SetData(0, address);
         stmt->SetData(1, authSession->Account);
         LoginDatabase.Execute(stmt);
@@ -791,6 +815,59 @@ void WorldSocket::HandleAuthSessionCallback(std::shared_ptr<ClientAuthSession> a
     sWorldSessionMgr->AddSession(_worldSession);
 
     AsyncRead();
+}
+
+void WorldSocket::HandleHwidSession(std::shared_ptr<ClientAuthSession> authSession, AccountInfo account, std::string address, bool wardenActive,
+    PreparedQueryResult sessionResult)
+{
+    // No session row or no hashes (Wine without components, or HWID disabled at login): the authserver already applied its rules.
+    std::optional<std::vector<Acore::Hwid::Component>> const components = sessionResult
+        ? Acore::Hwid::DecodeSessionHashes((*sessionResult)[1].Get<Binary>())
+        : std::vector<Acore::Hwid::Component>{};
+    if (!components || components->empty())
+    {
+        if (!components)
+            LOG_ERROR("network", "WorldSocket::HandleAuthSession: Unreadable hardware ID session of account {}.", account.Id);
+
+        CompleteAuthSession(std::move(authSession), std::move(account), std::move(address), wardenActive);
+        return;
+    }
+
+    std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
+    LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_MATCH);
+    for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
+        stmt->SetData(slot, slot < components->size() ? (*components)[slot].hash : unusedSlot);
+
+    _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt).WithPreparedCallback(
+        [this, authSession, account, address, wardenActive, trailer = Acore::Hwid::Trailer{ Acore::Hwid::TrailerVersion, 0, *components }](PreparedQueryResult matchResult) mutable
+    {
+        // Same rule as the authserver (HwidMatchCallback): a hash on more than HWID.CommonHashLimit accounts is ignored.
+        uint32 const commonHashLimit = sConfigMgr->GetOption<uint32>("HWID.CommonHashLimit", 0);
+        std::set<std::array<uint8, Acore::Hwid::HashSize>> bannedHashes;
+        if (matchResult)
+        {
+            do
+            {
+                Field* fields = matchResult->Fetch();
+                if (Acore::Hwid::CountsAsMatch(fields[7].Get<uint64>(), commonHashLimit))
+                    bannedHashes.insert(fields[1].Get<Binary, Acore::Hwid::HashSize>());
+            } while (matchResult->NextRow());
+        }
+
+        auto const isBannedHash = [&](Acore::Hwid::Component const& component) { return bannedHashes.contains(component.hash); };
+        uint32 const threshold = Acore::Hwid::EffectiveMatchThreshold(sConfigMgr->GetOption<int32>("HWID.MatchThreshold", 2));
+        if (Acore::Hwid::IsBanned(trailer, isBannedHash, threshold))
+        {
+            SendAuthResponseError(AUTH_BANNED);
+            LOG_ERROR("network", "WorldSocket::HandleAuthSession: Sent Auth Response (hardware ID banned): account {} ({}), {} hardware IDs match.",
+                account.Id, address, std::count_if(trailer.components.begin(), trailer.components.end(), isBannedHash));
+            sScriptMgr->OnFailedAccountLogin(account.Id);
+            DelayedCloseSocket();
+            return;
+        }
+
+        CompleteAuthSession(std::move(authSession), std::move(account), std::move(address), wardenActive);
+    }));
 }
 
 void WorldSocket::SendAuthResponseError(uint8 code)
