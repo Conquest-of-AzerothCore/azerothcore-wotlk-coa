@@ -235,6 +235,37 @@ bool IsSlaughterhouseOfferingRank(uint32 id)
         std::end(SlaughterhouseOfferingRanks);
 }
 
+void CarrySpellModifier(SpellEffectInfo& carrier, SpellEffectInfo const& modifier)
+{
+    if (!carrier.Effect)
+    {
+        carrier.Effect = SPELL_EFFECT_APPLY_AURA;
+        carrier.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+    }
+    carrier.ApplyAuraName = modifier.ApplyAuraName;
+    carrier.MiscValue = modifier.MiscValue;
+    carrier.BasePoints = modifier.BasePoints;
+    carrier.DieSides = modifier.DieSides;
+    carrier.RealPointsPerLevel = modifier.RealPointsPerLevel;
+    carrier.SpellClassMask = modifier.SpellClassMask;
+}
+
+void CarryEmpoweredModifier(SpellInfo* indicator, SpellEffIndex slot, uint32 empoweredSpell, SpellModOp op)
+{
+    SpellEffectInfo& carrier = indicator->Effects[slot];
+    if (carrier.Effect && !carrier.IsAura(SPELL_AURA_DUMMY))
+        return;
+    SpellInfo const* empowered = sSpellMgr->GetSpellInfo(empoweredSpell);
+    if (!empowered)
+        return;
+    for (SpellEffectInfo const& modifier : empowered->Effects)
+        if (modifier.IsAura(SPELL_AURA_ADD_PCT_MODIFIER) && modifier.MiscValue == op)
+        {
+            CarrySpellModifier(carrier, modifier);
+            return;
+        }
+}
+
 bool IsVampyrBiteRank(uint32 id)
 {
     return std::find(std::begin(VampyrBiteRanks), std::end(VampyrBiteRanks), id) != std::end(VampyrBiteRanks);
@@ -2097,15 +2128,10 @@ public:
             if (SpellInfo const* mend = sSpellMgr->GetSpellInfo(AscensionBloodmage::EmpoweredMend))
                 if (SpellEffectInfo const& instant = mend->Effects[EFFECT_1];
                     instant.IsAura(SPELL_AURA_ADD_PCT_MODIFIER) && instant.MiscValue == SPELLMOD_CASTING_TIME)
-                {
-                    SpellEffectInfo& effect = info->Effects[EFFECT_1];
-                    effect.ApplyAuraName = instant.ApplyAuraName;
-                    effect.MiscValue = instant.MiscValue;
-                    effect.BasePoints = instant.BasePoints;
-                    effect.DieSides = instant.DieSides;
-                    effect.RealPointsPerLevel = instant.RealPointsPerLevel;
-                    effect.SpellClassMask = instant.SpellClassMask;
-                }
+                    CarrySpellModifier(info->Effects[EFFECT_1], instant);
+
+        if (info->Id == AscensionBloodmage::EmpoweredIndicator)
+            CarryEmpoweredModifier(info, EFFECT_2, AscensionBloodmage::EmpoweredCrimsonTide, SPELLMOD_COST);
 
         if (info->Id == SPELL_BLOOD_SCENT &&
             info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_ADD_FLAT_MODIFIER &&
