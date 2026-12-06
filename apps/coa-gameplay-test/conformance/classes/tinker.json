@@ -10698,6 +10698,41 @@
         "801384 behaviour_metric_delta gatling_scrap"
       ],
       "arithmetic": "$t1 = 500213 EffectAmplitude[0] 500 ms (0.5 sec; ADR 1390 the arithmetic names 500 ms, the count discriminates 4 from 3 and 5) with DurationIndex 39 = 2000 ms (server DBC set 4e4ed9ba): gatling_ticks reads exactly 4 hits of 500577 per channel and gatling_scrap reads Scrap 50 -> 38 = +4 gained minus 16 drained in 3200 ms"
+    },
+    {
+      "label": "803074 effect_value #2",
+      "checked_by": [
+        "803074 behaviour_metric_delta mine_targets"
+      ],
+      "arithmetic": "C0 read: unmodelled, count token without a no-combat metric (server DBC set 4e4ed9ba); mine_targets reads spell_go_count of 706648 cast by mine 50600 against 5 area dummies 0 -> 5 with tolerance 0 (entry name: the blast hits up to 5 enemies), ok x2 in lot D4 p12"
+    },
+    {
+      "label": "707249 effect_value 707250e0 #1",
+      "checked_by": [
+        "707249 behaviour_hit_ratio boom_bonus"
+      ],
+      "arithmetic": "$707250s1 = 707250 Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 24 + 1 = 25% (C0 read 25, not_measured because a DoEffectCalcAmount hook sets the amount after CalcValue); boom_bonus reads the per-hit ratio 1.2503 (+25.03%, window 23..27) between a treatment arm with the aura and a control arm, ok x2 in lot D4 p12"
+    },
+    {
+      "label": "802052 aura_duration_ms #0",
+      "checked_by": [
+        "802052 behaviour_metric_delta duration"
+      ],
+      "arithmetic": "$d is the 20 sec lifetime of the factory 467073 summoned by 802052 (C0 read: unmodelled, the spell applies no aura); duration reads the factory present in game time [18600, 19600] ms and gone in [20800, 21800] ms, ok x2 in lot D4 p06 and p20"
+    },
+    {
+      "label": "707257 aura_amount e0 #2",
+      "checked_by": [
+        "707257 behaviour_metric_delta zone_slow"
+      ],
+      "arithmetic": "$s1 = 707257 Effect[0] aura 33 BasePoints -61 = -60% (C0 effect_value e0 #2 read -60 ok; the aura_amount read of the caster found 0 because the slow lives on enemies in the oil zone, not on the caster); zone_slow reads the enemy run speed rate 1.14286 -> 0.457144, ratio 0.4 = -60%, ok x2 in lot D4 p20"
+    },
+    {
+      "label": "707257 aura_duration_ms #0",
+      "checked_by": [
+        "707257 behaviour_metric_delta pylon_life"
+      ],
+      "arithmetic": "$d = 10000 ms, the lifetime of the pylon 51204 summoned by 707257 (C0 read 0 against 10000: the duration is not an aura on the caster); pylon_life reads the pylon present in game time [8800, 9800] ms and gone in [10800, 11800] ms, ok x2 in lot D4 p20"
     }
   ]
 }

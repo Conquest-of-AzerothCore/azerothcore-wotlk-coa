@@ -10,12 +10,14 @@
     "spell": 92138,
     "clause": "Dealing direct Fire damage now applies Napalm to your target.",
     "labels": [
-      "92138 behaviour_metric_delta napalm_apply"
+      "92138 behaviour_metric_delta napalm_apply",
+      "92138 behaviour_metric_delta napalm_dot_only",
+      "92138 behaviour_metric_delta napalm_dot_ticks"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p28"
   },
   {
     "spell": 92138,
@@ -169,18 +171,25 @@
     "spell": 92141,
     "clause": "@ext::ext@",
     "labels": [
-      "92141 effect_value 500577e0 #3",
-      "92141 effect_value 500577e1 #4",
-      "92141 spell_duration 500213 #5",
+      "801384 behaviour_metric_delta gatling_ticks",
+      "801384 behaviour_metric_delta gatling_scrap",
       "92141 effect_value #7"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m6"
   },
   {
     "spell": 300636,
     "clause": "Spider Bomb Factory now also summons a Heavy Spider Bomb.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300636 behaviour_metric_delta heavy_bomb"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 300636,
@@ -806,14 +815,24 @@
   {
     "spell": 505327,
     "clause": "Increases the cooldown of Med Pack by 30 sec,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "505327 behaviour_metric_delta cooldown"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 505327,
     "clause": "but allows it to affect up to 4 additional targets around your ally.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "505327 behaviour_metric_delta extra_targets"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 505336,
@@ -1268,14 +1287,24 @@
   {
     "spell": 560750,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560750 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560750,
     "clause": "15 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560750 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560750,
@@ -1298,28 +1327,46 @@
   {
     "spell": 560750,
     "clause": "$?s524834[\r\n\r\nOvercharge: Restores $560753s1% maximum mana to all allies within 15 yds.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560750 behaviour_metric_delta overcharge_mana"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560750,
     "clause": "@ext:Shares a cooldown with other Beacons:ext@",
     "labels": [
-      "560750 effect_value #4"
+      "560750 behaviour_metric_delta shared_pool"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560754,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560754 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560754,
     "clause": "15 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560754 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560754,
@@ -1341,8 +1388,15 @@
   {
     "spell": 560754,
     "clause": "$?s524834[\r\n\r\nOvercharge: Dispels $560757s1 harmful magic and curse effect from all allies within 15 yds.][]$?s92140[\r\n\r\n@ext:Shares a cooldown with other Beacons:ext@][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560754 behaviour_metric_delta overcharge_magic",
+      "560754 behaviour_metric_delta overcharge_curse",
+      "560754 behaviour_metric_delta shared_pool"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 560782,
@@ -1438,12 +1492,15 @@
     "spell": 572367,
     "clause": "Direct magic damage taken now has a $h% chance to increase all magic resistances of allies within $572369a1 yds of you by $572369s1 for $572369d.",
     "labels": [
-      "572367 effect_value #0",
       "572367 effect_radius 572369e0 #1",
       "572367 effect_value 572369e0 #2",
-      "572367 spell_duration 572369 #3"
+      "572367 spell_duration 572369 #3",
+      "572367 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 572538,
@@ -1721,8 +1778,13 @@
   {
     "spell": 680315,
     "clause": "Only one Module per Tinker can be active.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "680315 behaviour_metric_delta one_module"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 680975,
@@ -1878,8 +1940,13 @@
   {
     "spell": 681003,
     "clause": "When Overload triggers, all stacks are consumed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "681003 behaviour_metric_delta overload_consumes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "m6"
   },
   {
     "spell": 681358,
@@ -2365,8 +2432,13 @@
   {
     "spell": 707688,
     "clause": "Only one Module per Tinker can be active.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707688 behaviour_metric_delta one_module"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 706904,
@@ -2450,10 +2522,12 @@
     "spell": 707237,
     "clause": "When you Bomb Toss, your Sentry Turret unleashes flames on your target, dealing ${$707238m1+$707238ppl1+$RAP*.12+$spfi*.4.} Fire damage to enemies in a $707238a1 yd line.",
     "labels": [
-      "707237 effect_radius 707238e0 #0",
-      "707237 effect_value #1"
+      "707237 behaviour_metric_delta flames"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p10"
   },
   {
     "spell": 707239,
@@ -2492,12 +2566,12 @@
     "spell": 707240,
     "clause": "When you reach 5 stacks of Napalm on a target you refresh 1 charge of Build: Firepot Drone.",
     "labels": [
-      "707240 behaviour_metric_delta firepot_refresh"
+      "707240 behaviour_metric_delta firepot_cast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p23"
+    "source_prove": "p18"
   },
   {
     "spell": 707244,
@@ -2522,21 +2596,26 @@
     "spell": 707249,
     "clause": "Every 4th Scrap Shot now causes your next Scrap Shot within $707250d to deal $707250s1% increased damage.",
     "labels": [
-      "707249 spell_duration 707250 #0",
+      "707249 behaviour_metric_delta boom_granted",
+      "707249 behaviour_hit_ratio boom_bonus",
+      "707249 behaviour_hit_ratio boom_spent",
       "707249 effect_value 707250e0 #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 707252,
     "clause": "Increases the range of Rocket Launcher by $s1 yds.",
     "labels": [
-      "707252 behaviour_metric_delta range"
+      "707252 behaviour_metric_delta range_cast"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p13"
   },
   {
     "spell": 707253,
@@ -2591,35 +2670,48 @@
     "spell": 707256,
     "clause": "Stacks $u times.",
     "labels": [
-      "707256 max_stacks 805315 #4"
+      "707256 behaviour_metric_delta napalm_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 707257,
     "clause": "Build an Oil-Spill Pylon at target location for $d,",
     "labels": [
+      "707257 behaviour_metric_delta pylon_life",
       "707257 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 707257,
     "clause": "spilling oil in an $a1 yd radius that reduces enemies movement speed by $s1%",
     "labels": [
-      "707257 effect_radius e0 #1",
+      "707257 behaviour_metric_delta zone_slow",
       "707257 effect_value e0 #2",
       "707257 aura_amount e0 #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 707257,
     "clause": "and increases their Fire damage taken by you by $707290s2%.",
     "labels": [
-      "707257 effect_value 707290e1 #3"
+      "707257 behaviour_hit_ratio fire_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 707257,
@@ -2632,16 +2724,25 @@
   {
     "spell": 707258,
     "clause": "Build: Spider Bomb now creates an additional Spider Bomb that rushes towards your target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707258 behaviour_metric_delta duobombers"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 707259,
     "clause": "Allows Machine Synergy to stack $s1 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher.",
     "labels": [
-      "707259 effect_value e0 #0"
+      "707259 behaviour_metric_delta rocket_turrets_cap",
+      "707259 behaviour_metric_delta rocket_turrets_cast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 707259,
@@ -2655,17 +2756,23 @@
     "spell": 707259,
     "clause": "and haste by $s2%,",
     "labels": [
-      "707259 effect_value 707278e1 #2"
+      "707259 behaviour_metric_delta rocket_turrets_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 707259,
     "clause": "stacking $u times,",
     "labels": [
-      "707259 max_stacks 707278 #3"
+      "707259 behaviour_metric_delta rocket_turrets_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 707259,
@@ -2679,12 +2786,12 @@
     "spell": 707260,
     "clause": "Casting Sticky Bomb now causes your next 2 Scrap Shots within $707261d to cast $707261s1% faster",
     "labels": [
-      "707260 behaviour_metric_delta cast_end_scrap_shot"
+      "707260 behaviour_metric_delta cast_window"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19"
+    "source_prove": "p13"
   },
   {
     "spell": 707260,
@@ -2740,9 +2847,12 @@
     "spell": 707269,
     "clause": "and increases your chance to hit by $s2%.",
     "labels": [
-      "707269 effect_value e1 #1"
+      "707269 behaviour_metric_delta hit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 707271,
@@ -2777,8 +2887,14 @@
   {
     "spell": 707277,
     "clause": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "707277 behaviour_metric_delta turret_one",
+      "707277 behaviour_metric_delta pet_one"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 707277,
@@ -2792,17 +2908,23 @@
     "spell": 707277,
     "clause": "and haste by $s2%,",
     "labels": [
-      "707277 effect_value 707278e1 #1"
+      "707277 behaviour_metric_delta turret_one"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 707277,
     "clause": "stacking $u times,",
     "labels": [
-      "707277 max_stacks 707278 #2"
+      "707277 behaviour_metric_delta turret_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 707277,
@@ -2890,9 +3012,12 @@
     "spell": 707841,
     "clause": "and increases your chance to hit by $s2%.",
     "labels": [
-      "707841 effect_value e1 #1"
+      "707841 behaviour_metric_delta hit_chance"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 502536,
@@ -2952,9 +3077,12 @@
     "spell": 547209,
     "clause": "stacking $572053u times.",
     "labels": [
-      "547209 max_stacks 572053 #3"
+      "547209 behaviour_metric_delta armor_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 803444,
@@ -2979,12 +3107,13 @@
     "spell": 803444,
     "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
     "labels": [
-      "803444 behaviour_metric_delta shared_cd"
+      "803444 behaviour_metric_delta shared_cd",
+      "803444 behaviour_metric_delta shared_block"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "m06"
+    "source_prove": "m6"
   },
   {
     "spell": 801389,
@@ -3004,12 +3133,13 @@
     "spell": 801389,
     "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
     "labels": [
-      "801389 behaviour_metric_delta shared_cd"
+      "801389 behaviour_metric_delta shared_cd",
+      "801389 behaviour_metric_delta shared_block"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "m04"
+    "source_prove": "m6"
   },
   {
     "spell": 801706,
@@ -3023,9 +3153,12 @@
     "spell": 574152,
     "clause": "Fire a healing stimshot at an ally, healing them for ${$m1+0+$bh*0.7}.",
     "labels": [
-      "574152 effect_value #0"
+      "574152 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803449,
@@ -3117,14 +3250,24 @@
   {
     "spell": 803802,
     "clause": "3 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803802 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803802,
     "clause": "15 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803802 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803802,
@@ -3146,16 +3289,24 @@
   {
     "spell": 803802,
     "clause": "$?s524834[\r\n\r\nOvercharge: Applies a shield to allies within $706829a yds, absorbing ${$560709m1*$<scalingbp>+$STA*1+$bh*1.5} damage, scaling with the ally's Stamina.][]",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803802 behaviour_metric_delta overcharge_shield"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803802,
     "clause": "@ext:Shares a cooldown with other Beacons:ext@",
     "labels": [
-      "803802 effect_value #3"
+      "803802 behaviour_metric_delta shared_pool"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 801801,
@@ -3224,7 +3375,10 @@
       "502561 effect_value #0",
       "502561 aura_duration_ms #1"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 502561,
@@ -3244,27 +3398,37 @@
     "spell": 801827,
     "clause": "Empowers the next $?a805314[10][6] Scrap Shots or Rocket Launchers within $d deal additional Fire damage equal to $s1% of the damage dealt to up to $805979i enemies around the target.",
     "labels": [
-      "801827 aura_duration_ms #0",
-      "801827 effect_value e0 #1",
-      "801827 aura_amount e0 #1",
-      "801827 effect_value #2",
-      "801827 effect_value #3"
+      "801827 behaviour_metric_delta six_shots",
+      "801827 behaviour_metric_delta ten_shots"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 802052,
     "clause": "Build a Spider Bomb Factory in front of you for $d.",
     "labels": [
+      "802052 behaviour_metric_delta duration",
       "802052 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 802052,
     "clause": "For the duration, Bomb Toss and Rocket Launcher will summon 3 Spider Bombs,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "802052 behaviour_metric_delta factory_bomb_toss",
+      "802052 behaviour_metric_delta factory_rocket"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p20"
   },
   {
     "spell": 802052,
@@ -3301,16 +3465,24 @@
   {
     "spell": 803631,
     "clause": "Cannot be cast when in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803631 behaviour_cast_combat peaceful refusal"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 802691,
     "clause": "Launch a quick healing stimshot at an ally, healing them for ${$m1+0+$BH*0.385}.",
     "labels": [
-      "802691 effect_value #0"
+      "802691 effect_value e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 802963,
@@ -3332,11 +3504,13 @@
     "spell": 803074,
     "clause": "When you use Remote Detonation, deal ${$AP*0.25+$SP*0.385+$706648m1+$706648ppl1} Physical damage to up to $706648i enemies within $706648a1 yds.",
     "labels": [
-      "803074 effect_value 706648e0 #1",
-      "803074 effect_value #2",
-      "803074 effect_radius 706648e0 #3"
+      "803074 behaviour_metric_delta mine_targets",
+      "803074 effect_value #2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 803074,
@@ -3409,8 +3583,13 @@
   {
     "spell": 803663,
     "clause": "Only one Module per Tinker can be active.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803663 behaviour_metric_delta one_module"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 803665,
@@ -3425,8 +3604,13 @@
   {
     "spell": 803665,
     "clause": "Only one Module per Tinker can be active.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803665 behaviour_metric_delta one_module"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lot-h"
   },
   {
     "spell": 804154,
@@ -3672,12 +3856,13 @@
     "spell": 807291,
     "clause": "@ext:Shares a cooldown with other Mechsuit abilities.:ext@",
     "labels": [
-      "807291 behaviour_metric_delta shared_cd"
+      "807291 behaviour_metric_delta shared_cd",
+      "807291 behaviour_metric_delta shared_block"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "m06"
+    "source_prove": "m6"
   },
   {
     "spell": 806157,
