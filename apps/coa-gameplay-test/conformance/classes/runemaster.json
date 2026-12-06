@@ -19387,62 +19387,6 @@
     },
     {
       "spell": 803013,
-      "name": "Melting Runes 803013 (control: a Frozen enemy without the talent takes the plain Firebrand damage)",
-      "kind": "metric_delta",
-      "variant": "melting_frozen_no_talent",
-      "label_suffix": "melting_frozen_no_talent",
-      "quote": "Weapon Engraving: Fire now deals $s1% increased damage against Frozen enemies.",
-      "trigger_spell": 653210,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_in_before": false,
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 653210,
-        "target": "dummy",
-        "periodic": true
-      },
-      "before_expected": 0,
-      "expected": 4538.8,
-      "tolerance": 0,
-      "wait_ms": 6000,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "803013 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20007 (ASCENSION_CLASSMASK_AURASTATE_DAMAGE), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1), no class mask. Weapon Engraving: Fire deals its damage as Firebrand 653210 (explodes at expiry, one stack: 4538.8 at 20000 spell power, entry one_stack), cast directly at the dummy; Frost Nova 122 is set on the dummy by the harness (the Frozen aura state); 823764 and 984954 on the caster. Control without 803013: the frozen dummy takes the unmodified 4538.8.",
-      "after_at_least": 4535.8,
-      "after_at_most": 4541.8,
-      "dummy_distance": 10,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          984954,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          122,
-          1,
-          "dummy",
-          "caster"
-        ]
-      ],
-      "player_spell_power": {
-        "amount": 20000,
-        "hit_arm": true
-      },
-      "cast_power": 1480,
-      "learn": [
-        653210
-      ]
-    },
-    {
-      "spell": 803013,
       "name": "Melting Runes 803013 (control: no bonus on an enemy that is not Frozen)",
       "kind": "metric_delta",
       "variant": "melting_not_frozen",
@@ -20031,6 +19975,315 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "806543 Primordial Fury (self cast, RecoveryTime 90000, DurationIndex 8 = 15000 ms = $d): Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 99 + 1 = +100% ($s1) on the Runic Tattoos, Effect[2] aura 107 ADD_FLAT_MODIFIER MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 4 + 1 = +5 ($s3) on Runeblade. Runic Tattoos: Air 802630 Effect[0] aura 31 MOD_INCREASE_SPEED BasePoints 19 + 1 = +20%: the caster run speed rate reads 1.2 after a real Tattoo cast without the Fury aura (before) and 1.4 with the aura 806543 set in the after phase (the +100% effectiveness doubles the +20%)."
+    },
+    {
+      "spell": 500501,
+      "name": "Genesis (the brand is still on the enemy 7.3 s after the cast)",
+      "kind": "metric_delta",
+      "variant": "brand_held",
+      "label_suffix": "brand_held",
+      "quote": "Apply a runic brand to an enemy for $d,",
+      "trigger_spell": 500501,
+      "target": "dummy",
+      "dummy_distance": 4,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 500501
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "game_time": {
+        "after": [
+          7300,
+          7800
+        ]
+      },
+      "observe_source": "500501 Genesis DurationIndex 31 = 8000 ms ($d), Effect[0] and Effect[2] dummy auras on TARGET_UNIT_TARGET_ENEMY, Effect[1] school absorb 0. A real Genesis is cast at the dummy 4 yd in front (RangeIndex 192 = 5 yd) and the dummy's aura 500501 is read at a game-time bracket after the cast: held at 7300..7800 ms, 0 before the cast."
+    },
+    {
+      "spell": 500501,
+      "name": "Genesis (the brand is gone 8.3 s after the cast)",
+      "kind": "metric_delta",
+      "variant": "brand_gone",
+      "label_suffix": "brand_gone",
+      "quote": "Apply a runic brand to an enemy for $d,",
+      "trigger_spell": 500501,
+      "target": "dummy",
+      "dummy_distance": 4,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 500501
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 8300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "game_time": {
+        "after": [
+          8300,
+          8800
+        ]
+      },
+      "observe_source": "500501 Genesis DurationIndex 31 = 8000 ms ($d), Effect[0] and Effect[2] dummy auras on TARGET_UNIT_TARGET_ENEMY, Effect[1] school absorb 0. A real Genesis is cast at the dummy 4 yd in front (RangeIndex 192 = 5 yd) and the dummy's aura 500501 is read at a game-time bracket after the cast: gone at 8300..8800 ms."
+    },
+    {
+      "spell": 705575,
+      "name": "Turbulence (the gust strikes every 0.5 sec)",
+      "kind": "aura_tick_period",
+      "variant": "gust_period",
+      "label_suffix": "gust_period",
+      "quote": "Weapon Damage as Nature damage every $t1 sec",
+      "amplitude": [
+        705575,
+        0
+      ],
+      "stream": "spell_damage",
+      "event_spell": 706526,
+      "on": "dummy",
+      "trigger_spell": 705575,
+      "trigger_target": "caster",
+      "learn": [
+        705575
+      ],
+      "fixtures": [
+        [
+          823764,
+          "caster"
+        ]
+      ],
+      "window_ms": 3000,
+      "poll_ms": 5,
+      "observe_source": "705575 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL of 706526 (EffectAmplitude 500 ms, DurationIndex 27 = 3000 ms). A real Turbulence is cast at the caster; the damage events of the gust 706526 on the dummy 3 yd away (inside its 6 yd radius) are read as game-time events and their spacing is judged against the DBC amplitude."
+    },
+    {
+      "spell": 705575,
+      "name": "Turbulence (six spirals one every 0.5 sec over the 3 sec)",
+      "kind": "metric_delta",
+      "variant": "spirals_made",
+      "label_suffix": "spirals_made",
+      "quote": "While active, you leave behind a Turbulent Spiral every $t1 sec for $707153d.",
+      "trigger_spell": 705575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 707153
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 3300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "game_time": {
+        "after": [
+          3300,
+          3800
+        ]
+      },
+      "observe_source": "705575 Effect[0] PERIODIC_TRIGGER_SPELL (EffectAmplitude 500 ms, DurationIndex 27 = 3000 ms: six triggers) and aura_ascension_runemaster_turbulence.LeaveSpiral (AscensionRunemasterTalentMechanics.cpp:139-146) casts Turbulent Spiral 707153 (SPELL_EFFECT_PERSISTENT_AREA_AURA, DurationIndex 32 = 6000 ms) at the caster on each trigger. The caster's live ground effects of 707153 (dynamic_object_count) are read at a game-time bracket after one real Turbulence: six at 3300..3800 ms (the six triggers have all fired, the first spiral lives until about 6500 ms), 0 before the cast."
+    },
+    {
+      "spell": 705575,
+      "name": "Turbulence (the first spiral is still there at 6.1 sec)",
+      "kind": "metric_delta",
+      "variant": "spiral_held",
+      "label_suffix": "spiral_held",
+      "quote": "While active, you leave behind a Turbulent Spiral every $t1 sec for $707153d.",
+      "trigger_spell": 705575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 707153
+      },
+      "before_expected": 0,
+      "expected": 6,
+      "tolerance": 0,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "game_time": {
+        "after": [
+          6000,
+          6300
+        ]
+      },
+      "observe_source": "705575 Effect[0] PERIODIC_TRIGGER_SPELL (EffectAmplitude 500 ms, DurationIndex 27 = 3000 ms: six triggers) and aura_ascension_runemaster_turbulence.LeaveSpiral (AscensionRunemasterTalentMechanics.cpp:139-146) casts Turbulent Spiral 707153 (SPELL_EFFECT_PERSISTENT_AREA_AURA, DurationIndex 32 = 6000 ms) at the caster on each trigger. The caster's live ground effects of 707153 (dynamic_object_count) are read at a game-time bracket after one real Turbulence: six at 6000..6300 ms (the first spiral, created at about 500 ms, lasts until about 6500 ms)."
+    },
+    {
+      "spell": 705575,
+      "name": "Turbulence (the first spiral is gone at 6.7 sec)",
+      "kind": "metric_delta",
+      "variant": "spiral_gone",
+      "label_suffix": "spiral_gone",
+      "quote": "While active, you leave behind a Turbulent Spiral every $t1 sec for $707153d.",
+      "trigger_spell": 705575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "dynamic_object_count",
+      "fields": {
+        "spell": 707153
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 6700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1480,
+      "game_time": {
+        "after": [
+          6700,
+          6850
+        ]
+      },
+      "observe_source": "705575 Effect[0] PERIODIC_TRIGGER_SPELL (EffectAmplitude 500 ms, DurationIndex 27 = 3000 ms: six triggers) and aura_ascension_runemaster_turbulence.LeaveSpiral (AscensionRunemasterTalentMechanics.cpp:139-146) casts Turbulent Spiral 707153 (SPELL_EFFECT_PERSISTENT_AREA_AURA, DurationIndex 32 = 6000 ms) at the caster on each trigger. The caster's live ground effects of 707153 (dynamic_object_count) are read at a game-time bracket after one real Turbulence: five at 6700..6850 ms (the first spiral is gone, the second created at about 1000 ms lives until about 7000 ms)."
+    },
+    {
+      "spell": 705575,
+      "name": "Turbulence (the gust radius edge: struck inside 6 yd, not beyond)",
+      "kind": "metric_delta",
+      "variant": "gust_edge",
+      "label_suffix": "gust_edge",
+      "quote": "strikes nearby enemies in a $706526a1 yd radius",
+      "trigger_spell": 705575,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706526,
+        "target": "dummy"
+      },
+      "area_dummies": {
+        "edge": {
+          "radius": 6,
+          "source": "706526 Effect[0] WEAPON_PERCENT_DAMAGE TargetA 16 TARGET_UNIT_DEST_AREA_ENEMY, EffectRadiusIndex 13 = 6 yd ($706526a1), no leeway for a DEST area target (Spell.cpp:1398-1404 lists SRC_AREA_ENEMY and CASTER_AREA only)",
+          "reach": 1.275,
+          "reach_source": "creature 36 Harvest Golem: creature_template_model display 367 scale 1 (data/sql/base/db_world/creature_template_model.sql:50), creature_model_info 367 CombatReach 1.275 (creature_model_info.sql:259), set as CombatReach x scale by Creature::SetDisplayId (Creature.cpp:3877)",
+          "leeway": false,
+          "margin_pct": 5.0
+        }
+      },
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 6,
+      "after_at_least": 5,
+      "after_at_most": 7,
+      "wait_ms": 3800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "observe_source": "706526 gust: SpellRadius 6 yd, TargetA 16 TARGET_UNIT_DEST_AREA_ENEMY; a player caster's search adds the unit target's combat reach (Spell.cpp:9437-9442), 1.275 yd for the dummy entry 36, edge 7.275 yd from the caster. area1 stands 5 % inside the edge and area2 5 % beyond: the gust must strike area1 and not area2; the dummy at 5 yd takes the gust at each of the six triggers (5..7 counted)."
+    },
+    {
+      "spell": 806797,
+      "name": "Ancient Teachings (Etching of the Dextrous Agility +77 -> +92)",
+      "kind": "effectiveness_delta",
+      "variant": "dextrous_effectiveness",
+      "label_suffix": "dextrous_effectiveness",
+      "quote": "Increases the effectiveness of Etching of the Dextrous by $s3%.",
+      "trigger_spell": 561240,
+      "gate_spell": 806797,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "stat",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 77,
+      "expected": 92,
+      "expected_gain": 15,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "cast_power": 1480,
+      "observe_source": "806797 Ancient Teachings Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 8 (SPELLMOD_ALL_EFFECTS), BasePoints 19 + 1 = +20 ($s3%) on Etching of the Dextrous 561240 (SpellFamilyFlags[2] 2048; Effect[0] aura 29 MOD_STAT Agility, BasePoints 76 + 1 = +77). A real Etching of the Dextrous is cast on the caster in both phases, 806797 learned between them: the Agility gain over the value before the first cast is 77 without the talent and int(77 x 1.2) = 92 with it."
+    },
+    {
+      "spell": 560040,
+      "name": "Residual Power 560040 (Weapon Engraving: Air replicated damage 30% -> 60%)",
+      "kind": "metric_delta",
+      "variant": "air_replica",
+      "label_suffix": "air_replica",
+      "quote": "Increases the damage replicated by Weapon Engraving: Air by $s1%",
+      "trigger_spell": 573447,
+      "gate_spell": 560040,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653226,
+        "target": "dummy"
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653225,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "forced_roll": {
+        "talent": 653225,
+        "forced_percent": 1000
+      },
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "before_expected": 138.4,
+      "expected": 414.0,
+      "tolerance": 4.0,
+      "after_at_least": 405.0,
+      "after_at_most": 425.0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "560040 Effect[0] aura 108 ADD_PCT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints 99 + 1 = +100 ($s1%) on the Air proc aura 653225, whose Effect[0] amount 30 is the copied share (aura_ascension_runemaster_air_engraving.CopyDamage, AscensionRunemasterTalentProcs.cpp:147-156: damage x amount / 100): 60 with the talent when 653225 is set after the learn. One real Runeblade 573447 at the dummy 5 yd in front per phase (landed hit 461.4 +-3 as the replica_armor entry), the roll of 653225 forced: the replica 653226 on the dummy is 138 without the talent (int(461 x 30 / 100)) and 276 more with it (int(461 x 60 / 100)), cumulative 414 (window 405-425), 984954 and 64481 on the caster, 823764 for penetration."
     }
   ],
   "player_observations": [],
