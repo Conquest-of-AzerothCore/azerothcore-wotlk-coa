@@ -32625,7 +32625,7 @@
       "caster_entry": 50046,
       "cast_spell": 500549,
       "cast_power": 1740,
-      "cast_wait_ms": 3500,
+      "cast_wait_ms": 4400,
       "learn": [
         500549,
         500239
@@ -32650,7 +32650,7 @@
           "aura": 707278,
           "entry": 50046,
           "within_ms": 4000,
-          "each_trial_settle_ms": 600
+          "each_trial_settle_ms": 300
         },
         "retire": {
           "casts": [
@@ -32663,7 +32663,14 @@
       "critical": false,
       "trials": 20,
       "dummy_distance": 10,
-      "expected_source": "707259 Rocket Turrets tooltip embeds 707278 Effect[0] ('@s:707278:0@'): aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% per stack ($s1). With Rocket Turrets and Machine Synergy 707277 learned, each Scrap Shot casts 707278 on the Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret, casts Scrap Shot 500549, waits its 4100 ms cast step and 600 ms more (shots launched before the aura land by then), asserts the turret holds 707278 and reads there: one stack per counted shot. The control arm learns neither talent and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). The window ends 8200 ms after the cast start, before the stack applied at its end (2500 ms) expires (6000 ms). Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
+      "owned_auras": [
+        [
+          25,
+          1,
+          50046
+        ]
+      ],
+      "expected_source": "707259 Rocket Turrets tooltip embeds 707278 Effect[0] ('@s:707278:0@'): aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 127, BasePoints 4 + 1 = 5% per stack ($s1). With Rocket Turrets and Machine Synergy 707277 learned, each Scrap Shot casts 707278 on the Sentry Turret (AscensionTinkerAbilities.cpp:165-168). Each treatment trial removes 707278 from the turret, casts Scrap Shot 500549, waits its 4100 ms cast step and 300 ms more, asserts the turret holds 707278 and reads there: one stack per counted shot. The control arm learns neither talent and reads at the same point. The judged text is the embedded Machine Synergy line ('@s:707278:0@': 'Increases damage dealt by $s1%'), which the quote check cannot hold (the raw description keeps the markup). Timing fixture: both arms set Stun 25 (Spell.dbc 4e4ed9ba: Effect[0] aura 12 MOD_STUN, DurationIndex 5000 ms, no other effect) on the turret before every observed cast (AscensionTinkerSummons.cpp UpdateTurret returns while the turret is stunned), so every Sentry Shot is launched after 5000 ms of the trial and the first read, 4400 ms after the cast start, precedes them all: no shot is in flight when the stack lands (2500 ms). The shots then follow at a fixed cadence (a diagnostic sweep of the window length put the second shot about 3.2 s and the third about 5.0 s after the first read, 4400 ms after the cast start), so the window holds the two shots launched while the stack stands (it expires 8500 ms after the cast start) and ends 8800 ms after the cast start, between the second and the third shot. Without the stun the shots arrived at random phases against the reads: a shot landing between the total read and the count read of one pair (consecutive steps, two pairs per trial) put its damage in one window and its count in none, which read as a hit of 226 (f1 run 2 and g1 run 1 of lot L-END4) and left 2 of 4 counted runs insufficient_trials. The read of the last trial adds the 3000 ms drain and falls between the fourth and fifth shot. The two last shots of the treatment arm are launched after the stack expired and carry no stack (108), a known pull of about 0.2 points on the bonus. Build: Sentry Turret 500239 is a toggle: cast while a turret stands, it despawns that turret and builds none (AscensionTinkerSummons.cpp:167-172). So the treatment arm first casts 500239 to retire the control arm's turret, asserts that no turret 50046 remains, and its warmup builds a new one: each arm reads its own turret, built the same way, well inside its 300000 ms lifetime (DurationIndex 5). Background refusals 707698 and 524935 (SPELL_FAILED_DONT_REPORT) come from the device auras, not from the observed casts; a refused Scrap Shot only lowers the hit count, never a per-hit amount."
     },
     {
       "spell": 805308,
