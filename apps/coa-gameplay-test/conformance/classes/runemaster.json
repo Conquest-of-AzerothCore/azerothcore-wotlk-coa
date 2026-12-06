@@ -7344,6 +7344,213 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Mind Wrath 800757 Effect[0] aura 107 SPELLMOD_JUMP_TARGETS (MiscValue 17) BasePoints 2 (+3, so 2 additional chain targets) on Ley Lock 800995 (class mask word 2 0x80000, interrupt effect 68 on TARGET_UNIT_TARGET_ENEMY). Four dummies in a line at 3, 5, 7 and 9 yd, all channelling Evocation 12051: Ley Lock at the first interrupts only it before 800757 is learned (the three behind it keep casting), and after it interrupts the first and the two nearest next in the chain (5 and 7 yd) while the dummy at 9 yd keeps casting."
+    },
+    {
+      "spell": 705568,
+      "name": "Windsage (the next 3 Runeblades strike again)",
+      "kind": "metric_delta",
+      "variant": "next_three_runeblades",
+      "label_suffix": "next_three_runeblades",
+      "quote": "Smolder now envelops you in wind, causing your next 3 Runeblades to strike an additional time",
+      "trigger_spell": 801087,
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 6500,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706457,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_proc 705568 (rev_20260927_82_runemaster_elemental_talents.sql): each Smolder 801087 cast casts Windsage 705569, whose spell_proc row has Charges 3 and procs on Runeblade damage (mask2 0x40000, hit phase); aura_ascension_runemaster_windsage (AscensionRunemasterElementalTalents.cpp:115-145) casts the Nature strike 706457 at the target on each proc. Both phases cast Smolder then four Runeblades 573447 at the dummy (1100 ms apart, the fourth 6500 ms after the third so a Runeblade charge has recharged; mana set to 1480 before each, hit/expertise fixture 984948 so no Runeblade misses; Runeblade is learned because the caster does not know it): without 705568 no strike, with it exactly 3 strikes of 706457 for 4 Runeblades. W1 charges consumed, W5 one strike per Runeblade."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 573447,
+      "quote": "Slice an enemy with a rune-etched blade, dealing",
+      "observe_spell": 573447,
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "restore_charges": true,
+      "trials": 40,
+      "name": "Runeblade (attack power term)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.3,
+        "source": "tooltip ${$m1+0+$SP*0.3+$AP*0.3} of Runeblade 573447",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two attack powers at one spell power: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment), spell power school 2 held."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 573447,
+      "quote": "Slice an enemy with a rune-etched blade, dealing",
+      "observe_spell": 573447,
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "restore_charges": true,
+      "trials": 40,
+      "name": "Runeblade (spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "coefficient": 0.3,
+        "source": "tooltip ${$m1+0+$SP*0.3+$AP*0.3} of Runeblade 573447",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 (Fire, in the SchoolMask 28), attack power held."
     }
   ],
   "player_observations": [],
