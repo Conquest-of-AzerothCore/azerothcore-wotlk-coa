@@ -21714,6 +21714,148 @@
       "void_on_cast_failure": true,
       "dummy_distance": 10,
       "observe_source": "Elemental Burst 502834 costs ManaCostPercentage 12 of the base mana 1480 (player_class_stats class 32 level 60) = int(177.6) = 177: the caster's mana after one real cast from 1480 is 1303 without the aura (regeneration off). 561243 Effect aura 72 SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT, MiscValue 127 (all schools), BasePoints -6 + 1 = -5% ($s2): 5% of 177 = 8.85, so the cost is 168 or 169 (rounding of the engine's integer percent) and the mana after the cast 1311 or 1312. The aura is set on the caster for the second phase only (the effect of a real cast of 561243 on its holder)."
+    },
+    {
+      "spell": 705579,
+      "name": "Surging Slash 803736 (landed hit at the base attack power 239)",
+      "kind": "metric_delta",
+      "variant": "slash_hit_base",
+      "label_suffix": "slash_hit_base",
+      "quote": "@s:803736:0@",
+      "trigger_spell": 803736,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "cast_in_before": false,
+      "learn": [
+        573447
+      ],
+      "setup_casts": [
+        573447,
+        573447,
+        573447
+      ],
+      "setup_wait_ms": 1100,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803736,
+        "target": "dummy",
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 803736,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 515.6,
+      "after_at_least": 482.0,
+      "after_at_most": 549.0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803736 Effect[0] NORMALIZED_WEAPON_DMG (EffectBasePoints 109 + 1 + EffectRealPointsPerLevel 5.0 x 10 levels above the spell level 50 = 160, the tooltip's ${$m1+$ppl1}), Effect[2] WEAPON_PERCENT_DAMAGE 149 + 1 = 150% ($s3). Spell::EffectWeaponDmg (SpellEffects.cpp:4684-4770) takes weaponDamage = Unit::CalculateDamage (normalized: urand(uint32(75 + AP/14 x 3.3), uint32(113 + AP/14 x 3.3)), the reference Zweihander 2529 with item_template damage 75 to 113, speed 2800, a two-handed weapon whose normalized speed is 3.3), adds the fixed 160 (effect order 0 before 2), then ApplyPct 150 (integer). The attack power stays at its base 239 (no fixture): AP/14 x 3.3 = 56.34, so the roll is 131..169, the hit (131 + 160) x 1.5 = 436 to (169 + 160) x 1.5 = 493, times 1.11 (887020 e0, creature) = 484.0..547.2. Without the flat 160 the hit would read 219..282, without the 150% 323..366, so the window tells both terms apart (the 20239 attack power arm could not: its flat term is worth 266 of 8366). Three Runeblades 573447 arm the transform (claim 197), then a real Surging Slash at the dummy 5 yd in front; spell penetration 823764, crit off 984954 and 64481 on the caster; non critical landed hit mean (spell_damage_total over spell_damage_count).",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 705579,
+      "name": "Surging Slash 803736 (the bounce to the next enemy deals 95% of the first hit)",
+      "kind": "metric_delta",
+      "variant": "bounce_ratio",
+      "label_suffix": "bounce_ratio",
+      "quote": "@s:803736:0@",
+      "trigger_spell": 803736,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "gate_timing": "start",
+      "cast_in_before": false,
+      "learn": [
+        573447
+      ],
+      "setup_casts": [
+        573447,
+        573447,
+        573447
+      ],
+      "setup_wait_ms": 1100,
+      "cast_power": 2000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803736,
+        "target": "area1",
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 803736,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.95,
+      "after_at_least": 0.94,
+      "after_at_most": 0.96,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "803736 EffectDamageMultiplier 0.95 on its three effects with chain 25 ('dealing less damage with each bounce'): the area1 dummy 4 yd from the first target is the first jump, so its landed non critical hit divided by the first target's hit reads 0.95. The two weapon rolls are independent (75..113 of about 4850 at 20239 attack power: +-0.4% each), so the ratio spreads about +-0.005 around 0.95; a bounce without the reduction would read 1.0, 0.9025 would be two reductions. Three Runeblades 573447 arm the transform, then a real Surging Slash; 823764, 984954 and 64481 on the caster; no stun on either target.",
+      "trigger_only_after": true,
+      "player_attack_power": 20000,
+      "area_dummies": [
+        4.0
+      ]
     }
   ],
   "player_observations": [],
