@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "gm-teleport-into-battleground-map",
-  "contract": ["A game master in GM mode can enter a battleground map without being in a battleground, to look at it: .teleport and .go xyz land on the map, in one copy without a battleground that every game master shares. Without GM mode .teleport refuses the map (LANG_CANNOT_TELE_TO_BG), and an ordinary player's teleport to it is still dropped by Player::TeleportTo, so nobody enters a battleground map outside a battleground except a game master. .recall leaves the map again.", "Map 529 is Arathi Basin; the destination is the stock game_tele row 48 ArathiBasin (1017.16, 1040.59, -44.9017). The players start in Tirisfal Glades (map 0)."],
+  "contract": ["Every battleground and arena map without a stock teleport has a .teleport name (game_tele 10300-10358, at its Alliance start or first WorldSafeLocs position), for example WarsongGulchWinter for map 1682.", "A game master in GM mode can enter a battleground map without being in a battleground, to look at it: .teleport and .go xyz land on the map, in one copy without a battleground that every game master shares. Without GM mode .teleport refuses the map (LANG_CANNOT_TELE_TO_BG), and an ordinary player's teleport to it is still dropped by Player::TeleportTo, so nobody enters a battleground map outside a battleground except a game master. .recall leaves the map again.", "Map 529 is Arathi Basin; the destination is the stock game_tele row 48 ArathiBasin (1017.16, 1040.59, -44.9017). The players start in Tirisfal Glades (map 0)."],
   "timeout_ms": 120000,
   "location": {"map": 0, "x": 1676, "y": 1678, "z": 121, "o": 1.25},
   "players": [{"id": "gm", "race": 1, "class": 1, "level": 80, "security": 3}, {"id": "second_gm", "race": 1, "class": 1, "level": 80, "security": 3}, {"id": "player", "race": 1, "class": 1, "level": 80, "security": 0}],
@@ -25,6 +25,10 @@
     {"action": "command", "label": "The game master leaves with .recall", "actor": "gm", "command": ".recall"},
     {"action": "assert", "label": "The game master is back in Tirisfal Glades (map 0)", "actor": "gm", "metric": "map_id", "equals": 0, "within_ms": 12000},
     {"action": "command", "label": "The second game master leaves with .recall", "actor": "second_gm", "command": ".recall"},
-    {"action": "assert", "label": "The second game master is back in Tirisfal Glades (map 0)", "actor": "second_gm", "metric": "map_id", "equals": 0, "within_ms": 12000}
+    {"action": "assert", "label": "The second game master is back in Tirisfal Glades (map 0)", "actor": "second_gm", "metric": "map_id", "equals": 0, "within_ms": 12000},
+    {"action": "command", "label": "The battleground map teleports reach the custom maps too", "actor": "gm", "command": ".teleport WarsongGulchWinter"},
+    {"action": "assert", "label": "The game master arrived in Warsong Gulch Winter (map 1682)", "actor": "gm", "metric": "map_id", "equals": 1682, "within_ms": 12000},
+    {"action": "command", "label": "The game master leaves Warsong Gulch Winter with .recall", "actor": "gm", "command": ".recall"},
+    {"action": "assert", "label": "The game master is back in Tirisfal Glades (map 0) again", "actor": "gm", "metric": "map_id", "equals": 0, "within_ms": 12000}
   ]
 }
