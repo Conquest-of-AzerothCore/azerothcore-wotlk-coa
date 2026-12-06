@@ -143,7 +143,6 @@
     "clause": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
     "labels": [
       "563206 effect_value e0 #1",
-      "563206 aura_amount e0 #1",
       "563206 aura_amplitude_ms #2",
       "563206 effect_value #3",
       "563206 behaviour_metric_delta tick_damage",
@@ -1550,7 +1549,6 @@
     "clause": "each strike dealing ${$645437m3*$<scalingbp>}% (${($645437m3*$<scalingbp>)*0.8}% versus players) Weapon Damage as Nature Damage, scaling with level.",
     "labels": [
       "645435 effect_value 645437e2 #1",
-      "645435 effect_value 645437e2 #2",
       "645435 behaviour_metric_delta creature_strike_max",
       "645435 behaviour_metric_delta creature_strike_count",
       "645435 behaviour_metric_delta players_strike_max",
@@ -1609,7 +1607,6 @@
     "spell": 653022,
     "clause": "When this effect expires, it explodes, dealing ${$m1+$AP*.075+$spfi*.2} Fire damage per stack.",
     "labels": [
-      "653022 effect_value 653210e0 #2",
       "653210 behaviour_metric_delta one_stack",
       "653210 behaviour_metric_delta two_stacks"
     ],
@@ -2356,7 +2353,6 @@
     "spell": 705579,
     "clause": "@ext:Damage dealt by this ability will not chain to crowd controlled enemies.:ext@",
     "labels": [
-      "705579 effect_value #3",
       "705579 behaviour_metric_delta stunned_area"
     ],
     "kind": "claim",
@@ -3526,8 +3522,6 @@
     "spell": 572737,
     "clause": "Slash in a frozen fury in front of you, dealing ${$m2+0+$AP*0.33} Frost Damage to up to $i nearby enemies,",
     "labels": [
-      "572737 effect_value e1 #0",
-      "572737 aura_amount e1 #0",
       "572737 effect_value #1",
       "572737 behaviour_metric_delta tick_max"
     ],
@@ -3540,9 +3534,6 @@
     "spell": 572737,
     "clause": "plus an additional ${$m2+0+$AP*0.33} every $t2 sec for $d.",
     "labels": [
-      "572737 effect_value e1 #2",
-      "572737 aura_amount e1 #2",
-      "572737 aura_amplitude_ms #3",
       "572737 aura_duration_ms #4",
       "572737 behaviour_metric_delta tick_min",
       "572737 behaviour_metric_delta tick_count"
