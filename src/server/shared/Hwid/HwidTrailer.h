@@ -42,6 +42,7 @@ namespace Acore::Hwid
     constexpr uint8 KindPrimaryMac = 5;
     constexpr uint8 KindHostDisk = 6;
     constexpr uint8 KindHostMac = 7;
+    // Active hwid_banned rows per source account, the .ban hwid rows included; growth stops there.
     constexpr uint64 MaxBanRowsPerAccount = 16;
 
     struct Component
