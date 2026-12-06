@@ -125,13 +125,16 @@
     "spell": 563206,
     "clause": "Inscribe an area with runes for $d,",
     "labels": [
-      "563206 aura_duration_ms #0",
       "563206 behaviour_metric_delta duration"
     ],
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p23"
+    "source_prove": "p23",
+    "dropped_labels": [
+      "563206 aura_duration_ms #0"
+    ],
+    "reason": "mentor M-5-4: the alert C0 read; E p23 reads the area aura 1494 ms remaining of 2 s, ok x2."
   },
   {
     "spell": 563206,
@@ -861,26 +864,44 @@
   {
     "spell": 520917,
     "clause": "While Earthen Fists is active, critical strikes with Weapon Engraving: Earth now causes you to strike twice with your next auto attack.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520917 behaviour_metric_delta crit_grant",
+      "520917 behaviour_metric_delta no_fists"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 521211,
     "clause": "Your Zenith now has 2 charges.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712389 behaviour_metric_delta charges_2"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 521211,
     "clause": "2 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712389 behaviour_metric_delta charges_2"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 521211,
     "clause": "45 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712389 behaviour_metric_delta recharge_early",
+      "712389 behaviour_metric_delta recharge_late"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 521211,
@@ -901,8 +922,13 @@
   {
     "spell": 521219,
     "clause": "Your Weapon Engraving: Fire now detonates after 2 sec",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "521219 behaviour_metric_delta duration",
+      "521219 behaviour_metric_delta detonation"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 521219,
@@ -1248,8 +1274,13 @@
   {
     "spell": 560540,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560540 behaviour_metric_delta haste",
+      "560540 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 560540,
@@ -2322,8 +2353,12 @@
   {
     "spell": 705609,
     "clause": "Your Marked: Runic Brand now stacks 3 times.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705609 behaviour_metric_delta three_explosions"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705613,
@@ -2359,8 +2394,16 @@
   {
     "spell": 705618,
     "clause": "Fist of the Ancients now unleashes an elemental carving at random.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705618 behaviour_metric_delta once_per_cast",
+      "705618 behaviour_metric_delta fire_appears",
+      "705618 behaviour_metric_delta water_appears",
+      "705618 behaviour_metric_delta earth_appears",
+      "705618 behaviour_metric_delta air_appears"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705618,
@@ -2375,20 +2418,34 @@
     "spell": 705618,
     "clause": "Water Carving: Restores $707142o1 mana over $707142d.",
     "labels": [
-      "705618 effect_value #2",
-      "705618 spell_duration 707142 #3"
+      "705618 spell_duration 707142 #3",
+      "705618 behaviour_metric_delta water_total",
+      "705618 behaviour_metric_delta water_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "705618 effect_value #2"
+    ],
+    "reason": "mentor M-5-4: the $707142o1 token is unmodelled; water_total 432 and water_ticks 6 prove it."
   },
   {
     "spell": 705618,
     "clause": "Earth Carving: Restores $712356s1% missing health every $712300T1 sec for $712300d.",
     "labels": [
       "705618 effect_value 712356e0 #4",
-      "705618 aura_amplitude_ms #5",
-      "705618 spell_duration 712300 #6"
+      "705618 spell_duration 712300 #6",
+      "705618 behaviour_metric_delta earth_first_tick",
+      "705618 behaviour_metric_delta earth_ticks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "705618 aura_amplitude_ms #5"
+    ],
+    "reason": "mentor M-5-4: the foreign amplitude is unmodelled; earth_ticks 6 in 7500 ms with the ok 712300 duration label prove it."
   },
   {
     "spell": 705618,
@@ -2468,14 +2525,17 @@
     "spell": 705625,
     "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
     "labels": [
-      "705625 effect_value #4",
       "705625 behaviour_metric_delta unleash_ruin",
       "705625 behaviour_metric_delta unleash_thaum"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p27"
+    "source_prove": "p27",
+    "dropped_labels": [
+      "705625 effect_value #4"
+    ],
+    "reason": "mentor M-5-4: the unmodelled token; unleash_ruin and unleash_thaum both ok (the M-3-3 condition)."
   },
   {
     "spell": 705627,
@@ -2567,8 +2627,13 @@
   {
     "spell": 706531,
     "clause": "Striking at least 5 enemies with Runic Explosion now unleashes Wild Steam.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706531 behaviour_metric_delta five_enemies",
+      "706531 behaviour_metric_delta four_enemies"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 706531,
@@ -2707,9 +2772,15 @@
     "clause": "While in Runic Tattoos: Earth, you now heal for $712337s1% of your maximum health every $712310t1 sec and you become immune to knockbacks.",
     "labels": [
       "707157 effect_value 712337e0 #0",
-      "707157 aura_amplitude_ms #1"
+      "707157 aura_amplitude_ms #1",
+      "707157 behaviour_metric_delta heal_one_tick",
+      "707157 behaviour_metric_delta heal_two_ticks",
+      "707157 behaviour_metric_delta knockback_immune"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p32"
   },
   {
     "spell": 707413,
@@ -2933,16 +3004,25 @@
   {
     "spell": 712307,
     "clause": "Your next$?s705609[ 3][] Runeblade$?s705609[s][] on the enemy causes a Runic Explosion,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "712323 behaviour_metric_delta explosion_cast"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p39"
   },
   {
     "spell": 712307,
     "clause": "dealing an additional ${$712324m1+$712324ppl1+$AP*0.185} Spellfire Damage to nearby enemies.",
     "labels": [
-      "712307 effect_value 712324e0 #2"
+      "712307 effect_value 712324e0 #2",
+      "712323 behaviour_metric_delta explosion_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p39"
   },
   {
     "spell": 712308,
@@ -2987,9 +3067,13 @@
     "spell": 712334,
     "clause": "dealing ${$m1+0+$AP*.55+$SP*0.2} Elemental Damage and triggering your Weapon Engraving.",
     "labels": [
-      "712334 effect_value e0 #0"
+      "712334 effect_value e0 #0",
+      "712334 behaviour_metric_delta sp_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p29"
   },
   {
     "spell": 712334,
@@ -3145,8 +3229,12 @@
   {
     "spell": 801096,
     "clause": "up to 100%,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801096 behaviour_metric_delta cap_stacks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 801096,
@@ -3159,8 +3247,13 @@
   {
     "spell": 801096,
     "clause": "While active, melee attacks and abilities grant you Harnessed Leylines.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801096 behaviour_metric_delta ability_grant",
+      "801096 behaviour_metric_delta melee_grant"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 801096,
@@ -3181,8 +3274,14 @@
   {
     "spell": 801096,
     "clause": "Additional applications do not refresh the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801096 behaviour_metric_delta duration_kept",
+      "801096 behaviour_metric_delta kept_present",
+      "801096 behaviour_metric_delta kept_expired"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 801103,
@@ -4036,22 +4135,31 @@
     "spell": 805727,
     "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
     "labels": [
-      "805727 effect_value #1",
       "805727 behaviour_metric_delta unleash_ruin",
       "805727 behaviour_metric_delta unleash_thaum"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p27"
+    "source_prove": "p27",
+    "dropped_labels": [
+      "805727 effect_value #1"
+    ],
+    "reason": "mentor M-5-4: the unmodelled token; unleash_ruin and unleash_thaum both ok (the M-3-3 condition)."
   },
   {
     "spell": 805743,
     "clause": "Damage dealt by Weapon Engraving: Earth now has a $h% chance to cast Wild Steam.",
     "labels": [
+      "805743 proc_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
       "805743 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "mentor M-5-4: the $h chance token is unmodelled; proc_rate 5.19 / 4.88% against 5%."
   },
   {
     "spell": 805743,
@@ -4081,8 +4189,14 @@
   {
     "spell": 805750,
     "clause": "Your Weapon Engraving: Air will now strike 2 additional enemies near its target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805750 behaviour_metric_delta extra_first",
+      "805750 behaviour_metric_delta extra_second",
+      "805750 behaviour_metric_delta no_third"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 805796,
@@ -4260,9 +4374,16 @@
     "spell": 806984,
     "clause": "After activating Zenith, deal ${$806997m1*$<scalingbp>+$AP*.33} Elemental Damage to your target",
     "labels": [
+      "806984 behaviour_metric_delta hit_base",
+      "806984 behaviour_metric_delta hit_ap"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
       "806984 effect_value #2"
     ],
-    "kind": "claim"
+    "reason": "mentor M-5-4: the ${$806997m1*$<scalingbp>+$AP*.33} token is unreadable; hit_base and hit_ap arms prove base and AP 0.33."
   },
   {
     "spell": 806984,
@@ -4411,9 +4532,14 @@
     "clause": "While Runic Tattoos: Air is active, the remaining cooldown of Rune spells is reduced by $807529s1% every $t1 sec.",
     "labels": [
       "807376 effect_value 807529e0 #0",
-      "807376 aura_amplitude_ms #1"
+      "807376 aura_amplitude_ms #1",
+      "807376 behaviour_metric_delta rune_cooldown",
+      "807376 behaviour_metric_delta no_air_contrast"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p34"
   },
   {
     "spell": 807496,
@@ -4656,13 +4782,16 @@
     "spell": 807842,
     "clause": "dealing ${$805730m2+$805730ppl2+$SP*.3} Frost damage to enemies inside",
     "labels": [
-      "807842 effect_value 805730e1 #0",
       "807842 behaviour_metric_delta landed_hit",
       "807842 behaviour_metric_delta landed_hit_sp"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "807842 effect_value 805730e1 #0"
+    ],
+    "reason": "mentor M-5-4: status 2 text-align: the tooltip counts ppl2 twice; server = DBC 128.9 at 60; landed_hit and landed_hit_sp (ok x2) are the proof."
   },
   {
     "spell": 807842,
