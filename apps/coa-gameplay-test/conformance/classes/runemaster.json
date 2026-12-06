@@ -15583,6 +15583,57 @@
         502834,
         707654
       ]
+    },
+    {
+      "spell": 502628,
+      "name": "Smolder (landed hit: weapon damage and the flat Fire Damage)",
+      "kind": "metric_delta",
+      "variant": "landed_hit",
+      "label_suffix": "landed_hit",
+      "quote": "Ignite your blade and strike an enemy, dealing $s3% Weapon Damage plus ${$m1+0} Fire Damage.",
+      "trigger_spell": 502628,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502628,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 752.6,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502628 Smolder (Spell.dbc): Effect[0] NORMALIZED_WEAPON_DMG BasePoints 328 + 1, die 22 (329..350, mean 339.5, $m1), Effect[2] WEAPON_PERCENT_DAMAGE BasePoints 139 + 1 = 140% ($s3), the normalized effect before the percent effect: the engine applies the percent to the weapon damage plus the flat bonus (SpellEffects.cpp 'Sequence is important', hits.py script_flat_then_percent_model, tests test_hits.py). Riftblade 2529 main hand 73.62-103.34 (mean 88.48), normalized speed 3.3, attack power 239 of the reference stats: AP bonus 239/14 x 3.3 = 56.3; (88.48 + 56.3 + 339.5) x 1.4 x 1.11 (887020 e0, PvE) = 752.6, window +-42 (weapon roll and die). The tooltip arithmetic (140% of the weapon damage plus the flat Fire Damage unscaled) would read 601.9: text/DBC divergence recorded as text-align, the server follows the DBC effect order. 823764 (no partial resist), 984954 and 64481 (no spell or melee crit) on the caster; one real Smolder at the dummy 5 yd in front, Riftblade.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502628
+      ],
+      "after_at_least": 710.6,
+      "after_at_most": 794.6
     }
   ],
   "player_observations": [],
