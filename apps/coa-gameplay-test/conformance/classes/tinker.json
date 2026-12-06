@@ -23956,6 +23956,382 @@
       "gate_spell": 805303,
       "force_crit": "spell",
       "observe_source": "805303 Effect[1] aura 237 SPELL_AURA_ABILITY_PERIODIC_CRIT, class mask word 2 32768 = Med Pack 502536 (periodic heal, 6 ticks of 1000 ms over DurationIndex 32 = 6000 ms): with forced spell crits every tick is critical after the learn (6), none before (0)."
+    },
+    {
+      "spell": 573268,
+      "name": "Rocket Launcher 573268 (the rocket hit 500220 deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "Fire a powerful rocket at an enemy that deals ${$m1+0+$RAP*0.35+$spfi*.8} Fire damage.",
+      "hit_spell": 500220,
+      "learn": [
+        573268
+      ],
+      "casts": [
+        [
+          573268,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 30,
+      "minimum_hits": 20,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3500,
+      "dummy_distance": 20,
+      "observe_source": "573268 Rocket Launcher Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE (BasePoints 588, DieSides 48, points per level 5.0) casts 500220 with that value; tooltip ${$m1+0+$RAP*0.35+$spfi*.8}. The script_hit model reads the hit 500220 at the dummy against the tooltip with the measured stats, rolling the 48-sided die of 573268 effect 0 (value_rolls), spell penetration 823764 on the caster, the class tuning 887016 as a known aura.",
+      "value_spell": 573268,
+      "value_effect": 0,
+      "value_rolls": true
+    },
+    {
+      "spell": 803444,
+      "name": "Mechsuit: Combustion 803444 (the Combustion hit 801388 deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "Launch a massive ball of fire at an enemy that also damages nearby enemies, dealing ${$m1+0+$RAP*.2} Fire damage.",
+      "hit_spell": 801388,
+      "learn": [
+        803444
+      ],
+      "casts": [
+        [
+          803444,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 30,
+      "minimum_hits": 20,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ],
+        [
+          801816,
+          100
+        ],
+        [
+          801384,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3500,
+      "dummy_distance": 20,
+      "observe_source": "803444 Effect[0] SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE (BasePoints 333, DieSides 1, points per level 2.0) casts Combustion 801388; tooltip ${$m1+0+$RAP*.2}. The Mechsuit helper 801385 Effect[2] (+9+1 = +10% damage done, $801385s3) is in force in the suit (801384 with Scrap 100), judged through multiplier 1.10; spell penetration 823764 on the caster.",
+      "value_spell": 803444,
+      "value_effect": 0,
+      "value_rolls": true,
+      "multiplier": 1.1,
+      "contract_note": "the Mechsuit 801384 with Scrap 100 puts 801385 Effect[2] (+10% damage done) on the caster"
+    },
+    {
+      "spell": 300636,
+      "name": "Explosive Inventor (the Heavy Spider Bomb explosion 802477 deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "Heavy Spider Bombs move slowly, and deal ${$802477m1+$802477ppl1+$RAP*.55} Fire damage when they reach their target",
+      "hit_spell": 802477,
+      "learn": [
+        300636,
+        802052,
+        500549
+      ],
+      "casts": [
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          802052,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 14000,
+      "dummy_distance": 12,
+      "observe_source": "300636 tooltip ${$802477m1+$802477ppl1+$RAP*.55}: the Spider Bomb Factory 802052 with 300636 also summons a Heavy Spider Bomb (creature 840028) whose explosion is 802477 (Effect[0] BasePoints 1177, per level 1.5). The hits of that creature on the dummy are read against the tooltip with the measured stats.",
+      "multiplier": 1.25,
+      "caster_entry": 840028
+    },
+    {
+      "spell": 500239,
+      "name": "Build: Sentry Turret (the Sentry Shot 706689 deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "dealing ${$706689m1*$<scalingbp>+$AP*0.07} Physical damage.",
+      "hit_spell": 706689,
+      "learn": [
+        500239,
+        500549
+      ],
+      "casts": [
+        [
+          500549,
+          "dummy"
+        ],
+        [
+          500239,
+          "caster"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 4,
+      "minimum_hits": 8,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": false,
+      "settle_ms": 6000,
+      "dummy_distance": 10,
+      "observe_source": "500239 tooltip ${$706689m1*$<scalingbp>+$AP*0.07}: the Sentry Turret (creature 50046) shoots Sentry Shot 706689 (BasePoints 99, die 1) at the dummy.",
+      "multiplier": 1.25,
+      "caster_entry": 50046
+    },
+    {
+      "spell": 802052,
+      "name": "Build: Spider Bomb Factory (the Spider Bomb explosion 801982 deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "that will immediately run towards your target and detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage.",
+      "hit_spell": 801982,
+      "learn": [
+        802052,
+        547209
+      ],
+      "casts": [
+        [
+          802052,
+          "caster"
+        ],
+        [
+          547209,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 12,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 9000,
+      "dummy_distance": 20,
+      "observe_source": "802052 tooltip ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18}: with the factory up a Bomb Toss 547209 summons 3 Spider Bombs (226012) that detonate with 801982 on the target.",
+      "multiplier": 1.25,
+      "caster_entry": 226012
+    },
+    {
+      "spell": 500249,
+      "name": "Hyperblast Barrage (the lesser Sticky Bomb explosion 801009 deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "lesser_hit",
+      "label_suffix": "lesser_hit",
+      "quote": "applying a lesser Sticky Bomb to each target struck that deals ${$504667m1+$504667ppl1+$spfi*.1+$AP*0.5} Fire damage after $504667t2 sec.",
+      "hit_spell": 801009,
+      "learn": [
+        500249
+      ],
+      "casts": [
+        [
+          500249,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 24,
+      "minimum_hits": 16,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 5500,
+      "dummy_distance": 20,
+      "observe_source": "500249 tooltip ${$504667m1+$504667ppl1+$spfi*.1+$AP*0.5}: the barrage applies the lesser Sticky Bomb 504667 (Effect[0] TRIGGER_SPELL_WITH_VALUE BasePoints 270, DieSides 113, per level 12.88; Effect[1] periodic trigger 801009 every 3000 ms); the explosion 801009 at the dummy is read against the tooltip, rolling the 113-sided die of 504667 effect 0.",
+      "value_spell": 504667,
+      "value_effect": 0,
+      "value_rolls": true
+    },
+    {
+      "spell": 547209,
+      "name": "Bomb Toss (the hit follows 0.3 of the ranged attack power)",
+      "kind": "hit_ratio",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "quote": "Lob a bomb at an enemy, dealing ${$m1+0+$RAP*.3+$spfi*.5} Fire damage",
+      "observe_spell": 547209,
+      "cast_power": 1740,
+      "learn": [
+        547209
+      ],
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected": 0.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            3
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.3,
+        "source": "tooltip ${$m1+0+$RAP*.3+$spfi*.5} of 547209: 0.3 of the ranged attack power, QA Test 10031 at 1000 and 3000.",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "tooltip ${$m1+0+$RAP*.3+$spfi*.5} of 547209: 0.3 of the ranged attack power, QA Test 10031 at 1000 and 3000.",
+      "dummy_distance": 20
+    },
+    {
+      "spell": 547209,
+      "name": "Bomb Toss (the hit follows 0.5 of the Fire spell power)",
+      "kind": "hit_ratio",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "quote": "Lob a bomb at an enemy, dealing ${$m1+0+$RAP*.3+$spfi*.5} Fire damage",
+      "observe_spell": 547209,
+      "cast_power": 1740,
+      "learn": [
+        547209
+      ],
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected": 0.5,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            3
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "coefficient": 0.5,
+        "source": "tooltip ${$m1+0+$RAP*.3+$spfi*.5} of 547209: 0.5 of the Fire spell power, QA Test 10030 at 1000 and 3000.",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "tooltip ${$m1+0+$RAP*.3+$spfi*.5} of 547209: 0.5 of the Fire spell power, QA Test 10030 at 1000 and 3000.",
+      "dummy_distance": 20
+    },
+    {
+      "spell": 806627,
+      "kind": "metric_delta",
+      "variant": "shield_absorb",
+      "label_suffix": "shield_absorb",
+      "name": "Scrapshielding (the shield absorbs the tooltip amount of a real strike)",
+      "quote": "Your critical strikes now grant you a shield that absorbs ${$806628m1+$806628ppl1+$AP*.15+$SP*.6} damage.",
+      "trigger_spell": 500549,
+      "gate_spell": 806627,
+      "learn": [
+        500549
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "force_crit": "ranged",
+      "measure_actor": "caster",
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 2800,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 221.25,
+      "tolerance": 2.5,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "806627 Scrapshielding tooltip ${$806628m1+$806628ppl1+$AP*.15+$SP*.6}: the critical Scrap Shot grants the absorb 806628 (Effect[0] BasePoints 11, DieSides 4: 12..15, per level 5.0 x (60 - 27) = 165, SpellLevel 27) plus 0.15 x the attack power 285 (42.75) plus 0.6 x the spell power 0: 219.75..222.75, mean 221.25. A Light of the Naaru 41394 strike of 1100 exact Holy damage at the caster after the crit is absorbed up to the shield; the read is that absorbed amount (spell_absorb_total), 0 in the phase without the passive."
     }
   ],
   "player_observations": [],
