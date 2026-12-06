@@ -11053,6 +11053,58 @@
         "increments": true,
         "zero_base_before": true
       }
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707463,
+      "name": "Rift Clones (a clone explosion deals the DBC value plus 0.195 attack power)",
+      "variant": "clone_explosion",
+      "label_suffix": "clone_explosion",
+      "quote": "Rift Clones periodically explode dealing ${$707465m1+$707465ppl1+$AP*.195} Arcane damage to all enemies within 5 yds of them.",
+      "trigger_spell": 500671,
+      "gate_spell": 707463,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 707466,
+        "target": "dummy",
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 707466,
+          "target": "dummy",
+          "critical": false
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 198.2,
+      "after_at_least": 195.0,
+      "after_at_most": 199.5,
+      "wait_ms": 1700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "707463 Rift Clones: Phase Out 500671 summons 10 clones (707464 Effect[0] base 9 + 1, entry 840004) that run in a random direction; each carries 707465 whose Effect[0] aura 23 triggers the explosion 707466 every 999 ms (SCHOOL_DAMAGE, school mask 64 Arcane, EffectBasePoints 59 + 1 = 60, EffectRealPointsPerLevel 2.0 above BaseLevel 24, radius 5 yd). The tooltip's $707465m1 names an aura effect, the number is the explosion's: at level 60 60 + 36 x 2 = 132, plus 0.195 x attack power 239 = 46.6 (AscensionRunemasterRiftClones.cpp scales it by the owner's attack power): 178.6, times 1.11 for the class tuning aura 887020 effect 0 (+11% against a creature, credited to the Runemaster) = 198.2; the server integer steps (132 + 46 = 178 x 1.11) read 197.6, judged in [195, 199.5]. p38 read 197 in both runs against a first expectation of 178.6 without the tuning factor. Read: the landed non-critical damage of 707466 on the dummy 5 yd from the caster 1700 ms after Phase Out, divided by the number of those hits (credited to the caster, W6), 0 without 707463 (no clone). Spell penetration 823764 and crit off 984954 on the caster."
     }
   ],
   "player_observations": [],
