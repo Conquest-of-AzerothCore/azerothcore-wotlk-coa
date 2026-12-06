@@ -2035,6 +2035,21 @@
       "observe_source": "572888 CastTime 2000 ms (SpellCastTimes 5), no movement interrupt flag: the cast set while the caster moves forward (set_moving) must complete (Scrap +10 read 2500 ms after), not be refused or interrupted."
     },
     {
+      "spell": 572888,
+      "name": "Makeshift Dynamite (2 charges, 8 sec recharge, Auto Shot unlearned)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 8 sec recharge",
+      "max_charges": 2,
+      "charge_at_cast_end": true,
+      "recharge_ms": 8000,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "unlearn": [
+        75
+      ],
+      "observe_source": "572888 Description[enUS] '2 Charges, 8 sec recharge'; SpellCharges 572888 -> SpellChargesCategory 323 MaxCharges 2, RecoveryTime 8000 ms (server DBC set 4e4ed9ba); CastingTimeIndex 5 = 2000 ms. Auto Shot 75 is unlearned after the learn (AscensionAutoShotHaste.cpp:17-28 removes its +33% ranged attack speed on forget), so the cast lasts the DBC 2000 ms and charge_at_cast_end brackets the recharge at 8000 ms +-5% after the first cast ends (lot N/N3 measured the hasted cast with Auto Shot known)."
+    },
+    {
       "spell": 500242,
       "name": "Build: Scrapmaw (until dismissed)",
       "kind": "metric_delta",
