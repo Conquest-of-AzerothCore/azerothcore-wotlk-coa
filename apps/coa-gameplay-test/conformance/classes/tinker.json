@@ -21335,8 +21335,8 @@
         ]
       ],
       "expected": 5,
-      "wait_ms": 4000,
-      "observe_source": "653247 StackAmount 5 ($653247u), DurationIndex 28 = 5000 ms, no refresh on later applications: after the first Auto Shot (augmentation on the gun) the mark is set to 4 stacks (after_trigger_auras), the next Auto Shots add up to 5 and no more (4+2 = 6 capped), and 4 in the control phase without the augmentation.",
+      "wait_ms": 3300,
+      "observe_source": "653247 StackAmount 5 ($653247u), DurationIndex 28 = 5000 ms, no refresh on later applications: after the first Auto Shot (augmentation on the gun) the mark is set to 4 stacks (after_trigger_auras), the next Auto Shots add up to 5 and no more (4+2 = 6 capped), and 4 in the control phase without the augmentation. Read 3300 ms after the setup: the mark of the Auto Shot left firing from the first phase lands at a shifting time and the fixture keeps its 5000 ms duration, so a read at 4000 ms came within 70 ms of its expiry (a read at 4100 ms measured 0); 3300 ms still holds two applications after the fixture (4+2 = 6 capped) and leaves at least 480 ms of mark.",
       "after_trigger_auras": [
         [
           653247,
