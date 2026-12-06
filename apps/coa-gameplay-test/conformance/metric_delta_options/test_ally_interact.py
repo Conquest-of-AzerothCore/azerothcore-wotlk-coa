@@ -381,5 +381,108 @@ class StateReadTests(unittest.TestCase):
                 self.assertEqual(verdict.status, status, verdict.explanation)
 
 
+BATTERY_MANA = {
+    'spell': 805308, 'name': 'Battery Recharge Station (the charge restores 15% of the ally\'s maximum mana)',
+    'kind': 'metric_delta', 'variant': 'battery_mana', 'label_suffix': 'battery_mana',
+    'quote': 'and mana, and $570715s2% maximum Rage, Energy, Focus, and Runic Power.', 'trigger_spell': 805308,
+    'target': 'caster', 'cast_in_before': True, 'measure_actor': 'ally', 'metric': 'power', 'fields': {'power': 0},
+    'ratio_to_metric': {'metric': 'max_power', 'fields': {'power': 0}}, 'before_expected': 0, 'expected': 0.15,
+    'tolerance': 0.001, 'wait_ms': 1000, 'expire_ms': 500, 'disable_regeneration': True,
+    'ally_arm': {'allies': 1, 'ally_class': 13, 'ally_power': [[0, 0]]}, 'ally_offsets': {'ally': 3},
+    'ally_interact': {'entry': 506051, 'aura': 570716}, 'observe_source': 'Recharge 570715 Effect[0] 15% of mana'}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PowerReadTests(unittest.TestCase):
+    def test_the_allys_power_is_emptied_before_each_trigger_and_read_after_the_interaction(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(28), BATTERY_MANA)
+        steps = run.validate(scenario)['steps']
+        emptied = [index for index, step in enumerate(steps) if step == {
+            'action': 'set_power', 'actor': 'ally', 'power': 0, 'value': 0}]
+        triggers = [index for index, step in enumerate(steps) if step['action'] == 'cast'
+                    and step.get('spell') == 805308]
+        gossips = [index for index, step in enumerate(steps) if step['action'] == 'gossip_hello']
+        self.assertEqual(len(emptied), 2)
+        self.assertTrue(emptied[0] < triggers[0] < gossips[0] < emptied[1] < triggers[1] < gossips[1])
+        read = next(step for step in steps if step.get('label') == expectation.model['after_label'])
+        self.assertEqual((read['actor'], read['metric'], read['power']), ('ally', 'power', 0))
+        ally = next(player for player in scenario['players'] if player['id'] == 'ally')
+        self.assertEqual((ally['class'], ally['allow_regeneration']), (13, False))
+        self.assertIn('set to 0 ahead of the trigger and not regenerated', scenario['contract'])
+
+    def test_a_power_read_needs_the_emptied_power_and_no_regeneration(self):
+        for changes in ({'disable_regeneration': False}, {'ally_arm': {'allies': 1, 'ally_class': 13}},
+                        {'ally_arm': {'allies': 1, 'ally_class': 13, 'ally_power': [[1, 0]]}},
+                        {'fields': {'power': 9}}, {'fields': {}}, {'fields': {'power': 0, 'spell': 1}}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), changed(BATTERY_MANA, **changes))
+
+    def test_fifteen_percent_only_when_grouped_passes_and_its_mutants_alert(self):
+        _, [expectation] = behaviour_scenario(load_class_file(28), BATTERY_MANA)
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        bases = expectation.model['ratio_to_metric']['bases']
+        for restored, status in (((0, 385), 'ok'), ((0, 256), 'alert'), ((385, 385), 'alert'), ((0, 1283), 'alert')):
+            values = {before: float(restored[0]), after: float(restored[1]), bases[before]: 2567.0,
+                      bases[after]: 2567.0}
+            with self.subTest(restored=restored):
+                verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+                self.assertEqual(verdict.status, status, verdict.explanation)
+
+
+SEATED_STRIKE = {
+    'spell': 504680, 'name': 'Battle Turret X-13 (a seated ally is struck)', 'kind': 'metric_delta',
+    'variant': 'seated_strike', 'label_suffix': 'seated_strike', 'quote': "the turret's health pool for the duration",
+    'trigger_spell': 504680, 'target': 'caster', 'cast_in_before': True, 'measure_actor': 'ally', 'metric': 'health',
+    'fields': {}, 'before_expected': 9100, 'expected': 10000, 'tolerance': 200, 'wait_ms': 1000, 'expire_ms': 500,
+    'strike': {'spell': 32247, 'health': 10000, 'max_health': 10000, 'count': 1, 'wait_ms': 500,
+               'after_trigger_ms': 3000},
+    'ally_arm': {'allies': 1, 'ally_strikes': True}, 'ally_offsets': {'ally': 3},
+    'ally_interact': {'entry': 457772, 'vehicle': True, 'strike_seated': True}, 'observe_source': 'seated strike'}
+
+
+class SeatedStrikeParseTests(unittest.TestCase):
+    def test_strike_seated_is_true_with_the_vehicle_form_only(self):
+        self.assertTrue(ally_interact.parse({'entry': 457772, 'vehicle': True, 'strike_seated': True}).strike_seated)
+        self.assertFalse(ally_interact.parse({'entry': 457772, 'vehicle': True}).strike_seated)
+        for raw in ({'entry': 457772, 'vehicle': True, 'strike_seated': 1},
+                    {'entry': 457772, 'aura': 5, 'strike_seated': True}, {'entry': 457772, 'strike_seated': True}):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                ally_interact.parse(raw)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SeatedStrikeTests(unittest.TestCase):
+    def test_the_ally_strikes_land_after_each_interaction_once_per_phase(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(28), SEATED_STRIKE)
+        steps = run.validate(scenario)['steps']
+        gossips = [index for index, step in enumerate(steps) if step['action'] == 'gossip_hello']
+        strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast'
+                   and step.get('actor') == 'striker' and step.get('target') == 'ally']
+        self.assertEqual(len(strikes), 2)
+        self.assertTrue(gossips[0] < strikes[0] < gossips[1] < strikes[1])
+        self.assertEqual(steps[gossips[1] + 1], {'action': 'wait', 'label': ally_interact.SEAT_LABEL,
+                                                 'ms': ally_interact.SETTLE_MS})
+        self.assertEqual(expectation.model[ally_interact.NAME],
+                         {'vehicle': 457772, 'control': 'ungrouped', 'strike_seated': True})
+        self.assertEqual(steps[strikes[1] - 1]['action'], 'set_health')
+        self.assertIn('they reach it seated in 457772', scenario['contract'])
+
+    def test_a_seated_strike_needs_ally_strikes_and_reads_the_allys_health(self):
+        for changes in ({'ally_arm': {'allies': 1}}, {'metric': 'vehicle_base_entry'},
+                        {'metric': 'health', 'fields': {'spell': 1}}, {'cast_in_before': False}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), changed(SEATED_STRIKE, **changes))
+
+    def test_the_seated_ally_keeping_its_health_passes_and_a_struck_seated_ally_alerts(self):
+        _, [expectation] = behaviour_scenario(load_class_file(28), SEATED_STRIKE)
+        before, after = expectation.model['before_label'], expectation.model['after_label']
+        landed = {f'{before} ally_arm strike ally start': 0.0, f'{before} ally_arm strike ally end': 1.0,
+                  f'{after} ally_arm strike ally start': 1.0, f'{after} ally_arm strike ally end': 2.0}
+        for values, status in (({before: 9075.0, after: 10000.0}, 'ok'), ({before: 9075.0, after: 9047.0}, 'alert')):
+            with self.subTest(values=values):
+                verdict = judge_behaviour(base_verdict(expectation), FakeRun({**landed, **values}), expectation)
+                self.assertEqual(verdict.status, status, verdict.explanation)
+
+
 if __name__ == '__main__':
     unittest.main()
