@@ -14148,6 +14148,436 @@
       "force_crit": "ranged",
       "dummy_distance": 20,
       "observe_source": "Scrapshielding 806627: the Check case is (damage || healing) && critical && Chance(player,806627,10000) (AscensionTinkerEvents.cpp:134): ProcChance 100 and a 10000 ms timer; the Proc case casts Scrapshield 806628 on the caster (AscensionTinkerEvents.cpp:200). Three Scrap Shots 500549 forced to crit (ranged_crit_rating) at a dummy 20 yd away (Scrap Shot is refused TOO_CLOSE at 5 yd), 5000 ms then 5500 ms apart; the 806628 casts read +0 then +1."
+    },
+    {
+      "spell": 803074,
+      "name": "Gazlowe's Wisdom (the Shrapnel Mine lasts 60 sec)",
+      "kind": "metric_delta",
+      "variant": "mine_lasts",
+      "label_suffix": "mine_lasts",
+      "quote": "The mine lasts $d.",
+      "trigger_spell": 706647,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50600
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 54000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 12000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          52800,
+          58800
+        ],
+        "expired": [
+          64800,
+          70800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "706647 DurationIndex 3 = 60000 ms (SpellDuration.dbc, $d of the mine text); Effect[1] summons the mine entry 50600: one mine owned at 54 s and none at 66 s; uncast control 0.",
+      "cast_power": 1740
+    },
+    {
+      "spell": 504060,
+      "name": "Basic Intuition (the aura lasts 10 sec)",
+      "kind": "metric_delta",
+      "variant": "intuition_lasts",
+      "label_suffix": "intuition_lasts",
+      "quote": "For $d, your Build spells cost no mana, and their cast time is removed.",
+      "trigger_spell": 504060,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 504060
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8800,
+          9800
+        ],
+        "expired": [
+          10800,
+          11800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "504060 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $d): the caster carries aura 504060 at 9 s (game time inside [8800, 9800]) and not at 11 s (inside [10800, 11800]); uncast control 0."
+    },
+    {
+      "spell": 510176,
+      "name": "Strength Bionics (lasts 10 min)",
+      "kind": "metric_delta",
+      "variant": "strength_lasts",
+      "label_suffix": "strength_lasts",
+      "quote": "Lasts $d.",
+      "trigger_spell": 510176,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 510176
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 540000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 120000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          528000,
+          588000
+        ],
+        "expired": [
+          648000,
+          708000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "510176 DurationIndex 6 = 600000 ms (SpellDuration.dbc, $d): cast on the caster (TARGET_UNIT_TARGET_RAID), present at 540 s and gone at 660 s; uncast control 0."
+    },
+    {
+      "spell": 541493,
+      "name": "Arcane Bionics (lasts 5 min)",
+      "kind": "metric_delta",
+      "variant": "arcane_lasts",
+      "label_suffix": "arcane_lasts",
+      "quote": "Lasts $d.",
+      "trigger_spell": 541493,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 541493
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 270000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 60000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          264000,
+          294000
+        ],
+        "expired": [
+          324000,
+          354000
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "541493 DurationIndex 5 = 300000 ms (SpellDuration.dbc, $d): cast on the caster (TARGET_UNIT_TARGET_RAID), present at 270 s and gone at 330 s; uncast control 0."
+    },
+    {
+      "spell": 805305,
+      "name": "Combat Symbiosis (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "symbiosis_lasts",
+      "label_suffix": "symbiosis_lasts",
+      "quote": "Lasts for $d,",
+      "trigger_spell": 805305,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 805305,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 13500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13200,
+          14700
+        ],
+        "expired": [
+          16200,
+          17700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "805305 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $d): the ally carries the caster-owned aura at 13.5 s and not at 16.5 s; the ally never attacks so no charge is spent; uncast control 0.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_power": 1740
+    },
+    {
+      "spell": 806224,
+      "name": "Kinetic Shield (lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "shield_lasts",
+      "label_suffix": "shield_lasts",
+      "quote": "Create magnetic shields of kinetic energy on an ally target for $d,",
+      "trigger_spell": 806224,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 806224,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7040,
+          7840
+        ],
+        "expired": [
+          8640,
+          9440
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "806224 DurationIndex 31 = 8000 ms (SpellDuration.dbc, $d): the ally carries the aura at 7.2 s and not at 8.8 s; uncast control 0.",
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_power": 1740
+    },
+    {
+      "spell": 675204,
+      "name": "Anti-Cloaking Device (the revealing area lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "cloak_lasts",
+      "label_suffix": "cloak_lasts",
+      "quote": "Lasts $d.",
+      "trigger_spell": 675204,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 675204
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 13500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13200,
+          14700
+        ],
+        "expired": [
+          16200,
+          17700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "675204 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $d): Effect[0] and [1] are persistent area auras of radius 10 (SpellRadius 13) at the target location; the dummy five yards ahead, inside the area, carries the area aura 675204 at 13.5 s and not at 16.5 s; uncast control 0.",
+      "dummy_distance": 5,
+      "cast_power": 1740
+    },
+    {
+      "spell": 806157,
+      "name": "Freeze Ray (the root lasts 40 sec on a creature)",
+      "kind": "metric_delta",
+      "variant": "ray_lasts",
+      "label_suffix": "ray_lasts",
+      "quote": "Fire an icy ray at all enemies in a line, Freezing them in place for $806160d (8 sec vs players).",
+      "trigger_spell": 806157,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 806160
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 36000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 8000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          35200,
+          39200
+        ],
+        "expired": [
+          43200,
+          47200
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "806160 DurationIndex 64 = 40000 ms (SpellDuration.dbc, $806160d; 8 sec vs players is the PvP value, the test dummy is a creature): the dummy ten yards ahead carries the root 806160 at 36 s and not at 44 s; uncast control 0.",
+      "dummy_distance": 10,
+      "cast_power": 1740
+    },
+    {
+      "spell": 503569,
+      "name": "Engine Augmentation (lasts 8 sec after activating the Mechsuit)",
+      "kind": "metric_delta",
+      "variant": "engine_lasts",
+      "label_suffix": "engine_lasts",
+      "quote": "For $504749d after activating your Mechsuit,",
+      "trigger_spell": 801384,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 504749
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "expiry_wait_ms": 1600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7040,
+          7840
+        ],
+        "expired": [
+          8640,
+          9440
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "504749 DurationIndex 31 = 8000 ms (SpellDuration.dbc, $504749d): Engine Augmentation 503569 proc-triggers 504749 on the caster when the Mechsuit 801384 is activated; present at 7.2 s and gone at 9.6 s; uncast control 0, Scrap held at 100 so the suit stays on through the reads.",
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          0,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 707271,
+      "name": "Bombastic (the free Bomb Toss window lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "bombastic_lasts",
+      "label_suffix": "bombastic_lasts",
+      "quote": "Casting Build: Spider Bomb now resets the cooldown of Bomb Toss and causes your next Bomb Toss within $707272d to trigger no cooldown, global cooldown, or cost.",
+      "trigger_spell": 500535,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 707272
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 13500,
+      "expire_ms": 500,
+      "expiry_wait_ms": 3000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          13200,
+          14700
+        ],
+        "expired": [
+          16200,
+          17700
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "707272 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $707272d): Bombastic 707271 proc-triggers 707272 on the caster when Build: Spider Bomb 500535 is cast; present at 13.5 s and gone at 16.5 s; uncast control 0.",
+      "dummy_distance": 20,
+      "cast_power": 1740
+    },
+    {
+      "spell": 706647,
+      "name": "Gazlowe's Wisdom (the Shrapnel Mine lasts 60 sec)",
+      "kind": "metric_delta",
+      "variant": "mine_lasts",
+      "label_suffix": "mine_lasts",
+      "quote": "The mine lasts $d.",
+      "trigger_spell": 706647,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50600
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 54000,
+      "expire_ms": 500,
+      "expiry_wait_ms": 12000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          52800,
+          58800
+        ],
+        "expired": [
+          64800,
+          70800
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "706647 DurationIndex 3 = 60000 ms (SpellDuration.dbc, $d of the mine text); Effect[1] summons the mine entry 50600: one mine owned at 54 s and none at 66 s; uncast control 0.",
+      "cast_power": 1740,
+      "gate_spell": 803074
     }
   ],
   "player_observations": [],
