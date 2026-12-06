@@ -24332,6 +24332,1297 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "806627 Scrapshielding tooltip ${$806628m1+$806628ppl1+$AP*.15+$SP*.6}: the critical Scrap Shot grants the absorb 806628 (Effect[0] BasePoints 11, DieSides 4: 12..15, per level 5.0 x (60 - 27) = 165, SpellLevel 27) plus 0.15 x the attack power 285 (42.75) plus 0.6 x the spell power 0: 219.75..222.75, mean 221.25. A Light of the Naaru 41394 strike of 1100 exact Holy damage at the caster after the crit is absorbed up to the shield; the read is that absorbed amount (spell_absorb_total), 0 in the phase without the passive."
+    },
+    {
+      "spell": 807635,
+      "name": "Regeneration Enhancement (20% of base mana refunded on entering the Mechsuit)",
+      "variant": "refund_enter",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 500,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_power": [
+        0,
+        500,
+        500
+      ],
+      "phase_power_in_uncast_before": true,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 500,
+      "expected": 413,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "504811 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 19 + 1 = 20 ($504811s1; Spell.dbc 4e4ed9ba) of base mana 1740 (class file base_mana) = 348 on entering the Mechsuit. Mana set to 500, regeneration off, Build: Mechsuit costs 25% of base mana (ManaCostPercentage 25 = 435): 500 - 435 + 348 = 413 read 500 ms after the cast; the uncast before phase reads 500.",
+      "quote": "When you enter your Mechsuit, it now refunds $504811s1% of your base mana,",
+      "kind": "metric_delta",
+      "label_suffix": "refund_enter"
+    },
+    {
+      "spell": 560735,
+      "name": "Technician 560735 (spell pushback reduced by 35%)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "cast_spell": 500549,
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "reducer_spell": 560735,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          1819,
+          1859
+        ],
+        [
+          2319,
+          2359
+        ],
+        [
+          1819,
+          1859
+        ],
+        [
+          2144,
+          2184
+        ]
+      ],
+      "expected_pct": 35,
+      "repeats": 10,
+      "observe_source": "560735 Effect[0] aura 149 SPELL_AURA_REDUCE_PUSHBACK BasePoints 34 + 1 = 35 ($s1; Spell.dbc 4e4ed9ba); stock pushback (Spell::Delayed) delays a cast by 500 ms per damaging hit less the REDUCE_PUSHBACK percent. Scrap Shot 500549 (2500 ms base cast, 1879 ms with the 33% ranged haste of Auto Shot 75: base_cast_ms of the Aftermath and Hasty Tech entries) at the dummy: unhit, hit once by the passive striker Light of the Naaru 41394 1000 ms into the cast, then the passive learned and the unhit and hit cast again; windows [unhit, hit, reduced unhit, reduced hit] 60 ms before the cast ends at 1879, 2379, 1879 and 1879 + 500 x 0.65 ms; reduction judged in the G-19 band around 35.",
+      "quote": "Reduces spell pushback suffered from damaging attacks by $s1%"
+    },
+    {
+      "spell": 561341,
+      "name": "Technician 561341 (spell pushback reduced by 70%)",
+      "kind": "pushback_reduction",
+      "label_suffix": "pushback_game_time",
+      "cast_spell": 500549,
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "reducer_spell": 561341,
+      "reducer_learn": true,
+      "reducer_wait_ms": 500,
+      "strike_spell": 41394,
+      "strike_at_ms": 1000,
+      "windows": [
+        [
+          1819,
+          1859
+        ],
+        [
+          2319,
+          2359
+        ],
+        [
+          1819,
+          1859
+        ],
+        [
+          1969,
+          2009
+        ]
+      ],
+      "expected_pct": 70,
+      "repeats": 10,
+      "observe_source": "561341 Effect[0] aura 149 SPELL_AURA_REDUCE_PUSHBACK BasePoints 69 + 1 = 70 ($s1; Spell.dbc 4e4ed9ba); stock pushback (Spell::Delayed) delays a cast by 500 ms per damaging hit less the REDUCE_PUSHBACK percent. Scrap Shot 500549 (2500 ms base cast, 1879 ms with the 33% ranged haste of Auto Shot 75: base_cast_ms of the Aftermath and Hasty Tech entries) at the dummy: unhit, hit once by the passive striker Light of the Naaru 41394 1000 ms into the cast, then the passive learned and the unhit and hit cast again; windows [unhit, hit, reduced unhit, reduced hit] 60 ms before the cast ends at 1879, 2379, 1879 and 1879 + 500 x 0.30 ms; reduction judged in the G-19 band around 70.",
+      "quote": "Reduces spell pushback suffered from damaging attacks by $s1%"
+    },
+    {
+      "spell": 705827,
+      "name": "Mechanosoldier (Kinetic Shield lasts 2 sec longer: 8 s to 10 s)",
+      "variant": "shield_duration",
+      "trigger_spell": 806224,
+      "gate_spell": 705827,
+      "learn": [
+        806224
+      ],
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 806224,
+        "caster": "caster"
+      },
+      "before_expected": 8000,
+      "expected": 10000,
+      "tolerance": 700,
+      "wait_ms": 300,
+      "cast_power": 1740,
+      "expire_ms": 10500,
+      "void_on_cast_failure": true,
+      "observe_source": "705827 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 1999 + 1 = 2000 ms ($/1000;s2 = 2 sec), class mask word 2 = 1024 = Kinetic Shield 806224 (DurationIndex 31 = 8000 ms; Spell.dbc 4e4ed9ba). aura_duration_ms of 806224 on the caster 300 ms after a real cast, without (8000) and with 705827 learned (10000), tolerance 700 for the time elapsed since the cast.",
+      "quote": "and its duration by $/1000;s2 sec.",
+      "kind": "metric_delta",
+      "label_suffix": "shield_duration"
+    },
+    {
+      "spell": 505230,
+      "name": "Macro Designer (Med Pack lasts 3 sec longer: 6 s to 9 s)",
+      "variant": "medpack_plus3",
+      "trigger_spell": 502536,
+      "gate_spell": 505230,
+      "learn": [
+        502536
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 502536,
+        "caster": "caster"
+      },
+      "before_expected": 6000,
+      "expected": 9000,
+      "tolerance": 700,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 60500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "505230 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_DURATION (misc 1) BasePoints 2999 + 1 = 3000 ms ($/1000;s2 = 3 sec), class mask word 2 = 32768 = Med Pack (maskscan; Med Pack 502536 DurationIndex 32 = 6000 ms; Spell.dbc 4e4ed9ba). aura_duration_ms of the Med Pack aura on the ally 500 ms after a real cast, without (6000) and with 505230 learned (9000), tolerance 700 for the time elapsed since the cast.",
+      "quote": "and Med Pack by $/1000;s2 sec.",
+      "kind": "metric_delta",
+      "label_suffix": "medpack_plus3"
+    },
+    {
+      "trigger_spell": 801809,
+      "gate_spell": 560734,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 560734,
+      "name": "Electromagnetic Resistors (Nanobots grant a 30% chance to resist movement impairing effects)",
+      "variant": "resist_amount",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 560736,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 30,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "observe_source": "560736 Effect[0] aura 117 SPELL_AURA_MOD_MECHANIC_RESISTANCE MiscValue 11 (snare), BasePoints 29 + 1 = 30 ($560736s1; Spell.dbc 4e4ed9ba), cast by AscensionTinkerAbilities.cpp:264-266 on the target of Nanobots 801809 when 560734 is known: aura_amount of 560736 effect 0 on the ally 1000 ms after a real Nanobots cast, 0 without the talent (control) and 30 with it.",
+      "quote": "Nanobots now grant a $560736s1% chance to resist movement impairing effects for $560736d.",
+      "kind": "metric_delta",
+      "label_suffix": "resist_amount"
+    },
+    {
+      "trigger_spell": 801809,
+      "gate_spell": 560734,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 560734,
+      "name": "Electromagnetic Resistors (the resistance lasts 15 sec)",
+      "variant": "resist_lasts",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 560736
+      },
+      "before_expected": 0,
+      "expected": 15000,
+      "tolerance": 1500,
+      "wait_ms": 1000,
+      "observe_source": "560736 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $560736d; Spell.dbc 4e4ed9ba): aura_duration_ms of 560736 on the ally 500 ms after a real Nanobots 801809 cast, 0 without the talent (control) and 15000 with it, tolerance 1500 for the time elapsed since the cast (the aura lands about 1 s after the Nanobots cast; measured 13994 ms 1000 ms after it).",
+      "quote": "Nanobots now grant a $560736s1% chance to resist movement impairing effects for $560736d.",
+      "kind": "metric_delta",
+      "label_suffix": "resist_lasts"
+    },
+    {
+      "trigger_spell": 807291,
+      "gate_spell": 681003,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "spell": 681003,
+      "name": "Mechanical Extender (a Mechsuit ability adds 3% Overload chance)",
+      "variant": "extender_amount",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 681002,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 600,
+      "observe_source": "681002 Effect[0] aura 107 ADD_FLAT_MODIFIER MiscValue 18, BasePoints 2 + 1 = 3 ($681002s1; Spell.dbc 4e4ed9ba) applied once by one Mechsuit ability once 681003 is learned: aura_amount of 681002 effect 0 on the caster 600 ms after Laser Beam 807291 in the suit, 0 without a cast (control) and 3 after it (one stack).",
+      "quote": "Casting Scrap Shot and Mechsuit abilities now increases the chance to trigger Overload by $681002s1% for $681002d,",
+      "kind": "metric_delta",
+      "label_suffix": "extender_amount"
+    },
+    {
+      "trigger_spell": 807291,
+      "gate_spell": 681003,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "spell": 681003,
+      "name": "Mechanical Extender (the Overload bonus lasts 10 sec)",
+      "variant": "extender_lasts",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 681002,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10000,
+      "tolerance": 900,
+      "wait_ms": 600,
+      "observe_source": "681002 DurationIndex 1 = 10000 ms (SpellDuration.dbc, $681002d; Spell.dbc 4e4ed9ba): aura_duration_ms of 681002 on the caster 600 ms after Laser Beam 807291 in the suit, 0 without a cast (control) and about 10000 after it, tolerance 900 for the time elapsed since the application.",
+      "quote": "Casting Scrap Shot and Mechsuit abilities now increases the chance to trigger Overload by $681002s1% for $681002d,",
+      "kind": "metric_delta",
+      "label_suffix": "extender_lasts"
+    },
+    {
+      "trigger_spell": 572888,
+      "gate_spell": 681001,
+      "learn": [
+        572888,
+        504523
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681306,
+          14,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 5500,
+      "spell": 681306,
+      "name": "Blazewrought Titan (each stack raises magic penetration by 2)",
+      "variant": "titan_penetration",
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 681306,
+        "effect": 0
+      },
+      "ratio_to_metric": {
+        "metric": "aura_stacks",
+        "fields": {
+          "spell": 681306
+        }
+      },
+      "before_expected": -2,
+      "expected": -2,
+      "tolerance": 0,
+      "observe_source": "681306 Effect[0] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE MiscValue 4, BasePoints -3 + 1 = -2 ($681306s1 = 2; Spell.dbc 4e4ed9ba): the amount of 681306 effect 0 divided by its stacks (14 set before, 15 after the Living Flame ticks of 681001 leave the cap): -2 per stack in both phases.",
+      "quote": "Increases your magic penetration by $s1 for $d,",
+      "kind": "metric_delta",
+      "label_suffix": "titan_penetration"
+    },
+    {
+      "trigger_spell": 572888,
+      "gate_spell": 681001,
+      "learn": [
+        572888,
+        504523
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681306,
+          14,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 5500,
+      "spell": 681306,
+      "name": "Blazewrought Titan (the penetration lasts 15 sec)",
+      "variant": "titan_lasts",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 681306,
+        "caster": "caster"
+      },
+      "before_expected": 9500,
+      "expected": 15000,
+      "tolerance": 2000,
+      "observe_source": "681306 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $681306d; Spell.dbc 4e4ed9ba): aura_duration_ms of 681306 on the caster. Both phases set 14 stacks (full 15000 ms); without the talent learned nothing refreshes it, so 5500 ms later it reads 15000 - 5500 = 9500 (control); with 681001 learned the Living Flame ticks of Makeshift Dynamite 572888 refresh it and it reads about 15000 (13582 measured, the last tick about 1.4 s before the read), 15000 within 2000 ms.",
+      "quote": "Increases your magic penetration by $s1 for $d,",
+      "kind": "metric_delta",
+      "label_suffix": "titan_lasts"
+    },
+    {
+      "spell": 805314,
+      "name": "Rocket Barrage (Tracer Augmentation stacks 5 more times: 5 to 10)",
+      "variant": "tracer_cap",
+      "kind": "metric_delta",
+      "trigger_spell": 801005,
+      "gate_spell": 805314,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005,
+        801005
+      ],
+      "setup_only_after": true,
+      "cast_in_before": false,
+      "setup_wait_ms": 1200,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 6500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801005,
+            67
+          ]
+        ]
+      },
+      "observe_source": "805314 Effect[0] aura 107 ADD_FLAT_MODIFIER misc 31 (SPELLMOD_MAX_STACKS) BasePoints 4 + 1 = 5 ($s1; Spell.dbc 4e4ed9ba) on Tracer Augmentation 653247 (StackAmount 5): with the talent learned, Tracer Augmentation 653245 and 11 real Bomb Toss casts 801005 (10 setup casts and the trigger) leave 10 stacks of 653247 on the dummy (eleven applications, ten kept); the uncast before phase reads 0. A Bomb Toss does not stack the tracer without the talent in this tree (a diagnostic read after 6 casts without it gave 1 stack), so the base cap of 5 has no real source to read.",
+      "quote": "Increases the amount of stacks of Tracer Augmentation by $s1,",
+      "label_suffix": "tracer_cap"
+    },
+    {
+      "learn": [
+        560754
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            5782,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            5782,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ]
+      },
+      "spell": 705811,
+      "name": "Cybernetic Revivification (control: the first Alarm Beacon pulse frees one of two feared allies)",
+      "variant": "additional_ally_one",
+      "gate_spell": 560754,
+      "expected": 1,
+      "observe_source": "560754 Alarm Beacon removes fear, charm and sleep from one ally per pulse (the 560755 aura: MaxAffectedTargets 1, tooltip \"$?s705811[2][1]\"): without 705811 the first pulse frees one of two feared allies: Fear 5782 reads 2 before the cast and 1 after it.",
+      "quote": "In addition, your Alarm Beacon now dispels fear, charm, and sleep effects from $s2 additional ally.",
+      "kind": "metric_delta",
+      "label_suffix": "additional_ally_one"
+    },
+    {
+      "learn": [
+        560754,
+        705811
+      ],
+      "trigger_spell": 560754,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 5782
+      },
+      "before_expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "sum_all_players": true,
+        "ally_auras": [
+          [
+            5782,
+            1,
+            "ally",
+            "ally"
+          ],
+          [
+            5782,
+            1,
+            "ally2",
+            "ally2"
+          ]
+        ]
+      },
+      "spell": 705811,
+      "name": "Cybernetic Revivification (the first Alarm Beacon pulse frees one additional ally)",
+      "variant": "additional_ally_two",
+      "expected": 0,
+      "observe_source": "705811 Effect[1] aura 4 DUMMY MiscValue 17, BasePoints 0 + 1 = 1 ($s2 = 1 additional ally; Spell.dbc 4e4ed9ba): with 705811 learned the first Alarm Beacon pulse frees both feared allies: Fear 5782 reads 2 before the cast and 0 after it.",
+      "quote": "In addition, your Alarm Beacon now dispels fear, charm, and sleep effects from $s2 additional ally.",
+      "kind": "metric_delta",
+      "label_suffix": "additional_ally_two"
+    },
+    {
+      "spell": 803074,
+      "name": "Gazlowe's Wisdom (Sticky Bomb's explosion spawns 2 Shrapnel Mines)",
+      "variant": "mines_spawned",
+      "trigger_spell": 502564,
+      "gate_spell": 803074,
+      "learn": [
+        706647
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "metric": "owned_creature_summon_count",
+      "fields": {
+        "entry": 50600
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "850020 Effect[0] SPELL_EFFECT_SUMMON MiscValue 50600 (Shrapnel Mine), BasePoints 1 + 1 = 2 ($850020s1 = 2; Spell.dbc 4e4ed9ba), cast under the target when the Sticky Bomb 502564 explosion lands with 803074 known (AscensionTinkerAbilities.cpp:415-419): owned_creature_summon_count of entry 50600 6500 ms after Sticky Bomb (5000 ms fuse), 0 without 803074 (control) and 2 with it.",
+      "quote": "You now spawn $850020s1 Shrapnel Mines under your target when Sticky Bomb explodes.",
+      "kind": "metric_delta",
+      "label_suffix": "mines_spawned"
+    },
+    {
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801009,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 502564,
+      "name": "Sticky Bomb (the explosion strikes the target and 4 more enemies: 5 in all)",
+      "variant": "explosion_count",
+      "area_dummies": [
+        18,
+        19,
+        21,
+        22,
+        23,
+        24
+      ],
+      "area_sum": true,
+      "expected": 5,
+      "observe_source": "502564 tooltip: the explosion 801009 (MaxAffectedTargets 5, Spell.dbc 4e4ed9ba) strikes \"the target and 4 enemies within 8 yds\": the primary dummy at 20 yd and six more dummies within 4 yd of it stand inside the 8 yd radius; the dummies read spell_damage_count of 801009 and the sum over the seven reads 5 (up to 5 targets: the target and 4 more), 0 before the cast (control).",
+      "quote": "and 4 enemies within $801009a1 yds of the target.",
+      "kind": "metric_delta",
+      "label_suffix": "explosion_count"
+    },
+    {
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801009,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 6500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "spell": 502564,
+      "name": "Sticky Bomb (the explosion radius is 8 yd: 7.2 yd inside, 10.2 yd outside)",
+      "variant": "explosion_radius",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 20.0,
+            "dy": 7.2,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 20.0,
+            "dy": -10.2,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "expected": 1,
+      "observe_source": "801009 Effect[0] EffectRadiusIndex 14 = SpellRadius 14 RadiusMin 8 yd ($801009a1; Spell.dbc 4e4ed9ba), TargetA 53 TARGET_DEST_TARGET_ENEMY, TargetB 16: the area is searched around the primary target at 20 yd; the edge is 8 yd, plus the 1.275 yd combat reach of the non-player dummy when the caster is player controlled (Spell.cpp:9497-9501, creature_model_info CombatReach 1.275 of entry 36) = 9.275. Placed dummies 7.2 yd (0.9 of 8, inside any model) and 10.2 yd (1.1 of 9.275, outside any model) from the primary: the first is struck, the second is not, the primary is struck once.",
+      "quote": "and 4 enemies within $801009a1 yds of the target.",
+      "kind": "metric_delta",
+      "label_suffix": "explosion_radius"
+    },
+    {
+      "spell": 675204,
+      "name": "Anti-Cloaking Device (reveals enemies within 10 yd of the target location: 9 yd inside, 12.5 yd outside)",
+      "variant": "cloak_radius",
+      "trigger_spell": 675204,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 20.0,
+            "dy": 9.0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 20.0,
+            "dy": -12.5,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 675204
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "675204 Effect[0]/[1] SPELL_EFFECT_PERSISTENT_AREA_AURA (27) aura 41 MiscValue 5 / 6, EffectRadiusIndex 13 = SpellRadius 13 RadiusMin 10 yd ($a1; Spell.dbc 4e4ed9ba), TargetA 28 TARGET_DEST_DYNOBJ_ENEMY, TargetB 16, cast at the dummy 20 yd away: the dummy at the location carries 675204; placed dummies 9 yd (0.9 of 10, inside any model) and 12.5 yd (1.1 of 10 plus the 1.275 yd reach, outside any model) from it: the first carries the aura, the second does not; no cast reads 0 (control).",
+      "quote": "Reveal all stealthed and invisible enemies within $a1 yds at target location.",
+      "kind": "metric_delta",
+      "label_suffix": "cloak_radius"
+    },
+    {
+      "trigger_spell": 804690,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "measure_actor": "ally",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804690,
+      "name": "Parachute Pack (raid members within 15 yd get a Parachute: ally at 14 yd, ally2 at 19.4 yd)",
+      "variant": "parachute_radius",
+      "metric": "aura",
+      "fields": {
+        "spell": 45472
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 45472
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 stands 19.4 yd from the caster, beyond 1.1 x (15 yd + the 2.66 yd caster area leeway of TargetA 56, Spell.cpp:1396-1403) = 19.4 yd; it would carry the Parachute if the radius reached it"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 14,
+            "expected": 14,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 14 yd along x from the shared spawn, dz 0; the caster stays"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 19.4,
+            "expected": 19.4,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 19.4 yd along x from the shared spawn, dz 0; the caster stays"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 14,
+        "ally2": 19.4
+      },
+      "observe_source": "804690 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 45472, EffectRadiusIndex 18 = SpellRadius 18 RadiusMin 15 yd ($a2; Spell.dbc 4e4ed9ba), TargetA 56 TARGET_UNIT_CASTER_AREA_RAID (MaxAffectedTargets 5): the edge is 15 yd plus the caster area leeway (Spell.cpp:1396-1403). The ally at 14 yd carries the Parachute 45472 and the ally at 19.4 yd (1.1 x 17.66) does not; no cast reads 0 (control).",
+      "quote": "Equip party and raid members within $a2 yds with a Parachute for $45472d, automatically deploying and slowing their fall speed.",
+      "kind": "metric_delta",
+      "label_suffix": "parachute_radius"
+    },
+    {
+      "trigger_spell": 804690,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "measure_actor": "ally",
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 804690,
+      "name": "Parachute Pack (the Parachute lasts 60 sec)",
+      "variant": "parachute_lasts",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 45472
+      },
+      "before_expected": 0,
+      "expected": 60000,
+      "tolerance": 1500,
+      "wait_ms": 1000,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5
+      },
+      "observe_source": "45472 DurationIndex 3 = 60000 ms (SpellDuration.dbc, $45472d; Spell.dbc 4e4ed9ba): aura_duration_ms of the Parachute on the ally 5 yd from the caster, 1000 ms after a real Parachute Pack cast: 0 without the cast (control) and about 60000 with it, tolerance 1500 for the time elapsed.",
+      "quote": "Equip party and raid members within $a2 yds with a Parachute for $45472d, automatically deploying and slowing their fall speed.",
+      "kind": "metric_delta",
+      "label_suffix": "parachute_lasts"
+    },
+    {
+      "spell": 805308,
+      "name": "Build: Battery Recharge Station (Depleting Battery on allies within 40 yd: ally at 37.5 yd, ally2 at 46 yd)",
+      "variant": "battery_radius",
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 560774
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 30500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 560774
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 stands 46 yd from the caster and 45-47 yd from the station built 1 yd from it, 15% beyond the 40 yd of 570717 (the Allies() search of the script is Cell::VisitObjects with AnyUnitInObjectRangeCheck, AscensionTinker.cpp:180-191, whose IsWithinDistInMap adds both combat reaches: an ally at 42 yd was struck in run c1); it would carry Depleting Battery if the radius reached it"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 37.5,
+            "expected": 37.5,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 37.5 yd along x from the shared spawn, dz 0; the caster stays"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 46,
+            "expected": 46,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 46 yd along x from the shared spawn, dz 0; the caster stays"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 37.5,
+        "ally2": 46
+      },
+      "observe_source": "570717 Effect[0] SPELL_EFFECT_TRIGGER_SPELL 560774, EffectRadiusIndex 23 = SpellRadius 23 RadiusMin 40 yd ($570717a1; Spell.dbc 4e4ed9ba), TargetA 22 TARGET_SRC_CASTER, TargetB 30 TARGET_UNIT_SRC_AREA_ALLY (MaxAffectedTargets 5): cast by the station summoned by 805308 about 1 yd from the caster (AscensionTinkerSummons.cpp:616); the script casts it with Allies(player, station, Radius(570717)) (AscensionTinkerSummons.cpp:614-617), a 40 yd search that includes the combat reaches of both units (observation: an ally at 42 yd was struck). The ally at 37.5 yd carries Depleting Battery 560774, the ally at 46 yd does not; no station reads 0 (control).",
+      "quote": "Applies Depleting Battery to party and raid members within $570717a1 yds.",
+      "kind": "metric_delta",
+      "label_suffix": "battery_radius"
+    },
+    {
+      "spell": 707832,
+      "name": "Modulator (the Power Module attack power +20%: 232 to 278)",
+      "kind": "effectiveness_delta",
+      "variant": "power_module_ap",
+      "learn": [
+        707688
+      ],
+      "trigger_spell": 707688,
+      "gate_spell": 707832,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 517,
+      "expected": 563,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "707832 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_ALL_EFFECTS (misc 8) BasePoints 19 + 1 = 20 ($s1; Spell.dbc 4e4ed9ba), class mask word 0 = 524288 = the Module spells (maskscan: Power Module 707688 and the other Modules). Power Module 707688 Effect[0] aura 99 MOD_ATTACK_POWER BasePoints 231 + 1 = 232: with the Modulator the amount is 232 x 1.20 = 278.4, truncated 278. The ally reads attack power 285 + 232 = 517 after the first cast (without Modulator) and 285 + 278 = 563 after the same cast again with 707832 learned (the Module aura is refreshed by the second cast).",
+      "quote": "Increases the effectiveness of your Modules by $s1%.",
+      "label_suffix": "power_module_ap"
+    },
+    {
+      "spell": 707115,
+      "name": "Turbo Upgrade! (the Mechsuit armor +100%: 800 to 1600)",
+      "kind": "metric_delta",
+      "variant": "suit_armor_turbo",
+      "trigger_spell": 801384,
+      "gate_spell": 707115,
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1073,
+      "expected": 1873,
+      "tolerance": 1,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "observe_source": "707115 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_ALL_EFFECTS (misc 8) BasePoints 99 + 1 = 100 ($s1; Spell.dbc 4e4ed9ba), class mask word 2 = 131088 = SpellFamilyFlags[2] 16 and 131072 (maskscan: Build: Mechsuit 801384, Mechsuit 801385 and 803329). Mechsuit 801385 Effect[0] aura 22 MOD_RESISTANCE armor: 99 + 1 = 100 + 14 x 50 levels = 800 (the Mechsuit lot L-STA read 273 to 1073): with the +100% the armor gain is 1600: armor 273 + 1600 = 1873, read in the suit before (1073) and after (1873) learning 707115.",
+      "quote": "Increases the effectiveness of your Mechsuit by $s1%.",
+      "label_suffix": "suit_armor_turbo"
+    },
+    {
+      "spell": 572538,
+      "name": "Function Over Form (Aether Augmentation reduces Magic damage taken by 15% instead of 10%)",
+      "kind": "taken_hit",
+      "variant": "aether_more",
+      "judge": "damage_ratio",
+      "expected": 0.9444444,
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            653130
+          ],
+          "opening_casts": [
+            [
+              653130,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            653130,
+            572538
+          ],
+          "opening_casts": [
+            [
+              653130,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        }
+      ],
+      "cast_power": 1740,
+      "observe_source": "572538 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_EFFECT1 (misc 3) BasePoints 49 + 1 = 50 ($s1; Spell.dbc 4e4ed9ba), class mask word 0 = 8 = Aether Augmentation 653232 and 653275. Aether Augmentation 653130 gives the caster 653275 whose Effect[0] is aura 87 MOD_DAMAGE_TAKEN_PCT (school 126, all magic) BasePoints -11 + 1 = -10 (the tooltip $653275s1 = 10): with +50% it is -15. Both arms cast the real Aether Augmentation 653130, the treatment learns 572538 first: Holy damage taken of Light of the Naaru 41394 falls from 90% to 85%, ratio 0.85 / 0.90 = 0.94444.",
+      "quote": "Increases the effectiveness of Aether Augmentation by $s1%.",
+      "label_suffix": "aether_more"
+    },
+    {
+      "spell": 500535,
+      "name": "Build: Spider Bomb (the explosion radius is 8 yd: 5 yd inside, 12 yd outside)",
+      "variant": "bomb_radius",
+      "trigger_spell": 500535,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 20.0,
+            "dy": 5.0,
+            "before_expected": 0,
+            "expected": 1.5,
+            "tolerance": 0.5
+          },
+          {
+            "dx": 20.0,
+            "dy": -12.0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801982,
+        "caster_entry": 226012,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1.5,
+      "tolerance": 0.5,
+      "wait_ms": 9000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "801982 Effect[0] EffectRadiusIndex 14 = SpellRadius 14 RadiusMin 8 yd ($801982a1; Spell.dbc 4e4ed9ba), TargetA 6 TARGET_UNIT_TARGET_ENEMY, TargetB 16: the Spider Bomb 226012 runs to the primary dummy 20 yd away and explodes; the area edge is 8 yd plus at most the 1.275 yd combat reach of the dummy, and the bomb explodes within about 2 yd of the target. Placed dummies 5 yd (inside any model) and 12 yd (beyond 8 + 1.275 + 2) from the primary: the first is struck, the second is not. The explosion damage events of 801982 read 2 per bomb in earlier runs (the redirect_bomb entry notes it as not explained), so a struck dummy is judged as 1.5 within 0.5; the unstruck one as 0.",
+      "quote": "Build a Spider Bomb that will immediately run towards your target and detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage in an $801982a1 yd radius.",
+      "kind": "metric_delta",
+      "label_suffix": "bomb_radius"
+    },
+    {
+      "spell": 500600,
+      "name": "Build: Firepot Drone (the bomb radius is 5 yd: 4 yd inside, 8 yd outside)",
+      "variant": "drone_radius",
+      "trigger_spell": 500600,
+      "target": "dummy",
+      "dummy_distance": 10,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 10.0,
+            "dy": 4.0,
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0
+          },
+          {
+            "dx": 10.0,
+            "dy": -8.0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500601,
+        "caster_entry": 226112,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "observe_source": "500601 Effect[0] EffectRadiusIndex 8 = SpellRadius 8 RadiusMin 5 yd ($500601a1; Spell.dbc 4e4ed9ba), TargetA 87 TARGET_DEST_DEST, TargetB 16 (MaxAffectedTargets 5): the Firepot Drone 226112 flies to the primary dummy 10 yd away and drops the bomb on landing; the area edge is 5 yd plus at most the 1.275 yd reach, and the drone lands within about 2 yd of the target. Placed dummies 4 yd (inside any model) and 8 yd (beyond 5 + 1.275 + 1.5) from the primary: the first is struck, the second is not.",
+      "quote": "Build a Firepot Drone that flies towards your target, dropping a bomb along its path and exploding upon landing, dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage in a $500601a1 yd radius,",
+      "kind": "metric_delta",
+      "label_suffix": "drone_radius"
     }
   ],
   "player_observations": [],
