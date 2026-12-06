@@ -93,6 +93,33 @@ sources: they are not candidates and need no entry; the generator closing check 
 `conformance.py audit-extra --class 32 --strict` then reports `advancement=170 extra=40 excluded=1 stock=6 unchained=0
 unaccounted=0 missing_dbc=0` and exits 0.
 
+## Rank roots without ledger clauses
+
+Twelve `extra_spells` ids carry no clause of their own in the ledger: `534803`, `561237`, `561260`, `707141`, `800732`,
+`801094`, `801106`, `801107`, `802202`, `803748`, `805380`, `807834`. Each is the first spell of a rank chain in
+`AscensionSpellProgressionData.h` (`{32, <root>, <rank>, <level>}`); the class map judges the rank a level 60 character
+holds (`classes.class_spells`, `max_rank`), and the clauses sit on that rank, where the ledger holds 1 to 4 claim
+entries for each:
+
+| root | name | held rank at level 60 | rank level | clauses on the held rank |
+|---|---|---|---|---|
+| `534803` | Palm Sigil: Fire | `534807` | 50 | 4 |
+| `561237` | Etching of the Dextrous | `561240` | 60 | 2 |
+| `561260` | Inscription: Leyline | `561263` | 52 | 3 |
+| `707141` | Runeblade | `573447` | 60 | 3 |
+| `800732` | Primordial Blast | `502827` | 56 | 1 |
+| `801094` | Runic Tattoos: Earth | `803758` | 58 | 2 |
+| `801106` | Runic Tattoos: Fire | `803752` | 60 | 2 |
+| `801107` | Runic Tattoos: Water | `803785` | 48 | 3 |
+| `802202` | Elemental Burst | `502834` | 60 | 1 |
+| `803748` | Runic Tattoos: Arcane | `803762` | 60 | 2 |
+| `805380` | Palm Sigil: Arcane | `807323` | 50 | 4 |
+| `807834` | Runic Tattoos: Frost | `807838` | 58 | 2 |
+
+No root is a gap: a root needs no clause of its own while its held rank carries them. The other 28 `extra_spells` ids
+are their own held rank and carry clauses directly. `560034` Resilient Constitution, the only excluded spell, has no
+ledger clause either, as the Decision section says.
+
 ## Consequences
 
 - `classes/runemaster.json` spans 170 + 40 spells in the generated set; the excluded entry stays out of the ledger.

@@ -16268,6 +16268,369 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "707150 Effect[1] PROC_TRIGGER_SPELL 653261 and Effect[2] 653217 (Spell.dbc); its ProcFlags 4 are cleared (AscensionRunemasterHurricane.cpp:232-233), so the only casts it triggers are ApplyWaterRunes (:56-66), called after each Hurricane strike hit (:193-197, AfterHit), which casts the Effect[1] trigger when Water Engraving 653214 is on the player and the Effect[2] trigger when Ice Engraving 653266 is, passing the 707150 effect as the triggering aura. spell_proc_count of 707150 counts the casts whose triggering aura is 707150 (CoAGameplayTest.cpp ProcCounter, GetTriggeredByAuraSpellInfo), so natural engraving procs (triggered by 653266) are not counted (lot R gap 5). With 653266 set: 0 before 707150 is learned, 5 after it, one per strike of the 5 strikes of Hurricane 645435 ($?s706672[7][5]). Hurricane is cast for real at the dummy."
+    },
+    {
+      "spell": 805381,
+      "name": "Palm Sigil: Frost (the next direct Magic hit slows the enemy by 70%)",
+      "kind": "metric_delta",
+      "variant": "slow",
+      "label_suffix": "slow",
+      "quote": "and slow the enemy's movement speed by $808022s1% for $808022d.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        805381
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 0.342858,
+      "tolerance": 0.002,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "808022 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -71 + DieSides 1 = -70 ($808022s1 = 70), DurationIndex 31. The dummy's run speed rate (1.14286 base): Elemental Burst 502838 at the dummy without the sigil leaves it at the base; after one sigil cast and the Burst hit it reads 1.14286 x 0.30 = 0.342858, read 2800 ms after the Burst cast and well inside the duration."
+    },
+    {
+      "spell": 92152,
+      "name": "Frost Glyph (Elemental Burst grants it) [gain count]",
+      "kind": "metric_delta",
+      "variant": "eb_gain_count",
+      "label_suffix": "eb_gain_count",
+      "quote": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520090
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "The same real non-triggered Elemental Burst cast and fixtures as the eb_grants entry; the metric counts the casts of the Glyph spell 520090 itself (GenerateGlyph casts it once per generator cast), so two gains read 2 where the aura read stays at 1 stack: exactly 1 after the cast, 0 in the control arm (same cast, passive not learned).",
+      "gate_spell": 92152,
+      "phase_auras": [],
+      "tolerance": 0
+    },
+    {
+      "spell": 92152,
+      "name": "Frost Glyph (Primordial Blast grants it) [gain count]",
+      "kind": "metric_delta",
+      "variant": "pb_gain_count",
+      "label_suffix": "pb_gain_count",
+      "quote": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520090
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "The same real non-triggered Primordial Blast cast and fixtures as the pb_grants entry; the metric counts the casts of the Glyph spell 520090 itself (GenerateGlyph casts it once per generator cast), so two gains read 2 where the aura read stays at 1 stack: exactly 1 after the cast, 0 in the control arm (same cast, passive not learned).",
+      "gate_spell": 92152,
+      "tolerance": 0
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Elemental Burst with Frost Glyph up) [gain count]",
+      "kind": "metric_delta",
+      "variant": "eb_gain_count",
+      "label_suffix": "eb_gain_count",
+      "quote": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520091
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "The same real non-triggered Elemental Burst cast and fixtures as the eb_grants entry; the metric counts the casts of the Glyph spell 520091 itself (GenerateGlyph casts it once per generator cast), so two gains read 2 where the aura read stays at 1 stack: exactly 1 after the cast, 0 in the control arm (same cast, passive not learned).",
+      "gate_spell": 705625,
+      "learn": [
+        92152
+      ],
+      "phase_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0
+    },
+    {
+      "spell": 705625,
+      "name": "Flame Glyph (Primordial Blast with Frost Glyph up) [gain count]",
+      "kind": "metric_delta",
+      "variant": "pb_gain_count",
+      "label_suffix": "pb_gain_count",
+      "quote": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520091
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "The same real non-triggered Primordial Blast cast and fixtures as the pb_grants entry; the metric counts the casts of the Glyph spell 520091 itself (GenerateGlyph casts it once per generator cast), so two gains read 2 where the aura read stays at 1 stack: exactly 1 after the cast, 0 in the control arm (same cast, passive not learned).",
+      "gate_spell": 705625,
+      "learn": [
+        92152
+      ],
+      "phase_auras": [
+        [
+          520090,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Elemental Burst with Flame Glyph up) [gain count]",
+      "kind": "metric_delta",
+      "variant": "eb_gain_count",
+      "label_suffix": "eb_gain_count",
+      "quote": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520092
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "The same real non-triggered Elemental Burst cast and fixtures as the eb_grants entry; the metric counts the casts of the Glyph spell 520092 itself (GenerateGlyph casts it once per generator cast), so two gains read 2 where the aura read stays at 1 stack: exactly 1 after the cast, 0 in the control arm (same cast, passive not learned).",
+      "gate_spell": 805727,
+      "learn": [
+        92152,
+        705625
+      ],
+      "phase_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0
+    },
+    {
+      "spell": 805727,
+      "name": "Arcane Glyph (Primordial Blast with Flame Glyph up) [gain count]",
+      "kind": "metric_delta",
+      "variant": "pb_gain_count",
+      "label_suffix": "pb_gain_count",
+      "quote": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
+      "trigger_spell": 800732,
+      "target": "dummy",
+      "weapon_set": "Glyphic",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 520092
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "observe_source": "The same real non-triggered Primordial Blast cast and fixtures as the pb_grants entry; the metric counts the casts of the Glyph spell 520092 itself (GenerateGlyph casts it once per generator cast), so two gains read 2 where the aura read stays at 1 stack: exactly 1 after the cast, 0 in the control arm (same cast, passive not learned).",
+      "gate_spell": 805727,
+      "learn": [
+        92152,
+        705625
+      ],
+      "phase_auras": [
+        [
+          520091,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "tolerance": 0
+    },
+    {
+      "spell": 704139,
+      "name": "Harnessing Leylines (the stacks stop at 10 although twelve ticks have passed)",
+      "kind": "metric_delta",
+      "variant": "cap_stacks",
+      "label_suffix": "cap_stacks",
+      "quote": "You now gain a stack of Harnessed Leylines every $t1 sec for $d.",
+      "trigger_spell": 704139,
+      "target": "caster",
+      "weapon_set": "Glyphic",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804316
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "wait_ms": 11400,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1480,
+      "observe_source": "804316 StackAmount 10 (Harnessed Leylines), one stack at the start and one per second (stack_per_sec_b: 7 at 6900 ms); at 11400 ms after the cast twelve applications have happened and the aura (15000 ms) is still up, so a cap of 10 reads 10, not 12; 0 before the cast.",
+      "tolerance": 0
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "trigger_spell": 502827,
+      "wait_ms": 300,
+      "expire_ms": 16500,
+      "spell": 806698,
+      "name": "Eternal Magic (Primordial Blast refreshes 3 Runeblade charges)",
+      "variant": "refresh_charges",
+      "label_suffix": "refresh_charges",
+      "quote": "and it now refreshes $800192s1 charges of Runeblade.",
+      "cast_in_before": false,
+      "learn": [
+        573447,
+        502827
+      ],
+      "setup_casts": [
+        573447,
+        573447,
+        573447
+      ],
+      "setup_cast_targets": [
+        "dummy",
+        "dummy",
+        "dummy"
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 1000,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_charges",
+      "fields": {
+        "spell": 573447
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "Eternal Magic 806698 tooltip: 'it now refreshes $800192s1 charges of Runeblade' (800192 Effect[0] BasePoints 2 + 1 = 3). Runeblade 573447 has 3 charges (SpellChargesCategory 110, 5000 ms recharge). Three Runeblades are cast in both phases (every charge spent, 0 left), then Primordial Blast 502827 at the dummy: 0 charges without the passive, 3 with it (the recharge cannot finish in the 0.3 s between). spell_charges is a readback metric: this proves the value, not the behaviour (see report). Eternal Magic is an aura read by AscensionRunemasterSecondary.cpp:168 (HasAura 806698): set on the caster for the second phase only (after_auras).",
+      "after_auras": [
+        [
+          806698,
+          1,
+          "caster",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500288,
+      "name": "Runeshroud (movement speed reduced by 30%)",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "Shroud your form in mist, entering stealth, and reducing your movement speed by $808090s1%.",
+      "trigger_spell": 500288,
+      "target": "caster",
+      "cast_in_before": false,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.7,
+      "tolerance": 0.001,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "808090 Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED, BasePoints -31 + DieSides 1 = -30 ($808090s1 = 30, Spell.dbc). The caster's run speed rate read before and after one real Runeshroud 500288 cast: 1.0 then 0.70."
+    },
+    {
+      "spell": 807013,
+      "name": "Palm Sigil: Wind (movement speed +20%)",
+      "kind": "metric_delta",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "and increase your movement speed by $807826s3% for $807826d.",
+      "trigger_spell": 502838,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          808089,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "setup_casts": [
+        807013
+      ],
+      "setup_cast_targets": [
+        "caster"
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "tolerance": 0.001,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807826 Effect[2] aura 31 SPELL_AURA_MOD_INCREASE_SPEED, BasePoints 19 + DieSides 1 = 20 ($807826s3), 5 s ($807826d). The caster's run speed rate with the marker 808089: Elemental Burst 502838 at the dummy without the sigil reads 1.0; after one sigil cast and the Burst hit it reads 1.2 (read about 800 ms after the hit, well inside the 5 s)."
     }
   ],
   "player_observations": [],
