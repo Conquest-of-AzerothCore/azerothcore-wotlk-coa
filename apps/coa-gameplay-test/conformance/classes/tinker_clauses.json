@@ -399,9 +399,16 @@
     "spell": 500236,
     "clause": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
     "labels": [
-      "500236 effect_value 806074e0 #0"
+      "500236 effect_value 806074e0 #0",
+      "500236 behaviour_metric_delta deathball_contact",
+      "500236 behaviour_metric_delta deathball_amount_min",
+      "500236 behaviour_metric_delta deathball_amount_max",
+      "500236 behaviour_metric_delta deathball_side_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/k6"
   },
   {
     "spell": 500236,
@@ -539,21 +546,22 @@
       "500249 behaviour_metric_delta echo_turret_control"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f3"
+    "source_prove": "f1"
   },
   {
     "spell": 500535,
     "clause": "Build a Spider Bomb that will immediately run towards your target and detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage in an $801982a1 yd radius.",
     "labels": [
       "500535 behaviour_metric_delta bomb_radius",
-      "500535 effect_value 801982e0 #0"
+      "500535 effect_value 801982e0 #0",
+      "500535 script_hit 801982 bomb_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g1"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/g3"
   },
   {
     "spell": 500535,
@@ -615,12 +623,13 @@
     "clause": "Build a Firepot Drone that flies towards your target, dropping a bomb along its path and exploding upon landing, dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage in a $500601a1 yd radius,",
     "labels": [
       "500600 behaviour_metric_delta drone_radius",
-      "500600 effect_value 500601e0 #0"
+      "500600 effect_value 500601e0 #0",
+      "500600 script_hit 500601 drone_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g1"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/g3"
   },
   {
     "spell": 500600,
@@ -1193,9 +1202,13 @@
     "spell": 520445,
     "clause": "When the target would otherwise die, they are instead healed for $524780s1% of their maximum health.",
     "labels": [
-      "520445 effect_value 524780e0 #1"
+      "520445 effect_value 524780e0 #1",
+      "520445 behaviour_metric_delta rescue_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/d2"
   },
   {
     "spell": 520453,
@@ -1632,12 +1645,12 @@
     "spell": 560750,
     "clause": "@ext:Shares a cooldown with other Beacons:ext@",
     "labels": [
-      "560750 behaviour_metric_delta shared_pool"
+      "560750 behaviour_metric_delta pool_block"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": "f1"
   },
   {
     "spell": 560754,
@@ -1747,9 +1760,12 @@
     "spell": 560785,
     "clause": "and increases the damage and healing done by your summons by a percentage equal to 10% of your healing spell power for $808008d,",
     "labels": [
-      "560785 spell_duration 808008 #2"
+      "808008 behaviour_metric_delta graftbolts_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 560785,
@@ -2884,8 +2900,19 @@
   {
     "spell": 705817,
     "clause": "Each of these effects can only occur once per sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705817 behaviour_metric_delta sst_heal_2300",
+      "705817 behaviour_metric_delta sst_energize_2300",
+      "705817 behaviour_metric_delta sst_bomb_2300",
+      "705817 behaviour_metric_delta sst_heal_5600",
+      "705817 behaviour_metric_delta sst_bomb_5600",
+      "705817 behaviour_metric_delta sst_heal_three",
+      "705817 behaviour_metric_delta sst_scrap_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/l3"
   },
   {
     "spell": 705820,
@@ -3539,10 +3566,13 @@
     "spell": 707265,
     "clause": "Damage dealt by your Sentry Turrets will now slow enemy movement speed by $707266s1% for $707266d,",
     "labels": [
-      "707265 effect_value 707266e0 #0",
-      "707265 spell_duration 707266 #1"
+      "707265 behaviour_metric_delta freeze_lasts",
+      "707265 behaviour_metric_delta turret_slow"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 707265,
@@ -3910,9 +3940,14 @@
     "spell": 801389,
     "clause": "When you hit the ground you blast nearby enemies for ${$801390m1+$801390ppl1} Fire damage based on time in the air.",
     "labels": [
-      "801389 effect_value 801390e0 #0"
+      "801389 effect_value 801390e0 #0",
+      "801389 behaviour_metric_delta landing_blast",
+      "801389 behaviour_metric_delta landing_no_fall"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/f2"
   },
   {
     "spell": 801389,
@@ -4012,9 +4047,13 @@
     "spell": 801718,
     "clause": "When the mine is destroyed, or upon using Remote Detonation, up to $802336i nearby targets are blasted away and enemies take a minor amount of Fire damage.",
     "labels": [
-      "801718 effect_value #1"
+      "801718 behaviour_metric_delta blast_cap",
+      "801718 behaviour_metric_delta blast_below"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 801744,
@@ -4121,12 +4160,12 @@
     "spell": 803802,
     "clause": "@ext:Shares a cooldown with other Beacons:ext@",
     "labels": [
-      "803802 behaviour_metric_delta shared_pool"
+      "803802 behaviour_metric_delta pool_block"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": "f1"
   },
   {
     "spell": 801801,
@@ -4211,7 +4250,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/b1"
   },
   {
     "spell": 502561,
@@ -4566,8 +4605,13 @@
   {
     "spell": 804707,
     "clause": "This object serves as a sawmill crafting station.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804707 behaviour_metric_delta sawmill_focus"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 804707,
@@ -4720,9 +4764,15 @@
     "clause": "Movement speed increased by $s1% for $d.",
     "labels": [
       "805308 effect_value 570716e0 #6",
-      "805308 spell_duration 570716 #7"
+      "805308 spell_duration 570716 #7",
+      "570716 behaviour_metric_delta battery_speed",
+      "570716 behaviour_metric_delta battery_held",
+      "570716 behaviour_metric_delta battery_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/c1"
   },
   {
     "spell": 805314,
@@ -5191,12 +5241,13 @@
     "spell": 807748,
     "clause": "Up to 10% of their maximum health.",
     "labels": [
-      "807748 behaviour_metric_delta shield_cap"
+      "807748 behaviour_metric_delta shield_cap",
+      "807748 behaviour_metric_delta shield_cap_absorb"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/h1"
   },
   {
     "spell": 807846,
@@ -5224,12 +5275,13 @@
     "spell": 807846,
     "clause": "The Mechanical has greatly increased melee and ranged attack speed, but will short-circuit over time, taking $s3% of its maximum health as Nature damage every $t3 sec.",
     "labels": [
-      "807846 behaviour_metric_delta short_circuit_spacing"
+      "807846 behaviour_metric_delta short_circuit_spacing",
+      "807846 behaviour_metric_delta short_circuit_share"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t5/verdicts/i1"
   },
   {
     "spell": 807897,

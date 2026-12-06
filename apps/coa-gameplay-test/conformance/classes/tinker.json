@@ -33432,6 +33432,37 @@
         "802691 behaviour_hit_ratio bh_slope"
       ],
       "arithmetic": "lot L-END1: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "560785 spell_duration 808008 #2",
+      "checked_by": [
+        "808008 behaviour_metric_delta graftbolts_lasts"
+      ],
+      "arithmetic": "lot L-END3A: DurationIndex 32 = 6000 ms measured as 5975 ms between the last application and the removal by expiry (graftbolts_lasts); ok x2 in the final prove f1"
+    },
+    {
+      "label": "707265 effect_value 707266e0 #0",
+      "checked_by": [
+        "707265 behaviour_metric_delta freeze_lasts",
+        "707265 behaviour_metric_delta turret_slow"
+      ],
+      "arithmetic": "lot L-END3A: the slow of 10% on the dummy: run speed 1.142857 -> 1.028571, exactly x0.9 (turret_slow); ok x2 in the final prove f1"
+    },
+    {
+      "label": "707265 spell_duration 707266 #1",
+      "checked_by": [
+        "707265 behaviour_metric_delta freeze_lasts",
+        "707265 behaviour_metric_delta turret_slow"
+      ],
+      "arithmetic": "lot L-END3A: DurationIndex 8000 ms measured as 7975 ms after the pacified Sentry Turret echo hit (freeze_lasts); ok x2 in the final prove f1"
+    },
+    {
+      "label": "801718 effect_value #1",
+      "checked_by": [
+        "801718 behaviour_metric_delta blast_cap",
+        "801718 behaviour_metric_delta blast_below"
+      ],
+      "arithmetic": "lot L-END3A: the radius cap of 8 targets: 8 struck of 9 enemies in 8 yd and 7 struck of 7 (blast_cap, blast_below); ok x2 in the final prove f1"
     }
   ],
   "weapon_school_hits": [
