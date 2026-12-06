@@ -964,7 +964,7 @@ BattlegroundTypeId BattlegroundMgr::BGTemplateId(BattlegroundQueueTypeId bgQueue
 
 bool BattlegroundMgr::IsArenaQueue(BattlegroundQueueTypeId queueTypeId)
 {
-    return BGArenaType(queueTypeId) != 0;
+    return QueueToArenaType.contains(queueTypeId);
 }
 
 uint8 BattlegroundMgr::BGArenaType(BattlegroundQueueTypeId bgQueueTypeId)
