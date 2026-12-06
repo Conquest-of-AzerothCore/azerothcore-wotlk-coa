@@ -63,7 +63,7 @@ is the later Altar of Hir'eek screenshot. Venoxis has none yet.
 | Arlokk (3) | -11535.33, -1622.0432, 71.32377, 6.2315106 |
 | Edge of Madness (9) | -11938.061, -1841.0674, 56.711193, 2.774149 |
 | Jeklik (0) | -12092.36, -1477.7301, 123.008354, 3.0606945 |
-| Jin'do (7) | -11589.544, -1324.3002, 77.482925, 1.1056631 |
+| Jin'do (7) | -11589.544, -1324.3002, 78.167824, 1.1056631 |
 | Thekal (4) | -11716.114, -1903.292, 54.995417, 1.2230124 |
 | Hakkar (5) | -11791.329, -1555.1622, 19.605633, 4.760431 |
 
@@ -216,6 +216,7 @@ Left as is unless decided otherwise: quests 580290 and 580295 carry local Path t
 | tester feedback of 2026-11-20, round 11: Release Spirit revives the player at the nearest checkpoint whose boss is dead (§3), exact 3D distance; with no boss dead the player goes to the entrance as before. Mar'li and Mandokir share one spot, so the most recent kill never has to break a tie; Venoxis has no checkpoint yet | `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp` | tester, user decision (nearest) |
 | tester feedback of 2026-12-01, round 13: Mandokir also resets once he leaves a circle of 85 yards (estimated, between the ledge at 54.8 and the north plateau at 101.2) around the Chained Spirit ring (-12219.7, -1945.0), so a pull down the north-east ramp no longer keeps him in the fight; a Shade of Jin'do aims its Seeking Shadow Bolts bar 2118556 at a player carrying the Delusions vision 2118511, otherwise at a random player, never at a pet or guardian (live bolts hit players only); Razzashi Venombrood's Poison Volley 2118914 applies its poison 2118915 to each target it hits, with Heroic, Mythic and Ascended tiers 2118916-2118918 (live log of 2026-08-02; the volley's two effects are dummies, so it hit for nothing) | `zg_coa_leash.h`, `boss_jindo_coa.cpp`, `rev_20261201_00` | tester, live log, dbc |
 | tester feedback of 2026-12-04, round 14: raid rules for every raid and the world boss maps 880-883 and 885-891: battle resurrections 1 up to 15 players, 2 for 16-24 and 3 from 25 (Mandokir 100), shown in the combat resurrection frame (world states 6000/6001) while an encounter is in progress; no free revive when a fight ends; Release Spirit refused during an encounter and otherwise to the graveyard; Last Checkpoint from the client's death window (§3), activated only by a boss's first pull, at the tester's per-boss `.gps` positions, Hakkar included, Jeklik's on the Altar of Hir'eek path; while Arlokk is vanished (2118312) no player detection finds her and no player, pet, guardian or area spell reaches her, which reverses the round-6 area hit by user decision; the leash lines stay as in round 11; Hakkar's room check evades him below Z 40.2 instead of 52, half a yard under the lower wooden stairs (.gps Z 40.73); the Delusions vision's +350% damage against undead also raises the melee, spell and periodic damage of the cursed player's pets and guardians | `AscensionBattleResurrection.cpp`, `AscensionRaidEncounter.cpp`, `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp`, `zg_coa_leash.h`, `boss_arlokk_coa.cpp`, `boss_hakkar_coa.cpp`, `boss_jindo_coa.cpp` | tester, user decisions |
+| tester feedback of 2026-12-06, round 15: Gri'lek's Relentless Pursuit 2118801 fixates him on the hunted player (threat no longer decides), so a tank no longer takes him back (#15067); Delusions of Jin'do 2118510 skips players in a healer specialization while another player within 100 yards is free of the vision 2118511 (user decision; the live logs curse anyone; #15066); Jin'do's Last Checkpoint moves from Z 77.48, 0.68 yards under the floor, to the measured floor at 78.17 (#15064, #15070) | `boss_grilek_coa.cpp`, `boss_jindo_coa.cpp`, `zg_coa_checkpoints.cpp` | tester, user, vmaps |
 
 Normal boss health is unchanged except Gri'lek's and the Heart of Hakkar's. Knockdown 520871 is not added: it is a player ability, and the bosses are immune
 to it in the log.
@@ -364,7 +365,8 @@ to it in the log.
       Blood Realm with no damage effect in any source and no damage in 66 live casts; Intoxicating Venom 24596 has no
       damage effect in any source either.
     - Kept on a decision: Jin'do's Delusions curse stays on a random player, tanks and healers included, as in the
-      live logs.
+      live logs. Replaced in round 15: the curse spares players in a healer specialization while
+      another player can take it (#15066).
     - Decided with the arena circle: Mandokir's Berserker Charge and Threatening Gaze pick only players inside it,
       and his Sentence leap skips a player outside it, so his own 100 yard abilities cannot carry him out and reset
       the fight. If no eligible player is inside the circle, he uses Whirlwind in the charge's slot. He can still
@@ -391,3 +393,13 @@ to it in the log.
     - Mar'li's and Gri'lek's first screenshots were blurred, and their orientations were misread (1.57146 and
       2.3741); the tester's sharper screenshots give 1.0714598 and 2.774149, and Gri'lek's Z 56.711193.
     - World boss maps 885-888 and 891 have no creature spawns, so their raid rules do nothing until content exists.
+24. Tester feedback of 2026-12-06 (round 15):
+    - Gri'lek's Relentless Pursuit gave the hunted player 1,000,000 bonus threat, which a tank could out-threat
+      (#15067). The hunted player is now his fixate target (`ThreatManager::FixateTarget`), lifted when the next
+      pursuit starts or the fight ends.
+    - Jin'do's Last Checkpoint stood 0.68 yards under the floor of the map 309 vmaps and maps (`point_ground_gap`),
+      and players revived there fell through the map (#15064, #15070). It moves to the measured floor at
+      Z 78.167824; the other seven checkpoints measured within 0.03 yards of their floor and are unchanged.
+    - Decided by the user against the live logs: Delusions of Jin'do skips players in a healer specialization
+      (`BossControlRoles::HealerSpecializations`) while another player within 100 yards is free of the vision, since
+      healers cannot kill the shades (#15066); with only healers left, it curses one of them.
