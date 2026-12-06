@@ -7298,6 +7298,64 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "AscensionRunemasterEchoes.cpp: with Zenith 712325, Echoes 521211 and the Runic specialization (61) the variant 712389 replaces 712325 (WantsVariant); read with temporary_spell_replacement as Reaper 504269 does."
+    },
+    {
+      "spell": 805743,
+      "name": "Steam Conjurer (Wild Steam damage)",
+      "kind": "script_hit",
+      "variant": "wild_steam",
+      "label_suffix": "wild_steam",
+      "quote": "@s:803737:0@",
+      "hit_spell": 803737,
+      "hit_effect": 0,
+      "casts": [
+        [
+          803737,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "trials": 8,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 1500,
+      "cast_power": 1000,
+      "observe_source": "Wild Steam 803737 cast directly at the dummy: the hit read against the tooltip of 805743 (embedded @s:803737:0@)."
+    },
+    {
+      "spell": 706531,
+      "name": "Earth, Wind, and Fire (Wild Steam damage)",
+      "kind": "script_hit",
+      "variant": "wild_steam",
+      "label_suffix": "wild_steam",
+      "quote": "@s:803737:0@",
+      "hit_spell": 803737,
+      "hit_effect": 0,
+      "casts": [
+        [
+          803737,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "trials": 8,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 1500,
+      "cast_power": 1000,
+      "observe_source": "Wild Steam 803737 cast directly at the dummy: the hit read against the tooltip of 706531 (embedded @s:803737:0@)."
     }
   ],
   "player_observations": [],
