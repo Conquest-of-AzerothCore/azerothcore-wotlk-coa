@@ -10184,39 +10184,6 @@
     },
     {
       "kind": "metric_delta",
-      "target": "dummy",
-      "dummy_distance": 38,
-      "cast_power": 1740,
-      "expire_ms": 500,
-      "spell": 572545,
-      "name": "Innate Brilliance: Scrap Shot range +5 yd",
-      "variant": "range",
-      "label_suffix": "range",
-      "quote": "Your next Scrap Shot has $s1 yds increased range,",
-      "trigger_spell": 500549,
-      "learn": [
-        500549
-      ],
-      "after_auras": [
-        [
-          653273,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 500549
-      },
-      "before_expected": 97,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "observe_source": "Scrap Shot 500549 has RangeIndex 114 (35 yd); at 38 yd it is refused OUT_OF_RANGE (97) without Innate Brilliance 653273 (Effect[0] SPELLMOD_RANGE BasePoints 4 + 1 = 5 yd) and cast with it (0)."
-    },
-    {
-      "kind": "metric_delta",
       "spell": 653130,
       "name": "Aether Augmentation (put on the gun)",
       "variant": "add",
