@@ -52,10 +52,10 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "SELECT hb.kind, hb.hash, hb.bandate, hb.unbandate, hb.banreason, hb.bannedby, hb.account_id, "
         "(SELECT COUNT(DISTINCT ah.account_id) FROM account_hwid ah WHERE ah.hash = hb.hash) "
         "FROM hwid_banned hb WHERE hb.active = 1 AND (hb.unbandate = hb.bandate OR hb.unbandate > UNIX_TIMESTAMP()) "
-        "AND hb.hash IN (?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);
+        "AND hb.hash IN (?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_BOTH);
     PrepareStatement(LOGIN_INS_HWID_BANNED,
         "INSERT IGNORE INTO hwid_banned (kind, hash, account_id, bandate, unbandate, bannedby, banreason, active) "
-        "VALUES (?, ?, ?, UNIX_TIMESTAMP(), UNIX_TIMESTAMP() + ?, ?, ?, 1)", CONNECTION_ASYNC);
+        "VALUES (?, ?, ?, UNIX_TIMESTAMP(), UNIX_TIMESTAMP() + ?, ?, ?, 1)", CONNECTION_BOTH);
     PrepareStatement(LOGIN_INS_HWID_BANNED_EXTEND,
         "INSERT IGNORE INTO hwid_banned (kind, hash, account_id, bandate, unbandate, bannedby, banreason, active) "
         "VALUES (?, ?, ?, UNIX_TIMESTAMP(), IF(?, UNIX_TIMESTAMP(), GREATEST(?, UNIX_TIMESTAMP() + 1)), ?, ?, 1)", CONNECTION_ASYNC);
@@ -65,15 +65,16 @@ void LoginDatabaseConnection::DoPrepareStatements()
     PrepareStatement(LOGIN_REP_ACCOUNT_HWID_SESSION,
         "REPLACE INTO account_hwid_session (account_id, login_time, hashes) VALUES (?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_SESSION,
-        "SELECT login_time, hashes FROM account_hwid_session WHERE account_id = ?", CONNECTION_ASYNC);
+        "SELECT login_time, hashes FROM account_hwid_session WHERE account_id = ?", CONNECTION_BOTH);
     PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_LATEST,
         "SELECT kind, hash FROM (SELECT kind, hash, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY last_seen DESC) AS newest "
         "FROM account_hwid WHERE account_id = ? AND last_seen >= UNIX_TIMESTAMP() - ?) AS ranked WHERE newest = 1", CONNECTION_SYNCH);
     PrepareStatement(LOGIN_SEL_HWID_ACCOUNT_COUNT,
         "SELECT COUNT(DISTINCT account_id) FROM account_hwid WHERE hash = ?", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_SEL_HWID_ACCOUNT_COUNTS,
-        "SELECT hash, COUNT(DISTINCT account_id) FROM account_hwid WHERE hash IN (?, ?, ?, ?, ?, ?, ?, ?) GROUP BY hash", CONNECTION_ASYNC);
-    PrepareStatement(LOGIN_UPD_HWID_UNBAN, "UPDATE hwid_banned SET active = 0 WHERE account_id = ? AND active = 1", CONNECTION_ASYNC);
+        "SELECT hash, COUNT(DISTINCT account_id) FROM account_hwid WHERE hash IN (?, ?, ?, ?, ?, ?, ?, ?) GROUP BY hash", CONNECTION_BOTH);
+    PrepareStatement(LOGIN_SEL_HWID_BANNED_ACTIVE_COUNT, "SELECT COUNT(*) FROM hwid_banned WHERE account_id = ? AND active = 1", CONNECTION_SYNCH);
+    PrepareStatement(LOGIN_UPD_HWID_UNBAN, "UPDATE hwid_banned SET active = 0 WHERE account_id = ? AND active = 1", CONNECTION_BOTH);
     PrepareStatement(LOGIN_UPD_EXPIRED_HWID_BANS,
         "UPDATE hwid_banned SET active = 0 WHERE active = 1 AND unbandate <> bandate AND unbandate <= UNIX_TIMESTAMP()", CONNECTION_ASYNC);
 

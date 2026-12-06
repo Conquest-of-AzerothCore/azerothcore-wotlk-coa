@@ -253,6 +253,30 @@ TEST(Hwid, CommonHash_AboveLimitIgnored)
     EXPECT_FALSE(CountsAsMatch(4, 3));
 }
 
+TEST(Hwid, CommonHash_FilterKeepsEverythingWhenLimitZero)
+{
+    std::vector<Component> const components{ MakeComponent(1, 0x11), MakeComponent(2, 0x22) };
+    HashAccountCounts const counts{ { components[0].hash, 100000 }, { components[1].hash, 5 } };
+    EXPECT_EQ(WithoutCommonHashes(components, counts, 0).size(), 2u);
+}
+
+TEST(Hwid, CommonHash_FilterDropsHashesAboveLimit)
+{
+    std::vector<Component> const components{ MakeComponent(1, 0x11), MakeComponent(2, 0x22), MakeComponent(3, 0x33) };
+    HashAccountCounts const counts{ { components[0].hash, 4 }, { components[1].hash, 3 } };
+    std::vector<Component> const kept = WithoutCommonHashes(components, counts, 3);
+    ASSERT_EQ(kept.size(), 2u);
+    EXPECT_EQ(kept[0].kind, 2);
+    EXPECT_EQ(kept[1].kind, 3);
+}
+
+TEST(Hwid, CommonHash_FilterCanDropEverything)
+{
+    std::vector<Component> const components{ MakeComponent(1, 0x11) };
+    HashAccountCounts const counts{ { components[0].hash, 50 } };
+    EXPECT_TRUE(WithoutCommonHashes(components, counts, 10).empty());
+}
+
 TEST(Hwid, Extend_PermanentOutlastsTemporary)
 {
     BanTerm const permanent{ 100, 100 };

@@ -122,6 +122,19 @@ namespace Acore::Hwid
         return commonHashLimit == 0 || accountsWithHash <= commonHashLimit;
     }
 
+    std::vector<Component> WithoutCommonHashes(std::vector<Component> const& components,
+        HashAccountCounts const& accountsWithHash, uint32 commonHashLimit)
+    {
+        std::vector<Component> kept;
+        for (Component const& component : components)
+        {
+            auto const recorded = accountsWithHash.find(component.hash);
+            if (CountsAsMatch(recorded == accountsWithHash.end() ? 0 : recorded->second, commonHashLimit))
+                kept.push_back(component);
+        }
+        return kept;
+    }
+
     bool OutlastsBan(BanTerm const& candidate, BanTerm const& current)
     {
         if (current.IsPermanent())

@@ -22,6 +22,7 @@
 #include <array>
 #include <cstddef>
 #include <functional>
+#include <map>
 #include <optional>
 #include <vector>
 
@@ -56,6 +57,8 @@ namespace Acore::Hwid
         Malformed
     };
 
+    using HashAccountCounts = std::map<std::array<uint8, HashSize>, uint64>;
+
     struct BanTerm
     {
         uint32 bandate;
@@ -70,6 +73,8 @@ namespace Acore::Hwid
     bool IsTrailerAccepted(std::optional<Trailer> const& trailer, bool required);
     uint32 EffectiveMatchThreshold(int32 configured);
     bool CountsAsMatch(uint64 accountsWithHash, uint32 commonHashLimit);
+    std::vector<Component> WithoutCommonHashes(std::vector<Component> const& components,
+        HashAccountCounts const& accountsWithHash, uint32 commonHashLimit);
     bool OutlastsBan(BanTerm const& candidate, BanTerm const& current);
     std::vector<uint8> EncodeSessionHashes(Trailer const& trailer);
     std::optional<std::vector<Component>> DecodeSessionHashes(std::vector<uint8> const& bytes);

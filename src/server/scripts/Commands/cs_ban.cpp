@@ -20,19 +20,27 @@
 #include "CharacterCache.h"
 #include "Chat.h"
 #include "CommandScript.h"
+#include "Config.h"
+#include "DatabaseEnv.h"
 #include "GameTime.h"
+#include "HwidTrailer.h"
 #include "Language.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "RBAC.h"
+#include "World.h"
+#include "WorldSession.h"
+#include "WorldSessionMgr.h"
+#include <set>
 
 /// Ban function modes
 enum BanMode
 {
     BAN_ACCOUNT,
     BAN_CHARACTER,
-    BAN_IP
+    BAN_IP,
+    BAN_HWID
 };
 
 #if AC_COMPILER == AC_COMPILER_GNU
@@ -53,7 +61,8 @@ public:
             { "account",       HandleUnBanAccountCommand,       rbac::RBAC_PERM_COMMAND_UNBAN_ACCOUNT, Console::Yes },
             { "character",     HandleUnBanCharacterCommand,     rbac::RBAC_PERM_COMMAND_UNBAN_CHARACTER, Console::Yes },
             { "playeraccount", HandleUnBanAccountByCharCommand, rbac::RBAC_PERM_COMMAND_UNBAN_PLAYERACCOUNT, Console::Yes },
-            { "ip",            HandleUnBanIPCommand,            rbac::RBAC_PERM_COMMAND_UNBAN_IP, Console::Yes }
+            { "ip",            HandleUnBanIPCommand,            rbac::RBAC_PERM_COMMAND_UNBAN_IP, Console::Yes },
+            { "hwid",          HandleUnBanHwidCommand,          rbac::RBAC_PERM_COMMAND_UNBAN_HWID, Console::Yes }
         };
 
         static ChatCommandTable banlistCommandTable =
@@ -75,7 +84,8 @@ public:
             { "account",      HandleBanAccountCommand,       rbac::RBAC_PERM_COMMAND_BAN_ACCOUNT, Console::Yes },
             { "character",    HandleBanCharacterCommand,     rbac::RBAC_PERM_COMMAND_BAN_CHARACTER, Console::Yes },
             { "playeraccount",HandleBanAccountByCharCommand, rbac::RBAC_PERM_COMMAND_BAN_PLAYERACCOUNT, Console::Yes },
-            { "ip",           HandleBanIPCommand,            rbac::RBAC_PERM_COMMAND_BAN_IP, Console::Yes }
+            { "ip",           HandleBanIPCommand,            rbac::RBAC_PERM_COMMAND_BAN_IP, Console::Yes },
+            { "hwid",         HandleBanHwidCommand,          rbac::RBAC_PERM_COMMAND_BAN_HWID, Console::Yes }
         };
 
         static ChatCommandTable commandTable =
@@ -174,13 +184,207 @@ public:
         return HandleBanHelper(BAN_IP, args, handler);
     }
 
+    static bool HandleBanHwidCommand(ChatHandler* handler, char const* args)
+    {
+        return HandleBanHelper(BAN_HWID, args, handler);
+    }
+
+    static uint32 ResolveHwidBanTarget(std::string const& target, std::string& accountName)
+    {
+        accountName = target;
+        if (Utf8ToUpperOnlyLatin(accountName))
+            if (uint32 accountId = AccountMgr::GetId(accountName))
+                return accountId;
+
+        std::string characterName = target;
+        if (!normalizePlayerName(characterName))
+            return 0;
+
+        uint32 const accountId = sCharacterCache->GetCharacterAccountIdByName(characterName);
+        if (!accountId || !AccountMgr::GetName(accountId, accountName))
+            return 0;
+
+        return accountId;
+    }
+
+    static std::vector<Acore::Hwid::Component> LoadLatestHardwareIds(uint32 accountId)
+    {
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_ACCOUNT_HWID_LATEST);
+        stmt->SetData(0, accountId);
+        stmt->SetData(1, sConfigMgr->GetOption<uint32>("HWID.BanLookbackDays", 30) * DAY);
+
+        std::vector<Acore::Hwid::Component> components;
+        if (PreparedQueryResult result = LoginDatabase.Query(stmt))
+        {
+            do
+            {
+                Field* fields = result->Fetch();
+                components.push_back({ fields[0].Get<uint8>(), fields[1].Get<Binary, Acore::Hwid::HashSize>() });
+            } while (result->NextRow());
+        }
+
+        return components;
+    }
+
+    static Acore::Hwid::HashAccountCounts LoadHashAccountCounts(std::vector<Acore::Hwid::Component> const& components)
+    {
+        std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_ACCOUNT_COUNTS);
+        for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
+            stmt->SetData(slot, slot < components.size() ? components[slot].hash : unusedSlot);
+
+        Acore::Hwid::HashAccountCounts counts;
+        if (PreparedQueryResult result = LoginDatabase.Query(stmt))
+        {
+            do
+            {
+                Field* fields = result->Fetch();
+                counts[fields[0].Get<Binary, Acore::Hwid::HashSize>()] = fields[1].Get<uint64>();
+            } while (result->NextRow());
+        }
+
+        return counts;
+    }
+
+    // Same rule as the realm connect re-check in WorldSocket::HandleHwidSession.
+    static bool IsSessionHardwareBanned(uint32 accountId, uint32 threshold, uint32 commonHashLimit)
+    {
+        LoginDatabasePreparedStatement* sessionStmt =
+            LoginDatabase.GetPreparedStatement(LOGIN_SEL_ACCOUNT_HWID_SESSION);
+        sessionStmt->SetData(0, accountId);
+        PreparedQueryResult sessionResult = LoginDatabase.Query(sessionStmt);
+        if (!sessionResult)
+            return false;
+
+        std::optional<std::vector<Acore::Hwid::Component>> const components =
+            Acore::Hwid::DecodeSessionHashes((*sessionResult)[1].Get<Binary>());
+        if (!components || components->empty())
+            return false;
+
+        std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_MATCH);
+        for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
+            stmt->SetData(slot, slot < components->size() ? (*components)[slot].hash : unusedSlot);
+
+        std::set<std::array<uint8, Acore::Hwid::HashSize>> bannedHashes;
+        if (PreparedQueryResult matchResult = LoginDatabase.Query(stmt))
+        {
+            do
+            {
+                Field* fields = matchResult->Fetch();
+                if (Acore::Hwid::CountsAsMatch(fields[7].Get<uint64>(), commonHashLimit))
+                    bannedHashes.insert(fields[1].Get<Binary, Acore::Hwid::HashSize>());
+            } while (matchResult->NextRow());
+        }
+
+        Acore::Hwid::Trailer const trailer{ Acore::Hwid::TrailerVersion, 0, *components };
+        auto const isBannedHash = [&](Acore::Hwid::Component const& component)
+        {
+            return bannedHashes.contains(component.hash);
+        };
+        return Acore::Hwid::IsBanned(trailer, isBannedHash, threshold);
+    }
+
+    static uint32 KickHardwareBannedSessions(uint32 targetAccountId, WorldSession const* issuer)
+    {
+        uint32 const threshold =
+            Acore::Hwid::EffectiveMatchThreshold(sConfigMgr->GetOption<int32>("HWID.MatchThreshold", 2));
+        uint32 const commonHashLimit = sConfigMgr->GetOption<uint32>("HWID.CommonHashLimit", 0);
+
+        std::vector<uint32> onlineAccountIds;
+        for (auto const& [accountId, session] : sWorldSessionMgr->GetAllSessions())
+            onlineAccountIds.push_back(accountId);
+
+        uint32 kicked = 0;
+        for (uint32 accountId : onlineAccountIds)
+        {
+            if (accountId != targetAccountId && !IsSessionHardwareBanned(accountId, threshold, commonHashLimit))
+                continue;
+
+            WorldSession* session = sWorldSessionMgr->FindSession(accountId);
+            if (!session || session == issuer)
+                continue;
+
+            session->KickPlayer("Ban HWID");
+            ++kicked;
+        }
+
+        if (WorldSession* session = sWorldSessionMgr->FindOfflineSession(targetAccountId))
+            if (session != issuer)
+                session->KickPlayer("Ban HWID");
+
+        return kicked;
+    }
+
+    static bool BanHardwareIds(ChatHandler* handler, std::string const& target, std::string const& duration,
+        std::string const& reason, std::string const& author)
+    {
+        std::string accountName;
+        uint32 const accountId = ResolveHwidBanTarget(target, accountName);
+        if (!accountId)
+        {
+            handler->SendErrorMessage(LANG_BAN_NOTFOUND, "account or character", target);
+            return false;
+        }
+
+        std::vector<Acore::Hwid::Component> const latest = LoadLatestHardwareIds(accountId);
+        if (latest.empty())
+        {
+            handler->SendErrorMessage("No hardware IDs recorded for {}.", accountName);
+            return false;
+        }
+
+        uint32 const commonHashLimit = sConfigMgr->GetOption<uint32>("HWID.CommonHashLimit", 0);
+        std::vector<Acore::Hwid::Component> const bannable = commonHashLimit
+            ? Acore::Hwid::WithoutCommonHashes(latest, LoadHashAccountCounts(latest), commonHashLimit)
+            : latest;
+        std::size_t const skipped = latest.size() - bannable.size();
+        if (bannable.empty())
+        {
+            handler->SendErrorMessage("All {} hardware IDs of {} are on more than {} accounts; nothing was banned.",
+                skipped, accountName, commonHashLimit);
+            return false;
+        }
+
+        uint32 const durationSecs = TimeStringToSecs(duration);
+        LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
+        for (Acore::Hwid::Component const& component : bannable)
+        {
+            LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_HWID_BANNED);
+            stmt->SetData(0, component.kind);
+            stmt->SetData(1, component.hash);
+            stmt->SetData(2, accountId);
+            stmt->SetData(3, durationSecs);
+            stmt->SetData(4, author);
+            stmt->SetData(5, reason);
+            trans->Append(stmt);
+        }
+        LoginDatabase.DirectCommitTransaction(trans);
+
+        uint32 const kicked = KickHardwareBannedSessions(accountId, handler->GetSession());
+        handler->PSendSysMessage("Banned {} hardware IDs of {}, skipped {} common hardware IDs, kicked {} sessions.",
+            bannable.size(), accountName, skipped, kicked);
+
+        if (sWorld->getBoolConfig(CONFIG_SHOW_BAN_IN_WORLD))
+        {
+            if (durationSecs > 0)
+                ChatHandler(nullptr).SendWorldText(LANG_BAN_ACCOUNT_YOUBANNEDMESSAGE_WORLD, author, accountName,
+                    secsToTimeString(durationSecs, true), reason);
+            else
+                ChatHandler(nullptr).SendWorldText(LANG_BAN_ACCOUNT_YOUPERMBANNEDMESSAGE_WORLD, author, accountName,
+                    reason);
+        }
+
+        return true;
+    }
+
     static bool HandleBanHelper(BanMode mode, char const* args, ChatHandler* handler)
     {
         if (!*args)
             return false;
 
         char* rest = nullptr;
-        std::string nameOrIP = ExtractBanTarget((char*)args, rest, mode == BAN_CHARACTER);
+        std::string nameOrIP = ExtractBanTarget((char*)args, rest, mode == BAN_CHARACTER || mode == BAN_HWID);
         if (nameOrIP.empty())
             return false;
 
@@ -212,6 +416,8 @@ public:
                 if (!IsIPAddress(nameOrIP.c_str()))
                     return false;
                 break;
+            case BAN_HWID:
+                break;
         }
 
         BanReturn banReturn;
@@ -223,6 +429,12 @@ public:
                 break;
             case BAN_CHARACTER:
                 banReturn = sBan->BanAccountByPlayerName(nameOrIP, durationStr, reasonStr, handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console");
+                break;
+            case BAN_HWID:
+                if (!BanHardwareIds(handler, nameOrIP, durationStr, reasonStr,
+                    handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console"))
+                    return false;
+                banReturn = BAN_SUCCESS;
                 break;
             case BAN_IP:
             default:
@@ -716,13 +928,47 @@ public:
         return HandleUnBanHelper(BAN_IP, args, handler);
     }
 
+    static bool HandleUnBanHwidCommand(ChatHandler* handler, char const* args)
+    {
+        return HandleUnBanHelper(BAN_HWID, args, handler);
+    }
+
+    static bool UnbanHardwareIds(ChatHandler* handler, std::string const& target)
+    {
+        std::string accountName;
+        uint32 const accountId = ResolveHwidBanTarget(target, accountName);
+        if (!accountId)
+        {
+            handler->SendErrorMessage(LANG_BAN_NOTFOUND, "account or character", target);
+            return false;
+        }
+
+        LoginDatabasePreparedStatement* countStmt =
+            LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_ACTIVE_COUNT);
+        countStmt->SetData(0, accountId);
+        PreparedQueryResult countResult = LoginDatabase.Query(countStmt);
+        uint64 const activeBans = countResult ? (*countResult)[0].Get<uint64>() : 0;
+        if (!activeBans)
+        {
+            handler->PSendSysMessage("No active hardware ID bans were issued against {}.", accountName);
+            return true;
+        }
+
+        LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_UPD_HWID_UNBAN);
+        stmt->SetData(0, accountId);
+        LoginDatabase.DirectExecute(stmt);
+
+        handler->PSendSysMessage("Unbanned {} hardware IDs banned against {}.", activeBans, accountName);
+        return true;
+    }
+
     static bool HandleUnBanHelper(BanMode mode, char const* args, ChatHandler* handler)
     {
         if (!*args)
             return false;
 
         char* rest = nullptr;
-        std::string nameOrIP = ExtractBanTarget((char*)args, rest, mode == BAN_CHARACTER);
+        std::string nameOrIP = ExtractBanTarget((char*)args, rest, mode == BAN_CHARACTER || mode == BAN_HWID);
         if (nameOrIP.empty())
             return false;
 
@@ -746,6 +992,8 @@ public:
                 if (!IsIPAddress(nameOrIP.c_str()))
                     return false;
                 break;
+            case BAN_HWID:
+                return UnbanHardwareIds(handler, nameOrIP);
         }
 
         switch (mode)
