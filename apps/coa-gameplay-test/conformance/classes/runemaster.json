@@ -16383,6 +16383,111 @@
       },
       "after_at_least": 2,
       "after_at_most": 2
+    },
+    {
+      "spell": 653266,
+      "name": "Weapon Engraving: Ice (each trigger applies one stack of Icebound Momentum)",
+      "kind": "metric_delta",
+      "variant": "two_triggers_stacks",
+      "label_suffix": "two_triggers_stacks",
+      "quote": "Each trigger can apply one stack of Icebound Momentum.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 712490
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653264 Ice Engraving: runemaster_ice_engraving_hits (AscensionRunemasterTalentProcs.cpp) casts the slow and one Icebound Momentum 712490 on the target of each landed damaging 653217 hit while the Ice Engraving proc aura 653266 is held. 653266 held (phase aura) with its 40% roll forced to 100% (forced_roll on 653266, the spell-mod mutant fixture): one real cast of the payload 653217 at the dummy 10 yd away is itself direct damage that rolls the proc once (the proc's own hit does not roll again), so exactly two 653217 hits land (entry two_triggers_hits) and the dummy carries exactly two stacks of 712490 (entry two_triggers_stacks), one per trigger, read 1500 ms later. 823764 and 984954 on the caster.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653217
+      ],
+      "forced_roll": {
+        "talent": 653266,
+        "forced_percent": 1000
+      }
+    },
+    {
+      "spell": 653266,
+      "name": "Weapon Engraving: Ice (two triggers land two payload hits)",
+      "kind": "metric_delta",
+      "variant": "two_triggers_hits",
+      "label_suffix": "two_triggers_hits",
+      "quote": "Each trigger can apply one stack of Icebound Momentum.",
+      "trigger_spell": 653217,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653217,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653264 Ice Engraving: runemaster_ice_engraving_hits (AscensionRunemasterTalentProcs.cpp) casts the slow and one Icebound Momentum 712490 on the target of each landed damaging 653217 hit while the Ice Engraving proc aura 653266 is held. 653266 held (phase aura) with its 40% roll forced to 100% (forced_roll on 653266, the spell-mod mutant fixture): one real cast of the payload 653217 at the dummy 10 yd away is itself direct damage that rolls the proc once (the proc's own hit does not roll again), so exactly two 653217 hits land (entry two_triggers_hits) and the dummy carries exactly two stacks of 712490 (entry two_triggers_stacks), one per trigger, read 1500 ms later. 823764 and 984954 on the caster.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653266,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653217
+      ],
+      "forced_roll": {
+        "talent": 653266,
+        "forced_percent": 1000
+      }
     }
   ],
   "player_observations": [],
