@@ -59,20 +59,29 @@ void SyncRuneshroudOrWaveforged(Player* player)
 
 constexpr uint32 SPELL_PERMAFROST_RUNE = 804060;
 constexpr uint32 SPELL_PERMAFROST_MARKER = 807114;
+constexpr uint32 SPELL_CRYOBRAND = 807822;
+constexpr uint32 SPELL_GLACIAL_RUNE_FREEZE = 805730;
 constexpr uint32 SPELL_RUNESHROUD = 500288;
-constexpr int32 PERMAFROST_PLAYER_DURATION = 8000;
+constexpr int32 FREEZE_PLAYER_DURATION = 8000;
 
-void ApplyPermafrostAura(Unit* unit, Aura* aura)
+bool IsPlayerCappedFreeze(uint32 id)
 {
-    uint32 id = aura->GetId();
-    if (id != SPELL_PERMAFROST_RUNE && id != SPELL_PERMAFROST_MARKER)
+    return id == SPELL_PERMAFROST_RUNE || id == SPELL_PERMAFROST_MARKER || id == SPELL_CRYOBRAND ||
+        id == SPELL_GLACIAL_RUNE_FREEZE;
+}
+
+void CapFreezeOnPlayer(Unit* unit, Aura* aura)
+{
+    if (!unit->IsPlayer() || !IsPlayerCappedFreeze(aura->GetId()) ||
+        aura->GetMaxDuration() <= FREEZE_PLAYER_DURATION)
         return;
-    if (unit->IsPlayer() && aura->GetMaxDuration() > PERMAFROST_PLAYER_DURATION)
-    {
-        aura->SetMaxDuration(PERMAFROST_PLAYER_DURATION);
-        aura->SetDuration(PERMAFROST_PLAYER_DURATION);
-    }
-    if (id != SPELL_PERMAFROST_RUNE)
+    aura->SetMaxDuration(FREEZE_PLAYER_DURATION);
+    aura->SetDuration(FREEZE_PLAYER_DURATION);
+}
+
+void ApplyPermafrostAura(Aura* aura)
+{
+    if (aura->GetId() != SPELL_PERMAFROST_RUNE)
         return;
     Player* caster = ObjectAccessor::FindPlayer(aura->GetCasterGUID());
     if (!caster || caster->getClass() != CLASS_SPIRIT_MAGE || !caster->HasAura(SPELL_RUNESHROUD, caster->GetGUID()))
@@ -127,7 +136,10 @@ public:
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
         if (unit && aura)
-            ApplyPermafrostAura(unit, aura);
+        {
+            CapFreezeOnPlayer(unit, aura);
+            ApplyPermafrostAura(aura);
+        }
         Player* player = unit ? unit->ToPlayer() : nullptr;
         if (!player || player->getClass() != CLASS_SPIRIT_MAGE || !aura)
             return;
