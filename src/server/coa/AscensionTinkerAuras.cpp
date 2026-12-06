@@ -69,12 +69,6 @@ class aura_ascension_tinker_lifecycle : public AuraScript
                         aura->Remove();
                 }
         }
-        for (uint32 module : TinkerModules)
-            if (id == module)
-            {
-                auto& state = State(player);
-                state.moduleTargets.insert(target->GetGUID());
-            }
         if (id == 808008)
             for (uint8 slot : {uint8(0),uint8(1)})
                 if (AuraEffect* amount = GetAura()->GetEffect(slot))

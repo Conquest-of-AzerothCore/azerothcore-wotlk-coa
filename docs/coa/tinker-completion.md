@@ -71,9 +71,9 @@ an all-rank scaling fix from this inconsistency.
   selected bonuses have one. Normal aura charge storage preserves remaining charges.
 - Gear Grind keeps its four fixed channel ticks and Makeshift charge category. Its temporary spell
   remains known until the active channel finishes, even after the selected proc has been spent.
-- Only one Module kind may be active per caster across recipients. Hidden normally saved dummy aura
-  707495 stores the selected identity; loaded recipients reconcile against their online owner. The
-  duplicate old pet Synergy identity is replaced by the single 707278 route. Other casters stay separate.
+- A recipient holds one Module per caster (spell group 1136, exclusive from the same caster); different
+  Module kinds may sit on different allies (ADR 0010). Casting a Module removes hidden dummy aura 707495.
+  The duplicate old pet Synergy identity is replaced by the single 707278 route. Other casters stay separate.
 - Copied damage/healing uses the resolved source amount and cannot add its coefficient again. Zap's
   Rejuvenating Gas is a noncritical owned HoT with an exact family 34 / 706255 native exception.
   Napalm, Oil Pylon, Drone, Sprocket marks, shields and devices check the originating Tinker GUID.

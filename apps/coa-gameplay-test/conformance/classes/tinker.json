@@ -7112,7 +7112,7 @@
     },
     {
       "spell": 707688,
-      "name": "Power Module (casting it ends the other Module on the first ally)",
+      "name": "Power Module (the first ally keeps the other Module; one Module of this Tinker per ally)",
       "kind": "metric_delta",
       "variant": "one_module",
       "label_suffix": "one_module",
@@ -7129,7 +7129,7 @@
         "spell": 803663
       },
       "before_expected": 1,
-      "expected": 0,
+      "expected": 1,
       "wait_ms": 1000,
       "tolerance": 0,
       "cast_power": 1700,
@@ -7155,12 +7155,12 @@
           }
         ]
       },
-      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 707688 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 803663 (cast at it as the option's pre-trigger cast) and loses it when 707688 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "expected_source": "Owner ruling Q-tk-4 B: one Module of this Tinker per ally, different Modules coexist on different allies. Group 1136 (spell_group_stack_rules rule 2, exclusive from the same caster) acts per recipient and no Tinker code removes a Module from another ally: the first ally holds 803663 (cast at it as the option's pre-trigger cast) and keeps it when 707688 is cast at the second ally. Tooltip: Only one Module per Tinker can be active.",
       "cast_in_before": false
     },
     {
       "spell": 803663,
-      "name": "Mana Module (casting it ends the other Module on the first ally)",
+      "name": "Mana Module (the first ally keeps the other Module; one Module of this Tinker per ally)",
       "kind": "metric_delta",
       "variant": "one_module",
       "label_suffix": "one_module",
@@ -7177,7 +7177,7 @@
         "spell": 707688
       },
       "before_expected": 1,
-      "expected": 0,
+      "expected": 1,
       "wait_ms": 1000,
       "tolerance": 0,
       "cast_power": 1700,
@@ -7203,12 +7203,12 @@
           }
         ]
       },
-      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 803663 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803663 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "expected_source": "Owner ruling Q-tk-4 B: one Module of this Tinker per ally, different Modules coexist on different allies. Group 1136 (spell_group_stack_rules rule 2, exclusive from the same caster) acts per recipient and no Tinker code removes a Module from another ally: the first ally holds 707688 (cast at it as the option's pre-trigger cast) and keeps it when 803663 is cast at the second ally. Tooltip: Only one Module per Tinker can be active.",
       "cast_in_before": false
     },
     {
       "spell": 680315,
-      "name": "Greater Power Module (casting it ends the other Module on the first ally)",
+      "name": "Greater Power Module (it replaces this Tinker's other Module on the ally it reaches)",
       "kind": "metric_delta",
       "variant": "one_module",
       "label_suffix": "one_module",
@@ -7251,12 +7251,12 @@
           }
         ]
       },
-      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 680315 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 803663 (cast at it as the option's pre-trigger cast) and loses it when 680315 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "expected_source": "Owner ruling Q-tk-4 B: one Module of this Tinker per ally. Group 1136 (spell_group_stack_rules rule 2, exclusive from the same caster) ends the other Module on each recipient the raid cast reaches; the first ally holds 803663 (cast at it as the option's pre-trigger cast) and loses it when 680315 lands on it. Tooltip: Only one Module per Tinker can be active.",
       "cast_in_before": false
     },
     {
       "spell": 803665,
-      "name": "Greater Mana Module (casting it ends the other Module on the first ally)",
+      "name": "Greater Mana Module (it replaces this Tinker's other Module on the ally it reaches)",
       "kind": "metric_delta",
       "variant": "one_module",
       "label_suffix": "one_module",
@@ -7299,7 +7299,7 @@
           }
         ]
       },
-      "expected_source": "AscensionTinker.cpp:302-327: ActivateModule sets the Tinker's selected module to 803665 and ReconcileModules removes the aura of any other TinkerModules spell whose caster selected another module; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803665 is cast. Tooltip: Only one Module per Tinker can be active.",
+      "expected_source": "Owner ruling Q-tk-4 B: one Module of this Tinker per ally. Group 1136 (spell_group_stack_rules rule 2, exclusive from the same caster) ends the other Module on each recipient the raid cast reaches; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803665 lands on it. Tooltip: Only one Module per Tinker can be active.",
       "cast_in_before": false
     },
     {
@@ -31263,6 +31263,102 @@
       "quote": "This object serves as a sawmill crafting station.",
       "kind": "metric_delta",
       "label_suffix": "sawmill_focus"
+    },
+    {
+      "spell": 707688,
+      "name": "Power Module (casting it on the ally that holds the other Module ends that Module there)",
+      "kind": "metric_delta",
+      "variant": "one_module_same_ally",
+      "label_suffix": "one_module_same_ally",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        707688,
+        803663
+      ],
+      "trigger_spell": 707688,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 803663
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_casts": [
+          803663
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 707688
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Power Module 707688 is cast after the Tinker's 803663 on the same ally; the new Module holds its aura there"
+          }
+        ]
+      },
+      "expected_source": "Owner ruling Q-tk-4 B: one Module of this Tinker per ally. Group 1136 (stack rule 2, exclusive from same caster) ends the other Module on the recipient; the first ally holds 803663 (cast at it as the option's pre-trigger cast) and loses it when 707688 is cast on the same ally. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 803663,
+      "name": "Mana Module (casting it on the ally that holds the other Module ends that Module there)",
+      "kind": "metric_delta",
+      "variant": "one_module_same_ally",
+      "label_suffix": "one_module_same_ally",
+      "quote": "Only one Module per Tinker can be active.",
+      "learn": [
+        707688,
+        803663
+      ],
+      "trigger_spell": 803663,
+      "target": "ally",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 707688
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 1000,
+      "tolerance": 0,
+      "cast_power": 1700,
+      "disable_regeneration": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_casts": [
+          707688
+        ],
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 803663
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "Mana Module 803663 is cast after the Tinker's 707688 on the same ally; the new Module holds its aura there"
+          }
+        ]
+      },
+      "expected_source": "Owner ruling Q-tk-4 B: one Module of this Tinker per ally. Group 1136 (stack rule 2, exclusive from same caster) ends the other Module on the recipient; the first ally holds 707688 (cast at it as the option's pre-trigger cast) and loses it when 803663 is cast on the same ally. Tooltip: Only one Module per Tinker can be active.",
+      "cast_in_before": false
     }
   ],
   "player_observations": [],
