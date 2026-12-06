@@ -3098,6 +3098,83 @@
       "tolerance": 0.5,
       "wait_ms": 1500,
       "observe_source": "Warpdagger 500287 Effect[0] 3 DUMMY handled by AscensionRunemasterTravel.cpp: StartTravel summons the marker 51335 owned by the caster, which runs to the point 30 yd ahead (GetFirstCollisionPosition(30, 0), the ToolTip \"Throw a magical dagger forward 30 yds\"); Warp 500587 (the reactivation) teleports the caster to the marker. The caster stands at the scenario location (x -8949.95, y -132.493, facing +x); after the throw and the reactivation 1700 ms later its position_y reads -132.493 (30 yd along x, none along y), inside 0.5 yd."
+    },
+    {
+      "spell": 500270,
+      "name": "Echo Rune (heal on reactivation)",
+      "kind": "script_hit",
+      "variant": "echo_heal",
+      "label_suffix": "echo_heal",
+      "quote": "At the end of the duration or upon reactivation, warp back to the marked location and heal for ${$500272m1+$500272ppl1+$AP*1.5} health.",
+      "hit_spell": 500272,
+      "hit_effect": 0,
+      "receiver": "caster",
+      "trials": 8,
+      "minimum_hits": 6,
+      "casts": [
+        [
+          500270,
+          "caster"
+        ],
+        [
+          500272,
+          "caster"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1000,
+      "caster_health_pct": 10,
+      "settle_ms": 1500,
+      "observe_source": "Echo Rune 500270 Effect[0] 28 summon of the marker 50063 (AscensionRunemasterTravel.cpp StartTravel); the reactivation is Echo 500272 (the temporary replacement spell, Effect[0] 10 HEAL EffectBasePoints 249 + 15 per level, the AP term 1.5 of the tooltip). Two casts per trial 1600 ms apart with the caster at 10% health, the heal read on the caster; control arm: no cast, no heal."
+    },
+    {
+      "spell": 807823,
+      "name": "Whisperwind (enemies sped up by 20% for 2 sec)",
+      "kind": "metric_delta",
+      "variant": "speed",
+      "label_suffix": "speed",
+      "quote": "distracting all enemies and increasing their movement speed by $s2% for $d.",
+      "trigger_spell": 807823,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.14286,
+      "expected": 1.3714,
+      "tolerance": 0.001,
+      "wait_ms": 900,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 1.14286,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          700,
+          1700
+        ],
+        "expired": [
+          2200,
+          3400
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Whisperwind 807823 Effect[1] aura 31 (SPELL_AURA_MOD_INCREASE_SPEED, EffectBasePoints 19 -> $s2 = 20) on the enemies inside the 807823 radius (index 13), DurationIndex 39 = 2000 ms ($d). The dummy run_speed_rate reads its own base before the cast, 1.2 times it 900 ms after, and the base again 2400 ms after the cast; Runeshroud 500288 (stealth form, cast_auras) and spell penetration 823764 on the caster."
     }
   ],
   "player_observations": [],
