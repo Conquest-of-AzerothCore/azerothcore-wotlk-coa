@@ -94,7 +94,7 @@
       "92154 behaviour_metric_delta smolder_charge_packet"
     ],
     "kind": "claim",
-    "evidence": "behaviour",
+    "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "p54"
   },
@@ -545,9 +545,14 @@
     "spell": 500501,
     "clause": "Apply a runic brand to an enemy for $d,",
     "labels": [
-      "500501 aura_duration_ms #0"
+      "500501 aura_duration_ms #0",
+      "500501 behaviour_metric_delta brand_held",
+      "500501 behaviour_metric_delta brand_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p61"
   },
   {
     "spell": 500501,
@@ -558,15 +563,20 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p35"
+    "source_prove": "p61"
   },
   {
     "spell": 500501,
     "clause": "and unleashing after $d as Elemental Damage.",
     "labels": [
-      "500501 aura_duration_ms #1"
+      "500501 aura_duration_ms #1",
+      "500501 behaviour_metric_delta brand_held",
+      "500501 behaviour_metric_delta brand_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p61"
   },
   {
     "spell": 500501,
@@ -577,7 +587,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p35"
+    "source_prove": "p61"
   },
   {
     "spell": 500639,
@@ -1248,9 +1258,13 @@
     "spell": 560040,
     "clause": "Increases the damage replicated by Weapon Engraving: Air by $s1% (40% versus players)",
     "labels": [
-      "560040 effect_value e0 #0"
+      "560040 effect_value e0 #0",
+      "560040 behaviour_metric_delta air_replica"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p61"
   },
   {
     "spell": 560040,
@@ -1262,7 +1276,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p54"
+    "source_prove": "p61"
   },
   {
     "spell": 560050,
@@ -2358,18 +2372,30 @@
       "705575 effect_radius 706526e0 #0",
       "705575 effect_value 706526e0 #1",
       "705575 aura_amplitude_ms #2",
-      "705575 aura_duration_ms #3"
+      "705575 aura_duration_ms #3",
+      "705575 behaviour_metric_delta gust_period",
+      "705575 behaviour_metric_delta gust_edge"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p61"
   },
   {
     "spell": 705575,
     "clause": "While active, you leave behind a Turbulent Spiral every $t1 sec for $707153d.",
     "labels": [
       "705575 aura_amplitude_ms #4",
-      "705575 spell_duration 707153 #5"
+      "705575 spell_duration 707153 #5",
+      "705575 behaviour_metric_delta gust_period",
+      "705575 behaviour_metric_delta spirals_made",
+      "705575 behaviour_metric_delta spiral_held",
+      "705575 behaviour_metric_delta spiral_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p61"
   },
   {
     "spell": 705575,
@@ -2381,7 +2407,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p41"
+    "source_prove": "p61"
   },
   {
     "spell": 705577,
@@ -2439,7 +2465,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p55"
+    "source_prove": "p64"
   },
   {
     "spell": 705579,
@@ -2458,7 +2484,8 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p64"
   },
   {
     "spell": 705580,
@@ -2583,9 +2610,13 @@
     "spell": 705605,
     "clause": "Increases the chance to trigger your Weapon Engravings by $s1%.",
     "labels": [
-      "705605 effect_value e0 #0"
+      "705605 effect_value e0 #0",
+      "653211 proc_rate with 705605"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p63"
   },
   {
     "spell": 705609,
@@ -2867,7 +2898,6 @@
     "spell": 706523,
     "clause": "Your Elemental Burst and Runeblade now have a $h% chance to instantly trigger your Weapon Engravings.",
     "labels": [
-      "706523 effect_value #0",
       "706523 proc_rate"
     ],
     "kind": "claim",
@@ -3915,7 +3945,10 @@
       "803013 behaviour_metric_delta melting_frozen",
       "803013 behaviour_metric_delta melting_not_frozen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p60"
   },
   {
     "spell": 803018,
@@ -4791,9 +4824,13 @@
     "spell": 806797,
     "clause": "Increases the effectiveness of Etching of the Dextrous by $s3%.",
     "labels": [
-      "806797 effect_value e2 #0"
+      "806797 effect_value e2 #0",
+      "806797 behaviour_metric_delta dextrous_effectiveness"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p61"
   },
   {
     "spell": 806984,
@@ -4972,9 +5009,9 @@
       "807376 behaviour_metric_delta rune_ready_early"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p34"
+    "source_prove": "p51"
   },
   {
     "spell": 807496,

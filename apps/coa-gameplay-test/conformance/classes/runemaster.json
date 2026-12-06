@@ -21376,7 +21376,8 @@
       "before_expected": 1.0,
       "expected": 0.909091,
       "tolerance": 0.001,
-      "observe_source": "653223 Effect[2] aura 349 (melee, ranged and spell speed), BasePoints 9 + 1 = 10% ($s3). The engraving cast (653222 on the worn main-hand weapon) puts the aura 653223 on the caster (grants_engraving); the caster's cast speed multiplier reads 1 / 1.10 = 0.909091 after it, 1.0 before (the form the Blood Mage haste entries use)."
+      "observe_source": "653223 Effect[2] aura 349 (melee, ranged and spell speed), BasePoints 9 + 1 = 10% ($s3). The engraving cast (653222 on the worn main-hand weapon) puts the aura 653223 on the caster (grants_engraving); the caster's cast speed multiplier reads 1 / 1.10 = 0.909091 after it, 1.0 before (the form the Blood Mage haste entries use). The generated gate learns 653222 (the spell the class teaches), never the passive aura spell 653223: a learned 653223 plus the enchant aura applies twice and reads 1 / 1.21.",
+      "gate_spell": 653222
     },
     {
       "kind": "metric_delta",
@@ -21481,10 +21482,10 @@
         [
           1,
           [
-            118,
-            122,
-            5782,
-            339
+            589,
+            172,
+            8050,
+            8921
           ]
         ]
       ],
@@ -21516,7 +21517,7 @@
           ]
         }
       ],
-      "observe_source": "803679 Effect[1] SPELL_EFFECT_DISPEL on TARGET_UNIT_DEST_AREA_ALLY, BasePoints 2 + 1 = 3 (the tooltip's $s1 reads the first effect, also 3), MiscValue 1 (magic). Four harmful magic effects on the grouped ally (Polymorph 118, Frost Nova 122, Fear 5782, Entangling Roots 339, all Dispel 1); a cast takes exactly 3 in each trial."
+      "observe_source": "803679 Effect[1] SPELL_EFFECT_DISPEL on TARGET_UNIT_DEST_AREA_ALLY, BasePoints 2 + 1 = 3 (the tooltip's $s1 reads the first effect, also 3), MiscValue 1 (magic). Four harmful non-crowd-control magic effects on the grouped ally (Shadow Word: Pain 589, Corruption 172, Flame Shock 8050, Moonfire 8921, all Dispel 1); a cast takes exactly 3 in each trial. 803679 has SPELL_ATTR6_DO_NOT_CHAIN_TO_CROWD_CONTROLLED_TARGETS, so an ally under a crowd-control effect (Polymorph, Fear, Frost Nova, roots) is skipped by the area dispel and is not a valid fixture."
     },
     {
       "spell": 803679,
