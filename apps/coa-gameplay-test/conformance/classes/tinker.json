@@ -27479,6 +27479,184 @@
         "802052 script_hit 801982 hit"
       ],
       "arithmetic": "lot L-AMT: the clause value is read by the entries checked_by, tolerated x2 (within 1 point of the DBC arithmetic, round-off) in the final prove"
+    },
+    {
+      "label": "502564 effect_radius 801009e0 #2",
+      "checked_by": [
+        "502564 behaviour_metric_delta explosion_count",
+        "502564 behaviour_metric_delta explosion_radius"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "505230 effect_value e1 #1",
+      "checked_by": [
+        "505230 behaviour_metric_delta medpack_plus3"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "560734 effect_value 560736e0 #0",
+      "checked_by": [
+        "560734 behaviour_metric_delta resist_amount",
+        "560734 behaviour_metric_delta resist_lasts"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "560734 spell_duration 560736 #1",
+      "checked_by": [
+        "560734 behaviour_metric_delta resist_amount",
+        "560734 behaviour_metric_delta resist_lasts"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "560735 effect_value e0 #0",
+      "checked_by": [
+        "560735 behaviour_metric_delta pushback_game_time"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "561341 effect_value e0 #0",
+      "checked_by": [
+        "561341 behaviour_metric_delta pushback_game_time"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "572538 effect_value e0 #0",
+      "checked_by": [
+        "572538 behaviour_hit_ratio aether_more"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "675204 effect_radius e0 #0",
+      "checked_by": [
+        "675204 behaviour_metric_delta cloak_radius"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 effect_value 681306e0 #1",
+      "checked_by": [
+        "681306 behaviour_metric_delta titan_penetration",
+        "681306 behaviour_metric_delta titan_lasts"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681001 spell_duration 681306 #2",
+      "checked_by": [
+        "681306 behaviour_metric_delta titan_penetration",
+        "681306 behaviour_metric_delta titan_lasts"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681003 effect_value 681002e0 #0",
+      "checked_by": [
+        "681003 behaviour_metric_delta extender_amount",
+        "681003 behaviour_metric_delta extender_lasts"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "681003 spell_duration 681002 #1",
+      "checked_by": [
+        "681003 behaviour_metric_delta extender_amount",
+        "681003 behaviour_metric_delta extender_lasts"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705811 effect_value e1 #1",
+      "checked_by": [
+        "705811 behaviour_metric_delta additional_ally_one",
+        "705811 behaviour_metric_delta additional_ally_two"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "705827 effect_value e1 #1",
+      "checked_by": [
+        "705827 behaviour_metric_delta shield_duration"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707115 effect_value e0 #0",
+      "checked_by": [
+        "707115 behaviour_metric_delta suit_armor_turbo"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707832 effect_value e0 #0",
+      "checked_by": [
+        "707832 behaviour_metric_delta power_module_ap"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "803074 effect_value 850020e0 #0",
+      "checked_by": [
+        "803074 behaviour_metric_delta mines_spawned"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "804690 effect_radius e1 #0",
+      "checked_by": [
+        "804690 behaviour_metric_delta parachute_radius",
+        "804690 behaviour_metric_delta parachute_lasts"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "804690 spell_duration 45472 #1",
+      "checked_by": [
+        "804690 behaviour_metric_delta parachute_radius",
+        "804690 behaviour_metric_delta parachute_lasts"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805308 effect_radius 570717e0 #3",
+      "checked_by": [
+        "805308 behaviour_metric_delta battery_radius"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "805314 effect_value e0 #0",
+      "checked_by": [
+        "805314 behaviour_metric_delta tracer_cap"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "807635 effect_value 504811e0 #0",
+      "checked_by": [
+        "807635 behaviour_metric_delta refund_enter"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "500535 effect_radius 801982e0 #1",
+      "checked_by": [
+        "500535 behaviour_metric_delta bomb_radius"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "500600 effect_radius 500601e0 #1",
+      "checked_by": [
+        "500600 behaviour_metric_delta drone_radius"
+      ],
+      "arithmetic": "lot L-OTH: the clause value is read by the entries checked_by, ok x2 in the final prove"
     }
   ],
   "weapon_school_hits": [

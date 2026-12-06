@@ -345,9 +345,13 @@
     "spell": 502564,
     "clause": "and 4 enemies within $801009a1 yds of the target.",
     "labels": [
-      "502564 effect_radius 801009e0 #2"
+      "502564 behaviour_metric_delta explosion_count",
+      "502564 behaviour_metric_delta explosion_radius"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 502564,
@@ -514,10 +518,13 @@
     "spell": 500535,
     "clause": "Build a Spider Bomb that will immediately run towards your target and detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage in an $801982a1 yd radius.",
     "labels": [
-      "500535 effect_value 801982e0 #0",
-      "500535 effect_radius 801982e0 #1"
+      "500535 behaviour_metric_delta bomb_radius",
+      "500535 effect_value 801982e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 500535,
@@ -576,10 +583,13 @@
     "spell": 500600,
     "clause": "Build a Firepot Drone that flies towards your target, dropping a bomb along its path and exploding upon landing, dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage in a $500601a1 yd radius,",
     "labels": [
-      "500600 effect_value 500601e0 #0",
-      "500600 effect_radius 500601e0 #1"
+      "500600 behaviour_metric_delta drone_radius",
+      "500600 effect_value 500601e0 #0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 500600,
@@ -924,9 +934,12 @@
     "spell": 505230,
     "clause": "and Med Pack by $/1000;s2 sec.",
     "labels": [
-      "505230 effect_value e1 #1"
+      "505230 behaviour_metric_delta medpack_plus3"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 505327,
@@ -1427,18 +1440,24 @@
     "spell": 560734,
     "clause": "Nanobots now grant a $560736s1% chance to resist movement impairing effects for $560736d.",
     "labels": [
-      "560734 effect_value 560736e0 #0",
-      "560734 spell_duration 560736 #1"
+      "560734 behaviour_metric_delta resist_amount",
+      "560734 behaviour_metric_delta resist_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 560735,
     "clause": "Reduces spell pushback suffered from damaging attacks by $s1%",
     "labels": [
-      "560735 effect_value e0 #0"
+      "560735 behaviour_metric_delta pushback_game_time"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 560735,
@@ -1720,9 +1739,12 @@
     "spell": 561341,
     "clause": "Reduces spell pushback suffered from damaging attacks by $s1%",
     "labels": [
-      "561341 effect_value e0 #0"
+      "561341 behaviour_metric_delta pushback_game_time"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g1"
   },
   {
     "spell": 561341,
@@ -1753,9 +1775,12 @@
     "spell": 572538,
     "clause": "Increases the effectiveness of Aether Augmentation by $s1%.",
     "labels": [
-      "572538 effect_value e0 #0"
+      "572538 behaviour_hit_ratio aether_more"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 572545,
@@ -2087,9 +2112,12 @@
     "spell": 675204,
     "clause": "Reveal all stealthed and invisible enemies within $a1 yds at target location.",
     "labels": [
-      "675204 effect_radius e0 #0"
+      "675204 behaviour_metric_delta cloak_radius"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 675204,
@@ -2265,10 +2293,13 @@
     "spell": 681001,
     "clause": "Increases your magic penetration by $s1 for $d,",
     "labels": [
-      "681001 effect_value 681306e0 #1",
-      "681001 spell_duration 681306 #2"
+      "681306 behaviour_metric_delta titan_penetration",
+      "681306 behaviour_metric_delta titan_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 681001,
@@ -2331,10 +2362,13 @@
     "spell": 681003,
     "clause": "Casting Scrap Shot and Mechsuit abilities now increases the chance to trigger Overload by $681002s1% for $681002d,",
     "labels": [
-      "681003 effect_value 681002e0 #0",
-      "681003 spell_duration 681002 #1"
+      "681003 behaviour_metric_delta extender_amount",
+      "681003 behaviour_metric_delta extender_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 681003,
@@ -2702,9 +2736,13 @@
     "spell": 705811,
     "clause": "In addition, your Alarm Beacon now dispels fear, charm, and sleep effects from $s2 additional ally.",
     "labels": [
-      "705811 effect_value e1 #1"
+      "705811 behaviour_metric_delta additional_ally_one",
+      "705811 behaviour_metric_delta additional_ally_two"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 705815,
@@ -2827,9 +2865,12 @@
     "spell": 705827,
     "clause": "and its duration by $/1000;s2 sec.",
     "labels": [
-      "705827 effect_value e1 #1"
+      "705827 behaviour_metric_delta shield_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 705831,
@@ -3075,9 +3116,12 @@
     "spell": 707115,
     "clause": "Increases the effectiveness of your Mechsuit by $s1%.",
     "labels": [
-      "707115 effect_value e0 #0"
+      "707115 behaviour_metric_delta suit_armor_turbo"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g2"
   },
   {
     "spell": 707237,
@@ -3598,9 +3642,12 @@
     "spell": 707832,
     "clause": "Increases the effectiveness of your Modules by $s1%.",
     "labels": [
-      "707832 effect_value e0 #0"
+      "707832 behaviour_metric_delta power_module_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g3"
   },
   {
     "spell": 707833,
@@ -4213,9 +4260,12 @@
     "spell": 803074,
     "clause": "You now spawn $850020s1 Shrapnel Mines under your target when Sticky Bomb explodes.",
     "labels": [
-      "803074 effect_value 850020e0 #0"
+      "803074 behaviour_metric_delta mines_spawned"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g3"
   },
   {
     "spell": 803074,
@@ -4376,10 +4426,13 @@
     "spell": 804690,
     "clause": "Equip party and raid members within $a2 yds with a Parachute for $45472d, automatically deploying and slowing their fall speed.",
     "labels": [
-      "804690 effect_radius e1 #0",
-      "804690 spell_duration 45472 #1"
+      "804690 behaviour_metric_delta parachute_radius",
+      "804690 behaviour_metric_delta parachute_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g3"
   },
   {
     "spell": 804707,
@@ -4512,9 +4565,12 @@
     "spell": 805308,
     "clause": "Applies Depleting Battery to party and raid members within $570717a1 yds.",
     "labels": [
-      "805308 effect_radius 570717e0 #3"
+      "805308 behaviour_metric_delta battery_radius"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g3"
   },
   {
     "spell": 805308,
@@ -4553,9 +4609,12 @@
     "spell": 805314,
     "clause": "Increases the amount of stacks of Tracer Augmentation by $s1,",
     "labels": [
-      "805314 effect_value e0 #0"
+      "805314 behaviour_metric_delta tracer_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g3"
   },
   {
     "spell": 805314,
@@ -4933,9 +4992,12 @@
     "spell": 807635,
     "clause": "When you enter your Mechsuit, it now refunds $504811s1% of your base mana,",
     "labels": [
-      "807635 effect_value 504811e0 #0"
+      "807635 behaviour_metric_delta refund_enter"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "g3"
   },
   {
     "spell": 807635,
