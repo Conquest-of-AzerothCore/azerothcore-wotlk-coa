@@ -11,7 +11,9 @@
     "clause": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
     "labels": [
       "92152 behaviour_metric_delta eb_grants",
-      "92152 behaviour_metric_delta pb_grants"
+      "92152 behaviour_metric_delta pb_grants",
+      "92152 behaviour_metric_delta eb_gain_count",
+      "92152 behaviour_metric_delta pb_gain_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -408,9 +410,12 @@
     "spell": 500288,
     "clause": "Shroud your form in mist, entering stealth, and reducing your movement speed by $808090s1%.",
     "labels": [
-      "500288 effect_value 808090e0 #0"
+      "500288 effect_value 808090e0 #0",
+      "500288 behaviour_metric_delta speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500288,
@@ -1611,13 +1616,19 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p49"
+    "source_prove": "p69"
   },
   {
     "spell": 653022,
     "clause": "Additional applications do not refresh its duration.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653210 behaviour_metric_delta no_refresh",
+      "653210 behaviour_metric_delta stacks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p69"
   },
   {
     "spell": 653213,
@@ -1740,8 +1751,14 @@
   {
     "spell": 653222,
     "clause": "Replicated damage ignores armor.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653223 behaviour_metric_delta replica_armor",
+      "653223 behaviour_metric_delta dummy_armor"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p72"
   },
   {
     "spell": 653264,
@@ -1782,7 +1799,7 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p47",
+    "source_prove": "p70",
     "dropped_labels": [
       "653264 effect_value 653231e0 #2"
     ],
@@ -1791,16 +1808,26 @@
   {
     "spell": 653264,
     "clause": "Each trigger can apply one stack of Icebound Momentum.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653266 behaviour_metric_delta two_triggers_stacks",
+      "653266 behaviour_metric_delta two_triggers_hits"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p70"
   },
   {
     "spell": 653264,
     "clause": "The Runemaster deals $s1% additional damage per stack as Frost damage.",
     "labels": [
-      "653264 effect_value 712490e0 #4"
+      "653264 effect_value 712490e0 #4",
+      "712490 behaviour_metric_delta per_stack_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p71"
   },
   {
     "spell": 653264,
@@ -1820,7 +1847,7 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14"
+    "source_prove": "p71"
   },
   {
     "spell": 653265,
@@ -1918,9 +1945,12 @@
     "spell": 704139,
     "clause": "stacking up to $u times.",
     "labels": [
-      "704139 max_stacks 804316 #3"
+      "704139 max_stacks 804316 #3",
+      "704139 behaviour_metric_delta cap_stacks"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 704139,
@@ -2581,7 +2611,9 @@
     "clause": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
     "labels": [
       "705625 behaviour_metric_delta eb_grants",
-      "705625 behaviour_metric_delta pb_grants"
+      "705625 behaviour_metric_delta pb_grants",
+      "705625 behaviour_metric_delta eb_gain_count",
+      "705625 behaviour_metric_delta pb_gain_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -2869,7 +2901,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane-f p03",
+    "source_prove": "p50",
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261206_04_runemaster_runeblade_recharge_text.sql",
@@ -4171,7 +4203,8 @@
     "clause": "and slow the enemy's movement speed by $808022s1% for $808022d.",
     "labels": [
       "805381 effect_value 808022e0 #2",
-      "805381 spell_duration 808022 #3"
+      "805381 spell_duration 808022 #3",
+      "805381 behaviour_metric_delta slow"
     ],
     "kind": "claim",
     "text_source": {
@@ -4183,7 +4216,9 @@
       "ruling": null,
       "spell": 805381,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 805381,
@@ -4308,7 +4343,9 @@
     "clause": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
     "labels": [
       "805727 behaviour_metric_delta eb_grants",
-      "805727 behaviour_metric_delta pb_grants"
+      "805727 behaviour_metric_delta pb_grants",
+      "805727 behaviour_metric_delta eb_gain_count",
+      "805727 behaviour_metric_delta pb_gain_count"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -4691,7 +4728,8 @@
     "clause": "and increase your movement speed by $807826s3% for $807826d.",
     "labels": [
       "807013 effect_value 807826e2 #1",
-      "807013 spell_duration 807826 #2"
+      "807013 spell_duration 807826 #2",
+      "807013 behaviour_metric_delta run_speed"
     ],
     "kind": "claim",
     "text_source": {
@@ -4703,7 +4741,9 @@
       "ruling": null,
       "spell": 807013,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807013,
