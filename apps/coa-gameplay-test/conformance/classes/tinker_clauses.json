@@ -36,9 +36,13 @@
     "clause": "and healing received reduced by $803787s1% for $d.",
     "labels": [
       "92138 effect_value 803787e0 #1",
-      "92138 spell_duration 805315 #2"
+      "92138 spell_duration 805315 #2",
+      "805315 behaviour_metric_delta napalm_heal_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3e3"
   },
   {
     "spell": 92138,
@@ -295,9 +299,13 @@
     "clause": "At the end of the duration the bomb will explode, dealing ${$m2+0+$spfi*.407381+$AP*0.213} Fire damage to the target",
     "labels": [
       "502564 effect_value e1 #1",
-      "502564 aura_amount e1 #1"
+      "502564 aura_amount e1 #1",
+      "502564 script_hit 801009 explosion"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3g2"
   },
   {
     "spell": 502564,
@@ -667,9 +675,12 @@
     "spell": 503569,
     "clause": "For $504749d after activating your Mechsuit,",
     "labels": [
-      "503569 spell_duration 504749 #0"
+      "503569 behaviour_metric_delta engine_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 503569,
@@ -686,9 +697,12 @@
     "spell": 504060,
     "clause": "For $d, your Build spells cost no mana, and their cast time is removed.",
     "labels": [
-      "504060 aura_duration_ms #0"
+      "504060 behaviour_metric_delta intuition_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 504680,
@@ -773,14 +787,24 @@
   {
     "spell": 572888,
     "clause": "2 Charges,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572888 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3a1"
   },
   {
     "spell": 572888,
     "clause": "8 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "572888 behaviour_charge_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3a1"
   },
   {
     "spell": 572888,
@@ -945,9 +969,12 @@
     "spell": 510176,
     "clause": "Lasts $d.",
     "labels": [
-      "510176 aura_duration_ms #2"
+      "510176 behaviour_metric_delta strength_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 520022,
@@ -1214,9 +1241,13 @@
     "spell": 534480,
     "clause": "The current party or raid member targeted will receive the threat caused by your next damaging attack and all actions taken for $535097d afterwards.",
     "labels": [
-      "534480 spell_duration 535097 #0"
+      "534480 behaviour_metric_delta warning_held",
+      "534480 behaviour_metric_delta warning_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 541493,
@@ -1240,9 +1271,12 @@
     "spell": 541493,
     "clause": "Lasts $d.",
     "labels": [
-      "541493 aura_duration_ms #2"
+      "541493 behaviour_metric_delta arcane_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 560593,
@@ -1742,9 +1776,13 @@
     "spell": 653234,
     "clause": "and grants you ${-($653235m2+$653235ppl2)} spell penetration.",
     "labels": [
-      "653234 effect_value 653235e1 #2"
+      "653234 effect_value 653235e1 #2",
+      "653234 behaviour_metric_delta spell_pen"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3f3"
   },
   {
     "spell": 653236,
@@ -1918,9 +1956,12 @@
     "spell": 675204,
     "clause": "Lasts $d.",
     "labels": [
-      "675204 aura_duration_ms #1"
+      "675204 behaviour_metric_delta cloak_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 681298,
@@ -2039,9 +2080,13 @@
     "clause": "Increases the damage dealt by your summons by $505161s1% for $505161d.",
     "labels": [
       "680975 effect_value 505161e0 #4",
-      "680975 spell_duration 505161 #5"
+      "680975 spell_duration 505161 #5",
+      "504594 behaviour_metric_delta summon_buff_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3d2"
   },
   {
     "spell": 680975,
@@ -2209,17 +2254,27 @@
     "spell": 704449,
     "clause": "Makeshift Dynamite now marks enemies for $524904d.",
     "labels": [
-      "704449 spell_duration 524904 #0"
+      "704449 behaviour_metric_delta mark_held",
+      "704449 behaviour_metric_delta mark_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 704449,
     "clause": "The next damaging ability used on this target by your pet consumes the mark to deal ${$524903m1+$524903ppl1+$spfi*.2+$RAP*.2} Fire damage.",
     "labels": [
-      "704449 effect_value 524903e0 #1"
+      "704449 effect_value 524903e0 #1",
+      "704449 behaviour_metric_delta mark_consumed",
+      "704449 behaviour_metric_delta mark_consumed_control",
+      "704449 behaviour_metric_delta mark_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3c2"
   },
   {
     "spell": 704475,
@@ -2272,9 +2327,14 @@
     "spell": 705786,
     "clause": "stacking $705787u times.",
     "labels": [
-      "705786 max_stacks 705787 #2"
+      "705786 max_stacks 705787 #2",
+      "705786 behaviour_metric_delta junker_cap",
+      "705786 behaviour_metric_delta junker_one"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3d1"
   },
   {
     "spell": 705788,
@@ -2336,9 +2396,13 @@
     "spell": 705796,
     "clause": "and grants you $s2 increased spell penetration.",
     "labels": [
-      "705796 effect_value e1 #1"
+      "705796 effect_value e1 #1",
+      "705796 behaviour_metric_delta spell_pen_more"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3f5"
   },
   {
     "spell": 705802,
@@ -2458,9 +2522,13 @@
     "spell": 705815,
     "clause": "Causes your next Rocket Launcher, within $537247d,",
     "labels": [
-      "705815 spell_duration 537247 #1"
+      "537247 behaviour_metric_delta sparked_held",
+      "537247 behaviour_metric_delta sparked_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 705815,
@@ -2754,9 +2822,13 @@
     "spell": 707104,
     "clause": "the affected enemy will be stunned for $712319d.",
     "labels": [
-      "707104 spell_duration 712319 #3"
+      "712289 behaviour_metric_delta stun_held",
+      "712289 behaviour_metric_delta stun_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 707115,
@@ -2788,9 +2860,13 @@
     "spell": 707239,
     "clause": "Damage dealt by Explosive Augmentation and Tracer Augmentation now has a $h% chance to apply an additional stack of Napalm to enemies.",
     "labels": [
-      "707239 effect_value #0"
+      "707239 effect_value #0",
+      "707239 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3r268a"
   },
   {
     "spell": 707239,
@@ -2808,9 +2884,13 @@
     "clause": "and healing received reduced by $803787s1% for $d.",
     "labels": [
       "707239 effect_value 803787e0 #2",
-      "707239 spell_duration 805315 #3"
+      "707239 spell_duration 805315 #3",
+      "805315 behaviour_metric_delta napalm_heal_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3e3"
   },
   {
     "spell": 707239,
@@ -2923,9 +3003,13 @@
     "clause": "and healing received reduced by $803787s1% for $d.",
     "labels": [
       "707256 effect_value 803787e0 #2",
-      "707256 spell_duration 805315 #3"
+      "707256 spell_duration 805315 #3",
+      "805315 behaviour_metric_delta napalm_heal_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3e3"
   },
   {
     "spell": 707256,
@@ -3129,9 +3213,12 @@
     "spell": 707271,
     "clause": "Casting Build: Spider Bomb now resets the cooldown of Bomb Toss and causes your next Bomb Toss within $707272d to trigger no cooldown, global cooldown, or cost.",
     "labels": [
-      "707271 spell_duration 707272 #0"
+      "707271 behaviour_metric_delta bombastic_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 707273,
@@ -3202,9 +3289,13 @@
     "spell": 707395,
     "clause": "Casting Mechsuit abilities now causes your pet to enter a haywired state for $805519d.",
     "labels": [
-      "707395 spell_duration 805519 #0"
+      "707395 spell_duration 805519 #0",
+      "707395 behaviour_metric_delta haywired_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3d1"
   },
   {
     "spell": 707395,
@@ -3241,9 +3332,13 @@
     "clause": "Damage dealt by Mechsuit: Combustion and Mechsuit: Laser Beam now have a $h% chance to strike 2 additional times for $s2% of the damage dealt.",
     "labels": [
       "707403 effect_value #0",
-      "707403 effect_value e1 #1"
+      "707403 effect_value e1 #1",
+      "707403 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3r311b"
   },
   {
     "spell": 707832,
@@ -3302,9 +3397,13 @@
     "spell": 800349,
     "clause": "Upgrade nearby Sentry Turrets to a Molten Grenade Turret for $706692d.",
     "labels": [
-      "800349 spell_duration 706692 #0"
+      "800349 spell_duration 706692 #0",
+      "800349 behaviour_metric_delta grenade_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3d2"
   },
   {
     "spell": 800349,
@@ -3850,9 +3949,12 @@
     "spell": 803074,
     "clause": "The mine lasts $d.",
     "labels": [
-      "803074 spell_duration 706647 #4"
+      "706647 behaviour_metric_delta mine_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 803405,
@@ -4053,9 +4155,12 @@
     "spell": 805305,
     "clause": "Lasts for $d,",
     "labels": [
-      "805305 aura_duration_ms #2"
+      "805305 behaviour_metric_delta symbiosis_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 805305,
@@ -4240,9 +4345,12 @@
     "spell": 806157,
     "clause": "Fire an icy ray at all enemies in a line, Freezing them in place for $806160d (8 sec vs players).",
     "labels": [
-      "806157 spell_duration 806160 #0"
+      "806157 behaviour_metric_delta ray_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 806157,
@@ -4254,9 +4362,12 @@
     "spell": 806224,
     "clause": "Create magnetic shields of kinetic energy on an ally target for $d,",
     "labels": [
-      "806224 aura_duration_ms #0"
+      "806224 behaviour_metric_delta shield_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 806224,
@@ -4488,12 +4599,16 @@
       "807500 behaviour_metric_delta reset_jets",
       "807500 behaviour_metric_delta reset_jets_control",
       "807500 behaviour_metric_delta reset_combustion",
-      "807500 behaviour_metric_delta reset_laser"
+      "807500 behaviour_metric_delta reset_laser",
+      "807500 behaviour_metric_delta reset_recast",
+      "807500 behaviour_metric_delta reset_recast_control",
+      "807500 behaviour_metric_delta reset_recast_go",
+      "807500 behaviour_metric_delta reset_recast_go_control"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p35"
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-t3/verdicts/t3b1"
   },
   {
     "spell": 807531,
@@ -4538,9 +4653,13 @@
     "spell": 807723,
     "clause": "interrupting spellcasts and preventing spells of that school from being cast for $561269d.",
     "labels": [
-      "807723 spell_duration 561269 #1"
+      "807723 behaviour_metric_delta lockout_held",
+      "807723 behaviour_metric_delta lockout_free"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "final"
   },
   {
     "spell": 807748,

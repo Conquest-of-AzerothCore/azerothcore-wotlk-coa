@@ -18522,6 +18522,116 @@
         "705789 behaviour_metric_delta cooldown"
       ],
       "arithmetic": "705789 Effect[0] aura 107 ADD_FLAT_MODIFIER BasePoints -2001 + 1 = -2000 ms (server DBC set 4e4ed9ba); cooldown reads the Sticky Bomb cooldown 11494 -> 9494 ms, ok x2 (lot V1)"
+    },
+    {
+      "label": "504060 aura_duration_ms #0",
+      "checked_by": [
+        "504060 behaviour_metric_delta intuition_lasts"
+      ],
+      "arithmetic": "clause lasts 10 s; intuition_lasts reads aura 504060 on the caster held at 9 s and gone at 11 s, uncast control 0, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "510176 aura_duration_ms #2",
+      "checked_by": [
+        "510176 behaviour_metric_delta strength_lasts"
+      ],
+      "arithmetic": "clause lasts 10 min; strength_lasts reads the aura on the caster held at 540 s and gone at 660 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "541493 aura_duration_ms #2",
+      "checked_by": [
+        "541493 behaviour_metric_delta arcane_lasts"
+      ],
+      "arithmetic": "clause lasts 5 min; arcane_lasts reads the aura held at 270 s and gone at 330 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "805305 aura_duration_ms #2",
+      "checked_by": [
+        "805305 behaviour_metric_delta symbiosis_lasts"
+      ],
+      "arithmetic": "clause lasts 15 s; symbiosis_lasts reads the aura on the ally held at 13.5 s and gone at 16.5 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "806224 aura_duration_ms #0",
+      "checked_by": [
+        "806224 behaviour_metric_delta shield_lasts"
+      ],
+      "arithmetic": "clause lasts 8 s; shield_lasts reads the aura on the ally held at 7.2 s and gone at 8.8 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "675204 aura_duration_ms #1",
+      "checked_by": [
+        "675204 behaviour_metric_delta cloak_lasts"
+      ],
+      "arithmetic": "clause lasts 15 s; cloak_lasts reads the area aura 675204 on the dummy held at 13.5 s and gone at 16.5 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "806157 spell_duration 806160 #0",
+      "checked_by": [
+        "806157 behaviour_metric_delta ray_lasts"
+      ],
+      "arithmetic": "clause lasts 40 s on a creature; ray_lasts reads root 806160 held at 36 s and gone at 44 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "503569 spell_duration 504749 #0",
+      "checked_by": [
+        "503569 behaviour_metric_delta engine_lasts"
+      ],
+      "arithmetic": "clause lasts 8 s after activating the Mechsuit; engine_lasts reads aura 504749 held at 7.2 s and gone at 9.6 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "707271 spell_duration 707272 #0",
+      "checked_by": [
+        "707271 behaviour_metric_delta bombastic_lasts"
+      ],
+      "arithmetic": "clause lasts 15 s; bombastic_lasts reads aura 707272 held at 13.5 s and gone at 16.5 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "803074 spell_duration 706647 #4",
+      "checked_by": [
+        "706647 behaviour_metric_delta mine_lasts"
+      ],
+      "arithmetic": "clause lasts 60 s; mine_lasts reads the owned mine 50600 count held at 54 s and gone at 66 s, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "704449 spell_duration 524904 #0",
+      "checked_by": [
+        "704449 behaviour_metric_delta mark_held",
+        "704449 behaviour_metric_delta mark_gone"
+      ],
+      "arithmetic": "clause lasts 6 s; mark_held reads aura 524904 present 5640 ms and mark_gone gone 6360 ms after the stamped apply, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "534480 spell_duration 535097 #0",
+      "checked_by": [
+        "534480 behaviour_metric_delta warning_held",
+        "534480 behaviour_metric_delta warning_gone"
+      ],
+      "arithmetic": "clause lasts 4 s; warning_held reads aura 535097 present 3760 ms and warning_gone gone 4240 ms after the apply, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "707104 spell_duration 712319 #3",
+      "checked_by": [
+        "712289 behaviour_metric_delta stun_held",
+        "712289 behaviour_metric_delta stun_gone"
+      ],
+      "arithmetic": "clause lasts 6 s; stun_held reads stun 712319 present 5640 ms and stun_gone gone 6360 ms after the apply, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "705815 spell_duration 537247 #1",
+      "checked_by": [
+        "537247 behaviour_metric_delta sparked_held",
+        "537247 behaviour_metric_delta sparked_gone"
+      ],
+      "arithmetic": "clause lasts 10 s; sparked_held reads aura 537247 present 9400 ms and sparked_gone gone 10600 ms after the apply, ok x2 (lot L-DUR)"
+    },
+    {
+      "label": "807723 spell_duration 561269 #1",
+      "checked_by": [
+        "807723 behaviour_metric_delta lockout_held",
+        "807723 behaviour_metric_delta lockout_free"
+      ],
+      "arithmetic": "clause lasts 3 s; lockout_held reads the Arcane lockout held at 5300 ms (93..95% of 3000 ms in) and lockout_free gone at 5750 ms (108..110%) after the cast, ok x2 (lot L-DUR)"
     }
   ]
 }
