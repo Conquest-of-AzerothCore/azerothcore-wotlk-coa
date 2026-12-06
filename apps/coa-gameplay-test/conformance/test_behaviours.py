@@ -13751,6 +13751,44 @@ def cycle_one_entry(spell: int, suffix: str) -> dict:
                 if entry['spell'] == spell and entry.get('label_suffix') == suffix)
 
 
+def rescue_entry() -> dict:
+    return next(entry for entry in load_class_file(28)['behaviours']
+                if entry['spell'] == 520445 and entry.get('label_suffix') == 'rescue_heal')
+
+
+class AllyStrikeTests(unittest.TestCase):
+    def test_strike_actors_are_distinct_allies_struck_after_the_trigger_only(self):
+        base = {'spell': 41394, 'health': 500, 'max_health': 10000, 'after_trigger_ms': 2000}
+        self.assertEqual(metric_delta_strike({**base, 'actors': ['ally', 'ally2']}).actors, ('ally', 'ally2'))
+        self.assertEqual(metric_delta_strike(base).actors, ())
+        for changes in ({'actors': []}, {'actors': ['ally', 'ally']}, {'actors': ['caster']}, {'actors': 'ally'},
+                        {'actors': ['ally'], 'after_trigger_ms': None}, {'actors': ['ally'], 'owned_entry': 50068},
+                        {'actors': ['ally'], 'attack_after': True}, {'actors': ['ally'], 'dx': 5.0}):
+            raw = {key: value for key, value in {**base, **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                metric_delta_strike(raw)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_allies_are_struck_in_the_after_phase_and_only_set_in_the_before_phase(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(28), rescue_entry())
+        steps = run.validate(scenario)['steps']
+        before = first_index(steps, label=expectation.model['before_label'])
+        strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['actor'] == 'striker']
+        self.assertEqual([steps[index]['target'] for index in strikes], ['ally', 'ally2'])
+        self.assertTrue(all(index > before for index in strikes))
+        self.assertLess(first_index(steps, action='cast', actor=CASTER, spell=520445), strikes[0])
+        health = [(index, step['actor']) for index, step in enumerate(steps) if step['action'] == 'set_health']
+        self.assertEqual([actor for _, actor in health], ['ally', 'ally2', 'ally', 'ally2'])
+        self.assertTrue(health[1][0] < before < health[2][0])
+        self.assertIn('The strikes land on ally, ally2 instead of the caster', scenario['contract'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_struck_actors_must_be_ally_arm_allies(self):
+        entry = rescue_entry()
+        with self.assertRaisesRegex(ValueError, 'ally2'):
+            behaviour_scenario(load_class_file(28), {**entry, 'ally_arm': {'allies': 1}})
+
+
 class OwnedCreatureStrikeTests(unittest.TestCase):
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_a_metric_delta_strike_hits_the_owned_creature_in_the_after_phase_only(self):

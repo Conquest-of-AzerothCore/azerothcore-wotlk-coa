@@ -1724,16 +1724,23 @@ class MetricDeltaStrike:
     striker_entry: int | None = None
     attack_after: bool = False
     melee_hit_bonus: bool = False
+    actors: tuple[str, ...] = ()
+
+
+def strike_health_steps(strike: 'MetricDeltaStrike') -> list[dict]:
+    return [{'action': 'set_health', 'actor': actor, 'value': strike.health, 'maximum': strike.max_health}
+            for actor in strike.actors or (CASTER,)]
 
 
 def strike_cast_steps(strike: 'MetricDeltaStrike') -> list[dict]:
     steps = [{'action': 'relocate', 'actor': CASTER, 'dx': strike.dx}] if strike.dx else []
-    steps.append({'action': 'set_health', 'actor': CASTER, 'value': strike.health, 'maximum': strike.max_health})
-    target = ({'target': CASTER} if strike.owned_entry is None
-              else {'target_owner': CASTER, 'target_owned_entry': strike.owned_entry})
+    steps += strike_health_steps(strike)
+    targets = ([{'target': actor} for actor in strike.actors] if strike.actors
+               else [{'target': CASTER}] if strike.owned_entry is None
+               else [{'target_owner': CASTER, 'target_owned_entry': strike.owned_entry}])
     for _ in range(strike.count):
-        steps += [{'action': 'cast', 'actor': STRIKER, 'spell': strike.spell, **target},
-                  {'action': 'wait', 'label': 'strike', 'ms': strike.wait_ms}]
+        steps += [{'action': 'cast', 'actor': STRIKER, 'spell': strike.spell, **target} for target in targets]
+        steps.append({'action': 'wait', 'label': 'strike', 'ms': strike.wait_ms})
     if strike.attack_after:
         steps.append({'action': 'creature_attack', 'label': 'the striker melees the caster', 'actor': STRIKER,
                       'target': CASTER})
@@ -1806,7 +1813,7 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
     if raw is None:
         return None
     unknown = set(raw) - {'spell', 'health', 'max_health', 'count', 'wait_ms', 'dx', 'after_trigger_ms', 'in_before',
-                          'owned_entry', 'reaction', 'striker_entry', 'attack_after', 'melee_hit_bonus'}
+                          'owned_entry', 'reaction', 'striker_entry', 'attack_after', 'melee_hit_bonus', 'actors'}
     if unknown:
         raise ValueError(f'metric_delta strike fields {sorted(unknown)} are unknown')
     strike = MetricDeltaStrike(int(raw['spell']), int(raw['health']), int(raw['max_health']),
@@ -1815,7 +1822,12 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
                                raw.get('in_before', False),
                                None if raw.get('owned_entry') is None else int(raw['owned_entry']),
                                raw.get('reaction'), raw.get('striker_entry'), raw.get('attack_after', False),
-                               raw.get('melee_hit_bonus', False))
+                               raw.get('melee_hit_bonus', False), strike_actors(raw.get('actors')))
+    if strike.actors and (strike.after_trigger_ms is None or strike.in_before or strike.owned_entry is not None
+                          or strike.attack_after or strike.dx):
+        raise ValueError('metric_delta strike actors are struck after the trigger in the after phase only '
+                         '(after_trigger_ms, no in_before, owned_entry, attack_after or dx); the before phase only '
+                         'sets their health')
     if type(strike.melee_hit_bonus) is not bool:
         raise ValueError('metric_delta strike melee_hit_bonus is a boolean')
     if strike.striker_entry is not None and (type(strike.striker_entry) is not int or strike.striker_entry < 1):
@@ -1836,6 +1848,15 @@ def metric_delta_strike(raw: dict | None) -> MetricDeltaStrike | None:
     if type(strike.in_before) is not bool or (strike.in_before and strike.after_trigger_ms is not None):
         raise ValueError('metric_delta strike in_before is a boolean, for a strike before the trigger only')
     return strike
+
+
+def strike_actors(raw) -> tuple[str, ...]:
+    if raw is None:
+        return ()
+    if not isinstance(raw, list) or not raw or len(set(raw)) != len(raw) or not all(
+            isinstance(actor, str) and actor.startswith(ALLY) for actor in raw):
+        raise ValueError(f'metric_delta strike actors is a list of distinct ally_arm allies, not {raw!r}')
+    return tuple(raw)
 CORPSE = 'corpse'
 
 
@@ -1972,6 +1993,10 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
     if ally_auras and (arm is None or ALLY not in arm.ally_ids):
         raise ValueError(f'{spec.spell} sets auras {ally_auras} on or by the ally without an ally_arm ally, so there '
                          f'is no ally in its scenario')
+    struck = [actor for actor in (spec.strike.actors if spec.strike else ()) if arm is None
+              or actor not in arm.ally_ids]
+    if struck:
+        raise ValueError(f'{spec.spell} strikes {struck} without those ally_arm allies in its scenario')
     if spec.setup_only_after and not spec.setup_casts:
         raise ValueError(f'{spec.spell} sets setup_only_after without a setup_casts to withhold then apply')
     if (spec.expiry_wait_ms is None) != (spec.after_expiry_expected is None):
@@ -2153,6 +2178,8 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         strike = spec.strike
         if strike is None or (strike.owned_entry is not None and not after):
             return []
+        if strike.actors and not after:
+            return strike_health_steps(strike)
         return strike_cast_steps(strike)
 
     if spec.gate_timing not in ('between', 'start'):
@@ -2382,6 +2409,12 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         scenario.setdefault('creatures', []).append(striker_creature(class_file, spec.strike))
         if spec.strike.striker_entry is not None:
             scenario['contract'] += f' The striker is creature {spec.strike.striker_entry}.'
+        if spec.strike.actors:
+            scenario['contract'] += (
+                f' The strikes land on {", ".join(spec.strike.actors)} instead of the caster, in the after phase '
+                f'only, {spec.strike.after_trigger_ms} ms after the trigger cast; their health is set to '
+                f'{spec.strike.health} of {spec.strike.max_health} right before the strikes, and to the same value '
+                f'in the before phase, which strikes nothing.')
         if spec.strike.attack_after:
             scenario['contract'] += (' After its strikes in each phase the striker melees the caster '
                                      '(creature_attack), so it engages only after the setup and the equipment.')

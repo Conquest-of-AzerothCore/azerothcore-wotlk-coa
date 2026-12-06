@@ -7345,6 +7345,71 @@
       "expected_source": "520445 DurationIndex 18 = 20000 ms (SpellDuration.dbc, $d); CastingTimeIndex 16 = 1500 ms, so the aura starts at game time 1500 ms after the cast. Uncast control 0; present at 90% of the duration (19500 ms) up to just before its end (21400 ms), absent from 110% (23500 ms)."
     },
     {
+      "spell": 520445,
+      "name": "Auto Resuscitation Device (a lethal strike heals the ally for 50% of its maximum health instead)",
+      "kind": "metric_delta",
+      "variant": "rescue_heal",
+      "label_suffix": "rescue_heal",
+      "quote": "When the target would otherwise die, they are instead healed for $524780s1% of their maximum health.",
+      "learn": [
+        520445
+      ],
+      "trigger_spell": 520445,
+      "target": "ally",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "metric": "health",
+      "fields": {},
+      "before_expected": 500,
+      "expected": 4500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_power": 1700,
+      "strike": {
+        "spell": 41394,
+        "health": 500,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 2000,
+        "actors": [
+          "ally",
+          "ally2"
+        ]
+      },
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "health",
+            "fields": {},
+            "before_expected": 500,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally2 carries no device: the same 1100 Holy strike (41394 BasePoints 1099 + 1) at 500 of 10000 health kills it (control)"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 887016
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the ally is a Tinker player (class file player fixture) and carries the class tuning aura 887016, whose Effect[2] (aura 136, BasePoints -1 + 1 + int(-0.4 x 50) = -20) lowers the healing it does, its own 524780 included"
+          }
+        ]
+      },
+      "observe_source": "520445 applies a SCHOOL_ABSORB aura on the ally (1500 ms cast, CastingTimeIndex 16). Its script absorbs a hit that would kill the target, then makes the target cast 524780 on itself (HEAL_PCT, BasePoints 49 + 1 = 50% of maximum health, SPELL_ATTR2_CANT_CRIT) and removes the device (AscensionTinkerAuras.cpp:186-216). The heal is credited to the ally, a Tinker player carrying the class tuning aura 887016 (-20% healing done, M-5-1 player-credited rule): 50% x 10000 x 0.8 = 4000. Both allies are set to 500 of 10000 health and struck once with 41394 (1100 Holy) 2000 ms after the device cast: the ally with the device reads 500 + 4000 = 4500, ally2 without it dies (health 0). Before phase: no device and no strike, both at 500."
+    },
+    {
       "spell": 505327,
       "name": "Medical Degree (Med Pack cooldown +30 sec)",
       "kind": "metric_delta",
