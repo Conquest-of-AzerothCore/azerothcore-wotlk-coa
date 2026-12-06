@@ -724,6 +724,8 @@ private:
      */
     virtual void PostUpdateImpl(uint32 /* diff */) { }
 
+    virtual void UpdateEveryTick() { }
+
     // Player lists
     GuidVector m_ResurrectQueue;                // Player GUID
     GuidDeque m_OfflineQueue;                   // Player GUID

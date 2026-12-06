@@ -54,6 +54,7 @@ void AddSC_AscensionItemPower();
 void AddSC_AscensionMountSpeed();
 void AddSC_AscensionBossControlRoles();
 void AddSC_AscensionGlory();
+void AddSC_CoACtfBattlegrounds();
 void AddSC_AscensionDifficultyRelease();
 void AddSC_AscensionRunSpeed();
 void AddSC_AscensionLfgRandomDungeonRequirements();
@@ -927,6 +928,7 @@ void AddCoAScripts()
     AddSC_AscensionMountSpeed();
     AddSC_AscensionBossControlRoles();
     AddSC_AscensionGlory();
+    AddSC_CoACtfBattlegrounds();
     AddSC_AscensionDifficultyRelease();
     AddSC_AscensionRunSpeed();
     AddSC_AscensionLfgRandomDungeonRequirements();

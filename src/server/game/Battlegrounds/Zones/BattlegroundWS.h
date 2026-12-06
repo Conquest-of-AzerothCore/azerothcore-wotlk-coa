@@ -251,7 +251,7 @@ public:
     uint32 GetAssaultSpellId() const;
     void RemoveAssaultAuras();
 
-private:
+protected:
     EventMap _bgEvents;
 
     ObjectGuid _flagKeepers[2];
@@ -263,6 +263,7 @@ private:
     uint32 _honorWinKills;
     uint32 _honorEndKills;
     uint32 _configurableMaxTeamScore;
+    uint32 _flagReturnAfterCaptureMs;
 
     void PostUpdateImpl(uint32 diff) override;
 };
