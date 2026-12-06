@@ -94,6 +94,23 @@ Any refused cast of the charge spell in a part (a native cast failure in the res
 `unmeasured`: a refused spend keeps a charge that the end read would count as restored. Lot S run h08 read one restore
 per cycle without the talent because every second Trueshot was refused with `SPELL_FAILED_TARGET_AURASTATE` (111).
 
+An `aura_stacks` event (`{"metric": "aura_stacks", "spell", "reset"}`, ADR
+[1598](../../../../../docs/adr/1598-flat-chance-gains-per-event.md), provisional) reads the stack count of an aura on the
+caster at every `start` and `end` read, for a chance to gain a stated number of stacks of a resource aura (Cogmaster
+504525: "a 50% chance to generate 3 Scrap", Scrap 801816). `events_per_proc` is the stated gain, so a gain counts as
+one event. `reset` (optional, a whole stack count) has the harness `set_aura` set the aura to that count right before
+every `start` read; generation refuses a reset whose gains per cycle would reach the aura's `StackAmount` cap. Per
+segment the judge alerts when the stacks rise by other than a whole number of gains or by more gains than trials, and
+makes the part `unmeasured` when they fall or the `end` read is at the cap. The event needs `start` and `end` in the
+layout.
+
+`amount_only: true` (ADR 1598, provisional) judges the gain, not the rate, when another entry already proves the
+rate: it takes an `aura_stacks` event, one trial per cycle and a chance below 100%. Each arm then needs
+`ceil(ln 0.001 / ln(1 - chance))` trials (10 at 50%), the count at which the stated chance leaves no gain with
+probability below 0.001; a gain without the talents alerts, no gain with them alerts, and whole gains of the stated
+amount at most one per trial are `ok` (the measured value is the stated amount). Without the key the rate is judged
+as before.
+
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
 sets those ratings on the caster for both arms of every part, for a chance that a rating raises; with `streams`,
 every stream's caster carries them, with the class file's `ratings` (ADR
