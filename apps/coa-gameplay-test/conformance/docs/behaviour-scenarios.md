@@ -2137,7 +2137,10 @@ Four kinds can set auras around their casts. Without the fields every scenario i
   also be `striker` when the entry has a `strike` (ADR 1228; refused otherwise): Heaven's Appraisal 300353 sets QA
   Test 100% Parry 10019 on an aggressive striker that turns to the caster. `on` may also be the `as` id of the
   entry's [`bind_owned`](metric_delta_options/bind_owned.md) creature (ADR 1579, provisional): Turret Upgrade Z-15
-  524979 sets 573269 at 5 stacks on the bound Sentry Turret (`z15_crit`).
+  524979 sets 573269 at 5 stacks on the bound Sentry Turret (`z15_crit`). `on` and `by` may also be `ally` when the
+  entry's `ally_arm` has that ally (ADR 1583, provisional; refused otherwise): Combat Symbiosis 805305 hastes the ally
+  with Molten 62531 and Unholy Frenzy 27995 in the after phase, so its swings spend the 20 charges inside the
+  aura's duration (`charges_end`).
 - `fixed_count` `auras`: `[spell, stacks]` set on the caster before every cast. Libram of Consecration 803893 is held
   before each Chastise, so 804148 strikes the primary and 4 nearby enemies.
 - `absorb_pierce_ratio` `target_auras`: `[spell, stacks]` set on the dummy before both casts. Blessed Resilience

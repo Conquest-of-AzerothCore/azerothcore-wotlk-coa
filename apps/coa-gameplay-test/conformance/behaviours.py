@@ -1891,11 +1891,11 @@ PHASE_AURA_UNITS = frozenset({CASTER, TARGET, STRIKER})
 def phase_aura(raw) -> tuple[int, int, str, str]:
     from metric_delta_options.bind_owned import ID_PATTERN as OWNED_ID
     spell, stacks, on, by = raw
+    units = PHASE_AURA_UNITS | {ALLY}
     held_by_owned = isinstance(on, str) and OWNED_ID.match(on) is not None
-    if (on not in PHASE_AURA_UNITS and not held_by_owned) or (by not in PHASE_AURA_UNITS and not
-                                                               (held_by_owned and by == on)):
-        raise ValueError(f'aura {spell} is set on {on!r} by {by!r}, not on {sorted(PHASE_AURA_UNITS)} or a bound '
-                         f'owned creature ({OWNED_ID.pattern}) and by {sorted(PHASE_AURA_UNITS)} or that creature')
+    if (on not in units and not held_by_owned) or (by not in units and not (held_by_owned and by == on)):
+        raise ValueError(f'aura {spell} is set on {on!r} by {by!r}, not on {sorted(units)} or a bound owned creature '
+                         f'({OWNED_ID.pattern}) and by {sorted(units)} or that creature')
     return int(spell), int(stacks), str(on), str(by)
 
 
@@ -1966,6 +1966,12 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
     if striker_auras and spec.strike is None:
         raise ValueError(f'{spec.spell} sets auras {striker_auras} on or by the striker without a strike, so there '
                          f'is no striker in its scenario')
+    ally_auras = [aura[0] for aura in (*spec.phase_auras, *spec.after_auras,
+                                       *(dict(spec.options).get('before_auras') or ())) if ALLY in aura[2:]]
+    arm = dict(spec.options).get('ally_arm')
+    if ally_auras and (arm is None or ALLY not in arm.ally_ids):
+        raise ValueError(f'{spec.spell} sets auras {ally_auras} on or by the ally without an ally_arm ally, so there '
+                         f'is no ally in its scenario')
     if spec.setup_only_after and not spec.setup_casts:
         raise ValueError(f'{spec.spell} sets setup_only_after without a setup_casts to withhold then apply')
     if (spec.expiry_wait_ms is None) != (spec.after_expiry_expected is None):

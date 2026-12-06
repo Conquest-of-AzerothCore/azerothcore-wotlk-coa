@@ -9490,7 +9490,7 @@ class PhaseAuraTests(unittest.TestCase):
         self.assertEqual(scenario['creatures'][0]['id'], 'dummy')
 
     def test_phase_aura_refuses_an_unknown_unit(self):
-        entry = {**FEARED_CASTER_FLEE, 'phase_auras': [[12096, 1, 'caster', 'ally']]}
+        entry = {**FEARED_CASTER_FLEE, 'phase_auras': [[12096, 1, 'caster', 'nobody']]}
         with self.assertRaises(ValueError):
             metric_delta_spec(entry)
 
@@ -15096,6 +15096,29 @@ class PhaseAuraStrikerTests(unittest.TestCase):
         with mock.patch('behaviours.PHASE_AURA_UNITS', frozenset({'caster', 'dummy'})):
             with self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), entry)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PhaseAuraAllyTests(unittest.TestCase):
+    def charges_end_entry(self) -> dict:
+        return next(entry for entry in load_class_file(28)['behaviours']
+                    if entry['spell'] == 805305 and entry.get('variant') == 'charges_end')
+
+    def test_an_after_aura_on_the_ally_is_set_on_the_ally_in_the_after_phase_only(self):
+        scenario, _ = behaviour_scenario(load_class_file(28), self.charges_end_entry())
+        run.validate(scenario)
+        steps = scenario['steps']
+        hastes = [index for index, step in enumerate(steps)
+                  if step.get('action') == 'set_aura' and step.get('spell') in (62531, 27995)]
+        self.assertEqual(len(hastes), 2)
+        self.assertTrue(all(steps[index].get('target') == ALLY and 'caster' not in steps[index] for index in hastes))
+        before = next(index for index, step in enumerate(steps) if step.get('label') == '805305 aura before')
+        self.assertLess(before, hastes[0])
+
+    def test_an_ally_aura_without_an_ally_arm_is_refused(self):
+        entry = {key: value for key, value in self.charges_end_entry().items() if key != 'ally_arm'}
+        with self.assertRaisesRegex(ValueError, 'on or by the ally without an ally_arm ally'):
+            behaviour_scenario(load_class_file(28), entry)
 
 
 def rooted_titanstrike_entry(**changes) -> dict:
