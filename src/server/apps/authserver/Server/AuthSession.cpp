@@ -1211,6 +1211,7 @@ void AuthSession::HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult resu
     LOG_INFO("server.authserver.banned", "'{}:{}' {} Account {} refused: {} hardware IDs match the hardware ID ban of account {}",
         GetRemoteIpAddress().to_string(), GetRemotePort(), ChallengeLogTag(challengeCmd), _accountInfo.Login, matches, sourceBan->AccountId);
 
+    AuthResult const refusal = sourceBan->Term.IsPermanent() ? WOW_FAIL_BANNED : WOW_FAIL_SUSPENDED;
     std::vector<Acore::Hwid::Component> unbanned;
     for (Acore::Hwid::Component const& component : _hwid->components)
         if (std::none_of(banRows.begin(), banRows.end(), [&](HwidBanRow const& row) { return row.Hash == component.hash; }))
@@ -1219,7 +1220,7 @@ void AuthSession::HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult resu
     if (unbanned.empty() || commonHashLimit == 0)
     {
         ExtendHwidBan(unbanned, *sourceBan, {}, commonHashLimit);
-        SendChallengeFailure(challengeCmd, WOW_FAIL_BANNED);
+        SendChallengeFailure(challengeCmd, refusal);
         return;
     }
 
@@ -1229,10 +1230,10 @@ void AuthSession::HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult resu
         stmt->SetData(slot, slot < unbanned.size() ? unbanned[slot].hash : unusedSlot);
 
     _queryProcessor.AddCallback(LoginDatabase.AsyncQuery(stmt).WithPreparedCallback(
-        [this, challengeCmd, unbanned, source = *sourceBan, commonHashLimit](PreparedQueryResult countResult)
+        [this, challengeCmd, refusal, unbanned, source = *sourceBan, commonHashLimit](PreparedQueryResult countResult)
     {
         ExtendHwidBan(unbanned, source, LoadHwidAccountCounts(countResult), commonHashLimit);
-        SendChallengeFailure(challengeCmd, WOW_FAIL_BANNED);
+        SendChallengeFailure(challengeCmd, refusal);
     }));
 }
 
