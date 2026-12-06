@@ -8989,6 +8989,177 @@
         "school": 2
       },
       "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 (Fire, in the SchoolMask 28), attack power held."
+    },
+    {
+      "spell": 712389,
+      "name": "Echoes of Eternity (Zenith 712389: charges_2)",
+      "kind": "metric_delta",
+      "variant": "charges_2",
+      "label_suffix": "charges_2",
+      "quote": "2 Charges,",
+      "specialization": 61,
+      "learn_after_specialization": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "trigger_spell": 712389,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 712389,
+          "delay_ms": 6600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 712389,
+          "delay_ms": 6600,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712389
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 712389
+            },
+            "before_expected": 0,
+            "expected": 67,
+            "tolerance": 0,
+            "source": "third attempt at 13200 ms, both charges spent, fails SPELL_FAILED_NOT_READY (67)"
+          }
+        ]
+      },
+      "observe_source": "AscensionRunemasterEchoes.cpp HasContract: Zenith 712325 RecoveryTime 45000 without charges, variant 712389 MaxCharges 2, ChargeRecoveryTime 45000, ChargeCategoryId 542, Duration 6000 and ExcludeCasterAuraSpell 712389 (no recast while the 6 s aura is up); WantsVariant needs the Runic specialization (61), Zenith and Echoes 521211 learned: the entry switches to specialization 61, learns Zenith after the switch (learn_after_specialization) and Echoes is the gate learned in the after phase only. Casts of 712389 at 0, 6600 and 13200 ms (after the 6 s aura): two land, the third is refused with NOT_READY (67) inside the 45 s recharge."
+    },
+    {
+      "spell": 712389,
+      "name": "Echoes of Eternity (Zenith 712389: recharge_early)",
+      "kind": "metric_delta",
+      "variant": "recharge_early",
+      "label_suffix": "recharge_early",
+      "quote": "45 sec recharge",
+      "specialization": 61,
+      "learn_after_specialization": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "trigger_spell": 712389,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 712389,
+          "delay_ms": 6600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 712389,
+          "delay_ms": 37400,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712389
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 712389
+            },
+            "before_expected": 0,
+            "expected": 67,
+            "tolerance": 0,
+            "source": "third attempt at 44000 ms, 1000 ms before the 45000 ms recharge, fails SPELL_FAILED_NOT_READY (67)"
+          }
+        ]
+      },
+      "observe_source": "AscensionRunemasterEchoes.cpp HasContract: Zenith 712325 RecoveryTime 45000 without charges, variant 712389 MaxCharges 2, ChargeRecoveryTime 45000, ChargeCategoryId 542, Duration 6000 and ExcludeCasterAuraSpell 712389 (no recast while the 6 s aura is up); WantsVariant needs the Runic specialization (61), Zenith and Echoes 521211 learned: the entry switches to specialization 61, learns Zenith after the switch (learn_after_specialization) and Echoes is the gate learned in the after phase only. Casts at 0 and 6600 ms spend both charges; the first charge returns 45000 ms after the first cast; the attempt at 44000 ms is still refused (recharge not shorter than 44 s)."
+    },
+    {
+      "spell": 712389,
+      "name": "Echoes of Eternity (Zenith 712389: recharge_late)",
+      "kind": "metric_delta",
+      "variant": "recharge_late",
+      "label_suffix": "recharge_late",
+      "quote": "45 sec recharge",
+      "specialization": 61,
+      "learn_after_specialization": [
+        712325
+      ],
+      "gate_spell": 521211,
+      "trigger_spell": 712389,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 712389,
+          "delay_ms": 6600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 712389,
+          "delay_ms": 39400,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 712389
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 712389
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "third attempt at 46000 ms, 1000 ms after the 45000 ms recharge, lands (no cast failure)"
+          }
+        ]
+      },
+      "observe_source": "AscensionRunemasterEchoes.cpp HasContract: Zenith 712325 RecoveryTime 45000 without charges, variant 712389 MaxCharges 2, ChargeRecoveryTime 45000, ChargeCategoryId 542, Duration 6000 and ExcludeCasterAuraSpell 712389 (no recast while the 6 s aura is up); WantsVariant needs the Runic specialization (61), Zenith and Echoes 521211 learned: the entry switches to specialization 61, learns Zenith after the switch (learn_after_specialization) and Echoes is the gate learned in the after phase only. The attempt at 46000 ms lands: the first charge came back by then (recharge not longer than 46 s)."
     }
   ],
   "player_observations": [],
