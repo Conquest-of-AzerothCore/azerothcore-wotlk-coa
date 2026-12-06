@@ -297,6 +297,120 @@
       },
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true
+    },
+    {
+      "aura": 520138,
+      "name": "Cold Elements (Elemental Burst)",
+      "tooltip": "Damage dealt with |cffffffffElemental Burst|r and |cffffffffPrimordial Blast|r now has a $h% chance to reset the cooldown of |cffffffffFrigid Blast|r and make its next use within $802648d instant cast.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Damage dealt with Elemental Burst",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 802648,
+      "proc_spell_source": "EffectTriggerSpell[0] of 520138 (aura 42 PROC_TRIGGER_SPELL): Cold Elements 802648 on the caster (Effect[0] aura 108 ADD_PCT_MODIFIER cast time -101%, Effect[1] effect 165 on Frigid Blast 500118)",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row rev_20261007_53_cold_elements_procs.sql (family 38, SpellFamilyMask2 0x20040, ProcFlags 0x10000, SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 20). The trigger is a landed Elemental Burst 802202, one damage event and one roll per cast.",
+      "dbc": {
+        "520138": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "520138": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 520138,
+      "name": "Cold Elements (Primordial Blast)",
+      "tooltip": "Damage dealt with |cffffffffElemental Burst|r and |cffffffffPrimordial Blast|r now has a $h% chance to reset the cooldown of |cffffffffFrigid Blast|r and make its next use within $802648d instant cast.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 800732
+      },
+      "trigger_text": "Damage dealt with Primordial Blast",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 802648,
+      "proc_spell_source": "EffectTriggerSpell[0] of 520138 (aura 42 PROC_TRIGGER_SPELL): Cold Elements 802648 on the caster",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row rev_20261007_53_cold_elements_procs.sql (family 38, SpellFamilyMask2 0x20040, ProcFlags 0x10000, SpellTypeMask 1, SpellPhaseMask 2 hit, Chance 0 so the DBC ProcChance 20). The trigger is a landed Primordial Blast 800732 (8000 ms cooldown, one damage event per cast).",
+      "dbc": {
+        "520138": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "520138": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
+    },
+    {
+      "aura": 705560,
+      "name": "Runic Obliteration",
+      "tooltip": "|cFF66DDFFLevel 50 Passive|r\r\nUsing |cffffffffElemental Burst|r now has a $h% chance to transform your next |cffffffffPrimordial Blast|r into |cffffffffRunic Obliteration|r for $805742d.@s:805794:0@",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 8,
+      "trigger": {
+        "action": "cast",
+        "spell": 802202
+      },
+      "trigger_text": "Using Elemental Burst",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805742,
+      "proc_spell_source": "EffectTriggerSpell[0] of 705560 (aura 42 PROC_TRIGGER_SPELL): the transform buff Runic Obliteration 805742 on the caster",
+      "events_per_proc": 1,
+      "handler": "Native spell_proc row rev_20260928_61_runemaster_runic_obliteration.sql (family 38, SpellFamilyMask2 0x20000, ProcFlags 0x10000, SpellPhaseMask 1 cast, Chance 0 so the DBC ProcChance 20): one roll per Elemental Burst cast. The proc count is the casts of 805742 on the caster.",
+      "dbc": {
+        "705560": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "705560": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true
     }
   ],
   "triggers": [],
