@@ -16158,6 +16158,109 @@
         3
       ],
       "area_sum": true
+    },
+    {
+      "spell": 712334,
+      "name": "Fist of the Ancients (the engraving chance bonus lasts 5 sec)",
+      "kind": "metric_delta",
+      "variant": "chance_duration",
+      "label_suffix": "chance_duration",
+      "quote": "$?s567233[ Upon cast, your chance to trigger your Weapon Engravings is increased by $712403s1% for $/1000;567233s1 sec.][]",
+      "trigger_spell": 712334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 712403
+      },
+      "before_expected": 0,
+      "expected": 4500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712334 Effect[1] TRIGGER_SPELL 712403 (Effect[0] apply aura on the caster, MiscValue 18 = SPELLMOD_CHANCE_OF_SUCCESS, BasePoints 19 + 1 = +20 ($712403s1), SpellClassMask[0] 0x40000000); its duration comes from Uncovered Engravings 567233 (Effect[0] SPELLMOD_DURATION flat, BasePoints 4999 + 1 = 5000 ms, class mask [2] 1024 which 712403 SpellFamilyFlags[2] 33792 carries; $/1000;567233s1 = 5 sec). The claim text is shown only with 567233 ($?s567233): the talent is the gate spell, learned between the arms, so the before arm has no aura. One real Fist of the Ancients at the dummy 5 yd in front (dual wield Engravement set); the aura read on the caster 500 ms after the cast.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        712334
+      ],
+      "weapon_set": "Engravement",
+      "gate_spell": 567233,
+      "after_at_least": 4000,
+      "after_at_most": 5000
+    },
+    {
+      "spell": 712334,
+      "name": "Fist of the Ancients (the engraving chance is increased by 20%)",
+      "kind": "metric_delta",
+      "variant": "chance_amount",
+      "label_suffix": "chance_amount",
+      "quote": "$?s567233[ Upon cast, your chance to trigger your Weapon Engravings is increased by $712403s1% for $/1000;567233s1 sec.][]",
+      "trigger_spell": 712334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 712403,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712334 Effect[1] TRIGGER_SPELL 712403 (Effect[0] apply aura on the caster, MiscValue 18 = SPELLMOD_CHANCE_OF_SUCCESS, BasePoints 19 + 1 = +20 ($712403s1), SpellClassMask[0] 0x40000000); its duration comes from Uncovered Engravings 567233 (Effect[0] SPELLMOD_DURATION flat, BasePoints 4999 + 1 = 5000 ms, class mask [2] 1024 which 712403 SpellFamilyFlags[2] 33792 carries; $/1000;567233s1 = 5 sec). The claim text is shown only with 567233 ($?s567233): the talent is the gate spell, learned between the arms, so the before arm has no aura. One real Fist of the Ancients at the dummy 5 yd in front (dual wield Engravement set); the aura read on the caster 500 ms after the cast.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        712334
+      ],
+      "weapon_set": "Engravement",
+      "gate_spell": 567233
     }
   ],
   "player_observations": [],
