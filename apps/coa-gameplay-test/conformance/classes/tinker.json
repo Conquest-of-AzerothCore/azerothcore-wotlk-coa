@@ -6727,5 +6727,60 @@
       "school": 3,
       "reason": "$BH/$bh read the Nature healing power (harness healing_power, school 3): the Tinker coefficient rows add row.healing * HealingPower(info->GetSchoolMask()) inside CalcValue (AscensionTinkerContracts.cpp:356) and the healing spells (574152, 802691, 681298, 502561) are SchoolMask 8 (M-1-3, ADR 1443)"
     }
+  ],
+  "value_links": [
+    {
+      "label": "502537 effect_value e0 #0",
+      "checked_by": [
+        "502537 aura_amount e0 #0",
+        "502537 behaviour_dispel_count cleanse_1500 cast poison",
+        "502537 behaviour_dispel_count cleanse_1500 cast disease"
+      ],
+      "arithmetic": "$s1 = 502537 Effect[0] (aura 23 PERIODIC_TRIGGER_SPELL, Amplitude 3000) CalcValue 1 (C0 read; server DBC set 4e4ed9ba); the shared lifecycle DoEffectCalcAmount hook (AscensionTinkerAuras.cpp:180-203) changes no 502537 amount; aura_amount e0 reads the live amount 1 and cleanse_1500 cast reads exactly 1 poison and 1 disease removed of 2 each at the first pulse"
+    },
+    {
+      "label": "560742 effect_value e0 #0",
+      "checked_by": [
+        "560742 behaviour_metric_delta caster_int",
+        "560742 behaviour_metric_delta pet_int"
+      ],
+      "arithmetic": "$s1 = 560742 Effect[0] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue 3, BasePoints 9 + 1 = 10 (server DBC set 4e4ed9ba); caster_int reads Intellect 68 -> 74.8, ratio 1.10 within 0.02; pet_int reads the pet's own +10% on its owner-derived base, ratio 1.1413 within 0.02"
+    },
+    {
+      "label": "705817 effect_value 707698e0 #1",
+      "checked_by": [
+        "705817 behaviour_metric_delta pet_share_health",
+        "705817 behaviour_metric_delta pet_share_mana"
+      ],
+      "arithmetic": "$707698s1 = 707698 Effect[0] BasePoints 14 + 1 = 15 (server DBC set 4e4ed9ba); AscensionTinkerEvents.cpp:221-229 copies CalculatePct(damage + healing, Amount(707698)) to the permanent pet as health 561267 and mana; both entries read 0.15 of the Scrap Shot damage within 0.01"
+    },
+    {
+      "label": "801801 aura_duration_ms #0",
+      "checked_by": [
+        "801801 behaviour_metric_delta duration"
+      ],
+      "arithmetic": "$d = 801801 DurationIndex 8 = SpellDuration 15000 ms (server DBC set 4e4ed9ba), the lifetime of the beacon 50037 summoned by Effect[1] 28; duration reads it present in game time [13600, 14800] ms and gone in [15200, 16400] ms (+-10%)"
+    },
+    {
+      "label": "805308 aura_duration_ms #0",
+      "checked_by": [
+        "805308 behaviour_metric_delta duration"
+      ],
+      "arithmetic": "$d = 805308 DurationIndex 9 = SpellDuration 30000 ms (server DBC set 4e4ed9ba), the lifetime of the station 506051; duration reads it present in [27800, 28600] ms and gone in [31800, 32600] ms (+-10%)"
+    },
+    {
+      "label": "807723 aura_duration_ms #0",
+      "checked_by": [
+        "807723 behaviour_metric_delta duration"
+      ],
+      "arithmetic": "$d = 807723 DurationIndex 8 = SpellDuration 15000 ms (server DBC set 4e4ed9ba); the box 52036 is summoned at the 1500 ms cast end (CastingTimeIndex 16); duration reads it present in game time [14900, 15900] ms and gone in [17900, 19000] ms, about 90% and 110% of 15000 ms after the summon"
+    },
+    {
+      "label": "805306 aura_amplitude_ms #1",
+      "checked_by": [
+        "805306 behaviour_metric_delta gas_tick_count"
+      ],
+      "arithmetic": "$706255t1 = 706255 EffectAmplitude[0] 2000 ms over DurationIndex 1 = 10000 ms with SPELL_ATTR5_EXTRA_INITIAL_PERIOD (server DBC set 4e4ed9ba): 6 heals; gas_tick_count reads exactly 6 (1000 ms would give 11, 3000 ms 4). Live: 4831 periodic heals of 706255 over 808 applications, 5.98 per application (coa-history)"
+    }
   ]
 }

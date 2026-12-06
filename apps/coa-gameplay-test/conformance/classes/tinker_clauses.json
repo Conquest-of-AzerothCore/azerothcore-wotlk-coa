@@ -172,7 +172,6 @@
       "92141 effect_value 500577e0 #3",
       "92141 effect_value 500577e1 #4",
       "92141 spell_duration 500213 #5",
-      "92141 effect_value #6",
       "92141 effect_value #7"
     ],
     "kind": "claim"
@@ -526,7 +525,6 @@
     "labels": [
       "502537 effect_value e0 #0",
       "502537 aura_amount e0 #0",
-      "502537 effect_value #3",
       "502537 behaviour_dispel_count cleanse_1500 no_cast disease",
       "502537 behaviour_dispel_count cleanse_1500 no_cast poison",
       "502537 behaviour_dispel_count cleanse_1500 cast disease",
@@ -543,7 +541,6 @@
     "labels": [
       "502537 aura_amplitude_ms #1",
       "502537 aura_duration_ms #2",
-      "502537 effect_value #4",
       "502537 behaviour_dispel_count cleanse_1300 no_cast disease",
       "502537 behaviour_dispel_count cleanse_1300 no_cast poison",
       "502537 behaviour_dispel_count cleanse_1300 cast disease",
@@ -3213,7 +3210,6 @@
     "spell": 801801,
     "clause": "@ext:Shares a cooldown with other Beacons:ext@",
     "labels": [
-      "801801 effect_value #3",
       "801801 behaviour_metric_delta shared_pool"
     ],
     "kind": "claim",
