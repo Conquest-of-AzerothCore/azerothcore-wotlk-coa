@@ -11,7 +11,8 @@ from proc_stacks import (STACK_EVENTS, baseline_casts_step, baseline_model as st
                          drain_steps as stack_drain_steps, drained_label, read_label, read_step, rule as stack_rule,
                          stack_model)
 import proc_target_state
-from proc_critical import (KEY as CRITICAL_KEY, control_model, control_steps, critical_fields, critical_rating,
+from proc_critical import (EXCLUSIONS as CRITICAL_EXCLUSIONS, KEY as CRITICAL_KEY, control_model, control_steps,
+                           critical_fields, critical_rating, excluded_spells, exclusion_model, exclusion_steps,
                            forced_player, rule as critical_rule)
 from profile import (CASTER, EQUIPMENT_SLOT_MAIN_HAND, INVTYPE_WEAPON, INVTYPE_WEAPON_MAIN_HAND, SETTLE_MS,
                      measurement, player_fixture, weapon_set_spells)
@@ -101,6 +102,7 @@ VOLLEY_ICD = 'volley_icd'
 VOLLEY_KEYS = frozenset({'strikes', 'volleys', 'inside_ms', 'logged_trials'})
 VOLLEY_RESIDUAL = 1e-3
 VOLLEY_LABEL = 'volley'
+RESTORE_CHARGES = 'restore_charges'
 
 
 @dataclass(frozen=True)
@@ -674,6 +676,21 @@ def counts_charges(entry: dict) -> bool:
     return True
 
 
+def restores_charges(entry: dict) -> bool:
+    restore = entry.get(RESTORE_CHARGES, False)
+    if type(restore) is not bool:
+        raise ValueError(f'Proc {entry["aura"]} {RESTORE_CHARGES} is true or false, not {restore!r}')
+    if restore and (entry['trigger']['action'] != CAST or counts_charges(entry)):
+        raise ValueError(f'Proc {entry["aura"]} {RESTORE_CHARGES} restores the charges of a cast trigger whose '
+                         f'events are not its charges (a spell_charges entry restores them already)')
+    return restore
+
+
+def restore_charges_rule(entry: dict) -> str:
+    return (f'; before every cast of {trigger_spell(entry)} (baseline, control and trials) its native charges are '
+            f'restored ({RESTORE_CHARGES}), so no attempt is refused for a spent charge')
+
+
 def charge_label(aura: int, attempt: int) -> str:
     return f'{aura} proc charges {attempt}'
 
@@ -837,6 +854,7 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
     per_trigger_limit(entry)
     trigger_spells(entry)
     trigger_lands_no_hit(entry)
+    restores_charges(entry)
     counts_effective_heals(entry)
     if striker_spell_trials(entry) and striker_spell_guard_labels(entry):
         refuse_absorb_fixtures(class_file, entry, STRIKER_SPELL_TRIALS)
@@ -1002,7 +1020,8 @@ def attempt_auras(entry: dict) -> list[dict]:
 
 def attempt_fixtures(entry: dict) -> list[dict]:
     spell = trigger_spell(entry)
-    fixtures = [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell}] if counts_charges(entry) else []
+    restored = counts_charges(entry) or restores_charges(entry)
+    fixtures = [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell}] if restored else []
     fixtures += attempt_auras(entry)
     if counts_effective_heals(entry):
         fixtures.append({'action': 'set_health', 'actor': ALLY, 'value': 1, 'maximum': HEAL_POOL})
@@ -1705,6 +1724,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     steps += attempt_steps(class_file, entry, plan, labels)
     if limit is None:
         steps += added_trial_steps(entry) + event_steps(entry) + energize_steps(entry) + excluded_trial_steps(entry)
+        steps += exclusion_steps(entry)
         steps += striker_spell_steps(entry) + taken_hit_block_guard_steps(entry)
         steps += heal_guard_steps(entry)
     steps += proc_target_state.end_steps(aura, target_state) if target_state else []
@@ -1806,6 +1826,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         model['band'] = rate_band(plan.chance_pct / 100)
     if critical and part == 0:
         model[CRITICAL_KEY] = control_model(entry, plan, hit_spells, event_steps(entry))
+    if excluded_spells(entry):
+        if streams > 1:
+            raise ValueError(f'Proc {aura} {CRITICAL_KEY} excludes echo casts, which needs a single stream')
+        model[CRITICAL_EXCLUSIONS] = exclusion_model(entry, labels['attempts'], scenario['steps'])
     residual = residual_sizing(entry, plan.chance_pct)
     if residual:
         model['residual'] = residual
@@ -1826,6 +1850,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                  f'{residual["min_detectable"] * 100:g} points is outside the band')
     if critical:
         rule += critical_rule(entry, plan)
+    if restores_charges(entry):
+        rule += restore_charges_rule(entry)
     if entry.get('trial_excluded_spells'):
         rule += (f'; the minion hits of {entry["trial_excluded_spells"]} are left out of the trials '
                  f'({entry["trial_excluded_reason"]})')

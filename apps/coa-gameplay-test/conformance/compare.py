@@ -57,7 +57,8 @@ from observations import player_observations
 from tooltip_readings import player_tooltip_readings, reading_band, reading_for
 from passives import PASSIVE_DELTA, VERSUS_AURA_STATE, cleaned_tooltip, family_spells, literal_token
 from proc_avoided import attack_imbalance
-from proc_critical import control_verdict as critical_control_verdict
+from proc_critical import (EXCLUSIONS as CRITICAL_EXCLUSIONS, control_verdict as critical_control_verdict,
+                           echo_casts as critical_echo_casts)
 from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
@@ -1844,6 +1845,7 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     own_summons = model.get('events_baseline_per_attempt', 0)
     no_hit = model.get('trigger_lands_no_hit', False)
     trigger_hits: list[str] = []
+    echo_total = 0.0
     for _, run, part in parts:
         if trigger:
             reasons += failure_reasons(run, trigger)
@@ -1857,9 +1859,12 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
         excluded = [run.values.get(label) for label in part.model.get('trial_exclusions', [])]
         grant_reads = [(grant, run.values.get(label)) for grant in part.model.get('grants', [])
                        for label in grant['labels']]
+        echoes = critical_echo_casts(part.model, run.values, len(failure_reasons(run, trigger)) if trigger else 0)
         if None in values or None in held or None in excluded or None in added_held.values() \
                 or any(read is None for _, read in grant_reads):
             unmeasured.append(f'{run.key} ({run.status}: {run.message})')
+        elif isinstance(echoes, str):
+            unmeasured.append(f'{run.key} ({echoes})')
         elif any(read <= 0 for _, read in grant_reads):
             ungranted.append(f'{run.key} ({ungranted_text(grant_reads)})')
         elif stack_capped(part.model, run.values):
@@ -1883,7 +1888,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
             part_totals = dict(zip(wanted[1:], values[1:]))
             if no_hit and part_totals[labels['trials']] > 0:
                 trigger_hits.append(f'{run.key} ({part_totals[labels["trials"]]:g})')
-            part_totals[labels['trials']] -= sum(excluded)
+            part_totals[labels['trials']] -= sum(excluded) + (echoes or 0.0)
+            echo_total += echoes or 0.0
             if part_baseline:
                 control = part_baseline if part_baseline.get('control_weapon') else None
                 baseline_trials, baseline_events = held
@@ -1971,6 +1977,8 @@ def judge_proc(manifest: dict, parts: list[ProcPart], tooltips: TooltipSource) -
     procs = events / model['events_per_proc']
     trials = sum(totals[label] for label in readings[0]['labels']) if no_hit else totals[labels['trials']]
     notes = f'{len(counted)} of {model["parts"]} parts'
+    if model.get(CRITICAL_EXCLUSIONS):
+        notes += f'; {echo_total:g} echo casts of {trigger} left the trials'
     if without_aura:
         presence = model.get('presence_read')
         absent = (f'minion {presence["entry"]} without {presence["spell"]}' if presence

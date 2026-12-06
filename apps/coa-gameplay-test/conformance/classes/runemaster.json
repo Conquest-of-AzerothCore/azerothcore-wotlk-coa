@@ -868,9 +868,172 @@
           "source": "precondition fixture, not the subject: the equip aura 653267 the weapon enchant would grant (the enchant cast needs ADR 1541), set by the harness before every Elemental Burst"
         }
       ]
+    },
+    {
+      "aura": 801511,
+      "name": "Spellfire Runes",
+      "tooltip": "Your |cffffffffRuneblade|r now has a $802661h% chance, and |cffffffffWarpdagger|r a $h% chance, to reset the cooldown of |cffffffffSmolder|r, and increase the damage of your next |cffffffffSmolder|r by $801512s1%.",
+      "chance_token": "$802661h",
+      "band": true,
+      "baseline": true,
+      "trial_casts": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 573447
+      },
+      "trigger_text": "Your Runeblade",
+      "event_metric": "aura_stacks",
+      "stack_aura": 801512,
+      "stack_set": 0,
+      "stack_per_cast": 0,
+      "events_per_proc": 1,
+      "proc_spell": 801512,
+      "attempt_auras": [
+        {
+          "spell": 801512,
+          "stacks": 0,
+          "source": "precondition fixture, not the subject: Spellfire Runes ready aura 801512 reset to 0 before every cast so each proc's gain is counted cleanly"
+        }
+      ],
+      "base_mana_per_attempt": true,
+      "proc_spell_source": "AscensionRunemasterSecondary.cpp:186-197: after a completed Runeblade or Warpdagger cast with 801511 held the handler rolls roll_chance_i(ProcChance of 802661), removes the Smolder cooldown and AddAura(801512) on the caster (no spell cast event)",
+      "handler": "Runemaster secondary cast hook (AscensionRunemasterSecondary.cpp:186-197): Runeblade rolls ProcChance of 802661 (20), Warpdagger rolls ProcChance of 801511 (100); no spell_proc row for either; restore_charges (ADR 1560): Runeblade 573447 has 3 charges (6 s recharge), restored before every cast so no attempt fails SPELL_FAILED_NOT_READY (67); W1 charges of the trigger, W4 chance, W5 one roll per completed cast",
+      "dbc": {
+        "801511": {
+          "ProcChance": 100,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        },
+        "802661": {
+          "ProcChance": 20,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {},
+      "internal_cooldown_ms": 0,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "restore_charges": true
+    },
+    {
+      "aura": 705572,
+      "name": "Primordial Echoes",
+      "tooltip": "Your critical strikes dealt with |cffffffffPrimordial Blast|r now have a $h% chance to strike an additional time.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 502827
+      },
+      "trigger_text": "Your critical strikes dealt with Primordial Blast",
+      "critical_trials": {
+        "rating": "spell",
+        "source": "spell_proc 705572 HitMask 2 (PROC_HIT_CRITICAL), SpellFamilyMask 4194304/1048576/64 (Primordial Blast), ProcFlags 0x10000 (DONE_SPELL_MAGIC_DMG_CLASS_NEG): only a critical Primordial Blast hit rolls (rev_20260928_62_runemaster_primordial_echoes.sql)",
+        "exclude_spells": [
+          547525
+        ]
+      },
+      "base_mana_per_attempt": true,
+      "event_metric": "spell_cast_count",
+      "proc_spell": 547525,
+      "events_per_proc": 1,
+      "proc_spell_source": "705572 Effect[0] aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell[0] 547525 (Primordial Echoes Trigger, Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED casting Primordial Blast 502827 at the target): each proc is one cast of 547525 on the target",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 705572 ProcFlags 0x10000, SpellTypeMask 1, SpellPhaseMask 2, HitMask 2, Chance 0 so the Spell.dbc ProcChance 40 applies, no Cooldown; each proc casts 547525, whose Effect[0] SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED (SpellEffects.cpp:1076-1115) casts Primordial Blast 502827 again 500 ms later as a triggered cast: that echo hit is a critical landed hit of 502827 that is not a trial (critical_trials exclude_spells, ADR 1561); W4 chance, W2 the echo never rolls again, W7 forced crit",
+      "dbc": {
+        "705572": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "705572": {
+          "ProcFlags": 65536,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    },
+    {
+      "aura": 707876,
+      "name": "Power Overwhelming (Runeblade)",
+      "tooltip": "|cFF66DDFFLevel 40 Passive|r\r\nYour |cffffffffRuneblade|r and |cffffffffPrimordial Blast|r now have a $h% chance to grant you |cffffffffPower Overwhelming|r, resetting the cooldown of |cffffffffRunic Brand|r.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "residual_target": 0.001,
+      "min_detectable": 6,
+      "trigger": {
+        "action": "cast",
+        "spell": 573447
+      },
+      "trigger_text": "Your Runeblade and Primordial Blast",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 560051,
+      "proc_spell_source": "EffectTriggerSpell[0] of 707876 (aura 42 PROC_TRIGGER_SPELL): Power Overwhelming 560051 on the caster (the crit buff); Effect[1] triggers 561055, the Runic Brand cooldown reset",
+      "events_per_proc": 1,
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 707876 ProcFlags 65552, family 38 masks Primordial Blast and Runeblade, Chance 0 so DBC ProcChance 35, no Cooldown. W4 chance, W5 one roll per cast, W1 Runeblade 573447 charges restored before every cast (restore_charges, ADR 1560)",
+      "dbc": {
+        "707876": {
+          "ProcChance": 35,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "707876": {
+          "ProcFlags": 65552,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "base_mana_per_attempt": true,
+      "restore_charges": true
     }
   ],
-  "triggers": [],
+  "triggers": [
+    {
+      "aura": 801511,
+      "name": "Spellfire Runes",
+      "tooltip": "Your |cffffffffRuneblade|r now has a $802661h% chance, and |cffffffffWarpdagger|r a $h% chance, to reset the cooldown of |cffffffffSmolder|r, and increase the damage of your next |cffffffffSmolder|r by $801512s1%.",
+      "trigger": {
+        "action": "cast",
+        "spell": 500287,
+        "target": "self"
+      },
+      "trigger_text": "and Warpdagger a $h% chance",
+      "trigger_spell_text": "Warpdagger",
+      "trial_metric": "spell_cast_count",
+      "observe_spell": 801512,
+      "observe_source": "EffectTriggerSpell[0] of 801511",
+      "observe_metric": "aura_apply_count",
+      "per_trigger": 1,
+      "per_trigger_text": "a $h% chance",
+      "observe_note": "AscensionRunemasterSecondary.cpp:187-197 rolls ProcChance of 801511 (100) on every completed untriggered cast whose chain root is SPELL_WARPDAGGER 500287 (the class Warpdagger, AscensionRunemasterTravel.cpp:24) and AddAura(801512) on the caster",
+      "trial_attempts_factor": 2,
+      "trial_attempts_reason": "after a throw StartTravel replaces Warpdagger 500287 with its reactivation Warp 500587 (SetTemporarySpellReplacement, AscensionRunemasterTravel.cpp:145), so every second cast is the reactivation, not a counted 500287 cast: p02 read 137 counted casts of 273 attempts, each with one 801512 application",
+      "caster_power": {
+        "power": 0,
+        "value": 1480,
+        "source": "precondition fixture: base mana 1480 (class file base_mana) before every Warpdagger, whose cost is 12% of base mana"
+      },
+      "attempt_auras": [
+        {
+          "spell": 801512,
+          "stacks": 0,
+          "source": "precondition fixture, not the subject: Spellfire Runes ready aura 801512 removed before every Warpdagger so each grant is a new application"
+        }
+      ]
+    }
+  ],
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
@@ -8647,6 +8810,213 @@
       },
       "after_at_least": 14000,
       "after_at_most": 15000
+    },
+    {
+      "spell": 705568,
+      "name": "Windsage (the next 3 Runeblades strike again)",
+      "kind": "metric_delta",
+      "variant": "next_three_runeblades",
+      "label_suffix": "next_three_runeblades",
+      "quote": "Smolder now envelops you in wind, causing your next 3 Runeblades to strike an additional time",
+      "trigger_spell": 801087,
+      "target": "dummy",
+      "learn": [
+        573447
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1100,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 6500,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1480
+          }
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 706457,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "phase_auras": [
+        [
+          984948,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "spell_proc 705568 (rev_20260927_82_runemaster_elemental_talents.sql): each Smolder 801087 cast casts Windsage 705569, whose spell_proc row has Charges 3 and procs on Runeblade damage (mask2 0x40000, hit phase); aura_ascension_runemaster_windsage (AscensionRunemasterElementalTalents.cpp:115-145) casts the Nature strike 706457 at the target on each proc. Both phases cast Smolder then four Runeblades 573447 at the dummy (1100 ms apart, the fourth 6500 ms after the third so a Runeblade charge has recharged; mana set to 1480 before each, hit/expertise fixture 984948 so no Runeblade misses; Runeblade is learned because the caster does not know it): without 705568 no strike, with it exactly 3 strikes of 706457 for 4 Runeblades. W1 charges consumed, W5 one strike per Runeblade."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 573447,
+      "quote": "Slice an enemy with a rune-etched blade, dealing",
+      "observe_spell": 573447,
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "restore_charges": true,
+      "trials": 40,
+      "name": "Runeblade (attack power term)",
+      "variant": "ap_slope",
+      "label_suffix": "ap_slope",
+      "expected": 0.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "attack_power",
+        "coefficient": 0.3,
+        "source": "tooltip ${$m1+0+$SP*0.3+$AP*0.3} of Runeblade 573447",
+        "held": [
+          "spell_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two attack powers at one spell power: QA Test +1000 Melee and Ranged AP 10031 Effect[0] aura 99 set to 1000 (control) and 3000 (treatment), spell power school 2 held."
+    },
+    {
+      "kind": "hit_ratio",
+      "spell": 573447,
+      "quote": "Slice an enemy with a rune-etched blade, dealing",
+      "observe_spell": 573447,
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "restore_charges": true,
+      "trials": 40,
+      "name": "Runeblade (spell power term)",
+      "variant": "sp_slope",
+      "label_suffix": "sp_slope",
+      "expected": 0.3,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "coefficient": 0.3,
+        "source": "tooltip ${$m1+0+$SP*0.3+$AP*0.3} of Runeblade 573447",
+        "held": [
+          "attack_power"
+        ],
+        "done_factor": true,
+        "school": 2
+      },
+      "expected_source": "Runeblade 573447 (DmgClass 2 melee, SchoolMask 28 Fire/Nature/Frost, 3 charges, 6 s recharge, 7% base mana) Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE, tooltip \"Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage\". Charges restored before every trial cast (restore_charges, ADR 1533), mana set by cast_power 1480 (base mana). Spell penetration 823764 in both arms, non-critical hits only; the per-hit difference is the coefficient x the read stat difference x the damage-done factor read before every cast (melee_spell_damage_done_scripted, which carries the class tuning aura 887020 against the creature dummy). Two spell powers at one attack power: QA Test +1000 SP 10030 Effect[0] aura 345 (MiscValue 127, all schools) set to 1000 (control) and 3000 (treatment), read as spell_power school 2 (Fire, in the SchoolMask 28), attack power held."
     }
   ],
   "player_observations": [],
