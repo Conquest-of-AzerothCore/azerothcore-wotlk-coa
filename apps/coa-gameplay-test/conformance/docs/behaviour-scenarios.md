@@ -2708,7 +2708,10 @@ Options with a module:
 - [`after_gate_cast`](metric_delta_options/after_gate_cast.md): a real cast of the gate at the caster at the start of
   the after phase instead of an aura fixture, its aura read after it (ADR 1251, provisional)
 - [`shifted_control`](metric_delta_options/shifted_control.md): a resist chance with the gate learned judged equal to
-  the control at a resistance lowered by the gate's DBC points (ADR 1281, provisional)
+  the control at a resistance lowered by the gate's DBC points (ADR 1281, provisional); its `modified` key takes the
+  points of a flat modifier of a penetration effect instead (ADR 1577, provisional)
+- [`enemy_regeneration_off`](metric_delta_options/enemy_regeneration_off.md): the enemy player stops regenerating,
+  so a power or health it loses stays lost until the reading (ADR 1578, provisional)
 - [`corpse`](metric_delta_options/corpse.md): a creature corpse a real setup cast kills in the treatment phase (ADR
   0493)
 - [`player_spell_power`](metric_delta_options/player_spell_power.md): the caster's spell-power fixture (ADR 0364)
