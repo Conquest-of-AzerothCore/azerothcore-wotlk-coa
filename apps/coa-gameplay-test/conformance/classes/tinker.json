@@ -21804,6 +21804,1206 @@
       "observe_source": "510176 Strength Bionics Effect[0] SPELL_AURA_MOD_DAMAGE_TAKEN (flat amount, MiscValue 126) BasePoints 74 + 1 = 75 ($s1 = 75, \"by up to\"): Unit::SpellDamageBonusTaken adds the benefit scaled by the strike coefficient and the level factor (Unit.cpp:10296-10315); Light of the Naaru 41394 (1100 exact Holy) carries no coefficient loss, a probe measured 1175 against 1100 (+75, the full benefit, the \"up to\" maximum). The caster takes the strike without and with a real Strength Bionics 510176 cast on itself (TARGET_UNIT_TARGET_PARTY); the healing half (claim 92) is a question: the benefit of a heal measured above 80 (questions.md).",
       "cast_power": 1740,
       "band_points": 1.0
+    },
+    {
+      "spell": 704111,
+      "name": "Explosive Personality (ranged attack power 50% of Intellect)",
+      "variant": "rap_int",
+      "trigger_spell": 60235,
+      "gate_spell": 704111,
+      "target": "caster",
+      "metric": "ranged_attack_power",
+      "fields": {},
+      "before_expected": 236.0,
+      "expected": 270.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "704111 Effect[0] aura 212 SPELL_AURA_MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT MiscValue 3 (Intellect), BasePoints 49 + 1 = 50 ($s1; Spell.dbc 4e4ed9ba). Reference Intellect 68 and ranged attack power 236 (class file reference_stats): 0.50 x 68 = +34, read before (control) and after a real learn of 704111, tolerance 1.",
+      "expected_gain": 34.0,
+      "quote": "Increases your ranged attack power by $s1% of your Intellect.",
+      "kind": "metric_delta",
+      "label_suffix": "rap_int"
+    },
+    {
+      "spell": 707833,
+      "name": "Explosive Personality (ranged attack power 100% of Intellect)",
+      "variant": "rap_int",
+      "trigger_spell": 60235,
+      "gate_spell": 707833,
+      "target": "caster",
+      "metric": "ranged_attack_power",
+      "fields": {},
+      "before_expected": 236.0,
+      "expected": 304.0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "707833 Effect[0] aura 212 SPELL_AURA_MOD_RANGED_ATTACK_POWER_OF_STAT_PERCENT MiscValue 3 (Intellect), BasePoints 99 + 1 = 100 ($s1; Spell.dbc 4e4ed9ba). Reference Intellect 68 and ranged attack power 236: 1.00 x 68 = +68, read before (control) and after a real learn of 707833, tolerance 1.",
+      "expected_gain": 68.0,
+      "quote": "Increases your ranged attack power by $s1% of your Intellect.",
+      "kind": "metric_delta",
+      "label_suffix": "rap_int"
+    },
+    {
+      "spell": 705825,
+      "name": "Flexible Thinking 705825 (Agility +4%)",
+      "variant": "agility",
+      "trigger_spell": 60235,
+      "gate_spell": 705825,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 126.0,
+      "expected": 131.04,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705825 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 1 (Agility), BasePoints 3 + 1 = 4 ($s1; Spell.dbc 4e4ed9ba). Live unrounded stat_exact for stat 1 (reference 126.0) before (control) and after a real learn of 705825: ratio 1.04, tolerance 0.002.",
+      "expected_ratio": 1.04,
+      "quote": "Increases Agility and Intellect by $s1%.",
+      "kind": "metric_delta",
+      "label_suffix": "agility"
+    },
+    {
+      "spell": 705825,
+      "name": "Flexible Thinking 705825 (Intellect +4%)",
+      "variant": "intellect",
+      "trigger_spell": 60235,
+      "gate_spell": 705825,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 68.0,
+      "expected": 70.72,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705825 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 3 + 1 = 4 ($s1; Spell.dbc 4e4ed9ba). Live unrounded stat_exact for stat 3 (reference 68.0) before (control) and after a real learn of 705825: ratio 1.04, tolerance 0.002.",
+      "expected_ratio": 1.04,
+      "quote": "Increases Agility and Intellect by $s1%.",
+      "kind": "metric_delta",
+      "label_suffix": "intellect"
+    },
+    {
+      "spell": 705826,
+      "name": "Flexible Thinking 705826 (Agility +6%)",
+      "variant": "agility",
+      "trigger_spell": 60235,
+      "gate_spell": 705826,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 126.0,
+      "expected": 133.56,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705826 Effect[1] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 1 (Agility), BasePoints 5 + 1 = 6 ($s1; Spell.dbc 4e4ed9ba). Live unrounded stat_exact for stat 1 (reference 126.0) before (control) and after a real learn of 705826: ratio 1.06, tolerance 0.002.",
+      "expected_ratio": 1.06,
+      "quote": "Increases Agility and Intellect by $s1%.",
+      "kind": "metric_delta",
+      "label_suffix": "agility"
+    },
+    {
+      "spell": 705826,
+      "name": "Flexible Thinking 705826 (Intellect +6%)",
+      "variant": "intellect",
+      "trigger_spell": 60235,
+      "gate_spell": 705826,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 68.0,
+      "expected": 72.08,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705826 Effect[0] aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE MiscValue 3 (Intellect), BasePoints 5 + 1 = 6 ($s1; Spell.dbc 4e4ed9ba). Live unrounded stat_exact for stat 3 (reference 68.0) before (control) and after a real learn of 705826: ratio 1.06, tolerance 0.002.",
+      "expected_ratio": 1.06,
+      "quote": "Increases Agility and Intellect by $s1%.",
+      "kind": "metric_delta",
+      "label_suffix": "intellect"
+    },
+    {
+      "spell": 705802,
+      "name": "Scientific Nature (healing power 20% of Intellect)",
+      "variant": "healing_int",
+      "trigger_spell": 60235,
+      "gate_spell": 705802,
+      "target": "caster",
+      "metric": "healing_power",
+      "fields": {
+        "school": 3
+      },
+      "before_expected": 0,
+      "expected": 13,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705802 Effect[0] aura 175 SPELL_AURA_MOD_SPELL_HEALING_OF_STAT_PERCENT MiscValue 127, BasePoints 19 + 1 = 20 ($s1; Spell.dbc 4e4ed9ba). Unit::SpellBaseHealingBonusDone adds int32(20% of Intellect): reference Intellect 68 gives 13.6, truncated 13; Nature healing power (school 3) read before (control) and after a real learn, tolerance 0.5.",
+      "expected_gain": 13,
+      "quote": "Increases your healing power by $s1% of your Intellect",
+      "kind": "metric_delta",
+      "label_suffix": "healing_int"
+    },
+    {
+      "spell": 705781,
+      "name": "Refined Gunpowder 705781 (ranged haste +3%)",
+      "variant": "ranged_haste",
+      "trigger_spell": 60235,
+      "gate_spell": 705781,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 2
+      },
+      "before_expected": 1000,
+      "expected": 970.8737864077669,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705781 Effect[1] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 2 + 1 = 3 ($s2; Spell.dbc 4e4ed9ba). Ranged attack time (hand 2) before (control) and after a real learn of 705781: ratio 1/1.03, tolerance 0.002.",
+      "expected_ratio": 0.970874,
+      "quote": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+      "kind": "metric_delta",
+      "label_suffix": "ranged_haste"
+    },
+    {
+      "spell": 705782,
+      "name": "Refined Gunpowder 705782 (ranged haste +6%)",
+      "variant": "ranged_haste",
+      "trigger_spell": 60235,
+      "gate_spell": 705782,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 2
+      },
+      "before_expected": 1000,
+      "expected": 943.3962264150942,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705782 Effect[1] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 5 + 1 = 6 ($s2; Spell.dbc 4e4ed9ba). Ranged attack time (hand 2) before (control) and after a real learn of 705782: ratio 1/1.06, tolerance 0.002.",
+      "expected_ratio": 0.943396,
+      "quote": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+      "kind": "metric_delta",
+      "label_suffix": "ranged_haste"
+    },
+    {
+      "spell": 705781,
+      "name": "Refined Gunpowder 705781 (spell haste +3%)",
+      "variant": "spell_haste",
+      "trigger_spell": 60235,
+      "gate_spell": 705781,
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.970873786407767,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705781 Effect[2] aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 2 + 1 = 3 ($s2; Spell.dbc 4e4ed9ba). cast_speed_multiplier before (control 1.0) and after a real learn: 1/1.03, tolerance 0.0005.",
+      "quote": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+      "kind": "metric_delta",
+      "label_suffix": "spell_haste"
+    },
+    {
+      "spell": 705782,
+      "name": "Refined Gunpowder 705782 (spell haste +6%)",
+      "variant": "spell_haste",
+      "trigger_spell": 60235,
+      "gate_spell": 705782,
+      "target": "caster",
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.9433962264150942,
+      "tolerance": 0.0005,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705782 Effect[2] aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 5 + 1 = 6 ($s2; Spell.dbc 4e4ed9ba). cast_speed_multiplier before (control 1.0) and after a real learn: 1/1.06, tolerance 0.0005.",
+      "quote": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+      "kind": "metric_delta",
+      "label_suffix": "spell_haste"
+    },
+    {
+      "spell": 801384,
+      "name": "Build: Mechsuit (armor +800 in the suit)",
+      "variant": "suit_armor",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 273,
+      "expected": 1073,
+      "tolerance": 1,
+      "observe_source": "801385 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1 (armor), BasePoints 99 + 1 = 100 and EffectRealPointsPerLevel 14 over (caster level 60, capped at MaxLevel 60) - max(BaseLevel 10, SpellLevel 10) = 50 levels = 700 (SpellEffectInfo::CalcValue, SpellInfo.cpp:481-505): 800 armor (the tooltip $801385ppl1 shows the per-level 14 itself, a text/DBC divergence recorded in progress.md; G-44). Armor read before and after casting Build: Mechsuit 801384 with Scrap fixtured to 100.",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "gain": true,
+      "quote": "your armor by ${$801385m1+$801385ppl1},",
+      "kind": "metric_delta",
+      "label_suffix": "suit_armor"
+    },
+    {
+      "spell": 801384,
+      "name": "Build: Mechsuit (movement speed +10% in the suit)",
+      "variant": "suit_speed",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.1,
+      "tolerance": 0.001,
+      "observe_source": "803329 Effect[0] aura 32 SPELL_AURA_MOD_INCREASE_MOUNTED_SPEED BasePoints 9 + 1 = 10 ($803329s1; Spell.dbc 4e4ed9ba). run_speed_rate before (1.0) and after casting Build: Mechsuit 801384: x1.10 (the mounted-speed aura 32 applies inside the suit).",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "ratio": true,
+      "quote": "and your movement speed by $803329s1%$?s681001[, reducing all damage taken by $801385s2%][].",
+      "kind": "metric_delta",
+      "label_suffix": "suit_speed"
+    },
+    {
+      "spell": 806631,
+      "name": "Defensive Utility (the Mechsuit armor +50% more)",
+      "variant": "suit_armor_more",
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 1073,
+      "expected": 1609.5,
+      "tolerance": 1,
+      "observe_source": "806631 Defensive Utility adds 680999 (Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT MiscValue 127, BasePoints 49 + 1 = 50 = $680999s1) to the Mechsuit: armor in the suit is read without (before) and with 806631 learned (after): ratio 1.5 of the suit armor.",
+      "trigger_spell": 801384,
+      "target": "caster",
+      "cast_in_before": true,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "ratio": true,
+      "gate_spell": 806631,
+      "quote": "Your Mechsuit will now increase your armor by an additional $680999s1%.",
+      "kind": "metric_delta",
+      "label_suffix": "suit_armor_more"
+    },
+    {
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "spell": 547209,
+      "name": "Bomb Toss (reduces the armor by 5%)",
+      "variant": "armor_cut",
+      "trigger_spell": 547209,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 501.6,
+      "tolerance": 1.5,
+      "wait_ms": 3000,
+      "observe_source": "572053 Effect[0] aura 101 SPELL_AURA_MOD_RESISTANCE_PCT MiscValue 1, BasePoints -6 + 1 = -5 ($572053s1 = 5; Spell.dbc 4e4ed9ba): dummy armor read without a cast (control) and 3000 ms after one Bomb Toss 547209 (spell penetration fixture 823764 so the missile cannot be resisted): 0.95 of it.",
+      "quote": "and reducing their armor by $572053s1% for $572053d,",
+      "kind": "metric_delta",
+      "label_suffix": "armor_cut"
+    },
+    {
+      "spell": 803802,
+      "name": "Build: Shield Beacon (allies near the beacon gain the rank armor, 760 at this rank)",
+      "variant": "beacon_armor",
+      "trigger_spell": 803802,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "void_on_cast_failure": true,
+      "measure_actor": "ally",
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 273,
+      "expected": 1033,
+      "tolerance": 1,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "observe_source": "Build: Shield Beacon 803802 summons the beacon 55036 (Effect[1] MiscValue) whose field casts the rank helper 803807 on allies (AscensionTinkerSummons.cpp:580-586): 803807 Effect[0] aura 22 SPELL_AURA_MOD_RESISTANCE MiscValue 1, BasePoints 759 + 1 = 760, no points per level (Spell.dbc 4e4ed9ba). The tooltip token ${$801256m1+$801256ppl1} names the rank 1 helper 801256 (220) on every rank: a text/DBC divergence, status 2 text-align (G-44, fix-notes/shield-beacon-armor.md). The grouped ally standing at the caster reads armor 273 before the cast (control) and 4500 ms after it 273 + 760 = 1033.",
+      "quote": "increasing the Armor of nearby allies by ${$801256m1+$801256ppl1}.",
+      "kind": "metric_delta",
+      "label_suffix": "beacon_armor"
+    },
+    {
+      "spell": 505336,
+      "name": "Clockwork Ingenuity (the Sentry Turret maximum health +10%)",
+      "variant": "summon_health",
+      "trigger_spell": 60235,
+      "gate_spell": 505336,
+      "target": "caster",
+      "metric": "owned_creature_max_health",
+      "fields": {
+        "entry": 50046
+      },
+      "before_expected": 1,
+      "expected": 1.1,
+      "tolerance": 0.01,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "505336 Effect[1] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS aura 133 SPELL_AURA_MOD_INCREASE_HEALTH_PERCENT BasePoints 9 + 1 = 10 ($s2; Spell.dbc 4e4ed9ba): the maximum health of the Sentry Turret (50046) built by Build: Sentry Turret 500239 is read before (control) and after a real learn of 505336: ratio 1.10.",
+      "expected_ratio": 1.1,
+      "cast_in_before": false,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_power": 1740,
+      "quote": "Increases the maximum health of your summons by $s2%.",
+      "kind": "metric_delta",
+      "label_suffix": "summon_health"
+    },
+    {
+      "spell": 805305,
+      "name": "Combat Symbiosis (ally melee haste +20%)",
+      "variant": "ally_haste",
+      "trigger_spell": 805305,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 1900,
+      "expected": 1583.3333,
+      "tolerance": 2,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "805305 Effect[1] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 19 + 1 = 20 ($s1; Effect[0] aura 216 SPELL_AURA_HASTE_SPELLS is the same +20%; Spell.dbc 4e4ed9ba): the grouped ally main-hand attack time (1900 ms) reads 1900 / 1.2 = 1583.33 after one Combat Symbiosis cast at it and 1900 without (control).",
+      "quote": "Electrify an allies' body, increasing their haste by $s1%",
+      "kind": "metric_delta",
+      "label_suffix": "ally_haste"
+    },
+    {
+      "spell": 805305,
+      "name": "Combat Symbiosis (ally spell haste +20%)",
+      "variant": "ally_spell_haste",
+      "trigger_spell": 805305,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1
+      },
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.833333,
+      "tolerance": 0.0005,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "805305 Effect[0] aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 19 + 1 = 20 ($s1; Spell.dbc 4e4ed9ba): the grouped ally cast_speed_multiplier reads 1 without the cast (control) and 1 / 1.2 = 0.833333 after it.",
+      "quote": "Electrify an allies' body, increasing their haste by $s1%",
+      "kind": "metric_delta",
+      "label_suffix": "ally_spell_haste"
+    },
+    {
+      "spell": 707265,
+      "name": "Frozen Bomb Launcher (Sentry Turret damage slows the enemy by 10%)",
+      "variant": "turret_slow",
+      "trigger_spell": 500549,
+      "gate_spell": 707265,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "dummy",
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.1428571429,
+      "expected": 1.0285714286,
+      "tolerance": 0.001,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "707266 Freeze Bomb Effect[0] aura 33 SPELL_AURA_MOD_DECREASE_SPEED BasePoints -11 + 1 = -10 ($707266s1 = 10; Spell.dbc 4e4ed9ba), cast by the Sentry Turret (50046) when its damage lands once 707265 (Effect[0] ASCENSION_APPLY_AURA_TO_SUMMONS) is learned: the dummy run speed rate reads 1.142857 with the turret up and no Scrap Shot cast (control) and, 3500 ms after one Scrap Shot at it, 1.142857 x 0.9 = 1.028571 with it.",
+      "quote": "Damage dealt by your Sentry Turrets will now slow enemy movement speed by $707266s1% for $707266d,",
+      "kind": "metric_delta",
+      "label_suffix": "turret_slow"
+    },
+    {
+      "trigger_spell": 805308,
+      "target": "caster",
+      "cast_in_before": false,
+      "measure_actor": "ally",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "tolerance": 0.001,
+      "wait_ms": 3000,
+      "expire_ms": 30500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "spell": 560774,
+      "name": "Build: Battery Recharge Station (Depleting Battery: movement speed +10%)",
+      "variant": "depleting_speed",
+      "expected": 1.1,
+      "observe_source": "560774 Depleting Battery Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 9 + 1 = 10 ($s1; Spell.dbc 4e4ed9ba) applied to party members around the station: the ally 3 yd from the station reads run_speed_rate 1.0 before the station is built (control) and 1.1 3000 ms after the cast.",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "kind": "metric_delta",
+      "label_suffix": "depleting_speed"
+    },
+    {
+      "spell": 705786,
+      "name": "Junker (the pet attack power +5%)",
+      "variant": "pet_ap",
+      "trigger_spell": 500549,
+      "gate_spell": 705786,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "owned_scrapmaw",
+      "cast_in_before": false,
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 121,
+      "expected": 127.05,
+      "tolerance": 1,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "observe_source": "705787 Junker Effect[0] aura 166 SPELL_AURA_MOD_ATTACK_POWER_PCT BasePoints 4 + 1 = 5 ($705787s1; Spell.dbc 4e4ed9ba) cast by the Scrapmaw (50048) on itself after each Scrap Shot once 705786 is learned: the pet attack power read before (no Scrap Shot) and 3000 ms after one Scrap Shot.",
+      "quote": "Casting Spanner Smash and Scrap Shot now increases your pet's attack power by $705787s1% for $705787d,",
+      "kind": "metric_delta",
+      "label_suffix": "pet_ap"
+    },
+    {
+      "spell": 547209,
+      "name": "Bomb Toss (the armor cut lasts 15 sec) (still there at 14100 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "bomb_armor_held",
+      "label_suffix": "bomb_armor_held",
+      "quote": "and reducing their armor by $572053s1% for $572053d,",
+      "trigger_spell": 547209,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572053,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 14924,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          14924,
+          15024
+        ]
+      },
+      "apply_stamp": {
+        "aura": 572053,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          13500,
+          14850
+        ],
+        "source": "572053 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $572053d): the armor cut is applied by the Bomb Toss missile; the dummy carries 572053 when read 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it; uncast control 0. The reading lies 14100 ms after the stamped apply: a held reading from 13500 ms excludes 13500 ms, 10% off"
+      },
+      "observe_source": "572053 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $572053d): the armor cut is applied by the Bomb Toss missile; the dummy carries 572053 when read 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it; uncast control 0.",
+      "dummy_distance": 10,
+      "cast_power": 1740
+    },
+    {
+      "spell": 547209,
+      "name": "Bomb Toss (the armor cut lasts 15 sec) (gone at 15900 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "bomb_armor_gone",
+      "label_suffix": "bomb_armor_gone",
+      "quote": "and reducing their armor by $572053s1% for $572053d,",
+      "trigger_spell": 547209,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 572053,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 16724,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          16724,
+          16824
+        ]
+      },
+      "apply_stamp": {
+        "aura": 572053,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          15150,
+          16500
+        ],
+        "source": "572053 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $572053d): the armor cut is applied by the Bomb Toss missile; the dummy carries 572053 when read 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it; uncast control 0. The reading lies 15900 ms after the stamped apply: a gone reading up to 16500 ms excludes 16500 ms, 10% off"
+      },
+      "observe_source": "572053 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $572053d): the armor cut is applied by the Bomb Toss missile; the dummy carries 572053 when read 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it; uncast control 0.",
+      "dummy_distance": 10,
+      "cast_power": 1740
+    },
+    {
+      "spell": 560774,
+      "name": "Build: Battery Recharge Station (Depleting Battery lasts 30 sec) (still there at 28200 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "depleting_held",
+      "label_suffix": "depleting_held",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 560774
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 30200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          30200,
+          30300
+        ]
+      },
+      "apply_stamp": {
+        "aura": 560774,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          27000,
+          29700
+        ],
+        "source": "560774 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $560774d): the station casts it on the ally on its update tick; the ally carries 560774 0.94 x 30 s after the stamped apply and not 1.06 x 30 s after it. The reading lies 28200 ms after the stamped apply: a held reading from 27000 ms excludes 27000 ms, 10% off"
+      },
+      "observe_source": "560774 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $560774d): the station casts it on the ally on its update tick; the ally carries 560774 0.94 x 30 s after the stamped apply and not 1.06 x 30 s after it.",
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 560774,
+      "name": "Build: Battery Recharge Station (Depleting Battery lasts 30 sec) (gone at 31800 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "depleting_gone",
+      "label_suffix": "depleting_gone",
+      "quote": "Movement speed increased by $s1% for $d.",
+      "trigger_spell": 805308,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "metric": "aura",
+      "fields": {
+        "spell": 560774
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 33800,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560774,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          33800,
+          33900
+        ]
+      },
+      "apply_stamp": {
+        "aura": 560774,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          30300,
+          33000
+        ],
+        "source": "560774 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $560774d): the station casts it on the ally on its update tick; the ally carries 560774 0.94 x 30 s after the stamped apply and not 1.06 x 30 s after it. The reading lies 31800 ms after the stamped apply: a gone reading up to 33000 ms excludes 33000 ms, 10% off"
+      },
+      "observe_source": "560774 DurationIndex 9 = 30000 ms (SpellDuration.dbc, $560774d): the station casts it on the ally on its update tick; the ally carries 560774 0.94 x 30 s after the stamped apply and not 1.06 x 30 s after it.",
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 3
+      },
+      "cast_in_before": false
+    },
+    {
+      "spell": 705786,
+      "name": "Junker (the pet attack power bonus lasts 15 sec) (still there at 14100 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "junker_held",
+      "label_suffix": "junker_held",
+      "quote": "Casting Spanner Smash and Scrap Shot now increases your pet's attack power by $705787s1% for $705787d,",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "owned_scrapmaw",
+      "metric": "aura",
+      "fields": {
+        "spell": 705787
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 16100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          16200,
+          16300
+        ]
+      },
+      "apply_stamp": {
+        "aura": 705787,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          13500,
+          14850
+        ],
+        "source": "705787 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $705787d): the Scrapmaw casts 705787 on itself after a Scrap Shot once 705786 is learned; it carries 705787 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it. The reading lies 14100 ms after the stamped apply: a held reading from 13500 ms excludes 13500 ms, 10% off"
+      },
+      "observe_source": "705787 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $705787d): the Scrapmaw casts 705787 on itself after a Scrap Shot once 705786 is learned; it carries 705787 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "gate_spell": 705786,
+      "cast_in_before": false,
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      }
+    },
+    {
+      "spell": 705786,
+      "name": "Junker (the pet attack power bonus lasts 15 sec) (gone at 15900 ms after it is applied)",
+      "kind": "metric_delta",
+      "variant": "junker_gone",
+      "label_suffix": "junker_gone",
+      "quote": "Casting Spanner Smash and Scrap Shot now increases your pet's attack power by $705787s1% for $705787d,",
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "owned_scrapmaw",
+      "metric": "aura",
+      "fields": {
+        "spell": 705787
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 17900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "game_time": {
+        "after": [
+          18000,
+          18100
+        ]
+      },
+      "apply_stamp": {
+        "aura": 705787,
+        "applied": "after_trigger",
+        "anchor": 823764,
+        "window": [
+          15150,
+          16500
+        ],
+        "source": "705787 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $705787d): the Scrapmaw casts 705787 on itself after a Scrap Shot once 705786 is learned; it carries 705787 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it. The reading lies 15900 ms after the stamped apply: a gone reading up to 16500 ms excludes 16500 ms, 10% off"
+      },
+      "observe_source": "705787 DurationIndex 8 = 15000 ms (SpellDuration.dbc, $705787d): the Scrapmaw casts 705787 on itself after a Scrap Shot once 705786 is learned; it carries 705787 0.94 x 15 s after the stamped apply and not 1.06 x 15 s after it.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "gate_spell": 705786,
+      "cast_in_before": false,
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      }
+    },
+    {
+      "spell": 705781,
+      "name": "Refined Gunpowder 705781 (Scrap Shot damage +3% against the Mechanical dummy)",
+      "kind": "hit_ratio",
+      "variant": "mech_damage",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705781
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected": 1.03,
+      "expected_source": "705781 Effect[0] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS MiscValue 256 (creature type mask: Mechanical), BasePoints 2 + 1 = 3 ($s2; Spell.dbc 4e4ed9ba). Scrap Shot 500549 hits the Mechanical test dummy (entry 36) without and with a real learn of 705781: mean ratio 1.03.",
+      "quote": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+      "label_suffix": "mech_damage"
+    },
+    {
+      "spell": 705781,
+      "name": "Refined Gunpowder 705781 (no damage change against a Humanoid)",
+      "kind": "hit_ratio",
+      "variant": "mech_control",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705781
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected": 1.0,
+      "expected_source": "705781 Effect[0] aura 168 MOD_DAMAGE_DONE_VERSUS MiscValue 256 applies to Mechanical creatures only: Scrap Shot on a Humanoid (creature 6, Kobold Vermin) reads ratio 1.0 with 705781 learned.",
+      "target_entry": 6,
+      "quote": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+      "label_suffix": "mech_control"
+    },
+    {
+      "spell": 705782,
+      "name": "Refined Gunpowder 705782 (Scrap Shot damage +6% against the Mechanical dummy)",
+      "kind": "hit_ratio",
+      "variant": "mech_damage",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705782
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected": 1.06,
+      "expected_source": "705782 Effect[0] aura 168 SPELL_AURA_MOD_DAMAGE_DONE_VERSUS MiscValue 256 (creature type mask: Mechanical), BasePoints 5 + 1 = 6 ($s2; Spell.dbc 4e4ed9ba). Scrap Shot 500549 hits the Mechanical test dummy (entry 36) without and with a real learn of 705782: mean ratio 1.06.",
+      "quote": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+      "label_suffix": "mech_damage"
+    },
+    {
+      "spell": 705782,
+      "name": "Refined Gunpowder 705782 (no damage change against a Humanoid)",
+      "kind": "hit_ratio",
+      "variant": "mech_control",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          705782
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected": 1.0,
+      "expected_source": "705782 Effect[0] aura 168 MOD_DAMAGE_DONE_VERSUS MiscValue 256 applies to Mechanical creatures only: Scrap Shot on a Humanoid (creature 6, Kobold Vermin) reads ratio 1.0 with 705782 learned.",
+      "target_entry": 6,
+      "quote": "Increases your haste and your damage dealt against Mechanical creatures by $s2%.",
+      "label_suffix": "mech_control"
+    },
+    {
+      "spell": 707254,
+      "name": "Tank Buster (Scrap Shot ignores 25% of the armor of a Burning target)",
+      "kind": "hit_ratio",
+      "variant": "armor_ignore",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707254
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected": 1.0854516,
+      "expected_source": "707254 Effect[0] aura 112 OVERRIDE_CLASS_SCRIPTS BasePoints 24 + 1 = 25 ($s1; Spell.dbc 4e4ed9ba): Unit.cpp:2565-2575 adds the aura amount to the ignored armor for Tinker Scrap Shot (family flags 16/256) against a victim with a Fire periodic damage aura (Immolate 348 as the Burning fixture). The dummy armor is 528 + 2 x 1000 (QA Test +1000 Armor 10049 twice) = 2528: the armor left is 2528 (control) and floor(0.75 x 2528) = 1896 (treatment); expected ratio (1 - DR(1896)) / (1 - DR(2528)) = 0.74365 / 0.68510 = 1.08545 (mitigation.armor_reduction, caster and target level 60).",
+      "target_auras": [
+        [
+          10049,
+          2
+        ],
+        [
+          348,
+          1
+        ]
+      ],
+      "quote": "Your Scrap Shot now ignores $s1% of the target's Armor when damaging Burning targets.",
+      "label_suffix": "armor_ignore"
+    },
+    {
+      "spell": 707254,
+      "name": "Tank Buster (no armor change against a target that is not burning)",
+      "kind": "hit_ratio",
+      "variant": "armor_ignore_cold",
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707254
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "expected": 1.0,
+      "expected_source": "707254 applies its armor ignore only against a Burning victim (Unit.cpp:2565-2575): the same Scrap Shot on the dummy with armor 2528 and no Fire periodic aura reads ratio 1.0 with 707254 learned.",
+      "target_auras": [
+        [
+          10049,
+          2
+        ]
+      ],
+      "quote": "Your Scrap Shot now ignores $s1% of the target's Armor when damaging Burning targets.",
+      "label_suffix": "armor_ignore_cold"
     }
   ],
   "player_observations": [],
