@@ -9586,6 +9586,335 @@
       "margin_ms": 400,
       "target": "dummy",
       "observe_source": "806737 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL 706522; 706522 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN (165), MiscValue 712325, BasePoints -5001 + 1 = -5000 ms. Zenith 712325 RecoveryTime 45000 ms: after a Smolder 502628 cast the recast is refused before 40000 ms and allowed after it (pattern of Blood Mage The Council Assembled 504103, cost_gate cooldown after_casts). Reference search 2026-12-06: nothing found beyond the tooltip."
+    },
+    {
+      "spell": 502827,
+      "name": "Primordial Blast (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Launch a primordial missile at an enemy, dealing ${$m1+0+$SP*.66+$AP*.22} Elemental Damage$?s500309[ and generates a Glyph][].",
+      "trigger_spell": 502827,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502827,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 15342.5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502827 Description: $m1+0+$SP*.66+$AP*.22 Elemental Damage. Level-60 rank 502827 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (569.5 with die 90), plus the AP term 52.58 (attack power 239 of the reference stats) plus 0.66 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 15342.5, window +-56 (die range and attack power rounding).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 15286.5,
+      "after_at_most": 15398.5,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502827
+      ]
+    },
+    {
+      "spell": 502834,
+      "name": "Elemental Burst (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Blasts an enemy for ${$m1+0+$SP*.55+$AP*.05} Elemental Damage$?s500309[ and generates a Glyph][].",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502834,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12680.6,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502834 Description: $m1+0+$SP*.55+$AP*.05 Elemental Damage. Level-60 rank 502834 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (412.0 with die 39), plus the AP term 11.95 (attack power 239 of the reference stats) plus 0.55 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 12680.6, window +-28 (die range and attack power rounding).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 12652.6,
+      "after_at_most": 12708.6,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502834
+      ]
+    },
+    {
+      "spell": 572120,
+      "name": "Glyphic Ruin (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Unleash your active Glyph effect on an enemy and deal ${$m1+0+$SP*1} Elemental Damage.",
+      "trigger_spell": 572120,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572120,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 22781.6,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572120 Description: $m1+0+$SP*1 Elemental Damage. Level-60 rank 572120 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (524.0 with die 135), plus the AP term 0 (attack power 239 of the reference stats) plus 1.0 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 22781.6, window +-82 (die range and attack power rounding).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 22699.6,
+      "after_at_most": 22863.6,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        572120
+      ],
+      "weapon_set": "Glyphic"
+    },
+    {
+      "spell": 520074,
+      "name": "Thaumaturgy (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Blast an enemy for ${$m1+0+$spa*.41+$AP*0.1} Arcane damage and unleash your active Glyph effect.",
+      "trigger_spell": 520074,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 520074,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 9721.8,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520074 Description: $m1+0+$spa*.41+$AP*0.1 Arcane damage. Level-60 rank 520074 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (534.5 with die 24), plus the AP term 23.9 (attack power 239 of the reference stats) plus 0.41 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 9721.8, window +-18 (die range and attack power rounding).",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 9703.8,
+      "after_at_most": 9739.8,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        520074
+      ],
+      "weapon_set": "Glyphic"
+    },
+    {
+      "spell": 563206,
+      "name": "Primordial Pulse (area lasts 2 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Inscribe an area with runes for $d,",
+      "trigger_spell": 563206,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 563206
+      },
+      "before_expected": 0,
+      "expected": 1800,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "563206 DurationIndex 39 = 2000 ms ($d), Effect[0] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE every 499 ms triggering 520111. One real Primordial Pulse at the dummy 5 yd in front of the caster; remaining time of 563206 on the dummy 500 ms after the cast: under 2000 and above 1200; 0 before the cast.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 1200,
+      "after_at_most": 1999,
+      "cast_power": 1480
+    },
+    {
+      "spell": 573447,
+      "name": "Runeblade (3 charges spent, 4th refused before the recharge)",
+      "kind": "metric_delta",
+      "variant": "charges_before_recharge",
+      "label_suffix": "charges_before_recharge",
+      "quote": "3 Charges,",
+      "trigger_spell": 573447,
+      "learn": [
+        573447
+      ],
+      "target": "dummy",
+      "dummy_distance": 5,
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 573447
+            },
+            "before_expected": 0,
+            "expected": 67,
+            "tolerance": 0,
+            "source": "4th cast of 573447 at ~4800 ms (after 3 charges spent at 0/1600/3200 ms, inside the 5000 ms recharge) fails SPELL_FAILED_NOT_READY (67)"
+          }
+        ]
+      },
+      "observe_source": "573447 SpellCharges.dbc -> SpellChargesCategory 110 (MaxCharges 3, RecoveryTime 5000 ms; the tooltip text says '6 sec recharge', the DBC governs: text-align item, claim 246). Casts 573447 at t=0, 1600 and 3200 ms with reset_cooldown false (GCD 1500 ms) and a 4th cast at ~4800 ms (96% of 5000 ms): exactly 3 hits of 573447 land on the dummy 5 yd in front of the caster (control 0) and the 4th attempt fails NOT_READY (67). The recharge length itself is not judged here (fix-notes/runeblade-recharge-6s-vs-dbc-5s.md)."
+    },
+    {
+      "spell": 801086,
+      "name": "Convergence (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "For $d,",
+      "trigger_spell": 801086,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 801086
+      },
+      "before_expected": 0,
+      "expected": 14500,
+      "tolerance": 0.0001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801086 DurationIndex 8 = 15000 ms ($d). The remaining time of Convergence on the caster read right after one real cast: under 15000 and above 14000; 0 before the cast.",
+      "after_at_least": 14000,
+      "after_at_most": 15000
     }
   ],
   "player_observations": [],
