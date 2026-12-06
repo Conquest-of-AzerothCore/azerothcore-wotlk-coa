@@ -10887,6 +10887,124 @@
       "expected_source": "706670 Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 15 (SPELLMOD_CRIT_DAMAGE_BONUS), BasePoints 14 + 1 = +15% ($s1), class mask SpellFamilyFlags[0] 8389376 on family 38 (F-4 c8219575d1 adds the Hurricane strike 645437). Hurricane strike 645437 is DmgClass 2 (melee): Unit::SpellCriticalDamageBonus gives a melee spell a 100% critical bonus (a critical hit is 2.00x), and the modifier raises the bonus by 15% (2.15x): whole-hit ratio 2.15 / 2.00 = 1.075 (mentor M-4-2, M-5-5). Hurricane 645435 cast (ManaCostPercentage 14 paid by cast_power 1480 = the base mana), the 5 strikes 645437 are counted, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 706670.",
       "cast_spell": 645435,
       "cast_wait_ms": 2600
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500501,
+      "trigger_spell": 502827,
+      "learn": [
+        500501,
+        502827
+      ],
+      "setup_casts": [
+        500501
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "dummy_distance": 4,
+      "measure_actor": "caster",
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Genesis (the brand releases 50% of the damage dealt as Elemental Damage)",
+      "variant": "accumulate_release",
+      "label_suffix": "accumulate_release",
+      "quote": "accumulating 50% of your damage dealt,",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500502,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 502827,
+          "target": "dummy"
+        },
+        "increments": true
+      },
+      "expected": 0.5,
+      "tolerance": 0.005,
+      "observe_source": "Genesis 500501 (DurationIndex 31 = 8000 ms) Effect[0] dummy aura naming the release 500502 (SCHOOL_DAMAGE, school mask 28, SPELL_ATTR2_CANT_CRIT), Effect[1] MiscValueB 50 ($s2 accumulation share in the tooltip 'accumulating 50% of your damage dealt'). Genesis is cast at the dummy 4 yd in front (Genesis RangeIndex 192 = 5 yd), then a real Primordial Blast 502827 (level-60 rank) after 2000 ms; the brand lasts 8000 ms, the read comes 9500 ms after the blast so the release has fired. Control: the same Primordial Blast without Genesis (Genesis is learned in both phases and cast only in the treatment phase, setup_only_after) leaves 500502 at 0. Spell penetration 823764 and crit off 984954 on the caster, so the release is not partly resisted. Measured: 500502 damage on the dummy divided by the Primordial Blast 502827 damage on the dummy over the phase (the tooltip states a share, so the ratio is independent of stats): 0 without Genesis, 0.50 with it (the 500502 total is the amount the brand stored, 50% of the blast)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 500501,
+      "trigger_spell": 500562,
+      "learn": [
+        500501,
+        502827,
+        500562
+      ],
+      "setup_casts": [
+        500501,
+        502827
+      ],
+      "setup_target": "dummy",
+      "setup_only_after": true,
+      "setup_wait_ms": 2000,
+      "target": "dummy",
+      "dummy_distance": 4,
+      "measure_actor": "caster",
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "wait_ms": 9500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Genesis (the release triggers the active Weapon Engraving)",
+      "variant": "release_engraving",
+      "label_suffix": "release_engraving",
+      "quote": "When this deals damage, it triggers your Weapon Engraving.",
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 653217
+      },
+      "expected": 1,
+      "tolerance": 0,
+      "observe_source": "Genesis 500501 (8000 ms) Effect[0] dummy aura naming the release 500502, Effect[1] accumulation. Genesis and a real Primordial Blast 502827 are cast at the dummy 4 yd in front (Genesis RangeIndex 192 = 5 yd), 2000 ms apart; only after the blast has landed is Ice Engraving 653266 (the equip aura of enchant 1004, 40% chance on direct damage: one Weapon Engraving, Ice strike 653217) set on the caster, so the blast cannot roll it. The timed cast is Warpdagger 500562 (teleport, no damage), the brand expires 9500 ms later and its release 500502 is the only damage after the aura is set: one cast of 653217 is the engraving the release triggers (0 in the control phase, which makes no setup cast). p33 and p34 showed the race of the earlier design (aura set right after the blast: the blast rolled the 40% itself, control 1 and after 3 in p34 run 2).",
+      "after_setup_auras": {
+        "index": 1,
+        "auras": [
+          [
+            653266,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      }
     }
   ],
   "player_observations": [],
