@@ -51,3 +51,10 @@ word "level" in the quote (G-32) and this quote carries only `$<scalingbp>`; ste
 - The Tracer explosion matches its tooltip at every level, not only at 60 where the error was -1.3%.
 - Only Tinker's own file changes; the shared scaling table and its other spells are untouched.
 - If the table entry is removed later, the pre-image is skipped and the script value is used as is.
+- Coupling: the pre-image copies the formula of `AscensionScalingBase` (the `AugmentationBaseMultiplier` polynomial,
+  the float rounding and the player level source). Only the table membership is read at runtime, so a change to
+  that formula needs the Tinker Tracer entries (`tracer_amount_236`, `tracer_amount_2236`) re-run. A later change can
+  expose the hook's own multiplier or a per-(spell, effect) opt-out and drop the local copy.
+- Above level 60 the multiplier exceeds 1 (s(61) is about 1.015), consecutive pre-images step by more than 1 and the
+  stored amount can be one point high. The production cap is 60, so it cannot happen there; dev and harness slots
+  with `MaxPlayerLevel` 80 can show it (accepted, review R-1 M-2).

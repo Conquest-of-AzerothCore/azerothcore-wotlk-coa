@@ -299,7 +299,7 @@ void Spend(Player* player, uint32 id, uint64 generation)
                 aura->Remove();
         }
 }
-void ActivateModule(Player* player, uint32)
+void ActivateModule(Player* player)
 {
     player->RemoveAurasDueToSpell(707495);
 }

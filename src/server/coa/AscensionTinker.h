@@ -62,7 +62,7 @@ void Mana(Unit* target, uint32 amount, Player* source);
 bool Resource(Player* player, uint32 id, int32 delta);
 bool Chance(Player* player, uint32 id, uint32 cooldown = 0);
 void Refresh(Player* player);
-void ActivateModule(Player* player, uint32 id);
+void ActivateModule(Player* player);
 void ExitMechsuit(Player* player);
 std::list<Unit*> Nearby(Unit* center, float range);
 std::list<Unit*> Allies(Player* player, Unit* center, float range, uint32 count = 0);

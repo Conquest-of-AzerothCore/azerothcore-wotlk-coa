@@ -116,13 +116,15 @@ class aura_ascension_tinker_lifecycle : public AuraScript
     void Tick(AuraEffect const* effect)
     {
         Player* player = Owner(GetCaster());
-        if (!player)
-            return;
         if (GetId() == 806778 && effect->GetEffIndex() == EFFECT_0)
         {
             PreventDefaultAction();
-            Cast(GetTarget(),GetTarget(),806782);
+            if (player)
+                Cast(GetTarget(),GetTarget(),806782);
+            return;
         }
+        if (!player)
+            return;
         if (Named(GetSpellInfo(),801709) && effect->GetEffIndex() == EFFECT_0)
         {
             PreventDefaultAction();
