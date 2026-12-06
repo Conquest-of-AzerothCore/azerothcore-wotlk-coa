@@ -152,6 +152,35 @@ namespace Acore::Hwid
         return !trailer->components.empty() || trailer->platform != PlatformWindows;
     }
 
+    TailEvaluation EvaluateTail(uint8 const* tail, int32 tailLength, bool enabled, bool required)
+    {
+        TailEvaluation evaluation;
+        if (tailLength < 0)
+            return evaluation;
+
+        if (!enabled)
+        {
+            if (size_t(tailLength) <= MaxTrailerSize)
+                evaluation.decision = TailDecision::Accept;
+            return evaluation;
+        }
+
+        Trailer trailer;
+        switch (ParseTrailer(tail, size_t(tailLength), trailer))
+        {
+            case ParseResult::Ok:
+                evaluation.trailer = std::move(trailer);
+                break;
+            case ParseResult::NoTrailer:
+                break;
+            default:
+                return evaluation;
+        }
+
+        evaluation.decision = IsTrailerAccepted(evaluation.trailer, required) ? TailDecision::Accept : TailDecision::RefuseVersion;
+        return evaluation;
+    }
+
     uint32 EffectiveMatchThreshold(int32 configured)
     {
         return uint32(std::max<int32>(configured, 1));

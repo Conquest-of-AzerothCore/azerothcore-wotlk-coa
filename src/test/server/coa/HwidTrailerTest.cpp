@@ -55,6 +55,11 @@ std::vector<uint8> WithKind(uint8 kind)
     return bytes;
 }
 
+TailEvaluation Evaluate(std::vector<uint8> const& bytes, bool enabled, bool required)
+{
+    return EvaluateTail(bytes.data(), int32(bytes.size()), enabled, required);
+}
+
 ParseResult Parse(std::vector<uint8> const& bytes)
 {
     Trailer parsed;
@@ -337,6 +342,56 @@ TEST(Hwid, Accept_RequiredAcceptsEmptyWineTrailer)
 TEST(Hwid, Accept_RequiredAcceptsComponents)
 {
     EXPECT_TRUE(IsTrailerAccepted(MakeTrailer({ MakeComponent(1, 1) }), true));
+}
+
+TEST(Hwid, Tail_DisabledAcceptsAndIgnoresTrailer)
+{
+    TailEvaluation const evaluation = Evaluate(ValidBytes(), false, true);
+    EXPECT_EQ(evaluation.decision, TailDecision::Accept);
+    EXPECT_FALSE(evaluation.trailer.has_value());
+
+    std::vector<uint8> garbage(MaxTrailerSize, 0x55);
+    EXPECT_EQ(Evaluate(garbage, false, true).decision, TailDecision::Accept);
+    garbage.push_back(0x55);
+    EXPECT_EQ(Evaluate(garbage, false, true).decision, TailDecision::Malformed);
+    EXPECT_EQ(Evaluate({}, false, true).decision, TailDecision::Accept);
+}
+
+TEST(Hwid, Tail_NegativeLengthIsMalformed)
+{
+    EXPECT_EQ(EvaluateTail(nullptr, -1, true, false).decision, TailDecision::Malformed);
+    EXPECT_EQ(EvaluateTail(nullptr, -1, false, false).decision, TailDecision::Malformed);
+}
+
+TEST(Hwid, Tail_RequiredRefusesMissingTrailer)
+{
+    EXPECT_EQ(Evaluate({}, true, true).decision, TailDecision::RefuseVersion);
+    EXPECT_EQ(Evaluate({}, true, false).decision, TailDecision::Accept);
+}
+
+TEST(Hwid, Tail_RequiredRefusesEmptyWindowsTrailerOnly)
+{
+    Trailer empty = MakeTrailer({});
+    EXPECT_EQ(Evaluate(Encode(empty), true, true).decision, TailDecision::RefuseVersion);
+    EXPECT_EQ(Evaluate(Encode(empty), true, false).decision, TailDecision::Accept);
+    empty.platform = 1;
+    EXPECT_EQ(Evaluate(Encode(empty), true, true).decision, TailDecision::Accept);
+}
+
+TEST(Hwid, Tail_ValidTrailerIsKept)
+{
+    TailEvaluation const evaluation = Evaluate(ValidBytes(), true, true);
+    EXPECT_EQ(evaluation.decision, TailDecision::Accept);
+    ASSERT_TRUE(evaluation.trailer.has_value());
+    EXPECT_EQ(evaluation.trailer->components.size(), 2u);
+}
+
+TEST(Hwid, Tail_MalformedWhenEnabled)
+{
+    std::vector<uint8> bytes = ValidBytes();
+    bytes.back() = 0;
+    EXPECT_EQ(Evaluate(bytes, true, false).decision, TailDecision::Malformed);
+    EXPECT_EQ(Evaluate(WithKind(0), true, false).decision, TailDecision::Malformed);
 }
 
 TEST(Hwid, Threshold_ClampedToOne)

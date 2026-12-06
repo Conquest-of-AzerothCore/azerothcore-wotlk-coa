@@ -1132,32 +1132,22 @@ bool AuthSession::VerifyVersion(uint8 const* a, int32 aLength, Acore::Crypto::SH
 
 bool AuthSession::ReadHwidTrailer(uint8 const* tail, int32 tailLength)
 {
-    _hwid.reset();
     _hwidActive = IsHwidEnabled();
-    if (tailLength < 0)
-        return false;
+    Acore::Hwid::TailEvaluation evaluation = Acore::Hwid::EvaluateTail(tail, tailLength, _hwidActive,
+        sConfigMgr->GetOption<bool>("HWID.Required", true));
+    _hwid = std::move(evaluation.trailer);
+    _hwidTailDecision = evaluation.decision;
+    if (_hwidTailDecision != Acore::Hwid::TailDecision::Malformed)
+        return true;
 
-    if (!_hwidActive)
-        return std::size_t(tailLength) <= Acore::Hwid::MaxTrailerSize;
-
-    Acore::Hwid::Trailer trailer;
-    switch (Acore::Hwid::ParseTrailer(tail, std::size_t(tailLength), trailer))
-    {
-        case Acore::Hwid::ParseResult::Ok:
-            _hwid = std::move(trailer);
-            return true;
-        case Acore::Hwid::ParseResult::NoTrailer:
-            return true;
-        default:
-            LOG_DEBUG("server.authserver", "'{}:{}' sent a malformed hardware ID trailer of {} bytes",
-                GetRemoteIpAddress().to_string(), GetRemotePort(), tailLength);
-            return false;
-    }
+    LOG_DEBUG("server.authserver", "'{}:{}' sent a malformed hardware ID trailer of {} bytes",
+        GetRemoteIpAddress().to_string(), GetRemotePort(), tailLength);
+    return false;
 }
 
 bool AuthSession::RefuseUnacceptedTrailer(uint8 challengeCmd, std::string const& login)
 {
-    if (!_hwidActive || Acore::Hwid::IsTrailerAccepted(_hwid, sConfigMgr->GetOption<bool>("HWID.Required", true)))
+    if (_hwidTailDecision != Acore::Hwid::TailDecision::RefuseVersion)
         return false;
 
     LOG_INFO("server.authserver", "'{}:{}' {} Account {} refused: the client sent no usable hardware ID trailer",

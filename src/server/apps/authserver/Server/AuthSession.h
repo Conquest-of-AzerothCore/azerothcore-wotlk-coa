@@ -121,6 +121,7 @@ private:
     bool _loggedInitialPacket = false;
     bool _isAscensionLocalClient = false;
     bool _hwidActive = false;
+    Acore::Hwid::TailDecision _hwidTailDecision = Acore::Hwid::TailDecision::Accept;
     std::optional<Acore::Hwid::Trailer> _hwid;
 
     QueryCallbackProcessor _queryProcessor;

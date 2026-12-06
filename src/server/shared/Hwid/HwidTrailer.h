@@ -63,6 +63,19 @@ namespace Acore::Hwid
         Malformed
     };
 
+    enum class TailDecision
+    {
+        Accept,
+        RefuseVersion,
+        Malformed
+    };
+
+    struct TailEvaluation
+    {
+        TailDecision decision = TailDecision::Malformed;
+        std::optional<Trailer> trailer;
+    };
+
     using HashAccountCounts = std::map<std::array<uint8, HashSize>, uint64>;
 
     struct BanTerm
@@ -79,6 +92,7 @@ namespace Acore::Hwid
     // Counts matching device classes; a threshold below 1 acts as 1, as at least one match is always needed.
     bool IsBanned(Trailer const& trailer, std::function<bool(Component const&)> const& isBannedHash, uint32 threshold);
     bool IsTrailerAccepted(std::optional<Trailer> const& trailer, bool required);
+    TailEvaluation EvaluateTail(uint8 const* tail, int32 tailLength, bool enabled, bool required);
     uint32 EffectiveMatchThreshold(int32 configured);
     bool CountsAsMatch(uint64 accountsWithHash, uint32 commonHashLimit);
     std::vector<Component> WithoutCommonHashes(std::vector<Component> const& components,
