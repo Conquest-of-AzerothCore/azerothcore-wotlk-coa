@@ -7955,6 +7955,118 @@
       "tolerance": 500,
       "wait_ms": 1000,
       "observe_source": "653247 lasts 5000 ms (SpellDuration 28); 805314 Effect[2] BasePoints 6999 + 1 = 7000 ms ($/1000;s3 = 7 sec): after one Bomb Toss with Tracer on the gun the mark's remaining duration reads 5000 ms less the 1 s read delay and the missile flight without the rank and 7000 ms more with it; the control mark is left to expire (expire_ms 6000) before the treatment phase, since an additional application never refreshes it."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653273,
+      "name": "Innate Brilliance: lasts 10 s",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Lasts $d.",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "after_auras": [
+        [
+          653273,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653273
+      },
+      "before_expected": 0,
+      "expected": 9900,
+      "tolerance": 400,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "observe_source": "653273 DurationIndex 1 = 10000 ms: the aura put on the caster reads about 10000 ms of duration 100 ms later (none before)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "trigger_spell": 801005,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation: the mark lasts 5 s",
+      "variant": "mark_duration",
+      "label_suffix": "mark_duration",
+      "quote": "causing your ranged attacks to mark enemies for $653247d,",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "expected": 4600,
+      "tolerance": 500,
+      "wait_ms": 1000,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: the mark read 1000 ms after a Bomb Toss with Tracer on the gun has about 5000 ms less the missile flight and the delay (none without the augmentation)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "trigger_spell": 801005,
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "setup_casts": [
+        653245
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "before_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "name": "Tracer Augmentation: the marked enemy is revealed for 20 s",
+      "variant": "reveal_duration",
+      "label_suffix": "reveal_duration",
+      "quote": "Marked enemies are prevented from entering stealth or invisibility for $653252d.",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653252,
+        "caster": "caster"
+      },
+      "expected": 19600,
+      "tolerance": 700,
+      "wait_ms": 1000,
+      "observe_source": "653252 DurationIndex 18 = 20000 ms: the reveal aura read 1000 ms after a Bomb Toss with Tracer on the gun has about 20000 ms less the flight and the delay (none without the augmentation)."
     }
   ],
   "player_observations": [],
