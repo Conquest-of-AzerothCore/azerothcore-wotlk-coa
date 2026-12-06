@@ -509,18 +509,26 @@
     "spell": 500249,
     "clause": "Unleash a barrage of shrapnel, dealing ${$m1+0+$RAP*.36+$spfi*.55} Fire damage to enemies in a line,",
     "labels": [
-      "500249 effect_value e0 #0"
+      "500249 hit_mean",
+      "500249 behaviour_hit_ratio ap_slope",
+      "500249 behaviour_hit_ratio sp_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2+hitruns/hb-r1,hb-r2"
   },
   {
     "spell": 500249,
     "clause": "applying a lesser Sticky Bomb to each target struck that deals ${$504667m1+$504667ppl1+$spfi*.1+$AP*0.5} Fire damage after $504667t2 sec.",
     "labels": [
-      "500249 effect_value 504667e0 #1",
-      "500249 aura_amplitude_ms #2"
+      "500249 behaviour_event_delay",
+      "500249 script_hit 801009 lesser_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 500249,
@@ -573,10 +581,12 @@
     "spell": 500561,
     "clause": "dealing $s2% Ranged Weapon Damage plus ${$m1+0}.",
     "labels": [
-      "500561 effect_value e1 #0",
-      "500561 effect_value e0 #1"
+      "500561 hit_mean"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "hitruns/cmp-20261206-081351,081435"
   },
   {
     "spell": 500600,
@@ -3067,9 +3077,12 @@
     "spell": 706680,
     "clause": "At the end of the duration the bomb will explode, dealing ${$m1+0+$spfi*.05+$AP*0.025} Fire Damage to the target.",
     "labels": [
-      "706680 effect_value 500612e0 #1"
+      "500612 script_hit 803639 bomb_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f2"
   },
   {
     "spell": 706695,
@@ -3936,12 +3949,12 @@
     "spell": 574152,
     "clause": "Fire a healing stimshot at an ally, healing them for ${$m1+0+$bh*0.7}.",
     "labels": [
-      "574152 effect_value e0 #0"
+      "574152 behaviour_hit_ratio bh_slope"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": "f2"
   },
   {
     "spell": 803449,
@@ -4325,12 +4338,12 @@
     "spell": 802691,
     "clause": "Launch a quick healing stimshot at an ally, healing them for ${$m1+0+$BH*0.385}.",
     "labels": [
-      "802691 effect_value e0 #0"
+      "802691 behaviour_hit_ratio bh_slope"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lot-h"
+    "source_prove": "f2"
   },
   {
     "spell": 802963,
