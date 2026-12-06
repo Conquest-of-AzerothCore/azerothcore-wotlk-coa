@@ -5509,6 +5509,253 @@
       "expire_ms": 15500,
       "void_on_cast_failure": true,
       "observe_source": "A Repair Shot (801707 chain) that hits a Beacon the Tinker owns calls Overcharge on it when the Tinker has Beacon Charging 524834 (AscensionTinkerAbilities.cpp:275-277); a Restorative Beacon (entry 50037) overcharged casts Overcharge: Restorative Beacon 560710 on allies within 15 yd (AscensionTinkerSummons.cpp:209-212). Each phase builds one Restorative Beacon 801801 and casts Repair Shot 801707 at it 1600 ms later (harness target_owned_entry 50037, mana set to the 1740 base mana first); the caster, the only ally in range, reads 0 heals of 560710 from the beacon before 524834 is learned and 1 after. Overcharge 524835 is never cast."
+    },
+    {
+      "spell": 707277,
+      "kind": "metric_delta",
+      "variant": "turret_one",
+      "label_suffix": "turret_one",
+      "name": "Machine Synergy (Scrap Shot gives the Sentry Turret one stack: haste 3%)",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 0.970873786407767,
+      "observe_source": "707278 Machine Synergy aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 2 + 1 = 3% ($s2) per stack, StackAmount 3 ($u); the Sentry Turret (50046) cast speed multiplier is read after one real Scrap Shot with 707277 learned, 1/(1+0.03) for one stack.",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.002,
+      "before_expected": 1.0,
+      "dummy_distance": 20
+    },
+    {
+      "spell": 707277,
+      "kind": "metric_delta",
+      "variant": "turret_cap",
+      "label_suffix": "turret_cap",
+      "name": "Machine Synergy (stacks 3 times on the Sentry Turret)",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 0.9174311926605504,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "707278 StackAmount 3 ($u), haste 3% per stack: four real Scrap Shots leave the turret at the cap, 1/(1+0.09), not 1/(1+0.12).",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.002,
+      "before_expected": 1.0,
+      "dummy_distance": 20
+    },
+    {
+      "spell": 707277,
+      "kind": "metric_delta",
+      "variant": "pet_one",
+      "label_suffix": "pet_one",
+      "name": "Machine Synergy (Scrap Shot gives the active pet one stack: haste 3%)",
+      "quote": "Casting Scrap Shot now adds a stack of Machine Synergy to your active pet and Sentry Turret.",
+      "expected": 0.970873786407767,
+      "observe_source": "707278 aura 216 3% per stack; ZIGGI-6K (500481, summoned by 524840) cast speed after one real Scrap Shot with 707277 learned.",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707277,
+      "setup_casts": [
+        524840
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 7000,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 500481
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.002,
+      "before_expected": 1.0,
+      "dummy_distance": 20,
+      "learn": [
+        524840
+      ]
+    },
+    {
+      "spell": 707259,
+      "kind": "metric_delta",
+      "variant": "rocket_turrets_cap",
+      "label_suffix": "rocket_turrets_cap",
+      "name": "Rocket Turrets (Machine Synergy stacks 5 times)",
+      "quote": "Allows Machine Synergy to stack $s1 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher.",
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 2500,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "707259 Effect[0] BasePoints 1 + 1 = 2 additional stacks ($s1), 707278 StackAmount 3 ($u): six real Scrap Shots with 707277 known and 707259 learned leave 5 stacks, 1/(1+0.15).",
+      "target": "dummy",
+      "trigger_spell": 500549,
+      "gate_spell": 707259,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "owned_creature_cast_speed",
+      "fields": {
+        "entry": 50046
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.002,
+      "before_expected": 1.0,
+      "dummy_distance": 20,
+      "learn": [
+        707277
+      ],
+      "expected": 0.8695652173913044
+    },
+    {
+      "spell": 707259,
+      "kind": "metric_delta",
+      "variant": "rocket_turrets_cast",
+      "label_suffix": "rocket_turrets_cast",
+      "name": "Rocket Turrets (the Sentry Turret also casts Rocket Launcher)",
+      "quote": "Allows Machine Synergy to stack $s1 additional times and using Rocket Launcher now causes your Sentry Turret to also cast Rocket Launcher.",
+      "target": "dummy",
+      "trigger_spell": 500235,
+      "gate_spell": 707259,
+      "setup_casts": [
+        500239
+      ],
+      "setup_in_before": true,
+      "setup_only_before": true,
+      "setup_wait_ms": 2500,
+      "cast_in_before": false,
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 50046,
+        "spell": 500235
+      },
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          537247,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "tolerance": 0.5,
+      "before_expected": 0,
+      "expected": 1,
+      "dummy_distance": 20,
+      "observe_source": "707259 Effect[1] aura 42 triggers 707295 on Rocket Launcher (code observation AscensionTinkerAbilities.cpp:207-208 is not an expectation); the turret cast count of 500235 is read after one Rocket Launcher with 707259 unlearned (0) and learned (1)."
     }
   ],
   "player_observations": [],
