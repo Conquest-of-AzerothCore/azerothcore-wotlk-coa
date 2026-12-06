@@ -5090,12 +5090,12 @@
     },
     {
       "spell": 807822,
-      "name": "Cryobrand (damage ends the freeze)",
+      "name": "Cryobrand (damage above the stock cap ends the freeze: 1 -> 0 with pre-damage read, M-3-1)",
       "kind": "metric_delta",
       "variant": "damage_breaks",
       "label_suffix": "damage_breaks",
       "quote": "Damage caused may interrupt the effect.",
-      "trigger_spell": 800732,
+      "trigger_spell": 572120,
       "target": "dummy",
       "measure_actor": "dummy",
       "cast_in_before": false,
@@ -5128,13 +5128,13 @@
             ],
             "metric": "spell_damage_count",
             "fields": {
-              "spell": 800732,
+              "spell": 572120,
               "target": "dummy"
             },
             "before_expected": 0,
             "expected": 1,
             "tolerance": 0,
-            "source": "Confirms Primordial Blast 800732 landed on the dummy."
+            "source": "One level-60 Glyphic Ruin 572120 (2500 ms cast, spell power 20000, about 34000 damage, above the 1048 cap) lands on the frozen dummy in treatment only (0 -> 1)."
           }
         ]
       },
@@ -5146,10 +5146,88 @@
       "before_expected": 1,
       "expected": 0,
       "tolerance": 0,
+      "wait_ms": 3700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "stock HandleBreakableCCAuraProc cumulative damage cap per CC aura: BaseHealth(level 60, class 1, expansion 2) = basehp1 4979 (ObjectMgr.cpp:11021-11030 replaces a basehp2 <= 1), / 4.75 = 1048 (SpellAuraEffects.cpp:548-562, 7249-7257); mentor decision M-3-1, Cultist D-38 / Necromancer ADR 0082 precedent. 807822 ProcFlags 139944, ProcChance 100, aura 26 MOD_ROOT (Spell.dbc). Both phases cast Cryobrand on the dummy (Runeshroud 500288 form fixture) and read 807822 == 1 right before the trigger (after_setup_stacks). Control: no damage, 1. Treatment: one Glyphic Ruin 572120 lands and 807822 reads 0. Paired with damage_holds. Live: 807822 SPELL_AURA_BROKEN_SPELL 2/2 (M-2-2). Control diagnostic 2026-12-06 (lane F): stock Frost Nova 42917 on the dummy reads 1, one Glyphic Ruin 572120 at spell power 20000 lands for 34159 and the root reads 0; Fire Blast 2136 rank 1 left it at 1.",
+      "player_spell_power": 20000,
+      "after_setup_stacks": [
+        {
+          "spell": 807822,
+          "actor": "dummy",
+          "stacks": 1
+        }
+      ]
+    },
+    {
+      "spell": 807822,
+      "name": "Cryobrand (damage below the stock cap does not end the freeze: 1 -> 1 with pre-damage read, M-3-1)",
+      "kind": "metric_delta",
+      "variant": "damage_holds",
+      "label_suffix": "damage_holds",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 2136,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        807822
+      ],
+      "setup_wait_ms": 1600,
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          500288,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 2136,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "The instant rank 1 Fire Blast 2136 (BasePoints 18, DieSides 5, a few dozen damage at spell power 0, below the 1048 cap) lands on the dummy in treatment only (0 -> 1)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 807822,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "807822 AuraInterruptFlags 4718592 (damage bits), Spell.dbc: with Cryobrand cast on the dummy (aura 1, read before) a Primordial Blast 800732 landing on it removes the aura (0)."
+      "observe_source": "stock HandleBreakableCCAuraProc cumulative damage cap per CC aura: BaseHealth(level 60, class 1, expansion 2) = basehp1 4979 (ObjectMgr.cpp:11021-11030 replaces a basehp2 <= 1), / 4.75 = 1048 (SpellAuraEffects.cpp:548-562, 7249-7257); mentor decision M-3-1, Cultist D-38 / Necromancer ADR 0082 precedent. Second outcome of \"may interrupt\": both phases cast Cryobrand on the dummy and read 807822 == 1 before the trigger; treatment lands one rank 1 Fire Blast 2136 at spell power 0 (below the cap) and 807822 stays 1. Paired with damage_breaks; no break chance is asserted. Control diagnostic 2026-12-06 (lane F): stock Frost Nova 42917 on the dummy reads 1, one Glyphic Ruin 572120 at spell power 20000 lands for 34159 and the root reads 0; Fire Blast 2136 rank 1 left it at 1.",
+      "after_setup_stacks": [
+        {
+          "spell": 807822,
+          "actor": "dummy",
+          "stacks": 1
+        }
+      ]
     },
     {
       "spell": 500288,
@@ -6542,10 +6620,108 @@
     },
     {
       "spell": 807842,
-      "name": "Glacial Rune (damage taken interrupts the freeze)",
+      "name": "Glacial Rune (six hits above the stock cap end the freeze: 1 -> 0 with pre-damage read, M-3-1)",
       "kind": "metric_delta",
       "variant": "damage_breaks",
       "label_suffix": "damage_breaks",
+      "quote": "Damage caused may interrupt the effect.",
+      "trigger_spell": 572120,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "setup_in_before": true,
+      "setup_casts": [
+        807842
+      ],
+      "setup_cast_targets": [
+        "dummy"
+      ],
+      "setup_wait_ms": 3300,
+      "cast_power": 1000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 572120,
+              "target": "dummy"
+            },
+            "before_expected": 0,
+            "expected": 6,
+            "tolerance": 0,
+            "source": "Six level-60 Glyphic Ruins 572120 (2500 ms cast each, 3000 ms apart, spell power 20000, each above the 1048 cap) land on the frozen dummy in treatment only (0 -> 6)."
+          }
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 805730,
+        "caster": "caster"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "stock HandleBreakableCCAuraProc cumulative damage cap per CC aura: BaseHealth(level 60, class 1, expansion 2) = basehp1 4979 (ObjectMgr.cpp:11021-11030 replaces a basehp2 <= 1), / 4.75 = 1048 (SpellAuraEffects.cpp:548-562, 7249-7257); mentor decision M-3-1, Cultist D-38 / Necromancer ADR 0082 precedent. 805730 ProcFlags 664232, ProcChance 70, aura 26 MOD_ROOT (Spell.dbc): the proc must roll before the cap counts, so six landed hits above the cap leave a residual hold probability of 0.3^6 = 0.07%. Both phases cast the rune at the dummy and read 805730 == 1 after the explosion (after_setup_stacks). Control: no damage, 1. Treatment: six Glyphic Ruins land and 805730 reads 0. Paired with damage_holds. Live: 805730 SPELL_AURA_BROKEN_SPELL 96/150 (M-2-2). Control diagnostic 2026-12-06 (lane F): stock Frost Nova 42917 on the dummy reads 1, one Glyphic Ruin 572120 at spell power 20000 lands for 34159 and the root reads 0; Fire Blast 2136 rank 1 left it at 1.",
+      "player_spell_power": 20000,
+      "after_setup_stacks": [
+        {
+          "spell": 805730,
+          "actor": "dummy",
+          "stacks": 1
+        }
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 572120,
+          "delay_ms": 3000,
+          "target": "dummy"
+        },
+        {
+          "spell": 572120,
+          "delay_ms": 3000,
+          "target": "dummy"
+        },
+        {
+          "spell": 572120,
+          "delay_ms": 3000,
+          "target": "dummy"
+        },
+        {
+          "spell": 572120,
+          "delay_ms": 3000,
+          "target": "dummy"
+        },
+        {
+          "spell": 572120,
+          "delay_ms": 3000,
+          "target": "dummy"
+        }
+      ]
+    },
+    {
+      "spell": 807842,
+      "name": "Glacial Rune (damage below the stock cap does not end the freeze: 1 -> 1 with pre-damage read, M-3-1)",
+      "kind": "metric_delta",
+      "variant": "damage_holds",
+      "label_suffix": "damage_holds",
       "quote": "Damage caused may interrupt the effect.",
       "trigger_spell": 2136,
       "target": "dummy",
@@ -6586,7 +6762,7 @@
             "before_expected": 0,
             "expected": 1,
             "tolerance": 0,
-            "source": "Confirms the instant Fire Blast 2136 landed on the dummy."
+            "source": "The instant rank 1 Fire Blast 2136 (BasePoints 18, DieSides 5, a few dozen damage at spell power 0, below the 1048 cap) lands on the dummy in treatment only (0 -> 1)."
           }
         ]
       },
@@ -6596,12 +6772,19 @@
         "caster": "caster"
       },
       "before_expected": 1,
-      "expected": 0,
+      "expected": 1,
       "tolerance": 0,
       "wait_ms": 2500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "805730 (the freeze of the Glacial Rune explosion, aura 26) carries AuraInterruptFlags 4718592 without a damage bit. The rune is cast at the dummy and has exploded (aura 1 read), then an instant Fire Blast 2136 lands: the tooltip says damage may interrupt the effect (0 expected)."
+      "observe_source": "stock HandleBreakableCCAuraProc cumulative damage cap per CC aura: BaseHealth(level 60, class 1, expansion 2) = basehp1 4979 (ObjectMgr.cpp:11021-11030 replaces a basehp2 <= 1), / 4.75 = 1048 (SpellAuraEffects.cpp:548-562, 7249-7257); mentor decision M-3-1, Cultist D-38 / Necromancer ADR 0082 precedent. Second outcome of \"may interrupt\": both phases cast the rune at the dummy and read 805730 == 1 after the explosion; treatment lands one rank 1 Fire Blast 2136 at spell power 0 (below the cap) and 805730 stays 1, whether or not the 70% proc rolled. Paired with damage_breaks; no break chance is asserted. Control diagnostic 2026-12-06 (lane F): stock Frost Nova 42917 on the dummy reads 1, one Glyphic Ruin 572120 at spell power 20000 lands for 34159 and the root reads 0; Fire Blast 2136 rank 1 left it at 1.",
+      "after_setup_stacks": [
+        {
+          "spell": 805730,
+          "actor": "dummy",
+          "stacks": 1
+        }
+      ]
     },
     {
       "spell": 804674,
