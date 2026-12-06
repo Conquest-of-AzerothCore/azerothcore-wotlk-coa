@@ -9294,6 +9294,88 @@
       "void_on_cast_failure": true,
       "observe_source": "Runelord 806984 Effect[1] aura 42 PROC_TRIGGER_SPELL triggers 806997 (Effect[0] SCHOOL_DAMAGE, BasePoints 899 (DieSides 17 reduced to 1 by ApplyAscensionRunemasterZenithContracts, so 900), MaxAffectedTargets 1, spell_bonus_data 806997 ap_bonus 0.33, no SP) when Zenith 712325 is activated; the hit is read on the dummy with spell penetration 823764 and spell crit off (984954) on the caster, the class tuning aura 887020 x1.11 against creatures, $<scalingbp> 0.98743 at level 60 on the base term. At attack power 20239: (int(900 x 0.98743) = 888 + 0.33 x AP) x 1.11, band +-5% (G-tolerance) = 7979..8819; 0 before the learn (no Zenith cast in the before phase: the Echoes ledger keeps the 45 s base cooldown across a reset).",
       "player_attack_power": 20000
+    },
+    {
+      "spell": 521219,
+      "name": "Explosive Runes (Firebrand lasts 2 sec)",
+      "kind": "metric_delta",
+      "variant": "duration",
+      "label_suffix": "duration",
+      "quote": "Your Weapon Engraving: Fire now detonates after 2 sec",
+      "trigger_spell": 653210,
+      "gate_spell": 521219,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653210,
+        "caster": "caster"
+      },
+      "expected": 1,
+      "wait_ms": 1850,
+      "expiry_wait_ms": 400,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          1800,
+          1950
+        ],
+        "expired": [
+          2200,
+          2390
+        ]
+      },
+      "observe_source": "Explosive Runes 521219 Effect[0] flat SPELLMOD_DURATION -1000 and Effect[2] flat SPELLMOD_ACTIVATION_TIME -1000 on family 38 mask1 0x10 (Weapon Engraving: Fire 653210, DurationIndex 27 = 3000 ms, periodic 3000 ms, runemaster-explosive-runes regression): Firebrand cast directly at the dummy as a fixture (the 30% engraving proc is not the subject), spell pen 823764 on the caster. The aura is on the dummy at 1850 ms (game_time [1800, 1950], excludes -10% 1800 ms) and gone at 2250 ms (game_time [2200, 2390], excludes +10% 2200 ms); 3000 ms without the talent would still read 1 at 2250 ms."
+    },
+    {
+      "spell": 521219,
+      "name": "Explosive Runes (Firebrand detonates after 2 sec)",
+      "kind": "metric_delta",
+      "variant": "detonation",
+      "label_suffix": "detonation",
+      "quote": "Your Weapon Engraving: Fire now detonates after 2 sec",
+      "trigger_spell": 653210,
+      "gate_spell": 521219,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "cast_power": 1000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "before_expected": 0,
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653210,
+        "target": "dummy"
+      },
+      "expected": 1,
+      "wait_ms": 2600,
+      "observe_source": "Explosive Runes 521219 Effect[0] flat SPELLMOD_DURATION -1000 and Effect[2] flat SPELLMOD_ACTIVATION_TIME -1000 on family 38 mask1 0x10 (Weapon Engraving: Fire 653210, DurationIndex 27 = 3000 ms, periodic 3000 ms, runemaster-explosive-runes regression): Firebrand cast directly at the dummy as a fixture (the 30% engraving proc is not the subject), spell pen 823764 on the caster. Firebrand (periodic damage 653210, amplitude 2000 ms with the talent) deals its one detonation tick at 2000 ms: spell_damage_count 0 before and 1 at 2600 ms; without the talent the first tick comes at 3000 ms."
     }
   ],
   "player_observations": [],
