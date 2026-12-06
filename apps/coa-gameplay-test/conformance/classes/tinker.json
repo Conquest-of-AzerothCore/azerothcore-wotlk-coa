@@ -577,6 +577,100 @@
       "spell_proc": {},
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true
+    },
+    {
+      "aura": 707403,
+      "name": "Overload (Laser Beam damage)",
+      "tooltip": "Damage dealt by |cffffffffMechsuit: Combustion|r and |cffffffffMechsuit: Laser Beam|r now have a $h% chance to strike 2 additional times for $s2% of the damage dealt.",
+      "chance_token": "$h",
+      "trigger": {
+        "action": "cast",
+        "spell": 807291
+      },
+      "trigger_text": "Damage dealt by Mechsuit: Combustion and Mechsuit: Laser Beam",
+      "event_metric": "spell_damage_count",
+      "proc_spell": 705798,
+      "proc_spell_source": "each roll that succeeds runs CopyDamage, which casts the first strike helper 705798 at the victim once (AscensionTinkerOverload.cpp:186-210, the strike_first_count entry: exactly one 705798 per forced Overload Laser Beam)",
+      "events_per_proc": 1,
+      "handler": "aura_ascension_tinker_overload CheckDamage (AscensionTinkerOverload.cpp:173-184) accepts a direct damage event of a Laser Beam rank or Combustion damage cast by the Tinker on a hostile victim; the aura's DBC ProcChance 40 rolls ($h); spell_proc 707403 Chance 0 (rev_20260919_20 parity) leaves the DBC chance; Mechanical Arm 681002 (+2% per stack) comes only from Extender 681003, not learned here",
+      "dbc": {
+        "707403": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "707403": {
+          "ProcFlags": 256,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "dummy_distance": 20,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 801816,
+          "stacks": 100,
+          "source": "precondition fixture, not the subject: Scrap at 100 before every Laser Beam, since the Mechsuit 801384 drains 5 Scrap a second and ejects at 0 (AscensionTinker.cpp:349-350); Laser Beam 807291 needs the suit (SPELL_FAILED_ONLY_MOUNTED otherwise)"
+        },
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration, so the Fire beam lands unresisted and every attempt is a damage event that can roll"
+        }
+      ]
+    },
+    {
+      "aura": 707239,
+      "name": "War Crimes (Explosive Augmentation damage)",
+      "tooltip": "Damage dealt by |cffffffffExplosive Augmentation|r and |cffffffffTracer Augmentation|r now has a $h% chance to apply an additional stack of |cffffffffNapalm|r to enemies.@s:805315:0@",
+      "chance_token": "$h",
+      "trigger": {
+        "action": "cast",
+        "spell": 500549
+      },
+      "trigger_text": "Damage dealt by Explosive Augmentation and Tracer Augmentation",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805315,
+      "proc_spell_source": "a successful roll runs Cast(player, target, Napalm 805315) (AscensionTinkerEvents.cpp:176); 92138, the other Napalm source, is not learned",
+      "events_per_proc": 1,
+      "handler": "AscensionTinkerEvents.cpp:120: case 707239: return damage && Any(info,{653238,653247}) && Chance(player,707239): the roll runs once per damage event of the Explosive Augmentation hit 653238 (or a Tracer explosion), never for Scrap Shot's own hit; Chance rolls the DBC ProcChance 50 ($h), spell_proc 707239 Chance 100 only lets every event reach the script (rev_20260921_00_tinker_war_crimes.sql). Trials are Scrap Shot 500549's landed hits on the dummy: the Explosive Augmentation passive 653237 held (Effect[0] aura 42 PROC_TRIGGER_SPELL 653238, ProcChance 100) adds exactly one 653238 hit per landed Scrap Shot, Scrap Shot lands one damage event (normalized weapon + weapon percent effects) and the spell-penetration fixture makes 653238 land, so each trial is one roll",
+      "dbc": {
+        "707239": {
+          "ProcChance": 50,
+          "ProcFlags": 87312,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "707239": {
+          "ProcFlags": 1048575,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "dummy_distance": 20,
+      "attempt_auras": [
+        {
+          "spell": 653237,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the Explosive Augmentation passive (the equip spell of gun enchantment 9998) that triggers the 653238 hit on each Scrap Shot"
+        },
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration, so the Fire hit 653238 lands unresisted"
+        }
+      ],
+      "base_mana_per_attempt": true
     }
   ],
   "triggers": [
