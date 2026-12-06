@@ -6189,38 +6189,6 @@
       "observe_source": "807846 Effect[2] aura 89 PERIODIC_DAMAGE_PERCENT EffectAmplitude 3000 ($t3 = 3 sec): the charm's third effect period on the dummy. The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
     },
     {
-      "spell": 807846,
-      "name": "Control Mechanical (up to level 60)",
-      "kind": "metric_delta",
-      "variant": "control_level",
-      "label_suffix": "control_level",
-      "quote": "Control a Mechanical enemy up to level ${1*$PL},",
-      "trigger_spell": 807846,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "metric": "aura_amount",
-      "fields": {
-        "spell": 807846,
-        "effect": 0
-      },
-      "before_expected": 0,
-      "expected": 60,
-      "tolerance": 0,
-      "wait_ms": 3500,
-      "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "807846 Effect[0] aura 6 MOD_CHARM, RealPointsPerLevel 1.0, BasePoints 0: the tooltip $PL is the caster's level 60, so the charm's amount on the level-60 dummy is read against 60. The cast time is 3 s (SpellCastTimes 14), so the read waits 3.5 s."
-    },
-    {
       "spell": 502564,
       "name": "Sticky Bomb (remaining duration right after the cast)",
       "kind": "metric_delta",
@@ -8545,46 +8513,6 @@
           "caster"
         ]
       ]
-    },
-    {
-      "spell": 707257,
-      "kind": "hit_ratio",
-      "variant": "sticky_taken",
-      "label_suffix": "sticky_taken",
-      "name": "Oil-Spill Pylon (+20% Sticky Bomb Explosion damage inside the oil)",
-      "quote": "Sticky Bomb Explosions and Firepot Drone deal $707290s3% increased",
-      "expected": 1.2,
-      "observe_spell": 801009,
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ],
-        "casts": [
-          707257
-        ]
-      },
-      "cast_spell": 500232,
-      "cast_wait_ms": 6500,
-      "expected_source": "707290 Effect[2] aura 271 MOD_DAMAGE_FROM_CASTER all schools BasePoints 19 + 1 = 20% ($707290s3), class mask word 6 65536 (Sticky Bomb Explosion 801009); a real Oil-Spill Pylon 707257 is built at the dummy before every treatment Sticky Bomb 500232, spell penetration 823764 in both arms.",
-      "cast_power": 1740,
-      "fixture": {
-        "ranged_attack_power": 20000,
-        "spell_power": 20000
-      },
-      "critical": false,
-      "trials": 24,
-      "parts": 2
     },
     {
       "spell": 300636,
@@ -10951,90 +10879,6 @@
       "observe_source": "653247 duration 5000 ms (SpellDuration 28): one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack; the remaining duration read right after the second hit is the first application remaining, 5000 less the 1.5 to 2.6 s between the two hits (the first lands after its projectile flight): 2400..3600 ms (a refresh would read about 5000)."
     },
     {
-      "spell": 653130,
-      "name": "Aether Augmentation: the Arcane hit after a Scrap Shot",
-      "kind": "script_hit",
-      "variant": "hit",
-      "label_suffix": "hit",
-      "quote": "causing an additional ${$653274m1*$<scalingbp>+$SP*.155} Arcane damage with each shot.",
-      "hit_spell": 653274,
-      "hit_effect": 0,
-      "learn": [
-        500549,
-        653130
-      ],
-      "casts": [
-        [
-          653130,
-          "caster"
-        ],
-        [
-          500549,
-          "dummy"
-        ]
-      ],
-      "control_casts": [
-        [
-          500549,
-          "dummy"
-        ]
-      ],
-      "cast_power": 1740,
-      "trials": 6,
-      "minimum_hits": 4,
-      "caster_auras": [
-        [
-          823764,
-          1
-        ]
-      ],
-      "unresisted": true,
-      "settle_ms": 3200,
-      "dummy_distance": 20
-    },
-    {
-      "spell": 653234,
-      "name": "Piercing Augmentation: the Physical hit after a Scrap Shot",
-      "kind": "script_hit",
-      "variant": "hit",
-      "label_suffix": "hit",
-      "quote": "causing an additional ${$653268m1*$<scalingbp>+$RAP*0.11} Physical damage with each shot.",
-      "hit_spell": 653268,
-      "hit_effect": 0,
-      "learn": [
-        500549,
-        653234
-      ],
-      "casts": [
-        [
-          653234,
-          "caster"
-        ],
-        [
-          500549,
-          "dummy"
-        ]
-      ],
-      "control_casts": [
-        [
-          500549,
-          "dummy"
-        ]
-      ],
-      "cast_power": 1740,
-      "trials": 6,
-      "minimum_hits": 4,
-      "caster_auras": [
-        [
-          823764,
-          1
-        ]
-      ],
-      "unresisted": true,
-      "settle_ms": 3200,
-      "dummy_distance": 20
-    },
-    {
       "spell": 653236,
       "name": "Explosive Augmentation: the Fire explosion after a Scrap Shot",
       "kind": "script_hit",
@@ -11050,48 +10894,6 @@
       "casts": [
         [
           653236,
-          "caster"
-        ],
-        [
-          500549,
-          "dummy"
-        ]
-      ],
-      "control_casts": [
-        [
-          500549,
-          "dummy"
-        ]
-      ],
-      "cast_power": 1740,
-      "trials": 6,
-      "minimum_hits": 4,
-      "caster_auras": [
-        [
-          823764,
-          1
-        ]
-      ],
-      "unresisted": true,
-      "settle_ms": 3200,
-      "dummy_distance": 20
-    },
-    {
-      "spell": 653242,
-      "name": "Magic Augmentation: the Magic hit after a Scrap Shot",
-      "kind": "script_hit",
-      "variant": "hit",
-      "label_suffix": "hit",
-      "quote": "causing an additional ${$653276m1+$RAP*0.045+$SP*.1} Magic damage with each shot.",
-      "hit_spell": 653276,
-      "hit_effect": 0,
-      "learn": [
-        500549,
-        653242
-      ],
-      "casts": [
-        [
-          653242,
           "caster"
         ],
         [
@@ -11726,6 +11528,706 @@
       "tolerance": 700,
       "wait_ms": 1000,
       "observe_source": "653252 DurationIndex 18 = 20000 ms: the reveal aura read 1000 ms after a Bomb Toss with Tracer on the gun has about 20000 ms less the flight and the delay (none without the augmentation)."
+    },
+    {
+      "spell": 653130,
+      "name": "Aether Augmentation: the Arcane hit after a Scrap Shot on a non-Mechanical target",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "causing an additional ${$653274m1*$<scalingbp>+$SP*.155} Arcane damage with each shot.",
+      "hit_spell": 653274,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653130
+      ],
+      "casts": [
+        [
+          653130,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3200,
+      "dummy_distance": 20,
+      "target_entry": 201
+    },
+    {
+      "spell": 653130,
+      "name": "Aether Augmentation: the Arcane hit with 1000 spell power on a non-Mechanical target",
+      "kind": "script_hit",
+      "variant": "hit_sp_off",
+      "label_suffix": "hit_sp_off",
+      "quote": "causing an additional ${$653274m1*$<scalingbp>+$SP*.155} Arcane damage with each shot.",
+      "hit_spell": 653274,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653130
+      ],
+      "casts": [
+        [
+          653130,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3200,
+      "dummy_distance": 20,
+      "target_entry": 201,
+      "stat_auras": [
+        [
+          10030,
+          1
+        ]
+      ]
+    },
+    {
+      "spell": 653130,
+      "name": "Aether Augmentation: the Arcane hit with 1000 spell power on a Mechanical target (+25%)",
+      "kind": "script_hit",
+      "variant": "hit_sp_mech",
+      "label_suffix": "hit_sp_mech",
+      "quote": "causing an additional ${$653274m1*$<scalingbp>+$SP*.155} Arcane damage with each shot.",
+      "hit_spell": 653274,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653130
+      ],
+      "casts": [
+        [
+          653130,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3200,
+      "dummy_distance": 20,
+      "stat_auras": [
+        [
+          10030,
+          1
+        ]
+      ],
+      "multiplier": 1.25
+    },
+    {
+      "spell": 653234,
+      "name": "Piercing Augmentation: the Physical hit after a Scrap Shot",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "causing an additional ${$653268m1*$<scalingbp>+$RAP*0.11} Physical damage with each shot.",
+      "hit_spell": 653268,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653234
+      ],
+      "casts": [
+        [
+          653234,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": false,
+      "settle_ms": 3200,
+      "dummy_distance": 20
+    },
+    {
+      "spell": 653242,
+      "name": "Magic Augmentation: the Magic hit after a Scrap Shot",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "causing an additional ${$653276m1+$RAP*0.045+$SP*.1} Magic damage with each shot.",
+      "hit_spell": 653276,
+      "hit_effect": 0,
+      "learn": [
+        500549,
+        653242
+      ],
+      "casts": [
+        [
+          653242,
+          "caster"
+        ],
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "control_casts": [
+        [
+          500549,
+          "dummy"
+        ]
+      ],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 4,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3200,
+      "dummy_distance": 20,
+      "level_points": true
+    },
+    {
+      "spell": 653234,
+      "name": "Piercing Augmentation: ignores 25% of the target's armor (Scrap Shot hit)",
+      "kind": "hit_ratio",
+      "variant": "armor_ignore",
+      "label_suffix": "armor_ignore",
+      "quote": "Allows your attacks to ignore $653235s1% of your target's armor",
+      "expected": 1.0854,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653243,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653235,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 32,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "target_auras": [
+        [
+          10049,
+          2
+        ]
+      ],
+      "expected_source": "653235 Effect[0] aura 280 BasePoints 24 + 1 = 25% (Spell.dbc); dummy armor 528 + 2 x 1000 (10049) = 2528 (below the armor penetration cap (armor + 5500) / 3): Unit::CalcArmorReducedDamage with the classic constant (caster 60, target 60: armor / 5500, mitigation.armor_reduction) gives (1 - DR(0.75 x 2528)) / (1 - DR(2528)) = 0.74365 / 0.68510 = 1.0855; Scrap Shot 500549 hits counted only, with the Magic Augmentation aura 653243 on the control arm (Magic adds its own separate hit)."
+    },
+    {
+      "kind": "metric_delta",
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "spell": 653234,
+      "name": "Piercing Augmentation: the Physical hit after a Scrap Shot reads 65 on the armored dummy",
+      "variant": "exact",
+      "label_suffix": "exact",
+      "quote": "causing an additional ${$653268m1*$<scalingbp>+$RAP*0.11} Physical damage with each shot.",
+      "gate_spell": 653234,
+      "setup_casts": [
+        653234
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653268,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 65,
+      "tolerance": 0,
+      "wait_ms": 3200,
+      "observe_source": "653268 BasePoints 62 +1 ($m1 63) x scalingbp: int32(63 x 0.98743) = 62, plus int32(0.11 x RAP 236 = 25.96) = 25 = 87 (AscensionTinkerAugmentations.cpp:186-205); x 0.8 (887016) = 69.6 -> 69 (Unit::SpellDamageBonusDone); the dummy's armor 528 with Piercing's own 25% ignore (653235 Effect[0] aura 280): reduction 0.063072, ceil(69 x 0.936928) = 65 (Unit::CalcArmorReducedDamage); without the ignore it would read 64. One Scrap Shot on the dummy: 653268 total damage 0 before the augmentation and 65 after."
+    },
+    {
+      "spell": 807846,
+      "name": "Control Mechanical (up to level 61 at the DBC value, text-align G-44)",
+      "kind": "metric_delta",
+      "variant": "control_level",
+      "label_suffix": "control_level",
+      "quote": "Control a Mechanical enemy up to level ${1*$PL},",
+      "trigger_spell": 807846,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 807846,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 61,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807846 Effect[0] aura 6 MOD_CHARM: BasePoints 0, DieSides 1, RealPointsPerLevel 1.0, SpellLevel 0: CalcValue 0 + 1.0 x 60 + 1 = 61 at level 60, and Spell::CheckCast refuses only a target above that amount (Spell.cpp:6912-6914), so the server's cap is 61; the tooltip $PL shows 60 (G-44: the DBC value wins, status 2 text-align, same family as Stock Mind Control 605). The charm's amount on the level-60 dummy reads 61 (0 with no cast)."
+    },
+    {
+      "spell": 707257,
+      "name": "Oil-Spill Pylon (Sticky Bomb Explosion inside the oil)",
+      "kind": "hit_ratio",
+      "variant": "sticky_taken",
+      "label_suffix": "sticky_taken",
+      "quote": "Sticky Bomb Explosions and Firepot Drone deal $707290s3% increased damage to enemies inside.",
+      "expected": 1.38,
+      "observe_spell": 801009,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "critical": false,
+      "trials": 24,
+      "parts": 2,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          707257
+        ]
+      },
+      "cast_spell": 500232,
+      "cast_wait_ms": 6500,
+      "expected_source": "707290 Effect[1] aura 271 MOD_DAMAGE_FROM_CASTER +15% Fire (BasePoints 14 + 1) and Effect[2] aura 271 +20% (BasePoints 19 + 1, class mask 65536 = Sticky Bomb Explosion): the server multiplies both for the Fire explosion, AddPct(damage, 15) for Fire spells then AddPct(damage, 20) for flags 65536 on a target holding 707290 (AscensionTinkerContracts.cpp:370-377), as the stock engine multiplies the two aura 271 effects: 1.15 x 1.20 = 1.38 (lot D4 p20 measured 1.3798 and 1.3799); the tooltip states both terms; claim 285 (+15% alone, 1.1499) is the control."
+    },
+    {
+      "spell": 707104,
+      "name": "Macro-Gravity Zone (Macro-Gravity stacks 0 at 400 ms)",
+      "kind": "metric_delta",
+      "variant": "stack_none",
+      "label_suffix": "stack_none",
+      "quote": "and gain 1 stack of Macro-Gravity every $t2 sec.",
+      "trigger_spell": 707104,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 712289
+      },
+      "expected": 0,
+      "wait_ms": 400,
+      "observe_source": "707104 Effect[1] aura 23 EffectAmplitude 500 ms (the period $t2 = 0.5 sec) triggers 712289 (Macro-Gravity, 6 stacks) on the dummy inside the zone: 0 stack(s) 400 ms after the cast, so the period lies in the bracket the three reads (0 at 400, 1 at 800, 4 at 2200 ms) allow (500 ms; 400 ms would show 4 at 2000 and 5 by 2200 is excluded, 1000 ms would show 2 at 2200)."
+    },
+    {
+      "spell": 707104,
+      "name": "Macro-Gravity Zone (Macro-Gravity stacks 1 at 800 ms)",
+      "kind": "metric_delta",
+      "variant": "stack_one",
+      "label_suffix": "stack_one",
+      "quote": "and gain 1 stack of Macro-Gravity every $t2 sec.",
+      "trigger_spell": 707104,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 712289
+      },
+      "expected": 1,
+      "wait_ms": 800,
+      "observe_source": "707104 Effect[1] aura 23 EffectAmplitude 500 ms (the period $t2 = 0.5 sec) triggers 712289 (Macro-Gravity, 6 stacks) on the dummy inside the zone: 1 stack(s) 800 ms after the cast, so the period lies in the bracket the three reads (0 at 400, 1 at 800, 4 at 2200 ms) allow (500 ms; 400 ms would show 4 at 2000 and 5 by 2200 is excluded, 1000 ms would show 2 at 2200)."
+    },
+    {
+      "spell": 707104,
+      "name": "Macro-Gravity Zone (Macro-Gravity stacks 4 at 2200 ms)",
+      "kind": "metric_delta",
+      "variant": "stack_four",
+      "label_suffix": "stack_four",
+      "quote": "and gain 1 stack of Macro-Gravity every $t2 sec.",
+      "trigger_spell": 707104,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 712289
+      },
+      "expected": 4,
+      "wait_ms": 2200,
+      "observe_source": "707104 Effect[1] aura 23 EffectAmplitude 500 ms (the period $t2 = 0.5 sec) triggers 712289 (Macro-Gravity, 6 stacks) on the dummy inside the zone: 4 stack(s) 2200 ms after the cast, so the period lies in the bracket the three reads (0 at 400, 1 at 800, 4 at 2200 ms) allow (500 ms; 400 ms would show 4 at 2000 and 5 by 2200 is excluded, 1000 ms would show 2 at 2200)."
+    },
+    {
+      "spell": 503534,
+      "name": "I'm The Creator Now (caster spell power rises by 20 with 503549)",
+      "kind": "metric_delta",
+      "variant": "creator_sp",
+      "label_suffix": "creator_sp",
+      "quote": "and spell power by ${$503549m1} for $503549d,",
+      "trigger_spell": 500241,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          503549,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "expected_gain": 20,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "observe_source": "503549 Effect[1] aura 345 (all schools): BasePoints 8 + 1 die = 9 plus RealPointsPerLevel 0.25 x (60 - BaseLevel 15) = 11.25 truncated to 11 = 20 (C0 explanation of 503534 effect_value 503549e0 #1; lot C aura_amount read 20; Q-tk-2 open, recommendation A). The caster's Fire spell power stat reads 0 before the buff and 20 with 503549 set after the control read (the proc is the rate claim 56)."
+    },
+    {
+      "spell": 807388,
+      "name": "Offensive Utility (Gatling Gun ticks every 350 ms after Sticky Bomb in the suit)",
+      "kind": "metric_delta",
+      "variant": "channel_interval",
+      "label_suffix": "channel_interval",
+      "quote": "While in your Mechsuit, casting Sticky Bomb reduces the channel time of your next Gatling Gun within $680998d by $680998s1%.",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          801384,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        801384
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 500213,
+          "target": "dummy",
+          "delay_ms": 1700,
+          "in_before": true
+        }
+      ],
+      "metric": "event_interval_median_ms",
+      "fields": {
+        "stream": "spell_damage",
+        "spell": 500577,
+        "target": "dummy",
+        "since_spell": 500213
+      },
+      "before_expected": 500,
+      "expected": 350,
+      "tolerance": 40,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ],
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "500213 EffectAmplitude 500 ms over DurationIndex 39 = 2000 ms (4 ticks of 500577); 680998 s1 = 30 (BasePoints -31 + 1): the next Gatling Gun's channel is 30% shorter and its tick period follows (1400 ms / 4 = 350 ms), read as the median interval between the 500577 hits after a Sticky Bomb 502564 in the suit, against 500 ms without the passive (the rest of the claim, only the next Gatling Gun, is channel_next_only)."
+    },
+    {
+      "spell": 705796,
+      "name": "Piercing talent: ignores an additional 10% of the target's armor (Scrap Shot hit)",
+      "kind": "hit_ratio",
+      "variant": "armor_ignore_more",
+      "label_suffix": "armor_ignore_more",
+      "quote": "Your Piercing Augmentation now ignores an additional $s1% of your target's armor",
+      "expected": 1.0354,
+      "observe_spell": 500549,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653235,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            653235,
+            1
+          ],
+          [
+            705796,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 32,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "fixture": {
+        "ranged_attack_power": 20000
+      },
+      "target_auras": [
+        [
+          10049,
+          2
+        ]
+      ],
+      "expected_source": "705796 Effect[0] aura 107 SPELLMOD_EFFECT1 (misc 3) BasePoints 9 + 1 = 10 on 653235's Effect[0] (aura 280, 25%): 35% ignored with the talent. Dummy armor 528 + 2 x 1000 = 2528, below the penetration cap, so the armor left is 0.75 x 2528 (control) and 0.65 x 2528 (treatment); expected ratio (1 - DR(0.65 x 2528)) / (1 - DR(0.75 x 2528)) = 0.76998 / 0.74365 = 1.0354 (mitigation.armor_reduction, caster and target level 60)."
+    },
+    {
+      "spell": 707239,
+      "name": "Napalm from 707239: Napalm (Fire damage taken +3% per stack: 1 stack against 10)",
+      "kind": "hit_ratio",
+      "variant": "per_stack",
+      "label_suffix": "per_stack",
+      "quote": "now has a $h% chance to apply an additional stack of",
+      "expected": 0.792308,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            537247,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            805315,
+            0,
+            3
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 36,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "805315 Napalm Effect[0] BasePoints 2 + 1 = 3 per stack (C0 read 92138 effect_value 805315e0 = 3), StackAmount 10; `$805315s1` per stack. Rocket Launcher hit 500220 is observed with spell penetration 823764 and Sparked and Ready! 537247 (instant cast) on the caster in both arms; the Napalm stacks by the caster are set on the dummy before every treatment cast (target_aura_amounts sets one stack with effect 0 amount 3). 92138 is not learned so the observed hit adds no stack. Control carries 10 stacks, treatment 1: expected (1+0.03)/(1+0.30). Same aura 805315 the talent 707239 stacks (AscensionTinkerEvents.cpp:176).",
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ],
+      "target_auras": [
+        [
+          805315,
+          10
+        ]
+      ]
+    },
+    {
+      "spell": 707239,
+      "name": "Napalm from 707239: Napalm (stacks up to 10 times)",
+      "kind": "metric_delta",
+      "variant": "napalm_cap",
+      "label_suffix": "napalm_cap",
+      "quote": "now has a $h% chance to apply an additional stack of",
+      "trigger_spell": 547209,
+      "gate_spell": 92138,
+      "target": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 805315,
+        "caster": "caster"
+      },
+      "before_expected": 10,
+      "expected": 10,
+      "tolerance": 0.5,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_power": 1740,
+      "observe_source": "805315 Napalm StackAmount 10 ($u, Spell.dbc). The dummy carries 10 Napalm stacks from the caster at the start of each phase; one Bomb Toss 547209 (direct Fire) with 92138 unlearned (before) and learned (after) must leave 10, never 11. Same aura 805315 the talent 707239 stacks (AscensionTinkerEvents.cpp:176).",
+      "measure_actor": "dummy",
+      "relocate_before_trigger": {
+        "dx": -8
+      },
+      "phase_auras": [
+        [
+          805315,
+          10,
+          "dummy",
+          "caster"
+        ]
+      ]
     }
   ],
   "player_observations": [],
