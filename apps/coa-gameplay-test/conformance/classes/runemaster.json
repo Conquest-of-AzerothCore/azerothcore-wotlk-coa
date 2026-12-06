@@ -9503,6 +9503,114 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "807376 Effect[1] aura 23 PERIODIC_TRIGGER_SPELL Amplitude 5000 ($t1 = 5 s) triggers 807529; 807529 Effect[2] is SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN_PCT (192) on Speed Rune 801103, BasePoints 4 + 1 = 5 ($807529s1 = 5%); the effect removes that percent of the cooldown remaining at the tick (read from the effect handler, not an expectation). Speed Rune 801103 (cooldown 120000 ms) is cast right before Runic Tattoos: Air 802630 in both arms; 6000 ms later the cooldown read is 120000 - 6000 = 114000 without 807376 and, with it learned between the arms, the tick falls 5 s after the learn: 5% of the remaining 115000-120000 is 5750-6000, so the read lies between 107500 and 109500."
+    },
+    {
+      "spell": 712307,
+      "name": "Runic Brand (the mark makes the next Runeblade cause a Runic Explosion)",
+      "kind": "metric_delta",
+      "variant": "explosion_hit",
+      "label_suffix": "explosion_hit",
+      "quote": "dealing an additional ${$712324m1+$712324ppl1+$AP*0.185} Spellfire Damage to nearby enemies.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712324,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 236.0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712324 Description: ${$m1*$<scalingbp>+$AP*0.185} Fire Damage; Effect[0] SCHOOL_DAMAGE BasePoints 164 + 1, DieSides 12 (165..176, mean 170.5), scalingbp 0.98743 at level 60 (lot G arithmetic), attack power 239 of the reference stats x 0.185 = 44.2, times 1.11 (class tuning aura 887020 e0, PvE): expected about 236.0, window +-12 (die range). 823764 (no partial resist), 984954 and 64481 (no spell or melee crit) on the caster. Contrast by condition: before arm, a Runeblade 573447 cast at the dummy without the mark reads 0 of 712324; after arm, Runic Brand 712299 marks the dummy first (712307 learned throughout) and the next Runeblade causes the explosion (712323 text: next Runeblade on the enemy).",
+      "dummy_distance": 5,
+      "setup_casts": [
+        712299
+      ],
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "after_at_least": 224.0,
+      "after_at_most": 248.0,
+      "setup_wait_ms": 500
+    },
+    {
+      "spell": 712323,
+      "name": "Runic Brand (the mark makes the next Runeblade cause a Runic Explosion)",
+      "kind": "metric_delta",
+      "variant": "explosion_hit",
+      "label_suffix": "explosion_hit",
+      "quote": "dealing an additional ${$712324m1+$712324ppl1+$AP*0.185} Spellfire Damage to nearby enemies.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712324,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 236.0,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712324 Description: ${$m1*$<scalingbp>+$AP*0.185} Fire Damage; Effect[0] SCHOOL_DAMAGE BasePoints 164 + 1, DieSides 12 (165..176, mean 170.5), scalingbp 0.98743 at level 60 (lot G arithmetic), attack power 239 of the reference stats x 0.185 = 44.2, times 1.11 (class tuning aura 887020 e0, PvE): expected about 236.0, window +-12 (die range). 823764 (no partial resist), 984954 and 64481 (no spell or melee crit) on the caster. Contrast by condition: before arm, a Runeblade 573447 cast at the dummy without the mark reads 0 of 712324; after arm, Runic Brand 712299 marks the dummy first (712307 learned throughout) and the next Runeblade causes the explosion (712323 text: next Runeblade on the enemy).",
+      "dummy_distance": 5,
+      "setup_casts": [
+        712299
+      ],
+      "setup_only_after": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "after_at_least": 224.0,
+      "after_at_most": 248.0,
+      "setup_wait_ms": 1700,
+      "gate_spell": 712307,
+      "weapon_set": "Engravement"
     }
   ],
   "player_observations": [],
