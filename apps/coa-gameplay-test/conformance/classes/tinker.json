@@ -5706,6 +5706,233 @@
       "observe_source": "560785 Graftbolts proc: the pet casts 808008 on an effective heal by the player (AscensionTinkerEvents.cpp:196 PetCast, Events.cpp:95 GetEffectiveHeal; 560785 ProcChance 25, spell_proc Chance 100 so only the script roll applies). Thirty Repair Shot 574152 casts at the ally in each phase (mana reset before each); P(no proc in 30 at 25%) = 0.75^30 = 1.8e-4. The ally stays at full health, every heal is pure overheal (effective heal 0): the pet's casts of 808008 read 0 in both phases."
     },
     {
+      "spell": 808008,
+      "kind": "metric_delta",
+      "quote": "stacking $u times.",
+      "trigger_spell": 502536,
+      "gate_spell": 560785,
+      "target": "ally",
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "metric": "owned_creature_total_cast_count",
+      "fields": {
+        "entry": 500481,
+        "spell": 808008,
+        "cumulative": true
+      },
+      "phase_auras": [
+        [
+          808008,
+          0,
+          "owned_ziggi",
+          "owned_ziggi"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 1,
+      "after_at_least": 1,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 7000,
+      "void_on_cast_failure": true,
+      "bind_owned": {
+        "entry": 500481,
+        "as": "owned_ziggi",
+        "summon": 524840,
+        "summon_wait_ms": 7000
+      },
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": [
+          1,
+          10000
+        ]
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally2",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally3",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally4",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally5",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally6",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally2",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally3",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally4",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally5",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally6",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally2",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally3",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally4",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally5",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        },
+        {
+          "spell": 502536,
+          "delay_ms": 1600,
+          "target": "ally6",
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "aura_timeline": {
+        "aura": 808008,
+        "holder": "owned_ziggi",
+        "judge": "cap",
+        "cap": 3,
+        "source": "808008 StackAmount 3 = $u; each 25% roll of an effective heal makes ZIGGI cast it on itself (AscensionTinkerEvents.cpp:194, 196 and 15-23); 18 Med Packs 502536 on six allies held at 1 of 10000 health, 1600 ms apart, tick 108 times (one roll per effective periodic heal), with 808008 lasting 6000 ms: the stacks never reaching 3 and taking one more application was 7e-05 per run in 200000 simulated runs of two rounds, 0 of 200000 with the three rounds used"
+      },
+      "name": "Graftbolts (808008 stacks to 3 on ZIGGI-6K and no further)",
+      "variant": "graftbolts_cap",
+      "label_suffix": "graftbolts_cap",
+      "observe_source": "560785 learned between the phases. ZIGGI-6K 500481 (Build: ZIGGI-6K 524840) is summoned before the first phase and bound as owned_ziggi; each phase clears its Graftbolts 808008 (set_aura on ZIGGI with ZIGGI as caster, the caster of the proc's PetCast) and the six grouped allies are set to 1 of 10000 health; the caster then casts Med Pack 502536 (200 + 2.02 per level + 20% SP per 1000 ms tick for 6000 ms) at each ally, three rounds, 1600 ms apart. Control: ZIGGI casts no 808008. Treatment: the timeline records each 808008 application on ZIGGI with its stack count: the stacks reach 3 and further applications at 3 leave them at 3."
+    },
+    {
       "spell": 502537,
       "name": "Nanobot Cleanser (survives a hostile Magic dispel)",
       "kind": "offensive_dispel_resist_rate",
