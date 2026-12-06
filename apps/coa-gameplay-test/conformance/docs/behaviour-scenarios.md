@@ -2922,6 +2922,8 @@ Options with a module:
   treatment phase only, for a spell that casts from the action bar (ADR 1113, provisional)
 - [`locked_item`](metric_delta_options/locked_item.md): a locked container granted, the treatment cast aimed at it
   and the container opened before each `loot_count` read (ADR 1590, provisional)
+- [`locked_gameobject`](metric_delta_options/locked_gameobject.md): a locked door or chest summoned in front of
+  the caster and the treatment cast aimed at it, read by its state or the loot window (ADR 1604, provisional)
 - [`step_out`](metric_delta_options/step_out.md): the caster stepped to one side of a range edge for a hold after the
   trigger, the layout read back, off its side unmeasured (ADR 1119, provisional)
 - [`target_order`](metric_delta_options/target_order.md): each target's plain damage and position read per cast,
