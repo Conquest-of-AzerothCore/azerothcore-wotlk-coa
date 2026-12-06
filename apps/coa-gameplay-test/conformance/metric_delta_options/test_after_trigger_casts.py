@@ -310,5 +310,34 @@ class AfterTriggerPetCastTests(unittest.TestCase):
             behaviour_scenario(load_class_file(TINKER), no_pet)
 
 
+
+class AfterTriggerCharmCastTests(unittest.TestCase):
+    def test_a_charm_cast_parses_only_with_its_spell_delay_and_phase(self):
+        [cast] = option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True}])
+        self.assertTrue(cast.charm)
+        self.assertFalse(cast.reset_cooldown)
+        for extra in ({'target': 'dummy'}, {'pet': True}, {'reset_cooldown': True}, {'relocate_dx': 1.0},
+                      {'charm': 1}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True, **extra}])
+
+    def test_a_charm_cast_is_a_cast_charm_step_at_the_charmed_unit(self):
+        [cast] = option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True}])
+        steps = option.after_trigger_steps(SimpleNamespace(), (cast,), True)
+        self.assertEqual(steps, [{'action': 'wait', 'label': 'before the cast of 802176', 'ms': 3500},
+                                 {'action': 'cast_charm', 'label': option.cast_label(cast), 'actor': 'caster',
+                                  'spell': 802176}])
+        self.assertEqual(option.after_trigger_steps(SimpleNamespace(), (cast,), False), [])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_destructo_bot_entry_explodes_through_the_charmed_unit(self):
+        entry = next(entry for entry in load_class_file(28)['behaviours']
+                     if entry['spell'] == 804673 and entry.get('variant') == 'bot_disorient')
+        scenario, _ = behaviour_scenario(load_class_file(28), entry)
+        run.validate(scenario)
+        charmed = [step for step in scenario['steps'] if step['action'] == 'cast_charm']
+        self.assertEqual([(step['spell'], 'target' in step) for step in charmed], [(802176, False)])
+        self.assertIn('cast by the unit the caster controls', scenario['contract'])
+
 if __name__ == '__main__':
     unittest.main()

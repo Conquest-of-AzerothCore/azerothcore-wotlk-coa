@@ -192,8 +192,8 @@ def check(spec, distances):
     if spec.setup_casts and not centred and (spec.setup_target or spec.target) != TARGET:
         raise ValueError(f'{spec.spell} sets area_dummies with a setup target other than the dummy')
     if centred and 'caster_entry' not in spec.fields:
-        raise ValueError(f'{spec.spell} area_dummies edge centred on the dummy reads the hits of the creature that casts '
-                         f'at it (fields.caster_entry)')
+        raise ValueError(f'{spec.spell} area_dummies edge centred on the dummy reads the hits of the creature that '
+                         f'casts at it (fields.caster_entry)')
     if hasattr(distances, 'placed'):
         options = dict(spec.options)
         if spec.attack_swings or 'area_sum' in options or any(name in options for name in EDGE_RELOCATIONS):

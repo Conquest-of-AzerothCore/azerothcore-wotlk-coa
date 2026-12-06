@@ -64,3 +64,9 @@ reset and fixtures. Both default to false; absent, the steps and the contract ar
 704449 `mark_consumed`, `mark_consumed_control`, `mark_amount` (claim 212): Makeshift Dynamite marks the dummy, the
 Scrapmaw is sent at it, and 3000 ms later the pet is asked to cast Missile Swarm 807386; one 524903 hit reads with the
 passive, none without.
+
+Charm casts (ADR 1586, provisional): `charm: true` makes the cast a pet cast request from the unit the caster controls
+(the harness `cast_charm` step without `pet` or `target`, CMSG_PET_CAST_SPELL, the charmed unit as its own target),
+with only `spell`, `delay_ms` and `in_before`; its cooldown is never reset and no caster fixture is set for it.
+Tinker: Build: Destructo-Bot 804673 `bot_disorient`, `bot_explodes` (claim 379): 3500 ms after the build starts, the
+possessed bot casts Self-Destruct 802176.
