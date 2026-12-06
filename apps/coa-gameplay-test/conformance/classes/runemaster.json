@@ -9764,6 +9764,110 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Water Carving restores 72 mana a second for 6 seconds)",
+      "kind": "metric_delta",
+      "variant": "water_total",
+      "label_suffix": "water_total",
+      "quote": "Restores $707142o1 mana over $707142d.",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 432,
+      "wait_ms": 7500,
+      "trigger_spell": 707142,
+      "metric": "spell_energize_total",
+      "fields": {
+        "spell": 707142
+      },
+      "observe_source": "Elemental Carvings 705618 (Fist of the Ancients unleashes one of four carvings, the unleash is claim 215): the carving is set by casting its aura spell at the caster as a fixture so the unleash roll is not the subject. Water Carving 707142 Effect[0] PERIODIC_ENERGIZE mana, BasePoints 49, DieSides 1, RealPointsPerLevel 0.75, BaseLevel 30, amplitude 1000 ms, DurationIndex 32 = 6000 ms: per tick 49 + int((60 - 30) x 0.75) + 1 = 72 at level 60 (SpellInfo.cpp CalcValue:498-508), 6 ticks = 432 = $707142o1."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Water Carving energizes six times over 6 seconds)",
+      "kind": "metric_delta",
+      "variant": "water_ticks",
+      "label_suffix": "water_ticks",
+      "quote": "Restores $707142o1 mana over $707142d.",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 6,
+      "wait_ms": 7500,
+      "trigger_spell": 707142,
+      "metric": "spell_energize_count",
+      "fields": {
+        "spell": 707142
+      },
+      "observe_source": "Elemental Carvings 705618 (Fist of the Ancients unleashes one of four carvings, the unleash is claim 215): the carving is set by casting its aura spell at the caster as a fixture so the unleash roll is not the subject. Amplitude 1000 ms, duration 6000 ms: 6 energize events in a 7500 ms window."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Earth Carving first tick restores 3% of the missing health)",
+      "kind": "metric_delta",
+      "variant": "earth_first_tick",
+      "label_suffix": "earth_first_tick",
+      "quote": "Restores $712356s1% missing health every $712300T1 sec for $712300d.",
+      "void_on_cast_failure": true,
+      "tolerance": 60,
+      "expire_ms": 500,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 1500,
+      "wait_ms": 1500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 712356,
+        "target": "caster"
+      },
+      "trigger_spell": 712300,
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "observe_source": "Elemental Carvings 705618 (Fist of the Ancients unleashes one of four carvings, the unleash is claim 215): the carving is set by casting its aura spell at the caster as a fixture so the unleash roll is not the subject. Earth Carving 712300 (periodic trigger spell, 1000 ms, 6000 ms) triggers 712356 HEAL_PCT with MiscValueB 1 = percent of missing health, BasePoints 2 + 1 = 3%: at 50000 of 100000 health (regeneration disabled) the first tick restores 1500 (the runemaster-elemental-carvings regression), not 3% of the maximum, 3000."
+    },
+    {
+      "spell": 705618,
+      "name": "Elemental Carvings (Earth Carving heals six times over 6 seconds)",
+      "kind": "metric_delta",
+      "variant": "earth_ticks",
+      "label_suffix": "earth_ticks",
+      "quote": "Restores $712356s1% missing health every $712300T1 sec for $712300d.",
+      "void_on_cast_failure": true,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "before_expected": 0,
+      "expected": 6,
+      "wait_ms": 7500,
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 712356,
+        "target": "caster"
+      },
+      "trigger_spell": 712300,
+      "caster_health": [
+        50000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "observe_source": "Elemental Carvings 705618 (Fist of the Ancients unleashes one of four carvings, the unleash is claim 215): the carving is set by casting its aura spell at the caster as a fixture so the unleash roll is not the subject. EffectAmplitude 1000 ms (T1), DurationIndex 32 = 6000 ms (d): 6 heal events in a 7500 ms window."
     }
   ],
   "player_observations": [],
