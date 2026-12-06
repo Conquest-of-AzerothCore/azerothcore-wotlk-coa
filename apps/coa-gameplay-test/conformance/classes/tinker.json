@@ -577,6 +577,100 @@
       "spell_proc": {},
       "internal_cooldown_ms": 0,
       "base_mana_per_attempt": true
+    },
+    {
+      "aura": 707403,
+      "name": "Overload (Laser Beam damage)",
+      "tooltip": "Damage dealt by |cffffffffMechsuit: Combustion|r and |cffffffffMechsuit: Laser Beam|r now have a $h% chance to strike 2 additional times for $s2% of the damage dealt.",
+      "chance_token": "$h",
+      "trigger": {
+        "action": "cast",
+        "spell": 807291
+      },
+      "trigger_text": "Damage dealt by Mechsuit: Combustion and Mechsuit: Laser Beam",
+      "event_metric": "spell_damage_count",
+      "proc_spell": 705798,
+      "proc_spell_source": "each roll that succeeds runs CopyDamage, which casts the first strike helper 705798 at the victim once (AscensionTinkerOverload.cpp:186-210, the strike_first_count entry: exactly one 705798 per forced Overload Laser Beam)",
+      "events_per_proc": 1,
+      "handler": "aura_ascension_tinker_overload CheckDamage (AscensionTinkerOverload.cpp:173-184) accepts a direct damage event of a Laser Beam rank or Combustion damage cast by the Tinker on a hostile victim; the aura's DBC ProcChance 40 rolls ($h); spell_proc 707403 Chance 0 (rev_20260919_20 parity) leaves the DBC chance; Mechanical Arm 681002 (+2% per stack) comes only from Extender 681003, not learned here",
+      "dbc": {
+        "707403": {
+          "ProcChance": 40,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "707403": {
+          "ProcFlags": 256,
+          "Chance": 0,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "dummy_distance": 20,
+      "base_mana_per_attempt": true,
+      "attempt_auras": [
+        {
+          "spell": 801816,
+          "stacks": 100,
+          "source": "precondition fixture, not the subject: Scrap at 100 before every Laser Beam, since the Mechsuit 801384 drains 5 Scrap a second and ejects at 0 (AscensionTinker.cpp:349-350); Laser Beam 807291 needs the suit (SPELL_FAILED_ONLY_MOUNTED otherwise)"
+        },
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration, so the Fire beam lands unresisted and every attempt is a damage event that can roll"
+        }
+      ]
+    },
+    {
+      "aura": 707239,
+      "name": "War Crimes (Explosive Augmentation damage)",
+      "tooltip": "Damage dealt by |cffffffffExplosive Augmentation|r and |cffffffffTracer Augmentation|r now has a $h% chance to apply an additional stack of |cffffffffNapalm|r to enemies.@s:805315:0@",
+      "chance_token": "$h",
+      "trigger": {
+        "action": "cast",
+        "spell": 500549
+      },
+      "trigger_text": "Damage dealt by Explosive Augmentation and Tracer Augmentation",
+      "event_metric": "spell_cast_count",
+      "proc_spell": 805315,
+      "proc_spell_source": "a successful roll runs Cast(player, target, Napalm 805315) (AscensionTinkerEvents.cpp:176); 92138, the other Napalm source, is not learned",
+      "events_per_proc": 1,
+      "handler": "AscensionTinkerEvents.cpp:120: case 707239: return damage && Any(info,{653238,653247}) && Chance(player,707239): the roll runs once per damage event of the Explosive Augmentation hit 653238 (or a Tracer explosion), never for Scrap Shot's own hit; Chance rolls the DBC ProcChance 50 ($h), spell_proc 707239 Chance 100 only lets every event reach the script (rev_20260921_00_tinker_war_crimes.sql). Trials are Scrap Shot 500549's landed hits on the dummy: the Explosive Augmentation passive 653237 held (Effect[0] aura 42 PROC_TRIGGER_SPELL 653238, ProcChance 100) adds exactly one 653238 hit per landed Scrap Shot, Scrap Shot lands one damage event (normalized weapon + weapon percent effects) and the spell-penetration fixture makes 653238 land, so each trial is one roll",
+      "dbc": {
+        "707239": {
+          "ProcChance": 50,
+          "ProcFlags": 87312,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "707239": {
+          "ProcFlags": 1048575,
+          "Chance": 100,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0,
+      "dummy_distance": 20,
+      "attempt_auras": [
+        {
+          "spell": 653237,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: the Explosive Augmentation passive (the equip spell of gun enchantment 9998) that triggers the 653238 hit on each Scrap Shot"
+        },
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: spell penetration, so the Fire hit 653238 lands unresisted"
+        }
+      ],
+      "base_mana_per_attempt": true
     }
   ],
   "triggers": [
@@ -15501,6 +15595,910 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). At 2000 ms (the second application landed between 600 and 1200 ms, 2 stacks) the mark has about 1380 ms left (3282 at 100 ms less 1900 ms); a refresh would leave about 4000 ms."
+    },
+    {
+      "spell": 572888,
+      "name": "Makeshift Dynamite (2 charges, 8 sec recharge, Auto Shot unlearned)",
+      "kind": "charge_recharge",
+      "quote": "2 Charges, 8 sec recharge",
+      "max_charges": 2,
+      "charge_at_cast_end": true,
+      "recharge_ms": 8000,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "unlearn": [
+        75
+      ],
+      "observe_source": "572888 Description[enUS] '2 Charges, 8 sec recharge'; SpellCharges 572888 -> SpellChargesCategory 323 MaxCharges 2, RecoveryTime 8000 ms (server DBC set 4e4ed9ba); CastingTimeIndex 5 = 2000 ms. Auto Shot 75 is unlearned after the learn (AscensionAutoShotHaste.cpp:17-28 removes its +33% ranged attack speed on forget), so the cast lasts the DBC 2000 ms and charge_at_cast_end brackets the recharge at 8000 ms +-5% after the first cast ends (lot N/N3 measured the hasted cast with Auto Shot known)."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 801389,
+          "delay_ms": 3000,
+          "target": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "gate_spell": 807500,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801389
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "name": "Sprocket Loaded (second Activate Jets accepted after Makeshift Dynamite)",
+      "variant": "reset_recast",
+      "label_suffix": "reset_recast",
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots on a Makeshift Dynamite cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy, then Activate Jets again 3000 ms later with its cooldown left running (after_trigger_casts reset_cooldown false). With 807500 learned the second Activate Jets is accepted: cast_failure reason 0 (SMSG_CAST_FAILED not sent)."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 801389,
+          "delay_ms": 3000,
+          "target": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "gate_spell": 706632,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 801389
+      },
+      "before_expected": 0,
+      "expected": 67,
+      "tolerance": 0,
+      "name": "Sprocket Loaded control (second Activate Jets refused without the passive)",
+      "variant": "reset_recast_control",
+      "label_suffix": "reset_recast_control",
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots on a Makeshift Dynamite cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy, then Activate Jets again 3000 ms later with its cooldown left running (after_trigger_casts reset_cooldown false). Control with an unrelated passive (706632) learned instead: the second cast is refused with SPELL_FAILED_NOT_READY 67 (SharedDefines.h)."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 801389,
+          "delay_ms": 3000,
+          "target": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "gate_spell": 807500,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 801389
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "name": "Sprocket Loaded (second Activate Jets goes off after Makeshift Dynamite)",
+      "variant": "reset_recast_go",
+      "label_suffix": "reset_recast_go",
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots on a Makeshift Dynamite cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy, then Activate Jets again 3000 ms later with its cooldown left running (after_trigger_casts reset_cooldown false). With 807500 learned both Activate Jets casts go off: spell_go_count 801389 reads 2."
+    },
+    {
+      "spell": 807500,
+      "kind": "metric_delta",
+      "quote": "Casting Makeshift Dynamite now resets the cooldown of your Mechsuit abilities.",
+      "trigger_spell": 801384,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        },
+        {
+          "spell": 572888,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 801389,
+          "delay_ms": 3000,
+          "target": "caster",
+          "reset_cooldown": false
+        }
+      ],
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            801389,
+            67
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389,
+        572888
+      ],
+      "gate_spell": 706632,
+      "metric": "spell_go_count",
+      "fields": {
+        "spell": 801389
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "name": "Sprocket Loaded control (only the first Activate Jets goes off without the passive)",
+      "variant": "reset_recast_go_control",
+      "label_suffix": "reset_recast_go_control",
+      "observe_source": "807500 proc trigger 807501; AscensionTinkerAbilities.cpp:225-227 removes the cooldown of the learned Mechsuit roots on a Makeshift Dynamite cast. In the suit (Build: Mechsuit 801384, Scrap 100) Activate Jets 801389 (RecoveryTime 10000) is cast, then Makeshift Dynamite at the dummy, then Activate Jets again 3000 ms later with its cooldown left running (after_trigger_casts reset_cooldown false). Control with 706632 learned instead: only the first Activate Jets goes off, spell_go_count 801389 reads 1."
+    },
+    {
+      "spell": 502564,
+      "name": "Sticky Bomb: the explosion at the end of the duration",
+      "kind": "script_hit",
+      "variant": "explosion",
+      "label_suffix": "explosion",
+      "quote": "At the end of the duration the bomb will explode, dealing ${$m2+0+$spfi*.407381+$AP*0.213} Fire damage to the target",
+      "hit_spell": 801009,
+      "value_spell": 502564,
+      "value_effect": 1,
+      "value_rolls": true,
+      "learn": [
+        502564
+      ],
+      "casts": [
+        [
+          502564,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 24,
+      "minimum_hits": 16,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 6500,
+      "dummy_distance": 20,
+      "observe_source": "Tooltip 502564: 'At the end of the duration the bomb will explode, dealing ${$m2+0+$spfi*.407381+$AP*0.213} Fire damage to the target'. Server: Sticky Bomb 502564 Effect[1] aura 227 (periodic trigger with value) carries EffectBasePoints 570, EffectDieSides 113, EffectRealPointsPerLevel 14.75; AscensionTinkerAuras.cpp:141-147 casts the explosion 801009 with BASE_POINT0 = that effect's amount on its first tick, at the end of the 5 s duration. The script_hit model reads the value from 502564's own tooltip token (value_spell 502564, value_effect 1, value_rolls: the 113-sided die), with the AP term, the class tuning 887016 (-20% against creatures) and no resistance (unresisted: the spell-penetration fixture 823764 on the caster removes the dummy's Fire resistance). 24 trials, one bomb each; the control arm casts nothing and must read no explosion."
+    },
+    {
+      "spell": 504594,
+      "kind": "metric_delta",
+      "quote": "Increases the damage dealt by your summons by $505161s1% for $505161d.",
+      "trigger_spell": 504594,
+      "gate_spell": 680975,
+      "target": "dummy",
+      "dummy_distance": 7,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "owned_scrapmaw",
+      "metric": "aura",
+      "fields": {
+        "spell": 505161
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7300,
+      "expiry_wait_ms": 1400,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          681245,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "name": "Gear Grind (the summon damage buff 505161 lasts 8 sec on the pet)",
+      "variant": "summon_buff_lasts",
+      "label_suffix": "summon_buff_lasts",
+      "observe_source": "680975 transforms Makeshift Dynamite into Gear Grind 504594 (fixtured by its aura 681245); a Gear Grind cast casts 505161 on every owned device (AscensionTinkerAbilities.cpp:228-230); 505161 DurationIndex 31 = 8000 ms ($505161d). The Scrapmaw 50048 is bound as owned_scrapmaw; aura 505161 reads 0 before the cast, 1 at 7400 ms after it (92.5% of $d) and 0 at 8800 ms (110%)."
+    },
+    {
+      "spell": 653234,
+      "name": "Piercing Augmentation (spell penetration while on the gun)",
+      "kind": "metric_delta",
+      "variant": "spell_pen",
+      "label_suffix": "spell_pen",
+      "quote": "and grants you ${-($653235m2+$653235ppl2)} spell penetration.",
+      "trigger_spell": 500549,
+      "learn": [
+        500549
+      ],
+      "gate_spell": 653234,
+      "setup_casts": [
+        653234
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 150,
+      "expected": 150,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          976,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          976,
+          0,
+          150
+        ]
+      ],
+      "evidence_metric": "spell_resist_chance",
+      "shifted_control": {
+        "aura": [
+          976,
+          0
+        ],
+        "amount": 150,
+        "shift": 32,
+        "shift_spell": [
+          653235,
+          1
+        ],
+        "school": 5,
+        "tolerance_share": 0.05,
+        "discrimination_share": 0.5,
+        "source": "the shift is -(653235 Effect[1]) at caster level 60 (EffectBasePoints -21, EffectRealPointsPerLevel -0.25 from BaseLevel 10: int(50 x -0.25) = -12, one die side: -32); equality within 5% of the control span separates a penetration 10% off the shift under a resist chance linear in resistance, and at least half the span below the control excludes no penetration and any penetration of half the shift or less"
+      },
+      "observe_source": "Tooltip 653234: 'grants you ${-($653235m2+$653235ppl2)} spell penetration.' Server DBC set 4e4ed9ba: Piercing Augmentation 653234 puts gun enchantment 9999 whose equip spell is 653235 (AscensionTinkerAugmentations.cpp:35-110); 653235 Effect[1] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (every magic school), EffectBasePoints -21 + 1 die side, EffectRealPointsPerLevel -0.25 from BaseLevel 10: -32 at level 60, i.e. 32 penetration. Both phases cast one Scrap Shot 500549 at the dummy (20 yd); the after phase first learns and casts 653234 on the gun. The dummy carries Shadow Protection 976 set to 150 Shadow resistance in both arms; the shifted control (ADR 1281) reads the caster's Shadow resist chance against it (spell_resist_chance, Unit::GetEffectiveResistChance) with the fixture lowered by 32. The treatment (augmentation on) must equal that shifted control: penetration 32, the server's CalcValue reading. The spell-penetration fixture 823764 is left out (it would floor every arm at 0). The tooltip sign question (ambiguous_tooltip: -(m2+ppl2) with m2 = -20 and ppl2 = -0.25 displays 20.25 or the level-scaled 32) stays open for the owner: this entry proves the server value at level 60."
+    },
+    {
+      "spell": 705796,
+      "name": "Hacking the Enemy (10 more spell penetration from Piercing Augmentation)",
+      "kind": "metric_delta",
+      "variant": "spell_pen_more",
+      "label_suffix": "spell_pen_more",
+      "quote": "and grants you $s2 increased spell penetration.",
+      "trigger_spell": 500549,
+      "learn": [
+        500549,
+        653234
+      ],
+      "gate_spell": 705796,
+      "setup_casts": [
+        653234
+      ],
+      "setup_wait_ms": 1700,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "dummy",
+      "metric": "resistance",
+      "fields": {
+        "school": 5
+      },
+      "before_expected": 150,
+      "expected": 150,
+      "wait_ms": 3200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          976,
+          1,
+          "dummy",
+          "dummy"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          976,
+          0,
+          150
+        ]
+      ],
+      "evidence_metric": "spell_resist_chance",
+      "shifted_control": {
+        "aura": [
+          976,
+          0
+        ],
+        "amount": 150,
+        "shift": 10,
+        "shift_spell": [
+          705796,
+          1
+        ],
+        "modified": [
+          653235,
+          1
+        ],
+        "school": 5,
+        "tolerance_share": 0.05,
+        "discrimination_share": 0.5,
+        "source": "the shift is -(705796 Effect[1]) (EffectBasePoints -11 + 1 die side = -10, no points per level), a flat modifier of 653235 Effect[1] (SPELLMOD_EFFECT2, class mask word 0 bit 0 = 653235's family flag, AscensionTinkerHacking.cpp:15-58 restricts it to 653235); equality within 5% of the control span separates a penetration 10% off the shift under a resist chance linear in resistance, and at least half the span below the control excludes no added penetration and any of half the shift or less"
+      },
+      "observe_source": "Tooltip 705796: 'and grants you $s2 increased spell penetration.' $s2 = 705796 EffectBasePoints[1] -11 + 1 = -10 on SPELLMOD_EFFECT2 of Piercing Augmentation's passive 653235 (Effect[1] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126): 32 penetration at level 60 becomes 42. Both phases learn and cast Piercing Augmentation 653234 on the gun (the passive 653235 is its equip spell) and then a Scrap Shot 500549 at the dummy (20 yd); 705796 is learned between the phases, so the after phase's augmentation recomputes the passive with the modifier. The dummy carries Shadow Protection 976 set to 150 Shadow resistance in both arms; the shifted control (ADR 1281, modified key ADR 1577) reads the caster's Shadow resist chance against it with the fixture lowered by 10 in the control phase, where 32 penetration already applies. The treatment must equal that shifted control: 10 more penetration. The spell-penetration fixture 823764 is left out (it would floor every arm at 0)."
+    },
+    {
+      "spell": 704449,
+      "kind": "metric_delta",
+      "quote": "The next damaging ability used on this target by your pet consumes the mark to deal ${$524903m1+$524903ppl1+$spfi*.2+$RAP*.2} Fire damage.",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 807386,
+          "delay_ms": 3000,
+          "target": "dummy",
+          "pet": true,
+          "in_pet_window": true
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524903,
+        "pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000,
+        "pet_autocast": [
+          [
+            806168,
+            false
+          ],
+          [
+            806173,
+            false
+          ],
+          [
+            807386,
+            false
+          ],
+          [
+            850023,
+            false
+          ]
+        ]
+      },
+      "gate_spell": 704449,
+      "expected": 1,
+      "name": "Arclight Core (the pet's next ability consumes the mark: one 524903 hit)",
+      "variant": "mark_consumed",
+      "label_suffix": "mark_consumed",
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). With 704449 learned the pet's 524903 hit count on the dummy reads 1 (consumed once: Missile Swarm hits up to 3 times, the mark is removed by the first)."
+    },
+    {
+      "spell": 704449,
+      "kind": "metric_delta",
+      "quote": "The next damaging ability used on this target by your pet consumes the mark to deal ${$524903m1+$524903ppl1+$spfi*.2+$RAP*.2} Fire damage.",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 807386,
+          "delay_ms": 3000,
+          "target": "dummy",
+          "pet": true,
+          "in_pet_window": true
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524903,
+        "pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000,
+        "pet_autocast": [
+          [
+            806168,
+            false
+          ],
+          [
+            806173,
+            false
+          ],
+          [
+            807386,
+            false
+          ],
+          [
+            850023,
+            false
+          ]
+        ]
+      },
+      "gate_spell": 706632,
+      "expected": 0,
+      "name": "Arclight Core control (no mark without the passive)",
+      "variant": "mark_consumed_control",
+      "label_suffix": "mark_consumed_control",
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Control with an unrelated passive (706632) learned instead: no 524903 hit."
+    },
+    {
+      "spell": 704449,
+      "kind": "metric_delta",
+      "quote": "The next damaging ability used on this target by your pet consumes the mark to deal ${$524903m1+$524903ppl1+$spfi*.2+$RAP*.2} Fire damage.",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 807386,
+          "delay_ms": 3000,
+          "target": "dummy",
+          "pet": true,
+          "in_pet_window": true
+        }
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 524903,
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000,
+        "pet_autocast": [
+          [
+            806168,
+            false
+          ],
+          [
+            806173,
+            false
+          ],
+          [
+            807386,
+            false
+          ],
+          [
+            850023,
+            false
+          ]
+        ]
+      },
+      "gate_spell": 704449,
+      "expected": 538,
+      "name": "Arclight Core (mark consumption hit amount)",
+      "variant": "mark_amount",
+      "label_suffix": "mark_amount",
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Amount of the one 524903 hit (non-critical): EffectBasePoints[0] 61 + DieSides 1 = 62, RealPointsPerLevel 9.33 x (pet level 60 - BaseLevel 14) = 429.18, plus 0.2 x the owner's RAP 236 = 47.2 (AscensionTinkerData.h:39, sp 0.2 on spell power 0): 538.38; the pet casts it (AscensionTinkerEvents.cpp:72), so no 887016; Fire, dummy resistance 0."
+    },
+    {
+      "spell": 707395,
+      "kind": "metric_delta",
+      "quote": "Casting Mechsuit abilities now causes your pet to enter a haywired state for $805519d.",
+      "trigger_spell": 801384,
+      "gate_spell": 707395,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "owned_scrapmaw",
+      "after_trigger_casts": [
+        {
+          "spell": 801389,
+          "delay_ms": 2200,
+          "target": "caster"
+        }
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 805519
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          801816,
+          100,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        92141,
+        801389
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "name": "Haywired State! (the pet is haywired for 6 sec after a Mechsuit ability)",
+      "variant": "haywired_lasts",
+      "label_suffix": "haywired_lasts",
+      "wait_ms": 5300,
+      "expiry_wait_ms": 1200,
+      "after_expiry_expected": 0,
+      "observe_source": "707395: a Mechsuit ability (Activate Jets 801389, in the suit 801384 at Scrap 100) makes the pet cast 805519 on itself (AscensionTinkerAbilities.cpp:172-173, PetCast); 805519 DurationIndex 32 = 6000 ms ($805519d). The Scrapmaw (50048) is bound as owned_scrapmaw; with 707395 learned throughout, aura 805519 reads 0 before any Mechsuit ability, 1 at 5400 ms after the Activate Jets cast (90% of $d) and 0 at 6600 ms (110%).",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 705786,
+      "kind": "metric_delta",
+      "quote": "stacking $705787u times.",
+      "trigger_spell": 500549,
+      "gate_spell": 705786,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "owned_scrapmaw",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705787
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "name": "Junker (three Scrap Shots leave 2 stacks on the pet)",
+      "variant": "junker_cap",
+      "label_suffix": "junker_cap",
+      "expected": 2,
+      "after_trigger_casts": [
+        {
+          "spell": 500549,
+          "delay_ms": 3000,
+          "target": "dummy"
+        },
+        {
+          "spell": 500549,
+          "delay_ms": 3000,
+          "target": "dummy"
+        }
+      ],
+      "observe_source": "705786 Junker: each Scrap Shot 500549 cast makes the pet cast 705787 on itself (AscensionTinkerAbilities.cpp:170-171, PetCast); 705787 StackAmount 2 ($705787u), DurationIndex 8 = 15000 ms. The Scrapmaw (50048) is bound as owned_scrapmaw and its 705787 stacks read before 705786 is learned (0) and after three real Scrap Shots 3000 ms apart (CastingTimeIndex 19, 2500 ms): 2 (N+1 = 3 applications leave the cap 2)."
+    },
+    {
+      "spell": 705786,
+      "kind": "metric_delta",
+      "quote": "stacking $705787u times.",
+      "trigger_spell": 500549,
+      "gate_spell": 705786,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "owned_scrapmaw",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 705787
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 100,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "bind_owned": {
+        "entry": 50048,
+        "as": "owned_scrapmaw"
+      },
+      "name": "Junker (one Scrap Shot leaves 1 stack on the pet)",
+      "variant": "junker_one",
+      "label_suffix": "junker_one",
+      "expected": 1,
+      "observe_source": "705786 Junker: each Scrap Shot 500549 cast makes the pet cast 705787 on itself (AscensionTinkerAbilities.cpp:170-171, PetCast); 705787 StackAmount 2 ($705787u), DurationIndex 8 = 15000 ms. The Scrapmaw (50048) is bound as owned_scrapmaw and its 705787 stacks read before 705786 is learned (0) and after one real Scrap Shot: 1 (each application adds one stack below the cap)."
+    },
+    {
+      "spell": 800349,
+      "kind": "metric_delta",
+      "quote": "Upgrade nearby Sentry Turrets to a Molten Grenade Turret for $706692d.",
+      "trigger_spell": 800349,
+      "target": "caster",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "measure_actor": "owned_turret",
+      "metric": "aura",
+      "fields": {
+        "spell": 706692
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 55000,
+      "expiry_wait_ms": 11000,
+      "after_expiry_expected": 0,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "bind_owned": {
+        "entry": 50046,
+        "as": "owned_turret",
+        "summon": 500239,
+        "summon_wait_ms": 2500
+      },
+      "name": "Upgrade! (the Sentry Turret is a Molten Grenade Turret for 60 sec)",
+      "variant": "grenade_lasts",
+      "label_suffix": "grenade_lasts",
+      "observe_source": "800349 Upgrade!: its dummy effect casts 706692 on each owned Sentry Turret within 40 yd (AscensionTinkerAbilities.cpp:361-374); 706692 DurationIndex 3 = 60000 ms ($706692d). A Sentry Turret 50046 (Build: Sentry Turret 500239, DurationIndex 5, 300 s) is summoned before the first read and bound as owned_turret; aura 706692 on it reads 0 before Upgrade!, 1 at 55000 ms after the cast (91.7% of $d) and 0 at 66000 ms (110%)."
+    },
+    {
+      "spell": 805315,
+      "name": "Napalm (healing received by the target -3%)",
+      "kind": "metric_delta",
+      "quote": "and healing received reduced by $803787s1% for $d.",
+      "trigger_spell": 547209,
+      "gate_spell": 92138,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_power": 1740,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_min",
+      "fields": {
+        "spell": 23783,
+        "target": "enemy"
+      },
+      "cast_in_before": true,
+      "before_expected": 1500,
+      "expected": 1455,
+      "tolerance": 1,
+      "wait_ms": 3000,
+      "enemy_casts": [
+        23783
+      ],
+      "enemy_cast_wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "variant": "napalm_heal_taken",
+      "label_suffix": "napalm_heal_taken",
+      "observe_source": "Tooltip clause 'and healing received reduced by $803787s1% for $d.' Server DBC set 4e4ed9ba: Napalm 805315 (DurationIndex 31 = 8000 ms) carries Effect[1] SPELL_AURA_MOD_HEALING_PCT -3 on every school by contract (AscensionTinkerContracts.cpp:196-203), matching $803787s1 = 803787 EffectBasePoints[0] -4 + 1 = -3. Both phases cast one real Bomb Toss 547209 (Fire) at an enemy player (race 2, spell penetration 823764 on the caster, moved 8 yd away before each cast since Bomb Toss refuses a target in melee reach); 92138 is learned between the phases by a real learn, so only the after phase applies one Napalm stack (AscensionTinkerEvents.cpp:165-170, the napalm_apply entry). The enemy player then casts Gift of Life 23783 on itself (Effect[0] HEAL, EffectBasePoints 1499 + 1 = 1500, DmgClass 0, no crit, no bonus multiplier); the read is that heal's own amount from the heal log on the enemy's session (spell_heal_min). Control (92138 not known, no Napalm): 1500. Treatment: 1500 x 0.97 = 1455. Class tuning 887016 does not apply (the healer is the enemy player, not the Tinker). The training dummy cannot carry the read: its own Gift of Life heals send no heal log (lane T3 design 1, and felsworn fw-g39), so the enemy player carries the heal as in the felsworn heal_absorb entries. A Bomb Toss miss in the treatment phase reads 1500 and alerts (a false alarm, never a false pass).",
+      "relocate_before_trigger": {
+        "dx": -8
+      }
     }
   ],
   "player_observations": [],

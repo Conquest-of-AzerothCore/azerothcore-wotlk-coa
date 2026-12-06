@@ -751,6 +751,12 @@ it gone (`<spell> charge_recharge cancel <aura> before_attempt_<n>|before_overca
 verdict `unmeasured`. It is for a charged spell whose own aura refuses its next cast: Ghostly Weapon 803997
 (`ExcludeCasterAuraSpell` 803997). Absent, both leave the scenario, model and judge unchanged.
 
+An optional `unlearn` (distinct spell ids other than `spell` and its `setup_casts`; ADR 1574, provisional) unlearns
+each spell right after `spell` is learned, before any read, so a passive that changes the cast or recharge timing
+leaves the run; the contract names them and the model and judge are unchanged. Tinker: Makeshift Dynamite 572888
+(2000 ms cast, `charge_at_cast_end`) with `unlearn: [75]`, as Auto Shot 75 grants +33% ranged attack speed while it is
+known (`AscensionAutoShotHaste.cpp`), which shortens the ranged-slot cast and moves the charge spend earlier.
+
 ### Cast-gate scenarios (`behaviour_cast_gate`, `kind: "cast_gate"`)
 
 Some tooltips state a castability condition on the *target*'s own health, rather than a magnitude or a count:
@@ -2702,7 +2708,10 @@ Options with a module:
 - [`after_gate_cast`](metric_delta_options/after_gate_cast.md): a real cast of the gate at the caster at the start of
   the after phase instead of an aura fixture, its aura read after it (ADR 1251, provisional)
 - [`shifted_control`](metric_delta_options/shifted_control.md): a resist chance with the gate learned judged equal to
-  the control at a resistance lowered by the gate's DBC points (ADR 1281, provisional)
+  the control at a resistance lowered by the gate's DBC points (ADR 1281, provisional); its `modified` key takes the
+  points of a flat modifier of a penetration effect instead (ADR 1577, provisional)
+- [`enemy_regeneration_off`](metric_delta_options/enemy_regeneration_off.md): the enemy player stops regenerating,
+  so a power or health it loses stays lost until the reading (ADR 1578, provisional)
 - [`corpse`](metric_delta_options/corpse.md): a creature corpse a real setup cast kills in the treatment phase (ADR
   0493)
 - [`player_spell_power`](metric_delta_options/player_spell_power.md): the caster's spell-power fixture (ADR 0364)
@@ -2826,7 +2835,8 @@ Options with a module:
   be refused with one stated code, their results read (ADR 1027, provisional)
 - [`after_trigger_casts`](metric_delta_options/after_trigger_casts.md): real casts by the caster after the treatment
   trigger, at a unit or at a unit's position (ADR 1028, provisional); per cast also in the control phase and with
-  its cooldown left running (ADR 1161, provisional)
+  its cooldown left running (ADR 1161, provisional); a cast by the pet, and a cast inside the pet attack window
+  (ADR 1575, provisional)
 - [`ally_player`](metric_delta_options/ally_player.md): a grouped ally player of another class as the trigger target
   and measured unit, its power emptied per phase (ADR 1162, provisional)
 - [`phase_since`](metric_delta_options/phase_since.md): each judged reading and its ratio base counted from right
@@ -2847,6 +2857,9 @@ Options with a module:
   each phase as an ordinary, untriggered cast (ADR 1112, provisional)
 - [`before_reference`](metric_delta_options/before_reference.md): the before read of an absent summon replaced by a
   reference read, the summon count 0 before and 1 at the after read (ADR 1172, provisional)
+- [`bind_owned`](metric_delta_options/bind_owned.md): an owned creature named by the harness `bind_nearby` step
+  right before its first read, optionally summoned by one real cast first, so aura and stack reads are taken on it
+  (ADR 1576, provisional)
 - [`dummy_power_after_trigger`](metric_delta_options/dummy_power_after_trigger.md): the dummy's power set after each
   trigger cast, for a regeneration read (ADR 1173, provisional)
 - [`grouped_ally`](metric_delta_options/grouped_ally.md): a second friendly player beside the caster, grouped or
