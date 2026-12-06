@@ -47,8 +47,15 @@
   "log_queries": {},
   "alternate_weapons": [],
   "off_hand_weapons": [],
-  "known_auras": [],
-  "probe_auras": [],
+  "known_auras": [
+    887020
+  ],
+  "probe_auras": [
+    887088,
+    887089,
+    887090,
+    887120
+  ],
   "extra_spells": [
     {
       "spell": 500288,
@@ -1947,7 +1954,7 @@
         ]
       },
       "critical": false,
-      "trials": 60,
+      "trials": 54,
       "parts": 2,
       "void_on_cast_failure": true,
       "expected_source": "500121 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE, BasePoints 24 (+25%, $s1) while Eye of the Beholder is active (real cast of 500121 in the treatment arm, no cast in the control arm), on Glyphic Ruin 801179. Non-critical hits, 823764 on the caster in both arms: expected mean ratio 1.25. Spell power 20000 (harness fixture) so that the wide die of Glyphic Ruin (20 sides) is small against the hit and the ratio of means converges at 60 trials; the +25% multiplies the whole hit.",

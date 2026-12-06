@@ -9,33 +9,53 @@
   {
     "spell": 92152,
     "clause": "Using Elemental Burst and Primordial Blast now grants you Frost Glyph.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "92152 behaviour_metric_delta eb_grants",
+      "92152 behaviour_metric_delta pb_grants"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 92152,
     "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
     "labels": [
-      "92152 effect_value #3"
+      "92152 effect_value #3",
+      "520090 behaviour_metric_delta unleash_thaum",
+      "92152 behaviour_metric_delta unleash_ruin"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 92152,
     "clause": "Unleash: Deals ${$520096m1*$<scalingbp>} Frost Damage",
     "labels": [
-      "92152 effect_value 520096e0 #0"
+      "92152 effect_value 520096e0 #0",
+      "520090 behaviour_metric_delta unleash_thaum"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 92152,
     "clause": "and slows movement speed by $520110s1% for $520110d.",
     "labels": [
       "92152 effect_value 520110e0 #1",
-      "92152 spell_duration 520110 #2"
+      "92152 spell_duration 520110 #2",
+      "520090 behaviour_metric_delta unleash_slow",
+      "520090 behaviour_metric_delta unleash_slow_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 92153,
@@ -84,8 +104,13 @@
   {
     "spell": 300576,
     "clause": "While Glyphic Overload is active, your Glyphic Ruin is guaranteed to critically strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300576 behaviour_metric_delta ruin_crit"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 563206,
@@ -167,8 +192,13 @@
   {
     "spell": 300944,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "300944 behaviour_group_stack_cap"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "source_prove": "p19",
+    "note": "evidence data: spell_damage_done is a modifier probe; the group_stack_cap arm is ok x2 (p19); no hit_ratio arm"
   },
   {
     "spell": 300944,
@@ -238,24 +268,41 @@
     "labels": [
       "500121 effect_value e1 #0",
       "500121 aura_amount e1 #0",
-      "500121 aura_duration_ms #1"
+      "500121 aura_duration_ms #1",
+      "500121 behaviour_metric_delta crit",
+      "500121 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 500121,
     "clause": "While active, the damage of your Glyphic Ruin and Primordial Blast is increased by $s1%.",
     "labels": [
       "500121 effect_value e0 #2",
-      "500121 aura_amount e0 #2"
+      "500121 aura_amount e0 #2",
+      "500121 behaviour_hit_ratio pb",
+      "500121 behaviour_hit_ratio gr"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p06"
   },
   {
     "spell": 500250,
     "clause": "Casting or reactivating Warpdagger now removes all root and snare effects from you.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500250 behaviour_metric_delta removes_root",
+      "500250 behaviour_metric_delta removes_root_control",
+      "500250 behaviour_metric_delta removes_snare",
+      "500250 behaviour_metric_delta removes_snare_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500270,
@@ -269,15 +316,24 @@
     "spell": 500270,
     "clause": "At the end of the duration or upon reactivation, warp back to the marked location and heal for ${$500272m1+$500272ppl1+$AP*1.5} health.",
     "labels": [
-      "500270 effect_value 500272e0 #1"
+      "500270 effect_value 500272e0 #1",
+      "500270 script_hit 500272 echo_heal"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500287,
     "clause": "Toss an enchanted dagger forward in a line.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500287 behaviour_metric_delta dagger",
+      "500287 behaviour_metric_delta ahead_x",
+      "500287 behaviour_metric_delta ahead_y"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500287,
@@ -290,8 +346,15 @@
   {
     "spell": 500287,
     "clause": "Usable while stealthed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500287 cast_state control",
+      "500287 cast_state control_state",
+      "500287 cast_state allowed",
+      "500287 cast_state kept"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500288,
@@ -304,8 +367,13 @@
   {
     "spell": 500288,
     "clause": "Cannot be used while in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "500288 cast_condition blocked",
+      "500288 cast_condition allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500288,
@@ -413,7 +481,9 @@
     "spell": 500639,
     "clause": "$?a500288[][]Requires Runeshroud",
     "labels": [
-      "500639 effect_value #2"
+      "500639 behaviour_cast_gate caster_aura_blocked",
+      "500639 behaviour_cast_gate caster_aura_allowed",
+      "500639 behaviour_metric_delta real_runeshroud"
     ],
     "kind": "claim",
     "text_source": {
@@ -425,7 +495,13 @@
       "ruling": null,
       "spell": 500639,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "500639 effect_value #2"
+    ],
+    "reason": "$?a500288[][]Requires Runeshroud is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked, caster_aura_allowed and real_runeshroud labels."
   },
   {
     "spell": 500639,
@@ -450,7 +526,10 @@
   {
     "spell": 500639,
     "clause": "Usable while moving.",
-    "labels": [],
+    "labels": [
+      "500639 behaviour_metric_delta moving_cast",
+      "500639 behaviour_metric_delta moving_cast_control"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -461,7 +540,9 @@
       "ruling": null,
       "spell": 500639,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 500671,
@@ -500,8 +581,19 @@
   {
     "spell": 520099,
     "clause": "Instantly generate Frost Glyph, Flame Glyph, and Arcane Glyph on yourself and overload, granting all active Glyphs an additional effect the next time you unleash them on an enemy.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520099 behaviour_metric_delta gives_frost",
+      "520099 behaviour_metric_delta gives_flame",
+      "520099 behaviour_metric_delta gives_arcane",
+      "520106 behaviour_metric_delta arcane_double",
+      "520108 behaviour_metric_delta root_holds",
+      "520107 behaviour_metric_delta flame_dot",
+      "520099 behaviour_metric_delta consumed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 520099,
@@ -514,31 +606,51 @@
   {
     "spell": 520099,
     "clause": "Usable while stealthed.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520099 behaviour_metric_delta stealth"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 520099,
     "clause": "Deals $520099s1% increased damage.",
     "labels": [
-      "520099 effect_value #1"
+      "520099 effect_value #1",
+      "520106 behaviour_metric_delta arcane_double"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 520099,
     "clause": "Flame Glyph now affects 2 additional enemies,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520107 behaviour_metric_delta extra_area1",
+      "520107 behaviour_metric_delta extra_area2"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 520099,
     "clause": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
     "labels": [
       "520099 effect_value 520107e0 #2",
-      "520099 spell_duration 520107 #3"
+      "520099 spell_duration 520107 #3",
+      "520107 behaviour_metric_delta flame_dot",
+      "520107 behaviour_metric_delta flame_dot_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 520099,
@@ -560,41 +672,67 @@
   {
     "spell": 520099,
     "clause": "Does not break on damage taken.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520108 behaviour_metric_delta root_holds"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 520138,
     "clause": "Damage dealt with Elemental Burst and Primordial Blast now has a $h% chance to reset the cooldown of Frigid Blast",
     "labels": [
-      "520138 effect_value #0"
+      "520138 effect_value #0",
+      "520138 proc_rate 802648 802202",
+      "520138 proc_rate 802648 800732",
+      "520138 behaviour_metric_delta reset"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p22"
   },
   {
     "spell": 520138,
     "clause": "and make its next use within $802648d instant cast.",
     "labels": [
-      "520138 spell_duration 802648 #1"
+      "520138 spell_duration 802648 #1",
+      "520138 behaviour_metric_delta instant"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p22"
   },
   {
     "spell": 520145,
     "clause": "Your direct damage dealt has a $h% chance to restore $706528s1% of your maximum mana.",
     "labels": [
-      "520145 effect_value #0",
-      "520145 effect_value 706528e0 #1"
+      "520145 effect_value 706528e0 #1",
+      "520145 proc_rate",
+      "520145 proc_energize_amount 0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p14",
+    "dropped_labels": [
+      "520145 effect_value #0"
+    ],
+    "reason": "The 520145 effect_value #0 label is unmodelled: the $s1 token is the proc chance, measured at 10% by the proc entry (mentor M-2-10); 706528e0 #1 stays ok."
   },
   {
     "spell": 520156,
     "clause": "Reduces the cooldown of Glyphic Overload by $/1000;s1 sec.",
     "labels": [
-      "520156 effect_value e0 #0"
+      "520156 effect_value e0 #0",
+      "520156 behaviour_metric_delta cooldown"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 520229,
@@ -609,8 +747,14 @@
   {
     "spell": 520229,
     "clause": "Usable while stunned.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520229 cast_state control",
+      "520229 cast_state state",
+      "520229 cast_state allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 520237,
@@ -632,8 +776,13 @@
   {
     "spell": 520269,
     "clause": "Usable while moving.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "520269 behaviour_metric_delta moving_cast",
+      "520269 behaviour_metric_delta moving_cast_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 520524,
@@ -724,8 +873,13 @@
   {
     "spell": 524930,
     "clause": "Requires Frozen Target",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "524930 cast_gate blocked",
+      "524930 cast_gate allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 524930,
@@ -738,45 +892,73 @@
   {
     "spell": 524930,
     "clause": "Affected enemies are considered Frozen.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "524930 behaviour_metric_delta considered_frozen",
+      "524930 behaviour_metric_delta considered_frozen_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 524952,
     "clause": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
     "labels": [
       "524952 effect_value 525302e0 #0",
-      "524952 aura_duration_ms #1"
+      "524952 aura_duration_ms #1",
+      "524952 behaviour_metric_delta dot_tick",
+      "524952 behaviour_metric_delta dot_tick_sp",
+      "524952 behaviour_metric_delta area_area1",
+      "524952 behaviour_metric_delta area_area2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 524952,
     "clause": "When you cast this ability, you are granted Transcribing for $525609d.",
     "labels": [
-      "524952 spell_duration 525609 #2"
+      "524952 spell_duration 525609 #2",
+      "524952 behaviour_metric_delta transcribing"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p25"
   },
   {
     "spell": 524952,
     "clause": "While active, your next Thaumaturgy or Glyphic Ruin will now grant you a Chapter of the same school as your active Attunement, causing your next 10 direct spell casts to deal additional school damage to nearby enemies,",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "525609 behaviour_metric_delta chapter",
+      "525609 behaviour_metric_delta chapter_damage"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p26"
   },
   {
     "spell": 524952,
     "clause": "reduced by ${(1-$525601f1)*100}% for each target hit past the initial.",
     "labels": [
-      "524952 effect_value #3"
+      "524952 effect_value #3",
+      "525609 behaviour_metric_delta chain_reduction"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p26"
   },
   {
     "spell": 534807,
     "clause": "$?a500288[][]Requires Runeshroud",
     "labels": [
-      "534807 effect_value #2"
+      "534807 behaviour_cast_gate caster_aura_blocked",
+      "534807 behaviour_cast_gate caster_aura_allowed",
+      "534807 behaviour_metric_delta real_runeshroud"
     ],
     "kind": "claim",
     "text_source": {
@@ -788,7 +970,13 @@
       "ruling": null,
       "spell": 534807,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "534807 effect_value #2"
+    ],
+    "reason": "$?a500288[][]Requires Runeshroud is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked, caster_aura_allowed and real_runeshroud labels."
   },
   {
     "spell": 534807,
@@ -813,7 +1001,8 @@
     "spell": 534807,
     "clause": "Lasts for $d.",
     "labels": [
-      "534807 aura_duration_ms #1"
+      "534807 behaviour_cast_applies_aura duration",
+      "534807 behaviour_expiry duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -825,12 +1014,21 @@
       "ruling": null,
       "spell": 534807,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "534807 aura_duration_ms #1"
+    ],
+    "reason": "The aura_duration_ms readback of this duration is superseded by the behaviour_expiry pair, which times the same aura in game time from the cast (the readback label is unmeasured/unmodelled in the C0 baseline for this spell). Proposal for the integrator; the c0 label is dropped from the fragment row only."
   },
   {
     "spell": 534807,
     "clause": "Usable while moving.",
-    "labels": [],
+    "labels": [
+      "534807 behaviour_metric_delta moving_cast",
+      "534807 behaviour_metric_delta moving_cast_control"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -841,7 +1039,9 @@
       "ruling": null,
       "spell": 534807,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 560036,
@@ -921,9 +1121,15 @@
     "spell": 560316,
     "clause": "Create a Homebound Runestone for $d, allowing you to set your Hearthstone at its destination.",
     "labels": [
+      "560316 behaviour_metric_delta lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
       "560316 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "reason": "The aura_duration_ms readback is superseded by behaviour_metric_delta lasts, which times the summoned creature's presence and end in game time from the cast (G-19 band)."
   },
   {
     "spell": 560316,
@@ -935,15 +1141,24 @@
     "spell": 560527,
     "clause": "Increases the spell haste of all party and raid members by $s1%.",
     "labels": [
-      "560527 effect_value e0 #0"
+      "560527 effect_value e0 #0",
+      "560527 behaviour_metric_delta haste"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 560527,
     "clause": "Does not stack with similar effects.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560527 behaviour_metric_delta no_stack"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 560527,
@@ -980,17 +1195,27 @@
     "spell": 560992,
     "clause": "Reduces the cooldown of Warpdagger by $/1000;s1 sec.",
     "labels": [
-      "560992 effect_value e0 #0"
+      "560992 effect_value e0 #0",
+      "560992 cost_gate 500562 warpdagger without",
+      "560992 cost_gate 500562 warpdagger with",
+      "560992 cost_gate 500562 warpdagger beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p02"
   },
   {
     "spell": 560995,
     "clause": "Increases your Spirit by $s1%",
     "labels": [
-      "560995 effect_value e0 #0"
+      "560995 effect_value e0 #0",
+      "560995 behaviour_metric_delta spirit_base",
+      "560995 behaviour_metric_delta spirit_high"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 560995,
@@ -1107,9 +1332,14 @@
     "spell": 561351,
     "clause": "Increases your Spirit by $s1%",
     "labels": [
-      "561351 effect_value e0 #0"
+      "561351 effect_value e0 #0",
+      "561351 behaviour_metric_delta spirit_base",
+      "561351 behaviour_metric_delta spirit_high"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 561351,
@@ -1366,15 +1596,25 @@
     "clause": "You now gain a stack of Harnessed Leylines every $t1 sec for $d.",
     "labels": [
       "704139 aura_amplitude_ms #0",
-      "704139 spell_duration 704139 #1"
+      "704139 spell_duration 704139 #1",
+      "704139 behaviour_metric_delta stack_per_sec",
+      "704139 behaviour_metric_delta stack_per_sec_b"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 704139,
     "clause": "After the duration, the stacks reset.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "704139 behaviour_metric_delta stacks_reset"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 704139,
@@ -1395,16 +1635,25 @@
   {
     "spell": 704139,
     "clause": "Additional applications do not refresh the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804316 behaviour_metric_delta no_refresh"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 705540,
     "clause": "Increases your Agility and Intellect by $s1%.",
     "labels": [
-      "705540 effect_value e0 #0"
+      "705540 effect_value e0 #0",
+      "705540 behaviour_metric_delta agility",
+      "705540 behaviour_metric_delta intellect"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p01"
   },
   {
     "spell": 705541,
@@ -1417,9 +1666,12 @@
     "spell": 705541,
     "clause": "Increases your spell damage by $s2% of your Agility,",
     "labels": [
-      "705541 effect_value e1 #0"
+      "705541 effect_value e1 #0",
+      "705541 behaviour_metric_delta spell_power_fire"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p01"
   },
   {
     "spell": 705541,
@@ -1433,9 +1685,14 @@
     "spell": 705541,
     "clause": "and your hit rating by $s3% of your Agility.",
     "labels": [
-      "705541 effect_value e2 #2"
+      "705541 effect_value e2 #2",
+      "705541 behaviour_metric_delta hit_rating_5",
+      "705541 behaviour_metric_delta hit_rating_6",
+      "705541 behaviour_metric_delta hit_rating_7"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p01"
   },
   {
     "spell": 705543,
@@ -1457,9 +1714,13 @@
     "labels": [
       "705550 effect_value #0",
       "705550 effect_value 520760e0 #1",
-      "705550 spell_duration 520760 #2"
+      "705550 spell_duration 520760 #2",
+      "705550 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p18"
   },
   {
     "spell": 705551,
@@ -1473,9 +1734,12 @@
     "spell": 705554,
     "clause": "Increases your movement speed by $s1%",
     "labels": [
-      "705554 effect_value e0 #0"
+      "705554 effect_value e0 #0",
+      "705554 behaviour_metric_delta run_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p02"
   },
   {
     "spell": 705554,
@@ -1505,9 +1769,13 @@
     "clause": "Using Elemental Burst now has a $h% chance to transform your next Primordial Blast into Runic Obliteration for $805742d.",
     "labels": [
       "705560 effect_value #0",
-      "705560 spell_duration 805742 #1"
+      "705560 spell_duration 805742 #1",
+      "705560 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p19"
   },
   {
     "spell": 705560,
@@ -1515,21 +1783,37 @@
     "labels": [
       "705560 effect_value 807014e0 #2",
       "705560 aura_amplitude_ms #3",
-      "705560 spell_duration 805794 #4"
+      "705560 spell_duration 805794 #4",
+      "805794 behaviour_metric_delta missiles",
+      "805794 behaviour_metric_delta missiles_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 705560,
     "clause": "Each missile grants you a Glyph.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805794 behaviour_metric_delta glyph_flame",
+      "805794 behaviour_metric_delta glyph_arcane"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 705560,
     "clause": "Scales with modifiers to Primordial Blast.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805794 behaviour_metric_delta scales"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p24"
   },
   {
     "spell": 705562,
@@ -1549,9 +1833,13 @@
     "spell": 705564,
     "clause": "Increases your Magic Damage dealt by $s1%",
     "labels": [
-      "705564 effect_value e0 #0"
+      "705564 effect_value e0 #0",
+      "705564 behaviour_metric_delta magic_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 705564,
@@ -1588,17 +1876,23 @@
     "spell": 705570,
     "clause": "Increases your critical strike chance by $s1%",
     "labels": [
-      "705570 effect_value e0 #0"
+      "705570 effect_value e0 #0",
+      "705570 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p02"
   },
   {
     "spell": 705570,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "705570 effect_value e1 #1"
+      "705570 effect_value e1 #1",
+      "705570 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p02"
   },
   {
     "spell": 705572,
@@ -1753,8 +2047,14 @@
   {
     "spell": 705594,
     "clause": "Removes the cast time of Glacial Rune and Permafrost Rune.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705594 behaviour_metric_delta glacial_rune",
+      "705594 behaviour_metric_delta permafrost_rune",
+      "705594 behaviour_metric_delta elemental_burst_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p20"
   },
   {
     "spell": 705600,
@@ -1873,15 +2173,25 @@
     "spell": 705621,
     "clause": "Increases the duration of Zenith by $/1000;s1 sec.",
     "labels": [
-      "705621 effect_value e0 #0"
+      "705621 effect_value e0 #0",
+      "705621 behaviour_cast_applies_aura zenith",
+      "705621 behaviour_expiry zenith"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p05"
   },
   {
     "spell": 705625,
     "clause": "Using Elemental Burst or Primordial Blast while Frost Glyph is active now grants you a Flame Glyph.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705625 behaviour_metric_delta eb_grants",
+      "705625 behaviour_metric_delta pb_grants"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 705625,
@@ -1896,9 +2206,14 @@
     "clause": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
     "labels": [
       "705625 effect_value 520097e0 #1",
-      "705625 spell_duration 520097 #2"
+      "705625 spell_duration 520097 #2",
+      "520091 behaviour_metric_delta dot_tick",
+      "520091 behaviour_metric_delta dot_tick_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 705625,
@@ -1912,25 +2227,38 @@
     "spell": 705625,
     "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
     "labels": [
-      "705625 effect_value #4"
+      "705625 effect_value #4",
+      "705625 behaviour_metric_delta unleash_ruin"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 705627,
     "clause": "Increases the damage of Primordial Blast and Thaumaturgy by $s1%.",
     "labels": [
-      "705627 effect_value e0 #0"
+      "705627 effect_value e0 #0",
+      "705627 behaviour_hit_ratio pb",
+      "705627 behaviour_hit_ratio thaum"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 705632,
     "clause": "Increases your Intellect by $s1%",
     "labels": [
-      "705632 effect_value e0 #0"
+      "705632 effect_value e0 #0",
+      "705632 behaviour_metric_delta intellect"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 705632,
@@ -1943,8 +2271,15 @@
   {
     "spell": 705634,
     "clause": "Casting Eye of the Beholder now rapidly reduces the coldown of your Rune spells and Phase Out for the duration.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705634 behaviour_metric_delta grant",
+      "706422 behaviour_metric_delta tick_cut_500464",
+      "706422 behaviour_metric_delta tick_cut_500671"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p23"
   },
   {
     "spell": 705636,
@@ -1958,17 +2293,26 @@
     "spell": 706458,
     "clause": "Hurricane and Smolder now deal $s1% more damage against enemies below 20% maximum health.",
     "labels": [
-      "706458 effect_value e0 #0"
+      "706458 effect_value e0 #0",
+      "706458 behaviour_hit_ratio smolder_below_20",
+      "706458 behaviour_hit_ratio hurricane_below_20"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p08"
   },
   {
     "spell": 706518,
     "clause": "Reduces the cooldown of Phase Out by $/1000;s1 sec and removes its mana cost.",
     "labels": [
-      "706518 effect_value e0 #0"
+      "706518 effect_value e0 #0",
+      "706518 cost_gate 500671 phase_out without",
+      "706518 cost_gate 500671 phase_out with",
+      "706518 cost_gate 500671 phase_out beyond"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p02"
   },
   {
     "spell": 706523,
@@ -2012,9 +2356,12 @@
     "spell": 706671,
     "clause": "Increases all Fire, Frost, and Nature damage dealt by $s1%",
     "labels": [
-      "706671 effect_value e0 #0"
+      "706671 effect_value e0 #0",
+      "706671 behaviour_hit_ratio damage_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p06"
   },
   {
     "spell": 706671,
@@ -2035,14 +2382,24 @@
   {
     "spell": 706672,
     "clause": "allowing it to strike 2 additional times.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706672 behaviour_metric_delta hurricane_strikes"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p17"
   },
   {
     "spell": 706674,
     "clause": "Removes the cast time from Ley Lock, but reduces its duration by 0.5 sec.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "706674 behaviour_metric_delta no_cast_time",
+      "706674 behaviour_metric_delta shorter_lock",
+      "706674 behaviour_metric_delta instant"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 706823,
@@ -2158,9 +2515,13 @@
     "spell": 707654,
     "clause": "but the cast time is increased by $/1000;S1 sec.",
     "labels": [
-      "707654 effect_value e0 #1"
+      "707654 effect_value e0 #1",
+      "707654 behaviour_metric_delta cast_time"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 707654,
@@ -2187,9 +2548,12 @@
     "spell": 707746,
     "clause": "Increases your movement speed by $s1%",
     "labels": [
-      "707746 effect_value e0 #0"
+      "707746 effect_value e0 #0",
+      "707746 behaviour_metric_delta run_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p02"
   },
   {
     "spell": 707746,
@@ -2226,33 +2590,47 @@
     "spell": 707877,
     "clause": "Increases your critical strike chance by $s1%",
     "labels": [
-      "707877 effect_value e0 #0"
+      "707877 effect_value e0 #0",
+      "707877 behaviour_metric_delta melee_crit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p02"
   },
   {
     "spell": 707877,
     "clause": "and your expertise by $s2.",
     "labels": [
-      "707877 effect_value e1 #1"
+      "707877 effect_value e1 #1",
+      "707877 behaviour_metric_delta expertise"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p02"
   },
   {
     "spell": 707878,
     "clause": "Increases your Agility and Intellect by $s1%.",
     "labels": [
-      "707878 effect_value e0 #0"
+      "707878 effect_value e0 #0",
+      "707878 behaviour_metric_delta agility",
+      "707878 behaviour_metric_delta intellect"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "source_prove": "p01"
   },
   {
     "spell": 707879,
     "clause": "Increases your Magic Damage dealt by $s1%",
     "labels": [
-      "707879 effect_value e0 #0"
+      "707879 effect_value e0 #0",
+      "707879 behaviour_metric_delta magic_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 707879,
@@ -2358,9 +2736,16 @@
     "clause": "Unleashing a Glyph now deals an additional ${$800730m1+$SP*0.06} damage of the same magic school to all enemies within $800730a1 yds of the target.",
     "labels": [
       "800752 effect_value 800730e0 #0",
-      "800752 effect_radius 800730e0 #1"
+      "800752 effect_radius 800730e0 #1",
+      "800752 behaviour_metric_delta frost_salvo",
+      "800752 behaviour_metric_delta frost_salvo_sp",
+      "800752 behaviour_metric_delta flame_salvo",
+      "800752 behaviour_metric_delta arcane_salvo"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p11"
   },
   {
     "spell": 800756,
@@ -2373,8 +2758,12 @@
   {
     "spell": 800757,
     "clause": "Your Ley Lock now interrupts 2 additional enemies near your primary target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "800757 behaviour_metric_delta two_more"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 800758,
@@ -2512,8 +2901,12 @@
   {
     "spell": 801103,
     "clause": "This effect can persist for a short duration after leaving the runic path.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801103 behaviour_metric_delta lingers"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 572737,
@@ -2666,9 +3059,13 @@
     "clause": "Inscribe a rune in a $a1 yd radius at target location that activates after $t1 sec,",
     "labels": [
       "802631 effect_radius e0 #0",
-      "802631 aura_amplitude_ms #1"
+      "802631 aura_amplitude_ms #1",
+      "802631 behaviour_metric_delta delay_before",
+      "802631 behaviour_metric_delta delay_after"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 802631,
@@ -2713,8 +3110,12 @@
   {
     "spell": 803018,
     "clause": "Damage dealt is guaranteed to critically strike against frozen targets.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "803018 behaviour_crit_rate frozen_crit"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 803679,
@@ -2753,8 +3154,13 @@
   {
     "spell": 804060,
     "clause": "Requires Frozen Target",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804060 cast_gate blocked",
+      "804060 cast_gate allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804060,
@@ -2767,14 +3173,23 @@
   {
     "spell": 804060,
     "clause": "Damage taken will end the effect.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804060 behaviour_metric_delta damage_breaks"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804060,
     "clause": "Affected enemies are considered Frozen.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "804060 behaviour_metric_delta considered_frozen",
+      "804060 behaviour_metric_delta considered_frozen_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 804060,
@@ -2835,9 +3250,13 @@
     "spell": 804557,
     "clause": "Increases the spell power scaling of Elemental Burst by $s2%.",
     "labels": [
-      "804557 effect_value e1 #0"
+      "804557 effect_value e1 #0",
+      "804557 behaviour_hit_ratio sp_scaling"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 804561,
@@ -2873,39 +3292,59 @@
     "spell": 804580,
     "clause": "Increases your spell damage by $s3% of Spirit",
     "labels": [
-      "804580 effect_value e2 #0"
+      "804580 effect_value e2 #0",
+      "804580 behaviour_metric_delta spell_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 804580,
     "clause": "and $s2% of your Intellect,",
     "labels": [
-      "804580 effect_value e1 #1"
+      "804580 effect_value e1 #1",
+      "804580 behaviour_metric_delta spell_power"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 804580,
     "clause": "and spell hit rating by $s1% of your Spirit.",
     "labels": [
-      "804580 effect_value e0 #2"
+      "804580 effect_value e0 #2",
+      "804580 behaviour_metric_delta hit_rating"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 804674,
     "clause": "Conjure a Scrying Orb for $d that you can control directly and see through.",
     "labels": [
+      "804674 behaviour_metric_delta lasts"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
       "804674 aura_duration_ms #0"
     ],
-    "kind": "claim"
+    "reason": "The aura_duration_ms readback is superseded by behaviour_metric_delta lasts, which times the summoned creature's presence and end in game time from the cast (G-19 band)."
   },
   {
     "spell": 807323,
     "clause": "$?a500288[][]Requires Runeshroud",
     "labels": [
-      "807323 effect_value #5"
+      "807323 behaviour_cast_gate caster_aura_blocked",
+      "807323 behaviour_cast_gate caster_aura_allowed",
+      "807323 behaviour_metric_delta real_runeshroud"
     ],
     "kind": "claim",
     "text_source": {
@@ -2917,17 +3356,25 @@
       "ruling": null,
       "spell": 807323,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "807323 effect_value #5"
+    ],
+    "reason": "$?a500288[][]Requires Runeshroud is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked, caster_aura_allowed and real_runeshroud labels."
   },
   {
     "spell": 807323,
     "clause": "Engrave an arcane rune into your palm, causing your next instance of direct Magic damage within $d to deal an additional $s1% of the damage dealt as Arcane damage every $807819t1 sec for $807819d",
     "labels": [
-      "807323 aura_duration_ms #0",
       "807323 effect_value e0 #1",
       "807323 aura_amount e0 #1",
-      "807323 aura_amplitude_ms #2",
-      "807323 spell_duration 807819 #3"
+      "807323 spell_duration 807819 #3",
+      "807323 behaviour_cast_applies_aura duration",
+      "807323 behaviour_expiry duration",
+      "807323 behaviour_metric_delta dot_share",
+      "807323 behaviour_metric_delta tick_period"
     ],
     "kind": "claim",
     "text_source": {
@@ -2939,7 +3386,14 @@
       "ruling": null,
       "spell": 807323,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "807323 aura_duration_ms #0",
+      "807323 aura_amplitude_ms #2"
+    ],
+    "reason": "The $d window is proven by behaviour_cast_applies_aura duration and behaviour_expiry duration (the aura 6000 ms at DurationIndex 32, present at 1600 ms and gone after the end); the aura_duration_ms read is an unmodelled label (Fire Palm Sigil 534807 precedent). The aura_amplitude_ms readback (807819 period 3000 ms) is superseded by behaviour_metric_delta tick_period, which times the ticks in game time (3002 and 3001.7 ms)."
   },
   {
     "spell": 807323,
@@ -2962,7 +3416,10 @@
   {
     "spell": 807323,
     "clause": "Usable while moving.",
-    "labels": [],
+    "labels": [
+      "807323 behaviour_metric_delta moving_cast",
+      "807323 behaviour_metric_delta moving_cast_control"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -2973,13 +3430,17 @@
       "ruling": null,
       "spell": 807323,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 805381,
     "clause": "$?a500288[][]Requires Runeshroud",
     "labels": [
-      "805381 effect_value #4"
+      "805381 behaviour_cast_gate caster_aura_blocked",
+      "805381 behaviour_cast_gate caster_aura_allowed",
+      "805381 behaviour_metric_delta real_runeshroud"
     ],
     "kind": "claim",
     "text_source": {
@@ -2991,15 +3452,25 @@
       "ruling": null,
       "spell": 805381,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "805381 effect_value #4"
+    ],
+    "reason": "$?a500288[][]Requires Runeshroud is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked, caster_aura_allowed and real_runeshroud labels."
   },
   {
     "spell": 805381,
     "clause": "Engrave a frost rune into your palm, causing your next instance of direct Magic damage within $d to deal $s1% of the damage dealt as Frost damage",
     "labels": [
-      "805381 aura_duration_ms #0",
       "805381 effect_value e0 #1",
-      "805381 aura_amount e0 #1"
+      "805381 aura_amount e0 #1",
+      "805381 behaviour_metric_delta copy_share",
+      "805381 behaviour_cast_applies_aura duration",
+      "805381 behaviour_expiry duration",
+      "805381 behaviour_metric_delta one_charge",
+      "805381 behaviour_metric_delta periodic_kept"
     ],
     "kind": "claim",
     "text_source": {
@@ -3011,7 +3482,13 @@
       "ruling": null,
       "spell": 805381,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "805381 aura_duration_ms #0"
+    ],
+    "reason": "The $d window is proven by behaviour_cast_applies_aura duration and behaviour_expiry duration (the aura 6000 ms at DurationIndex 32, present at 1600 ms and gone after the end); the aura_duration_ms read is an unmodelled label (Fire Palm Sigil 534807 precedent)."
   },
   {
     "spell": 805381,
@@ -3035,7 +3512,10 @@
   {
     "spell": 805381,
     "clause": "Usable while moving.",
-    "labels": [],
+    "labels": [
+      "805381 behaviour_metric_delta moving_cast",
+      "805381 behaviour_metric_delta moving_cast_control"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3046,13 +3526,17 @@
       "ruling": null,
       "spell": 805381,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 805382,
     "clause": "$?a500288[][]Requires Runeshroud",
     "labels": [
-      "805382 effect_value #2"
+      "805382 behaviour_cast_gate caster_aura_blocked",
+      "805382 behaviour_cast_gate caster_aura_allowed",
+      "805382 behaviour_metric_delta real_runeshroud"
     ],
     "kind": "claim",
     "text_source": {
@@ -3064,14 +3548,23 @@
       "ruling": null,
       "spell": 805382,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "805382 effect_value #2"
+    ],
+    "reason": "$?a500288[][]Requires Runeshroud is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked, caster_aura_allowed and real_runeshroud labels."
   },
   {
     "spell": 805382,
     "clause": "Engrave an earth rune into your palm, causing your next instance of direct Magic damage within $d to stun a target enemy for $807824d.",
     "labels": [
-      "805382 aura_duration_ms #0",
-      "805382 spell_duration 807824 #1"
+      "805382 spell_duration 807824 #1",
+      "805382 behaviour_metric_delta stun",
+      "805382 behaviour_cast_applies_aura duration",
+      "805382 behaviour_expiry duration",
+      "805382 behaviour_metric_delta one_charge"
     ],
     "kind": "claim",
     "text_source": {
@@ -3083,12 +3576,21 @@
       "ruling": null,
       "spell": 805382,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "805382 aura_duration_ms #0"
+    ],
+    "reason": "The $d window is proven by behaviour_cast_applies_aura duration and behaviour_expiry duration (the aura 6000 ms at DurationIndex 32, present at 1600 ms and gone after the end); the aura_duration_ms read is an unmodelled label (Fire Palm Sigil 534807 precedent)."
   },
   {
     "spell": 805382,
     "clause": "Usable while moving.",
-    "labels": [],
+    "labels": [
+      "805382 behaviour_metric_delta moving_cast",
+      "805382 behaviour_metric_delta moving_cast_control"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3099,16 +3601,23 @@
       "ruling": null,
       "spell": 805382,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 805724,
     "clause": "Casting Thaumaturgy now grants you $805725s1% increased movement speed for $805725d.",
     "labels": [
       "805724 effect_value 805725e0 #0",
-      "805724 spell_duration 805725 #1"
+      "805724 spell_duration 805725 #1",
+      "805724 behaviour_metric_delta speed",
+      "805724 behaviour_metric_delta speed_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 805726,
@@ -3121,24 +3630,39 @@
   {
     "spell": 805727,
     "clause": "Using Elemental Burst or Primordial Blast while Flame Glyph is active now grants you Arcane Glyph.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "805727 behaviour_metric_delta eb_grants",
+      "805727 behaviour_metric_delta pb_grants"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 805727,
     "clause": "Unleash: Deals ${$520098m1*$<scalingbp>+$spa*0.18} Arcane Damage to enemies near the primary target.",
     "labels": [
-      "805727 effect_value 520098e0 #0"
+      "805727 effect_value 520098e0 #0",
+      "520092 behaviour_metric_delta unleash_direct",
+      "520092 behaviour_metric_delta unleash_direct_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 805727,
     "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
     "labels": [
-      "805727 effect_value #1"
+      "805727 effect_value #1",
+      "805727 behaviour_metric_delta unleash_ruin"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p07"
   },
   {
     "spell": 805743,
@@ -3376,7 +3900,9 @@
     "spell": 807013,
     "clause": "$?a500288[][]Requires Runeshroud",
     "labels": [
-      "807013 effect_value #3"
+      "807013 behaviour_cast_gate caster_aura_blocked",
+      "807013 behaviour_cast_gate caster_aura_allowed",
+      "807013 behaviour_metric_delta real_runeshroud"
     ],
     "kind": "claim",
     "text_source": {
@@ -3388,13 +3914,21 @@
       "ruling": null,
       "spell": 807013,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "807013 effect_value #3"
+    ],
+    "reason": "$?a500288[][]Requires Runeshroud is an aura-known conditional that only colours the requirement line; it shows no number (unreadable: unhandled $? operator), so the claim states no value this label could measure (guide 11.1, Reaper 504014 precedent). The requirement is proven by the caster_aura_blocked, caster_aura_allowed and real_runeshroud labels."
   },
   {
     "spell": 807013,
     "clause": "Engrave a wind rune into your palm, causing your next instance of direct Magic damage within $d to make you immune to movement impairing effects",
     "labels": [
-      "807013 aura_duration_ms #0"
+      "807013 behaviour_metric_delta immunity",
+      "807013 behaviour_cast_applies_aura duration",
+      "807013 behaviour_expiry duration"
     ],
     "kind": "claim",
     "text_source": {
@@ -3406,7 +3940,13 @@
       "ruling": null,
       "spell": 807013,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "807013 aura_duration_ms #0"
+    ],
+    "reason": "The $d window is proven by behaviour_cast_applies_aura duration and behaviour_expiry duration (the aura 6000 ms at DurationIndex 32, present at 1600 ms and gone after the end); the aura_duration_ms read is an unmodelled label (Fire Palm Sigil 534807 precedent)."
   },
   {
     "spell": 807013,
@@ -3430,7 +3970,10 @@
   {
     "spell": 807013,
     "clause": "Usable while moving.",
-    "labels": [],
+    "labels": [
+      "807013 behaviour_metric_delta moving_cast",
+      "807013 behaviour_metric_delta moving_cast_control"
+    ],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -3441,7 +3984,9 @@
       "ruling": null,
       "spell": 807013,
       "dbc_differs": "no field differs from Spell.dbc"
-    }
+    },
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807172,
@@ -3537,16 +4082,26 @@
   {
     "spell": 807505,
     "clause": "Reduces the cast time of Elemental Burst and Glyphic Ruin by 0.5 sec",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807505 behaviour_metric_delta eb_cast_time",
+      "807505 behaviour_metric_delta gr_cast_time"
+    ],
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 807505,
     "clause": "and increases your chance to hit by $s2%.",
     "labels": [
-      "807505 effect_value e1 #0"
+      "807505 effect_value e1 #0",
+      "807505 behaviour_metric_delta spell_hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 807822,
@@ -3559,14 +4114,23 @@
   {
     "spell": 807822,
     "clause": "Can only affect 1 enemy at a time.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807822 behaviour_metric_delta single_target_enemy"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807822,
     "clause": "Does not break stealth.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807822 behaviour_metric_delta stealth_kept",
+      "807822 behaviour_metric_delta stealth_kept_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807822,
@@ -3588,23 +4152,36 @@
     "labels": [
       "807823 effect_value e1 #1",
       "807823 aura_amount e1 #1",
-      "807823 aura_duration_ms #2"
+      "807823 aura_duration_ms #2",
+      "807823 behaviour_metric_delta speed",
+      "807823 behaviour_cast_applies_aura duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807823,
     "clause": "Does not break stealth.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807823 behaviour_metric_delta stealth_kept",
+      "807823 behaviour_metric_delta stealth_kept_control"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807828,
     "clause": "Incinerate the ground beneath you periodically with fire for $d.",
     "labels": [
-      "807828 aura_duration_ms #0"
+      "807828 aura_duration_ms #0",
+      "807828 behaviour_cast_applies_aura duration",
+      "807828 behaviour_expiry duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807828,
@@ -3617,8 +4194,15 @@
   {
     "spell": 807828,
     "clause": "Does not break stealth.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "807828 cast_state control",
+      "807828 cast_state control_state",
+      "807828 cast_state allowed",
+      "807828 cast_state kept"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 807838,
@@ -3642,9 +4226,15 @@
     "spell": 807842,
     "clause": "Place a rune at the target location that explodes after $/1000;T1 sec with frigid magic,",
     "labels": [
+      "807842 behaviour_event_delay"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
       "807842 effect_value #2"
     ],
-    "kind": "claim"
+    "reason": "The \"$/1000;T1\" delay token is unreadable by the value reader (unhandled operator); the delay is proven by behaviour_event_delay delay (first 805730 hit 975-993 ms after the cast, 1000 ms stated)."
   },
   {
     "spell": 807842,
