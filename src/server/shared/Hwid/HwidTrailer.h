@@ -36,17 +36,19 @@ namespace Acore::Hwid
     constexpr size_t TrailerFooterSize = 2 + 4;
     constexpr size_t MaxTrailerSize = PayloadHeaderSize + MaxComponents * ComponentSize + TrailerFooterSize;
     constexpr uint8 PlatformWindows = 0;
+    constexpr uint8 MinKind = 1;
+    constexpr uint8 MaxKind = 7;
 
     struct Component
     {
-        uint8 kind;
-        std::array<uint8, HashSize> hash;
+        uint8 kind = 0;
+        std::array<uint8, HashSize> hash{};
     };
 
     struct Trailer
     {
-        uint8 version;
-        uint8 platform;
+        uint8 version = TrailerVersion;
+        uint8 platform = PlatformWindows;
         std::vector<Component> components;
     };
 
@@ -68,7 +70,8 @@ namespace Acore::Hwid
     };
 
     ParseResult ParseTrailer(uint8 const* tail, size_t tailLen, Trailer& out);
-    std::vector<uint8> EncodeTrailer(Trailer const& trailer);
+    std::optional<std::vector<uint8>> EncodeTrailer(Trailer const& trailer);
+    // Counts matching device classes; a threshold below 1 acts as 1, as at least one match is always needed.
     bool IsBanned(Trailer const& trailer, std::function<bool(Component const&)> const& isBannedHash, uint32 threshold);
     bool IsTrailerAccepted(std::optional<Trailer> const& trailer, bool required);
     uint32 EffectiveMatchThreshold(int32 configured);

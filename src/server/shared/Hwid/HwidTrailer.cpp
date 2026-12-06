@@ -17,12 +17,32 @@
 
 #include "HwidTrailer.h"
 #include <algorithm>
+#include <set>
 
 namespace Acore::Hwid
 {
     namespace
     {
         constexpr std::array<uint8, 4> Magic = { 'C', 'H', 'W', '1' };
+
+        bool IsAllZero(std::array<uint8, HashSize> const& hash)
+        {
+            return std::all_of(hash.begin(), hash.end(), [](uint8 byte) { return byte == 0; });
+        }
+
+        bool HasValidComponents(std::vector<Component> const& components)
+        {
+            std::set<uint8> seenKinds;
+            for (Component const& component : components)
+            {
+                if (component.kind < MinKind || component.kind > MaxKind || IsAllZero(component.hash))
+                    return false;
+
+                if (!seenKinds.insert(component.kind).second)
+                    return false;
+            }
+            return true;
+        }
     }
 
     ParseResult ParseTrailer(uint8 const* tail, size_t tailLen, Trailer& out)
@@ -63,12 +83,18 @@ namespace Acore::Hwid
             parsed.components.push_back(component);
         }
 
+        if (!HasValidComponents(parsed.components))
+            return ParseResult::Malformed;
+
         out = std::move(parsed);
         return ParseResult::Ok;
     }
 
-    std::vector<uint8> EncodeTrailer(Trailer const& trailer)
+    std::optional<std::vector<uint8>> EncodeTrailer(Trailer const& trailer)
     {
+        if (trailer.components.size() > MaxComponents)
+            return std::nullopt;
+
         size_t const payloadLen = PayloadHeaderSize + trailer.components.size() * ComponentSize;
 
         std::vector<uint8> bytes;

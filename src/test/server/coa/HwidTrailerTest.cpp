@@ -23,9 +23,36 @@ Trailer MakeTrailer(std::vector<Component> components)
     return Trailer{ TrailerVersion, 0, std::move(components) };
 }
 
+std::vector<uint8> Encode(Trailer const& trailer)
+{
+    std::optional<std::vector<uint8>> const bytes = EncodeTrailer(trailer);
+    EXPECT_TRUE(bytes.has_value());
+    return bytes.value_or(std::vector<uint8>{});
+}
+
 std::vector<uint8> ValidBytes()
 {
-    return EncodeTrailer(MakeTrailer({ MakeComponent(1, 0x11), MakeComponent(2, 0x22) }));
+    return Encode(MakeTrailer({ MakeComponent(1, 0x11), MakeComponent(2, 0x22) }));
+}
+
+std::vector<uint8> WithComponentAppended(std::vector<uint8> bytes, Component const& extra)
+{
+    size_t const footerPos = bytes.size() - TrailerFooterSize;
+    std::vector<uint8> appended{ extra.kind };
+    appended.insert(appended.end(), extra.hash.begin(), extra.hash.end());
+    bytes.insert(bytes.begin() + footerPos, appended.begin(), appended.end());
+    bytes[2] += 1;
+    size_t const payloadLen = bytes.size() - TrailerFooterSize;
+    bytes[bytes.size() - 6] = uint8(payloadLen & 0xFF);
+    bytes[bytes.size() - 5] = uint8(payloadLen >> 8);
+    return bytes;
+}
+
+std::vector<uint8> WithKind(uint8 kind)
+{
+    std::vector<uint8> bytes = ValidBytes();
+    bytes[PayloadHeaderSize + ComponentSize] = kind;
+    return bytes;
 }
 
 ParseResult Parse(std::vector<uint8> const& bytes)
@@ -53,7 +80,7 @@ TEST(Hwid, Parse_RoundTrip)
 {
     Trailer original = MakeTrailer({ MakeComponent(1, 0x11), MakeComponent(7, 0xAB) });
     original.platform = 3;
-    std::vector<uint8> const bytes = EncodeTrailer(original);
+    std::vector<uint8> const bytes = Encode(original);
 
     Trailer parsed;
     ASSERT_EQ(ParseTrailer(bytes.data(), bytes.size(), parsed), ParseResult::Ok);
@@ -73,7 +100,7 @@ TEST(Hwid, Parse_Golden)
     expected.insert(expected.end(), 32, 0x11);
     expected.insert(expected.end(), { 0x24, 0x00, 0x43, 0x48, 0x57, 0x31 });
 
-    EXPECT_EQ(EncodeTrailer(MakeTrailer({ MakeComponent(1, 0x11) })), expected);
+    EXPECT_EQ(Encode(MakeTrailer({ MakeComponent(1, 0x11) })), expected);
 
     Trailer parsed;
     ASSERT_EQ(ParseTrailer(expected.data(), expected.size(), parsed), ParseResult::Ok);
@@ -84,27 +111,32 @@ TEST(Hwid, Parse_MaxSize)
 {
     Trailer full = MakeTrailer({});
     for (uint8 i = 0; i < MaxComponents; ++i)
-        full.components.push_back(MakeComponent(i, i));
+        full.components.push_back(MakeComponent(MinKind + i % MaxKind, uint8(0x10 + i)));
 
-    std::vector<uint8> const bytes = EncodeTrailer(full);
-    EXPECT_EQ(bytes.size(), MaxTrailerSize);
+    EXPECT_EQ(Encode(full).size(), MaxTrailerSize);
     EXPECT_EQ(MaxTrailerSize, 273u);
-    EXPECT_EQ(Parse(bytes), ParseResult::Ok);
+    EXPECT_EQ(Parse(Encode(full)), ParseResult::Malformed);
+
+    full.components.pop_back();
+    EXPECT_EQ(Parse(Encode(full)), ParseResult::Ok);
 }
 
 TEST(Hwid, Parse_ZeroComponents)
 {
     Trailer parsed;
-    std::vector<uint8> const bytes = EncodeTrailer(MakeTrailer({}));
+    std::vector<uint8> const bytes = Encode(MakeTrailer({}));
     ASSERT_EQ(ParseTrailer(bytes.data(), bytes.size(), parsed), ParseResult::Ok);
     EXPECT_TRUE(parsed.components.empty());
 }
 
 TEST(Hwid, Parse_WrongMagic)
 {
-    std::vector<uint8> bytes = ValidBytes();
-    bytes.back() = '2';
-    EXPECT_EQ(Parse(bytes), ParseResult::Malformed);
+    for (size_t magicByte = 0; magicByte < 4; ++magicByte)
+    {
+        std::vector<uint8> bytes = ValidBytes();
+        bytes[bytes.size() - 4 + magicByte] ^= 0x20;
+        EXPECT_EQ(Parse(bytes), ParseResult::Malformed) << magicByte;
+    }
 }
 
 TEST(Hwid, Parse_WrongVersion)
@@ -116,11 +148,60 @@ TEST(Hwid, Parse_WrongVersion)
 
 TEST(Hwid, Parse_CountOver8)
 {
-    Trailer tooMany = MakeTrailer({});
-    for (uint8 i = 0; i < MaxComponents + 1; ++i)
-        tooMany.components.push_back(MakeComponent(i, i));
+    Trailer full = MakeTrailer({});
+    for (uint8 i = 0; i < MaxComponents; ++i)
+        full.components.push_back(MakeComponent(MinKind + i % MaxKind, uint8(0x10 + i)));
 
-    EXPECT_EQ(Parse(EncodeTrailer(tooMany)), ParseResult::Malformed);
+    EXPECT_EQ(Parse(WithComponentAppended(Encode(full), MakeComponent(4, 0x44))), ParseResult::Malformed);
+}
+
+TEST(Hwid, Parse_DuplicateKinds)
+{
+    EXPECT_EQ(Parse(WithComponentAppended(ValidBytes(), MakeComponent(1, 0x33))), ParseResult::Malformed);
+    EXPECT_EQ(Parse(WithComponentAppended(ValidBytes(), MakeComponent(2, 0x22))), ParseResult::Malformed);
+    EXPECT_EQ(Parse(WithComponentAppended(ValidBytes(), MakeComponent(3, 0x33))), ParseResult::Ok);
+}
+
+TEST(Hwid, Parse_KindOutsideRange)
+{
+    for (uint8 kind : { 0, 8, 9, 255 })
+        EXPECT_EQ(Parse(WithKind(kind)), ParseResult::Malformed) << int(kind);
+
+    for (uint8 kind = MinKind; kind <= MaxKind; ++kind)
+        EXPECT_EQ(Parse(WithKind(kind)), kind == 1 ? ParseResult::Malformed : ParseResult::Ok) << int(kind);
+}
+
+TEST(Hwid, Parse_AllZeroHash)
+{
+    EXPECT_EQ(Parse(Encode(MakeTrailer({ MakeComponent(1, 0x00) }))), ParseResult::Malformed);
+    EXPECT_EQ(Parse(WithComponentAppended(ValidBytes(), MakeComponent(5, 0x00))), ParseResult::Malformed);
+
+    Component almostZero = MakeComponent(1, 0x00);
+    almostZero.hash.back() = 0x01;
+    EXPECT_EQ(Parse(Encode(MakeTrailer({ almostZero }))), ParseResult::Ok);
+}
+
+TEST(Hwid, Encode_RefusesMoreThanMaxComponents)
+{
+    Trailer tooMany = MakeTrailer({});
+    for (size_t i = 0; i < MaxComponents + 1; ++i)
+        tooMany.components.push_back(MakeComponent(1, 0x11));
+    EXPECT_FALSE(EncodeTrailer(tooMany).has_value());
+
+    tooMany.components.resize(256, MakeComponent(1, 0x11));
+    EXPECT_FALSE(EncodeTrailer(tooMany).has_value());
+}
+
+TEST(Hwid, Defaults_AreZeroedVersionOneWindows)
+{
+    Component const component;
+    EXPECT_EQ(component.kind, 0);
+    EXPECT_TRUE(std::all_of(component.hash.begin(), component.hash.end(), [](uint8 b) { return b == 0; }));
+
+    Trailer const trailer;
+    EXPECT_EQ(trailer.version, TrailerVersion);
+    EXPECT_EQ(trailer.platform, PlatformWindows);
+    EXPECT_TRUE(trailer.components.empty());
 }
 
 TEST(Hwid, Parse_LengthMismatch)
