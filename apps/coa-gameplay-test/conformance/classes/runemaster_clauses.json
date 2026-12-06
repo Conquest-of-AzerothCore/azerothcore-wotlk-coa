@@ -22,14 +22,17 @@
     "spell": 92152,
     "clause": "@ext: Glyphs can be unleashed by Glyphic Ruin or Thaumaturgy.:ext@",
     "labels": [
-      "92152 effect_value #3",
       "520090 behaviour_metric_delta unleash_thaum",
       "92152 behaviour_metric_delta unleash_ruin"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p03"
+    "source_prove": "p03",
+    "dropped_labels": [
+      "92152 effect_value #3"
+    ],
+    "reason": "mentor M-3-3: the unmodelled @ext text label; unleash_thaum and unleash_ruin prove both consumers."
   },
   {
     "spell": 92152,
@@ -135,10 +138,17 @@
     "spell": 300581,
     "clause": "Your melee auto attacks now have a $h% chance to restore ${$520866m1*$<scalingbp>} mana.",
     "labels": [
-      "300581 effect_value #0",
-      "300581 effect_value 520866e0 #1"
+      "300581 effect_value 520866e0 #1",
+      "300581 proc_rate",
+      "300581 proc_energize_amount 0"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "300581 effect_value #0"
+    ],
+    "reason": "The $h chance token is unreadable as a value (unmodelled); the chance is proven by the proc_rate entry (guide 9.4, lot G Runeslinger 705550 precedent); mentor M-3-4."
   },
   {
     "spell": 300581,
@@ -316,12 +326,15 @@
     "spell": 500270,
     "clause": "At the end of the duration or upon reactivation, warp back to the marked location and heal for ${$500272m1+$500272ppl1+$AP*1.5} health.",
     "labels": [
-      "500270 effect_value 500272e0 #1",
       "500270 script_hit 500272 echo_heal"
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
+      "500270 effect_value 500272e0 #1"
+    ],
+    "reason": "The helper $500272m1 label reads the effect value without the AP term (M-1-6) and stays not_measured; the landed heal (script_hit 500270 / 500272 echo_heal, ok x2, 1238 = the tooltip formula at the reference stats) supersedes it; mentor M-3-4."
   },
   {
     "spell": 500287,
@@ -385,18 +398,26 @@
     "spell": 500296,
     "clause": "Create a Power Engraving beneath you for $d,",
     "labels": [
-      "500296 aura_duration_ms #0"
+      "500296 aura_duration_ms #0",
+      "500296 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500296,
     "clause": "granting $s1% increased Magic Damage dealt",
     "labels": [
       "500296 effect_value e0 #1",
-      "500296 aura_amount e0 #1"
+      "500296 aura_amount e0 #1",
+      "500296 behaviour_metric_delta damage_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500296,
@@ -404,9 +425,13 @@
     "labels": [
       "500296 effect_value e1 #2",
       "500296 aura_amount e1 #2",
-      "500296 effect_value #3"
+      "500296 effect_value #3",
+      "500296 behaviour_metric_delta crit_value"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 500464,
@@ -618,13 +643,16 @@
     "spell": 520099,
     "clause": "Deals $520099s1% increased damage.",
     "labels": [
-      "520099 effect_value #1",
       "520106 behaviour_metric_delta arcane_double"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14"
+    "source_prove": "p14",
+    "dropped_labels": [
+      "520099 effect_value #1"
+    ],
+    "reason": "mentor M-3-3: arcane_double 603 = 2 x 272 x 1.110, 520099 BasePoints 99 + 1 = +100%."
   },
   {
     "spell": 520099,
@@ -642,7 +670,6 @@
     "spell": 520099,
     "clause": "and deals an additional ${($d*1000/$t1)*($m1*$<scalingbp>+$spfi*0.4)} Fire Damage over $d.",
     "labels": [
-      "520099 effect_value 520107e0 #2",
       "520099 spell_duration 520107 #3",
       "520107 behaviour_metric_delta flame_dot",
       "520107 behaviour_metric_delta flame_dot_sp"
@@ -650,7 +677,11 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p14"
+    "source_prove": "p14",
+    "dropped_labels": [
+      "520099 effect_value 520107e0 #2"
+    ],
+    "reason": "mentor M-3-3: flame_dot 103 / 8983; spell_duration 520107 #3 stays."
   },
   {
     "spell": 520099,
@@ -684,7 +715,6 @@
     "spell": 520138,
     "clause": "Damage dealt with Elemental Burst and Primordial Blast now has a $h% chance to reset the cooldown of Frigid Blast",
     "labels": [
-      "520138 effect_value #0",
       "520138 proc_rate 802648 802202",
       "520138 proc_rate 802648 800732",
       "520138 behaviour_metric_delta reset"
@@ -692,7 +722,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p22"
+    "source_prove": "p22",
+    "dropped_labels": [
+      "520138 effect_value #0"
+    ],
+    "reason": "mentor M-3-3: the $h chance token; ProcChance 20, proc_rate 19.98 / 20.13%."
   },
   {
     "spell": 520138,
@@ -904,7 +938,6 @@
     "spell": 524952,
     "clause": "Send manuscriptions to envelop an enemy and enemies around them, dealing ${($525302d*1000/$525302t1)*($525302m1+$525302ppl1+$SP*0.38)} Arcane damage over $d.",
     "labels": [
-      "524952 effect_value 525302e0 #0",
       "524952 aura_duration_ms #1",
       "524952 behaviour_metric_delta dot_tick",
       "524952 behaviour_metric_delta dot_tick_sp",
@@ -914,7 +947,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p25"
+    "source_prove": "p25",
+    "dropped_labels": [
+      "524952 effect_value 525302e0 #0"
+    ],
+    "reason": "mentor M-3-3: dot_tick 359 / 8795; aura_duration_ms #1 stays."
   },
   {
     "spell": 524952,
@@ -944,13 +981,16 @@
     "spell": 524952,
     "clause": "reduced by ${(1-$525601f1)*100}% for each target hit past the initial.",
     "labels": [
-      "524952 effect_value #3",
       "525609 behaviour_metric_delta chain_reduction"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p26"
+    "source_prove": "p26",
+    "dropped_labels": [
+      "524952 effect_value #3"
+    ],
+    "reason": "mentor M-3-3: unreadable label; chain_reduction 0.8 / 0.64 of 359."
   },
   {
     "spell": 534807,
@@ -1113,9 +1153,13 @@
     "clause": "Enhance an ally, reducing their resource costs by $s2%.",
     "labels": [
       "560295 effect_value e1 #0",
-      "560295 aura_amount e1 #0"
+      "560295 aura_amount e1 #0",
+      "560295 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 560316,
@@ -1230,61 +1274,89 @@
     "clause": "Enhance an ally, increasing their total stats by $s1%.",
     "labels": [
       "561236 effect_value e0 #0",
-      "561236 aura_amount e0 #0"
+      "561236 aura_amount e0 #0",
+      "561236 behaviour_metric_delta total_stats"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 561240,
     "clause": "Enhance an ally, increasing their Agility by $s1.",
     "labels": [
       "561240 effect_value e0 #0",
-      "561240 aura_amount e0 #0"
+      "561240 aura_amount e0 #0",
+      "561240 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 561240,
     "clause": "Lasts $d.",
     "labels": [
-      "561240 aura_duration_ms #1"
+      "561240 aura_duration_ms #1",
+      "561240 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 561241,
     "clause": "Enhance all party and raid members, increasing their Agility by $s1.",
     "labels": [
       "561241 effect_value e0 #0",
-      "561241 aura_amount e0 #0"
+      "561241 aura_amount e0 #0",
+      "561241 behaviour_metric_delta agility"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 561241,
     "clause": "Lasts $d.",
     "labels": [
-      "561241 aura_duration_ms #1"
+      "561241 aura_duration_ms #1",
+      "561241 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 561242,
     "clause": "Enhance all party and raid members, increasing their total stats by $s1%.",
     "labels": [
       "561242 effect_value e0 #0",
-      "561242 aura_amount e0 #0"
+      "561242 aura_amount e0 #0",
+      "561242 behaviour_metric_delta total_stats"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p03"
   },
   {
     "spell": 561243,
     "clause": "Enhance all party and raid members, reducing their resource costs by $s2%.",
     "labels": [
       "561243 effect_value e1 #0",
-      "561243 aura_amount e1 #0"
+      "561243 aura_amount e1 #0",
+      "561243 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p02"
   },
   {
     "spell": 561263,
@@ -1308,9 +1380,13 @@
     "spell": 561263,
     "clause": "Lasts $d.",
     "labels": [
-      "561263 aura_duration_ms #2"
+      "561263 aura_duration_ms #2",
+      "561263 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 561265,
@@ -1362,9 +1438,13 @@
     "spell": 645435,
     "clause": "Strike an enemy $?s706672[7][5] times over $d,",
     "labels": [
-      "645435 aura_duration_ms #0"
+      "645435 aura_duration_ms #0",
+      "645435 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 645435,
@@ -1393,9 +1473,13 @@
     "spell": 653022,
     "clause": "Your direct damage has a $h% chance to apply Firebrand to the target,",
     "labels": [
-      "653022 effect_value #0"
+      "653022 effect_value #0",
+      "653211 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 653022,
@@ -1430,24 +1514,38 @@
     "clause": "Your direct damage has a $653216h% chance to drain up to $653261s1% of your maximum mana from the target, restoring the amount drained and dealing Frost damage based on how much mana was drained.",
     "labels": [
       "653213 effect_value #0",
-      "653213 effect_value 653261e0 #1"
+      "653213 effect_value 653261e0 #1",
+      "653214 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 653213,
     "clause": "Also grants nearby allies Replenishment.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "653214 behaviour_metric_delta ally_grant"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 653213,
     "clause": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
     "labels": [
       "653213 effect_value 1257670e0 #2",
-      "653213 spell_duration 1257669 #3"
+      "653213 spell_duration 1257669 #3",
+      "1257670 behaviour_metric_delta ally_amount",
+      "1257670 behaviour_metric_delta ally_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p15"
   },
   {
     "spell": 653218,
@@ -1461,9 +1559,13 @@
     "labels": [
       "653218 effect_value #0",
       "653218 effect_value 653272e0 #1",
-      "653218 effect_radius 653272e0 #2"
+      "653218 effect_radius 653272e0 #2",
+      "653219 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p12"
   },
   {
     "spell": 653222,
@@ -1484,9 +1586,13 @@
     "clause": "Your direct damage has a $653225h% chance to replicate $653225s1% of the damage dealt.",
     "labels": [
       "653222 effect_value #1",
-      "653222 effect_value 653225e0 #2"
+      "653222 effect_value 653225e0 #2",
+      "653223 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 653222,
@@ -1505,18 +1611,27 @@
     "clause": "Your direct damage has a $h% chance to deal ${$653217m1+$653217ppl1+$SP*.36+$AP*.24} Frost damage",
     "labels": [
       "653264 effect_value #0",
-      "653264 effect_value 653217e0 #1"
+      "653264 effect_value 653217e0 #1",
+      "653266 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 653264,
     "clause": "and reduce the target's movement speed by ${0-$653231m1}% for $653231d.",
     "labels": [
       "653264 effect_value 653231e0 #2",
-      "653264 spell_duration 653231 #3"
+      "653264 spell_duration 653231 #3",
+      "653266 behaviour_metric_delta slow",
+      "653266 behaviour_metric_delta slow_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 653264,
@@ -1544,9 +1659,13 @@
     "spell": 653264,
     "clause": "and lasts $d.",
     "labels": [
-      "653264 spell_duration 712490 #6"
+      "653264 spell_duration 712490 #6",
+      "712490 behaviour_metric_delta momentum_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p14"
   },
   {
     "spell": 653265,
@@ -1559,9 +1678,13 @@
     "clause": "Your direct damage has a $h% chance to deal ${$653263m1+$653263ppl1+$SP*.3+$AP*.05} Arcane damage",
     "labels": [
       "653265 effect_value #0",
-      "653265 effect_value 653263e0 #1"
+      "653265 effect_value 653263e0 #1",
+      "653267 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p13"
   },
   {
     "spell": 653265,
@@ -1595,7 +1718,6 @@
     "spell": 704139,
     "clause": "You now gain a stack of Harnessed Leylines every $t1 sec for $d.",
     "labels": [
-      "704139 aura_amplitude_ms #0",
       "704139 spell_duration 704139 #1",
       "704139 behaviour_metric_delta stack_per_sec",
       "704139 behaviour_metric_delta stack_per_sec_b"
@@ -1603,7 +1725,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p08"
+    "source_prove": "p08",
+    "dropped_labels": [
+      "704139 aura_amplitude_ms #0"
+    ],
+    "reason": "mentor M-3-3: 4 stacks at 3.9 s, 7 at 6.9 s; spell_duration 704139 #1 stays."
   },
   {
     "spell": 704139,
@@ -1712,7 +1838,6 @@
     "spell": 705550,
     "clause": "Direct damage dealt has a $h% chance to increase your spell haste by $520760s1% for $520760d.",
     "labels": [
-      "705550 effect_value #0",
       "705550 effect_value 520760e0 #1",
       "705550 spell_duration 520760 #2",
       "705550 proc_rate"
@@ -1720,7 +1845,11 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p18"
+    "source_prove": "p18",
+    "dropped_labels": [
+      "705550 effect_value #0"
+    ],
+    "reason": "mentor M-3-3: the $h chance token; ProcChance 5, proc_rate 4.87% over 4760 trials."
   },
   {
     "spell": 705551,
@@ -1768,21 +1897,22 @@
     "spell": 705560,
     "clause": "Using Elemental Burst now has a $h% chance to transform your next Primordial Blast into Runic Obliteration for $805742d.",
     "labels": [
-      "705560 effect_value #0",
       "705560 spell_duration 805742 #1",
       "705560 proc_rate"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p19"
+    "source_prove": "p19",
+    "dropped_labels": [
+      "705560 effect_value #0"
+    ],
+    "reason": "mentor M-3-3: the $h chance token; ProcChance 20, 19.94 / 20.09%."
   },
   {
     "spell": 705560,
     "clause": "Hurl powerful elemental missiles at an enemy, dealing ${$807014m1+$807014ppl1+$SP*0.44} Elemental Damage every $t1 sec for $d.",
     "labels": [
-      "705560 effect_value 807014e0 #2",
-      "705560 aura_amplitude_ms #3",
       "705560 spell_duration 805794 #4",
       "805794 behaviour_metric_delta missiles",
       "805794 behaviour_metric_delta missiles_sp"
@@ -1790,7 +1920,12 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p24"
+    "source_prove": "p24",
+    "dropped_labels": [
+      "705560 effect_value 807014e0 #2",
+      "705560 aura_amplitude_ms #3"
+    ],
+    "reason": "mentor M-3-3: missiles 831 / 30135 = 3 x int(9050 x 1.110); spell_duration 805794 #4 stays."
   },
   {
     "spell": 705560,
@@ -1868,9 +2003,12 @@
     "spell": 705568,
     "clause": "Smolder now envelops you in wind, causing your next 3 Runeblades to strike an additional time equal to $705569s1% of the damage dealt as Nature damage.",
     "labels": [
-      "705568 effect_value 705569e0 #0"
+      "705568 effect_value 705569e0 #0",
+      "705568 behaviour_metric_delta next_three_runeblades"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705570,
@@ -1898,9 +2036,12 @@
     "spell": 705572,
     "clause": "Your critical strikes dealt with Primordial Blast now have a $h% chance to strike an additional time.",
     "labels": [
-      "705572 effect_value #0"
+      "705572 effect_value #0",
+      "705572 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705575,
@@ -2205,7 +2346,6 @@
     "spell": 705625,
     "clause": "and an additional ${($520097d*1000/$520097T2)*($520097m1*$<scalingbp>+$SP*.1)} Fire Damage over $520097d.",
     "labels": [
-      "705625 effect_value 520097e0 #1",
       "705625 spell_duration 520097 #2",
       "520091 behaviour_metric_delta dot_tick",
       "520091 behaviour_metric_delta dot_tick_sp"
@@ -2213,7 +2353,11 @@
     "kind": "claim",
     "evidence": "data",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p11"
+    "source_prove": "p11",
+    "dropped_labels": [
+      "705625 effect_value 520097e0 #1"
+    ],
+    "reason": "mentor M-3-3: dot_tick 273 / 2493; spell_duration 520097 #2 stays."
   },
   {
     "spell": 705625,
@@ -2340,9 +2484,12 @@
     "spell": 706531,
     "clause": "dealing ${$m1*$<scalingbp>+$AP*.25} Frostfire Damage to nearby enemies.",
     "labels": [
-      "706531 effect_value 803737e0 #1"
+      "706531 effect_value 803737e0 #1",
+      "706531 script_hit 803737 wild_steam"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 706670,
@@ -2425,9 +2572,13 @@
     "spell": 573447,
     "clause": "Slice an enemy with a rune-etched blade, dealing ${$m1+0+$SP*0.3+$AP*0.3} Elemental Damage.",
     "labels": [
-      "573447 effect_value e0 #0"
+      "573447 effect_value e0 #0",
+      "573447 behaviour_hit_ratio ap_slope",
+      "573447 behaviour_hit_ratio sp_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 707149,
@@ -2582,9 +2733,16 @@
     "spell": 707876,
     "clause": "Your Runeblade and Primordial Blast now have a $h% chance to grant you Power Overwhelming, resetting the cooldown of Runic Brand.",
     "labels": [
+      "707876 proc_rate 560051 573447",
+      "707876 proc_rate 560051 800732"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
       "707876 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The $h chance token is unreadable as a value (unmodelled); the chance is proven by the proc_rate entry (guide 9.4, lot G Runeslinger 705550 precedent); mentor M-3-4. Both legs proven by lot T p04 (T-1 restore_charges), so the M-3-4 hold is lifted."
   },
   {
     "spell": 707877,
@@ -2652,9 +2810,13 @@
     "spell": 712307,
     "clause": "and marking the enemy for $712323d.",
     "labels": [
-      "712307 spell_duration 712323 #1"
+      "712307 spell_duration 712323 #1",
+      "712307 behaviour_metric_delta mark_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 712307,
@@ -2682,18 +2844,26 @@
     "spell": 712325,
     "clause": "For $d,",
     "labels": [
-      "712325 aura_duration_ms #0"
+      "712325 aura_duration_ms #0",
+      "712325 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 712325,
     "clause": "your runic tattoos flare up, increasing your chance to trigger your Weapon Engravings by $s1%.",
     "labels": [
       "712325 effect_value e0 #1",
-      "712325 aura_amount e0 #1"
+      "712325 aura_amount e0 #1",
+      "712325 behaviour_metric_delta chance_bonus"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 712334,
@@ -2727,9 +2897,13 @@
     "spell": 800736,
     "clause": "Reduces the resource costs of your spells and abilities by $s3%.",
     "labels": [
-      "800736 effect_value e2 #0"
+      "800736 effect_value e2 #0",
+      "800736 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p09"
   },
   {
     "spell": 800752,
@@ -2811,18 +2985,26 @@
     "clause": "Attune yourself with the earth, increasing your armor by $s1",
     "labels": [
       "803758 effect_value e0 #0",
-      "803758 aura_amount e0 #0"
+      "803758 aura_amount e0 #0",
+      "803758 behaviour_metric_delta armor"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 803758,
     "clause": "and your Nature resistance by $s2.",
     "labels": [
       "803758 effect_value e1 #1",
-      "803758 aura_amount e1 #1"
+      "803758 aura_amount e1 #1",
+      "803758 behaviour_metric_delta nature_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 801096,
@@ -2933,45 +3115,65 @@
     "spell": 572737,
     "clause": "Enemies hit by the initial strike are frozen in place for $803780d.",
     "labels": [
-      "572737 spell_duration 803780 #5"
+      "572737 spell_duration 803780 #5",
+      "572737 behaviour_metric_delta freeze_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p08"
   },
   {
     "spell": 803752,
     "clause": "Attune yourself to fire, increasing your Fire resistance by $s1.",
     "labels": [
       "803752 effect_value e0 #0",
-      "803752 aura_amount e0 #0"
+      "803752 aura_amount e0 #0",
+      "803752 behaviour_metric_delta fire_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 803752,
     "clause": "and your critical damage by $s2%.",
     "labels": [
       "803752 effect_value e1 #1",
-      "803752 aura_amount e1 #1"
+      "803752 aura_amount e1 #1",
+      "803752 behaviour_metric_delta crit_damage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p05"
   },
   {
     "spell": 803785,
     "clause": "Attune yourself with water, restoring ${$m1} mana every 5 seconds",
     "labels": [
       "803785 effect_value e0 #0",
-      "803785 aura_amount e0 #0"
+      "803785 aura_amount e0 #0",
+      "803785 behaviour_metric_delta mana_per_5"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 803785,
     "clause": "and reduces the mana cost of your spells and abilities by $s2%$?s300581[ and increases the mana restored through Leystone Springs by $/2;s2%][].",
     "labels": [
       "803785 effect_value e1 #1",
-      "803785 aura_amount e1 #1"
+      "803785 aura_amount e1 #1",
+      "803785 behaviour_metric_delta cost"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 803785,
@@ -2991,17 +3193,23 @@
     "spell": 801511,
     "clause": "Your Runeblade now has a $802661h% chance,",
     "labels": [
-      "801511 effect_value #0"
+      "801511 effect_value #0",
+      "801511 proc_rate"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 801511,
     "clause": "and Warpdagger a $h% chance,",
     "labels": [
-      "801511 effect_value #1"
+      "801511 effect_value #1",
+      "801511 trigger_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 801511,
@@ -3041,18 +3249,26 @@
     "clause": "Attune yourself with air, increasing your movement speed by $s1%",
     "labels": [
       "802630 effect_value e0 #0",
-      "802630 aura_amount e0 #0"
+      "802630 aura_amount e0 #0",
+      "802630 behaviour_metric_delta run_speed"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 802630,
     "clause": "and gives you a $s2% chance to resist movement impairing effects.",
     "labels": [
       "802630 effect_value e1 #1",
-      "802630 aura_amount e1 #1"
+      "802630 aura_amount e1 #1",
+      "802630 behaviour_metric_delta resist_impair"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 802631,
@@ -3138,18 +3354,26 @@
     "clause": "Attune yourself to arcane, increasing your Arcane resistance by $s1",
     "labels": [
       "803762 effect_value e0 #0",
-      "803762 aura_amount e0 #0"
+      "803762 aura_amount e0 #0",
+      "803762 behaviour_metric_delta arcane_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 803762,
     "clause": "and reducing the duration of harmful magic and curse effects against you by $s2%.",
     "labels": [
       "803762 effect_value e1 #1",
-      "803762 aura_amount e1 #1"
+      "803762 aura_amount e1 #1",
+      "803762 behaviour_metric_delta magic_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p04"
   },
   {
     "spell": 804060,
@@ -3690,9 +3914,12 @@
     "spell": 805743,
     "clause": "dealing ${$m1*$<scalingbp>+$AP*.25} Frostfire Damage to nearby enemies.",
     "labels": [
-      "805743 effect_value 803737e0 #2"
+      "805743 effect_value 803737e0 #2",
+      "805743 script_hit 803737 wild_steam"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 805750,
@@ -3810,9 +4037,15 @@
     "spell": 806711,
     "clause": "Damage dealt by Runic Brand now has a $h% chance to transform your Primordial Blast into a random unique elemental version of itself.",
     "labels": [
+      "806711 proc_rate"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "dropped_labels": [
       "806711 effect_value #0"
     ],
-    "kind": "claim"
+    "reason": "The $h chance token is unreadable as a value (unmodelled); the chance is proven by the proc_rate entry (guide 9.4, lot G Runeslinger 705550 precedent); mentor M-3-4."
   },
   {
     "spell": 806718,
@@ -4209,9 +4442,13 @@
     "clause": "Attune yourself to frost, increasing your Frost resistance by $s1",
     "labels": [
       "807838 effect_value e0 #0",
-      "807838 aura_amount e0 #0"
+      "807838 aura_amount e0 #0",
+      "807838 behaviour_metric_delta frost_resist"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "p01"
   },
   {
     "spell": 807838,
