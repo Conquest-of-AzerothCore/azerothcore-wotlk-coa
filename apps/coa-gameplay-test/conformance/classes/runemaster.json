@@ -259,12 +259,636 @@
   "literal_tokens": [],
   "effect_notes": [],
   "passive_targets": [],
-  "procs": [],
+  "procs": [
+    {
+      "aura": 520145,
+      "name": "Glyphs of Power",
+      "tooltip": "Your direct damage dealt has a $h% chance to restore $706528s1% of your maximum mana.",
+      "chance_token": "$h",
+      "band": true,
+      "baseline": true,
+      "trigger": {
+        "action": "cast",
+        "spell": 502827
+      },
+      "trial_casts": true,
+      "trigger_text": "Your direct damage dealt",
+      "event_metric": "spell_energize_count",
+      "proc_spell": 706528,
+      "events_per_proc": 1,
+      "base_mana_per_attempt": true,
+      "energize_amounts": [
+        {
+          "power": 0,
+          "percent_of_max": 3,
+          "source": "706528 Effect[0] SPELL_EFFECT_ENERGIZE_PCT (137) mana, BasePoints 2 + 1 = 3 ($706528s1%), CalculatePct of the caster's maximum mana"
+        }
+      ],
+      "proc_spell_source": "520145 Effect[1] aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell[1] 706528: each proc is one mana energize of 706528 on the caster (Effect[0] ENERGIZE_PCT, no cast)",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 520145 ProcFlags 69972 (damage done), SpellTypeMask 1 damage, SpellPhaseMask 2 hit, Chance 10, no Cooldown; DBC ProcChance 10",
+      "dbc": {
+        "520145": {
+          "ProcChance": 10,
+          "ProcFlags": 0,
+          "ProcCharges": 0
+        }
+      },
+      "spell_proc": {
+        "520145": {
+          "ProcFlags": 69972,
+          "Chance": 10,
+          "ProcsPerMinute": 0,
+          "Cooldown": 0,
+          "Charges": 0
+        }
+      },
+      "internal_cooldown_ms": 0
+    }
+  ],
   "triggers": [],
   "talent_modifiers": [],
   "rotation": [],
   "stack": [],
-  "behaviours": [],
+  "behaviours": [
+    {
+      "kind": "metric_delta",
+      "spell": 705540,
+      "name": "Spellblade 705540 (Agility +5%)",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Increases your Agility and Intellect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705540,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 59,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_ratio": 1.05,
+      "expected": 61.95,
+      "observe_source": "705540 Effect aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (Agility, Intellect) BasePoints 4 + 1 = 5% ($s1) (Spell.dbc, read with coa-dbc-viewer from /srv/coa/server-data/dbc). The caster's exact Agility and Intellect (stat_exact, float, no 1-point floor) read around a timed self cast (Greatness 60235, Spirit only) before the passive is learned (control, reference stats Agility 59, Intellect 95) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705540,
+      "name": "Spellblade 705540 (Intellect +5%)",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Agility and Intellect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 705540,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 95,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_ratio": 1.05,
+      "expected": 99.75,
+      "observe_source": "705540 Effect aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (Agility, Intellect) BasePoints 4 + 1 = 5% ($s1) (Spell.dbc, read with coa-dbc-viewer from /srv/coa/server-data/dbc). The caster's exact Agility and Intellect (stat_exact, float, no 1-point floor) read around a timed self cast (Greatness 60235, Spirit only) before the passive is learned (control, reference stats Agility 59, Intellect 95) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707878,
+      "name": "Spellblade 707878 (Agility +10%)",
+      "variant": "agility",
+      "label_suffix": "agility",
+      "quote": "Increases your Agility and Intellect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707878,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 59,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_ratio": 1.1,
+      "expected": 64.9,
+      "observe_source": "707878 Effect aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (Agility, Intellect) BasePoints 9 + 1 = 10% ($s1) (Spell.dbc, read with coa-dbc-viewer from /srv/coa/server-data/dbc). The caster's exact Agility and Intellect (stat_exact, float, no 1-point floor) read around a timed self cast (Greatness 60235, Spirit only) before the passive is learned (control, reference stats Agility 59, Intellect 95) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707878,
+      "name": "Spellblade 707878 (Intellect +10%)",
+      "variant": "intellect",
+      "label_suffix": "intellect",
+      "quote": "Increases your Agility and Intellect by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 707878,
+      "target": "caster",
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 95,
+      "tolerance": 0.002,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_ratio": 1.1,
+      "expected": 104.5,
+      "observe_source": "707878 Effect aura 137 SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE (Agility, Intellect) BasePoints 9 + 1 = 10% ($s1) (Spell.dbc, read with coa-dbc-viewer from /srv/coa/server-data/dbc). The caster's exact Agility and Intellect (stat_exact, float, no 1-point floor) read around a timed self cast (Greatness 60235, Spirit only) before the passive is learned (control, reference stats Agility 59, Intellect 95) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705541,
+      "name": "Elemental Assassin 705541 (hit rating 5 +5% of Agility 359)",
+      "variant": "hit_rating_5",
+      "label_suffix": "hit_rating_5",
+      "quote": "and your hit rating by $s3% of your Agility.",
+      "trigger_spell": 60233,
+      "gate_spell": 705541,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 5
+      },
+      "before_expected": 10000,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 18,
+      "expected": 10018,
+      "observe_source": "705541 Effect[2] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT misc 224 (bits 5,6,7 hit ratings) miscB 1 (Agility), BasePoints 4 + 1 = 5% ($s3) of Agility. Agility 359 after a Greatness 60233 self cast (59 + 300), so the gain is 5% of 359 = 17.95 (integer rating: 17 or 18), read before and after a real learn with the trigger cast in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705541,
+      "name": "Elemental Assassin 705541 (hit rating 6 +5% of Agility 359)",
+      "variant": "hit_rating_6",
+      "label_suffix": "hit_rating_6",
+      "quote": "and your hit rating by $s3% of your Agility.",
+      "trigger_spell": 60233,
+      "gate_spell": 705541,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 6
+      },
+      "before_expected": 0,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 18,
+      "expected": 18,
+      "observe_source": "705541 Effect[2] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT misc 224 (bits 5,6,7 hit ratings) miscB 1 (Agility), BasePoints 4 + 1 = 5% ($s3) of Agility. Agility 359 after a Greatness 60233 self cast (59 + 300), so the gain is 5% of 359 = 17.95 (integer rating: 17 or 18), read before and after a real learn with the trigger cast in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705541,
+      "name": "Elemental Assassin 705541 (hit rating 7 +5% of Agility 359)",
+      "variant": "hit_rating_7",
+      "label_suffix": "hit_rating_7",
+      "quote": "and your hit rating by $s3% of your Agility.",
+      "trigger_spell": 60233,
+      "gate_spell": 705541,
+      "target": "caster",
+      "metric": "combat_rating",
+      "fields": {
+        "rating": 7
+      },
+      "before_expected": 10000,
+      "tolerance": 1.0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 18,
+      "expected": 10018,
+      "observe_source": "705541 Effect[2] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT misc 224 (bits 5,6,7 hit ratings) miscB 1 (Agility), BasePoints 4 + 1 = 5% ($s3) of Agility. Agility 359 after a Greatness 60233 self cast (59 + 300), so the gain is 5% of 359 = 17.95 (integer rating: 17 or 18), read before and after a real learn with the trigger cast in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705541,
+      "name": "Elemental Assassin 705541 (Fire spell power +20% of Agility 359)",
+      "variant": "spell_power_fire",
+      "label_suffix": "spell_power_fire",
+      "quote": "Increases your spell damage by $s2% of your Agility,",
+      "trigger_spell": 60233,
+      "gate_spell": 705541,
+      "target": "caster",
+      "metric": "spell_power",
+      "fields": {
+        "school": 2
+      },
+      "before_expected": 0,
+      "tolerance": 1.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 71.8,
+      "expected": 71.8,
+      "observe_source": "705541 Effect[1] aura 174 SPELL_AURA_MOD_SPELL_DAMAGE_OF_STAT_PERCENT misc 126 (schools 1..6) miscB 1 (Agility), BasePoints 19 + 1 = 20% ($s2) of Agility. Agility 359 after a Greatness 60233 self cast, so spell power gains 20% of 359 = 71.8, read for the Fire school (2) before and after a real learn with the trigger cast in both phases."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705554,
+      "name": "Speedy Attuner 705554 (movement speed +8%)",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Increases your movement speed by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 705554,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected": 1.08,
+      "observe_source": "705554 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 7 + 1 = 8% ($s1) (Spell.dbc). The caster run speed rate (Unit::GetSpeedRate) read around a timed self cast (Greatness 60235) before the passive is learned (control, 1.0) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707746,
+      "name": "Speedy Attuner 707746 (movement speed +15%)",
+      "variant": "run_speed",
+      "label_suffix": "run_speed",
+      "quote": "Increases your movement speed by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 707746,
+      "target": "caster",
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "tolerance": 0.001,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected": 1.15,
+      "observe_source": "707746 Effect[0] aura 31 SPELL_AURA_MOD_INCREASE_SPEED BasePoints 14 + 1 = 15% ($s1) (Spell.dbc). The caster run speed rate (Unit::GetSpeedRate) read around a timed self cast (Greatness 60235) before the passive is learned (control, 1.0) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705570,
+      "name": "Unbound Energy 705570 (critical strike chance +3%)",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 705570,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 5.06742,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "expected_gain": 3,
+      "expected": 8.06742,
+      "observe_source": "705570 Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PERCENT BasePoints 2 + 1 = 3 ($s1); Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE BasePoints 3 + 1 = 4 ($s2) (Spell.dbc). The caster live melee crit percentage (after the harness crit field refresh) and expertise around a timed self cast (Greatness 60235) before the passive is learned (control) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705570,
+      "name": "Unbound Energy 705570 (expertise +4)",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and your expertise by $s2.",
+      "trigger_spell": 60235,
+      "gate_spell": 705570,
+      "target": "caster",
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 4003,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 4,
+      "expected": 4007,
+      "observe_source": "705570 Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PERCENT BasePoints 2 + 1 = 3 ($s1); Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE BasePoints 3 + 1 = 4 ($s2) (Spell.dbc). The caster live melee crit percentage (after the harness crit field refresh) and expertise around a timed self cast (Greatness 60235) before the passive is learned (control) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707877,
+      "name": "Unbound Energy 707877 (critical strike chance +6%)",
+      "variant": "melee_crit",
+      "label_suffix": "melee_crit",
+      "quote": "Increases your critical strike chance by $s1%",
+      "trigger_spell": 60235,
+      "gate_spell": 707877,
+      "target": "caster",
+      "metric": "melee_crit_chance",
+      "fields": {},
+      "before_expected": 5.06742,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "crit_field_refresh": true,
+      "expected_gain": 6,
+      "expected": 11.06742,
+      "observe_source": "707877 Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PERCENT BasePoints 5 + 1 = 6 ($s1); Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE BasePoints 7 + 1 = 8 ($s2) (Spell.dbc). The caster live melee crit percentage (after the harness crit field refresh) and expertise around a timed self cast (Greatness 60235) before the passive is learned (control) and after a real learn."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 707877,
+      "name": "Unbound Energy 707877 (expertise +8)",
+      "variant": "expertise",
+      "label_suffix": "expertise",
+      "quote": "and your expertise by $s2.",
+      "trigger_spell": 60235,
+      "gate_spell": 707877,
+      "target": "caster",
+      "metric": "expertise",
+      "fields": {},
+      "before_expected": 4003,
+      "tolerance": 0.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "expected_gain": 8,
+      "expected": 4011,
+      "observe_source": "707877 Effect[0] aura 52 SPELL_AURA_MOD_CRIT_PERCENT BasePoints 5 + 1 = 6 ($s1); Effect[1] aura 240 SPELL_AURA_MOD_EXPERTISE BasePoints 7 + 1 = 8 ($s2) (Spell.dbc). The caster live melee crit percentage (after the harness crit field refresh) and expertise around a timed self cast (Greatness 60235) before the passive is learned (control) and after a real learn."
+    },
+    {
+      "spell": 560992,
+      "name": "Warpmaster (Warpdagger cooldown -5 sec)",
+      "kind": "cost_gate",
+      "variant": "warpdagger",
+      "label_suffix": "warpdagger",
+      "quote": "Reduces the cooldown of Warpdagger by $/1000;s1 sec.",
+      "gated_spell": 500562,
+      "resource": "cooldown",
+      "reduction": 5000,
+      "margin_ms": 500,
+      "target": "dummy",
+      "observe_source": "560992 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 11 SPELLMOD_COOLDOWN, BasePoints -5001 + 1 = -5000 ms ($/1000;s1 = 5). Warpdagger 500562 (RecoveryTime 25000, SpellFamilyFlags[1] 8388608) goes from 25000 ms to 20000 ms; 500287 (RecoveryTime 30000, same mask) is the other spell the passive verdicts list."
+    },
+    {
+      "spell": 706518,
+      "name": "Phaser (Phase Out cooldown -30 sec)",
+      "kind": "cost_gate",
+      "variant": "phase_out",
+      "label_suffix": "phase_out",
+      "quote": "Reduces the cooldown of Phase Out by $/1000;s1 sec and removes its mana cost.",
+      "gated_spell": 500671,
+      "resource": "cooldown",
+      "reduction": 30000,
+      "margin_ms": 500,
+      "target": "caster",
+      "observe_source": "706518 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue 11 SPELLMOD_COOLDOWN, BasePoints -30001 + 1 = -30000 ms ($/1000;s1 = 30). Phase Out 500671 (RecoveryTime 120000) goes from 120000 ms to 90000 ms."
+    },
+    {
+      "spell": 705621,
+      "name": "Runic Affinity (Zenith lasts 6 sec longer)",
+      "kind": "cast_applies_aura",
+      "variant": "zenith",
+      "label_suffix": "zenith",
+      "quote": "Increases the duration of Zenith by $/1000;s1 sec.",
+      "expected_ms": 12000,
+      "applied_aura": 712325,
+      "target": "caster",
+      "cast_spell": 712325,
+      "cast_target": "caster",
+      "observe_source": "705621 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER SPELLMOD_DURATION, BasePoints 5999 + 1 = 6000 ms ($/1000;s1 = 6), class mask on Zenith (SpellFamilyFlags[0] 268435456). Zenith 712325 (DurationIndex 32 = 6000 ms) cast at the caster with the passive learned: the aura ends after 12000 ms, which excludes the 6000 ms of the unmodified spell. A control cast in the same scenario failed SPELL_FAILED_NOT_READY (67) after reset_cooldown (p03), and the other Zenith 712389 applies no aura on a plain cast (p04)."
+    },
+    {
+      "spell": 706671,
+      "name": "Elemental Acuity (Fire, Frost and Nature damage +5%)",
+      "kind": "hit_ratio",
+      "variant": "damage_bonus",
+      "label_suffix": "damage_bonus",
+      "quote": "Increases all Fire, Frost, and Nature damage dealt by $s1%",
+      "expected": 1.05,
+      "observe_spell": 502827,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "learn": [
+          706671
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 60,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "706671 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 28 (Fire 4 + Nature 8 + Frost 16), BasePoints 4 + 1 = +5% ($s1). Non-critical Primordial Blast 502827 hits (Elemental Damage) on the dummy with spell penetration 823764, without and with 706671 learned: expected mean ratio 1.05 (band 2 points)."
+    },
+    {
+      "spell": 706458,
+      "name": "Cinderstorm Runes (Smolder damage +50% below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "smolder_below_20",
+      "label_suffix": "smolder_below_20",
+      "quote": "Hurricane and Smolder now deal $s1% more damage against enemies below 20% maximum health.",
+      "expected": 1.5,
+      "observe_spell": 502628,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          706458
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 3,
+      "void_on_cast_failure": true,
+      "expected_source": "706458 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20007, MiscValueB 2 (AURA_STATE_HEALTHLESS_20_PERCENT), BasePoints 49 + 1 = +50% ($s1). Non-critical Smolder 502628 hits on the dummy held at 15% health with spell penetration 823764, without and with 706458 learned: expected mean ratio 1.5."
+    },
+    {
+      "spell": 706458,
+      "name": "Cinderstorm Runes (Hurricane damage +50% below 20% health)",
+      "kind": "hit_ratio",
+      "variant": "hurricane_below_20",
+      "label_suffix": "hurricane_below_20",
+      "quote": "Hurricane and Smolder now deal $s1% more damage against enemies below 20% maximum health.",
+      "expected": 1.5,
+      "observe_spell": 645437,
+      "cast_power": 1400,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "treatment": {
+        "learn": [
+          706458
+        ],
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_health_pct": 15
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 5,
+      "void_on_cast_failure": true,
+      "expected_source": "706458 Effect[0] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS, MiscValue 20007, MiscValueB 2 (AURA_STATE_HEALTHLESS_20_PERCENT), BasePoints 49 + 1 = +50% ($s1). Non-critical Hurricane strike 645437 hits (cast through 645435; AscensionRunemasterTalentEffects mask2 0x4 is the strike per issue 1115 scenario) on the dummy held at 15% health with spell penetration 823764, without and with 706458 learned: expected mean ratio 1.5.",
+      "cast_wait_ms": 2600,
+      "cast_spell": 645435
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 706672,
+      "name": "Wind Runes (Hurricane strikes 7 times instead of 5)",
+      "variant": "hurricane_strikes",
+      "label_suffix": "hurricane_strikes",
+      "quote": "allowing it to strike 2 additional times.",
+      "trigger_spell": 645435,
+      "gate_spell": 706672,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 645437,
+        "target": "dummy"
+      },
+      "before_expected": 5,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Hurricane 645435 description: 'Strike an enemy $?s706672[7][5] times over $d' (5 without, 7 with 706672); Effect[0] aura 226 amplitude 500 ms with SPELL_ATTR5_EXTRA_INITIAL_PERIOD over 2000 ms (3000 ms with 706672, claim 241), the cast striking once at once (AscensionRunemasterHurricane.cpp:104-116) and every tick again. Landed hits of the strike 645437 on the dummy after one real cast of Hurricane, before and after a real learn of 706672. The read after the learn is the running count of the harness: the 5 strikes of the control arm plus the 7 of the treatment arm (12), so the expected total is 5 + 7."
+    },
+    {
+      "spell": 300944,
+      "name": "Runic Power group stack cap",
+      "kind": "group_stack_cap",
+      "quote": "Does not stack with similar effects.",
+      "effect": 0,
+      "partner": 560534,
+      "partner_effect": 0,
+      "metric": "spell_damage_done",
+      "fields": {
+        "target": "dummy",
+        "spell": 133
+      },
+      "observe_source": "spell_group 2000184 (stack rule 3 SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT, effective test world DB, read 2026-12-06) lists 300944 with 300929, 300961, 300963, 503738, 520371, 560528, 560534, 560545. 300944 Effect[0] is SPELL_EFFECT_APPLY_AREA_AURA_RAID (65), BasePoints 2 (+3%); the partner March of the Valkyr 560534 is the same shape (Effect[0] 65, aura 79 MOD_DAMAGE_PERCENT_DONE, +3%). Stock Unit::GetHighestExclusiveSameEffectSpellGroupValue caps same-group same-effect auras at the single highest magnitude. spell_damage_done against Fireball 133 (a base-1000 probe that takes the GetTotalAuraMultiplier branch) is read with neither passive, with 300944 alone and with 560534 learned too: x1.03 and still x1.03, not x1.0609. Same shape as Sun Cleric 560534 (partner 300944) and Reaper 520371."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705594,
+      "name": "Frostburn 705594 (Glacial Rune cast time removed)",
+      "variant": "glacial_rune",
+      "label_suffix": "glacial_rune",
+      "quote": "Removes the cast time of Glacial Rune and Permafrost Rune.",
+      "trigger_spell": 60235,
+      "gate_spell": 705594,
+      "learn": [
+        807842
+      ],
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 807842
+      },
+      "before_expected": 1250,
+      "expected": 0,
+      "expected_gain": -1250,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705594 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 + DieSides 1 = -100% on EffectSpellClassMask[4] 69206016 (Glacial Rune 807842 and Permafrost Rune 804060, family 38). Glacial Rune 807842 reads its live cast time (1250 ms) before the passive is learned and 0 after a real learn (spell_cast_time_ms, a timed self cast of Greatness 60235 as the gate trigger).",
+      "use_time_contrast": [
+        "glacial_rune",
+        "permafrost_rune",
+        "elemental_burst_control"
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705594,
+      "name": "Frostburn 705594 (Permafrost Rune cast time removed)",
+      "variant": "permafrost_rune",
+      "label_suffix": "permafrost_rune",
+      "quote": "Removes the cast time of Glacial Rune and Permafrost Rune.",
+      "trigger_spell": 60235,
+      "gate_spell": 705594,
+      "learn": [
+        804060
+      ],
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 804060
+      },
+      "before_expected": 1000,
+      "expected": 0,
+      "expected_gain": -1000,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "705594 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 10 (SPELLMOD_CASTING_TIME) BasePoints -101 + DieSides 1 = -100% on EffectSpellClassMask[4] 69206016 (Glacial Rune 807842 and Permafrost Rune 804060, family 38). Permafrost Rune 804060 reads its live cast time (1000 ms) before the passive is learned and 0 after a real learn (spell_cast_time_ms, a timed self cast of Greatness 60235 as the gate trigger).",
+      "use_time_contrast": [
+        "glacial_rune",
+        "permafrost_rune",
+        "elemental_burst_control"
+      ]
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 705594,
+      "name": "Frostburn 705594 (control: Elemental Burst cast time unchanged at 2000 ms)",
+      "variant": "elemental_burst_control",
+      "label_suffix": "elemental_burst_control",
+      "quote": "Removes the cast time of Glacial Rune and Permafrost Rune.",
+      "trigger_spell": 60235,
+      "gate_spell": 705594,
+      "learn": [
+        502834
+      ],
+      "target": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 502834
+      },
+      "before_expected": 2000,
+      "expected": 2000,
+      "expected_gain": 0,
+      "tolerance": 1,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "Control arm for 705594 Frostburn (use_time_contrast): Elemental Burst 502834 (SpellFamilyFlags [0, 0, 131072], outside the Frostburn class mask on family 38 word 1 0x4200000, CastingTimeIndex 5 = 2000 ms) stays at 2000 ms before and after learning 705594 (gain 0 +- 1).",
+      "use_time_contrast": [
+        "glacial_rune",
+        "permafrost_rune",
+        "elemental_burst_control"
+      ]
+    }
+  ],
   "player_observations": [],
   "player_tooltip_readings": [],
   "hit_notes": [],
