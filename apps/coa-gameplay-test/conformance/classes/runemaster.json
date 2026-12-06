@@ -9228,6 +9228,71 @@
       "after_at_least": 1200,
       "after_at_most": 1999,
       "cast_power": 1480
+    },
+    {
+      "spell": 573447,
+      "name": "Runeblade (3 charges spent, 4th refused before the recharge)",
+      "kind": "metric_delta",
+      "variant": "charges_before_recharge",
+      "label_suffix": "charges_before_recharge",
+      "quote": "3 Charges,",
+      "trigger_spell": 573447,
+      "learn": [
+        573447
+      ],
+      "target": "dummy",
+      "dummy_distance": 5,
+      "cast_in_before": false,
+      "cast_power": 2000,
+      "after_trigger_casts": [
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 573447,
+          "target": "dummy",
+          "delay_ms": 1600,
+          "reset_cooldown": false
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 573447,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "cast_failure",
+            "fields": {
+              "spell": 573447
+            },
+            "before_expected": 0,
+            "expected": 67,
+            "tolerance": 0,
+            "source": "4th cast of 573447 at ~4800 ms (after 3 charges spent at 0/1600/3200 ms, inside the 5000 ms recharge) fails SPELL_FAILED_NOT_READY (67)"
+          }
+        ]
+      },
+      "observe_source": "573447 SpellCharges.dbc -> SpellChargesCategory 110 (MaxCharges 3, RecoveryTime 5000 ms; the tooltip text says '6 sec recharge', the DBC governs: text-align item, claim 246). Casts 573447 at t=0, 1600 and 3200 ms with reset_cooldown false (GCD 1500 ms) and a 4th cast at ~4800 ms (96% of 5000 ms): exactly 3 hits of 573447 land on the dummy 5 yd in front of the caster (control 0) and the 4th attempt fails NOT_READY (67). The recharge length itself is not judged here (fix-notes/runeblade-recharge-6s-vs-dbc-5s.md)."
     }
   ],
   "player_observations": [],
