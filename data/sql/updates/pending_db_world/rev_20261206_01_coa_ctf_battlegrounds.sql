@@ -58,7 +58,7 @@ INSERT INTO `broadcast_text` (`ID`, `LanguageID`, `MaleText`, `FemaleText`, `Emo
     1, 0);
 
 INSERT INTO `gameobject_template` (`entry`, `type`, `displayId`, `name`, `size`, `VerifiedBuild`) VALUES
-(9991911, 0, 1011943, 'Akhen City Ruins Gate', 0.5, 0) ON DUPLICATE KEY UPDATE `type` = VALUES(`type`), `displayId` = VALUES(`displayId`), `name` = VALUES(`name`), `size` = VALUES(`size`), `VerifiedBuild` = VALUES(`VerifiedBuild`);
+(9991911, 0, 1011943, 'Akhen City Ruins Gate', 1.1, 0) ON DUPLICATE KEY UPDATE `type` = VALUES(`type`), `displayId` = VALUES(`displayId`), `name` = VALUES(`name`), `size` = VALUES(`size`), `VerifiedBuild` = VALUES(`VerifiedBuild`);
 DELETE FROM `gameobject_template_addon` WHERE `entry` = 9991911;
 INSERT INTO `gameobject_template_addon` (`entry`, `faction`, `flags`) VALUES
 (9991911, 114, 48);
