@@ -297,7 +297,8 @@
     "spell": 502858,
     "clause": "Blast an enemy with frigid runic magic, dealing $?s707654[${$cond($gt($spfr, $spa), $m1+0+$spfr*1.65, $m1+0+$spa*1.65)}][${$cond($gt($spfr, $spa), $m1+0+$spfr*.65, $m1+0+$spa*.65)}] Frost damage and applying Frigid Fusion.",
     "labels": [
-      "502858 effect_value e0 #0"
+      "502858 effect_value e0 #0",
+      "502858 behaviour_metric_delta sp_hit"
     ],
     "kind": "claim"
   },

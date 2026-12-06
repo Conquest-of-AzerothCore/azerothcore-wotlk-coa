@@ -1023,7 +1023,7 @@
       "proc_spell": 653228,
       "proc_spell_source": "EffectTriggerSpell[0] of 560053 (aura 42 PROC_TRIGGER_SPELL): Sky and Stone 653228 (Effect[0] aura 138 MOD_MELEE_HASTE, BasePoints 9 + 1 = 10%) on the caster",
       "events_per_proc": 1,
-      "handler": "Spell.dbc ProcFlags 0 and no spell_proc row for 560053; ProcChance 10. W4 chance per damage event of Weapon Engraving: Earth 653272 (cast directly at the dummy: the engraving proc 653221 that normally casts it is not the subject), W2 triggered damage not tested",
+      "handler": "Spell.dbc ProcFlags 0 and no spell_proc row for 560053; ProcChance 10. W4 chance per damage event of Weapon Engraving: Earth 653272 (cast directly at the dummy: the engraving proc 653221 that normally casts it is not the subject), W2 triggered damage not tested Sizing (R-1): the band sizing schedules 8970 attempts (30 parts of 299); P-1 run 2 read 991 procs in 8970 trials (0.1105, Wilson 0.9995 interval [0.0995, 0.1225]) for the Earth leg, measured, not inside the 2-point band; sized_attempts 13455 (45 parts of 299) puts the 0.9995 half-width at about 0.9 point, so a reading 1.1 points off the chance (z about 4.2) is needed to leave the band.",
       "dbc": {
         "560053": {
           "ProcChance": 10,
@@ -1035,7 +1035,8 @@
         "560053": {}
       },
       "internal_cooldown_ms": 0,
-      "base_mana_per_attempt": true
+      "base_mana_per_attempt": true,
+      "sized_attempts": 13455
     },
     {
       "aura": 805743,
@@ -1191,7 +1192,7 @@
       "proc_spell": 653228,
       "proc_spell_source": "EffectTriggerSpell[0] of 560053 (aura 42 PROC_TRIGGER_SPELL): Sky and Stone 653228 (Effect[0] aura 138 MOD_MELEE_HASTE, BasePoints 9 + 1 = 10%) on the caster",
       "events_per_proc": 1,
-      "handler": "Spell.dbc ProcFlags 0 and no spell_proc row for 560053; ProcChance 10. W4 chance per damage event of Weapon Engraving: Air 653226 (cast directly at the dummy: the engraving proc 653225 that normally casts it is not the subject; one roll of 560053 per damage), W2 triggered damage not tested",
+      "handler": "Spell.dbc ProcFlags 0 and no spell_proc row for 560053; ProcChance 10. W4 chance per damage event of Weapon Engraving: Air 653226 (cast directly at the dummy: the engraving proc 653225 that normally casts it is not the subject; one roll of 560053 per damage), W2 triggered damage not tested Sizing (R-1): the band sizing schedules 8970 attempts (30 parts of 299); P-1 run 2 read 991 procs in 8970 trials (0.1105, Wilson 0.9995 interval [0.0995, 0.1225]) for the Earth leg, measured, not inside the 2-point band; sized_attempts 13455 (45 parts of 299) puts the 0.9995 half-width at about 0.9 point, so a reading 1.1 points off the chance (z about 4.2) is needed to leave the band.",
       "dbc": {
         "560053": {
           "ProcChance": 10,
@@ -1203,7 +1204,8 @@
         "560053": {}
       },
       "internal_cooldown_ms": 0,
-      "base_mana_per_attempt": true
+      "base_mana_per_attempt": true,
+      "sized_attempts": 13455
     }
   ],
   "triggers": [
@@ -1613,10 +1615,10 @@
         ]
       },
       "critical": false,
-      "trials": 60,
+      "trials": 166,
       "parts": 3,
       "void_on_cast_failure": true,
-      "expected_source": "706671 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 28 (Fire 4 + Nature 8 + Frost 16), BasePoints 4 + 1 = +5% ($s1). Non-critical Primordial Blast 502827 hits (Elemental Damage) on the dummy with spell penetration 823764, without and with 706671 learned: expected mean ratio 1.05 (band 2 points)."
+      "expected_source": "706671 Effect[0] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE, MiscValue 28 (Fire 4 + Nature 8 + Frost 16), BasePoints 4 + 1 = +5% ($s1). Non-critical Primordial Blast 502827 hits (Elemental Damage) on the dummy with spell penetration 823764, without and with 706671 learned: expected mean ratio 1.05 (band 2 points). Trials (R-1): 166 per part, 3 parts (498 per arm), so a plain run puts the 99% half-width of the bonus under half the band (P-1 read insufficient_trials or a bare margin at 120-180 per arm)."
     },
     {
       "spell": 706458,
@@ -6800,15 +6802,17 @@
       "setup_casts": [
         122,
         2136,
+        2136,
         524930
       ],
       "setup_cast_targets": [
         "caster",
         "dummy",
+        "dummy",
         "dummy"
       ],
       "setup_only_after": true,
-      "setup_wait_ms": 3000,
+      "setup_wait_ms": 2200,
       "metric": "cast_failure",
       "fields": {
         "spell": 804060
@@ -6837,7 +6841,7 @@
           }
         ]
       },
-      "observe_source": "Ice Rune 524930 Effect[1] aura 271 with EffectMechanic 13 (freeze). Frost Nova 122 (8000 ms) freezes the dummy at 0 sec (the fixture Ice Rune itself requires), Ice Rune (4000 ms) is cast at 6000 ms, and the Frozen-gated Permafrost Rune 804060 (TargetAuraState 4) is attempted at 9000 ms, after the nova ended and inside the rune: cast_failure 0, against 111 (SPELL_FAILED_TARGET_AURASTATE) before any setup. Paired with considered_frozen_control. A filler Fire Blast 2136 takes the 3000 ms step between them."
+      "observe_source": "Ice Rune 524930 Effect[1] aura 271 with EffectMechanic 13 (freeze). Frost Nova 122 (DurationIndex 31, 8000 ms) freezes the dummy at 0 sec (the fixture Ice Rune itself requires, TargetAuraState 4), two filler Fire Blasts 2136 take the 2200 ms steps, Ice Rune (instant, DurationIndex 35, 4000 ms) is cast at 6600 ms and lasts until 10600 ms, and the Frozen-gated Permafrost Rune 804060 (TargetAuraState 4, CastingTimeIndex 4 = 1000 ms, the state is checked again when the cast completes) starts at 8800 ms, 800 ms after the nova ended, and completes at 9800 ms, 800 ms inside the rune: cast_failure 0, against 111 (SPELL_FAILED_TARGET_AURASTATE) before any setup. R-1: the former 3000 ms steps started the gated cast at 9000 ms, so it completed at 10000 ms, the instant the rune expired (P-1 run 1 and closing 1 of 8 read 111). Paired with considered_frozen_control."
     },
     {
       "spell": 524930,
@@ -6864,15 +6868,17 @@
       "setup_casts": [
         122,
         2136,
+        2136,
         2136
       ],
       "setup_cast_targets": [
         "caster",
         "dummy",
+        "dummy",
         "dummy"
       ],
       "setup_only_after": true,
-      "setup_wait_ms": 3000,
+      "setup_wait_ms": 2200,
       "metric": "cast_failure",
       "fields": {
         "spell": 804060
@@ -6901,7 +6907,7 @@
           }
         ]
       },
-      "observe_source": "Control of considered_frozen: the same Frost Nova and two Fire Blast fillers without the Ice Rune cast: Permafrost Rune 804060 attempted at 9000 ms is refused with 111, so the Frozen state of the treatment arm comes from Ice Rune."
+      "observe_source": "Control of considered_frozen: the same Frost Nova and timing (2200 ms steps) with three Fire Blast fillers and no Ice Rune cast: Permafrost Rune 804060 attempted at 8800 ms, after the nova ended at 8000 ms, is refused with 111, so the Frozen state of the treatment arm comes from Ice Rune."
     },
     {
       "spell": 804060,
@@ -9716,6 +9722,55 @@
         520074
       ],
       "weapon_set": "Glyphic"
+    },
+    {
+      "spell": 502858,
+      "name": "Frigid Blast (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "Blast an enemy with frigid runic magic, dealing $?s707654[${$cond($gt($spfr, $spa), $m1+0+$spfr*1.65, $m1+0+$spa*1.65)}][${$cond($gt($spfr, $spa), $m1+0+$spfr*.65, $m1+0+$spa*.65)}] Frost damage and applying Frigid Fusion.",
+      "trigger_spell": 502858,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 502858,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 14939.5,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "502858 Description without Frigid Elements 707654: $m1+0+$spfr*.65 Frost damage. Level-60 rank 502858 (SpellLevel 60 = BaseLevel 60 < MaxLevel 68, no stock level penalty, M-3-5): EffectBasePoints[0] 440, die 37, per-level term 0 at level 60, so m1 rolls 441..477 (mean 459); spell_bonus_data 500118 direct_bonus 0.65 (rev_20261207_01, the first rank of 502858, SpellMgr::GetSpellBonusData) x 20000 Frost spell power = 13000; times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected (459 + 13000) x 1.11 = 14939.5, the die range gives 14919.5..14959.5, window widened by 1 on each side for the integer damage. CastingTimeIndex 5 = 2000 ms, read 4000 ms after the cast. The Frigid Fusion release 572338 is another spell and is not counted.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 14918.5,
+      "after_at_most": 14960.5,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        502858
+      ]
     },
     {
       "spell": 563206,
@@ -16406,7 +16461,7 @@
       "target": "dummy",
       "measure_actor": "caster",
       "cast_in_before": false,
-      "metric": "spell_damage_total",
+      "metric": "spell_damage_max",
       "fields": {
         "spell": 653272,
         "target": "dummy"
@@ -16417,7 +16472,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "653272 Effect[0] SCHOOL_DAMAGE BasePoints 12, die 1, Nature; spell_bonus_data row 653272 (direct 0.115, AP 0.0875). Payload 653272 cast directly at the dummy (no engraving held, so no proc roll); m1 = BasePoints plus the per-level term at level 60 plus the die mean = 13.0, times the scaling factor 0.98743; plus 0.0875 x attack power 239 plus 0.115 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster. Expected 2590.5 +-3.5.",
+      "observe_source": "653272 Effect[0] SCHOOL_DAMAGE BasePoints 12, die 1, Nature; spell_bonus_data row 653272 (direct 0.115, AP 0.0875). Payload 653272 cast directly at the dummy; learning 653219 links the roller 653221 (15%, spell_proc AttributesMask 0, so the engraving payload, triggered in play, never rolls it), and the direct, untriggered cast here can roll it and cast a second 653272 at the dummy (P-1: 5176 = 2 x 2588 in both runs, closing f10/f11 2 of 6), so the read is the largest hit (spell_damage_max), one payload, not the sum (R-1); m1 = BasePoints plus the per-level term at level 60 plus the die mean = 13.0, times the scaling factor 0.98743; plus 0.0875 x attack power 239 plus 0.115 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster. Expected 2590.5 +-3.5.",
       "dummy_distance": 10,
       "phase_auras": [
         [
@@ -16433,10 +16488,7 @@
           "caster"
         ]
       ],
-      "player_spell_power": {
-        "amount": 20000,
-        "hit_arm": true
-      },
+      "player_spell_power": 20000,
       "cast_power": 1480,
       "after_at_least": 2587.0,
       "after_at_most": 2594.0,
@@ -18400,8 +18452,8 @@
         ]
       ],
       "critical": true,
-      "trials": 40,
-      "parts": 3,
+      "trials": 166,
+      "parts": 2,
       "void_on_cast_failure": true,
       "spell": 560039,
       "name": "Frost Spectre 560039 (Smolder critical hits +25% of the critical bonus against Frozen)",
@@ -18428,7 +18480,7 @@
           ]
         ]
       },
-      "expected_source": "560039 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 25% (AddPct on crit_bonus): Smolder 502628 is DmgClass 2 (melee): a 100% critical bonus, so a critical hit is 2.00x and with the mod 2.25x: whole-hit ratio 1.1250. Smolder cast at the dummy held Frozen by Frost Nova 122 before every cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 560039.",
+      "expected_source": "560039 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 25% (AddPct on crit_bonus): Smolder 502628 is DmgClass 2 (melee): a 100% critical bonus, so a critical hit is 2.00x and with the mod 2.25x: whole-hit ratio 1.1250. Smolder cast at the dummy held Frozen by Frost Nova 122 before every cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 560039. Trials (R-1): 166 per part, 2 parts (332 per arm), so a plain run puts the 99% half-width of the bonus under half the band (P-1 read insufficient_trials or a bare margin at 120-180 per arm).",
       "force_crit": "melee"
     },
     {
@@ -18442,8 +18494,8 @@
         ]
       ],
       "critical": true,
-      "trials": 40,
-      "parts": 3,
+      "trials": 166,
+      "parts": 4,
       "void_on_cast_failure": true,
       "spell": 560039,
       "name": "Frost Spectre 560039 (Primordial Blast critical hits +25% of the critical bonus against Frozen)",
@@ -18470,7 +18522,7 @@
           ]
         ]
       },
-      "expected_source": "560039 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 25% (AddPct on crit_bonus): Primordial Blast 502827 is DmgClass 1 (magic): a 50% critical bonus (default branch of SpellCriticalDamageBonus), a critical hit is 1.50x and with the mod 1.6250x: whole-hit ratio 1.0833 (the class's own critical damage auras are not traced, the contrast arm shows them: expected assumes none). Primordial Blast cast at the dummy held Frozen, critical hits only (forced spell crits, spell_crit_rating), spell penetration 823764, without and with a real learn of 560039.",
+      "expected_source": "560039 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 24 + 1 = +25 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 25% (AddPct on crit_bonus): Primordial Blast 502827 is DmgClass 1 (magic): a 50% critical bonus (default branch of SpellCriticalDamageBonus), a critical hit is 1.50x and with the mod 1.6250x: whole-hit ratio 1.0833 (the class's own critical damage auras are not traced, the contrast arm shows them: expected assumes none). Primordial Blast cast at the dummy held Frozen, critical hits only (forced spell crits, spell_crit_rating), spell penetration 823764, without and with a real learn of 560039. Trials (R-1): 166 per part, 4 parts (664 per arm), so a plain run puts the 99% half-width of the bonus under half the band (P-1 read insufficient_trials or a bare margin at 120-180 per arm).",
       "force_crit": "spell"
     },
     {
@@ -18484,8 +18536,8 @@
         ]
       ],
       "critical": true,
-      "trials": 40,
-      "parts": 3,
+      "trials": 166,
+      "parts": 2,
       "void_on_cast_failure": true,
       "spell": 561350,
       "name": "Frost Spectre 561350 (Smolder critical hits +50% of the critical bonus against Frozen)",
@@ -18512,7 +18564,7 @@
           ]
         ]
       },
-      "expected_source": "561350 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 50% (AddPct on crit_bonus): Smolder 502628 is DmgClass 2 (melee): a 100% critical bonus, so a critical hit is 2.00x and with the mod 2.50x: whole-hit ratio 1.2500. Smolder cast at the dummy held Frozen by Frost Nova 122 before every cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 561350.",
+      "expected_source": "561350 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 50% (AddPct on crit_bonus): Smolder 502628 is DmgClass 2 (melee): a 100% critical bonus, so a critical hit is 2.00x and with the mod 2.50x: whole-hit ratio 1.2500. Smolder cast at the dummy held Frozen by Frost Nova 122 before every cast, forced melee crits (melee_crit_rating), critical hits only, spell penetration 823764 against partial resists, without and with a real learn of 561350. Trials (R-1): 166 per part, 2 parts (332 per arm), so a plain run puts the 99% half-width of the bonus under half the band (P-1 read insufficient_trials or a bare margin at 120-180 per arm).",
       "force_crit": "melee"
     },
     {
@@ -18526,8 +18578,8 @@
         ]
       ],
       "critical": true,
-      "trials": 40,
-      "parts": 3,
+      "trials": 166,
+      "parts": 4,
       "void_on_cast_failure": true,
       "spell": 561350,
       "name": "Frost Spectre 561350 (Primordial Blast critical hits +50% of the critical bonus against Frozen)",
@@ -18554,7 +18606,7 @@
           ]
         ]
       },
-      "expected_source": "561350 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 50% (AddPct on crit_bonus): Primordial Blast 502827 is DmgClass 1 (magic): a 50% critical bonus (default branch of SpellCriticalDamageBonus), a critical hit is 1.50x and with the mod 1.7500x: whole-hit ratio 1.1667 (the class's own critical damage auras are not traced, the contrast arm shows them: expected assumes none). Primordial Blast cast at the dummy held Frozen, critical hits only (forced spell crits, spell_crit_rating), spell penetration 823764, without and with a real learn of 561350.",
+      "expected_source": "561350 Effect[1] aura 112 SPELL_AURA_OVERRIDE_CLASS_SCRIPTS MiscValue 20001 (masked critical damage, ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 after the contract), MiscValueB 4 (AURA_STATE_FROZEN), BasePoints 49 + 1 = +50 ($s1). Unit::SpellCriticalDamageBonus adds GetAscensionConditionalCombatModifier (ASCENSION_CONDITIONAL_CRIT_DAMAGE) to crit_mod, so the critical bonus above the normal hit grows by 50% (AddPct on crit_bonus): Primordial Blast 502827 is DmgClass 1 (magic): a 50% critical bonus (default branch of SpellCriticalDamageBonus), a critical hit is 1.50x and with the mod 1.7500x: whole-hit ratio 1.1667 (the class's own critical damage auras are not traced, the contrast arm shows them: expected assumes none). Primordial Blast cast at the dummy held Frozen, critical hits only (forced spell crits, spell_crit_rating), spell penetration 823764, without and with a real learn of 561350. Trials (R-1): 166 per part, 4 parts (664 per arm), so a plain run puts the 99% half-width of the bonus under half the band (P-1 read insufficient_trials or a bare margin at 120-180 per arm).",
       "force_crit": "spell"
     },
     {
