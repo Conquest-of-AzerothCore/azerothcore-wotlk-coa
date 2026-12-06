@@ -16488,6 +16488,61 @@
         "talent": 653266,
         "forced_percent": 1000
       }
+    },
+    {
+      "spell": 712490,
+      "name": "Icebound Momentum (1% additional Frost damage per stack, 8 stacks)",
+      "kind": "metric_delta",
+      "variant": "per_stack_damage",
+      "label_suffix": "per_stack_damage",
+      "quote": "The Runemaster deals $s1% additional damage per stack as Frost damage.",
+      "trigger_spell": 502834,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712491,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1014.4,
+      "tolerance": 0,
+      "wait_ms": 2800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712490 Icebound Momentum (Spell.dbc): Effect[0] aura (script aura_ascension_runemaster_icebound_momentum) BasePoints 0 + 1 = 1 ($s1), StackAmount 8; each damaging hit of the Runemaster on the afflicted enemy casts 712491 for amount (1 per stack) % of the damage (AscensionRunemasterTalentProcs.cpp CopyDamage). 8 stacks set on the dummy by the caster (phase aura); one real Elemental Burst 502834 at 20000 spell power is the known probe hit (landed hit 12680.6 +-28, level-60 design of p16); the Frost damage 712491 on the dummy read 1500 ms after the cast: 8 x 1% = 8% of the probe = 1014.4 +-4 (the Frigid Fusion read showed no further done factor on a script-cast damage spell); 823764 and 984954 on the caster. 0 before the cast.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          712490,
+          8,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        502834
+      ],
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "after_at_least": 1010.4,
+      "after_at_most": 1018.4
     }
   ],
   "player_observations": [],
