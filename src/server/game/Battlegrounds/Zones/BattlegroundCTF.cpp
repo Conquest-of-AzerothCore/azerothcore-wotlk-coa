@@ -11,6 +11,8 @@
 
 namespace
 {
+    constexpr Milliseconds GateDespawnTime = 15s;
+
     uint32 BuffRespawnTime(uint32 entry)
     {
         switch (entry)
@@ -142,7 +144,7 @@ void BattlegroundCTF::StartingEventOpenDoors()
         if (_data->Objects[i].Kind == Ctf::ObjectKind::Gate)
             DoorOpen(ObjectSlot(i));
 
-    _gateDespawnMs = uint32(BG_WS_DOOR_DESPAWN_TIME.count());
+    _gateDespawnMs = uint32(GateDespawnTime.count());
     AddStandFlags();
     SpawnObjectsOfKind(Ctf::ObjectKind::Buff, RESPAWN_IMMEDIATELY);
 
