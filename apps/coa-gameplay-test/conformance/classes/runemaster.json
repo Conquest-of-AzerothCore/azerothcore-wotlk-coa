@@ -9376,6 +9376,157 @@
       "expected": 1,
       "wait_ms": 2600,
       "observe_source": "Explosive Runes 521219 Effect[0] flat SPELLMOD_DURATION -1000 and Effect[2] flat SPELLMOD_ACTIVATION_TIME -1000 on family 38 mask1 0x10 (Weapon Engraving: Fire 653210, DurationIndex 27 = 3000 ms, periodic 3000 ms, runemaster-explosive-runes regression): Firebrand cast directly at the dummy as a fixture (the 30% engraving proc is not the subject), spell pen 823764 on the caster. Firebrand (periodic damage 653210, amplitude 2000 ms with the talent) deals its one detonation tick at 2000 ms: spell_damage_count 0 before and 1 at 2600 ms; without the talent the first tick comes at 3000 ms."
+    },
+    {
+      "spell": 805750,
+      "name": "Wind Surge (Air copy strikes a first additional enemy)",
+      "kind": "metric_delta",
+      "variant": "extra_first",
+      "label_suffix": "extra_first",
+      "quote": "Your Weapon Engraving: Air will now strike 2 additional enemies near its target.",
+      "trigger_spell": 802202,
+      "gate_spell": 805750,
+      "target": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 653225,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653226,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "Wind Surge 805750 Effect[0] flat SPELLMOD_JUMP_TARGETS (misc 17) BasePoints 2 + 1 = 2 additional targets on class mask (0, 0x40000, 0) = Weapon Engraving: Air copy 653226 (runemaster-audit-3563-wind-surge regression). The Air engraving equip aura 653223 is held as a fixture (the engraving enchant cast waits for ADR 1541), the roll of its proc is forced (forced_roll 653223), a direct Elemental Burst 802202 at the dummy is the source; dummies at 4, 5 and 6 yd. Air copy 653226 hits on area1 (nearest after the dummy): 0 before the learn (the copy hits the primary only), 1 after."
+    },
+    {
+      "spell": 805750,
+      "name": "Wind Surge (Air copy strikes a second additional enemy)",
+      "kind": "metric_delta",
+      "variant": "extra_second",
+      "label_suffix": "extra_second",
+      "quote": "Your Weapon Engraving: Air will now strike 2 additional enemies near its target.",
+      "trigger_spell": 802202,
+      "gate_spell": 805750,
+      "target": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 653225,
+      "area_dummies": [
+        4,
+        5,
+        6
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653226,
+        "target": "area2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "Wind Surge 805750 Effect[0] flat SPELLMOD_JUMP_TARGETS (misc 17) BasePoints 2 + 1 = 2 additional targets on class mask (0, 0x40000, 0) = Weapon Engraving: Air copy 653226 (runemaster-audit-3563-wind-surge regression). The Air engraving equip aura 653223 is held as a fixture (the engraving enchant cast waits for ADR 1541), the roll of its proc is forced (forced_roll 653223), a direct Elemental Burst 802202 at the dummy is the source; dummies at 4, 5 and 6 yd. Air copy 653226 hits on area2: 0 before the learn, 1 after (two additional targets)."
+    },
+    {
+      "spell": 805750,
+      "name": "Wind Surge (Air copy does not strike a third additional enemy)",
+      "kind": "metric_delta",
+      "variant": "no_third",
+      "label_suffix": "no_third",
+      "quote": "Your Weapon Engraving: Air will now strike 2 additional enemies near its target.",
+      "trigger_spell": 802202,
+      "gate_spell": 805750,
+      "target": "dummy",
+      "cast_power": 1000,
+      "forced_roll": 653225,
+      "area_dummies": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653223,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653226,
+        "target": "area3"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "Wind Surge 805750 Effect[0] flat SPELLMOD_JUMP_TARGETS (misc 17) BasePoints 2 + 1 = 2 additional targets on class mask (0, 0x40000, 0) = Weapon Engraving: Air copy 653226 (runemaster-audit-3563-wind-surge regression). The Air engraving equip aura 653223 is held as a fixture (the engraving enchant cast waits for ADR 1541), the roll of its proc is forced (forced_roll 653223), a direct Elemental Burst 802202 at the dummy is the source; dummies at 4, 5 and 6 yd. Dummies at 4, 5, 6 and 7 yd: the copy strikes the primary and two additional enemies (area1, area2) and not area3 (0 before and after)."
     }
   ],
   "player_observations": [],
