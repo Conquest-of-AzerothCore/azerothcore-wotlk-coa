@@ -1,0 +1,62 @@
+/*
+ * This file is part of the AzerothCore Project. See AUTHORS file for Copyright information
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU Affero General Public License as published by the
+ * Free Software Foundation; either version 3 of the License, or (at your
+ * option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for
+ * more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#ifndef ACORE_HWID_TRAILER_H
+#define ACORE_HWID_TRAILER_H
+
+#include "Define.h"
+#include <array>
+#include <cstddef>
+#include <functional>
+#include <vector>
+
+namespace Acore::Hwid
+{
+    constexpr uint8 TrailerVersion = 1;
+    constexpr size_t MaxComponents = 8;
+    constexpr size_t HashSize = 32;
+    constexpr size_t ComponentSize = 1 + HashSize;
+    constexpr size_t PayloadHeaderSize = 3;
+    constexpr size_t TrailerFooterSize = 2 + 4;
+    constexpr size_t MaxTrailerSize = PayloadHeaderSize + MaxComponents * ComponentSize + TrailerFooterSize;
+
+    struct Component
+    {
+        uint8 kind;
+        std::array<uint8, HashSize> hash;
+    };
+
+    struct Trailer
+    {
+        uint8 version;
+        uint8 platform;
+        std::vector<Component> components;
+    };
+
+    enum class ParseResult
+    {
+        NoTrailer,
+        Ok,
+        Malformed
+    };
+
+    ParseResult ParseTrailer(uint8 const* tail, size_t tailLen, Trailer& out);
+    std::vector<uint8> EncodeTrailer(Trailer const& trailer);
+    bool IsBanned(Trailer const& trailer, std::function<bool(Component const&)> const& isBannedHash, uint32 threshold);
+}
+
+#endif
