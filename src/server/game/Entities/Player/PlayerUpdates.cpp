@@ -17,6 +17,7 @@
 
 #include "AchievementMgr.h"
 #include "AscensionAsyncSaveBridge.h"
+#include "AscensionWorldBossMap.h"
 #include "AscensionQuestMarkers.h"
 #include "BattlefieldMgr.h"
 #include "CellImpl.h"
@@ -2080,6 +2081,9 @@ void Player::UpdateAreaDependentAuras(uint32 newArea)
 
 void Player::UpdateCorpseReclaimDelay()
 {
+    if (CoAIsWorldBossMap(GetMapId()))
+        return;
+
     bool pvp = m_ExtraFlags & PLAYER_EXTRA_PVP_DEATH;
 
     if ((pvp &&

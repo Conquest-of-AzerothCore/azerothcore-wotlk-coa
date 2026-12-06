@@ -27,6 +27,7 @@
 #include "AscensionBattleResurrectionWorldStates.h"
 #include "AscensionBazaarTokenReserve.h"
 #include "AscensionDisplayPatch.h"
+#include "AscensionWorldBossMap.h"
 #include "AscensionPooledVitality.h"
 #include "AscensionCosmeticPetTokens.h"
 #include "AscensionVanityOwnership.h"
@@ -14041,6 +14042,9 @@ void Player::SetMover(Unit* target)
 
 uint32 Player::GetCorpseReclaimDelay(bool pvp) const
 {
+    if (CoAIsWorldBossMap(GetMapId()))
+        return 0;
+
     if (pvp)
     {
         if (!sWorld->getBoolConfig(CONFIG_DEATH_CORPSE_RECLAIM_DELAY_PVP))
@@ -14060,7 +14064,7 @@ int32 Player::CalculateCorpseReclaimDelay(bool load)
 {
     Corpse* corpse = GetCorpse();
 
-    if (load && !corpse)
+    if (load && (!corpse || CoAIsWorldBossMap(GetMapId())))
         return -1;
 
     bool pvp = corpse ? corpse->GetType() == CORPSE_RESURRECTABLE_PVP : m_ExtraFlags & PLAYER_EXTRA_PVP_DEATH;

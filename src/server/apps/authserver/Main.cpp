@@ -31,6 +31,7 @@
 #include "DatabaseEnv.h"
 #include "DatabaseLoader.h"
 #include "GitRevision.h"
+#include "HwidTrailer.h"
 #include "IPLocation.h"
 #include "IoContext.h"
 #include "Log.h"
@@ -164,6 +165,16 @@ int main(int argc, char** argv)
         return 0;
     }
 
+    // Without the secret, hardware IDs would be stored as the client sent them, which a database leak exposes.
+    if (sConfigMgr->GetOption<bool>("HWID.Enabled", true)
+        && !Acore::Hwid::IsUsableSecret(sConfigMgr->GetOption<std::string>("HWID.Secret", "")))
+    {
+        LOG_FATAL("server.authserver", "HWID.Enabled is set but HWID.Secret is missing or shorter than {} characters. "
+            "Set HWID.Secret in authserver.conf (for example the output of 'openssl rand -hex 32') or set HWID.Enabled = 0.",
+            Acore::Hwid::MinSecretLength);
+        return 1;
+    }
+
     // Start the listening port (acceptor) for auth connections
     int32 port = sConfigMgr->GetOption<int32>("RealmServerPort", 3724);
     if (port < 0 || port > 0xFFFF)
@@ -279,6 +290,7 @@ void BanExpiryHandler(std::weak_ptr<boost::asio::steady_timer> banExpiryCheckTim
         {
             LoginDatabase.Execute(LoginDatabase.GetPreparedStatement(LOGIN_DEL_EXPIRED_IP_BANS));
             LoginDatabase.Execute(LoginDatabase.GetPreparedStatement(LOGIN_UPD_EXPIRED_ACCOUNT_BANS));
+            LoginDatabase.Execute(LoginDatabase.GetPreparedStatement(LOGIN_UPD_EXPIRED_HWID_BANS));
 
             banExpiryCheckTimer->expires_at(Acore::Asio::SteadyTimer::GetExpirationTime(banExpiryCheckInterval));
             banExpiryCheckTimer->async_wait(std::bind(&BanExpiryHandler, banExpiryCheckTimerRef, banExpiryCheckInterval, std::placeholders::_1));

@@ -37,7 +37,6 @@
  *                                         2500 in 15 yards, throwing allies away
  *   Fierce Blow             every 8.7s    tank
  *   Capture Soul            on death      a dying player heals him for up to 75,000
- *   Berserk                 at 3 minutes
  *
  * Not in the logs, therefore not here: Azuregos' Warp (it sits in his spell
  * block but never fired).
@@ -416,12 +415,11 @@ namespace
         SPELL_VOID_BOLT             = 21066,
         SPELL_SHADOW_BOLT_VOLLEY    = 21341,
         SPELL_FIERCE_BLOW           = 975011,
-        SPELL_KAZZAK_BERSERK        = 26662,
     };
 
     enum KazzakEvents
     {
-        EK_THUNDERCLAP = 1, EK_CLEAVE, EK_MARK, EK_VOID_BOLT, EK_VOLLEY, EK_REFLECTION, EK_DOOM, EK_FIERCE, EK_BERSERK,
+        EK_THUNDERCLAP = 1, EK_CLEAVE, EK_MARK, EK_VOID_BOLT, EK_VOLLEY, EK_REFLECTION, EK_DOOM, EK_FIERCE,
         TK_SECOND, TK_DOOM,
     };
 
@@ -450,7 +448,6 @@ namespace
             events.ScheduleEvent(EK_VOLLEY, 11500ms);
             events.ScheduleEvent(EK_REFLECTION, 12s);
             events.ScheduleEvent(EK_FIERCE, 13s);
-            events.ScheduleEvent(EK_BERSERK, 3min);
             _clock.ScheduleEvent(TK_SECOND, 1s);
         }
 
@@ -463,7 +460,6 @@ namespace
                 case EK_VOID_BOLT:   DoCastVictim(SPELL_VOID_BOLT);           events.Repeat(10600ms); break;
                 case EK_VOLLEY:      DoCastAOE(SPELL_SHADOW_BOLT_VOLLEY);     events.Repeat(5100ms);  break;
                 case EK_FIERCE:      DoCastVictim(SPELL_FIERCE_BLOW);         events.Repeat(8700ms);  break;
-                case EK_BERSERK:     DoCastSelf(SPELL_KAZZAK_BERSERK, true);                          break;
                 case EK_MARK:
                     if (Unit* t = RandomNonTank())
                     {

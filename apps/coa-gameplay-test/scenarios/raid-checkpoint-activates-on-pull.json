@@ -9,7 +9,9 @@
     "Pulling an earlier boss again does not move it back. Positions are the tester's .gps screenshots: Jeklik",
     "(-12092.36, -1477.7301), Jin'do (-11589.544, -1324.3002), Mar'li (-12314.134, -1649.9927, Z 130.26, O 1.07)",
     "and the Edge of Madness (-11938.061, -1841.0674, Z 56.71, O 2.77). Leaving the raid turns the button off; coming",
-    "back turns it on again."
+    "back turns it on again.",
+    "#15064/#15070: the Jin'do checkpoint stood at Z 77.48, 0.68 yards under the floor (point_ground_gap), so a",
+    "revived player fell through the map; it now stands at Z 78.17, the floor, and the revive lands there."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -215,6 +217,14 @@
       "metric": "position_y",
       "min": -1326.3,
       "max": -1322.3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: on his floor, not 0.68 yards under it (#15064, #15070)",
+      "actor": "partner",
+      "metric": "position_z",
+      "min": 78.118,
+      "max": 78.668
     },
     {
       "action": "command",

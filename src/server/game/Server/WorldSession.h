@@ -30,6 +30,7 @@
 #include "DatabaseEnv.h"
 #include "Duration.h"
 #include "GossipDef.h"
+#include "HwidTrailer.h"
 #include "QueryHolder.h"
 #include "Packet.h"
 #include "SharedDefines.h"
@@ -438,6 +439,10 @@ public:
     bool HasAccountFlag(uint32 flag) const { return (_accountFlags & flag) != 0; }
     void UpdateAccountFlag(uint32 flag, bool remove = false);
     void ValidateAccountFlags();
+
+    // Hardware IDs this connection was checked with at realm connect; empty when none were sent or the check is off.
+    std::vector<Acore::Hwid::Component> const& GetHardwareIds() const { return _hardwareIds; }
+    void SetHardwareIds(std::vector<Acore::Hwid::Component> hardwareIds) { _hardwareIds = std::move(hardwareIds); }
 
     bool IsGMAccount() const;
     bool IsTrialAccount() const;
@@ -1373,6 +1378,7 @@ private:
     rbac::RBACData* _RBACData;
     std::string _accountName;
     uint32 _accountFlags;
+    std::vector<Acore::Hwid::Component> _hardwareIds;
     uint8 m_expansion;
     uint32 m_total_time;
 

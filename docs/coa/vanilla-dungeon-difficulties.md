@@ -123,6 +123,39 @@ another spell is in progress is retried. Ascension spell effect 174 deals a perc
 Instance doors on these maps open without a key or lockpicking. Scripted doors keep opening through their
 events. `CoA.BossProbe.Enable` (default off) logs boss spell damage before multipliers for tuning.
 
+## Dungeon modes
+
+Manastorm floors load a dungeon at its Normal spawn mode, so the spawn mode alone cannot tell them apart.
+`DungeonMode::Of` (`src/server/game/Maps/DungeonMode.h`) names the mode of a map: Manastorm for a scripted private
+instance, otherwise Normal, Heroic or Mythic from the spawn mode. Mythic+ counts as Mythic. The shared dungeon boss
+tables carry a mode mask (1 Normal, 2 Heroic, 4 Mythic, 8 Manastorm, 15 every mode), so a fix made for one mode does
+not reach the others:
+
+| Table | Column | Default | Effect |
+|---|---|---|---|
+| `coa_dungeon_boss_kit` | `modes` | 15 | the row casts only on these modes |
+| `coa_boss_leash` | `modes` | 6 | the boss resets when it leaves its area on these modes |
+| `coa_boss_leash` | `target_modes` | 0 | it also resets when its target leaves the area on these modes |
+| `coa_dungeon_spell_reach` | `modes` | 15 | the range and line-of-sight correction holds on these modes |
+| `coa_dungeon_boss_control` | `modes` | 15 | the boss's control rules hold on these modes |
+
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:db1c44744d739621d46f9cecfcd56a5234b2b6b02e7565d0e959f75258808cd5 -->
+
+`coa_dungeon_boss_control.rules` is a mask: 1 spares tanks and healers, 2 spares a player who fights the boss alone, 4
+spares every player, and 3 is both 1 and 2. A boss without a `coa_dungeon_boss_control` row spares tanks and
+healers on every mode.
+
+A spell reach row for every mode changes the spell when spells load. A row for some modes keeps the shorter maximum
+for each target type on the spell so creature AI casts from close enough everywhere. A widening row applies its
+longer range on the modes in its mask. A shortening row applies its shorter range on those modes and restores the
+original longer range on modes outside the mask. Cast checks also use the minimum and range flags for the selected
+mode. Either row applies its line of sight requirement on the modes in its mask. The `dungeon_mode` harness checks
+the mode rules.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
 ## Heroic and Mythic difficulty settings
 
 `CoA.DungeonDifficulty.Heroic.Health`, `.PhysicalDamage` and `.MagicDamage` in `coa.conf`, and the matching

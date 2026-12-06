@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "name": "Azuregos: the shrine takes the raid to his map (Normal only), he pays every player and leaves a portal back",
+  "name": "Azuregos: the shrine takes the raid to his map (Normal only), he pays every player and leaves no portal",
   "contract": [
     "The shrine of Azuregos (280139) where he stands in Azshara refuses a player on a heroic difficulty and on Normal",
     "takes the raid group's leader to his map (881), where he stands (64601, spawn 9780912). His health is 1615022 per player",
     "in his map, counted from 1 to 40, so 1615022 for one player. He drops one of his epic items for every four",
     "players, never none. Every player in his map gets 250 Runes of Ascension (375250), 100 to 150 Bazaar Tokens",
-    "(975001) and a Treasures of Azeroth chest (978059). The portal out (978071) opens where he falls and takes the",
+    "(975001) and a Treasures of Azeroth chest (978059). No exit portal opens after the kill.",
     "player back to Azshara."
   ],
   "timeout_ms": 180000,
@@ -282,25 +282,11 @@
     },
     {
       "action": "assert",
-      "label": "The portal out opens where he fell",
+      "label": "No exit portal appears after the kill",
       "actor": "raider",
       "metric": "nearby_gameobject_count",
       "entry": 978071,
-      "min": 1,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_nearby_gameobject",
-      "actor": "raider",
-      "entry": 978071
-    },
-    {
-      "action": "assert",
-      "label": "The portal takes the player back to the shrine's world",
-      "actor": "raider",
-      "metric": "map_id",
-      "equals": 1,
-      "within_ms": 8000
+      "max": 0
     }
   ]
 }

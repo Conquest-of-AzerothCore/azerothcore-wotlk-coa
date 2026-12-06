@@ -16,6 +16,7 @@
  */
 
 #include "Unit.h"
+#include "DungeonSpellReach.h"
 #include <string_view>
 #include "AbstractFollower.h"
 #include "AreaDefines.h"
@@ -13450,58 +13451,41 @@ void Unit::ApplyDiminishingAura(DiminishingGroup group, bool apply)
     }
 }
 
-float Unit::GetSpellMaxRangeForTarget(Unit const* target, SpellInfo const* spellInfo) const
+float Unit::GetSpellMaxRangeForTarget(Unit const* target, SpellInfo const* spellInfo,
+    SpellRangeEntry const* rangeOverride) const
 {
-    if (!spellInfo->RangeEntry)
-    {
-        return 0;
-    }
-
-    float bonus = IsPlayer() && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_MELEE &&
-        spellInfo->RangeEntry->Flags == SPELL_RANGE_MELEE ?
-        ToPlayer()->GetMeleeAbilityRangeBonus() : 0.0f;
-    if (spellInfo->RangeEntry->RangeMax[1] == spellInfo->RangeEntry->RangeMax[0])
-    {
-        return spellInfo->GetMaxRange() + bonus;
-    }
-
-    if (!target)
-    {
-        return spellInfo->GetMaxRange(true) + bonus;
-    }
-
-    return spellInfo->GetMaxRange(!IsHostileTo(target)) + bonus;
-}
-
-float Unit::GetSpellMinRangeForTarget(Unit const* target, SpellInfo const* spellInfo) const
-{
-    if (!spellInfo->RangeEntry)
-    {
-        return 0;
-    }
-
-    float minRange = 0.0f;
-    if (spellInfo->RangeEntry->RangeMin[1] == spellInfo->RangeEntry->RangeMin[0])
-    {
-        minRange = spellInfo->GetMinRange();
-    }
-    else
-    {
-        minRange = spellInfo->GetMinRange(!IsHostileTo(target));
-    }
-
-    if (IgnoresSpellMinRange(spellInfo))
+    SpellRangeEntry const* range = rangeOverride ? rangeOverride : spellInfo->RangeEntry;
+    if (!range)
         return 0.0f;
 
-    return minRange;
+    float bonus = IsPlayer() && spellInfo->DmgClass == SPELL_DAMAGE_CLASS_MELEE && range->Flags == SPELL_RANGE_MELEE ?
+        ToPlayer()->GetMeleeAbilityRangeBonus() : 0.0f;
+    if (range->RangeMax[0] == range->RangeMax[1])
+        return range->RangeMax[0] + bonus;
+
+    return range->RangeMax[DungeonSpellReach::RangeSlot(this, target)] + bonus;
 }
 
-bool Unit::IgnoresSpellMinRange(SpellInfo const* spellInfo) const
+float Unit::GetSpellMinRangeForTarget(Unit const* target, SpellInfo const* spellInfo,
+    SpellRangeEntry const* rangeOverride) const
+{
+    SpellRangeEntry const* range = rangeOverride ? rangeOverride : spellInfo->RangeEntry;
+    if (!range || IgnoresSpellMinRange(spellInfo, rangeOverride))
+        return 0.0f;
+
+    if (range->RangeMin[0] == range->RangeMin[1])
+        return range->RangeMin[0];
+
+    return range->RangeMin[DungeonSpellReach::RangeSlot(this, target)];
+}
+
+bool Unit::IgnoresSpellMinRange(SpellInfo const* spellInfo, SpellRangeEntry const* rangeOverride) const
 {
     if (!spellInfo)
         return false;
 
-    bool const shotRange = spellInfo->RangeEntry && spellInfo->RangeEntry->Flags == SPELL_RANGE_RANGED;
+    SpellRangeEntry const* range = rangeOverride ? rangeOverride : spellInfo->RangeEntry;
+    bool const shotRange = range && range->Flags == SPELL_RANGE_RANGED;
     for (AuraEffect const* auraEffect : GetAuraEffectsByType(SPELL_AURA_ASCENSION_IGNORE_MIN_RANGE))
     {
         switch (auraEffect->GetMiscValue())
