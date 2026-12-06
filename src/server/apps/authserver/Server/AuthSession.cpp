@@ -1163,6 +1163,9 @@ bool AuthSession::ReadHwidTrailer(uint8 const* tail, int32 tailLength)
         sConfigMgr->GetOption<bool>("HWID.Required", false));
     _hwid = std::move(evaluation.trailer);
     _hwidTailDecision = evaluation.decision;
+    if (_hwid)
+        Acore::Hwid::SealComponents(_hwid->components, sConfigMgr->GetOption<std::string>("HWID.Secret", ""));
+
     if (_hwidTailDecision != Acore::Hwid::TailDecision::Malformed)
         return true;
 

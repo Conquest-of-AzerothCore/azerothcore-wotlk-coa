@@ -175,6 +175,20 @@ StrictVersionCheck = 0
 HWID.Enabled = 1
 
 #
+#    HWID.Secret
+#        Description: Secret key of this server for hardware IDs. The authserver stores and matches
+#                     HMAC-SHA256(HWID.Secret, hardware ID from the client) only, so a copy of the auth
+#                     database does not reveal hardware IDs to someone who extracted the client's key.
+#                     Generate one with: openssl rand -hex 32
+#        Important:   At least 32 characters. With HWID.Enabled = 1 the authserver refuses to start
+#                     without it. Keep it out of the database and its backups. Changing it invalidates
+#                     every recorded hardware ID and every hardware ID ban (rows written before it was
+#                     set included). Authservers sharing one auth database need the same value.
+#        Default:     "" - (Not set)
+
+HWID.Secret = ""
+
+#
 #    HWID.Required
 #        Description: Refuse logins whose challenge carries no hardware ID trailer (outdated clients)
 #                     with the "version invalid" error. A trailer with no usable component is accepted

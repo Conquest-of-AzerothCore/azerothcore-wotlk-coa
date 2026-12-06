@@ -576,3 +576,49 @@ TEST(Hwid, SessionHashes_DecodeRejectsTruncatedAndOversized)
     EXPECT_FALSE(DecodeSessionHashes(std::vector<uint8>((MaxComponents + 1) * ComponentSize, 0x11)).has_value());
     EXPECT_TRUE(DecodeSessionHashes(std::vector<uint8>(MaxComponents * ComponentSize, 0x11)).has_value());
 }
+
+TEST(Hwid, Secret_UsableFromMinimumLength)
+{
+    EXPECT_FALSE(IsUsableSecret(""));
+    EXPECT_FALSE(IsUsableSecret(std::string(MinSecretLength - 1, 'a')));
+    EXPECT_TRUE(IsUsableSecret(std::string(MinSecretLength, 'a')));
+}
+
+TEST(Hwid, Seal_KnownAnswer)
+{
+    // HMAC-SHA256("0123456789abcdef0123456789abcdef", 0x05 || 32 x 0x11)
+    std::array<uint8, HashSize> const expected = {
+        0xcd, 0x61, 0xbe, 0x30, 0x37, 0x30, 0x1f, 0x4d, 0x44, 0xa1, 0xb0, 0x01, 0xb6, 0x41, 0x72, 0x92,
+        0x26, 0x9d, 0x75, 0x94, 0x20, 0xd7, 0x27, 0x72, 0x36, 0xb5, 0x55, 0xf9, 0x2a, 0x04, 0xa4, 0x71 };
+    std::vector<Component> components{ MakeComponent(KindPrimaryMac, 0x11) };
+
+    SealComponents(components, "0123456789abcdef0123456789abcdef");
+
+    ASSERT_EQ(components.size(), 1u);
+    EXPECT_EQ(components[0].kind, KindPrimaryMac);
+    EXPECT_EQ(components[0].hash, expected);
+}
+
+TEST(Hwid, Seal_DependsOnSecretAndKind)
+{
+    std::vector<Component> sealed{ MakeComponent(KindPrimaryMac, 0x11), MakeComponent(KindHostMac, 0x11) };
+    std::vector<Component> otherSecret = sealed;
+
+    SealComponents(sealed, std::string(MinSecretLength, 'a'));
+    SealComponents(otherSecret, std::string(MinSecretLength, 'b'));
+
+    EXPECT_NE(sealed[0].hash, MakeComponent(KindPrimaryMac, 0x11).hash);
+    EXPECT_NE(sealed[0].hash, sealed[1].hash);
+    EXPECT_NE(sealed[0].hash, otherSecret[0].hash);
+}
+
+TEST(Hwid, Seal_SameInputSameHash)
+{
+    std::vector<Component> first{ MakeComponent(KindSystemDisk, 0x33) };
+    std::vector<Component> second = first;
+
+    SealComponents(first, std::string(MinSecretLength, 'a'));
+    SealComponents(second, std::string(MinSecretLength, 'a'));
+
+    EXPECT_EQ(first[0].hash, second[0].hash);
+}
