@@ -8296,6 +8296,144 @@
       ],
       "after_at_least": 11000,
       "after_at_most": 12000
+    },
+    {
+      "spell": 653214,
+      "name": "Water Engraving (also grants nearby allies Replenishment)",
+      "kind": "metric_delta",
+      "variant": "ally_grant",
+      "label_suffix": "ally_grant",
+      "quote": "Also grants nearby allies Replenishment.",
+      "trigger_spell": 653261,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653261 Effect[1] SPELL_EFFECT_TRIGGER_SPELL 1257670 (Replenishment, aura 24 PERIODIC_ENERGIZE). One real Weapon Engraving: Water payload 653261 at the dummy with Water Engraving 653214 held by the harness (the enchant cast waits for ADR 1541) and one ally in the party 5 yd away: 1257670 reads 1 stack on the ally; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5.0
+      }
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (5% of maximum mana per 5 sec)",
+      "kind": "metric_delta",
+      "variant": "ally_amount",
+      "label_suffix": "ally_amount",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 653261,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_amount",
+      "fields": {
+        "spell": 1257670,
+        "effect": 0
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "1257670 Effect[0] aura 24 PERIODIC_ENERGIZE MiscValueB 1 (mana percent), BasePoints 4 + 1 = 5 ($s1), amplitude 5000 ms. The amount of 1257670 on the ally after one real 653261 reads 5; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5.0
+      }
+    },
+    {
+      "spell": 1257670,
+      "name": "Replenishment (lasts 15 sec)",
+      "kind": "metric_delta",
+      "variant": "ally_duration",
+      "label_suffix": "ally_duration",
+      "quote": "Replenishes $s1% of maximum mana per 5 sec for $1257669d.",
+      "trigger_spell": 653261,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 14500,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "1257670 DurationIndex 8 = 15000 ms ($1257669d). The remaining time of 1257670 on the ally 500 ms after one real 653261 is under 15000 and above 14000; 0 before.",
+      "dummy_distance": 5,
+      "cast_power": 1480,
+      "phase_auras": [
+        [
+          653214,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1
+      },
+      "ally_offsets": {
+        "ally": 5.0
+      },
+      "after_at_least": 14000,
+      "after_at_most": 15000
     }
   ],
   "player_observations": [],
