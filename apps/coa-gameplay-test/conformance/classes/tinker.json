@@ -6904,6 +6904,94 @@
         "hit_arm": true
       },
       "observe_source": "Tooltip ${$m1+0+$SP*0.171}: $m1 = 52 (803449 aura_amount e0 read at the reference level, C0 verdict ok) and 0.171 of the spell power the hit ran at (read right before the judged reading, 20000, detail spell_power), times 0.8 of the Tinker class tuning aura 887016 (known_auras): (52 + 0.171 x 20000) x 0.8 = 2777.6 per hit, one enemy, one tick 4000 ms after the Swarm sent to the caster; tolerance 1 for the integer truncation; 0.17 would read 2761.6. Spell penetration 823764 and Cruelty 705109 -100 on the caster: no resist, no critical."
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (three heals 11.4 sec after the build)",
+      "kind": "metric_delta",
+      "variant": "pulses_11400",
+      "label_suffix": "pulses_11400",
+      "quote": "and party members in the area for ${$706829m1*$<scalingbp>+$SP*0.12} every $801803t1 sec.",
+      "trigger_spell": 801801,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "caster_health": [
+        1000,
+        50000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706829,
+        "target": "caster",
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 11400,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$801803t1: 801803 Restorative Field Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 3000 ms (Spell.dbc), SPELL_ATTR5_EXTRA_INITIAL_PERIOD: heals of 706829 from the beacon (entry 50037) on the damaged caster, counted 11400 ms after the cast: 3."
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (four heals 12.6 sec after the build)",
+      "kind": "metric_delta",
+      "variant": "pulses_12600",
+      "label_suffix": "pulses_12600",
+      "quote": "and party members in the area for ${$706829m1*$<scalingbp>+$SP*0.12} every $801803t1 sec.",
+      "trigger_spell": 801801,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "caster_health": [
+        1000,
+        50000
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 706829,
+        "target": "caster",
+        "caster_entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 12600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "$801803t1: 801803 Restorative Field Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 3000 ms (Spell.dbc), SPELL_ATTR5_EXTRA_INITIAL_PERIOD: heals of 706829 from the beacon (entry 50037) on the damaged caster, counted 12600 ms after the cast: 4."
+    },
+    {
+      "spell": 801801,
+      "name": "Build: Restorative Beacon (the beacon stands 0.1 sec after the build)",
+      "kind": "metric_delta",
+      "variant": "summoned_100",
+      "label_suffix": "summoned_100",
+      "quote": "and party members in the area for ${$706829m1*$<scalingbp>+$SP*0.12} every $801803t1 sec.",
+      "trigger_spell": 801801,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1700,
+      "caster_health": [
+        1000,
+        50000
+      ],
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 50037
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 100,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Companion of pulses_11400/12600: the beacon (entry 50037) is already summoned 100 ms after the cast, so the pulse counts are read from the build."
     }
   ],
   "player_observations": [],
@@ -7445,6 +7533,15 @@
         "803449 behaviour_metric_delta swarm_amount"
       ],
       "arithmetic": "$m1 + $SP*0.171 = 803449 Effect[0] CalcValue 52 (C0 aura_amount e0 reads 52, DoEffectCalcAmount hook) plus 0.171 of spell power (TinkerCoefficients row 573054); swarm_amount reads the tick damage (52 + 0.171 x 20000) x 0.8 = 2777.6 within 1 (2777 measured, both runs) at the spell power the hit ran at, 0.8 being the class tuning aura 887016; swarm_count reads 5 of 6 enemies struck per tick (MaxAffectedTargets 5)"
+    },
+    {
+      "label": "801801 aura_amplitude_ms #2",
+      "checked_by": [
+        "801801 behaviour_metric_delta pulses_11400",
+        "801801 behaviour_metric_delta pulses_12600",
+        "801801 behaviour_metric_delta summoned_100"
+      ],
+      "arithmetic": "$801803t1 = 801803 Effect[0] EffectAmplitude 3000 ms, PERIODIC_TRIGGER_SPELL of the beacon heal 706829 (server DBC set 4e4ed9ba); the beacon stands 0.1 s after the build, three heals of 706829 on the damaged caster are counted 11.4 s after it and four 12.6 s after it, bracketing the period to (2.75, 3.15] s, inside 3.0 s +-10%"
     }
   ]
 }
