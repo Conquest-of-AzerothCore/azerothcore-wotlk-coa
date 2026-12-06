@@ -153,7 +153,6 @@
     "clause": "dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside.",
     "labels": [
       "563206 effect_value e0 #1",
-      "563206 effect_value #3",
       "563206 behaviour_metric_delta tick_damage",
       "563206 behaviour_metric_delta tick_count",
       "563206 behaviour_metric_delta target_cap"
