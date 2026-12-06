@@ -2884,6 +2884,8 @@ Options with a module:
   before any trigger cast, for a form or lasting state the trigger needs (ADR 1113, provisional)
 - [`action_buttons`](metric_delta_options/action_buttons.md): spells put on the caster's action buttons in the
   treatment phase only, for a spell that casts from the action bar (ADR 1113, provisional)
+- [`locked_item`](metric_delta_options/locked_item.md): a locked container granted, the treatment cast aimed at it
+  and the container opened before each `loot_count` read (ADR 1590, provisional)
 - [`step_out`](metric_delta_options/step_out.md): the caster stepped to one side of a range edge for a hold after the
   trigger, the layout read back, off its side unmeasured (ADR 1119, provisional)
 - [`target_order`](metric_delta_options/target_order.md): each target's plain damage and position read per cast,
