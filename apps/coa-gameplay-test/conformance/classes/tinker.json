@@ -11018,6 +11018,59 @@
     },
     {
       "kind": "metric_delta",
+      "spell": 807748,
+      "name": "Cybernetic: Stim shield capped at 10% of maximum health (a strike at ally2 is absorbed up to 1000)",
+      "variant": "shield_cap_absorb",
+      "label_suffix": "shield_cap_absorb",
+      "quote": "Up to 10% of their maximum health.",
+      "trigger_spell": 681298,
+      "gate_spell": 807748,
+      "learn": [
+        681298
+      ],
+      "setup_casts": [
+        653239
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "player_spell_power": 20000,
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 1000,
+      "tolerance": 0,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 2,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "Same setup as shield_cap: Stim Augmentation 653239 on the gun, Zap! 681298 at the ally, 20000 spell power, ally and ally2 at 5000 of 10000 health; ally2 is the Stim target that is not the Zap! target, where the 50% share of the Stim heal exceeds the 10% cap. In the treatment phase (807748 learned) a striker hits ally2 once with Light of the Naaru 41394 (1100 Holy, more than the cap) 2000 ms after the Zap! cast; ally2's absorbed amount of it (spell_absorb_total) is 0 without the talent and 1000 = 10% x 10000 with it: the shield 653283 absorbs no more than the cap (AscensionTinkerAugmentationTalents.cpp:216-226, 253).",
+      "strike": {
+        "spell": 41394,
+        "health": 5000,
+        "max_health": 10000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 2000,
+        "actors": [
+          "ally2"
+        ]
+      }
+    },
+    {
+      "kind": "metric_delta",
       "spell": 801821,
       "name": "Augmentor: ranged haste with Piercing active",
       "variant": "piercing",

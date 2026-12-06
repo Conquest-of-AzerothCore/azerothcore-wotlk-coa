@@ -2557,7 +2557,8 @@ melee-class strikes skip the miss roll (`spell_hit_bonus` 100 does not reach a m
 A `strike` may name `actors` (ADR 1592, provisional), distinct `ally_arm` allies struck instead of the caster: with
 `after_trigger_ms`, in the after phase only, each set to `health` of `max_health` right before the strikes; the before
 phase only sets their health (no `in_before`, `owned_entry`, `attack_after` or `dx`). Auto Resuscitation Device 520445
-`rescue_heal` (claim 99): ally (device) and ally2 (none) at 500 of 10000 struck by 41394, 4500 and 0.
+`rescue_heal` (claim 99): ally (device) and ally2 (none) at 500 of 10000 struck by 41394, 4500 and 0; Cybernetic
+807748 `shield_cap_absorb` (claim 435): 41394 at ally2, absorbed 0 without the talent and 1000 (the 10% cap) with it.
 A `script_hit` entry may name `strike_owned_entry`: the striker casts `strike_spell` at that owned creature in the
 treatment arm only, after the arm's casts and one `settle_ms`, while the control arm waits the same time unstruck, so
 `control_casts` may repeat the casts (Raise: Abomination 500335: the cloud fires when the Abomination is attacked).

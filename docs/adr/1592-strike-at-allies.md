@@ -33,5 +33,8 @@
 - Claim 99 gets `520445 behaviour_metric_delta rescue_heal` (prove d2, ok in both runs): the ally with the device reads
   500 + 50% x 10000 x 0.8 = 4500 (the ally is a Tinker, its own 524780 takes the 887016 -20% healing done; 524780 has
   SPELL_ATTR2_CANT_CRIT), ally2 without it dies (0), the ally carries 887016 in both readings.
+- Claim 435 gets `807748 behaviour_metric_delta shield_cap_absorb` (prove h1, ok in both runs): a 1100 Holy strike at
+  ally2, the Stim target that is not the Zap! target, is absorbed 0 without Cybernetic 807748 and exactly 1000 (10% of
+  its 10000 maximum health) with it.
 - Strikes without `actors` generate unchanged; finished classes regenerate byte-identical.
 - Tests: `test_behaviours.py` (`AllyStrikeTests`).
