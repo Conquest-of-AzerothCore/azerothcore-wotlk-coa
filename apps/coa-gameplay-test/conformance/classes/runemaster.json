@@ -20083,7 +20083,7 @@
     },
     {
       "spell": 803785,
-      "name": "Runic Tattoos: Water (Primordial Blast restores 5% of maximum mana with Frost Glyph)",
+      "name": "Runic Tattoos: Water (Primordial Blast restores 5% of maximum mana, with or without Frost Glyph)",
       "kind": "metric_delta",
       "variant": "pb_mana",
       "label_suffix": "pb_mana",
@@ -20096,14 +20096,13 @@
       "fields": {
         "power": 0
       },
-      "before_expected": 732,
+      "before_expected": 863,
       "expected": 863,
       "tolerance": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "803785 Description: $?s500309[While active, Primordial Blast restores $504679s1% of your maximum mana on cast.]; 504679 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 4 + DieSides 1 = 5 ($504679s1). The caster stands at 1000 mana (cast_power), Runic Tattoos: Water 803785 is held, regeneration is disabled, and one real Primordial Blast 502827 (level-60 rank) is cast at the dummy before and after learning Frost Glyph 500309 for real. The maximum mana of the reference player reads 2625 in the p30 run, so 5% = 131 (max 2625). The cost of the cast is the same in both arms (ManaCost 10 + 22% of the 1480 create mana, x0.8 with 803785 e1 -20%: 268); the read is the mana left after the cast: 1000-268 = 732 without the talent, plus 131 with it. F-12 (merged): the gate is Frost Glyph 500309 learned between the phases; Runic Tattoos: Water 803785 is set by the harness in both phases; 984954 keeps spell crits off.",
-      "expected_gain": 131,
+      "observe_source": "803785 Description: $?s500309[While active, Primordial Blast restores $504679s1% of your maximum mana on cast.]; 504679 Effect[0] SPELL_EFFECT_ENERGIZE_PCT BasePoints 4 + DieSides 1 = 5 ($504679s1). The caster stands at 1000 mana (cast_power), Runic Tattoos: Water 803785 is held, regeneration is disabled, and one real Primordial Blast 502827 (level-60 rank) is cast at the dummy before and after learning Frost Glyph 500309 for real. The maximum mana of the reference player reads 2625 in the p30 run, so 5% = 131 (max 2625). The cost of the cast is the same in both arms (ManaCost 10 + 22% of the 1480 create mana, x0.8 with 803785 e1 -20%: 268); the read is the mana left after the cast: 1000-268 = 732 plus the 131 restore. Frost Glyph 500309 is learned between the phases; Runic Tattoos: Water 803785 is set by the harness in both phases; 984954 keeps spell crits off. Lane F F-20 (3f28d3dbdc, owner Q-c1 ruling, mentor M-11): the energize 504679 no longer depends on Frost Glyph 500309, so both phases read 1000-268+131 = 863 (exact, tolerance 0); the 5% restore is judged on the absolute mana left, which a missing restore (732) or a wrong amount cannot match. The without-tattoo control (665) is the repo scenario runemaster-water-tattoo-primordial-blast-mana.",
       "disable_regeneration": true,
       "cast_power": 1000,
       "phase_auras": [
@@ -20261,7 +20260,7 @@
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "653263 (Spell.dbc): Effect[1] aura 4 DUMMY, BasePoints 29 + 1 = 30 ($653263s2), the mark lasts 5000 ms (SpellDuration 28); aura_ascension_runemaster_arcane_engraving_mark (AscensionRunemasterTalentProcs.cpp:440-478) adds each effective heal the marked unit receives and on natural expiry casts 712493 for 30% of the store. M-10-2 design (p86 diag: an enemy player has 2258 maximum health; 502827 Elemental Burst at 5000 spell power did 1459 to it): an enemy player (race 2, PvP) is hit by one real Elemental Burst 502827 at 6200 spell power (about 1684 after the 0.75 x 0.5 PvP factors, so the deficit exceeds the heal and the hit does not kill) with 653267 held and its roll forced (forced_roll): the direct hit procs the payload 653263 and its mark lands on the enemy. At 3500 ms the enemy player itself casts Gift of Life 23783 (a CMSG cast, not triggered; BasePoints 1499 + 1 = 1500, TargetA self), a full 1500 effective heal inside the 5000 ms of the mark; the damage of 712493 on the enemy is read 6500 ms after that, well after the natural expiry: 30% of 1500 = 450, none without a heal. 823764 and 984954 on the caster.",
+      "observe_source": "653263 (Spell.dbc): Effect[1] aura 4 DUMMY, BasePoints 29 + 1 = 30 ($653263s2), the mark lasts 5000 ms (SpellDuration 28); aura_ascension_runemaster_arcane_engraving_mark (AscensionRunemasterTalentProcs.cpp:440-478) adds each effective heal the marked unit receives and on natural expiry casts 712493 for 30% of the store. M-10-2 design (p86 diag: an enemy player has 2258 maximum health; 502827 Elemental Burst at 5000 spell power did 1459 to it): an enemy player (race 2, PvP) is hit by one real Elemental Burst 502827 at 4500 spell power (the hit and the payload 653263, which carries a spell power term since F-14b, leave the enemy player alive with a deficit above the 1500 heal; 6200 spell power killed it) with 653267 held and its roll forced (forced_roll): the direct hit procs the payload 653263 and its mark lands on the enemy. At 3500 ms the enemy player itself casts Gift of Life 23783 (a CMSG cast, not triggered; BasePoints 1499 + 1 = 1500, TargetA self), a full 1500 effective heal inside the 5000 ms of the mark; the damage of 712493 on the enemy is read 6500 ms after that, well after the natural expiry: 30% of 1500 = 450, none without a heal. 823764 and 984954 on the caster.",
       "after_at_least": 450,
       "after_at_most": 450,
       "phase_auras": [
@@ -20297,7 +20296,7 @@
         "talent": 653267,
         "forced_percent": 1000
       },
-      "player_spell_power": 6200
+      "player_spell_power": 4500
     },
     {
       "spell": 653267,
@@ -20321,7 +20320,7 @@
       "wait_ms": 3500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "653263 (Spell.dbc): Effect[1] aura 4 DUMMY, BasePoints 29 + 1 = 30 ($653263s2), the mark lasts 5000 ms (SpellDuration 28); aura_ascension_runemaster_arcane_engraving_mark (AscensionRunemasterTalentProcs.cpp:440-478) adds each effective heal the marked unit receives and on natural expiry casts 712493 for 30% of the store. M-10-2 design (p86 diag: an enemy player has 2258 maximum health; 502827 Elemental Burst at 5000 spell power did 1459 to it): an enemy player (race 2, PvP) is hit by one real Elemental Burst 502827 at 6200 spell power (about 1684 after the 0.75 x 0.5 PvP factors, so the deficit exceeds the heal and the hit does not kill) with 653267 held and its roll forced (forced_roll): the direct hit procs the payload 653263 and its mark lands on the enemy. At 3500 ms the enemy player itself casts Gift of Life 23783 (a CMSG cast, not triggered; BasePoints 1499 + 1 = 1500, TargetA self), a full 1500 effective heal inside the 5000 ms of the mark; the damage of 712493 on the enemy is read 6500 ms after that, well after the natural expiry: 30% of 1500 = 450, none without a heal. 823764 and 984954 on the caster.",
+      "observe_source": "653263 (Spell.dbc): Effect[1] aura 4 DUMMY, BasePoints 29 + 1 = 30 ($653263s2), the mark lasts 5000 ms (SpellDuration 28); aura_ascension_runemaster_arcane_engraving_mark (AscensionRunemasterTalentProcs.cpp:440-478) adds each effective heal the marked unit receives and on natural expiry casts 712493 for 30% of the store. M-10-2 design (p86 diag: an enemy player has 2258 maximum health; 502827 Elemental Burst at 5000 spell power did 1459 to it): an enemy player (race 2, PvP) is hit by one real Elemental Burst 502827 at 4500 spell power (the hit and the payload 653263, which carries a spell power term since F-14b, leave the enemy player alive with a deficit above the 1500 heal; 6200 spell power killed it) with 653267 held and its roll forced (forced_roll): the direct hit procs the payload 653263 and its mark lands on the enemy. At 3500 ms the enemy player itself casts Gift of Life 23783 (a CMSG cast, not triggered; BasePoints 1499 + 1 = 1500, TargetA self), a full 1500 effective heal inside the 5000 ms of the mark; the damage of 712493 on the enemy is read 6500 ms after that, well after the natural expiry: 30% of 1500 = 450, none without a heal. 823764 and 984954 on the caster.",
       "after_at_least": 450,
       "after_at_most": 450,
       "phase_auras": [
@@ -20357,7 +20356,7 @@
         "talent": 653267,
         "forced_percent": 1000
       },
-      "player_spell_power": 6200
+      "player_spell_power": 4500
     },
     {
       "spell": 707717,
