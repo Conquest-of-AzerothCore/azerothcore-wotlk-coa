@@ -20514,6 +20514,1195 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "503535 StackAmount 4 ($503535u), DurationIndex 8 = 15000 ms: Vulnerable 213 (aura 197, +9999% attacker crit chance, infinite) is set on the dummy by the caster, so each Sentry Shot of the turret (50046, 500239; one every 2 s after a Scrap Shot) is a critical hit and the DeviceEvent casts 503535 on the caster; six shots in 14 s (N+1 >= 5 applications) leave 4 stacks, and 0 in the control phase that has the turret but casts no Scrap Shot (no shots)."
+    },
+    {
+      "spell": 801384,
+      "name": "Build: Mechsuit (damage dealt +10% in the suit, Rocket Launcher hit)",
+      "kind": "hit_ratio",
+      "variant": "suit_damage",
+      "label_suffix": "suit_damage",
+      "quote": "increasing damage dealt by $801385s3%,",
+      "expected": 1.1,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "learn": [
+          92141
+        ]
+      },
+      "critical": false,
+      "trials": 37,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "801385 Mechsuit Effect[2] aura 79 SPELL_AURA_MOD_DAMAGE_PERCENT_DONE MiscValue 127 (all schools) BasePoints 9 + 1 = 10% ($801385s3, C0 read 92141 effect_value 801385e2). Rocket Launcher 500235 hit 500220 (Fire, DmgClass 3) is cast at the dummy with spell penetration 823764 in both arms; the treatment arm holds the Mechsuit 801384 and Scrap 801816 at 100 (the 500 ms Refresh then applies the helper 801385, AscensionTinker.cpp:352-355), the control arm has no suit.",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ]
+    },
+    {
+      "spell": 503568,
+      "name": "Augmechtation (Mechsuit damage +20% with the talent: +10% base and +10% additional)",
+      "kind": "hit_ratio",
+      "variant": "suit_additional",
+      "label_suffix": "suit_additional",
+      "quote": "Your Mechsuit now increases your damage by an additional $s2% while active.",
+      "expected": 1.2,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "learn": [
+          92141,
+          503568
+        ]
+      },
+      "critical": false,
+      "trials": 37,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "503568 Augmechtation Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 23 (SPELLMOD_EFFECT3) BasePoints 9 + 1 = +10 ($s2), class mask word 5 (SpellFamilyFlags[2]) 131072 = Mechsuit 801385 whose Effect[2] is the +10% damage done: with the talent the suit value is 20%. Rocket Launcher hit 500220 at the dummy with spell penetration 823764; control no suit and no talent, treatment the suit (801384, Scrap 100) with 503568 learned: 1.20 against 1.10 for the suit alone (claim 9).",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ]
+    },
+    {
+      "spell": 520809,
+      "name": "Turbo Guns (Mechsuit: Combustion damage +20%)",
+      "kind": "hit_ratio",
+      "variant": "combustion_damage",
+      "label_suffix": "combustion_damage",
+      "quote": "and its damage is increased by $s3%.",
+      "expected": 1.2,
+      "observe_spell": 801388,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "learn": [
+          520809
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "520809 Turbo Guns Effect[2] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 19 + 1 = 20% ($s3), class mask word 5 (SpellFamilyFlags[2]) 16384 = Combustion 801388 (SpellFamilyFlags[2] 16384) and Mechsuit: Combustion 801387; the Combustion hit 801388 at the dummy inside the suit (801384 and Scrap 100) with spell penetration 823764 in both arms; the treatment learns 520809.",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 801387,
+      "cast_wait_ms": 2500,
+      "learn": [
+        801387
+      ],
+      "dummy_distance": 10
+    },
+    {
+      "spell": 504521,
+      "name": "Flame Jets (Living Flame: +10% damage taken from Mechsuit: Combustion)",
+      "kind": "hit_ratio",
+      "variant": "flame_jets_taken",
+      "label_suffix": "flame_jets_taken",
+      "quote": "and increases the damage the target takes from your Mechsuit: Combustion by $s2% for $504521d,",
+      "expected": 1.1,
+      "observe_spell": 801388,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            801816,
+            100
+          ],
+          [
+            801384,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            504521,
+            1,
+            10
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 40,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "504521 Living Flame Effect[1] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 9 + 1 = 10% ($s2), class mask word 5 (SpellFamilyFlags[2]) 16384 = Combustion 801388; the treatment sets the aura on the dummy, cast by the caster, with that effect at 10 (one stack) before every Combustion cast; the control has none.",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 801387,
+      "cast_wait_ms": 2500,
+      "learn": [
+        801387
+      ],
+      "dummy_distance": 10
+    },
+    {
+      "spell": 681307,
+      "name": "Blazewrought Titan (Blazewrought Sunder: Fire damage dealt to the target +2% per stack, one stack)",
+      "kind": "hit_ratio",
+      "variant": "sunder_fire",
+      "label_suffix": "sunder_fire",
+      "quote": "Increases your Fire and Nature Damage dealt to this target by $s1% for $d,",
+      "expected": 1.02,
+      "observe_spell": 500220,
+      "cast_power": 1740,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "target_aura_amounts": [
+          [
+            681307,
+            0,
+            2
+          ]
+        ]
+      },
+      "critical": false,
+      "trials": 37,
+      "parts": 2,
+      "void_on_cast_failure": true,
+      "expected_source": "681307 Blazewrought Sunder Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER MiscValue 12 (Fire 4 + Nature 8) BasePoints 1 + 1 = 2% ($s1), StackAmount 5; the treatment sets one stack on the dummy, cast by the caster, with that effect at 2 before every Rocket Launcher 500235 hit 500220 (Fire); the control has none; spell penetration 823764 on the caster in both arms.",
+      "fixture": {
+        "ranged_attack_power": 20000,
+        "spell_power": 20000
+      },
+      "cast_spell": 500235,
+      "cast_wait_ms": 2500,
+      "learn": [
+        500235
+      ],
+      "band_points": 0.5
+    },
+    {
+      "spell": 681001,
+      "name": "Blazewrought Titan (all damage taken -10% inside the Mechsuit)",
+      "kind": "taken_hit",
+      "variant": "suit_taken",
+      "label_suffix": "suit_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "While inside your Mechsuit, all damage taken is reduced by $s1% and dealing damage with Living Flame now grants a stack of Blazewrought Titan.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ],
+            [
+              801816,
+              100
+            ],
+            [
+              801384,
+              1
+            ]
+          ],
+          "learn": [
+            92141
+          ],
+          "opening_settle_ms": 1500,
+          "opening_casts": [
+            [
+              801384,
+              "caster"
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ],
+            [
+              801816,
+              100
+            ],
+            [
+              801384,
+              1
+            ]
+          ],
+          "learn": [
+            92141,
+            681001
+          ],
+          "opening_settle_ms": 1500,
+          "opening_casts": [
+            [
+              801384,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "observe_source": "681001 Blazewrought Titan Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT2 BasePoints -11 + 1 = -10 ($s1 = 10) on the Mechsuit helper 801385 Effect[1] (MOD_DAMAGE_PERCENT_TAKEN, MiscValue 127); the Tinker script sets that amount while the suit is on (AscensionTinker.cpp:355, an observation). Light of the Naaru 41394 (1100 exact Holy, DmgClass magic) strikes the caster inside the suit (801384 and Scrap 100) without and with 681001: 1100 against 990."
+    },
+    {
+      "spell": 806224,
+      "name": "Kinetic Shield (damage taken -40%)",
+      "kind": "taken_hit",
+      "variant": "shield_taken",
+      "label_suffix": "shield_taken",
+      "judge": "damage_ratio",
+      "expected": 0.6,
+      "quote": "reducing damage taken by $s1% and making them immune to stun effects.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            806224
+          ],
+          "opening_casts": [
+            [
+              806224,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        }
+      ],
+      "observe_source": "806224 Kinetic Shield Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 127 BasePoints -41 + 1 = -40 ($s1 = 40), cast on the caster itself (TARGET_UNIT_TARGET_ALLY): Light of the Naaru 41394 (1100 exact Holy) strikes the caster without and with the shield: 1100 against 660.",
+      "cast_power": 1740
+    },
+    {
+      "spell": 705827,
+      "name": "Mechanosoldier (Kinetic Shield reduces damage by 10 more points: 40% to 50%)",
+      "kind": "taken_hit",
+      "variant": "shield_more",
+      "label_suffix": "shield_more",
+      "judge": "damage_ratio",
+      "expected": 0.8333333,
+      "quote": "Increases the damage reduced by Kinetic Shield by $s1%",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            806224
+          ],
+          "opening_casts": [
+            [
+              806224,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            806224,
+            705827
+          ],
+          "opening_casts": [
+            [
+              806224,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        }
+      ],
+      "observe_source": "705827 Mechanosoldier Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT1 MiscValue 3 BasePoints -11 + 1 = -10 ($s1 = 10), class mask word 5 (SpellFamilyFlags[2]) 1024 = Kinetic Shield 806224 whose Effect[0] is -40%: with the talent the shield reduces damage taken by 50%. Both arms cast the real Kinetic Shield on the caster, the treatment learns 705827 first: 660 against 550, 0.8333.",
+      "cast_power": 1740
+    },
+    {
+      "spell": 653130,
+      "name": "Aether Augmentation (Magic damage taken -10%)",
+      "kind": "taken_hit",
+      "variant": "aether_taken",
+      "label_suffix": "aether_taken",
+      "judge": "damage_ratio",
+      "expected": 0.9,
+      "quote": "and reduces your Magic damage taken by $653275s1%.",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            653130
+          ],
+          "opening_casts": [
+            [
+              653130,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 1500
+        }
+      ],
+      "observe_source": "653275 Aether Augmentation Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (all schools but Physical) BasePoints -11 + 1 = -10 ($653275s1 = 10), linked to the augmentation passive 653232 (spell_linked_spell type 2, rev_20260907_20_tinker_augmentations.sql:41-43): a real cast of 653130 puts the augmentation on the gun; Light of the Naaru 41394 (1100 exact Holy) strikes the caster: 1100 against 990.",
+      "cast_power": 1740
+    },
+    {
+      "spell": 541493,
+      "name": "Arcane Bionics (spell damage taken -3%)",
+      "kind": "taken_hit",
+      "variant": "arcane_taken",
+      "label_suffix": "arcane_taken",
+      "judge": "damage_ratio",
+      "expected": 0.97,
+      "quote": "Augment a party member with the essence of arcane, decreasing damage taken from spells by up to $s1%",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            541493
+          ],
+          "opening_casts": [
+            [
+              541493,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        }
+      ],
+      "observe_source": "541493 Arcane Bionics Effect[0] aura 87 SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (all schools but Physical) BasePoints -4 + 1 = -3 ($s1 = 3, C0 read 541493 effect_value e0 #0); cast on the caster itself (TARGET_UNIT_TARGET_PARTY): Light of the Naaru 41394 (1100 exact Holy) strikes the caster without and with the aura: 1100 against 1067.",
+      "cast_power": 1740
+    },
+    {
+      "spell": 541493,
+      "name": "Arcane Bionics (healing received -3%)",
+      "kind": "hit_ratio",
+      "variant": "arcane_healing",
+      "label_suffix": "arcane_healing",
+      "quote": "and healing spells by up to $s2%.",
+      "expected": 0.97,
+      "observe_spell": 574152,
+      "cast_power": 1700,
+      "control": {},
+      "treatment": {
+        "learn": [
+          541493
+        ],
+        "casts": [
+          {
+            "spell": 541493,
+            "target": "caster",
+            "power": 1740
+          }
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "541493 Arcane Bionics Effect[1] aura 118 SPELL_AURA_MOD_HEALING_PCT MiscValue 126 BasePoints -4 + 1 = -3 ($s2 = 3, C0 read 541493 effect_value e1 #1): a non-critical Repair Shot 574152 self-heal of the caster at 50% health without and with a real Arcane Bionics 541493 cast on the caster.",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "caster",
+      "target_health_pct": 50,
+      "learn": [
+        574152
+      ]
+    },
+    {
+      "spell": 705811,
+      "name": "Cybernetic Revivification (nearby ally healing +6%)",
+      "kind": "hit_ratio",
+      "variant": "ally_healing",
+      "label_suffix": "ally_healing",
+      "quote": "All nearby allies receive $s1% more healing.",
+      "expected": 1.06,
+      "observe_spell": 574152,
+      "cast_power": 1700,
+      "control": {},
+      "treatment": {
+        "learn": [
+          705811
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "705811 Cybernetic Revivification Effect[0] aura 118 SPELL_AURA_MOD_HEALING_PCT MiscValue 127, SPELL_EFFECT_APPLY_AREA_AURA_RAID BasePoints 5 + 1 = +6% ($s1, C0 read 705811 effect_value e0 #0): a non-critical Repair Shot 574152 heal of the ally 5 yd from the caster at 50% health without and with 705811 learned (spell_group 2113011 only matters with another member, see the no_stack entry).",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5
+    },
+    {
+      "spell": 807498,
+      "name": "Over-Repaired (Repair Shot healing +15%)",
+      "kind": "hit_ratio",
+      "variant": "repair_shot",
+      "label_suffix": "repair_shot",
+      "quote": "Increases the healing done by Repair Shot by $s1%.",
+      "expected": 1.15,
+      "observe_spell": 574152,
+      "cast_power": 1700,
+      "control": {},
+      "treatment": {
+        "learn": [
+          807498
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "807498 Over-Repaired Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = +15% ($s1), class mask word 0 32768 (Repair Shot 574152 SpellFamilyFlags[0] 32768): a non-critical Repair Shot heal of the ally without and with 807498 learned.",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "learn": [
+        574152
+      ]
+    },
+    {
+      "spell": 807897,
+      "name": "Over-Repaired (Repair Shot healing +30%)",
+      "kind": "hit_ratio",
+      "variant": "repair_shot",
+      "label_suffix": "repair_shot",
+      "quote": "Increases the healing done by Repair Shot by $s1%.",
+      "expected": 1.3,
+      "observe_spell": 574152,
+      "cast_power": 1700,
+      "control": {},
+      "treatment": {
+        "learn": [
+          807897
+        ]
+      },
+      "critical": false,
+      "trials": 20,
+      "void_on_cast_failure": true,
+      "expected_source": "807897 Over-Repaired Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 29 + 1 = +30% ($s1), class mask word 0 32768 (Repair Shot 574152 SpellFamilyFlags[0] 32768): a non-critical Repair Shot heal of the ally without and with 807897 learned.",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "learn": [
+        574152
+      ]
+    },
+    {
+      "spell": 504521,
+      "name": "Flame Jets (Living Flame lasts 4.5 sec)",
+      "kind": "metric_delta",
+      "variant": "flame_lasts",
+      "label_suffix": "flame_lasts",
+      "quote": "and increases the damage the target takes from your Mechsuit: Combustion by $s2% for $504521d,",
+      "trigger_spell": 547209,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 504521
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4050,
+      "expire_ms": 500,
+      "expiry_wait_ms": 900,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          3960,
+          4410
+        ],
+        "expired": [
+          4860,
+          5310
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "504521 DurationIndex 555 = 4500 ms (SpellDuration.dbc, $504521d): the aura set on the dummy by the caster is present when read 3960..4410 ms after the phase start and gone 4860..5310 ms after it; uncast control 0.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "learn": [
+        547209
+      ],
+      "after_trigger_auras": [
+        [
+          504521,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 681307,
+      "name": "Blazewrought Titan (Blazewrought Sunder lasts 4 sec)",
+      "kind": "metric_delta",
+      "variant": "sunder_lasts",
+      "label_suffix": "sunder_lasts",
+      "quote": "Increases your Fire and Nature Damage dealt to this target by $s1% for $d,",
+      "trigger_spell": 547209,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 681307
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3600,
+      "expire_ms": 500,
+      "expiry_wait_ms": 800,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          3520,
+          3920
+        ],
+        "expired": [
+          4320,
+          4720
+        ]
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "681307 DurationIndex 35 = 4000 ms (SpellDuration.dbc, $d of 681307): the aura set on the dummy by the caster is present when read 3520..3920 ms after the phase start and gone 4320..4720 ms after it; uncast control 0.",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "learn": [
+        547209
+      ],
+      "after_trigger_auras": [
+        [
+          681307,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
+    },
+    {
+      "spell": 653239,
+      "name": "Stim Augmentation (the Stim heal on the primary target is 20% of the heal)",
+      "kind": "metric_delta",
+      "variant": "stim_share",
+      "label_suffix": "stim_share",
+      "quote": "causing your direct healing abilities to heal up to $?s705780[5][3] nearby allies for an additional $653240s1% of the amount healed.",
+      "before_expected": 0,
+      "expected": 0.2,
+      "tolerance": 0.01,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653240 Stim Augmentation Effect[0] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT BasePoints 19 + 1 = 20% ($653240s1; AscensionTinkerAugmentations.cpp:385-391 casts 653241 with 20% of the heal): Zap! 681298 at a damaged ally with a real Stim Augmentation 653239 put on the gun in the treatment phase only; reads the Stim heal 653241 on the ally over the Zap! heal 681298 on the ally, phase by phase (phase_since), crits off (16255 -100%).",
+      "phase_since": true,
+      "trigger_spell": 681298,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "wait_ms": 2500,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "player_spell_power": 2000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "gate_spell": 653239,
+      "setup_casts": [
+        653239
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 1700,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 653241,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 681298,
+          "target": "ally"
+        }
+      }
+    },
+    {
+      "spell": 808009,
+      "name": "Stim Shots (the Stim heal rises from 20% to 30% of the heal)",
+      "kind": "metric_delta",
+      "variant": "stim_shots",
+      "label_suffix": "stim_shots",
+      "quote": "Your Stim Augmentation now heals for an additional $s1% of the amount healed.",
+      "before_expected": 0.2,
+      "expected": 0.3,
+      "tolerance": 0.01,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "808009 Stim Shots Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_EFFECT1 MiscValue 3 BasePoints 9 + 1 = +10 ($s1), class mask word 5 (SpellFamilyFlags[2]) 67108864 = Stim Augmentation 653240 whose Effect[0] is 20%: with the talent the Stim heal is 30% of the heal. Zap! 681298 at a damaged ally with the Stim Augmentation on the gun in both phases, 808009 learned between them; reads the Stim heal 653241 on the ally over the Zap! heal on the ally, phase by phase.",
+      "phase_since": true,
+      "trigger_spell": 681298,
+      "learn": [
+        681298
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "wait_ms": 2500,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "player_spell_power": 2000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "gate_spell": 808009,
+      "setup_casts": [
+        653239
+      ],
+      "setup_wait_ms": 1700,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 653241,
+        "target": "ally"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 681298,
+          "target": "ally"
+        }
+      }
+    },
+    {
+      "spell": 807748,
+      "name": "Cybernetic Shield (the shield absorbs 50% of the effective Stim heal)",
+      "kind": "metric_delta",
+      "variant": "shield_share",
+      "label_suffix": "shield_share",
+      "quote": "Effective healing done by Stim Augmentation now applies a shield to the target equal to $s1% of the healing done.",
+      "before_expected": 0,
+      "expected": 0.5,
+      "tolerance": 0.01,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807748 Cybernetic Shield Effect[0] aura 4 SPELL_AURA_DUMMY BasePoints 49 + 1 = 50% ($s1): AscensionTinkerAugmentationTalents.cpp:216-226 casts the absorb 653283 with that share of the effective Stim heal on the heal target, capped at 10% of its maximum health (the cap is the shield_cap entry; this one stays below it). Zap! 681298 at the caster itself (damaged to 5000 of 100000 health) with the Stim Augmentation on the gun in both phases, 807748 learned between them; in the treatment phase the striker hits the caster once with Light of the Naaru 41394 (1100 Holy, larger than the shield) 1000 ms later and the absorbed amount (spell_absorb_total of 41394 on the caster) is read over the effective Stim heal 653241 on the caster, phase by phase.",
+      "phase_since": true,
+      "trigger_spell": 681298,
+      "learn": [
+        681298
+      ],
+      "target": "caster",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "wait_ms": 2500,
+      "caster_health": [
+        5000,
+        100000
+      ],
+      "disable_regeneration": true,
+      "player_spell_power": 2000,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "gate_spell": 807748,
+      "setup_casts": [
+        653239
+      ],
+      "setup_wait_ms": 1700,
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 1000,
+        "count": 1,
+        "wait_ms": 300
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_effective_heal_total",
+        "fields": {
+          "spell": 653241,
+          "target": "caster"
+        }
+      }
+    },
+    {
+      "spell": 681306,
+      "name": "Blazewrought Titan (infusion deals 30% of the damage dealt as Fire damage)",
+      "kind": "metric_delta",
+      "variant": "infusion_share",
+      "label_suffix": "infusion_share",
+      "quote": "your damaging abilties become infused with fire dealing an additional $681311s2% of the damage dealt instantly as Fire Damage and sundering your target and an additional nearby enemy.",
+      "before_expected": 0,
+      "expected": 0.3,
+      "tolerance": 0.015,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "681311 Blazewrought Titan Effect[1] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT BasePoints 29 + 1 = 30% ($681311s2; AscensionTinkerEvents.cpp:207-208 copies the damage into 681308): the infusion aura 681311 is set on the caster in the treatment phase only; a Rocket Launcher 500235 hit 500220 at the dummy with spell penetration 823764 and crits off; reads the copy 681308 over the hit 500220 on the dummy, phase by phase.",
+      "phase_since": true,
+      "trigger_spell": 500235,
+      "learn": [
+        500235
+      ],
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_power": 1740,
+      "measure_actor": "caster",
+      "wait_ms": 3500,
+      "after_auras": [
+        [
+          681311,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 2000,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 681308,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 500220,
+          "target": "dummy"
+        }
+      }
+    },
+    {
+      "spell": 805305,
+      "name": "Combat Symbiosis (the heal is 15% of the damage dealt by the holder)",
+      "kind": "metric_delta",
+      "variant": "symbiosis_heal",
+      "label_suffix": "symbiosis_heal",
+      "quote": "and causing damage dealt by them to heal nearby allies for $s3% of the value.",
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.0075,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "805305 Combat Symbiosis Effect[2] aura 354 SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT BasePoints 14 + 1 = 15% ($s3; AscensionTinkerCombatSymbiosis.cpp:96-108 casts the helper 807170 with that share of the damage on the aura holder). A cast of 805305 on the caster itself is refused (SPELL_FAILED_BAD_TARGETS, TARGET_UNIT_TARGET_ALLY), so the caster holds the aura set by the harness in the treatment phase only (a fixture, the claim is the heal); both phases hit the dummy with Scrap Shot 500549; reads the helper heal 807170 over the Scrap Shot damage 500549 on the dummy, phase by phase (0 in the control phase).",
+      "phase_since": true,
+      "trigger_spell": 500549,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "dummy_distance": 20,
+      "learn": [
+        500549
+      ],
+      "after_auras": [
+        [
+          805305,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "player_spell_power": 2000,
+      "player_ranged_attack_power": 20000,
+      "wait_ms": 3500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 807170
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 500549,
+          "target": "dummy"
+        }
+      }
+    },
+    {
+      "spell": 506819,
+      "name": "Enhanced Procedures (Med Pack healing +75% per tick)",
+      "kind": "hit_ratio",
+      "variant": "med_pack",
+      "label_suffix": "med_pack",
+      "quote": "and it's healing by $s2%.",
+      "expected": 1.75,
+      "observe_spell": 502536,
+      "cast_power": 1700,
+      "control": {},
+      "treatment": {
+        "learn": [
+          506819
+        ]
+      },
+      "critical": false,
+      "trials": 18,
+      "void_on_cast_failure": true,
+      "expected_source": "506819 Enhanced Procedures Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER SPELLMOD_DOT (MiscValue 22) BasePoints 74 + 1 = +75% ($s2), class mask word 5 (SpellFamilyFlags[2]) 32768 = Med Pack 502536 Effect[0] SPELL_AURA_PERIODIC_HEAL: the mean heal per tick (spell_heal_total over spell_heal_count of 502536) of a real Med Pack cast at the ally at 50% health, without and with 506819 learned (Effect[0] also doubles the duration, so a treatment cast ticks 12 times against 6).",
+      "fixture": {
+        "spell_power": 20000
+      },
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "learn": [
+        502536
+      ],
+      "cast_wait_ms": 13000
+    },
+    {
+      "spell": 510176,
+      "name": "Strength Bionics (spell damage taken +75 on a strike with a coefficient of 1)",
+      "kind": "taken_hit",
+      "variant": "strength_taken",
+      "label_suffix": "strength_taken",
+      "judge": "damage_ratio",
+      "expected": 1.0681818181818181,
+      "quote": "Amplifies magic used against the targeted party member, increasing damage taken from spells by up to $s1",
+      "strike_spell": 41394,
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "trials": 5,
+      "settle_ms": 200,
+      "arms": [
+        {
+          "name": "control",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              33143,
+              1
+            ]
+          ],
+          "learn": [
+            510176
+          ],
+          "opening_casts": [
+            [
+              510176,
+              "caster"
+            ]
+          ],
+          "opening_settle_ms": 500
+        }
+      ],
+      "observe_source": "510176 Strength Bionics Effect[0] SPELL_AURA_MOD_DAMAGE_TAKEN (flat amount, MiscValue 126) BasePoints 74 + 1 = 75 ($s1 = 75, \"by up to\"): Unit::SpellDamageBonusTaken adds the benefit scaled by the strike coefficient and the level factor (Unit.cpp:10296-10315); Light of the Naaru 41394 (1100 exact Holy) carries no coefficient loss, a probe measured 1175 against 1100 (+75, the full benefit, the \"up to\" maximum). The caster takes the strike without and with a real Strength Bionics 510176 cast on itself (TARGET_UNIT_TARGET_PARTY); the healing half (claim 92) is a question: the benefit of a heal measured above 80 (questions.md).",
+      "cast_power": 1740,
+      "band_points": 1.0
     }
   ],
   "player_observations": [],
