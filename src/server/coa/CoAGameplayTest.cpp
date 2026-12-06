@@ -7318,7 +7318,8 @@ private:
             return player->GetUInt32Value(PLAYER_VISIBLE_ITEM_1_ENTRYID + slot * 2);
         }
         if (metric == "item_random_property" || metric == "item_suffix_factor" || metric == "item_enchantment" ||
-            metric == "item_guid" || metric == "item_soulbound" || metric == "item_duration")
+            metric == "item_enchantment_duration" || metric == "item_guid" || metric == "item_soulbound" ||
+            metric == "item_duration")
         {
             Item* item = player->GetItemByEntry(step.get<uint32>("item"));
             Require(item != nullptr, "Item observation requires a carried item");
@@ -7334,6 +7335,11 @@ private:
                 return item->GetItemSuffixFactor();
             uint32 slot = step.get<uint32>("slot");
             Require(slot < MAX_ENCHANTMENT_SLOT, "Invalid enchantment observation slot");
+            if (metric == "item_enchantment_duration")
+            {
+                player->UpdateEnchantmentDurations();
+                return item->GetEnchantmentDuration(EnchantmentSlot(slot));
+            }
             return item->GetEnchantmentId(EnchantmentSlot(slot));
         }
         if (metric == "item_count")
