@@ -236,6 +236,28 @@ bool Ctf::InCaptureRange(Position const& carrier, Position const& stand, float r
     return carrier.GetExactDist(&stand) <= radius;
 }
 
+std::vector<Ctf::RandomCandidate> Ctf::RandomCandidates()
+{
+    std::vector<RandomCandidate> candidates;
+    for (auto const& [typeId, data] : Maps)
+        if (data->Enabled && data->InRandom && data->RandomWeight)
+            candidates.push_back({typeId, data->RandomWeight});
+    return candidates;
+}
+
+BattlegroundTypeId Ctf::PickWeighted(std::vector<RandomCandidate> const& candidates, uint32 roll)
+{
+    for (RandomCandidate const& candidate : candidates)
+    {
+        if (roll < candidate.Weight)
+            return candidate.TypeId;
+
+        roll -= candidate.Weight;
+    }
+
+    return BATTLEGROUND_TYPE_NONE;
+}
+
 void Ctf::RegisterForTest(MapData data)
 {
     BattlegroundTypeId const typeId = data.TypeId;

@@ -41,6 +41,12 @@ namespace Ctf
         std::vector<ObjectSpawn> Objects;
     };
 
+    struct RandomCandidate
+    {
+        BattlegroundTypeId TypeId;
+        uint32 Weight;
+    };
+
     AC_GAME_API std::string ValidateMapData(MapData const& data);
 
     AC_GAME_API void Load();
@@ -50,6 +56,8 @@ namespace Ctf
     AC_GAME_API bool IsEnabled(BattlegroundTypeId typeId);
     AC_GAME_API void SetEnabled(BattlegroundTypeId typeId, bool enabled);
     AC_GAME_API bool InCaptureRange(Position const& carrier, Position const& stand, float radius);
+    AC_GAME_API std::vector<RandomCandidate> RandomCandidates();
+    AC_GAME_API BattlegroundTypeId PickWeighted(std::vector<RandomCandidate> const& candidates, uint32 roll);
 
     AC_GAME_API void RegisterForTest(MapData data);
     AC_GAME_API void ResetForTest();

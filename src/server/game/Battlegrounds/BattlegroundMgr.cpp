@@ -47,6 +47,7 @@
 #include "ObjectMgr.h"
 #include "Opcodes.h"
 #include "Player.h"
+#include "Random.h"
 #include "ScriptMgr.h"
 #include "SharedDefines.h"
 #include "World.h"
@@ -412,18 +413,21 @@ uint32 BattlegroundMgr::CreateClientVisibleInstanceId(BattlegroundTypeId bgTypeI
 }
 
 // create a new battleground that will really be used to play
-Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId originalBgTypeId, PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated)
+Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId originalBgTypeId, PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated,
+    BattlegroundTypeId pickedType)
 {
-    return CreateBattlegroundInstance(originalBgTypeId, bracketEntry, arenaType, isRated, false);
+    return CreateBattlegroundInstance(originalBgTypeId, bracketEntry, arenaType, isRated, false, pickedType);
 }
 
 Battleground* BattlegroundMgr::CreateBattlegroundInstance(BattlegroundTypeId originalBgTypeId,
-    PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, bool isWargame)
+    PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, bool isWargame,
+    BattlegroundTypeId pickedType)
 {
     if (!bracketEntry)
         return nullptr;
 
     BattlegroundTypeId bgTypeId = isWargame ? originalBgTypeId
+        : pickedType != BATTLEGROUND_TYPE_NONE ? pickedType
         : GetRandomBG(originalBgTypeId, bracketEntry->minLevel);
 
     if (originalBgTypeId == BATTLEGROUND_AA)
@@ -1157,6 +1161,37 @@ bool BattlegroundMgr::IsBGWeekend(BattlegroundTypeId bgTypeId)
     return IsHolidayActive(BGTypeToWeekendHolidayId(bgTypeId));
 }
 
+BattlegroundTypeId BattlegroundMgr::PickRandomBattleground(uint32 minLevel)
+{
+    std::vector<Ctf::RandomCandidate> pool;
+    if (BattlegroundTemplate const* random = GetBattlegroundTemplateByTypeId(BATTLEGROUND_RB))
+    {
+        for (int32 mapId : random->BattlemasterEntry->mapid)
+        {
+            if (mapId == -1)
+                break;
+
+            BattlegroundTemplate const* bg = GetBattlegroundTemplateByMapId(mapId);
+            if (bg && bg->MinLevel <= minLevel && bg->Weight && !Ctf::Find(bg->Id))
+                pool.push_back({bg->Id, bg->Weight});
+        }
+    }
+
+    for (Ctf::RandomCandidate const& candidate : Ctf::RandomCandidates())
+        if (BattlegroundTemplate const* bg = GetBattlegroundTemplateByTypeId(candidate.TypeId))
+            if (bg->MinLevel <= minLevel)
+                pool.push_back(candidate);
+
+    uint32 totalWeight = 0;
+    for (Ctf::RandomCandidate const& candidate : pool)
+        totalWeight += candidate.Weight;
+
+    if (!totalWeight)
+        return BATTLEGROUND_TYPE_NONE;
+
+    return Ctf::PickWeighted(pool, urand(0, totalWeight - 1));
+}
+
 BattlegroundTypeId BattlegroundMgr::GetRandomBG(BattlegroundTypeId bgTypeId, uint32 minLevel)
 {
     if (BattlegroundTemplate const* bgTemplate = GetBattlegroundTemplateByTypeId(bgTypeId))
@@ -1173,7 +1208,7 @@ BattlegroundTypeId BattlegroundMgr::GetRandomBG(BattlegroundTypeId bgTypeId, uin
 
             if (BattlegroundTemplate const* bg = GetBattlegroundTemplateByMapId(mapId))
             {
-                if (bg->MinLevel <= minLevel)
+                if (bg->MinLevel <= minLevel && !Ctf::Find(bg->Id))
                 {
                     ids.push_back(bg->Id);
                     weights.push_back(bg->Weight);

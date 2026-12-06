@@ -146,3 +146,37 @@ TEST(CtfCapture, HeightCounts)
     EXPECT_FALSE(Ctf::InCaptureRange(Position(4048.165f, 1783.2023f, 16.0f), Position(4048.165f, 1783.2023f, 6.113423f),
         5.0f));
 }
+
+TEST(CtfRandom, WeightedPickFollowsTheRoll)
+{
+    std::vector<Ctf::RandomCandidate> const pool{{BATTLEGROUND_WS, 1}, {BattlegroundTypeId(836), 1}};
+    EXPECT_EQ(Ctf::PickWeighted(pool, 0), BATTLEGROUND_WS);
+    EXPECT_EQ(Ctf::PickWeighted(pool, 1), BattlegroundTypeId(836));
+}
+
+TEST(CtfRandom, HeavierWeightCoversMoreRolls)
+{
+    std::vector<Ctf::RandomCandidate> const pool{{BATTLEGROUND_WS, 1}, {BATTLEGROUND_AB, 3}};
+    EXPECT_EQ(Ctf::PickWeighted(pool, 0), BATTLEGROUND_WS);
+    EXPECT_EQ(Ctf::PickWeighted(pool, 1), BATTLEGROUND_AB);
+    EXPECT_EQ(Ctf::PickWeighted(pool, 3), BATTLEGROUND_AB);
+}
+
+TEST(CtfRandom, EmptyPoolPicksNothing)
+{
+    EXPECT_EQ(Ctf::PickWeighted({}, 0), BATTLEGROUND_TYPE_NONE);
+}
+
+TEST(CtfRandom, OnlyEnabledRandomMapsAreCandidates)
+{
+    Ctf::ResetForTest();
+    Ctf::RegisterForTest(AkhenData());
+    EXPECT_TRUE(Ctf::RandomCandidates().empty());
+
+    Ctf::SetEnabled(BattlegroundTypeId(836), true);
+    std::vector<Ctf::RandomCandidate> const candidates = Ctf::RandomCandidates();
+    ASSERT_EQ(candidates.size(), 1u);
+    EXPECT_EQ(candidates[0].TypeId, BattlegroundTypeId(836));
+    EXPECT_EQ(candidates[0].Weight, 1u);
+    Ctf::ResetForTest();
+}
