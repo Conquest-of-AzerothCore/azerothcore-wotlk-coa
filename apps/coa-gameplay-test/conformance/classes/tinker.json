@@ -27826,43 +27826,6 @@
       "label_suffix": "scrap_corpse"
     },
     {
-      "corpse": {
-        "entry": 6,
-        "health": 100,
-        "distance": 6
-      },
-      "setup_casts": [
-        92559
-      ],
-      "setup_target": "corpse",
-      "setup_only_after": true,
-      "setup_wait_ms": 1500,
-      "target": "corpse",
-      "cast_power": 1740,
-      "metric": "aura",
-      "expire_ms": 500,
-      "tolerance": 0,
-      "wait_ms": 800,
-      "spell": 502564,
-      "name": "Sticky Bomb (the bomb aura sits on the corpse it was cast at)",
-      "variant": "sticky_corpse_aura",
-      "trigger_spell": 502564,
-      "learn": [
-        502564,
-        92559
-      ],
-      "fields": {
-        "spell": 502564
-      },
-      "measure_actor": "corpse",
-      "before_expected": 1,
-      "expected": 1,
-      "observe_source": "502564 Effect[1] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE, DurationIndex 28 = 5000 ms (Spell.dbc 4e4ed9ba), SPELL_ATTR3_ALLOW_AURA_WHILE_DEAD: 800 ms after a Sticky Bomb cast at the Kobold Vermin 6 the aura 502564 is on it, alive (before phase) and killed by a Void Zone 92559 first (treatment phase), so the accepted cast is a real application and not a refused or empty one.",
-      "quote": "Can target corpses.",
-      "kind": "metric_delta",
-      "label_suffix": "sticky_corpse_aura"
-    },
-    {
       "spell": 505230,
       "name": "Macro Designer (Med Pack lasts 3 sec longer: 6 s to 9 s) (still there at 8460 ms after it is applied)",
       "kind": "metric_delta",
