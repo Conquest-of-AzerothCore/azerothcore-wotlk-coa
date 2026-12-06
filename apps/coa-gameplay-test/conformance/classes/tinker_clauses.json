@@ -596,12 +596,12 @@
     "spell": 503534,
     "clause": "and spell power by ${$503549m1} for $503549d,",
     "labels": [
-      "503534 behaviour_metric_delta creator_amount"
+      "503534 behaviour_metric_delta creator_sp"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p21"
+    "source_prove": "b1"
   },
   {
     "spell": 503534,
@@ -1638,17 +1638,24 @@
     "spell": 653130,
     "clause": "causing an additional ${$653274m1*$<scalingbp>+$SP*.155} Arcane damage with each shot.",
     "labels": [
-      "653130 effect_value 653274e0 #0"
+      "653130 script_hit 653274 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 653130,
     "clause": "Increases your damage and critical strike chance against Mechanicals by $653232s1%",
     "labels": [
-      "653130 effect_value 653232e0 #1"
+      "653130 script_hit 653274 hit_sp_off",
+      "653130 script_hit 653274 hit_sp_mech"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 653130,
@@ -1673,17 +1680,24 @@
     "spell": 653234,
     "clause": "causing an additional ${$653268m1*$<scalingbp>+$RAP*0.11} Physical damage with each shot.",
     "labels": [
-      "653234 effect_value 653268e0 #0"
+      "653234 script_hit 653268 hit",
+      "653234 behaviour_metric_delta exact"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 653234,
     "clause": "Allows your attacks to ignore $653235s1% of your target's armor",
     "labels": [
-      "653234 effect_value 653235e0 #1"
+      "653234 behaviour_hit_ratio armor_ignore"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a2"
   },
   {
     "spell": 653234,
@@ -1771,9 +1785,12 @@
     "spell": 653242,
     "clause": "causing an additional ${$653276m1+$RAP*0.045+$SP*.1} Magic damage with each shot.",
     "labels": [
-      "653242 effect_value 653276e0 #0"
+      "653242 script_hit 653276 hit"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "a1"
   },
   {
     "spell": 653242,
@@ -2250,9 +2267,12 @@
     "spell": 705796,
     "clause": "Your Piercing Augmentation now ignores an additional $s1% of your target's armor",
     "labels": [
-      "705796 effect_value e0 #0"
+      "705796 behaviour_hit_ratio armor_ignore_more"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1"
   },
   {
     "spell": 705796,
@@ -2640,12 +2660,14 @@
     "spell": 707104,
     "clause": "and gain 1 stack of Macro-Gravity every $t2 sec.",
     "labels": [
-      "707104 behaviour_metric_delta zone_stack_period"
+      "707104 behaviour_metric_delta stack_none",
+      "707104 behaviour_metric_delta stack_one",
+      "707104 behaviour_metric_delta stack_four"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p09"
+    "source_prove": "b1"
   },
   {
     "spell": 707104,
@@ -2704,9 +2726,12 @@
     "spell": 707239,
     "clause": "Fire Damage taken by you is increased by $805315s1% for each stack of Napalm",
     "labels": [
-      "707239 effect_value 805315e0 #1"
+      "707239 behaviour_hit_ratio per_stack"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1"
   },
   {
     "spell": 707239,
@@ -2721,9 +2746,12 @@
     "spell": 707239,
     "clause": "Stacks $u times.",
     "labels": [
-      "707239 max_stacks 805315 #4"
+      "707239 behaviour_metric_delta napalm_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1"
   },
   {
     "spell": 707240,
@@ -2880,9 +2908,12 @@
     "spell": 707257,
     "clause": "Sticky Bomb Explosions and Firepot Drone deal $707290s3% increased damage to enemies inside.",
     "labels": [
-      "707257 effect_value 707290e2 #4"
+      "707257 behaviour_hit_ratio sticky_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1"
   },
   {
     "spell": 707258,
@@ -3391,8 +3422,13 @@
   {
     "spell": 801744,
     "clause": "Mark the target location for an Air Strike.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "801744 behaviour_metric_delta strike_lands"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "c1"
   },
   {
     "spell": 801744,
@@ -4294,13 +4330,12 @@
     "spell": 807388,
     "clause": "While in your Mechsuit, casting Sticky Bomb reduces the channel time of your next Gatling Gun within $680998d by $680998s1%.",
     "labels": [
-      "807388 behaviour_metric_delta channel_cut",
-      "807388 behaviour_metric_delta channel_next_only"
+      "807388 behaviour_metric_delta channel_interval"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "m12"
+    "source_prove": "e1"
   },
   {
     "spell": 807498,
@@ -4425,9 +4460,12 @@
     "spell": 807846,
     "clause": "Control a Mechanical enemy up to level ${1*$PL},",
     "labels": [
-      "807846 effect_value #0"
+      "807846 behaviour_metric_delta control_level"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "data",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "b1"
   },
   {
     "spell": 807846,
