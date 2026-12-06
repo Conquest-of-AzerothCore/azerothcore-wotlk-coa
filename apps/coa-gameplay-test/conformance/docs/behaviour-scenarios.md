@@ -2705,7 +2705,7 @@ every module imports, names its kind and has a test file); its page is `docs/kin
   post-cast despawn strictly before summon lifetime, with direct/channeled despawn branching and optional rolled feed
   (ADR 1296, provisional)
 - [`radius_edge`](kinds/radius_edge.md): an area radius bracketed by dummies 0.5 yd inside and beyond its edge (ADR
-  0592)
+  0592; `caster_auras` set before each cast, ADR 1572, provisional)
 - [`shot_ramp`](kinds/shot_ramp.md): each shot of a chained channel against its first, by the stacks the earlier
   shots added (ADR 0910, provisional)
 - [`spawn_front`](kinds/spawn_front.md): a summoned creature without an owner GUID stands in front of its caster,
