@@ -1144,7 +1144,7 @@ namespace
 
         void Ground()
         {
-            _landing = 0ms;
+            _landing.CancelAll();
             me->RemoveAurasDueToSpell(SPELL_HOVER_FALL);
             me->SetHover(false);
             me->SetDisableGravity(false);
@@ -1206,18 +1206,13 @@ namespace
             if (Creature* focus = BeamFocus(me))
                 focus->DespawnOrUnsummon();
             DoCastSelf(SPELL_HOVER_FALL, true);
-            _landing = 2s;
+            _landing.Schedule(2s, [this](TaskContext) { Ground(); });
             DoZoneInCombat(me, 200.0f);
         }
 
         void UpdateAI(uint32 diff) override
         {
-            if (_landing > 0ms)
-            {
-                _landing -= Milliseconds(diff);
-                if (_landing <= 0ms)
-                    Ground();
-            }
+            _landing.Update(diff);
             if (!me->IsInCombat())
             {
                 if (_rising && PlayersWithin(me, HERALD_RANGE).empty())
@@ -1385,7 +1380,7 @@ namespace
         bool _shielded = false;
         bool _rising = false;
         Milliseconds _heraldCheck = 1s;
-        Milliseconds _landing = 0ms;
+        TaskScheduler _landing;
         TaskScheduler _rp;
         SummonList _summons;
         Position _tearSpot;
