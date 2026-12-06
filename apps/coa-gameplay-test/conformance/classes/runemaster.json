@@ -15286,6 +15286,47 @@
       ],
       "after_at_least": 458.4,
       "after_at_most": 464.4
+    },
+    {
+      "spell": 807204,
+      "name": "Runic Invocation (Hoarfrost periodic damage can critically strike)",
+      "kind": "metric_delta",
+      "variant": "periodic_crit",
+      "label_suffix": "periodic_crit",
+      "quote": "Increases the critical strike chance of Hoarfrost by $s1% and allows its periodic damage to critically strike.",
+      "trigger_spell": 572737,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 572737,
+        "target": "dummy",
+        "periodic": true,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 7000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807204 Effect[1] aura 286 ABILITY_PERIODIC_CRIT on Hoarfrost 572737 (SpellFamilyFlags[0] 0x800000, M-7-2); CalcPeriodicCritChance gives a periodic tick a crit roll only with such an aura. Melee crit forced (melee_crit_rating fixture, spell crit untouched), 823764 on the caster. One real Hoarfrost at the dummy 5 yd in front (3 ticks at 0, 3, 6 s, read 7000 ms later): critical periodic 572737 ticks without 807204 (before arm) and with 807204 learned between the arms (after arm).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        572737
+      ],
+      "gate_spell": 807204,
+      "force_crit": "melee"
     }
   ],
   "player_observations": [],
