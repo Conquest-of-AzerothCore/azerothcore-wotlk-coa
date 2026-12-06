@@ -63,22 +63,26 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "GROUP BY source_bans.active_rows, ah.hash", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_INS_HWID_BANNED,
         "INSERT IGNORE INTO hwid_banned (kind, hash, account_id, bandate, unbandate, bannedby, banreason, active) "
-        "VALUES (?, ?, ?, UNIX_TIMESTAMP(), UNIX_TIMESTAMP() + ?, ?, ?, 1)", CONNECTION_BOTH);
+        "VALUES (?, ?, ?, ?, ?, ?, ?, 1)", CONNECTION_SYNCH);
+    PrepareStatement(LOGIN_SEL_HWID_BANNED_ISSUED_COUNT,
+        "SELECT COUNT(*) FROM hwid_banned WHERE account_id = ? AND bandate = ? AND active = 1", CONNECTION_SYNCH);
+    // Growth runs as one transaction per source account: the lock statement holds the account's active ban rows, so
+    // concurrent growth and .unban hwid wait, and each insert re-counts them (none left: unbanned; the cap: full).
+    PrepareStatement(LOGIN_UPD_HWID_BAN_GROWTH_LOCK,
+        "UPDATE hwid_banned SET active = 1 WHERE account_id = ? AND active = 1", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_INS_HWID_BANNED_EXTEND,
         "INSERT IGNORE INTO hwid_banned (kind, hash, account_id, bandate, unbandate, bannedby, banreason, active) "
-        "VALUES (?, ?, ?, UNIX_TIMESTAMP(), IF(?, UNIX_TIMESTAMP(), GREATEST(?, UNIX_TIMESTAMP() + 1)), ?, ?, 1)", CONNECTION_ASYNC);
+        "SELECT ?, ?, ?, UNIX_TIMESTAMP(), IF(?, UNIX_TIMESTAMP(), GREATEST(?, UNIX_TIMESTAMP() + 1)), ?, ?, 1 FROM DUAL "
+        "WHERE (SELECT COUNT(*) FROM hwid_banned WHERE account_id = ? AND active = 1 "
+        "AND (unbandate = bandate OR unbandate > UNIX_TIMESTAMP())) BETWEEN 1 AND ?", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_INS_ACCOUNT_HWID,
         "INSERT INTO account_hwid (account_id, kind, hash, first_seen, last_seen) VALUES (?, ?, ?, ?, ?) "
         "ON DUPLICATE KEY UPDATE last_seen = VALUES(last_seen)", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_REP_ACCOUNT_HWID_SESSION,
         "REPLACE INTO account_hwid_session (account_id, login_time, hashes) VALUES (?, ?, ?)", CONNECTION_ASYNC);
-    PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_SESSION,
-        "SELECT login_time, hashes FROM account_hwid_session WHERE account_id = ?", CONNECTION_BOTH);
     PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_LATEST,
         "SELECT kind, hash FROM (SELECT kind, hash, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY last_seen DESC) AS newest "
         "FROM account_hwid WHERE account_id = ? AND last_seen >= ?) AS ranked WHERE newest = 1", CONNECTION_SYNCH);
-    PrepareStatement(LOGIN_SEL_HWID_ACCOUNT_COUNT,
-        "SELECT COUNT(DISTINCT account_id) FROM account_hwid WHERE hash = ?", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_SEL_HWID_ACCOUNT_COUNTS,
         "SELECT hash, COUNT(DISTINCT account_id) FROM account_hwid WHERE hash IN (?, ?, ?, ?, ?, ?, ?, ?) GROUP BY hash", CONNECTION_BOTH);
     PrepareStatement(LOGIN_SEL_HWID_BANNED_ACTIVE_COUNT,
@@ -114,8 +118,9 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "LEFT JOIN ip_banned ipb ON ipb.ip = ? "
         "WHERE a.username = ? AND a.session_key IS NOT NULL", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_SEL_ACCOUNT_INFO_BY_NAME, "SELECT a.id, a.session_key, a.last_ip, a.locked, a.lock_country, a.expansion, a.Flags, a.mutetime, a.locale, a.recruiter, a.os, a.totaltime, "
-        "aa.gmlevel, ab.unbandate > UNIX_TIMESTAMP() OR ab.unbandate = ab.bandate, r.id FROM account a LEFT JOIN account_access aa ON a.id = aa.id AND aa.RealmID IN (-1, ?) "
-        "LEFT JOIN account_banned ab ON a.id = ab.id AND ab.active = 1 LEFT JOIN account r ON a.id = r.recruiter WHERE a.username = ? "
+        "aa.gmlevel, ab.unbandate > UNIX_TIMESTAMP() OR ab.unbandate = ab.bandate, r.id, ahs.hashes FROM account a LEFT JOIN account_access aa ON a.id = aa.id AND aa.RealmID IN (-1, ?) "
+        "LEFT JOIN account_banned ab ON a.id = ab.id AND ab.active = 1 LEFT JOIN account r ON a.id = r.recruiter "
+        "LEFT JOIN account_hwid_session ahs ON a.id = ahs.account_id WHERE a.username = ? "
         "AND a.session_key IS NOT NULL ORDER BY aa.RealmID DESC LIMIT 1", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_SEL_IP_INFO, "SELECT unbandate > UNIX_TIMESTAMP() OR unbandate = bandate AS banned, NULL as country FROM ip_banned WHERE ip = ?", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_SEL_REALMLIST, "SELECT id, name, address, localAddress, localSubnetMask, port, icon, flag, timezone, allowedSecurityLevel, population, gamebuild FROM realmlist WHERE flag <> 3 ORDER BY name", CONNECTION_SYNCH);

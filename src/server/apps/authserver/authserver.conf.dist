@@ -191,8 +191,11 @@ HWID.Required = 1
 
 #
 #    HWID.MatchThreshold
-#        Description: Number of sent hardware IDs that must match active bans for the login to be
-#                     refused. A client that sent only one usable component is refused when it matches.
+#        Description: Number of device classes whose hardware IDs must match active bans for the login
+#                     to be refused. Matches are counted per device class, not per ID: the primary
+#                     network card and the host network card (Wine) are one class, the system disk and
+#                     the host disk (Wine) are one class, and every other kind of ID is its own class.
+#                     A client that sent IDs of only one device class is refused when that class matches.
 #        Important:   Values below 1 are treated as 1.
 #        Default:     2
 

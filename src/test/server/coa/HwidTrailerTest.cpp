@@ -354,6 +354,23 @@ TEST(Hwid, Accept_RequiredAcceptsEmptyWineTrailer)
     }
 }
 
+TEST(Hwid, Accept_RequiredRefusesEmptyTrailerFromUnknownPlatform)
+{
+    for (uint8 platform : { 4, 255 })
+    {
+        Trailer unknown = MakeTrailer({});
+        unknown.platform = platform;
+        EXPECT_FALSE(IsTrailerAccepted(unknown, true)) << int(platform);
+    }
+}
+
+TEST(Hwid, Accept_RequiredAcceptsComponentsFromUnknownPlatform)
+{
+    Trailer unknown = MakeTrailer({ MakeComponent(1, 1) });
+    unknown.platform = 4;
+    EXPECT_TRUE(IsTrailerAccepted(unknown, true));
+}
+
 TEST(Hwid, Accept_RequiredAcceptsComponents)
 {
     EXPECT_TRUE(IsTrailerAccepted(MakeTrailer({ MakeComponent(1, 1) }), true));
@@ -391,6 +408,8 @@ TEST(Hwid, Tail_RequiredRefusesEmptyWindowsTrailerOnly)
     EXPECT_EQ(Evaluate(Encode(empty), true, false).decision, TailDecision::Accept);
     empty.platform = 1;
     EXPECT_EQ(Evaluate(Encode(empty), true, true).decision, TailDecision::Accept);
+    empty.platform = 4;
+    EXPECT_EQ(Evaluate(Encode(empty), true, true).decision, TailDecision::RefuseVersion);
 }
 
 TEST(Hwid, Tail_ValidTrailerIsKept)

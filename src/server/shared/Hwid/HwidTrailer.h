@@ -36,6 +36,8 @@ namespace Acore::Hwid
     constexpr size_t TrailerFooterSize = 2 + 4;
     constexpr size_t MaxTrailerSize = PayloadHeaderSize + MaxComponents * ComponentSize + TrailerFooterSize;
     constexpr uint8 PlatformWindows = 0;
+    constexpr uint8 PlatformWineFirst = 1;
+    constexpr uint8 PlatformWineLast = 3;
     constexpr uint8 MinKind = 1;
     constexpr uint8 MaxKind = 7;
     constexpr uint8 KindSystemDisk = 3;

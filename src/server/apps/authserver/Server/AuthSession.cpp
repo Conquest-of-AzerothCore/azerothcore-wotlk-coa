@@ -193,6 +193,7 @@ std::size_t ExtendHwidBan(std::vector<Acore::Hwid::Component> const& unbanned, H
 {
     uint64 allowance = Acore::Hwid::BanGrowthAllowance(growth.ActiveBanRows);
     LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
+    std::size_t queued = 0;
     for (Acore::Hwid::Component const& component : unbanned)
     {
         auto const recorded = growth.AccountsWithHash.find(component.hash);
@@ -204,6 +205,13 @@ std::size_t ExtendHwidBan(std::vector<Acore::Hwid::Component> const& unbanned, H
 
         --allowance;
 
+        if (!queued)
+        {
+            LoginDatabasePreparedStatement* lock = LoginDatabase.GetPreparedStatement(LOGIN_UPD_HWID_BAN_GROWTH_LOCK);
+            lock->SetData(0, source.AccountId);
+            trans->Append(lock);
+        }
+
         LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_INS_HWID_BANNED_EXTEND);
         stmt->SetData(0, component.kind);
         stmt->SetData(1, component.hash);
@@ -212,13 +220,15 @@ std::size_t ExtendHwidBan(std::vector<Acore::Hwid::Component> const& unbanned, H
         stmt->SetData(4, source.Term.unbandate);
         stmt->SetData(5, source.BannedBy);
         stmt->SetData(6, source.Reason);
+        stmt->SetData(7, source.AccountId);
+        stmt->SetData(8, uint32(Acore::Hwid::MaxBanRowsPerAccount - 1));
         trans->Append(stmt);
+        ++queued;
     }
 
-    std::size_t const grown = trans->GetSize();
-    if (grown)
+    if (queued)
         LoginDatabase.CommitTransaction(trans);
-    return grown;
+    return queued;
 }
 
 std::string_view ChallengeLogTag(uint8 challengeCmd)

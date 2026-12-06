@@ -149,7 +149,10 @@ namespace Acore::Hwid
         if (!trailer)
             return false;
 
-        return !trailer->components.empty() || trailer->platform != PlatformWindows;
+        if (!trailer->components.empty())
+            return true;
+
+        return trailer->platform >= PlatformWineFirst && trailer->platform <= PlatformWineLast;
     }
 
     TailEvaluation EvaluateTail(uint8 const* tail, int32 tailLength, bool enabled, bool required)

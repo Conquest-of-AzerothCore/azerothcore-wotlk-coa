@@ -115,8 +115,9 @@ private:
     void HandleSendAuthSession();
     void HandleAuthSession(WorldPacket& recvPacket);
     void HandleAuthSessionCallback(std::shared_ptr<ClientAuthSession> authSession, PreparedQueryResult result);
-    void HandleHwidSession(std::shared_ptr<ClientAuthSession> authSession, AccountInfo account, std::string address, bool wardenActive, PreparedQueryResult sessionResult);
-    void CompleteAuthSession(std::shared_ptr<ClientAuthSession> authSession, AccountInfo account, std::string address, bool wardenActive);
+    void HandleHwidSession(std::shared_ptr<ClientAuthSession> authSession, AccountInfo account, std::string address, bool wardenActive);
+    void CompleteAuthSession(std::shared_ptr<ClientAuthSession> authSession, AccountInfo account, std::string address, bool wardenActive,
+        std::vector<Acore::Hwid::Component> hardwareIds);
     void LoadSessionPermissionsCallback(PreparedQueryResult result);
     void SendAuthResponseError(uint8 code);
 

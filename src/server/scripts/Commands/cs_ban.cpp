@@ -32,6 +32,8 @@
 #include "World.h"
 #include "WorldSession.h"
 #include "WorldSessionMgr.h"
+#include <limits>
+#include <optional>
 #include <set>
 
 /// Ban function modes
@@ -228,45 +230,43 @@ public:
         return components;
     }
 
-    static Acore::Hwid::HashAccountCounts LoadHashAccountCounts(std::vector<Acore::Hwid::Component> const& components)
+    static std::optional<Acore::Hwid::HashAccountCounts> LoadHashAccountCounts(
+        std::vector<Acore::Hwid::Component> const& components)
     {
         std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
         LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_ACCOUNT_COUNTS);
         for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
             stmt->SetData(slot, slot < components.size() ? components[slot].hash : unusedSlot);
 
+        PreparedQueryResult result = LoginDatabase.Query(stmt);
+        if (!result)
+            return std::nullopt;
+
         Acore::Hwid::HashAccountCounts counts;
-        if (PreparedQueryResult result = LoginDatabase.Query(stmt))
+        do
         {
-            do
-            {
-                Field* fields = result->Fetch();
-                counts[fields[0].Get<Binary, Acore::Hwid::HashSize>()] = fields[1].Get<uint64>();
-            } while (result->NextRow());
-        }
+            Field* fields = result->Fetch();
+            counts[fields[0].Get<Binary, Acore::Hwid::HashSize>()] = fields[1].Get<uint64>();
+        } while (result->NextRow());
+
+        for (Acore::Hwid::Component const& component : components)
+            if (!counts.contains(component.hash))
+                return std::nullopt;
 
         return counts;
     }
 
     // Same rule as the realm connect re-check in WorldSocket::HandleHwidSession.
-    static bool IsSessionHardwareBanned(uint32 accountId, uint32 threshold, uint32 commonHashLimit)
+    static bool IsSessionHardwareBanned(std::vector<Acore::Hwid::Component> const& components, uint32 threshold,
+        uint32 commonHashLimit)
     {
-        LoginDatabasePreparedStatement* sessionStmt =
-            LoginDatabase.GetPreparedStatement(LOGIN_SEL_ACCOUNT_HWID_SESSION);
-        sessionStmt->SetData(0, accountId);
-        PreparedQueryResult sessionResult = LoginDatabase.Query(sessionStmt);
-        if (!sessionResult)
-            return false;
-
-        std::optional<std::vector<Acore::Hwid::Component>> const components =
-            Acore::Hwid::DecodeSessionHashes((*sessionResult)[1].Get<Binary>());
-        if (!components || components->empty())
+        if (components.empty())
             return false;
 
         std::array<uint8, Acore::Hwid::HashSize> const unusedSlot{};
         LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_MATCH);
         for (uint8 slot = 0; slot < Acore::Hwid::MaxComponents; ++slot)
-            stmt->SetData(slot, slot < components->size() ? (*components)[slot].hash : unusedSlot);
+            stmt->SetData(slot, slot < components.size() ? components[slot].hash : unusedSlot);
 
         std::set<std::array<uint8, Acore::Hwid::HashSize>> bannedHashes;
         if (PreparedQueryResult matchResult = LoginDatabase.Query(stmt))
@@ -279,7 +279,7 @@ public:
             } while (matchResult->NextRow());
         }
 
-        Acore::Hwid::Trailer const trailer{ Acore::Hwid::TrailerVersion, 0, *components };
+        Acore::Hwid::Trailer const trailer{ Acore::Hwid::TrailerVersion, 0, components };
         auto const isBannedHash = [&](Acore::Hwid::Component const& component)
         {
             return bannedHashes.contains(component.hash);
@@ -306,9 +306,13 @@ public:
         return accountIds;
     }
 
-    static bool KickHardwareBannedSession(WorldSession* session, WorldSession const* issuer)
+    static bool KickHardwareBannedSession(WorldSession* session, WorldSession const* issuer, uint32 threshold,
+        uint32 commonHashLimit)
     {
         if (!session || session == issuer)
+            return false;
+
+        if (!IsSessionHardwareBanned(session->GetHardwareIds(), threshold, commonHashLimit))
             return false;
 
         session->KickPlayer("Ban HWID");
@@ -331,15 +335,9 @@ public:
         {
             WorldSession* session = sWorldSessionMgr->FindSession(accountId);
             WorldSession* offlineSession = sWorldSessionMgr->FindOfflineSession(accountId);
-            if (!session && !offlineSession)
-                continue;
-
-            if (accountId != targetAccountId && !IsSessionHardwareBanned(accountId, threshold, commonHashLimit))
-                continue;
-
-            if (KickHardwareBannedSession(session, issuer))
+            if (KickHardwareBannedSession(session, issuer, threshold, commonHashLimit))
                 ++kicked;
-            if (KickHardwareBannedSession(offlineSession, issuer))
+            if (KickHardwareBannedSession(offlineSession, issuer, threshold, commonHashLimit))
                 ++kicked;
         }
 
@@ -357,6 +355,14 @@ public:
             return false;
         }
 
+        uint32 const durationSecs = TimeStringToSecs(duration);
+        bool const permanent = durationSecs == 0 && atoi(duration.c_str()) < 0;
+        if (durationSecs == 0 && !permanent)
+        {
+            handler->SendErrorMessage("Invalid ban duration '{}'; nothing was banned.", duration);
+            return false;
+        }
+
         std::vector<Acore::Hwid::Component> const latest = LoadLatestHardwareIds(accountId);
         if (latest.empty())
         {
@@ -365,9 +371,20 @@ public:
         }
 
         uint32 const commonHashLimit = sConfigMgr->GetOption<uint32>("HWID.CommonHashLimit", 0);
-        std::vector<Acore::Hwid::Component> const bannable = commonHashLimit
-            ? Acore::Hwid::WithoutCommonHashes(latest, LoadHashAccountCounts(latest), commonHashLimit)
-            : latest;
+        std::vector<Acore::Hwid::Component> bannable = latest;
+        if (commonHashLimit)
+        {
+            std::optional<Acore::Hwid::HashAccountCounts> const counts = LoadHashAccountCounts(latest);
+            if (!counts)
+            {
+                handler->SendErrorMessage("Could not read the account counts of the hardware IDs of {}; "
+                    "nothing was banned.", accountName);
+                return false;
+            }
+
+            bannable = Acore::Hwid::WithoutCommonHashes(latest, *counts, commonHashLimit);
+        }
+
         std::size_t const skipped = latest.size() - bannable.size();
         if (bannable.empty())
         {
@@ -376,7 +393,9 @@ public:
             return false;
         }
 
-        uint32 const durationSecs = TimeStringToSecs(duration);
+        uint32 const bandate = uint32(GameTime::GetGameTime().count());
+        uint32 const unbandate = permanent ? bandate
+            : uint32(std::min<uint64>(uint64(bandate) + durationSecs, std::numeric_limits<uint32>::max()));
         LoginDatabaseTransaction trans = LoginDatabase.BeginTransaction();
         for (Acore::Hwid::Component const& component : bannable)
         {
@@ -384,15 +403,28 @@ public:
             stmt->SetData(0, component.kind);
             stmt->SetData(1, component.hash);
             stmt->SetData(2, accountId);
-            stmt->SetData(3, durationSecs);
-            stmt->SetData(4, author);
-            stmt->SetData(5, reason);
+            stmt->SetData(3, bandate);
+            stmt->SetData(4, unbandate);
+            stmt->SetData(5, author);
+            stmt->SetData(6, reason);
             trans->Append(stmt);
         }
         LoginDatabase.DirectCommitTransaction(trans);
 
+        LoginDatabasePreparedStatement* confirmStmt =
+            LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_ISSUED_COUNT);
+        confirmStmt->SetData(0, accountId);
+        confirmStmt->SetData(1, bandate);
+        PreparedQueryResult confirmResult = LoginDatabase.Query(confirmStmt);
+        if (!confirmResult || (*confirmResult)[0].Get<uint64>() < bannable.size())
+        {
+            handler->SendErrorMessage("The hardware ID ban of {} could not be stored; nothing was applied.",
+                accountName);
+            return false;
+        }
+
         uint32 const kicked = KickHardwareBannedSessions(accountId, bannable, handler->GetSession());
-        std::string const term = durationSecs > 0 ? "for " + secsToTimeString(durationSecs, true) : "permanently";
+        std::string const term = !permanent ? "for " + secsToTimeString(durationSecs, true) : "permanently";
         handler->PSendSysMessage("{} hardware IDs of account {} banned {}, reason: {}. {} common hardware IDs skipped, "
             "{} sessions kicked.", bannable.size(), accountName, term, reason, skipped, kicked);
 
@@ -969,7 +1001,13 @@ public:
             LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_ACTIVE_COUNT);
         countStmt->SetData(0, accountId);
         PreparedQueryResult countResult = LoginDatabase.Query(countStmt);
-        uint64 const activeBans = countResult ? (*countResult)[0].Get<uint64>() : 0;
+        if (!countResult)
+        {
+            handler->SendErrorMessage("Could not read the hardware ID bans of {}.", accountName);
+            return false;
+        }
+
+        uint64 const activeBans = (*countResult)[0].Get<uint64>();
         if (!activeBans)
         {
             handler->PSendSysMessage("No active hardware ID bans were issued against {}.", accountName);
@@ -979,6 +1017,16 @@ public:
         LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_UPD_HWID_UNBAN);
         stmt->SetData(0, accountId);
         LoginDatabase.DirectExecute(stmt);
+
+        LoginDatabasePreparedStatement* verifyStmt =
+            LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_ACTIVE_COUNT);
+        verifyStmt->SetData(0, accountId);
+        PreparedQueryResult verifyResult = LoginDatabase.Query(verifyStmt);
+        if (!verifyResult || (*verifyResult)[0].Get<uint64>() > 0)
+        {
+            handler->SendErrorMessage("The hardware ID bans of {} could not be lifted.", accountName);
+            return false;
+        }
 
         handler->PSendSysMessage("Unbanned {} hardware IDs banned against {}.", activeBans, accountName);
         return true;

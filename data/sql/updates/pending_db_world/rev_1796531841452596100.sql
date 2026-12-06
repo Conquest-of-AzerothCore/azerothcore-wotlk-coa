@@ -1,5 +1,5 @@
 --
 DELETE FROM `command` WHERE `name` IN ('ban hwid', 'unban hwid');
 INSERT INTO `command` (`name`, `security`, `help`) VALUES
-('ban hwid', 2, 'Syntax: .ban hwid $AccountOrCharacter $bantime $reason\r\nBan the hardware last seen on the account (or on the account of the character; quote a two-word name): its newest hardware ID of each kind within HWID.BanLookbackDays. Every account that logs in from that hardware is refused, and matching online sessions are kicked.\r\n$bantime: negative value leads to permban, otherwise use a timestring like \"4d20h3s\".'),
+('ban hwid', 2, 'Syntax: .ban hwid $AccountOrCharacter $bantime $reason\r\nBan the hardware last seen on the account (or on the account of the character; quote a two-word name): its newest hardware ID of each kind within HWID.BanLookbackDays. Logins and online sessions whose hardware matches the ban under the HWID.MatchThreshold rule are refused or kicked.\r\n$bantime: negative value leads to permban, otherwise use a timestring like \"4d20h3s\".'),
 ('unban hwid', 3, 'Syntax: .unban hwid $AccountOrCharacter\r\nLift the hardware ID bans issued against the account (or the account of the character; quote a two-word name).');
