@@ -6417,6 +6417,177 @@
       "observe_source": "500236 Effects 0-2 each summon creature 226312 (SUMMON_TYPE 61): no Deathball owned before the cast, three owned 300 ms after it (count only; the line, speed ramp and explosion are other clauses)."
     },
     {
+      "spell": 500236,
+      "name": "Deathball (each ball explodes on contact with an enemy on its line)",
+      "kind": "metric_delta",
+      "variant": "deathball_contact",
+      "label_suffix": "deathball_contact",
+      "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 806074,
+        "caster_entry": 226312,
+        "target": "dummy"
+      },
+      "measure_actor": "caster",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 8,
+            "before_expected": 0,
+            "expected": 3,
+            "tolerance": 0
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Placed dummy area1 at (6, 8) on the roll line; the primary dummy at (20, 0) stands 8 yd off it. AscensionTinkerSummons.cpp:524-531: every 200 ms a 226312 explodes when Nearby(me, 2) holds a unit the owner can attack, casting 806074 at each enemy within its radius (:396-411) and despawning. Uncast 0 on both; 800 ms after the cast area1 has taken 806074 from the balls (caster_entry 226312) once per ball, 3, and the off-line dummy 0."
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (explosion amount, lowest hit)",
+      "kind": "metric_delta",
+      "variant": "deathball_amount_min",
+      "label_suffix": "deathball_amount_min",
+      "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 806074,
+        "caster_entry": 226312,
+        "target": "dummy"
+      },
+      "measure_actor": "caster",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 8,
+            "before_expected": 0,
+            "expected": 1267,
+            "tolerance": 33
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Amount per hit: 806074 EffectBasePoints 1025, DieSides 4, RealPointsPerLevel 2.1 (m1 + ppl1 = 1026..1029 + 126 at level 60) + 0.35 x RAP 236 (the caster's ranged_attack_power read, probe k5) = 1234.6..1237.6, times GetData(3)/1000 = 1 + travelled/40 (AscensionTinkerAbilities.cpp:412-414, AscensionTinkerSummons.cpp:384-385): every ball explodes at its first 200 ms check, after at most 2.5 yd, so the factor lies in [1.0, 1.0625] and each hit in [1234, 1300] (1267 +- 33). The hit is cast by the creature (Cast(me, ...)), so the class tuning aura 887016 (-20%, player-credited only, M-5-1) does not apply: with it every hit would be at most 1315 x 0.8 = 1052. Uncast 0."
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (explosion amount, highest hit)",
+      "kind": "metric_delta",
+      "variant": "deathball_amount_max",
+      "label_suffix": "deathball_amount_max",
+      "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 806074,
+        "caster_entry": 226312,
+        "target": "dummy"
+      },
+      "measure_actor": "caster",
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 6,
+            "dy": 8,
+            "before_expected": 0,
+            "expected": 1267,
+            "tolerance": 33
+          }
+        ]
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Same model as deathball_amount_min, read on the highest of the three hits: [1234, 1300], no 887016 (creature-cast). Uncast 0."
+    },
+    {
+      "spell": 500236,
+      "name": "Deathball (no enemy on the line: the three balls keep rolling)",
+      "kind": "metric_delta",
+      "variant": "deathball_side_control",
+      "label_suffix": "deathball_side_control",
+      "quote": "They explode when they come into contact with an enemy, dealing ${$806074m1+$806074ppl1+$RAP*.35} Fire damage to nearby enemies, increased based on distance traveled.",
+      "trigger_spell": 500236,
+      "target": "dummy",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "cast_power": 1740,
+      "metric": "owned_creature_count",
+      "fields": {
+        "entry": 226312
+      },
+      "measure_actor": "caster",
+      "before_expected": 0,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Geometry read first (lane T5 probes k1-k5, verdicts/k-probes): with the caster facing +x, the balls appear 1 yd ahead and 8 yd to the +y side (ball at caster +1.1 / +8.0 yd 1 ms after the cast, x rising about 8 yd/s, y constant), so they roll parallel to the caster's facing on the y = +8 line; a dummy on the +x line (V2's layout) stays 8 yd from every ball and is never struck. Control of deathball_contact: the dummy at (8, 0) lies 8 yd off the roll line, so no ball comes within reach of an enemy and the three balls still exist 800 ms after the cast (0 uncast)."
+    },
+    {
       "spell": 801718,
       "name": "Deploy Blast Mine (lasts 60 sec)",
       "kind": "metric_delta",
