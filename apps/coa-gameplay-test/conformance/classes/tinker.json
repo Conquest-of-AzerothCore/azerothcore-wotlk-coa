@@ -25828,6 +25828,77 @@
       "label_suffix": "drone_radius"
     },
     {
+      "spell": 500535,
+      "name": "Build: Spider Bomb (the explosion 801982 cast by the bomb deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "bomb_hit",
+      "label_suffix": "bomb_hit",
+      "quote": "detonate dealing ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18} Fire damage",
+      "hit_spell": 801982,
+      "hit_effect": 0,
+      "learn": [
+        500535
+      ],
+      "casts": [
+        [
+          500535,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 16,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 9000,
+      "dummy_distance": 20,
+      "caster_entry": 226012,
+      "level_points": true,
+      "creature_cast": true,
+      "observe_source": "500535 tooltip ${$801982m1+$801982ppl1+$RAP*.18+$SP*0.18}: the Spider Bomb 226012 runs to the dummy 20 yd away and casts Spider Bomb Explosion 801982 (Effect[0] SCHOOL_DAMAGE BasePoints 28, die 1, RealPointsPerLevel 4.5, BaseLevel 11, Fire). The hit is cast by the creature, so the Tinker tuning aura 887016 is left out of the model (M-5-1: it modifies only player-credited damage); spell penetration 823764 on the caster. Lot L-OTH f1 read a mean of 291 against the tooltip mean 291.98."
+    },
+    {
+      "spell": 500600,
+      "name": "Build: Firepot Drone (the bomb 500601 cast by the drone deals the tooltip amount)",
+      "kind": "script_hit",
+      "variant": "drone_hit",
+      "label_suffix": "drone_hit",
+      "quote": "dealing ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45} Fire damage",
+      "hit_spell": 500601,
+      "hit_effect": 0,
+      "learn": [
+        500600
+      ],
+      "casts": [
+        [
+          500600,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 16,
+      "minimum_hits": 6,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 8000,
+      "dummy_distance": 10,
+      "caster_entry": 226112,
+      "creature_cast": true,
+      "observe_source": "500600 tooltip ${$500601m1*$<scalingbp>+$RAP*.175+$spfi*.45}: the Firepot Drone 226112 flies to the dummy 10 yd away and its bomb Firepot 500601 (Effect[0] SCHOOL_DAMAGE BasePoints 181, die 1, Fire) strikes it. The hit is cast by the creature, so the Tinker tuning aura 887016 is left out of the model (M-5-1); spell penetration 823764 on the caster. Lot L-OTH f1 read a mean of 221 against the tooltip mean 221.01."
+    },
+    {
       "spell": 807197,
       "name": "Discombobulate! damage_ends",
       "kind": "metric_delta",

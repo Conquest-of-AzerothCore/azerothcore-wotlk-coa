@@ -1190,9 +1190,11 @@ def reference_script_hit_model(class_file: dict, tooltip_spell: int, hit_spell: 
                                weapon_only: bool = False, normalized_value: bool = False,
                                effective_school: bool = False, normalized_percent: bool = False,
                                value_rolls: bool = False, level_points: bool = False,
-                               taken_auras: Sequence[int] = (), hand: str | None = None) -> HitModel:
+                               taken_auras: Sequence[int] = (), hand: str | None = None,
+                               known_auras: bool = True) -> HitModel:
+    known = class_file.get('known_auras', []) if known_auras else []
     return script_hit_model(class_file, tooltip_spell, hit_spell, reference_caster(class_file), REFERENCE_TARGET,
-                            [*class_file.get('known_auras', []), *model_auras], value_spell, value_effect, unresisted,
+                            [*known, *model_auras], value_spell, value_effect, unresisted,
                             hit_effect, weapon_only, normalized_value, effective_school,
                             normalized_percent, value_rolls, taken_auras, level_points, hand=hand)
 
@@ -1208,7 +1210,8 @@ def measured_hit_model(class_file: dict, expectation: Expectation, measured: Map
             entry=DUMMY_ENTRY, level=int(measured[VIEW_LEVEL_LABEL]), armor=int(measured[ARMOR_LABEL]),
             resistances={1 << school: int(measured[resistance_label(school)])
                          for school in magic_schools(expectation.model['school_mask'])})
-    auras = [aura for aura in class_file.get('known_auras', []) if measured[known_aura_label(aura)] > 0]
+    auras = [] if expectation.model.get('creature_cast') else [
+        aura for aura in class_file.get('known_auras', []) if measured[known_aura_label(aura)] > 0]
     auras += expectation.model.get('model_auras', [])
     if expectation.model['kind'] == 'melee':
         return melee_model(class_file, caster, target, auras)

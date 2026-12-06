@@ -9719,6 +9719,7 @@ class ScriptHitSpec:
     level_points: bool = False
     hand: str | None = None
     target_entry: int | None = None
+    creature_cast: bool = False
 
 
 def script_hit_label(spec: ScriptHitSpec) -> str:
@@ -9746,6 +9747,9 @@ def script_hit_validate(spec: ScriptHitSpec):
     if spec.minion_model_auras and not spec.caster_entry:
         raise ValueError(f'{spec.spell} script_hit models minion auras {list(spec.minion_model_auras)} without a '
                          f'minion caster_entry')
+    if spec.creature_cast and (not spec.caster_entry or spec.multiplier != 1.0):
+        raise ValueError(f'{spec.spell} script_hit creature_cast reads the hits of a caster_entry creature and takes '
+                         f'no multiplier')
     if spec.strike_owned_entry is not None and (not spec.strike_spell or spec.strike_owned_entry < 1):
         raise ValueError(f'{spec.spell} script_hit strike_owned_entry needs a strike_spell and a positive entry')
     if (spec.control_casts is not None and tuple(spec.control_casts) == tuple(spec.casts)
@@ -9915,7 +9919,7 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
                                            spec.hit_effect, spec.weapon_only, spec.normalized_value,
                                            spec.effective_school, spec.normalized_percent, spec.value_rolls,
                                            spec.level_points, () if spec.caster_entry else spec.model_auras,
-                                           hand=spec.hand)
+                                           hand=spec.hand, known_auras=not spec.creature_cast)
     except Unmodelled as error:
         raise NotModelled(f'{spec.spell} script_hit {spec.hit_spell}: {error.reason}') from error
     label = script_hit_label(spec)
@@ -10042,7 +10046,9 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
            f'integer steps modelled; control arm {control_rule}; {prose_rule(entry.quote, spec.spell)}' + \
            (f'; the tooltip value times {spec.multiplier:g}' if spec.multiplier != 1.0 else '') + \
            ('; the points carry their per-level term at the caster level (SpellEffectInfo::CalcValue)'
-            if spec.level_points else '')
+            if spec.level_points else '') + \
+           ('; a creature-cast hit: the class known auras are left out of the model, they modify only the damage '
+            'the player is credited with' if spec.creature_cast else '')
     record = {**model_record(model, school_mask, None, labels, spec.minimum_hits), 'hit_spell': spec.hit_spell,
               'tooltip_spell': spec.spell, 'control_label': control_label, 'gate_multiplier': spec.multiplier,
               'part': 0,
@@ -10074,6 +10080,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
         record['value_rolls'] = True
     if spec.level_points:
         record['level_points'] = True
+    if spec.creature_cast:
+        record['creature_cast'] = True
     if spec.target_entry is not None:
         record['target_entry'] = spec.target_entry
     if spec.strikes_per_cast is not None:
@@ -10084,7 +10092,7 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
 
 def script_hit_spec(entry: dict) -> ScriptHitSpec:
     for flag in ('weapon_only', 'normalized_value', 'effective_school', 'normalized_percent', 'value_rolls',
-                 'level_points'):
+                 'level_points', 'creature_cast'):
         if type(entry.get(flag, False)) is not bool:
             raise ValueError(f'{entry["spell"]} script_hit {flag} is a boolean, not {entry[flag]!r}')
     return ScriptHitSpec(entry['spell'], entry['name'], entry['quote'], entry['hit_spell'], entry['trials'],
@@ -10117,7 +10125,8 @@ def script_hit_spec(entry: dict) -> ScriptHitSpec:
                          None if 'stacks_read_before_removal' not in entry
                          else tuple(int(value) for value in entry['stacks_read_before_removal']),
                          script_hit_trial_position(entry),
-                         entry.get('level_points', False) is True, entry.get('hand'), entry.get('target_entry'))
+                         entry.get('level_points', False) is True, entry.get('hand'), entry.get('target_entry'),
+                         entry.get('creature_cast', False) is True)
 
 
 def script_hit_trial_position(entry: dict) -> tuple[int, float, float, float, float] | None:

@@ -13502,6 +13502,44 @@ class ScriptHitMultiplierTests(unittest.TestCase):
             behaviour_scenario(load_fixture_class_file(23), {**self.entry('one_disease'), 'multiplier': 0})
 
 
+class ScriptHitCreatureCastTests(unittest.TestCase):
+    def entry(self) -> dict:
+        return next(entry for entry in load_class_file(28)['behaviours']
+                    if entry['spell'] == 500535 and entry.get('label_suffix') == 'bomb_hit')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_a_creature_cast_hit_leaves_the_class_known_auras_out_of_the_model(self):
+        from hits import reference_script_hit_model
+        class_file = load_class_file(28)
+        _, [expectation] = behaviour_scenario(class_file, self.entry())
+        self.assertTrue(expectation.model['creature_cast'])
+        self.assertEqual(expectation.model['modifiers'], [])
+        self.assertIn('a creature-cast hit', expectation.rule)
+        credited = reference_script_hit_model(class_file, 500535, 801982, unresisted=True, hit_effect=0,
+                                              level_points=True)
+        self.assertEqual([modifier.spell_id for modifier in credited.modifiers], [887016])
+        self.assertLess(credited.mean, expectation.model['reference']['mean'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_measured_model_ignores_a_measured_known_aura_for_a_creature_cast_hit(self):
+        from hits import known_aura_label, measured_hit_model
+        class_file = load_class_file(28)
+        _, [expectation] = behaviour_scenario(class_file, self.entry())
+        measured = {**class_file['reference_stats'], known_aura_label(887016): 1.0}
+        for label in expectation.model['measurements'].values():
+            measured.setdefault(label, 60.0 if 'view_level' in label else 0.0)
+        model = measured_hit_model(class_file, expectation, measured)
+        self.assertEqual(model.modifiers, ())
+        self.assertEqual(model.mean, expectation.model['reference']['mean'])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_creature_cast_needs_a_caster_entry_no_multiplier_and_a_boolean(self):
+        for changes in ({'caster_entry': None}, {'multiplier': 1.25}, {'creature_cast': 1}):
+            entry = {key: value for key, value in {**self.entry(), **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(28), entry)
+
+
 class MetricDeltaItemTests(unittest.TestCase):
     def entry(self) -> dict:
         return next(entry for entry in load_fixture_class_file(23)['behaviours']
