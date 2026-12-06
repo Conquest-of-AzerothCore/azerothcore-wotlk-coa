@@ -6992,6 +6992,65 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "Companion of pulses_11400/12600: the beacon (entry 50037) is already summoned 100 ms after the cast, so the pulse counts are read from the build."
+    },
+    {
+      "spell": 681298,
+      "name": "Zap! (the heal follows 1.5 of the bonus healing)",
+      "kind": "hit_ratio",
+      "variant": "bh_slope",
+      "label_suffix": "bh_slope",
+      "quote": "Fires a long range zap of electricity that heals an ally for ${$m1+0+$BH*1.5}.",
+      "observe_spell": 681298,
+      "cast_power": 1700,
+      "learn": [
+        681298
+      ],
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 40,
+      "void_on_cast_failure": true,
+      "expected": 1.2,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 1.2,
+        "source": "tooltip ${$m1+0+$BH*1.5} of Zap! 681298, times 0.8 of the Tinker class tuning aura 887016 (known_auras)"
+      },
+      "expected_source": "Zap! 681298 Effect[0] SPELL_EFFECT_HEAL, tooltip ${$m1+0+$BH*1.5}: 1.5 of the bonus healing, which the QA Test +1000 SP aura 10030 (aura 345 flat spell power, all schools) set to 1000 (control) and 3000 (treatment) raises; the per-hit difference is 1.5 x the read difference x 0.8 of the class tuning aura 887016 (the first read measured 1.2013 and 1.1965 per point), non-critical heals only on a grouped ally at 50% health."
     }
   ],
   "player_observations": [],
@@ -7542,6 +7601,13 @@
         "801801 behaviour_metric_delta summoned_100"
       ],
       "arithmetic": "$801803t1 = 801803 Effect[0] EffectAmplitude 3000 ms, PERIODIC_TRIGGER_SPELL of the beacon heal 706829 (server DBC set 4e4ed9ba); the beacon stands 0.1 s after the build, three heals of 706829 on the damaged caster are counted 11.4 s after it and four 12.6 s after it, bracketing the period to (2.75, 3.15] s, inside 3.0 s +-10%"
+    },
+    {
+      "label": "681298 effect_value #0",
+      "checked_by": [
+        "681298 behaviour_hit_ratio bh_slope"
+      ],
+      "arithmetic": "${$m1+0+$BH*1.5}: bh_slope reads the per-hit difference of Zap! heals on a grouped ally at two flat spell powers (QA Test aura 10030 at 1000 and 3000), +2403 and +2409 per hit against 1.5 x 2000 x 0.8 = 2400 (the 0.8 being the class tuning aura 887016, measured 1.2016 and 1.2046 per point); the base part reads a control mean of 1840 and 1838 at 1000 power against (818 + 1.5 x 1000) x 0.8 = 1854 with 818 the C0 read of $m1 (observation)"
     }
   ]
 }
