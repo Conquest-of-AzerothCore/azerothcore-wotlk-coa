@@ -13,6 +13,7 @@
     { "id": "hero", "race": 1, "class": 1, "level": 60 }
   ],
   "steps": [
+    { "action": "console", "label": "SETUP: Mythic+ released up to +40", "command": "mythic stage 4", "restore": "mythic stage" },
     { "action": "summon", "actor": "hero", "entry": 416000, "as": "edrim", "distance": 3 },
     { "action": "add_item", "actor": "hero", "item": 4500 },
     { "action": "add_item", "actor": "hero", "item": 4500 },

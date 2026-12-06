@@ -81,6 +81,65 @@ class ThreatAboveControlTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.expectation(**changes)
 
+    LEARNED = {'learned_contrast': [92105], 'contrast_aura': 807728, 'opening_auras': [[800317, 1]],
+               'hit_spell': 573292}
+
+    def learned_values(self, expectation, treatment=2.8, control=1.0, aura=(1.0, 0.0)) -> dict:
+        values = {}
+        for arm, ratio, held in (('treatment', treatment, aura[0]), ('control', control, aura[1])):
+            for index, labels in enumerate(expectation.model['samples'][arm]):
+                values[labels['health before']] = 1000000.0
+                values[labels['health after']] = 1000000.0 - DAMAGE[index]
+                values[labels['threat before']] = 0.0
+                values[labels['threat after']] = DAMAGE[index] * ratio
+                values[labels['cast_failure after']] = 0.0
+                values[labels['contrast aura']] = held
+        return values
+
+    def learned_verdict(self, values, expectation) -> Verdict:
+        base = Verdict(expectation.label, 'alert', None, None, None, None, '', 'fake', expectation.spell_id,
+                       expectation.rank_id, expectation.check)
+        return judge_behaviour(base, FakeRun(values), expectation)
+
+    def test_a_learned_contrast_casts_the_same_spell_and_learns_or_unlearns_before_each_arm(self):
+        entry = {key: value for key, value in ENTRY.items() if key != 'control_spell'}
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), {**entry, **self.LEARNED})
+        run.validate(scenario)
+        steps = scenario['steps']
+        casts = [step for step in steps if step['action'] == 'cast']
+        self.assertEqual([step['spell'] for step in casts], [573292] * 10)
+        self.assertEqual(len({step['target'] for step in casts}), 10)
+        switches = [step['action'] for step in steps if step['action'] in ('learn', 'unlearn')
+                    and step['spell'] == 92105]
+        self.assertEqual(switches, ['learn', 'unlearn'] * 5)
+        self.assertEqual([step['spell'] for step in steps if step['action'] == 'learn'].count(573292), 1)
+        self.assertIn({'action': 'set_aura', 'actor': 'caster', 'spell': 800317, 'stacks': 1}, steps)
+        self.assertEqual((expectation.model['contrast'], expectation.model['learned_contrast'],
+                          expectation.model['contrast_aura']), ('learned', [92105], 807728))
+        self.assertIn('unlearns them', scenario['contract'])
+        verdict = self.learned_verdict(self.learned_values(expectation), expectation)
+        self.assertEqual(verdict.status, 'ok')
+        self.assertIn('learning [92105]', verdict.explanation)
+        same = self.learned_verdict(self.learned_values(expectation, treatment=1.0), expectation)
+        self.assertEqual(same.status, 'alert')
+        unheld = self.learned_verdict(self.learned_values(expectation, aura=(1.0, 1.0)), expectation)
+        self.assertEqual(unheld.status, 'alert')
+        self.assertIn('present against the contrast', unheld.explanation)
+
+    def test_without_a_learned_contrast_the_scenario_is_unchanged_and_bad_options_are_refused(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), ENTRY)
+        self.assertNotIn('learned_contrast', expectation.model)
+        self.assertEqual(expectation.model['contrast'], 'own_cast')
+        self.assertFalse(any(step['action'] in ('unlearn', 'set_aura') for step in scenario['steps']))
+        for changes in ({'contrast_aura': 807728}, {'opening_auras': [[800317, 1]]},
+                        {**self.LEARNED, 'control_spell': 803715}, {**self.LEARNED, 'learned_contrast': []},
+                        {**self.LEARNED, 'learned_contrast': [92105, 92105]},
+                        {**self.LEARNED, 'contrast_aura': 0}, {**self.LEARNED, 'opening_auras': [[800317]]}):
+            entry = {key: value for key, value in ENTRY.items()
+                     if key != 'control_spell' or 'learned_contrast' not in changes}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), {**entry, **changes})
+
 
 if __name__ == '__main__':
     unittest.main()

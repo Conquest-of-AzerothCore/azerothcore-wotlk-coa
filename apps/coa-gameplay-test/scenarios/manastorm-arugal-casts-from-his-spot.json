@@ -1,13 +1,14 @@
 {
   "schema": 1,
-  "name": "Archmage Arugal casts from his spot at a player across the lair instead of walking to them",
+  "name": "Manastorm Shadowfang Keep: Archmage Arugal casts from his spot at a player across the lair",
   "contract": [
-    "Archmage Arugal (4275) is a caster who stands at his desk and moves only by Shadow Port. His kit casts Wrath of Arugal",
-    "(2102677) with the SmartAI flag that allows combat movement when the cast fails. Since #12220 limited Wrath to 30 yards,",
-    "a player at the lair door (about 40 yards) made him walk toward the stairs. Wrath keeps the range Spell.dbc gives it",
-    "and ignores line of sight again, as Spell.dbc gives it, and Arugal no longer walks in combat.",
-    "The test pulls a summoned Arugal next to his spawn; it runs the same SmartAI as his spawn.",
-    "The kit rows have no difficulty mask, so the test runs on Normal."
+    "#12621: Archmage Arugal (4275) is a caster who stands at his desk and moves only by Shadow Port. Wrath of Arugal",
+    "(2102677) keeps its Spell.dbc range and ignores line of sight. Since 2026-12-06 the rule that he never walks in",
+    "combat applies only in Manastorm: mod-manastorm-endless disables his combat movement on aggro there, and SmartAI",
+    "row 9015 that did it on every mode is gone. The test stays in the lane's own phase and summons Arugal there, so",
+    "the native Arugal of phase 1 stays out of sight; the summon runs the same SmartAI, leash and Manastorm hook as",
+    "his spawn. The two steps inside move p 5 yards south each: Manastorm stops the combat of a player within 8 yards",
+    "of the stage entrance (game_tele 2115, -109.05, 2159.22), so p crosses the lair at y 2142, 17 yards from it."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -20,9 +21,10 @@
   "players": [
     {
       "id": "p",
-      "race": 1,
-      "class": 1,
+      "race": 5,
+      "class": 23,
       "level": 60,
+      "security": 2,
       "melee_hit_rating": 10000
     }
   ],
@@ -32,7 +34,32 @@
       "ms": 1000
     },
     {
+      "action": "add_item",
+      "actor": "p",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 25,
+      "slot": 15
+    },
+    {
+      "action": "command",
+      "actor": "p",
+      "command": ".manastorm segment test 49"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p entered a private Manastorm Shadowfang Keep",
+      "actor": "p",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
       "action": "teleport",
+      "label": "p walks to Arugal's lair inside the Manastorm instance",
       "actor": "p",
       "map": 33,
       "x": -76.0,
@@ -42,17 +69,12 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: p is in a Normal Shadowfang Keep",
+      "label": "CONTROL: leaving the preparation bubble clears its safety aura",
       "actor": "p",
-      "metric": "map_difficulty",
-      "equals": 0,
-      "within_ms": 15000
-    },
-    {
-      "action": "set_phase",
-      "label": "Join world phase 1, where Shadowfang Keep is spawned",
-      "actor": "p",
-      "value": 1
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
     },
     {
       "action": "wait",
@@ -86,15 +108,17 @@
     },
     {
       "action": "relocate",
-      "label": "p steps 18 yards west, staying in combat",
+      "label": "p steps 18 yards west and 5 south, staying in combat",
       "actor": "p",
-      "dx": -18.0
+      "dx": -18.0,
+      "dy": -5.0
     },
     {
       "action": "relocate",
-      "label": "p steps another 18 yards west, across the lair",
+      "label": "p steps another 18 yards west and 5 south, across the lair",
       "actor": "p",
-      "dx": -18.0
+      "dx": -18.0,
+      "dy": -5.0
     },
     {
       "action": "assert",

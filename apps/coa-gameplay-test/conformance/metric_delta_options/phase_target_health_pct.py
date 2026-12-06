@@ -23,6 +23,14 @@ def phase_steps(spec, pcts: tuple[int, int], after: bool) -> list[dict]:
 
 
 def fixtures(class_file: dict, spec, pcts: tuple[int, int], scenario: dict):
+    if any(name == 'after_target_health' for name, _ in spec.options):
+        scenario['contract'] += (
+            f' The dummy\'s health is set once at the start of each phase, before its setup casts: {pcts[0]}% in '
+            f'the before phase and {pcts[1]}% in the after phase before after_target_health lowers it further '
+            f'(lower than {pcts[0]}%, since the before phase\'s hits already took it below {pcts[0]}% and a '
+            f'health fixture cannot raise it), so a health-gated setup cast and the trigger cast both see it '
+            f'below the gate.')
+        return
     scenario['contract'] += (f' The dummy\'s health is set once at the start of each phase, before its setup casts: '
                              f'{pcts[0]}% in the before phase and {pcts[1]}% in the after phase (lower, since the '
                              f'before phase\'s hits already took it below {pcts[0]}% and a health fixture cannot raise '

@@ -6,6 +6,7 @@
   "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
   "players": [ { "id": "hero", "race": 1, "class": 1, "level": 60 } ],
   "steps": [
+    { "action": "console", "label": "SETUP: Mythic+ released up to +40", "command": "mythic stage 4", "restore": "mythic stage" },
     { "action": "summon", "actor": "hero", "entry": 416000, "as": "edrim", "distance": 3 },
     { "action": "add_item", "actor": "hero", "item": 400168, "count": 2 },
     { "action": "assert", "label": "SETUP: two Mythic 1 robes", "actor": "hero", "metric": "item_count", "item": 400168, "equals": 2 },

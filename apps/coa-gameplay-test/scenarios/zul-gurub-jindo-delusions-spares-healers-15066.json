@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Delusions of Jin'do spares healers while another player can take it (#15066)",
+  "contract": [
+    "#15066: Delusions of Jin'do cursed healers, who cannot kill the Shade of Jin'do the curse sends after them.",
+    "The live logs curse any player; decided by the user in round 15: Jin'do (11380) curses a player in a healer",
+    "specialization (the server's healer list, BossControlRoles::HealerSpecializations) only when no",
+    "other player within 100 yd is free of the vision (2118511). A Boltslinger (class 15, specialization 10) and three",
+    "Grovekeepers (class 31, specialization 58) fight him. Delusions comes 14 s into the fight and every 20 s after.",
+    "After each curse the Boltslinger's vision and damage aura (2118512) are removed, the Boltslinger returns to the",
+    "lane's phase the damage aura left and attacks again, so every curse again chooses from all four players. Five",
+    "curses all land on the Boltslinger and none on a Grovekeeper; a random choice among the four lands five times on",
+    "the Boltslinger with a probability of 1 in 1024. Brainwash (2118502) from the Brain Wash Totems (16 s, then every",
+    "60 s) is lifted 5 s after each curse, so no player is charmed off his threat list when he curses. All players",
+    "have 100,000,000 health."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "dps",
+      "race": 1,
+      "class": 15,
+      "level": 60
+    },
+    {
+      "id": "healer1",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    },
+    {
+      "id": "healer2",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    },
+    {
+      "id": "healer3",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the characters finish logging in",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "label": "healer1 joins the Boltslinger's group",
+      "actor": "dps",
+      "target": "healer1"
+    },
+    {
+      "action": "group",
+      "label": "healer2 joins the Boltslinger's group",
+      "actor": "dps",
+      "target": "healer2"
+    },
+    {
+      "action": "group",
+      "label": "healer3 joins the Boltslinger's group",
+      "actor": "dps",
+      "target": "healer3"
+    },
+    {
+      "action": "specialization",
+      "label": "The Boltslinger takes specialization 10",
+      "actor": "dps",
+      "id": 10
+    },
+    {
+      "action": "specialization",
+      "label": "healer1 takes the healer specialization 58",
+      "actor": "healer1",
+      "id": 58
+    },
+    {
+      "action": "specialization",
+      "label": "healer2 takes the healer specialization 58",
+      "actor": "healer2",
+      "id": 58
+    },
+    {
+      "action": "specialization",
+      "label": "healer3 takes the healer specialization 58",
+      "actor": "healer3",
+      "id": 58
+    },
+    {
+      "action": "teleport",
+      "label": "dps enters Zul'Gurub",
+      "actor": "dps",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: dps is in Zul'Gurub",
+      "actor": "dps",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "healer1 enters Zul'Gurub",
+      "actor": "healer1",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: healer1 is in Zul'Gurub",
+      "actor": "healer1",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "healer2 enters Zul'Gurub",
+      "actor": "healer2",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: healer2 is in Zul'Gurub",
+      "actor": "healer2",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "label": "healer3 enters Zul'Gurub",
+      "actor": "healer3",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: healer3 is in Zul'Gurub",
+      "actor": "healer3",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "dps",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "healer1",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "healer2",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_health",
+      "actor": "healer3",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "dps",
+      "entry": 11380,
+      "as": "jindo",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "encounter_start",
+      "actor": "dps",
+      "boss_entry": 11380,
+      "radius": 30
+    },
+    {
+      "action": "attack",
+      "label": "dps joins the fight",
+      "actor": "dps",
+      "target": "jindo"
+    },
+    {
+      "action": "attack",
+      "label": "healer1 joins the fight",
+      "actor": "healer1",
+      "target": "jindo"
+    },
+    {
+      "action": "attack",
+      "label": "healer2 joins the fight",
+      "actor": "healer2",
+      "target": "jindo"
+    },
+    {
+      "action": "attack",
+      "label": "healer3 joins the fight",
+      "actor": "healer3",
+      "target": "jindo"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Jin'do fights",
+      "actor": "jindo",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: curse 1 lands on the Boltslinger",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "target_actors": [
+        "dps"
+      ],
+      "equals": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Grovekeeper is cursed after curse 1",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "exclude_target_actors": [
+        "dps"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let a Brain Wash Totem channel start",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Free dps from Brainwash",
+      "actor": "dps",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer1 from Brainwash",
+      "actor": "healer1",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer2 from Brainwash",
+      "actor": "healer2",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer3 from Brainwash",
+      "actor": "healer3",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Lift the Boltslinger's vision",
+      "actor": "dps",
+      "spell": 2118511,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Lift the Boltslinger's curse damage",
+      "actor": "dps",
+      "spell": 2118512,
+      "stacks": 0
+    },
+    {
+      "action": "set_phase",
+      "label": "Back in the lane's phase",
+      "actor": "dps"
+    },
+    {
+      "action": "attack",
+      "label": "The Boltslinger rejoins the fight",
+      "actor": "dps",
+      "target": "jindo"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: curse 2 lands on the Boltslinger",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "target_actors": [
+        "dps"
+      ],
+      "equals": 2,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Grovekeeper is cursed after curse 2",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "exclude_target_actors": [
+        "dps"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let a Brain Wash Totem channel start",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Free dps from Brainwash",
+      "actor": "dps",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer1 from Brainwash",
+      "actor": "healer1",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer2 from Brainwash",
+      "actor": "healer2",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer3 from Brainwash",
+      "actor": "healer3",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Lift the Boltslinger's vision",
+      "actor": "dps",
+      "spell": 2118511,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Lift the Boltslinger's curse damage",
+      "actor": "dps",
+      "spell": 2118512,
+      "stacks": 0
+    },
+    {
+      "action": "set_phase",
+      "label": "Back in the lane's phase",
+      "actor": "dps"
+    },
+    {
+      "action": "attack",
+      "label": "The Boltslinger rejoins the fight",
+      "actor": "dps",
+      "target": "jindo"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: curse 3 lands on the Boltslinger",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "target_actors": [
+        "dps"
+      ],
+      "equals": 3,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Grovekeeper is cursed after curse 3",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "exclude_target_actors": [
+        "dps"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let a Brain Wash Totem channel start",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Free dps from Brainwash",
+      "actor": "dps",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer1 from Brainwash",
+      "actor": "healer1",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer2 from Brainwash",
+      "actor": "healer2",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer3 from Brainwash",
+      "actor": "healer3",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Lift the Boltslinger's vision",
+      "actor": "dps",
+      "spell": 2118511,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Lift the Boltslinger's curse damage",
+      "actor": "dps",
+      "spell": 2118512,
+      "stacks": 0
+    },
+    {
+      "action": "set_phase",
+      "label": "Back in the lane's phase",
+      "actor": "dps"
+    },
+    {
+      "action": "attack",
+      "label": "The Boltslinger rejoins the fight",
+      "actor": "dps",
+      "target": "jindo"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: curse 4 lands on the Boltslinger",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "target_actors": [
+        "dps"
+      ],
+      "equals": 4,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Grovekeeper is cursed after curse 4",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "exclude_target_actors": [
+        "dps"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let a Brain Wash Totem channel start",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Free dps from Brainwash",
+      "actor": "dps",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer1 from Brainwash",
+      "actor": "healer1",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer2 from Brainwash",
+      "actor": "healer2",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Free healer3 from Brainwash",
+      "actor": "healer3",
+      "spell": 2118502,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Lift the Boltslinger's vision",
+      "actor": "dps",
+      "spell": 2118511,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Lift the Boltslinger's curse damage",
+      "actor": "dps",
+      "spell": 2118512,
+      "stacks": 0
+    },
+    {
+      "action": "set_phase",
+      "label": "Back in the lane's phase",
+      "actor": "dps"
+    },
+    {
+      "action": "attack",
+      "label": "The Boltslinger rejoins the fight",
+      "actor": "dps",
+      "target": "jindo"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: curse 5 lands on the Boltslinger",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "target_actors": [
+        "dps"
+      ],
+      "equals": 5,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Grovekeeper is cursed after curse 5",
+      "actor": "dps",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 2118511,
+      "source_entry": 11380,
+      "exclude_target_actors": [
+        "dps"
+      ],
+      "equals": 0
+    }
+  ]
+}

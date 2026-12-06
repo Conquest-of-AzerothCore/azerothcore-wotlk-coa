@@ -478,8 +478,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_0].BasePoints = 24;
     if (id == 574336)
         info->Effects[EFFECT_0].BasePoints = 69;
-    if (id == 707067)
-        info->Effects[EFFECT_0].BasePoints = 29;
+    if (id == 520278)
+        info->Effects[EFFECT_0].BasePoints = 279;
 }
 
 bool CarriesWitchblight(Unit const* unit)

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "ToggleXP.Enabled 1 keeps the Blizzard experience lock",
+  "contract": "With the default ToggleXP.Enabled = 1, the Experience Eliminator Behsten 35365 (npc_experience, gossip menu 10638) offers 'I no longer wish to gain experience.' for ToggleXP.Cost (default 100000 copper); choosing it sets PLAYER_FLAGS_NO_XP_GAIN, the character gains no experience, and the lock survives a relog.",
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8914, "y": -133, "z": 80.6, "o": 0 },
+  "players": [
+    { "id": "player", "race": 1, "class": 1, "level": 30 }
+  ],
+  "creatures": [
+    { "id": "behsten", "owner": "player", "entry": 35365, "distance": 2, "faction": 35 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 2000 },
+    { "action": "money", "actor": "player", "copper": 200000 },
+    { "action": "gossip_hello", "actor": "player", "target": "behsten" },
+    { "action": "assert", "label": "DISCRIMINATING: the lock option is offered", "actor": "player", "metric": "gossip_option_text", "index": 0, "text": "I no longer wish to gain experience.", "equals": 1, "within_ms": 2000 },
+    { "action": "gossip_select", "actor": "player", "option": 0, "label": "I no longer wish to gain experience." },
+    { "action": "assert", "label": "The lock costs ToggleXP.Cost", "actor": "player", "metric": "carried_money", "equals": 100000, "within_ms": 2000 },
+    { "action": "snapshot", "actor": "player", "metric": "xp", "save_as": "locked" },
+    { "action": "give_xp", "actor": "player", "amount": 100 },
+    { "action": "assert", "label": "The locked character gains no experience", "actor": "player", "metric": "xp", "relative_to": "locked", "equals": 0 },
+
+    { "action": "relog", "actor": "player" },
+    { "action": "snapshot", "actor": "player", "metric": "xp", "save_as": "after_login" },
+    { "action": "give_xp", "actor": "player", "amount": 100 },
+    { "action": "assert", "label": "DISCRIMINATING: the lock survives a login", "actor": "player", "metric": "xp", "relative_to": "after_login", "equals": 0 }
+  ]
+}

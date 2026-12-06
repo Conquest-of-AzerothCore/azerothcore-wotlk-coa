@@ -29,7 +29,7 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(select_ally.parse('ally3'), 'ally3')
 
     def test_other_values_are_refused(self):
-        for raw in ('caster', 'dummy', 'ally17', True, 1, {'ally': 1}, ''):
+        for raw in ('caster', 'dummy', 'ally22', True, 1, {'ally': 1}, ''):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 select_ally.parse(raw)
 

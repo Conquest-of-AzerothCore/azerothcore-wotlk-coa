@@ -579,7 +579,7 @@ def validate_event_time_step(step, where, actor_ids, player_ids):
 
 MAX_PLAYERS = {1: 8, 2: 25}
 MAX_TIMEOUT_MS = {1: 600000, 2: 1200000}
-MAX_SIMULATED_TIMEOUT_MS = {1: 3600000, 2: 3600000}
+MAX_SIMULATED_TIMEOUT_MS = {1: 7200000, 2: 7200000}
 REAL_CLOCK = 'real'
 SIMULATED_CLOCK = 'simulated'
 
@@ -672,7 +672,8 @@ def validate(scenario, clock=REAL_CLOCK):
           'two_side', 'quest_log_size', 'max_player_level', 'lfg_mail_item_on_full_inventory',
           'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
-          'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty', 'ping_enabled'},
+          'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty', 'ping_enabled',
+          'toggle_xp_disabled'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -687,6 +688,7 @@ def validate(scenario, clock=REAL_CLOCK):
         require(scenario.get('chat_log') is True, 'chat_log_max_pending needs chat_log')
         number(scenario['chat_log_max_pending'], 'chat_log_max_pending', 1, 1000000, True)
     require(type(scenario.get('battleground_kill_xp', False)) is bool, 'battleground_kill_xp must be boolean')
+    require(type(scenario.get('toggle_xp_disabled', False)) is bool, 'toggle_xp_disabled must be boolean')
     if 'battleground_rank_catch_up' in scenario:
         rank_catch_up = scenario['battleground_rank_catch_up']
         keys(rank_catch_up, set(), {'raise_below_top', 'lower_above_top'}, 'battleground_rank_catch_up')
