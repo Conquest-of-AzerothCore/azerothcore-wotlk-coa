@@ -9160,6 +9160,51 @@
         ]
       },
       "observe_source": "AscensionRunemasterEchoes.cpp HasContract: Zenith 712325 RecoveryTime 45000 without charges, variant 712389 MaxCharges 2, ChargeRecoveryTime 45000, ChargeCategoryId 542, Duration 6000 and ExcludeCasterAuraSpell 712389 (no recast while the 6 s aura is up); WantsVariant needs the Runic specialization (61), Zenith and Echoes 521211 learned: the entry switches to specialization 61, learns Zenith after the switch (learn_after_specialization) and Echoes is the gate learned in the after phase only. The attempt at 46000 ms lands: the first charge came back by then (recharge not longer than 46 s)."
+    },
+    {
+      "spell": 560540,
+      "name": "Leyline Disturbance (melee haste +10%)",
+      "kind": "metric_delta",
+      "variant": "haste",
+      "label_suffix": "haste",
+      "quote": "Increases melee and ranged haste of party and raid members within $a1 yds by $s1%.",
+      "trigger_spell": 60235,
+      "gate_spell": 560540,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2300,
+      "expected": 2090.9091,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560540 Leyline Disturbance Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) aura 192 MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = +10% ($s1; Spell.dbc), in spell_group 2000182 (stack_rule 3 EXCLUSIVE_SAME_EFFECT) with Elune's Blessing 300876 (aura 192 +10%, same group). Weapon set Engravement (spell_weapon_sets 560540), Scimitar 2027 speed_ms 2300: the main-hand attack_time_ms moves from 2300 ms to 2300 / 1.10 = 2090.91 ms (tol 2 excludes 2300 and 1900) after a real learn of 560540."
+    },
+    {
+      "spell": 560540,
+      "name": "Leyline Disturbance (does not stack with Elune's Blessing 300876)",
+      "kind": "metric_delta",
+      "variant": "no_stack",
+      "label_suffix": "no_stack",
+      "quote": "Does not stack with similar effects.",
+      "trigger_spell": 60235,
+      "gate_spell": 560540,
+      "target": "caster",
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 2090.9091,
+      "expected": 2090.9091,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "560540 Leyline Disturbance Effect[0] SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) aura 192 MOD_MELEE_RANGED_HASTE, BasePoints 9 + 1 = +10% ($s1; Spell.dbc), in spell_group 2000182 (stack_rule 3 EXCLUSIVE_SAME_EFFECT) with Elune's Blessing 300876 (aura 192 +10%, same group). Elune's Blessing 300876 is learned up front as a fixture: 2300 / 1.10 = 2090.91 ms before; after also learning 560540 the group keeps the single +10% and the reading stays 2090.91 (tol 2 excludes the stacked 2300 / 1.21 = 1900.83).",
+      "learn": [
+        300876
+      ]
     }
   ],
   "player_observations": [],
