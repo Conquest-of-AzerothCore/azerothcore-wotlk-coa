@@ -1228,8 +1228,13 @@
   {
     "spell": 560316,
     "clause": "Not usable in combat.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "560316 cast_condition blocked",
+      "560316 cast_condition allowed"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 560527,
@@ -1447,9 +1452,12 @@
     "spell": 561265,
     "clause": "Adjust the leylines beneath you, causing them to redirect the threat you generate for $d to the targeted party member.",
     "labels": [
-      "561265 aura_duration_ms #0"
+      "561265 aura_duration_ms #0",
+      "561265 behaviour_threat_redirect"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 561350,
@@ -1907,8 +1915,14 @@
   {
     "spell": 705546,
     "clause": "Your Leyfeed now steals 1 additional magic effect from the target.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "705546 behaviour_dispel_count steal no_cast magic",
+      "705546 behaviour_dispel_count steal without magic",
+      "705546 behaviour_dispel_count steal with magic"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 705550,
@@ -2733,13 +2747,40 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p27"
+    "source_prove": "p27",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261206_04_runemaster_runeblade_recharge_text.sql",
+      "commit": "c7178d7e32",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner card Q-rm-5 A (2026-12-06, decisions.md O-h; rule DBC before tooltip text, 2026-11-30): Runeblade recharges in 5000 ms from SpellChargesCategory 110 and the client text is realigned to '5 sec recharge'.",
+      "spell": 573447,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 573447,
-    "clause": "6 sec recharge",
-    "labels": [],
-    "kind": "claim"
+    "clause": "5 sec recharge",
+    "dbc_clause": "6 sec recharge",
+    "labels": [
+      "573447 behaviour_metric_delta charges_after_recharge",
+      "573447 behaviour_metric_delta charges_before_recharge"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane-f p03",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261206_04_runemaster_runeblade_recharge_text.sql",
+      "commit": "c7178d7e32",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner card Q-rm-5 A (2026-12-06, decisions.md O-h; rule DBC before tooltip text, 2026-11-30): Runeblade recharges in 5000 ms from SpellChargesCategory 110 and the client text is realigned to '5 sec recharge'.",
+      "spell": 573447,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 573447,
@@ -2751,7 +2792,17 @@
     ],
     "kind": "claim",
     "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261206_04_runemaster_runeblade_recharge_text.sql",
+      "commit": "c7178d7e32",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner card Q-rm-5 A (2026-12-06, decisions.md O-h; rule DBC before tooltip text, 2026-11-30): Runeblade recharges in 5000 ms from SpellChargesCategory 110 and the client text is realigned to '5 sec recharge'.",
+      "spell": 573447,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 707149,
@@ -3151,9 +3202,12 @@
     "spell": 800995,
     "clause": "Interrupt your target's spellcasting, preventing any spell in that school from being cast for $d.",
     "labels": [
-      "800995 aura_duration_ms #0"
+      "800995 aura_duration_ms #0",
+      "800995 behaviour_expiry lockout"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 801086,
@@ -4406,9 +4460,13 @@
     "spell": 806996,
     "clause": "While Runic Tattoos: Earth is active, you now periodically gain Granite Shield every $t1 sec.",
     "labels": [
-      "806996 aura_amplitude_ms #0"
+      "806996 aura_amplitude_ms #0",
+      "806996 behaviour_metric_delta tick_period",
+      "806996 behaviour_metric_delta tick_period_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7"
   },
   {
     "spell": 806996,
