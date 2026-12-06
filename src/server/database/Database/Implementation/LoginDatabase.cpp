@@ -80,6 +80,8 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "ON DUPLICATE KEY UPDATE last_seen = VALUES(last_seen)", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_REP_ACCOUNT_HWID_SESSION,
         "REPLACE INTO account_hwid_session (account_id, login_time, hashes) VALUES (?, ?, ?)", CONNECTION_ASYNC);
+    PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_SESSION,
+        "SELECT hashes FROM account_hwid_session WHERE account_id = ?", CONNECTION_SYNCH);
     PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_LATEST,
         "SELECT kind, hash FROM (SELECT kind, hash, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY last_seen DESC) AS newest "
         "FROM account_hwid WHERE account_id = ? AND last_seen >= ?) AS ranked WHERE newest = 1", CONNECTION_SYNCH);

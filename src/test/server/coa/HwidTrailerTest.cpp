@@ -495,6 +495,46 @@ TEST(Hwid, Extend_LaterUnbandateOutlasts)
     EXPECT_FALSE(OutlastsBan(BanTerm{ 200, 400 }, BanTerm{ 100, 500 }));
 }
 
+TEST(Hwid, BanTarget_AccountOrCharacterAlone)
+{
+    EXPECT_EQ(ChooseBanTargetAccount(7, 0), std::optional<uint32>(7));
+    EXPECT_EQ(ChooseBanTargetAccount(0, 9), std::optional<uint32>(9));
+    EXPECT_EQ(ChooseBanTargetAccount(0, 0), std::optional<uint32>(0));
+}
+
+TEST(Hwid, BanTarget_AccountNamedAsItsOwnCharacter)
+{
+    EXPECT_EQ(ChooseBanTargetAccount(7, 7), std::optional<uint32>(7));
+}
+
+TEST(Hwid, BanTarget_AccountAndCharacterOfAnotherAccountIsAmbiguous)
+{
+    EXPECT_FALSE(ChooseBanTargetAccount(7, 9).has_value());
+}
+
+TEST(Hwid, Describe_NamesKindAndShowsLeadingHashBytes)
+{
+    Component disk = MakeComponent(KindSystemDisk, 0x00);
+    disk.hash[0] = 0x0A;
+    disk.hash[7] = 0xF1;
+    disk.hash[8] = 0xEE;
+    EXPECT_EQ(DescribeComponents({ disk, MakeComponent(KindHostMac, 0xAB) }),
+        "Disk 0a000000000000f1, Host MAC abababababababab");
+}
+
+TEST(Hwid, Describe_EmptyForNoComponents)
+{
+    EXPECT_TRUE(DescribeComponents({}).empty());
+}
+
+TEST(Hwid, Describe_EveryKindHasAName)
+{
+    for (uint8 kind = MinKind; kind <= MaxKind; ++kind)
+        EXPECT_NE(KindName(kind), "Unknown") << "kind " << uint32(kind);
+
+    EXPECT_EQ(KindName(uint8(MaxKind + 1)), "Unknown");
+}
+
 TEST(Hwid, SessionHashes_KindThenHash)
 {
     std::vector<uint8> const encoded = EncodeSessionHashes(MakeTrailer({ MakeComponent(1, 0x11), MakeComponent(7, 0xAB) }));

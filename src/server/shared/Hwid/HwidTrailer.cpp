@@ -246,4 +246,56 @@ namespace Acore::Hwid
         }
         return components;
     }
+
+    std::optional<uint32> ChooseBanTargetAccount(uint32 namedAccountId, uint32 characterAccountId)
+    {
+        if (namedAccountId && characterAccountId && namedAccountId != characterAccountId)
+            return std::nullopt;
+
+        return namedAccountId ? namedAccountId : characterAccountId;
+    }
+
+    std::string_view KindName(uint8 kind)
+    {
+        switch (kind)
+        {
+            case KindSystemUuid:
+                return "System UUID";
+            case KindBaseboard:
+                return "Board";
+            case KindSystemDisk:
+                return "Disk";
+            case KindTpm:
+                return "TPM";
+            case KindPrimaryMac:
+                return "MAC";
+            case KindHostDisk:
+                return "Host disk";
+            case KindHostMac:
+                return "Host MAC";
+            default:
+                return "Unknown";
+        }
+    }
+
+    std::string DescribeComponents(std::vector<Component> const& components)
+    {
+        static constexpr char HexDigits[] = "0123456789abcdef";
+
+        std::string text;
+        for (Component const& component : components)
+        {
+            if (!text.empty())
+                text += ", ";
+
+            text += KindName(component.kind);
+            text += ' ';
+            for (size_t i = 0; i < FingerprintBytes; ++i)
+            {
+                text += HexDigits[component.hash[i] >> 4];
+                text += HexDigits[component.hash[i] & 0x0F];
+            }
+        }
+        return text;
+    }
 }

@@ -101,7 +101,7 @@ public:
         return commandTable;
     }
 
-    static std::string ExtractBanTarget(char* args, char*& rest, bool characterName)
+    static std::string ExtractBanTarget(char* args, char*& rest, bool characterName, bool* quoted = nullptr)
     {
         char* first = strtok(args, " ");
         rest = first ? strtok(nullptr, "") : nullptr;
@@ -116,6 +116,9 @@ public:
         tail.remove_prefix(std::min(tail.find_first_not_of(' '), tail.size()));
         if (!joinQuotedPlayerName(target, tail))
             return target;
+
+        if (quoted)
+            *quoted = true;
 
         rest = tail.empty() ? nullptr : const_cast<char*>(tail.data());
         return target;
@@ -191,22 +194,34 @@ public:
         return HandleBanHelper(BAN_HWID, args, handler);
     }
 
-    static uint32 ResolveHwidBanTarget(std::string const& target, std::string& accountName)
+    static uint32 ResolveHwidBanTarget(ChatHandler* handler, std::string const& target, bool characterOnly,
+        std::string& accountName)
     {
+        uint32 namedAccountId = 0;
         accountName = target;
-        if (Utf8ToUpperOnlyLatin(accountName))
-            if (uint32 accountId = AccountMgr::GetId(accountName))
-                return accountId;
+        if (!characterOnly && Utf8ToUpperOnlyLatin(accountName))
+            namedAccountId = AccountMgr::GetId(accountName);
 
         std::string characterName = target;
-        if (!normalizePlayerName(characterName))
-            return 0;
+        uint32 const characterAccountId =
+            normalizePlayerName(characterName) ? sCharacterCache->GetCharacterAccountIdByName(characterName) : 0;
 
-        uint32 const accountId = sCharacterCache->GetCharacterAccountIdByName(characterName);
-        if (!accountId || !AccountMgr::GetName(accountId, accountName))
+        std::optional<uint32> const accountId =
+            Acore::Hwid::ChooseBanTargetAccount(namedAccountId, characterAccountId);
+        if (!accountId)
+        {
+            handler->SendErrorMessage("'{}' is an account and also a character of another account; nothing was done. "
+                "Quote the name for the character's account; for the account, quote one of its characters.", target);
             return 0;
+        }
 
-        return accountId;
+        if (!*accountId || !AccountMgr::GetName(*accountId, accountName))
+        {
+            handler->SendErrorMessage(LANG_BAN_NOTFOUND, "account or character", target);
+            return 0;
+        }
+
+        return *accountId;
     }
 
     static std::vector<Acore::Hwid::Component> LoadLatestHardwareIds(uint32 accountId)
@@ -344,16 +359,13 @@ public:
         return kicked;
     }
 
-    static bool BanHardwareIds(ChatHandler* handler, std::string const& target, std::string const& duration,
-        std::string const& reason, std::string const& author)
+    static bool BanHardwareIds(ChatHandler* handler, std::string const& target, bool characterOnly,
+        std::string const& duration, std::string const& reason, std::string const& author)
     {
         std::string accountName;
-        uint32 const accountId = ResolveHwidBanTarget(target, accountName);
+        uint32 const accountId = ResolveHwidBanTarget(handler, target, characterOnly, accountName);
         if (!accountId)
-        {
-            handler->SendErrorMessage(LANG_BAN_NOTFOUND, "account or character", target);
             return false;
-        }
 
         uint32 const durationSecs = TimeStringToSecs(duration);
         bool const permanent = durationSecs == 0 && atoi(duration.c_str()) < 0;
@@ -441,7 +453,9 @@ public:
             return false;
 
         char* rest = nullptr;
-        std::string nameOrIP = ExtractBanTarget((char*)args, rest, mode == BAN_CHARACTER || mode == BAN_HWID);
+        bool quotedTarget = false;
+        std::string nameOrIP =
+            ExtractBanTarget((char*)args, rest, mode == BAN_CHARACTER || mode == BAN_HWID, &quotedTarget);
         if (nameOrIP.empty())
             return false;
 
@@ -488,7 +502,7 @@ public:
                 banReturn = sBan->BanAccountByPlayerName(nameOrIP, durationStr, reasonStr, handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console");
                 break;
             case BAN_HWID:
-                return BanHardwareIds(handler, nameOrIP, durationStr, reasonStr,
+                return BanHardwareIds(handler, nameOrIP, quotedTarget, durationStr, reasonStr,
                     handler->GetSession() ? handler->GetSession()->GetPlayerName() : "Console");
             case BAN_IP:
             default:
@@ -987,15 +1001,12 @@ public:
         return HandleUnBanHelper(BAN_HWID, args, handler);
     }
 
-    static bool UnbanHardwareIds(ChatHandler* handler, std::string const& target)
+    static bool UnbanHardwareIds(ChatHandler* handler, std::string const& target, bool characterOnly)
     {
         std::string accountName;
-        uint32 const accountId = ResolveHwidBanTarget(target, accountName);
+        uint32 const accountId = ResolveHwidBanTarget(handler, target, characterOnly, accountName);
         if (!accountId)
-        {
-            handler->SendErrorMessage(LANG_BAN_NOTFOUND, "account or character", target);
             return false;
-        }
 
         LoginDatabasePreparedStatement* countStmt =
             LoginDatabase.GetPreparedStatement(LOGIN_SEL_HWID_BANNED_ACTIVE_COUNT);
@@ -1038,7 +1049,9 @@ public:
             return false;
 
         char* rest = nullptr;
-        std::string nameOrIP = ExtractBanTarget((char*)args, rest, mode == BAN_CHARACTER || mode == BAN_HWID);
+        bool quotedTarget = false;
+        std::string nameOrIP =
+            ExtractBanTarget((char*)args, rest, mode == BAN_CHARACTER || mode == BAN_HWID, &quotedTarget);
         if (nameOrIP.empty())
             return false;
 
@@ -1063,7 +1076,7 @@ public:
                     return false;
                 break;
             case BAN_HWID:
-                return UnbanHardwareIds(handler, nameOrIP);
+                return UnbanHardwareIds(handler, nameOrIP, quotedTarget);
         }
 
         switch (mode)

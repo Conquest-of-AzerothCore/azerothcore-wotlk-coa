@@ -24,6 +24,8 @@
 #include <functional>
 #include <map>
 #include <optional>
+#include <string>
+#include <string_view>
 #include <vector>
 
 namespace Acore::Hwid
@@ -40,12 +42,17 @@ namespace Acore::Hwid
     constexpr uint8 PlatformWineLast = 3;
     constexpr uint8 MinKind = 1;
     constexpr uint8 MaxKind = 7;
+    constexpr uint8 KindSystemUuid = 1;
+    constexpr uint8 KindBaseboard = 2;
     constexpr uint8 KindSystemDisk = 3;
+    constexpr uint8 KindTpm = 4;
     constexpr uint8 KindPrimaryMac = 5;
     constexpr uint8 KindHostDisk = 6;
     constexpr uint8 KindHostMac = 7;
     // Active hwid_banned rows per source account, the .ban hwid rows included; growth stops there.
     constexpr uint64 MaxBanRowsPerAccount = 16;
+    // Leading hash bytes shown to staff: enough to compare two machines, too few to forge a trailer from.
+    constexpr size_t FingerprintBytes = 8;
 
     struct Component
     {
@@ -105,6 +112,11 @@ namespace Acore::Hwid
     bool OutlastsBan(BanTerm const& candidate, BanTerm const& current);
     std::vector<uint8> EncodeSessionHashes(Trailer const& trailer);
     std::optional<std::vector<Component>> DecodeSessionHashes(std::vector<uint8> const& bytes);
+    // 0: neither exists. No value: the name is an account and also a character of another account.
+    std::optional<uint32> ChooseBanTargetAccount(uint32 namedAccountId, uint32 characterAccountId);
+    std::string_view KindName(uint8 kind);
+    // "Disk 0123456789abcdef, MAC ..." in the order given; empty for no components.
+    std::string DescribeComponents(std::vector<Component> const& components);
 }
 
 #endif
