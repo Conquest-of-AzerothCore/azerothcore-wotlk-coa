@@ -10234,6 +10234,16 @@
       ],
       "setup_only_after": true,
       "setup_wait_ms": 2500,
+      "after_setup_owned_auras": {
+        "index": 0,
+        "entry": 50600,
+        "auras": [
+          [
+            43689,
+            1
+          ]
+        ]
+      },
       "target": "dummy",
       "area_dummies": [
         4,
@@ -10269,7 +10279,7 @@
           ]
         ]
       },
-      "observe_source": "Shrapnel Mine 706647 (embedded in the 803074 tooltip, mine 50600 one yard in front of the caster), Remote Detonation 801798: 706648 MaxAffectedTargets 5, radius index 13 = 10 yd. Six dummies stand within 10 yd of the mine; the mine casts 706648 once per struck enemy, so the damage events of 706648 from creature entry 50600 (spell_damage_count, every target) read 5 (0 before the mine exists); the caster's spell hit rating 10000 leaves no miss.",
+      "observe_source": "Shrapnel Mine 706647 (embedded in the 803074 tooltip, mine 50600 one yard in front of the caster), Remote Detonation 801798: 706648 MaxAffectedTargets 5, radius index 13 = 10 yd. Six dummies stand within 10 yd of the mine; the mine casts 706648 once per struck enemy, so the damage events of 706648 from creature entry 50600 (spell_damage_count, every target) read 5 (0 before the mine exists). 706648 is a ranged Physical spell cast by the mine, which has no hit of its own (the caster's spell hit rating 10000 does not reach it: a diagnostic of 32 runs read 160 casts and 154 damage events, 6 runs one short, Unit::MeleeSpellMissChance), so the fixture aura 43689 (+20% Hit Chance, aura 333, which raises a creature's melee, ranged and spell hit, SpellAuraEffects.cpp HandleAscensionModHitChanceAll) is set on the caster's own mine after the setup cast and leaves no miss.",
       "measure_actor": "caster"
     },
     {

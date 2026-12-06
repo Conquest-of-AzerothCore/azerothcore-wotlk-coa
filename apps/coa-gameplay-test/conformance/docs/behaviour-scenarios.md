@@ -2785,6 +2785,8 @@ Options with a module:
   after the last setup cast of each phase, a mismatch is `unmeasured` (ADR 1257)
 - [`after_setup_auras`](metric_delta_options/after_setup_auras.md): a stack-count fixture on the caster or the dummy
   right after a named setup cast of each phase, for a cap no real feed reaches in time (ADR 1391, provisional)
+- [`after_setup_owned_auras`](metric_delta_options/after_setup_owned_auras.md): an aura fixture on the caster's own
+  creature that a named setup cast summoned, right after that cast of each phase (ADR 1610, provisional)
 - [`setup_cast_targets`](metric_delta_options/setup_cast_targets.md): one target per setup cast, the named point
   `setup_cast_target` (ADR 1256)
 - [`before_trigger_reads`](metric_delta_options/before_trigger_reads.md): a unit aura (caster or dummy) read before the
