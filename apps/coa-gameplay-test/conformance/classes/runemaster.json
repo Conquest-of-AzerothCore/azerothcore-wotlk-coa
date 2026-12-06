@@ -18729,6 +18729,73 @@
       "gate_spell": 500309,
       "setup_actor_aura": 803785,
       "dummy_distance": 10
+    },
+    {
+      "spell": 653267,
+      "name": "Arcane Engraving (no more than once every 5 sec)",
+      "kind": "metric_delta",
+      "variant": "icd_5s",
+      "label_suffix": "icd_5s",
+      "quote": "This can not occur more than once every 5 sec.",
+      "trigger_spell": 653263,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653263,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 5,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653267 Arcane Engraving: native spell_proc row (ProcFlags 0x10154, Chance 0 so the DBC ProcChance 40, Cooldown 5000 ms); the payload 653263 is itself direct damage that rolls the proc (as the Ice payload 653217 does, p70). 653267 held (phase aura) with its roll forced to 100% (forced_roll on 653267): three real casts of the payload 653263 at the dummy 10 yd away: the first at 0 ms hits and procs once (2 hits), the second 4400 ms later is inside the 5 s window (1 hit, no proc), the third 1050 ms after it (5450 ms after the first, the 1000 ms global cooldown of the payload) is outside it (2 hits): 5 hits of 653263 in all, read 1200 ms after the last cast; without the window the count would be 6 (a window under 4400 ms) and with a window over 5450 ms it would be 3. 823764 and 984954 on the caster.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653267,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653263
+      ],
+      "forced_roll": {
+        "talent": 653267,
+        "forced_percent": 1000
+      },
+      "after_trigger_casts": [
+        {
+          "spell": 653263,
+          "delay_ms": 4400,
+          "target": "dummy"
+        },
+        {
+          "spell": 653263,
+          "delay_ms": 1050,
+          "target": "dummy"
+        }
+      ],
+      "after_at_least": 5,
+      "after_at_most": 5
     }
   ],
   "player_observations": [],
