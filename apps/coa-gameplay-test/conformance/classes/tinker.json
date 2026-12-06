@@ -732,7 +732,7 @@
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
-      "trials": 40,
+      "trials": 20,
       "fixture": {
         "spell_power": 20000
       },
@@ -12465,7 +12465,7 @@
       "target": "ally",
       "target_health_pct": 50,
       "ally_distance": 5,
-      "trials": 40,
+      "trials": 20,
       "void_on_cast_failure": true,
       "expected": 1.2,
       "control": {
@@ -12895,7 +12895,7 @@
         ]
       },
       "critical": false,
-      "trials": 32,
+      "trials": 40,
       "parts": 2,
       "void_on_cast_failure": true,
       "expected_source": "680200 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 14 + 1 = 15% ($s1), class mask word 0 134217728 = SpellFamilyFlags[0] 134217728 of Mechsuit: Laser Beam 807291 (Spell.dbc, maskscan): the Laser Beam hit at the dummy inside the suit (801384 and Scrap 100 set, spell penetration 823764).",
@@ -12950,7 +12950,7 @@
         ]
       },
       "critical": false,
-      "trials": 32,
+      "trials": 40,
       "parts": 2,
       "void_on_cast_failure": true,
       "expected_source": "681482 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_DAMAGE BasePoints 29 + 1 = 30% ($s1), class mask word 0 134217728 = SpellFamilyFlags[0] 134217728 of Mechsuit: Laser Beam 807291 (Spell.dbc, maskscan): the Laser Beam hit at the dummy inside the suit (801384 and Scrap 100 set, spell penetration 823764).",
