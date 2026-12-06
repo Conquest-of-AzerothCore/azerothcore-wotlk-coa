@@ -16543,6 +16543,125 @@
       },
       "after_at_least": 1010.4,
       "after_at_most": 1018.4
+    },
+    {
+      "spell": 653223,
+      "name": "Air Engraving (the replicated damage ignores armor)",
+      "kind": "metric_delta",
+      "variant": "replica_armor",
+      "label_suffix": "replica_armor",
+      "quote": "Replicated damage ignores armor.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 653226,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 138.4,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653225 Air Engraving proc aura held on the caster (phase aura), its 15% roll forced to 100% (forced_roll on 653225); one real Runeblade 573447 at the dummy 5 yd in front (landed hit 461.4 +-3 at 0 spell power: p50 arithmetic (344 + 71.7) x 1.11 with 984954 and 64481, no crit) makes the proc copy 30% ($s of 653225 Effect[0] BasePoints 29 + 1) of the damage dealt as 653226 (aura_ascension_runemaster_air_engraving.CopyDamage, int(461 x 30 / 100) = 138): the replica, school Normal+Nature, carries SPELL_ATTR0_CU_IGNORE_ARMOR and ignores caster modifiers (AscensionRunemasterDamageModifiers.cpp), so it reads 138 whatever the target's armor. 823764 on the caster.  Read: the 653226 damage on the dummy (window 135-142 = 30% of the Runeblade hit 448-473 truncated).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653225,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "forced_roll": {
+        "talent": 653225,
+        "forced_percent": 1000
+      },
+      "after_at_least": 135,
+      "after_at_most": 142
+    },
+    {
+      "spell": 653223,
+      "name": "Air Engraving (the dummy that takes the replica has armor)",
+      "kind": "metric_delta",
+      "variant": "dummy_armor",
+      "label_suffix": "dummy_armor",
+      "quote": "Replicated damage ignores armor.",
+      "trigger_spell": 573447,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "metric": "armor",
+      "fields": {},
+      "before_expected": 528,
+      "expected": 528,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653225 Air Engraving proc aura held on the caster (phase aura), its 15% roll forced to 100% (forced_roll on 653225); one real Runeblade 573447 at the dummy 5 yd in front (landed hit 461.4 +-3 at 0 spell power: p50 arithmetic (344 + 71.7) x 1.11 with 984954 and 64481, no crit) makes the proc copy 30% ($s of 653225 Effect[0] BasePoints 29 + 1) of the damage dealt as 653226 (aura_ascension_runemaster_air_engraving.CopyDamage, int(461 x 30 / 100) = 138): the replica, school Normal+Nature, carries SPELL_ATTR0_CU_IGNORE_ARMOR and ignores caster modifiers (AscensionRunemasterDamageModifiers.cpp), so it reads 138 whatever the target's armor. 823764 on the caster.  Control read of the dummy's armor (528, diag p72): without IGNORE_ARMOR a Normal-school hit of 138 would lose about 9% (about 126), under the 135 floor of the replica entry.",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          653225,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        573447
+      ],
+      "forced_roll": {
+        "talent": 653225,
+        "forced_percent": 1000
+      },
+      "after_at_least": 528,
+      "after_at_most": 528
     }
   ],
   "player_observations": [],
