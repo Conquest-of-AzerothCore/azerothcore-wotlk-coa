@@ -166,7 +166,7 @@ class SourceSelectionTests(unittest.TestCase):
 
     def test_unfinished_class_and_no_effect_files_print_nothing(self):
         self.assertIsNone(check_source.conformance_reruns([
-            'src/server/coa/AscensionTinker.cpp', 'src/server/coa/AscensionAccountInfo.cpp',
+            'src/server/coa/AscensionBarbarian.cpp', 'src/server/coa/AscensionAccountInfo.cpp',
             'data/sql/updates/pending_db_world/x.sql']))
 
     def test_rerun_invocation_names_selected_classes(self):
