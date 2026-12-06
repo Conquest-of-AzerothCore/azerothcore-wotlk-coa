@@ -3175,6 +3175,50 @@
       },
       "void_on_cast_failure": true,
       "observe_source": "Whisperwind 807823 Effect[1] aura 31 (SPELL_AURA_MOD_INCREASE_SPEED, EffectBasePoints 19 -> $s2 = 20) on the enemies inside the 807823 radius (index 13), DurationIndex 39 = 2000 ms ($d). The dummy run_speed_rate reads its own base before the cast, 1.2 times it 900 ms after, and the base again 2400 ms after the cast; Runeshroud 500288 (stealth form, cast_auras) and spell penetration 823764 on the caster."
+    },
+    {
+      "spell": 803018,
+      "name": "Fracture (guaranteed critical strike against Frozen targets)",
+      "kind": "crit_rate",
+      "variant": "frozen_crit",
+      "label_suffix": "frozen_crit",
+      "quote": "Damage dealt is guaranteed to critically strike against frozen targets.",
+      "expected": 100,
+      "treatment_share": 100,
+      "observe_spell": 803018,
+      "learn": [
+        803018
+      ],
+      "control": {
+        "auras": [
+          [
+            500288,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "casts": [
+          807822
+        ],
+        "auras": [
+          [
+            500288,
+            1
+          ],
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "cast_power": 1000,
+      "trials": 130,
+      "expected_source": "Fracture 803018 (AscensionRunemasterTalentEffects.cpp runemaster_fracture_frozen_critical: hit.crit = true when the target has AURA_STATE_FROZEN). Both arms hold Runeshroud 500288 (the stance Fracture needs) and spell penetration 823764; the control arm casts Fracture at the dummy as it is (natural crit, 99% Wilson upper bound far below 95%), the treatment arm casts Cryobrand 807822 first (a Frost aura 26 root that keeps Runeshroud: its Frost school and MOD_ROOT make the dummy AURA_STATE_FROZEN, SpellInfo.cpp:2374-2378; Frost Nova 122 ends the stealth form before the Fracture cast, 0 landed hits) and must crit 130 of 130 (99% Wilson lower bound 130 / (130 + 2.576^2) = 95.1% >= the 95% G-19 floor). Residual false-pass probability at a true 95% crit chance: 0.95^130 = 1.3e-3 per run, 1.7e-6 per pair."
     }
   ],
   "player_observations": [],
