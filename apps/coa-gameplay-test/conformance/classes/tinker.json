@@ -14369,6 +14369,1138 @@
       "force_crit": "ranged",
       "dummy_distance": 20,
       "observe_source": "Scrapshielding 806627: the Check case is (damage || healing) && critical && Chance(player,806627,10000) (AscensionTinkerEvents.cpp:134): ProcChance 100 and a 10000 ms timer; the Proc case casts Scrapshield 806628 on the caster (AscensionTinkerEvents.cpp:200). Three Scrap Shots 500549 forced to crit (ranged_crit_rating) at a dummy 20 yd away (Scrap Shot is refused TOO_CLOSE at 5 yd), 5000 ms then 5500 ms apart; the 806628 casts read +0 then +1."
+    },
+    {
+      "spell": 560787,
+      "name": "Emergency Enhancer (the beacon zap heals 0.7724 of the Zap! heal)",
+      "kind": "metric_delta",
+      "variant": "enhancer_amount",
+      "label_suffix": "enhancer_amount",
+      "quote": "Zap! now causes your active Build abilities to zap the lowest health nearby ally, healing them for ${$681513m1+$681513ppl1+$BH*.9}.",
+      "trigger_spell": 681298,
+      "gate_spell": 560787,
+      "learn": [
+        681298,
+        801801
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801801,
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 681513,
+        "caster_entry": 50037,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 0.7724,
+      "tolerance": 0.005,
+      "wait_ms": 2500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "560787 tooltip ${$681513m1+$681513ppl1+$BH*.9}: zap 681513 = BasePoints 977 + 1..87 + RealPointsPerLevel 6.2048 x (60 - BaseLevel 58) + 0.9 x BH (20000), cast by the beacon (a creature): no class tuning 887016, mean 19033.6; Zap! 681298 = 747 + 1..87 + 5.96 x 2 + 1.5 x BH, cast by the player: x0.8, mean 24642.3; ratio 0.7724, roll band [0.7696, 0.7752]; critical strikes dropped from both metrics (a creature crit chance is not set by Cruelty 705109 at -100); two beacons (the first zap of each) read as the larger non-critical beacon zap over the Zap! heal (a creature crit would otherwise void the single zap of one beacon; the larger of two rolls adds about 0.0006).",
+      "player_spell_power": 20000,
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 681298,
+          "target": "ally",
+          "critical": false
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Hardwired Haymaker min hit, +20% pet damage)",
+      "kind": "metric_delta",
+      "variant": "haymaker_min",
+      "label_suffix": "haymaker_min",
+      "quote": "increasing its damage dealt by $s1% and allowing it's attacks to trigger Hardwired Haymaker on the target enemy.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 806781,
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 104,
+      "after_at_least": 104,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806781 BasePoints 49 + 1..16 + RealPointsPerLevel 1.0 x (60 - 58) = 52..67, plus 0.15 x RAP 236 = 35.4 (AscensionTinkerData.h:84): 87.4..102.4; x1.2 for Overclocked Machine 806757 Effect[0] aura 79 +20% on the pet (claim 415 damage_pct); no class tuning 887016, the pet casts it (AscensionTinkerEvents.cpp:77-79); non-critical hits: 104.9..122.9, the engine truncates the pre-multiplier sum (read 104).",
+      "after_at_most": 123
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Hardwired Haymaker max hit, +20% pet damage)",
+      "kind": "metric_delta",
+      "variant": "haymaker_max",
+      "label_suffix": "haymaker_max",
+      "quote": "increasing its damage dealt by $s1% and allowing it's attacks to trigger Hardwired Haymaker on the target enemy.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 806781,
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 104,
+      "after_at_least": 104,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806781 BasePoints 49 + 1..16 + RealPointsPerLevel 1.0 x (60 - 58) = 52..67, plus 0.15 x RAP 236 = 35.4 (AscensionTinkerData.h:84): 87.4..102.4; x1.2 for Overclocked Machine 806757 Effect[0] aura 79 +20% on the pet (claim 415 damage_pct); no class tuning 887016, the pet casts it (AscensionTinkerEvents.cpp:77-79); non-critical hits: 104.9..122.9, the engine truncates the pre-multiplier sum (read 104).",
+      "after_at_most": 123
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the pet's melee damage heals the caster 15%)",
+      "kind": "metric_delta",
+      "variant": "pet_summon_share",
+      "label_suffix": "pet_summon_share",
+      "quote": "Damage or healing done by your pet or summons now heals you equal to $s1% of the value.",
+      "trigger_spell": 500561,
+      "gate_spell": 705817,
+      "learn": [
+        524840
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560786,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705817 Effect[0] BasePoints 14 + 1 = 15 ($s1); AscensionTinkerEvents.cpp:30-34: damage done by the pet (ZIGGI-6K 524840, a permanent device, no Build: ZIGGI-6K 92140) heals the player with 560786 for 15% of the value, once per 1000 ms. The caster is held at 50% health so the heal is effective; the pet is summoned in both phases and melees in both; heals of 560786 over the pet melee damage read 0 without 705817 and 0.15 (CalculatePct truncation: probes read 0.146-0.148 at 1.0-3.0 s windows) with it.",
+      "caster_health_pct": 50,
+      "caster_max_health": 10000,
+      "ratio_to_metric": {
+        "metric": "pet_melee_damage",
+        "fields": {},
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "spell": 801801,
+      "name": "Overcharge: Restorative Beacon heal (max health 20000, bonus healing 0)",
+      "kind": "metric_delta",
+      "variant": "overcharge_pct_20000",
+      "label_suffix": "overcharge_pct_20000",
+      "trigger_spell": 801801,
+      "gate_spell": 524834,
+      "learn": [
+        801707,
+        801801
+      ],
+      "target": "caster",
+      "cast_power": 1740,
+      "after_trigger_casts": [
+        {
+          "spell": 801707,
+          "delay_ms": 1600,
+          "target_owned_entry": 50037,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037,
+        "target": "ally",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2380,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "560710 Effect[0] HEAL_PCT BasePoints 9 + 1 = 10% of maximum health ($s1) and Effect[2] HEAL BasePoints 259 + 1..21 + RealPointsPerLevel 4.0 x (60 - BaseLevel 30) = 380..400 plus 0.8 x BH (AscensionTinkerData.h row 560710 effect 2); the beacon (creature) casts it, no 887016; Repair Shot on the owned beacon with Beacon Charging 524834 overcharges it; a grouped ally (10% of 20000 health) reads the heals of 560710 from the beacon: 20000 x 10% + 380..400 + 0.8 x 0 = 2380..2400.",
+      "quote": "Overcharge: Heals all allies within 15 yds for $560710s1% of their maximum health",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          20000
+        ]
+      },
+      "after_at_least": 2380,
+      "after_at_most": 2400
+    },
+    {
+      "spell": 801801,
+      "name": "Overcharge: Restorative Beacon heal (max health 40000, bonus healing 0)",
+      "kind": "metric_delta",
+      "variant": "overcharge_pct_40000",
+      "label_suffix": "overcharge_pct_40000",
+      "trigger_spell": 801801,
+      "gate_spell": 524834,
+      "learn": [
+        801707,
+        801801
+      ],
+      "target": "caster",
+      "cast_power": 1740,
+      "after_trigger_casts": [
+        {
+          "spell": 801707,
+          "delay_ms": 1600,
+          "target_owned_entry": 50037,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037,
+        "target": "ally",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 4380,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "560710 Effect[0] HEAL_PCT BasePoints 9 + 1 = 10% of maximum health ($s1) and Effect[2] HEAL BasePoints 259 + 1..21 + RealPointsPerLevel 4.0 x (60 - BaseLevel 30) = 380..400 plus 0.8 x BH (AscensionTinkerData.h row 560710 effect 2); the beacon (creature) casts it, no 887016; Repair Shot on the owned beacon with Beacon Charging 524834 overcharges it; a grouped ally (10% of 40000 health) reads the heals of 560710 from the beacon: 40000 x 10% + 380..400 + 0.8 x 0 = 4380..4400.",
+      "quote": "Overcharge: Heals all allies within 15 yds for $560710s1% of their maximum health",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          4000,
+          40000
+        ]
+      },
+      "after_at_least": 4380,
+      "after_at_most": 4400
+    },
+    {
+      "spell": 801801,
+      "name": "Overcharge: Restorative Beacon heal (max health 20000, bonus healing 20000)",
+      "kind": "metric_delta",
+      "variant": "overcharge_bh_20000",
+      "label_suffix": "overcharge_bh_20000",
+      "trigger_spell": 801801,
+      "gate_spell": 524834,
+      "learn": [
+        801707,
+        801801
+      ],
+      "target": "caster",
+      "cast_power": 1740,
+      "after_trigger_casts": [
+        {
+          "spell": 801707,
+          "delay_ms": 1600,
+          "target_owned_entry": 50037,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037,
+        "target": "ally",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 18380,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "560710 Effect[0] HEAL_PCT BasePoints 9 + 1 = 10% of maximum health ($s1) and Effect[2] HEAL BasePoints 259 + 1..21 + RealPointsPerLevel 4.0 x (60 - BaseLevel 30) = 380..400 plus 0.8 x BH (AscensionTinkerData.h row 560710 effect 2); the beacon (creature) casts it, no 887016; Repair Shot on the owned beacon with Beacon Charging 524834 overcharges it; a grouped ally (10% of 20000 health) reads the heals of 560710 from the beacon: 20000 x 10% + 380..400 + 0.8 x 20000 = 18380..18400.",
+      "quote": "Overcharge: Heals all allies within 15 yds for $560710s1% of their maximum health",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          20000
+        ]
+      },
+      "after_at_least": 18380,
+      "after_at_most": 18400,
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_cap",
+      "kind": "metric_delta",
+      "variant": "radiator_cap",
+      "label_suffix": "radiator_cap",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 705847,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 6,
+        "ally_health": {
+          "ally": [
+            1000,
+            5000
+          ],
+          "ally2": [
+            2000,
+            5000
+          ],
+          "ally3": [
+            3000,
+            5000
+          ],
+          "ally4": [
+            4000,
+            5000
+          ],
+          "ally5": [
+            4500,
+            5000
+          ],
+          "ally6": [
+            4750,
+            5000
+          ]
+        },
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally2"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "second lowest health percent (40%), inside the five chosen"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally3"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "third (60%), chosen"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally4"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "fourth (80%), chosen"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally5"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "fifth (90%), the last chosen: MaxAffectedTargets 5 of 705847 (Spell.dbc)",
+            "reach_source": "AscensionTinker.cpp:192-209 Allies() keeps the caster and every unit the caster IsInRaidWith (raid subgroups included) that is friendly and inside the 705847 radius, then keeps at most MaxAffectedTargets (5), lowest health percent first; every grouped ally stands within 5 yd of the affected target"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "ally6"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "sixth damaged ally (95%): beyond MaxAffectedTargets 5, not healed",
+            "reach_source": "AscensionTinker.cpp:192-209 Allies() keeps the caster and every unit the caster IsInRaidWith (raid subgroups included) that is friendly and inside the 705847 radius, then keeps at most MaxAffectedTargets (5), lowest health percent first; every grouped ally stands within 5 yd of the affected target"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 705847,
+              "target": "caster"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "the Tinker at full health is the seventh candidate and is not chosen"
+          }
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). Seven candidates (the Tinker at full health and six damaged grouped allies at 20/40/60/80/90/95% health within 5 yd of the target) and one periodic tick in the window: the five lowest allies are healed once each, the sixth ally and the Tinker not at all.",
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 8,
+        "ally3": 8.5,
+        "ally4": 9,
+        "ally5": 9.5,
+        "ally6": 7
+      }
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_near",
+      "kind": "metric_delta",
+      "variant": "radiator_near",
+      "label_suffix": "radiator_near",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 705847,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). The ally 5 yd from the affected target is healed once by the one tick in the window.",
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 10,
+        "ally3": 10,
+        "ally4": 10
+      }
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_far",
+      "kind": "metric_delta",
+      "variant": "radiator_far",
+      "label_suffix": "radiator_far",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 705847,
+        "target": "ally4"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). The ally 16 yd from the affected target (radius 10 yd plus the 3 yd of both combat reaches = 13 yd) is not healed: 0 heals.",
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 10,
+        "ally3": 10,
+        "ally4": 21
+      }
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_amount_0",
+      "kind": "metric_delta",
+      "variant": "radiator_amount_0",
+      "label_suffix": "radiator_amount_0",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 705847,
+        "critical": false,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 20,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). 705847 BasePoints 2 + 1..2 + RealPointsPerLevel 0.5 x (60 - BaseLevel 13) = 26.5..27.5, cast by the player: x0.8 (887016) = 21.2..22.0, truncated to whole points by the engine (the level term and the heal): 20..22 at 0 bonus healing (reads 20, 21).",
+      "after_at_least": 20,
+      "after_at_most": 22,
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 10,
+        "ally3": 10,
+        "ally4": 10
+      }
+    },
+    {
+      "spell": 705846,
+      "name": "Healing Radiator radiator_amount_bh",
+      "kind": "metric_delta",
+      "variant": "radiator_amount_bh",
+      "label_suffix": "radiator_amount_bh",
+      "quote": "Periodic healing done by Nanobot Reconstruction now restores ${$705847m1+$705847ppl1+$bh*0.0402857} health to $705847i allied players within $705847a1 yds of the affected target.",
+      "trigger_spell": 801809,
+      "gate_spell": 705846,
+      "learn": [
+        801809
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "metric": "spell_heal_max",
+      "fields": {
+        "spell": 705847,
+        "critical": false,
+        "target": "ally2"
+      },
+      "before_expected": 0,
+      "expected": 662,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 4,
+        "ally_health": [
+          1000,
+          5000
+        ]
+      },
+      "observe_source": "705846 Effect[0] aura 42 PROC_TRIGGER_SPELL 705847; AscensionTinkerEvents.cpp:122,178-180: a periodic heal of Nanobot Reconstruction 801809 casts Healing Radiator 705847 (Effect[0] HEAL, radius index 13 = 10 yd, MaxAffectedTargets 5) from the Tinker on up to 5 raid allies around the affected target (AscensionTinker.cpp:192-209 Allies(), the target included, lowest health percent first). (26.5..27.5 + 0.0402857 x BH 20000 = 805.7) x0.8 = 665.8..666.6, engine truncation of the level points and of the heal reads 664..665 (runs a9, p9); the band 662..670 is the computed 665.8..666.6 within 0.6%, at 20000 bonus healing (slope 0.03223 per point, tooltip $bh*0.0402857, AscensionTinkerData.h row 705847).",
+      "after_at_least": 662,
+      "after_at_most": 670,
+      "ally_offsets": {
+        "ally": 5,
+        "ally2": 10,
+        "ally3": 10,
+        "ally4": 10
+      },
+      "player_spell_power": 20000
+    },
+    {
+      "spell": 504594,
+      "name": "Gear Grind: each Nature toss",
+      "kind": "script_hit",
+      "variant": "hit",
+      "label_suffix": "hit",
+      "quote": "each dealing ${$505160m1+$505160ppl1+$RAP*.16} Nature damage",
+      "hit_spell": 505160,
+      "hit_effect": 0,
+      "learn": [
+        504594,
+        680975
+      ],
+      "casts": [
+        [
+          504594,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1740,
+      "trials": 6,
+      "minimum_hits": 12,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ],
+        [
+          681245,
+          1
+        ],
+        [
+          801816,
+          20
+        ]
+      ],
+      "unresisted": true,
+      "settle_ms": 3500,
+      "dummy_distance": 7
+    },
+    {
+      "spell": 504594,
+      "name": "Gear Grind: 4 tosses over its duration",
+      "kind": "metric_delta",
+      "variant": "toss_count",
+      "label_suffix": "toss_count",
+      "quote": "Toss gears at an enemy 4 times over $d,",
+      "trigger_spell": 504594,
+      "gate_spell": null,
+      "learn": [
+        504594
+      ],
+      "target": "dummy",
+      "dummy_distance": 7,
+      "measure_actor": "caster",
+      "cast_power": 1740,
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 505160,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "tolerance": 0,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          681245,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801816,
+          20,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "504594 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL EffectAmplitude 500 triggering 505160, DurationIndex 65 (1500 ms): the dummy takes 4 hits of 505160 in one cast and no more after the aura ends (read at 3500 ms)."
+    },
+    {
+      "spell": 706692,
+      "name": "Molten Grenade Turret (the direct hit 706694: $m1 + $ppl1)",
+      "kind": "metric_delta",
+      "variant": "grenade_hit",
+      "label_suffix": "grenade_hit",
+      "trigger_spell": 800349,
+      "gate_spell": 800349,
+      "target": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 706694,
+        "caster_entry": 50046,
+        "target": "dummy",
+        "periodic": false,
+        "critical": false
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 706694,
+          "caster_entry": 50046,
+          "target": "dummy",
+          "periodic": false,
+          "critical": false
+        }
+      },
+      "phase_since": true,
+      "setup_casts": [
+        500470,
+        547209,
+        500239
+      ],
+      "setup_cast_targets": [
+        "caster",
+        "dummy",
+        "caster"
+      ],
+      "setup_wait_ms": 2500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "dummy_distance": 8,
+      "wait_ms": 6000,
+      "expire_ms": 500,
+      "before_expected": 133.1,
+      "expected": 133.1,
+      "tolerance": 1.5,
+      "void_on_cast_failure": true,
+      "observe_source": "706694 Effect[0] SCHOOL_DAMAGE BasePoints 25 + 1 (die 1) + RealPointsPerLevel 2.55 x (60 - BaseLevel 18) = 133.1 ($706694m1+$706694ppl1; the engine truncates the level term: 133); the turret is a creature: no class tuning 887016 (fix note F-tk-1); spell penetration 823764 on the caster; non-critical hits; the dummy reads total over count of the direct (non-periodic) hits.",
+      "quote": "Upgrades the Sentry Turret to fire grenades, increasing its attack speed significantly and causing it to deal ${$706694m1+$706694ppl1} Fire Damage in an $706694a1 yd radius"
+    },
+    {
+      "spell": 704475,
+      "name": "Master Builder (Build: Firepot Drone cast time -50%)",
+      "kind": "cast_time_cut",
+      "variant": "firepot_cast",
+      "label_suffix": "firepot_cast",
+      "quote": "Reduces the cast time of Build abilities by $s1%.",
+      "repeats": 2,
+      "treatment_learn": [
+        704475
+      ],
+      "cast_spell": 500600,
+      "cast_target": "dummy",
+      "dummy_distance": 10,
+      "cast_power": 1740,
+      "base_cast_ms": 2000,
+      "expected_pct": 50,
+      "windows": [
+        [
+          1800,
+          2600
+        ],
+        [
+          700,
+          1500
+        ]
+      ],
+      "observe_source": "704475 Effect[0] aura 108 ADD_PCT_MODIFIER SPELLMOD_CASTING_TIME (misc 10) BasePoints -51 + 1 = -50% ($s1), class mask word 0 1073741824 = SpellFamilyFlags[0] of the Build abilities (maskscan); Build: Firepot Drone 500600 CastingTimeIndex 5 = 2000 ms: the cast ends about 2000 ms after the start in the control arm and about 1000 ms with the passive."
+    },
+    {
+      "spell": 705789,
+      "name": "Bombs? BOMBS! (Sticky Bomb detonates 1 sec sooner)",
+      "kind": "metric_delta",
+      "variant": "detonation",
+      "label_suffix": "detonation",
+      "quote": "Increases the detonation speed of Sticky Bomb by $/1000;S2 sec",
+      "trigger_spell": 502564,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "dummy_distance": 5,
+      "cast_power": 1740,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 502564,
+        "caster": "caster"
+      },
+      "expected": 3750,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "expire_ms": 12500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705789 Effect[1] aura 107 ADD_FLAT_MODIFIER SPELLMOD_ACTIVATION_TIME (misc 19) BasePoints -1001 + 1 = -1000 ms ($S2) on the Sticky Bomb mask: the aura of Sticky Bomb 502564 (5000 ms, DurationIndex 28) read 500 ms after the cast shows about 4730 ms remaining without the passive (5000 less the 500 ms wait and the throw latency) and about 3750 ms with it (-1000).",
+      "gate_spell": 705789,
+      "learn": [
+        502564
+      ],
+      "before_expected": 4730
+    },
+    {
+      "spell": 705789,
+      "name": "Bombs? BOMBS! (Sticky Bomb cooldown -2 sec)",
+      "kind": "metric_delta",
+      "variant": "cooldown",
+      "label_suffix": "cooldown",
+      "quote": "and reduces its cooldown by $/1000;s1 sec.",
+      "learn": [
+        502564
+      ],
+      "trigger_spell": 502564,
+      "gate_spell": 705789,
+      "target": "dummy",
+      "dummy_distance": 5,
+      "measure_actor": "caster",
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 502564
+      },
+      "before_expected": 11494,
+      "expected": 9494,
+      "tolerance": 100,
+      "wait_ms": 500,
+      "cast_power": 1740,
+      "expire_ms": 12500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "705789 Effect[0] aura 107 ADD_FLAT_MODIFIER SPELLMOD_COOLDOWN (misc 11) BasePoints -2001 + 1 = -2000 ms ($/1000;s1 = 2 sec); Sticky Bomb 502564 recovery 12000 ms (Spell.dbc): cooldown_ms read 500 ms after the cast shows about 11494 without the passive and 9494 with it (-2000)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "name": "Tracer Augmentation (the second application adds a stack)",
+      "variant": "norefresh_stacks",
+      "label_suffix": "norefresh_stacks",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 801005,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). The second application is counted: 2 stacks at 2000 ms (1 at 600 ms, 2 from 1200 ms on)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "name": "Tracer Augmentation (the mark is still on 2900 ms after the second cast)",
+      "variant": "norefresh_present",
+      "label_suffix": "norefresh_present",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 801005,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2900,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). Still present at 2900 ms (the first application ends about 3385 ms after the second cast)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "name": "Tracer Augmentation (the mark is gone 4300 ms after the second cast)",
+      "variant": "norefresh_gone",
+      "label_suffix": "norefresh_gone",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 801005,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). Gone at 4300 ms: the second application did not refresh it (a refresh would last until about 5100 ms)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 653245,
+      "name": "Tracer Augmentation (the remaining duration after the second application is the first one remainder)",
+      "variant": "norefresh_remaining",
+      "label_suffix": "norefresh_remaining",
+      "quote": "Additional applications do not refresh the duration.",
+      "trigger_spell": 801005,
+      "gate_spell": 653245,
+      "learn": [
+        801005
+      ],
+      "target": "dummy",
+      "dummy_distance": 15,
+      "cast_power": 1740,
+      "setup_casts": [
+        653245,
+        801005
+      ],
+      "setup_only_after": true,
+      "setup_wait_ms": 2200,
+      "trigger_reset_after_setup": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "dummy",
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 653247,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1380,
+      "tolerance": 450,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "653247 DurationIndex 28 = 5000 ms: one Bomb Toss puts the mark on, a second one 2200 ms later adds a stack (event read below); without a refresh the mark ends with the first application, 3285 ms after the read at 100 ms after the second cast (no_refresh read 3285; a refresh would read about 5000). At 2000 ms (the second application landed between 600 and 1200 ms, 2 stacks) the mark has about 1380 ms left (3282 at 100 ms less 1900 ms); a refresh would leave about 4000 ms."
     }
   ],
   "player_observations": [],
