@@ -15367,6 +15367,102 @@
       "force_crit": "melee",
       "after_at_least": 14000,
       "after_at_most": 15000
+    },
+    {
+      "spell": 807838,
+      "name": "Runic Tattoos: Frost (melee attackers are slowed)",
+      "kind": "metric_delta",
+      "variant": "thorns_slow",
+      "label_suffix": "thorns_slow",
+      "quote": "and causing melee and ranged attacks against you to slow the attackers movement speed and attack speed by $707731s1% for $707731d.",
+      "trigger_spell": 807838,
+      "target": "caster",
+      "measure_actor": "striker",
+      "cast_in_before": false,
+      "metric": "aura",
+      "fields": {
+        "spell": 707731
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807838 Effect[1] aura 42 PROC_TRIGGER_SPELL 707731 (Runic Tattoos: Frost, ProcChance 100; 707731 Effect[0] aura 192 MOD_MELEE_RANGED_HASTE and Effect[1] aura 33 MOD_DECREASE_SPEED on the attacker, BasePoints -21 + 1 = -20%, DurationIndex 31 = 8000 ms). Tattoo 807838 cast on the caster; an armed striker (entry 94, hit bonus) then melees the caster, dodge and parry 0, 3000 ms; 707731 read on the striker. Before the cast: no tattoo, no aura.",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0
+      }
+    },
+    {
+      "spell": 807838,
+      "name": "Runic Tattoos: Frost (the slow lasts 8 sec)",
+      "kind": "metric_delta",
+      "variant": "thorns_slow_duration",
+      "label_suffix": "thorns_slow_duration",
+      "quote": "and causing melee and ranged attacks against you to slow the attackers movement speed and attack speed by $707731s1% for $707731d.",
+      "trigger_spell": 807838,
+      "target": "caster",
+      "measure_actor": "striker",
+      "cast_in_before": false,
+      "metric": "aura_duration_ms",
+      "fields": {
+        "spell": 707731
+      },
+      "before_expected": 0,
+      "expected": 7500,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "807838 Effect[1] aura 42 PROC_TRIGGER_SPELL 707731 (Runic Tattoos: Frost, ProcChance 100; 707731 Effect[0] aura 192 MOD_MELEE_RANGED_HASTE and Effect[1] aura 33 MOD_DECREASE_SPEED on the attacker, BasePoints -21 + 1 = -20%, DurationIndex 31 = 8000 ms). Tattoo 807838 cast on the caster; an armed striker (entry 94, hit bonus) then melees the caster, dodge and parry 0, 3000 ms; 707731 read on the striker. Before the cast: no tattoo, no aura.",
+      "disable_regeneration": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "strike": {
+        "spell": 41394,
+        "health": 1000000,
+        "max_health": 1000000,
+        "count": 1,
+        "wait_ms": 500,
+        "attack_after": true,
+        "reaction": 0,
+        "striker_entry": 94,
+        "melee_hit_bonus": true
+      },
+      "caster_avoidance": {
+        "dodge": 0,
+        "parry": 0
+      },
+      "after_at_least": 6500,
+      "after_at_most": 8000
     }
   ],
   "player_observations": [],
