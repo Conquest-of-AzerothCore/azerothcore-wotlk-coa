@@ -14392,6 +14392,214 @@
       "force_crit": "ranged",
       "dummy_distance": 20,
       "observe_source": "Scrapshielding 806627: the Check case is (damage || healing) && critical && Chance(player,806627,10000) (AscensionTinkerEvents.cpp:134): ProcChance 100 and a 10000 ms timer; the Proc case casts Scrapshield 806628 on the caster (AscensionTinkerEvents.cpp:200). Three Scrap Shots 500549 forced to crit (ranged_crit_rating) at a dummy 20 yd away (Scrap Shot is refused TOO_CLOSE at 5 yd), 5000 ms then 5500 ms apart; the 806628 casts read +0 then +1."
+    },
+    {
+      "spell": 704449,
+      "kind": "metric_delta",
+      "quote": "The next damaging ability used on this target by your pet consumes the mark to deal ${$524903m1+$524903ppl1+$spfi*.2+$RAP*.2} Fire damage.",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 807386,
+          "delay_ms": 3000,
+          "target": "dummy",
+          "pet": true,
+          "in_pet_window": true
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524903,
+        "pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000,
+        "pet_autocast": [
+          [
+            806168,
+            false
+          ],
+          [
+            806173,
+            false
+          ],
+          [
+            807386,
+            false
+          ],
+          [
+            850023,
+            false
+          ]
+        ]
+      },
+      "gate_spell": 704449,
+      "expected": 1,
+      "name": "Arclight Core (the pet's next ability consumes the mark: one 524903 hit)",
+      "variant": "mark_consumed",
+      "label_suffix": "mark_consumed",
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). With 704449 learned the pet's 524903 hit count on the dummy reads 1 (consumed once: Missile Swarm hits up to 3 times, the mark is removed by the first)."
+    },
+    {
+      "spell": 704449,
+      "kind": "metric_delta",
+      "quote": "The next damaging ability used on this target by your pet consumes the mark to deal ${$524903m1+$524903ppl1+$spfi*.2+$RAP*.2} Fire damage.",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 807386,
+          "delay_ms": 3000,
+          "target": "dummy",
+          "pet": true,
+          "in_pet_window": true
+        }
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 524903,
+        "pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000,
+        "pet_autocast": [
+          [
+            806168,
+            false
+          ],
+          [
+            806173,
+            false
+          ],
+          [
+            807386,
+            false
+          ],
+          [
+            850023,
+            false
+          ]
+        ]
+      },
+      "gate_spell": 706632,
+      "expected": 0,
+      "name": "Arclight Core control (no mark without the passive)",
+      "variant": "mark_consumed_control",
+      "label_suffix": "mark_consumed_control",
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Control with an unrelated passive (706632) learned instead: no 524903 hit."
+    },
+    {
+      "spell": 704449,
+      "kind": "metric_delta",
+      "quote": "The next damaging ability used on this target by your pet consumes the mark to deal ${$524903m1+$524903ppl1+$spfi*.2+$RAP*.2} Fire damage.",
+      "trigger_spell": 572888,
+      "target": "dummy",
+      "dummy_distance": 20,
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 807386,
+          "delay_ms": 3000,
+          "target": "dummy",
+          "pet": true,
+          "in_pet_window": true
+        }
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 524903,
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "tolerance": 2,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 8000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000,
+        "pet_autocast": [
+          [
+            806168,
+            false
+          ],
+          [
+            806173,
+            false
+          ],
+          [
+            807386,
+            false
+          ],
+          [
+            850023,
+            false
+          ]
+        ]
+      },
+      "gate_spell": 704449,
+      "expected": 538,
+      "name": "Arclight Core (mark consumption hit amount)",
+      "variant": "mark_amount",
+      "label_suffix": "mark_amount",
+      "observe_source": "704449 Arclight Core: on Makeshift Dynamite damage (AscensionTinkerEvents.cpp:139, 219) the target gets 524904 (DurationIndex 32, 6000 ms); the next non-periodic spell damage of a permanent device (Scrapmaw 50048) on it casts 524903 and removes the mark (AscensionTinkerEvents.cpp:69-74). Scrapmaw (500242) is summoned, its damaging abilities' autocast off; Makeshift Dynamite 572888 is cast at the dummy (20 yd), the pet is sent at the dummy and 3000 ms later is asked to cast Missile Swarm 807386 (skill line 10041, a periodic trigger of 807532 -> 807387 Physical hits within 10 yd of the pet). Amount of the one 524903 hit (non-critical): EffectBasePoints[0] 61 + DieSides 1 = 62, RealPointsPerLevel 9.33 x (pet level 60 - BaseLevel 14) = 429.18, plus 0.2 x the owner's RAP 236 = 47.2 (AscensionTinkerData.h:39, sp 0.2 on spell power 0): 538.38; the pet casts it (AscensionTinkerEvents.cpp:72), so no 887016; Fire, dummy resistance 0."
     }
   ],
   "player_observations": [],
