@@ -15889,6 +15889,220 @@
       "after_at_least": 292.4,
       "after_at_most": 359.3,
       "enemy_player_race": 2
+    },
+    {
+      "spell": 801086,
+      "name": "Convergence (the next 10 Weapon Engravings deal the additional damage)",
+      "kind": "metric_delta",
+      "variant": "ten_bonus_hits",
+      "label_suffix": "ten_bonus_hits",
+      "quote": "the next 10 Weapon Engravings you trigger will now deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage.",
+      "trigger_spell": 801086,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560241,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 10,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801086 Convergence (spell_proc row rev_20260930_77: ProcFlags 0x10000, family 38 mask0 0x20000, phase hit, Charges 10; aura_ascension_runemaster_convergence limits the proc to the six engraving payloads 653210 653261 653217 653263 653272 653226 hitting a hostile target) casts 560241 (Effect[0] SCHOOL_DAMAGE, DmgClass magic) on each engraving it consumes a charge of. One real Convergence 801086 on the caster, then twelve real casts of the Earth engraving payload 653272 at the dummy (the first 1700 ms after the cast, then 1050 ms apart (the 1000 ms global cooldown of the payload): the harness waits each delay after the previous step, 10 yd, no engraving held so no proc roll of its own; each payload is one engraving trigger): 560241 hits on the dummy read 1200 ms after the last payload cast (14.5 s after the Convergence cast, inside its 15 s): exactly 10 of the 12 triggers, and the 12 payload hits all landed (second entry). 823764 and 984954 on the caster. 0 before the cast. Read: the count of 560241 hits.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653272
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 653272,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        }
+      ],
+      "after_at_least": 10,
+      "after_at_most": 10
+    },
+    {
+      "spell": 801086,
+      "name": "Convergence (twelve engraving triggers land, ten of them carry the bonus)",
+      "kind": "metric_delta",
+      "variant": "twelve_triggers",
+      "label_suffix": "twelve_triggers",
+      "quote": "the next 10 Weapon Engravings you trigger will now deal an additional ${$560241m1*$<scalingbp>+$SP*0.3+$AP*0.2} Elemental Damage.",
+      "trigger_spell": 801086,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 653272,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 12,
+      "tolerance": 0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "801086 Convergence (spell_proc row rev_20260930_77: ProcFlags 0x10000, family 38 mask0 0x20000, phase hit, Charges 10; aura_ascension_runemaster_convergence limits the proc to the six engraving payloads 653210 653261 653217 653263 653272 653226 hitting a hostile target) casts 560241 (Effect[0] SCHOOL_DAMAGE, DmgClass magic) on each engraving it consumes a charge of. One real Convergence 801086 on the caster, then twelve real casts of the Earth engraving payload 653272 at the dummy (the first 1700 ms after the cast, then 1050 ms apart (the 1000 ms global cooldown of the payload): the harness waits each delay after the previous step, 10 yd, no engraving held so no proc roll of its own; each payload is one engraving trigger): 560241 hits on the dummy read 1200 ms after the last payload cast (14.5 s after the Convergence cast, inside its 15 s): exactly 10 of the 12 triggers, and the 12 payload hits all landed (second entry). 823764 and 984954 on the caster. 0 before the cast. Read: the count of 653272 hits.",
+      "dummy_distance": 10,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "cast_power": 1480,
+      "learn": [
+        653272
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 653272,
+          "delay_ms": 1700,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        },
+        {
+          "spell": 653272,
+          "delay_ms": 1050,
+          "target": "dummy"
+        }
+      ],
+      "after_at_least": 12,
+      "after_at_most": 12
     }
   ],
   "player_observations": [],
