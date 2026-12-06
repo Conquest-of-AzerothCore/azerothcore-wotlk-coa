@@ -220,20 +220,27 @@
     "clause": "and slow their movement speed by $802779s1% for $802779d.",
     "labels": [
       "300636 effect_value 802779e0 #1",
-      "300636 spell_duration 802779 #2"
+      "300636 spell_duration 802779 #2",
+      "300636 behaviour_metric_delta heavy_slow_speed",
+      "300636 behaviour_metric_delta heavy_slow_lasts"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": ".agents/plans/tinker-conformance/c1/lane-f4/verdicts/f4"
   },
   {
     "spell": 300653,
     "clause": "Reduces the cooldown of Zap! by $/1000;s1 sec.",
     "labels": [
-      "300653 behaviour_metric_delta zap_cd"
+      "300653 cost_gate 681298 zap_cd_gate without",
+      "300653 cost_gate 681298 zap_cd_gate with",
+      "300653 cost_gate 681298 zap_cd_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 300877,
@@ -297,13 +304,15 @@
     "spell": 301322,
     "clause": "and they now last $/1000;s2 additional sec.",
     "labels": [
-      "301322 behaviour_metric_delta reconstruction_dur",
-      "301322 behaviour_metric_delta cleanser_dur"
+      "301322 behaviour_metric_delta reconstruction_lasts_held",
+      "301322 behaviour_metric_delta reconstruction_lasts_gone",
+      "301322 behaviour_metric_delta cleanser_lasts_held",
+      "301322 behaviour_metric_delta cleanser_lasts_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 502564,
@@ -355,8 +364,14 @@
   {
     "spell": 502564,
     "clause": "Can target corpses.",
-    "labels": [],
-    "kind": "claim"
+    "labels": [
+      "502564 behaviour_metric_delta sticky_corpse",
+      "502564 behaviour_metric_delta scrap_corpse"
+    ],
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 573268,
@@ -392,12 +407,14 @@
     "spell": 500236,
     "clause": "Build abilities reduce the cooldown of this ability by $/1000;807225s1 sec.",
     "labels": [
-      "500236 behaviour_metric_delta deathball_cd_beacon"
+      "500236 cost_gate 500236 deathball_build_unfulfilled unfulfilled",
+      "500236 cost_gate 500236 deathball_build_with with",
+      "500236 cost_gate 500236 deathball_build_beyond beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 500239,
@@ -599,10 +616,14 @@
     "spell": 500600,
     "clause": "leaving oil on the ground for $500753d that slows enemies within by $500753s1%.",
     "labels": [
-      "500600 spell_duration 500753 #2",
-      "500600 effect_value 500753e0 #3"
+      "500600 behaviour_metric_delta oil_slow",
+      "500600 behaviour_metric_delta oil_lasts_held",
+      "500600 behaviour_metric_delta oil_lasts_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 502537,
@@ -938,12 +959,13 @@
     "spell": 505230,
     "clause": "and Med Pack by $/1000;s2 sec.",
     "labels": [
-      "505230 behaviour_metric_delta medpack_plus3"
+      "505230 behaviour_metric_delta medpack3_lasts_held",
+      "505230 behaviour_metric_delta medpack3_lasts_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g1"
+    "source_prove": "f1"
   },
   {
     "spell": 505327,
@@ -1007,23 +1029,26 @@
     "spell": 506818,
     "clause": "and reduces its cooldown by $s2%.",
     "labels": [
-      "506818 behaviour_metric_delta overcharge_cd_506818"
+      "506818 cost_gate 524835 overcharge_cd_gate without",
+      "506818 cost_gate 524835 overcharge_cd_gate with",
+      "506818 cost_gate 524835 overcharge_cd_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 506819,
     "clause": "Increases the duration of Med Pack by $s1%",
     "labels": [
-      "506819 behaviour_metric_delta medpack_dur"
+      "506819 behaviour_metric_delta medpack_lasts_held",
+      "506819 behaviour_metric_delta medpack_lasts_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 506819,
@@ -1051,12 +1076,14 @@
     "spell": 506825,
     "clause": "and reduces its cooldown by $s2%.",
     "labels": [
-      "506825 behaviour_metric_delta overcharge_cd_506825"
+      "506825 cost_gate 524835 overcharge_cd_gate without",
+      "506825 cost_gate 524835 overcharge_cd_gate with",
+      "506825 cost_gate 524835 overcharge_cd_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 510176,
@@ -1459,13 +1486,13 @@
     "spell": 560734,
     "clause": "Nanobots now grant a $560736s1% chance to resist movement impairing effects for $560736d.",
     "labels": [
-      "560734 behaviour_metric_delta resist_amount",
-      "560734 behaviour_metric_delta resist_lasts"
+      "560734 behaviour_metric_delta resist_lasts_event_held",
+      "560734 behaviour_metric_delta resist_lasts_event_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g1"
+    "source_prove": "f1"
   },
   {
     "spell": 560735,
@@ -1670,12 +1697,14 @@
     "spell": 560782,
     "clause": "Casting Beacon abilities now reduces the cooldown of My Greatest Invention! by $/1000;560783s1 sec.",
     "labels": [
-      "560782 behaviour_metric_delta mgi_cd"
+      "560782 cost_gate 560744 mgi_cd_gate without",
+      "560782 cost_gate 560744 mgi_cd_gate with",
+      "560782 cost_gate 560744 mgi_cd_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 560785,
@@ -2387,13 +2416,13 @@
     "spell": 681003,
     "clause": "Casting Scrap Shot and Mechsuit abilities now increases the chance to trigger Overload by $681002s1% for $681002d,",
     "labels": [
-      "681003 behaviour_metric_delta extender_amount",
-      "681003 behaviour_metric_delta extender_lasts"
+      "681003 behaviour_metric_delta extender_lasts_event_held",
+      "681003 behaviour_metric_delta extender_lasts_event_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": "f1"
   },
   {
     "spell": 681003,
@@ -2852,12 +2881,14 @@
     "spell": 705820,
     "clause": "Fire critical strikes now reduce the remaining cooldown of Rockadier by $/1000;705821s1 sec.",
     "labels": [
-      "705820 behaviour_metric_delta rockadier_cd"
+      "705820 cost_gate 801827 rockadier_cd_gate without",
+      "705820 cost_gate 801827 rockadier_cd_gate with",
+      "705820 cost_gate 801827 rockadier_cd_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 705825,
@@ -2898,12 +2929,13 @@
     "spell": 705827,
     "clause": "and its duration by $/1000;s2 sec.",
     "labels": [
-      "705827 behaviour_metric_delta shield_duration"
+      "705827 behaviour_metric_delta shield_lasts_held",
+      "705827 behaviour_metric_delta shield_lasts_gone"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2"
+    "source_prove": "f1"
   },
   {
     "spell": 705831,
@@ -2947,13 +2979,17 @@
     "spell": 706375,
     "clause": "Reduces the cooldown of Sticky Bomb and Deploy Blast Mine by $/1000;s1 sec.",
     "labels": [
-      "706375 behaviour_metric_delta sticky_cd",
-      "706375 behaviour_metric_delta mine_cd"
+      "706375 cost_gate 502564 sticky_cd_gate without",
+      "706375 cost_gate 502564 sticky_cd_gate with",
+      "706375 cost_gate 502564 sticky_cd_gate beyond",
+      "706375 cost_gate 801718 mine_cd_gate without",
+      "706375 cost_gate 801718 mine_cd_gate with",
+      "706375 cost_gate 801718 mine_cd_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 706379,
@@ -3445,9 +3481,13 @@
     "spell": 707259,
     "clause": "for $d.",
     "labels": [
-      "707259 spell_duration 707278 #4"
+      "707259 behaviour_metric_delta turret_lasts_rt_held",
+      "707259 behaviour_metric_delta turret_lasts_rt_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 707260,
@@ -3553,12 +3593,14 @@
     "spell": 707273,
     "clause": "While Bombastic is active, your Bomb Tosses will additionally reduce the cooldown of Sticky Bomb by $/1000;707274s1 sec.",
     "labels": [
-      "707273 behaviour_metric_delta sticky_cd_bombastic"
+      "707273 cost_gate 502564 sticky_cd_bombastic_gate without",
+      "707273 cost_gate 502564 sticky_cd_bombastic_gate with",
+      "707273 cost_gate 502564 sticky_cd_bombastic_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 707277,
@@ -3606,9 +3648,13 @@
     "spell": 707277,
     "clause": "for $d.",
     "labels": [
-      "707277 spell_duration 707278 #3"
+      "707277 behaviour_metric_delta turret_lasts_held",
+      "707277 behaviour_metric_delta turret_lasts_gone"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "f1"
   },
   {
     "spell": 707395,
@@ -3871,14 +3917,20 @@
     "spell": 801706,
     "clause": "Reduces the cooldown of Kinetic Shield, Discombobulate!, and Repulsion Unit by $s1%.",
     "labels": [
-      "801706 behaviour_metric_delta kinetic_cd",
-      "801706 behaviour_metric_delta discombobulate_cd",
-      "801706 behaviour_metric_delta repulsion_cd"
+      "801706 cost_gate 806224 kinetic_cd_gate without",
+      "801706 cost_gate 806224 kinetic_cd_gate with",
+      "801706 cost_gate 806224 kinetic_cd_gate beyond",
+      "801706 cost_gate 807197 discombobulate_cd_gate without",
+      "801706 cost_gate 807197 discombobulate_cd_gate with",
+      "801706 cost_gate 807197 discombobulate_cd_gate beyond",
+      "801706 cost_gate 706904 repulsion_cd_gate without",
+      "801706 cost_gate 706904 repulsion_cd_gate with",
+      "801706 cost_gate 706904 repulsion_cd_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 574152,
@@ -5049,12 +5101,14 @@
     "spell": 807531,
     "clause": "Effective healing with Stim Augmentation now reduces the cooldown of Med Pack by $/1000;653255s1 sec.",
     "labels": [
-      "807531 behaviour_metric_delta medpack_cd_stim"
+      "807531 cost_gate 502536 medpack_cd_stim_gate without",
+      "807531 cost_gate 502536 medpack_cd_stim_gate with",
+      "807531 cost_gate 502536 medpack_cd_stim_gate beyond"
     ],
     "kind": "claim",
-    "evidence": "data",
+    "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f1"
   },
   {
     "spell": 807635,

@@ -31383,6 +31383,40 @@
         "805314 behaviour_metric_delta mark_long_gone"
       ],
       "arithmetic": "lot L-RB: the clause value (the Tracer mark lasts 12 sec) is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "500600 spell_duration 500753 #2",
+      "checked_by": [
+        "500600 behaviour_metric_delta oil_slow",
+        "500600 behaviour_metric_delta oil_lasts_held",
+        "500600 behaviour_metric_delta oil_lasts_gone"
+      ],
+      "arithmetic": "lot L-END2: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "500600 effect_value 500753e0 #3",
+      "checked_by": [
+        "500600 behaviour_metric_delta oil_slow",
+        "500600 behaviour_metric_delta oil_lasts_held",
+        "500600 behaviour_metric_delta oil_lasts_gone"
+      ],
+      "arithmetic": "lot L-END2: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707259 spell_duration 707278 #4",
+      "checked_by": [
+        "707259 behaviour_metric_delta turret_lasts_rt_held",
+        "707259 behaviour_metric_delta turret_lasts_rt_gone"
+      ],
+      "arithmetic": "lot L-END2: the clause value is read by the entries checked_by, ok x2 in the final prove"
+    },
+    {
+      "label": "707277 spell_duration 707278 #3",
+      "checked_by": [
+        "707277 behaviour_metric_delta turret_lasts_held",
+        "707277 behaviour_metric_delta turret_lasts_gone"
+      ],
+      "arithmetic": "lot L-END2: the clause value is read by the entries checked_by, ok x2 in the final prove"
     }
   ],
   "weapon_school_hits": [
