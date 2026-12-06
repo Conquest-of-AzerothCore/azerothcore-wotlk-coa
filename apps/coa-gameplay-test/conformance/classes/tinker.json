@@ -13545,6 +13545,957 @@
           "caster"
         ]
       ]
+    },
+    {
+      "spell": 560787,
+      "name": "Emergency Enhancer (the beacon zap heals 0.7724 of the Zap! heal)",
+      "kind": "metric_delta",
+      "variant": "enhancer_amount",
+      "label_suffix": "enhancer_amount",
+      "quote": "Zap! now causes your active Build abilities to zap the lowest health nearby ally, healing them for ${$681513m1+$681513ppl1+$BH*.9}.",
+      "trigger_spell": 681298,
+      "gate_spell": 560787,
+      "learn": [
+        681298,
+        801801
+      ],
+      "target": "ally",
+      "cast_power": 1700,
+      "measure_actor": "caster",
+      "setup_casts": [
+        801801
+      ],
+      "setup_wait_ms": 1700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681513,
+        "caster_entry": 50037,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 0.7724,
+      "tolerance": 0.004,
+      "wait_ms": 2500,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          5000,
+          10000
+        ]
+      },
+      "observe_source": "560787 tooltip ${$681513m1+$681513ppl1+$BH*.9}: zap 681513 = BasePoints 977 + 1..87 + RealPointsPerLevel 6.2048 x (60 - BaseLevel 58) + 0.9 x BH (20000), cast by the beacon (a creature): no class tuning 887016, mean 19033.6; Zap! 681298 = 747 + 1..87 + 5.96 x 2 + 1.5 x BH, cast by the player: x0.8, mean 24642.3; ratio 0.7724, roll band [0.7696, 0.7752]; critical strikes dropped from both metrics (a creature crit chance is not set by Cruelty 705109 at -100); one beacon, one zap.",
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 681298,
+          "target": "ally",
+          "critical": false
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "phase_auras": [
+        [
+          705109,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          705109,
+          0,
+          -100
+        ]
+      ]
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Hardwired Haymaker min hit, +20% pet damage)",
+      "kind": "metric_delta",
+      "variant": "haymaker_min",
+      "label_suffix": "haymaker_min",
+      "quote": "increasing its damage dealt by $s1% and allowing it's attacks to trigger Hardwired Haymaker on the target enemy.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 806781,
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 104.9,
+      "after_at_least": 104.9,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806781 BasePoints 49 + 1..16 + RealPointsPerLevel 1.0 x (60 - 58) = 52..67, plus 0.15 x RAP 236 = 35.4 (AscensionTinkerData.h:84): 87.4..102.4; x1.2 for Overclocked Machine 806757 Effect[0] aura 79 +20% on the pet (claim 415 damage_pct); no class tuning 887016, the pet casts it (AscensionTinkerEvents.cpp:77-79); non-critical hits: 104.9..122.9.",
+      "after_at_most": 122.9
+    },
+    {
+      "spell": 806757,
+      "name": "Overclocked Machine (Hardwired Haymaker max hit, +20% pet damage)",
+      "kind": "metric_delta",
+      "variant": "haymaker_max",
+      "label_suffix": "haymaker_max",
+      "quote": "increasing its damage dealt by $s1% and allowing it's attacks to trigger Hardwired Haymaker on the target enemy.",
+      "trigger_spell": 806757,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 806781,
+        "pet": true,
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 104.9,
+      "after_at_least": 104.9,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "summoned_pet": {
+        "spell": 500242,
+        "entry": 50048,
+        "pet_stance": 2,
+        "pet_attack_ms": 30000,
+        "pet_attack_in_before": false,
+        "summon_wait_ms": 20000
+      },
+      "observe_source": "806781 BasePoints 49 + 1..16 + RealPointsPerLevel 1.0 x (60 - 58) = 52..67, plus 0.15 x RAP 236 = 35.4 (AscensionTinkerData.h:84): 87.4..102.4; x1.2 for Overclocked Machine 806757 Effect[0] aura 79 +20% on the pet (claim 415 damage_pct); no class tuning 887016, the pet casts it (AscensionTinkerEvents.cpp:77-79); non-critical hits: 104.9..122.9.",
+      "after_at_most": 122.9
+    },
+    {
+      "spell": 705817,
+      "name": "Self-Sustaining Technology (the pet's melee damage heals the caster 15%)",
+      "kind": "metric_delta",
+      "variant": "pet_summon_share",
+      "label_suffix": "pet_summon_share",
+      "quote": "Damage or healing done by your pet or summons now heals you equal to $s1% of the value.",
+      "trigger_spell": 500561,
+      "gate_spell": 705817,
+      "learn": [
+        524840
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560786,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.15,
+      "tolerance": 0.01,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ]
+        ]
+      },
+      "observe_source": "705817 Effect[0] BasePoints 14 + 1 = 15 ($s1); AscensionTinkerEvents.cpp:30-34: damage done by the pet (ZIGGI-6K 524840, a permanent device, no Build: ZIGGI-6K 92140) heals the player with 560786 for 15% of the value, once per 1000 ms. The caster is held at 50% health so the heal is effective; the pet is summoned in both phases and melees in both; heals of 560786 over the pet melee damage read 0 without 705817 and 0.15 (CalculatePct truncation: probes read 0.146-0.148 at 1.0-3.0 s windows) with it.",
+      "caster_health_pct": 50,
+      "caster_max_health": 10000,
+      "ratio_to_metric": {
+        "metric": "pet_melee_damage",
+        "fields": {},
+        "increments": true,
+        "zero_base_before": true
+      }
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_t300",
+      "kind": "metric_delta",
+      "variant": "probe_t300",
+      "label_suffix": "probe_t300",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 300,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_t700",
+      "kind": "metric_delta",
+      "variant": "probe_t700",
+      "label_suffix": "probe_t700",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 700,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_t1100",
+      "kind": "metric_delta",
+      "variant": "probe_t1100",
+      "label_suffix": "probe_t1100",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1100,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_t1600",
+      "kind": "metric_delta",
+      "variant": "probe_t1600",
+      "label_suffix": "probe_t1600",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_t2600",
+      "kind": "metric_delta",
+      "variant": "probe_t2600",
+      "label_suffix": "probe_t2600",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 561267,
+        "target": "caster",
+        "target_pet": true
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_dmgcount",
+      "kind": "metric_delta",
+      "variant": "probe_dmgcount",
+      "label_suffix": "probe_dmgcount",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 500249,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_dmgmin",
+      "kind": "metric_delta",
+      "variant": "probe_dmgmin",
+      "label_suffix": "probe_dmgmin",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_min",
+      "fields": {
+        "spell": 500249,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_dmgmax",
+      "kind": "metric_delta",
+      "variant": "probe_dmgmax",
+      "label_suffix": "probe_dmgmax",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 500249,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_dmgtotal",
+      "kind": "metric_delta",
+      "variant": "probe_dmgtotal",
+      "label_suffix": "probe_dmgtotal",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 500249,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_pmd",
+      "kind": "metric_delta",
+      "variant": "probe_pmd",
+      "label_suffix": "probe_pmd",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "pet_melee_damage",
+      "fields": {},
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 705817,
+      "name": "probe probe_pmh",
+      "kind": "metric_delta",
+      "variant": "probe_pmh",
+      "label_suffix": "probe_pmh",
+      "quote": "Each of these effects can only occur once per sec.",
+      "trigger_spell": 500249,
+      "gate_spell": 705817,
+      "learn": [
+        524840,
+        500249
+      ],
+      "target": "dummy",
+      "dummy_distance": 10,
+      "setup_casts": [
+        524840
+      ],
+      "setup_wait_ms": 7000,
+      "cast_power": 1700,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "measure_actor": "caster",
+      "metric": "pet_melee_hits",
+      "fields": {},
+      "before_expected": 0,
+      "tolerance": 1000000000.0,
+      "wait_ms": 1200,
+      "expire_ms": 500,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            707698,
+            27
+          ],
+          [
+            560790,
+            27
+          ]
+        ]
+      },
+      "expected": 0,
+      "observe_source": "705817 tooltip 'Each of these effects can only occur once per sec': Hyperblast Barrage 500249 (TargetA 24 cone, 30 yd, MaxAffectedTargets 10) strikes the three dummies at 9, 10 and 11 yd ahead in the same instant, three damage events; the pet's heals of 561267 read 0 without 705817 and exactly 1 with it (not 3). ZIGGI-6K 524840 is summoned in both phases."
+    },
+    {
+      "spell": 801801,
+      "name": "Overcharge: Restorative Beacon heal (max health 20000, bonus healing 0)",
+      "kind": "metric_delta",
+      "variant": "overcharge_pct_20000",
+      "label_suffix": "overcharge_pct_20000",
+      "trigger_spell": 801801,
+      "gate_spell": 524834,
+      "learn": [
+        801707,
+        801801
+      ],
+      "target": "caster",
+      "cast_power": 1740,
+      "after_trigger_casts": [
+        {
+          "spell": 801707,
+          "delay_ms": 1600,
+          "target_owned_entry": 50037,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037,
+        "target": "ally",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 2380,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "560710 Effect[0] HEAL_PCT BasePoints 9 + 1 = 10% of maximum health ($s1) and Effect[2] HEAL BasePoints 259 + 1..21 + RealPointsPerLevel 4.0 x (60 - BaseLevel 30) = 380..400 plus 0.8 x BH (AscensionTinkerData.h row 560710 effect 2); the beacon (creature) casts it, no 887016; Repair Shot on the owned beacon with Beacon Charging 524834 overcharges it; a grouped ally (10% of 20000 health) reads the heals of 560710 from the beacon: 20000 x 10% + 380..400 + 0.8 x 0 = 2380..2400.",
+      "quote": "Overcharge: Heals all allies within 15 yds for $560710s1% of their maximum health",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          20000
+        ]
+      },
+      "after_at_least": 2380,
+      "after_at_most": 2400
+    },
+    {
+      "spell": 801801,
+      "name": "Overcharge: Restorative Beacon heal (max health 40000, bonus healing 0)",
+      "kind": "metric_delta",
+      "variant": "overcharge_pct_40000",
+      "label_suffix": "overcharge_pct_40000",
+      "trigger_spell": 801801,
+      "gate_spell": 524834,
+      "learn": [
+        801707,
+        801801
+      ],
+      "target": "caster",
+      "cast_power": 1740,
+      "after_trigger_casts": [
+        {
+          "spell": 801707,
+          "delay_ms": 1600,
+          "target_owned_entry": 50037,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037,
+        "target": "ally",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 4380,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "560710 Effect[0] HEAL_PCT BasePoints 9 + 1 = 10% of maximum health ($s1) and Effect[2] HEAL BasePoints 259 + 1..21 + RealPointsPerLevel 4.0 x (60 - BaseLevel 30) = 380..400 plus 0.8 x BH (AscensionTinkerData.h row 560710 effect 2); the beacon (creature) casts it, no 887016; Repair Shot on the owned beacon with Beacon Charging 524834 overcharges it; a grouped ally (10% of 40000 health) reads the heals of 560710 from the beacon: 40000 x 10% + 380..400 + 0.8 x 0 = 4380..4400.",
+      "quote": "Overcharge: Heals all allies within 15 yds for $560710s1% of their maximum health",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          4000,
+          40000
+        ]
+      },
+      "after_at_least": 4380,
+      "after_at_most": 4400
+    },
+    {
+      "spell": 801801,
+      "name": "Overcharge: Restorative Beacon heal (max health 20000, bonus healing 20000)",
+      "kind": "metric_delta",
+      "variant": "overcharge_bh_20000",
+      "label_suffix": "overcharge_bh_20000",
+      "trigger_spell": 801801,
+      "gate_spell": 524834,
+      "learn": [
+        801707,
+        801801
+      ],
+      "target": "caster",
+      "cast_power": 1740,
+      "after_trigger_casts": [
+        {
+          "spell": 801707,
+          "delay_ms": 1600,
+          "target_owned_entry": 50037,
+          "in_before": true,
+          "set_power": {
+            "power": 0,
+            "value": 1740
+          }
+        }
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560710,
+        "caster_entry": 50037,
+        "target": "ally",
+        "critical": false
+      },
+      "before_expected": 0,
+      "expected": 18380,
+      "tolerance": 0,
+      "wait_ms": 3000,
+      "expire_ms": 15500,
+      "void_on_cast_failure": true,
+      "observe_source": "560710 Effect[0] HEAL_PCT BasePoints 9 + 1 = 10% of maximum health ($s1) and Effect[2] HEAL BasePoints 259 + 1..21 + RealPointsPerLevel 4.0 x (60 - BaseLevel 30) = 380..400 plus 0.8 x BH (AscensionTinkerData.h row 560710 effect 2); the beacon (creature) casts it, no 887016; Repair Shot on the owned beacon with Beacon Charging 524834 overcharges it; a grouped ally (10% of 20000 health) reads the heals of 560710 from the beacon: 20000 x 10% + 380..400 + 0.8 x 20000 = 18380..18400.",
+      "quote": "Overcharge: Heals all allies within 15 yds for $560710s1% of their maximum health",
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          2000,
+          20000
+        ]
+      },
+      "after_at_least": 18380,
+      "after_at_most": 18400,
+      "player_spell_power": 20000
     }
   ],
   "player_observations": [],
