@@ -1111,14 +1111,9 @@ void ApplyClientSpellCharges(SpellInfo* spellInfo)
     if (charge == ClientSpellCharges().end() || spellInfo->IsDeprecatedForPlayers)
         return;
 
-    uint32 const root = ChargeRankRoot(spellInfo->Id);
-    uint32 recoveryMs = charge->second.RecoveryMs;
-    if (root == 707141 && charge->second.Category == 110 && charge->second.Maximum == 3 && recoveryMs == 5000)
-        recoveryMs = 6000;
-
     spellInfo->MaxCharges = charge->second.Maximum;
-    spellInfo->ChargeRecoveryTime = recoveryMs;
-    spellInfo->ChargeRecoveryKey = root;
+    spellInfo->ChargeRecoveryTime = charge->second.RecoveryMs;
+    spellInfo->ChargeRecoveryKey = ChargeRankRoot(spellInfo->Id);
     spellInfo->ChargeCategoryId = charge->second.Category;
 }
 }
