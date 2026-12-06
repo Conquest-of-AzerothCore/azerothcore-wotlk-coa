@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Runemaster Runic Tattoos: Water restores 5% maximum mana on a landed Primordial Blast with Frost Glyph",
-  "contract": "Runic Tattoos: Water 803785 tooltip with Frost Glyph 500309: 'While active, Primordial Blast restores $504679s1% of your maximum mana on cast'; 504679 'Energize 5%' e0 SPELL_EFFECT_ENERGIZE_PCT BasePoints 4 (5%) on the caster. Live (Svaen 2026-08-22, Ohlay 2026-05-17, Reactxd 2026-08-23) logs one SPELL_ENERGIZE 504679 on the caster in the same millisecond as a Primordial Blast hit, so the restore follows a landed Blast. Two Runemasters hold Water 803785 (cost -20%), regeneration off, spell penetration 823764, spell crits off 984954, power set to 1000, and each casts one level-60 Primordial Blast 502827 at its own dummy: the Frost Glyph caster has 500309 learned, the control does not. Cost int((10 + int(1480 x 22 / 100)) x 0.8) = 268; 5% of the 2625 maximum mana = 131. Frost Glyph caster: 1000 - 268 + 131 = 863; control: 1000 - 268 = 732.",
+  "name": "Runemaster Runic Tattoos: Water restores 5% maximum mana on a landed Primordial Blast without a Frost Glyph requirement",
+  "contract": "Runic Tattoos: Water 803785 with Primordial Blast: 504679 'Energize 5%' e0 SPELL_EFFECT_ENERGIZE_PCT BasePoints 4 (5%) on the caster. Live (Bolesnik 2026-08-11 115/115, Sektet 53/54, Joene 21/21, Reactxd 24/24) logs one SPELL_ENERGIZE 504679 after every landed Blast while Water is held, with or without a Glyphic identity; no production path teaches Frost Glyph 500309 (M-11-4). Three Runemasters hold regeneration off, spell penetration 823764, spell crits off 984954, power 1000, and each casts one level-60 Primordial Blast 502827 at its own dummy: 'frost' holds Water and has 500309 learned, 'plain' holds Water without 500309, 'dry' holds neither. Cost int((10 + int(1480 x 22 / 100)) x 0.8) = 268 with Water, 1480x22/100+10 = 335 without it; 5% of the 2625 maximum mana = 131. frost and plain: 1000 - 268 + 131 = 863; dry: 1000 - 335 = 665.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -16,6 +16,16 @@
     },
     {
       "id": "plain",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "dry",
       "race": 1,
       "class": 32,
       "level": 60,
@@ -39,6 +49,16 @@
     {
       "id": "plain_dummy",
       "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dry_dummy",
+      "owner": "dry",
       "entry": 36,
       "level": 60,
       "health": 50000000,
@@ -238,11 +258,82 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: without Frost Glyph no mana is restored: 1000 - 268 = 732",
+      "label": "DISCRIMINATING: without Frost Glyph 500309 the landed Blast still restores 5% of maximum mana: 1000 - 268 + 131 = 863",
       "actor": "plain",
       "metric": "power",
       "power": 0,
-      "equals": 732
+      "equals": 863
+    },
+    {
+      "action": "learn",
+      "actor": "dry",
+      "spell": 502827
+    },
+    {
+      "action": "set_aura",
+      "actor": "dry",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "dry",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dry holds no Runic Tattoos: Water",
+      "actor": "dry",
+      "metric": "aura",
+      "spell": 803785,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "dry",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dry",
+      "spell": 502827
+    },
+    {
+      "action": "snapshot",
+      "actor": "dry",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "save_as": "dry_count_start"
+    },
+    {
+      "action": "cast",
+      "label": "dry Primordial Blast at its dummy",
+      "actor": "dry",
+      "spell": 502827,
+      "target": "dry_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dry Primordial Blast lands once",
+      "actor": "dry",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "relative_to": "dry_count_start",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the Water tattoo no mana is restored: 1000 - 335 = 665",
+      "actor": "dry",
+      "metric": "power",
+      "power": 0,
+      "equals": 665
     }
   ]
 }
