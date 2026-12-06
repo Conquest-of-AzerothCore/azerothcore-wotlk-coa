@@ -76,7 +76,7 @@ void LoginDatabaseConnection::DoPrepareStatements()
         "SELECT login_time, hashes FROM account_hwid_session WHERE account_id = ?", CONNECTION_BOTH);
     PrepareStatement(LOGIN_SEL_ACCOUNT_HWID_LATEST,
         "SELECT kind, hash FROM (SELECT kind, hash, ROW_NUMBER() OVER (PARTITION BY kind ORDER BY last_seen DESC) AS newest "
-        "FROM account_hwid WHERE account_id = ? AND last_seen >= UNIX_TIMESTAMP() - ?) AS ranked WHERE newest = 1", CONNECTION_SYNCH);
+        "FROM account_hwid WHERE account_id = ? AND last_seen >= ?) AS ranked WHERE newest = 1", CONNECTION_SYNCH);
     PrepareStatement(LOGIN_SEL_HWID_ACCOUNT_COUNT,
         "SELECT COUNT(DISTINCT account_id) FROM account_hwid WHERE hash = ?", CONNECTION_ASYNC);
     PrepareStatement(LOGIN_SEL_HWID_ACCOUNT_COUNTS,

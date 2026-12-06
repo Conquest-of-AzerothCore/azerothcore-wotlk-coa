@@ -210,8 +210,10 @@ public:
     static std::vector<Acore::Hwid::Component> LoadLatestHardwareIds(uint32 accountId)
     {
         LoginDatabasePreparedStatement* stmt = LoginDatabase.GetPreparedStatement(LOGIN_SEL_ACCOUNT_HWID_LATEST);
+        uint64 const now = uint64(GameTime::GetGameTime().count());
+        uint64 const lookback = std::min<uint64>(uint64(sConfigMgr->GetOption<uint32>("HWID.BanLookbackDays", 30)) * DAY, now);
         stmt->SetData(0, accountId);
-        stmt->SetData(1, sConfigMgr->GetOption<uint32>("HWID.BanLookbackDays", 30) * DAY);
+        stmt->SetData(1, uint32(now - lookback));
 
         std::vector<Acore::Hwid::Component> components;
         if (PreparedQueryResult result = LoginDatabase.Query(stmt))
