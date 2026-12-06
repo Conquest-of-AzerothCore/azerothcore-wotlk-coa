@@ -301,8 +301,8 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
     'owned_creature_heal_count', 'owned_creature_heal_total', 'owned_creature_effective_heal_total',
     'pet_run_speed_rate',
 }
-METRIC_FIELDS = {'actor', 'metric', 'spell', 'power', 'field', 'mask', 'caster', 'effect', 'item', 'entry', 'button',
-                 'relative_to', 'ratio_to', 'target', 'quest', 'id', 'stat', 'aura_state', 'school', 'hand',
+METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask', 'caster', 'effect', 'item', 'entry',
+                 'button', 'relative_to', 'ratio_to', 'target', 'quest', 'id', 'stat', 'aura_state', 'school', 'hand',
                  'rating', 'op', 'subclass', 'part', 'variable', 'aura_type',
                  'base', 'key', 'index', 'pet', 'critical', 'target_pet', 'periodic', 'name', 'text',
                  'min_distance', 'owner_display', 'creator_only', 'caster_entry', 'ranged_weapon_subclass',
