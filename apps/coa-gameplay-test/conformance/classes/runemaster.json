@@ -9318,6 +9318,62 @@
       "observe_source": "801086 DurationIndex 8 = 15000 ms ($d). The remaining time of Convergence on the caster read right after one real cast: under 15000 and above 14000; 0 before the cast.",
       "after_at_least": 14000,
       "after_at_most": 15000
+    },
+    {
+      "spell": 712334,
+      "name": "Fist of the Ancients (landed hit at 20000 spell power)",
+      "kind": "metric_delta",
+      "variant": "sp_hit",
+      "label_suffix": "sp_hit",
+      "quote": "dealing ${$m1+0+$AP*.55+$SP*0.2} Elemental Damage and triggering your Weapon Engraving.",
+      "trigger_spell": 712334,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 712334,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4965.5,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "712334 Description: $m1+0+$AP*.55+$SP*0.2 Elemental Damage. Fist of the Ancients is damage class 2 (melee) and rolls the melee crit: 984954 alone adds +101% weapon crit (lane F F-5), so Reg's Test Aura 64481 (aura 52, -1000% weapon crit, Reduce Critical Strike Chance -100%) is set too and the hit is non-critical. Level-60 rank 712334 cast (SpellLevel <= 60 < MaxLevel, no stock level penalty, M-3-5): m1 at level 60 = DBC base points and per-level term plus the mean of the die (342.0 with die 57), plus the AP term 131.45 (attack power 239 of the reference stats) plus 0.2 x 20000 spell power, times 1.11 (class tuning aura 887020 e0, PvE); 823764 and 984954 on the caster (no partial resist, no crit). Expected 4965.5, window +-36 (die range and attack power rounding).",
+      "dummy_distance": 5,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          64481,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_at_least": 4929.5,
+      "after_at_most": 5001.5,
+      "player_spell_power": {
+        "amount": 20000,
+        "hit_arm": true
+      },
+      "cast_power": 1480,
+      "learn": [
+        712334
+      ],
+      "weapon_set": "Engravement"
     }
   ],
   "player_observations": [],
