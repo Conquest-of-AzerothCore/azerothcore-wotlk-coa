@@ -827,7 +827,8 @@ void WorldSocket::HandleHwidSession(std::shared_ptr<ClientAuthSession> authSessi
     if (!components || components->empty())
     {
         if (!components)
-            LOG_ERROR("network", "WorldSocket::HandleAuthSession: Hardware ID session of account {} is unreadable (bad length); login allowed without the hardware ban check.", account.Id);
+            LOG_ERROR("network", "WorldSocket::HandleAuthSession: Hardware ID session of account {} is unreadable (bad length or more than {} records); login allowed without the hardware ban check.",
+                account.Id, Acore::Hwid::MaxComponents);
 
         CompleteAuthSession(std::move(authSession), std::move(account), std::move(address), wardenActive);
         return;
